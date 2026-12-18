@@ -1,0 +1,48 @@
+/* Morning / Evening Briefing pop-ups (23 Nov 2026) · the existing .modal, compact; design-system.md §6.4 cards, §6.18 pills, Geist numbers */
+.modal:has(.br) { width: min(640px, calc(100vw - 32px)); max-width: 640px; }
+.modal:has(.br) .dh h2 { font-size: 20px; font-weight: 600; letter-spacing: -.01em; }
+.modal:has(.br) .dh .muted { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.br { display: flex; flex-direction: column; gap: 18px; }
+.br .num { font-family: Geist, Inter, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.br-upd { display: inline-flex; align-items: center; gap: 6px; }
+.br-upd i { width: 6px; height: 6px; border-radius: 50%; background: #5cb88e; }
+.br-upd.w i { background: #efa266; } .br-upd.w { color: #a35a00; }
+.br-s { display: flex; flex-direction: column; gap: 8px; }
+.br-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.br-h h4 { margin: 0; font-size: 13px; font-weight: 600; color: #111a33; }
+.br-g { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 720px) { .br-g { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.br-st { display: flex; flex-direction: column; gap: 4px; padding: 12px; border: 1px solid #e8ebf1; border-radius: 8px; background: #fff; min-width: 0; }
+.br-st .l { font-size: 12px; color: #6b7385; }
+.br-st b { font-size: 20px; font-weight: 600; color: #111a33; line-height: 1.15; white-space: nowrap; }
+.br-st b small { font-size: 13px; font-weight: 500; color: #8a93a8; }
+.br-st .s { font-size: 12px; color: #6b7385; }
+.br .pos { color: #0b7a47; } .br .neg { color: #c0322a; }
+.br-r { display: grid; grid-template-columns: 8px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid #eceef3; border-radius: 8px; background: #fff; }
+.br-rx { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.br-rx b { font-size: 13.5px; font-weight: 600; color: #111a33; }
+.br-rx span { font-size: 12.5px; color: #6b7385; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.br-dot { width: 8px; height: 8px; border-radius: 50%; background: #c4ccd9; }
+.br-dot.crit { background: #e3827a; } .br-dot.high { background: #efa266; } .br-dot.info { background: #9db7ec; }
+.br-ok { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 8px; background: #f3faf6; color: #0b7a47; }
+.br-ok > div { display: flex; flex-direction: column; gap: 2px; } .br-ok b { color: #111a33; font-size: 13.5px; } .br-ok span { font-size: 12.5px; color: #5b6478; }
+.br-stale { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; background: #fdf4e8; color: #a35a00; font-size: 12.5px; }
+.br-stale span { flex: 1; } .br-stale .btn { flex: none; }
+.br-sk { display: flex; flex-direction: column; gap: 10px; }
+.br-sk i { display: block; height: 64px; border-radius: 8px; background: linear-gradient(90deg, #f1f3f7 0%, #f8f9fb 50%, #f1f3f7 100%); background-size: 200% 100%; animation: br-sh 1.2s linear infinite; }
+.br-sk i.w { height: 44px; }
+@keyframes br-sh { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .br-sk i { animation: none; } }
+.br-cf { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+@media (max-width: 720px) { .br-cf { grid-template-columns: 1fr; } }
+.br-cf > div { padding: 12px; border: 1px solid #e8ebf1; border-radius: 8px; }
+.br-cft { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #3a4256; }
+.br-cf ul { margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: #3a4256; }
+.br-cf ul b { font-size: 14px; font-weight: 600; color: #111a33; margin-right: 4px; }
+.br-agst { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: #0b7a47; }
+.br-demo { display: inline-flex; margin-left: 8px; }
+.br-demo > .btn svg { margin: 0 4px; }
+.br-dpop { min-width: 230px; right: 0; top: calc(100% + 6px); }
+.br-dg { padding: 10px 10px 4px; font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #8a93a8; }
+.br-rx > b { display: block !important; } .br-rx > b * { display: inline !important; }
+.br-rx > span * , .br-cf li *:not(b) { display: inline !important; }

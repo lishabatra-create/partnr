@@ -1,0 +1,361 @@
+/* Nudges (#/nudges) — 19 Nov 2026, reworked to design-system.md:
+   cards §6.4 (white, 8px, 1px #e8ebf1, 20px padding, title 16/500, one control right) · spacing §6.46 (24px sections, 16px in rows)
+   lists §6.23 · priority tags §6.18 · buttons §6.20 (one primary per view, rows use secondary .sm, tertiary for VIEW ALL)
+   AI summary bar + AI line §6.21 · tables §6.26 (table-only section has no card frame, section title 18/500) · no left strokes */
+.ng3 { display: flex; flex-direction: column; gap: 24px; }
+.ng3 .sp { flex: 1; }
+
+/* KPI row */
+.ng3 .ng-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.ng3 .ng-kpis > * { grid-column: auto !important; }
+
+/* Card header: title left, one control right */
+.ng3 .ng-sec { padding: 20px; }
+.ng3 .ng-h { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.ng3 .ng-h h3 { margin: 0; font-size: 16px; font-weight: 500; line-height: 20px; letter-spacing: -.012em; color: #14224a; }
+.ng3 .ng-n { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 7px; border-radius: 11px; background: #14224a; color: #fff; font: 600 11.5px Geist, Inter, sans-serif; font-variant-numeric: tabular-nums; }
+
+/* Priority tag §6.18: radius 6, 1px stroke, 12/500 */
+.ng3 .ng-pri, .ng-f .ng-pri { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 6px; border: 1px solid; font-size: 12px; font-weight: 500; white-space: nowrap; }
+.ng-pri.crit { color: #b42318; background: #fffbfa; border-color: #fecdca; }
+.ng-pri.high { color: #a35a00; background: #fffaf2; border-color: #f5dcb0; }
+.ng-pri.norm { color: #4a5470; background: #fafbfc; border-color: #e3e7ef; }
+.ng-pri.pos { color: #0b7a47; background: #f6fdf9; border-color: #bfe5cf; }
+.ng-pri.mand { color: #14224a; background: #f4f6fb; border-color: #c9d3ea; }
+
+/* VP strip: standard card, list rows */
+.ng3 .ng-vpr { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px solid #f0f2f6; }
+.ng3 .ng-h + .ng-vpr { border-top: 0; margin-top: 8px; }
+.ng3 .ng-t { font: 500 12.5px Geist, Inter, sans-serif; font-variant-numeric: tabular-nums; color: #6d7794; flex: none; width: 40px; }
+.ng3 .ng-vpm { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ng3 .ng-vpm b { font-size: 13.5px; font-weight: 500; color: #14224a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ng3 .ng-vpm span { font-size: 12px; color: #6d7794; }
+
+/* AI summary bar §6.21: full width, 12 × 16, 13.5px, one line, sparkle, no shadow */
+.ng3 .ng-ai { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 8px; border: 1.5px solid transparent; background: var(--ai-fill) padding-box, var(--ai-border) border-box; font-size: 13.5px; color: #33405e; }
+.ng3 .ng-ai > svg { color: #6d4fe0; }
+.ng3 .ng-ai > span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ng3 .ng-ai b { color: #0e1a3a; font-weight: 600; }
+.ng3 .ng-ai .btn { flex: none; }
+
+/* Needs your nudge: reason groups as list labels §6.23 */
+.ng3 .ng-g { margin-top: 16px; }
+.ng3 .ng-gh { display: flex; align-items: center; gap: 12px; padding-bottom: 8px; }
+.ng3 .ng-gh > div { flex: 1; min-width: 0; }
+.ng3 .ng-gl { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ng3 .ng-lab { font-size: 11.5px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: #6d7794; }
+.ng3 .ng-lc { font-size: 11.5px; color: #6d7794; }
+.ng3 .ng-esc { font-size: 12px; font-weight: 500; color: #c0322a; }
+.ng3 .ng-gh p { margin: 4px 0 0; font-size: 12.5px; color: #6d7794; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ng3 .ng-ga { flex: none; }
+
+/* SE rows: list row §6.23 */
+.ng3 .ng-r { display: grid; grid-template-columns: minmax(180px, 220px) minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 12px 0; border-top: 1px solid #f0f2f6; }
+.ng3 .ng-who { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.ng3 .ng-who .av { width: 32px; height: 32px; border-radius: 50%; flex: none; }
+.ng3 .ng-who span { display: flex; flex-direction: column; min-width: 0; }
+.ng3 .ng-who a { color: inherit; text-decoration: none; }
+.ng3 .ng-who b { font-size: 13.5px; font-weight: 500; color: #14224a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ng3 .ng-who small { font-size: 12px; color: #6d7794; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ng3 .ng-who.sm .av { width: 24px; height: 24px; }
+.ng3 .ng-ev { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.ng3 .ng-ev > b { font-size: 13.5px; font-weight: 500; color: #14224a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ng3 .ng-ev small { font-size: 12px; color: #6d7794; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* AI-written draft = AI line §6.21: 10 × 12, 12.5px, sparkle 14 #6d4fe0, one line with ellipsis, no shadow */
+.ng3 .ng-draft { display: flex; align-items: center; gap: 8px; margin-top: 6px; padding: 8px 12px; border-radius: 6px; border: 1.5px solid transparent; background: var(--ai-fill) padding-box, var(--ai-border) border-box; font-size: 12.5px; color: #33405e; min-width: 0; }
+.ng3 .ng-draft > svg { color: #6d4fe0; }
+.ng3 .ng-draft > span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ng3 .ng-acts { display: flex; gap: 8px; align-items: center; }
+.ng3 .ng-done { margin-top: 12px; padding-top: 12px; border-top: 1px solid #f0f2f6; font-size: 12px; color: #0b7a47; display: flex; align-items: center; gap: 6px; }
+
+/* Follow-ups: list rows §6.23 */
+.ng3 .ng-fr { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid #f0f2f6; }
+.ng3 .ng-h + .ng-fr { border-top: 0; margin-top: 8px; }
+.ng3 .ng-dot { width: 8px; height: 8px; border-radius: 50%; background: #d7a531; flex: none; }
+.ng3 .ng-dot.od { background: #c0322a; }
+.ng3 .ng-ft { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.ng3 .ng-ft b { font-size: 13.5px; font-weight: 500; color: #14224a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ng3 .ng-ft small { font-size: 12px; color: #6d7794; }
+.ng3 .ng-od { color: #c0322a; font-weight: 500; }
+.ng3 .ng-none { margin: 8px 0 0; font-size: 12.5px; color: #6d7794; }
+
+/* Activity log: table-only section, no card frame §6.26; section title 18/500, filters on the same line, right */
+.ng3 .ng-lh { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.ng3 .ng-lh h2 { margin: 0; font-size: 18px; font-weight: 500; line-height: 1.25; letter-spacing: -.012em; color: #14224a; }
+.ng3 .ng-log .tbl-wrap, .ng3 .ng-log table { background: #fff; }
+.ng3 .ng-tx { display: block; font-size: 12px; color: #6d7794; max-width: 380px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ng3 .ng-ok { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 500; color: #0b7a47; }
+.ng3 .ng-pend { font-size: 12px; color: #6d7794; }
+.ng3 .ng-un { font-size: 12px; font-weight: 500; color: #c0322a; }
+.ng3 .ng-ho { font-size: 12px; font-weight: 500; color: #a35a00; }
+
+/* Send a nudge modal */
+.ng-f { display: flex; flex-direction: column; gap: 16px; }
+.ng-f .ng-rv { border: 1px solid #eef0f4; border-radius: 8px; overflow: hidden; }
+.ng-f .ng-rvh { display: flex; gap: 10px; align-items: center; padding: 10px 16px; background: #f7f8fb; font-size: 11.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #6d7794; }
+.ng-f .ng-rvh b { font-weight: 600; color: #14224a; }
+.ng-f .ng-rvr { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 12px; align-items: start; padding: 12px 16px; border-top: 1px solid #eef0f4; }
+.ng-f .ng-rvr label { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.ng-f .ng-rvr b { font-weight: 500; color: #14224a; }
+.ng-f .ng-rvr textarea { font-size: 13px; min-height: 44px; resize: vertical; }
+.ng-f .ng-rvr.x { opacity: .6; }
+.ng-f .ng-exr { font-size: 12px; font-weight: 500; color: #a35a00; padding-top: 2px; }
+.ng-f .ng-none { margin: 0; padding: 14px 16px; font-size: 12.5px; color: #6d7794; }
+
+@media (max-width: 1280px) { .ng3 .ng-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .ng3 .ng-kpis { grid-template-columns: minmax(0, 1fr); } .ng3 .ng-r { grid-template-columns: minmax(0, 1fr); } .ng-f .ng-rvr { grid-template-columns: minmax(0, 1fr); } .ng3 .ng-vpr { flex-wrap: wrap; } }
+
+/* From VP Sales: one standard card per message (19 Nov user), section title without a frame */
+.ng3 .ng-vg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.ng3 .ng-vc { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+.ng3 .ng-vch { display: flex; align-items: center; gap: 10px; }
+.ng3 .ng-vch .ng-t { width: auto; }
+.ng3 .ng-vtx { margin: 0; font-size: 14px; font-weight: 500; line-height: 1.45; color: #14224a; flex: 1; }
+.ng3 .ng-vmeta { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: #6d7794; }
+.ng3 .ng-vmeta span { display: inline-flex; align-items: center; gap: 6px; }
+.ng3 .ng-vmeta b { color: #14224a; font-weight: 600; } .ng3 .ng-vmeta small { font-size: 12px; color: #8a93ab; }
+.ng3 .ng-vft { display: flex; align-items: center; gap: 8px; padding-top: 12px; border-top: 1px solid #f0f2f6; }
+.ng3 .ng-vr { flex: 1; font-size: 12px; color: #6d7794; }
+@media (max-width: 900px) { .ng3 .ng-vg { grid-template-columns: minmax(0, 1fr); } }
+
+/* Needs your nudge v2 (19 Nov user: "structured, clean, spacious"): one standard card per reason, 2 per row */
+.ng3 .ng-rg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.ng3 .ng-rc { padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+.ng3 .ng-rch { display: flex; align-items: center; gap: 10px; }
+.ng3 .ng-rch h3 { margin: 0; flex: 1; font-size: 16px; font-weight: 500; line-height: 20px; letter-spacing: -.012em; color: #14224a; }
+.ng3 .ng-rcs { margin: -8px 0 0; font-size: 12.5px; color: #6d7794; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ng3 .ng-rcs b { color: #14224a; font-weight: 600; }
+.ng3 .ng-rl { display: flex; flex-direction: column; flex: 1; }
+.ng3 .ng-rli { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 28px minmax(0, 1.2fr) minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 48px; padding: 8px 0; border-top: 1px solid #f0f2f6; cursor: pointer; }
+.ng3 .ng-rli:first-child { border-top: 0; }
+.ng3 .ng-rli:hover .ng-rln { color: #1d4590; }
+.ng3 .ng-rli .av { width: 28px; height: 28px; border-radius: 50%; }
+.ng3 .ng-rln { font-size: 13.5px; font-weight: 500; color: #14224a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: inline-flex; align-items: center; gap: 6px; }
+.ng3 .ng-also { width: 6px; height: 6px; border-radius: 50%; background: #d7a531; flex: none; }
+.ng3 .ng-rlm { font-size: 12px; color: #6d7794; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ng3 .ng-rlk { font-size: 13px; font-weight: 600; color: #14224a; text-align: right; white-space: nowrap; }
+.ng3 .ng-more { align-self: flex-start; margin-top: 8px; background: none; border: 0; padding: 0; cursor: pointer; }
+.ng3 .ng-rcf { display: flex; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid #f0f2f6; }
+.ng3 .ng-rcf .ng-draft { flex: 1; margin: 0; }
+.ng3 .ng-rcf .btn { flex: none; }
+.ng3 .ng-donel { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #0b7a47; }
+.ng3 .ng-empty { padding: 20px; }
+/* SE side panel */
+.ng-dw { display: flex; flex-direction: column; gap: 12px; }
+.ng-dw .ng-dwi { padding: 14px 16px; border: 1px solid #e8ebf1; border-radius: 8px; background: #fff; }
+.ng-dw .ng-dwh { display: flex; align-items: center; gap: 8px; } .ng-dw .ng-dwh b { flex: 1; font-size: 14px; font-weight: 500; color: #14224a; }
+.ng-dw .ng-dwi p { margin: 6px 0 2px; font-size: 13.5px; color: #14224a; } .ng-dw .ng-dwi small { font-size: 12px; color: #6d7794; }
+.ng-dw .ng-dwl { margin-top: 8px; font-size: 11.5px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: #6d7794; }
+.ng-dw .ng-draft { display: flex; align-items: flex-start; gap: 8px; padding: 12px 14px; border-radius: 8px; border: 1.5px solid transparent; background: var(--ai-fill) padding-box, var(--ai-border) border-box; font-size: 13.5px; line-height: 1.5; color: #33405e; }
+.ng-dw .ng-draft > svg { color: #6d4fe0; margin-top: 3px; }
+.ng-dw .ng-dwn { margin: 0; font-size: 12px; color: #6d7794; }
+@media (max-width: 1100px) { .ng3 .ng-rg { grid-template-columns: minmax(0, 1fr); } }
+
+/* VP carousel (more than 2 messages) */
+.ng3 .ng-vpos { font-size: 12.5px; color: #6d7794; }
+.ng3 .ng-vnav { width: 32px; height: 32px; display: inline-grid; place-items: center; border-radius: 10px; border: 1px solid #e1e3e8; background: radial-gradient(120% 170% at 50% 50%, #ffffff 0%, #f4f5f7 55%, #e4e6ea 100%); color: #111318; cursor: pointer; }
+.ng3 .ng-vnav:disabled { opacity: .4; cursor: not-allowed; }
+.ng3 .ng-vdots { display: flex; justify-content: center; gap: 6px; margin-top: 12px; }
+.ng3 .ng-vdots i { width: 6px; height: 6px; border-radius: 50%; background: #d5dbe6; }
+.ng3 .ng-vdots i.on { background: #14224a; width: 16px; border-radius: 3px; }
+
+/* SE nudge panel v2 (19 Nov user) */
+.ng-p { display: flex; flex-direction: column; gap: 20px; }
+.ng-p .ng-pwho { display: flex; align-items: center; gap: 14px; }
+.ng-p .ng-pwho .av { width: 48px; height: 48px; border-radius: 50%; flex: none; }
+.ng-p .ng-pwho > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ng-p .ng-pwho b { font-size: 16px; font-weight: 500; color: #14224a; }
+.ng-p .ng-pwho span { font-size: 12.5px; color: #6d7794; }
+.ng-p .ng-pb { display: flex; flex-direction: column; gap: 10px; padding-top: 20px; border-top: 1px solid #f0f2f6; }
+.ng-p .ng-pl { font-size: 11.5px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: #6d7794; display: flex; gap: 8px; align-items: baseline; }
+.ng-p .ng-pl span { text-transform: none; letter-spacing: 0; font-size: 12px; }
+.ng-p .ng-pwhy { display: flex; flex-direction: column; gap: 4px; }
+.ng-p .ng-pwh { display: flex; align-items: center; gap: 10px; } .ng-p .ng-pwh b { flex: 1; font-size: 14px; font-weight: 500; color: #14224a; }
+.ng-p .ng-pwhy p { margin: 0; font-size: 13.5px; color: #33405e; }
+.ng-p .ng-tl { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; }
+.ng-p .ng-tl li { position: relative; display: flex; gap: 12px; align-items: baseline; padding: 0 0 12px 20px; font-size: 13px; color: #33405e; }
+.ng-p .ng-tl li::before { content: ''; position: absolute; left: 3px; top: 6px; width: 8px; height: 8px; border-radius: 50%; background: #c9d1df; }
+.ng-p .ng-tl li::after { content: ''; position: absolute; left: 6.5px; top: 16px; bottom: 0; width: 1px; background: #e3e7ef; }
+.ng-p .ng-tl li:last-child { padding-bottom: 0; } .ng-p .ng-tl li:last-child::after { display: none; }
+.ng-p .ng-tl li.now { color: #14224a; font-weight: 500; } .ng-p .ng-tl li.now::before { background: #a35a00; }
+.ng-p .ng-tl li > span { width: 40px; flex: none; font-size: 12.5px; color: #6d7794; font-weight: 400; }
+.ng-p .ng-pg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.ng-p .ng-ps { display: flex; flex-direction: column; gap: 2px; padding: 12px; border: 1px solid #eceef3; border-radius: 6px; }
+.ng-p .ng-ps span { font-size: 11.5px; color: #6d7794; } .ng-p .ng-ps b { font-size: 16px; font-weight: 600; color: #14224a; } .ng-p .ng-ps b small, .ng-p .ng-ps > small { font-size: 12px; font-weight: 400; color: #8a93ab; }
+.ng-p .ng-palso { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: #a35a00; }
+.ng-p .ng-pmsg { width: 100%; box-sizing: border-box; font-size: 13.5px; line-height: 1.5; resize: vertical; min-height: 110px; }
+.ng-p .ng-pnote { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #6d7794; }
+
+/* SE response tags: soft status pills with dots (§6.18) */
+.ng3 .ng-st { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 9px; border-radius: 99px; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+.ng3 .ng-st i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.ng3 .ng-st.pos { background: #d6f1e1; color: #0b7a47; } .ng3 .ng-st.neg { background: #fddcd8; color: #c0322a; } .ng3 .ng-st.warn { background: #fdeccd; color: #a35a00; }
+.ng3 .ng-st.info { background: #e7f0fd; color: #1d4590; } .ng3 .ng-st.mute { background: #f1f3f7; color: #4a5470; }
+.ng3 .ng-sts { display: block; margin-top: 4px; font-size: 12px; color: #6d7794; }
+
+/* Send a Nudge form v2 (19 Nov user: "not user friendly") */
+.ng-sf { display: flex; flex-direction: column; gap: 22px; }
+.ng-sf section { display: flex; flex-direction: column; gap: 10px; }
+.ng-sf .ng-sfl { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: #14224a; }
+.ng-sf .ng-sfl span { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: #eef2fa; color: #1d4590; font: 600 12px Geist, Inter, sans-serif; }
+.ng-sf .ng-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.ng-sf .ng-chips.sub { padding-left: 30px; }
+.ng-sf .ng-chip { height: 32px; padding: 0 14px; border-radius: 99px; border: 1px solid #e1e3e8; background: #fff; font: 500 13px Inter, sans-serif; color: #33405e; cursor: pointer; }
+.ng-sf .ng-chip:hover { border-color: #c9d3ea; }
+.ng-sf .ng-chip.on { background: #14224a; border-color: #14224a; color: #fff; }
+.ng-sf .ng-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.ng-sf .ng-opt { all: unset; box-sizing: border-box; display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border: 1px solid #e8ebf1; border-radius: 8px; background: #fff; cursor: pointer; }
+.ng-sf .ng-opt:hover { border-color: #c9d3ea; }
+.ng-sf .ng-opt.on { border-color: #14224a; box-shadow: inset 0 0 0 1px #14224a; background: #f7f9fd; }
+.ng-sf .ng-oi { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: #eef3fd; color: #1d4590; flex: none; }
+.ng-sf .ng-opt > span:last-child { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ng-sf .ng-opt b { font-size: 13.5px; font-weight: 500; color: #14224a; } .ng-sf .ng-opt small { font-size: 12px; color: #6d7794; line-height: 1.35; }
+.ng-sf .ng-pvh { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: #6d7794; }
+.ng-sf .ng-pvh em { font-style: normal; font-size: 12px; color: #a35a00; }
+.ng-sf .ng-pvs { height: 30px; border: 1px solid #e1e3e8; border-radius: 8px; padding: 0 8px; font: 500 13px Inter, sans-serif; color: #14224a; background: #fff; }
+.ng-sf .ng-pvt { width: 100%; box-sizing: border-box; font-size: 13.5px; line-height: 1.5; resize: vertical; }
+.ng-sf .ng-hint { margin: 0; display: flex; align-items: center; gap: 6px; font-size: 12px; color: #6d7794; }
+.ng-sf .ng-hint svg { color: #6d4fe0; }
+.ng-sf .ng-sum { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-radius: 8px; background: #f7f8fb; font-size: 13.5px; color: #33405e; }
+.ng-sf .ng-sum b { color: #14224a; font-weight: 600; } .ng-sf .ng-skp { color: #6d7794; font-size: 12.5px; }
+.ng-sf .ng-sum .cc-va { background: none; border: 0; cursor: pointer; flex: none; }
+.ng-sf .ng-who-l { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 16px; max-height: 180px; overflow: auto; padding: 4px 2px; margin-top: -10px; }
+.ng-sf .ng-who-l label { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #14224a; min-width: 0; }
+.ng-sf .ng-who-l label span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ng-sf .ng-who-l label.x { color: #8a93ab; } .ng-sf .ng-who-l small { font-size: 11.5px; color: #a35a00; white-space: nowrap; }
+.ng-sf .ng-exp { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 8px; } .ng-sf .ng-exp > span:first-child { font-size: 13px; color: #6d7794; margin-right: 4px; }
+.ng-sf .ng-crit { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; font-size: 12.5px; color: #b42318; }
+@media (max-width: 900px) { .ng-sf .ng-opts { grid-template-columns: minmax(0, 1fr); } .ng-sf .ng-who-l { grid-template-columns: minmax(0, 1fr); } }
+
+/* VP card header: topic first, priority on the right (19 Nov user) */
+.ng3 .ng-vch h3 { margin: 0; flex: 1; min-width: 0; font-size: 16px; font-weight: 500; line-height: 20px; letter-spacing: -.012em; color: #14224a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ng3 .ng-vtime { width: auto; margin-top: -6px; font-size: 12px; }
+.ng3 .ng-vtx { font-size: 13.5px; font-weight: 400; color: #33405e; }
+
+/* Needs your nudge: 4 cards, rest behind SHOW ALL (19 Nov user) */
+.ng3 .ng-allg { background: none; border: 0; padding: 0; cursor: pointer; margin-left: 16px; }
+.ng3 .ng-moreg { margin: 12px 0 0; font-size: 12.5px; color: #6d7794; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ===== 20 Nov 2026 user review (Nudges) ===== */
+.ng3 { gap: 32px; }
+.ng3 > .tabs { margin-bottom: -8px; }
+/* priority / status tags: text centred in the tag */
+.ng3 .ng-pri, .ng-f .ng-pri, .ng-form .ng-pri, .modal .ng-pri { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; height: 22px; line-height: 1; padding: 0 8px; vertical-align: middle; }
+.ng3 .ng-st { line-height: 1; box-sizing: border-box; vertical-align: middle; }
+/* outcome bar: numbers only in the legend */
+.ng3 .ng-ob button { font-size: 0; }
+/* nudge log: more room between columns */
+.ng3 .ng-log table.t > thead > tr > th, .ng3 .ng-log table.t > tbody > tr > td { padding-left: 16px !important; padding-right: 16px !important; }
+/* follow-ups: status tag beside the title */
+.ng3 .ng-ftt { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.ng3 .ng-ftt b { min-width: 0; }
+.ng3 .ng-ftt .ng-st, .ng3 .ng-ftt .ng-pri { flex: none; }
+.ng3 .ng-ft small { margin-top: 3px; }
+/* Send a Nudge */
+.ng-form .ng-sa2 { margin-left: auto; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #163a7f; background: none !important; border: 0 !important; padding: 0; box-shadow: none !important; cursor: pointer; }
+.ng-form .ng-sel label.ex { opacity: .55; cursor: default; position: static; }
+.ng-form .ng-sel label > span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ng-form .ng-sel label small { flex: none; }
+.ng-form .ng-sel { overflow-x: hidden; }
+.ng-parm { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px; font-size: 12.5px; color: #33405e; }
+.ng-parm .muted { color: #8a93ab; font-size: 12px; }
+.ng-hint { font-size: 12px; color: #6d7794; }
+.ng-seg { display: inline-flex; padding: 3px; border: 1px solid #e6e9ef; border-radius: 10px; background: #fff; }
+.ng-seg button { height: 26px; padding: 0 10px; border: 0; border-radius: 7px; background: none; font: inherit; font-size: 12px; font-weight: 500; color: #4b5263; cursor: pointer; white-space: nowrap; }
+.ng-seg button.on { background: #14224a; color: #fff; }
+/* Rules & Parameters */
+.ng-rules { display: flex; flex-direction: column; gap: 24px; }
+.ng-rint { margin: 0; font-size: 13.5px; line-height: 1.55; color: #33405e; max-width: 900px; }
+.ng-rint b { color: #14224a; font-weight: 600; }
+.ng-rgp { padding: 20px; }
+.ng-rgp h3 { margin: 0 0 12px; font-size: 16px; font-weight: 500; color: #14224a; letter-spacing: -.012em; }
+.ng-rr { display: grid; grid-template-columns: minmax(200px, 1.3fr) minmax(220px, 1.4fr) 250px 150px 90px 48px; gap: 16px; align-items: center; padding: 12px 0; border-top: 1px solid #f0f2f6; }
+.ng-rr.ng-rhd { padding: 8px 0; border-top: 0; font-size: 11.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #6d7794; }
+.ng-rr.off > :not(.ng-sw) { opacity: .45; }
+.ng-rn { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.ng-rn b { font-size: 13.5px; font-weight: 500; color: #14224a; }
+.ng-rn small { font-size: 12px; color: #6d7794; line-height: 1.4; }
+.ng-rt { font-size: 13px; color: #33405e; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.ng-rt b { font-family: Geist, Inter, sans-serif; font-weight: 600; color: #14224a; }
+.ng-rv { width: 76px; height: 30px; padding: 0 8px; border: 1px solid #e3e7ef; border-radius: 8px; font: 500 13px Geist, Inter, sans-serif; color: #14224a; background: #fff; }
+.ng-rv[data-t] { width: 70px; }
+.ng-rh, .ng-rlk2 { font-size: 12.5px; color: #4a5470; }
+.ng-rlk2 { font-weight: 500; color: #b42318; }
+.ng-sw { position: relative; display: inline-flex; width: 36px; height: 20px; cursor: pointer; }
+.ng-sw input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.ng-sw i { width: 36px; height: 20px; border-radius: 10px; background: #d5dbe6; transition: background .15s; position: relative; }
+.ng-sw i::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .15s; }
+.ng-sw input:checked + i { background: #163a7f; }
+.ng-sw input:checked + i::after { transform: translateX(16px); }
+.ng-sw input:disabled + i { opacity: .5; cursor: not-allowed; }
+.ng-rempty { display: flex; align-items: center; gap: 16px; padding: 14px 16px; border: 1px dashed #dfe3ea; border-radius: 8px; font-size: 13px; color: #6d7794; }
+.ng-rempty span { flex: 1; }
+.ng-add3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 1280px) { .ng-rr { grid-template-columns: minmax(180px, 1fr) minmax(200px, 1.2fr) 240px 48px; } .ng-rr > .ng-rh, .ng-rr > :nth-child(5) { display: none; } }
+/* info-only nudges: hatched "rest" segment (design-system §1.4) */
+.ng3 .ng-ob > button.o-info, .ng3 .ng-ol i.o-info { background: repeating-linear-gradient(45deg, #eef1f6 0 4px, #d4dbe7 4px 5px); }
+/* 20 Nov user: hovering a bar segment shows what it is (dark tooltip, design-system §6.22) */
+.ng3 .ng-ob { overflow: visible; }
+.ng3 .ng-ob > button { position: relative; overflow: visible; }
+.ng3 .ng-ob > button:first-child { border-radius: 6px 0 0 6px; } .ng3 .ng-ob > button:last-child { border-radius: 0 6px 6px 0; } .ng3 .ng-ob > button:only-child { border-radius: 6px; }
+.ng3 .ng-ob > button[data-tip]::after { content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); padding: 6px 10px; border-radius: 6px; background: #0f1d3a; color: #fff; font: 500 11.5px/1.3 Inter, sans-serif; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .15s; z-index: 5; }
+.ng3 .ng-ob > button[data-tip]::before { content: ''; position: absolute; left: 50%; bottom: calc(100% + 3px); transform: translateX(-50%); border: 5px solid transparent; border-top-color: #0f1d3a; pointer-events: none; opacity: 0; transition: opacity .15s; z-index: 5; }
+.ng3 .ng-ob > button[data-tip]:hover::after, .ng3 .ng-ob > button[data-tip]:hover::before, .ng3 .ng-ob > button[data-tip]:focus-visible::after, .ng3 .ng-ob > button[data-tip]:focus-visible::before { opacity: 1; }
+.ng-rgw { display: flex; flex-direction: column; gap: 12px; }
+.ng-rgh { margin: 0; font-size: 16px; font-weight: 500; color: #14224a; letter-spacing: -.012em; }
+/* 20 Nov user: Parameters as one table per group — same columns, one row height, one text size */
+.ng-rtop { display: flex; align-items: center; gap: 16px; }
+.ng-rtop p { flex: 1; margin: 0; font-size: 13px; line-height: 1.5; color: #4a5470; }
+.ng-rtop p b { color: #14224a; font-weight: 600; }
+.ng-rgp { padding: 0 !important; overflow: hidden; }
+.ng-rtw { overflow-x: auto; }
+.app.app #main table.ng-rtb { width: 100%; table-layout: fixed; border: 0 !important; border-radius: 0 !important; }
+.app.app #main table.ng-rtb > thead th { padding: 10px 16px !important; }
+.app.app #main table.ng-rtb > tbody > tr > td { padding: 12px 16px !important; height: 64px; box-sizing: border-box; vertical-align: middle; }
+.ng-rtb tr.off td > * { opacity: .45; } .ng-rtb tr.off td:last-child > * { opacity: 1; }
+.ng-pn { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ng-pn b { font-size: 13.5px; font-weight: 500; color: #14224a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ng-pn small { font-size: 12px; color: #8a93a8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ng-tg { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 13px; color: #4a5470; }
+.ng-tw { flex: none; white-space: nowrap; }
+.ng-tu { min-width: 0; font-size: 12.5px; color: #6b7385; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ng-tv { font: 600 13px Geist, Inter, sans-serif; color: #14224a; }
+.ng-rtb .ng-rv { flex: none; width: 64px; height: 32px; padding: 0 8px; border: 1px solid #e3e7ef; border-radius: 8px; font: 500 13px Geist, Inter, sans-serif; color: #14224a; text-align: left; }
+.ng-rtb .cdd { width: 100% !important; }
+.ng-ho2 { font-size: 13px; color: #4a5470; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ng-esc2 { font-size: 12.5px; font-weight: 500; color: #b42318; white-space: nowrap; }
+/* 20 Nov user: forms hold at most two fields per row */
+.ng-add2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 560px) { .ng-add2 { grid-template-columns: minmax(0, 1fr); } }
+/* 20 Nov user: bar hover follows the light hover card (white, hairline, soft lift) instead of a dark strip */
+.ng3 .ng-ob > button::after, .ng3 .ng-ob > button::before { content: none !important; }
+.ng3 .ng-ob > button .ng-tt { position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translate(-50%, 4px); display: flex; flex-direction: column; gap: 3px; min-width: 200px; padding: 10px 12px; border: 1px solid #e8ebf1; border-radius: 8px; background: #fff; box-shadow: 0 8px 24px -10px rgba(16, 24, 40, .22); text-align: left; white-space: nowrap; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .15s, transform .15s; z-index: 6; }
+.ng3 .ng-ob > button:hover .ng-tt, .ng3 .ng-ob > button:focus-visible .ng-tt { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.ng3 .ng-ob > button .ng-tt b { font: 600 13px Inter, sans-serif; color: #14224a; }
+.ng3 .ng-ob > button .ng-tt span { font: 500 12px Inter, sans-serif; color: #33405e; }
+.ng3 .ng-ob > button .ng-tt small { font: 400 12px Inter, sans-serif; color: #6b7385; }
+.ng3 .ng-ob > button:hover { filter: none; box-shadow: inset 0 0 0 2px rgba(20, 34, 74, .18); }
+/* 20 Nov user: Parameters table — trigger and threshold apart, values shown as set, sticky edit icon, more room under group titles */
+.ng-rgw { gap: 16px !important; }
+.app.app #main table.ng-rtb { min-width: 1040px; }
+.ng-tc { font-size: 13px; color: #33405e; }
+.ng-th b { font: 600 13.5px Geist, Inter, sans-serif; color: #14224a; }
+.ng-th span { font-size: 12.5px; color: #6b7385; }
+.ng-th em { display: block; margin-top: 2px; font-style: normal; font-size: 11.5px; color: #1d4590; }
+.ng-md { font-size: 13px; color: #33405e; }
+.ng-ost { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 9px; border-radius: 99px; background: #f1f3f7; color: #4a5470; font-size: 11.5px; font-weight: 600; }
+.ng-ost::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.ng-ost.on { background: #e3f4ea; color: #0b7a47; }
+.app.app #main table.ng-rtb .ng-edc { position: sticky; right: 0; z-index: 1; background: #fff; text-align: center !important; padding-left: 8px !important; padding-right: 12px !important; box-shadow: -8px 0 12px -10px rgba(16, 24, 40, .18); }
+.app.app #main table.ng-rtb thead .ng-edc { background: #f7f8fb !important; }
+.ng-ed { display: inline-grid; place-items: center; width: 32px; height: 32px; border: 1px solid #e3e7ef; border-radius: 8px; background: #fff; color: #14224a; cursor: pointer; }
+.ng-ed:hover { background: #f4f7fe; border-color: #c9d6f2; color: #163a7f; }
+/* the hover card takes no space until shown, and the edge segments open inwards (it was pushing the page sideways) */
+.ng3 .ng-ob > button .ng-tt { display: none; }
+.ng3 .ng-ob > button:hover .ng-tt, .ng3 .ng-ob > button:focus-visible .ng-tt { display: flex; }
+.ng3 .ng-ob > button:first-child .ng-tt { left: 0; transform: none; }
+.ng3 .ng-ob > button:last-child .ng-tt { left: auto; right: 0; transform: none; }
+
+/* 23 Nov user: the Edit CTA stays pinned on the right while the table scrolls sideways (overflow:hidden on the table was trapping the sticky cell) */
+.app.app #main table.ng-rtb { overflow: visible !important; }
+.app.app #main table.ng-rtb tbody tr:hover td.ng-edc { background: inherit; }

@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard health check</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Geist:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#14224a;--ink2:#4a5470;--mute:#687083;--line:#e3e7ef;--line2:#eef1f6;--navy:#163a7f;
+--g:#0b7a47;--gbg:#f6fdf9;--gbd:#bfe5cf;--a:#a35a00;--abg:#fffaf2;--abd:#f5dcb0;--r:#b42318;--rbg:#fffbfa;--rbd:#fecdca;--n:#4a5470;--nbg:#fafbfc;--nbd:#e3e7ef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:40px 24px 80px}
+h1{font-size:30px;font-weight:600;letter-spacing:-.02em;margin:0 0 6px}h2{font-size:20px;font-weight:600;margin:44px 0 6px}h3{font-size:16px;font-weight:600;margin:24px 0 8px}
+.sub{color:var(--mute);margin:0 0 18px;max-width:780px}
+.num{font-family:Geist,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}
+.tile .l{font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.tile .v{font:600 26px/1.2 Geist,Inter,sans-serif;margin:6px 0 2px}.tile .v em{font:500 15px Geist;color:#8a93a8;font-style:normal}
+.tile .m{font-size:12.5px;color:var(--mute)}
+.verdict{display:flex;gap:16px;align-items:flex-start}.verdict .big{font:600 40px/1 Geist,Inter;color:var(--a)}
+.pill{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:6px;border:1px solid;font-size:12px;font-weight:500;white-space:nowrap}
+.pill:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.75}
+.ok{color:var(--g);background:var(--gbg);border-color:var(--gbd)}.part{color:var(--a);background:var(--abg);border-color:var(--abd)}.miss{color:var(--r);background:var(--rbg);border-color:var(--rbd)}.na{color:var(--n);background:var(--nbg);border-color:var(--nbd)}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:13.5px}
+th{background:#f6f7fa;text-align:left;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:10px 12px;border-bottom:1px solid var(--line2);vertical-align:top}tr:last-child td{border-bottom:0}
+td.id{font-family:Geist,Inter;color:var(--mute);white-space:nowrap;width:70px}td.st{width:110px}
+.bar{height:8px;border-radius:4px;background:#edf1f7;display:flex;overflow:hidden;gap:2px;margin:10px 0 8px}.bar i{display:block;height:100%}
+.key{display:flex;gap:16px;flex-wrap:nowrap;font-size:12.5px;color:var(--ink2)}.key span{display:inline-flex;gap:6px;align-items:center}.key b{width:8px;height:8px;border-radius:50%;display:inline-block}
+ol,ul{padding-left:20px;margin:6px 0}li{margin:4px 0}
+.note{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px;color:var(--ink2)}
+.p0{color:var(--r);font-weight:600}.p1{color:var(--a);font-weight:600}.p2{color:var(--n);font-weight:600}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}.toc a{font-size:13px;color:var(--navy);text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:6px;padding:4px 10px}
+@media (max-width:820px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.verdict{flex-direction:column}.key{flex-wrap:wrap}}
+</style></head><body><div class="wrap">
+
+<h1>Dashboard health check</h1>
+<p class="sub">Partnr Sales Manager (CM) dashboard, 1 Dec 2026. I clicked every button on every page, tab, pop-up, drawer and detail page in the local build. Then I checked the 97 CM features in the client's feature list (v1.0, 15 Nov), the client answers (12 Nov call, Q&amp;A PDF) and every earlier review against what is on screen. Nothing was changed during this check.</p>
+<div class="toc"><a href="#verdict">Verdict</a><a href="#ctas">Buttons &amp; pop-ups</a><a href="#features">97 features</a><a href="#day">The CM's day</a><a href="#modules">Module by module</a><a href="#dev">Ready to build?</a><a href="#ds">Design system: first 2 modules</a><a href="#todo">To-do list</a></div>
+
+<h2 id="verdict">Verdict</h2>
+<div class="card verdict"><div class="big">Good, not finished</div><div>
+<p style="margin:0 0 6px"><b>Clicking works everywhere:</b> no dead button anywhere. <b>The CM's core day is covered:</b> attention queues, team, beats, nudges, targets, incentives and orders.</p>
+<p style="margin:0">It isn't ready to hand to engineering yet:
+<ul>
+<li>11 features from the list aren't on screen. Two of them are client-confirmed: the beat-plan "what changed" log, and escalating up to the National Head.</li>
+<li>14 are only partly there.</li>
+<li>There's no loading or error state design.</li>
+<li>About 160 pop-ups and several old modules are still in the code.</li>
+<li>No KPI dictionary is written for developers.</li>
+<li>The new design system has reached almost none of the 15 modules.</li>
+</ul></p></div></div>
+
+<div class="grid" style="margin-top:12px">
+<div class="card tile"><div class="l">Buttons tested</div><div class="v num">1,310 <em>+ 47 pop-ups</em></div><div class="m">0 dead · 0 errors · 0 missing handlers</div></div>
+<div class="card tile"><div class="l">Features covered</div><div class="v num">69 <em>/ 97</em></div><div class="m">14 partial · 11 missing · 3 dropped</div></div>
+<div class="card tile"><div class="l">Pages and tabs</div><div class="v num">73</div><div class="m">66 pages and tabs, plus 7 detail pages</div></div>
+<div class="card tile"><div class="l">Design system rollout</div><div class="v num">1 <em>/ 15</em></div><div class="m">Only Incentives partly moved</div></div>
+</div>
+<div class="card" style="margin-top:12px"><b>Feature coverage</b>
+<div class="bar"><i style="width:71%;background:linear-gradient(90deg,#a3dcc0,#5cb88e)"></i><i style="width:14.5%;background:linear-gradient(90deg,#f9cfa6,#efa266)"></i><i style="width:11.3%;background:#e3827a"></i><i style="width:3.2%;background:#c9d0dc"></i></div>
+<div class="key"><span><b style="background:#3fa274"></b>Covered 69</span><span><b style="background:#e08a3c"></b>Partial 14</span><span><b style="background:#d4483b"></b>Missing 11</span><span><b style="background:#9aa3b8"></b>Dropped by client 3</span></div></div>
+
+<h2 id="ctas">1 · Buttons, pop-ups and empty places</h2>
+<p class="sub">An automated pass in the real browser:
+<ul>
+<li>It opened all 66 page and tab states reached from the sidebar, and 7 detail pages (an SE, a customer, Request a campaign).</li>
+<li>It clicked every button and link (up to 3 per action type per page).</li>
+<li>It opened every pop-up and drawer and clicked everything inside.</li>
+<li>A click passed if anything happened: a pop-up, a drawer, navigation, a toast or a change on the page.</li>
+</ul></p>
+<table><tr><th>Check</th><th>Result</th><th class="st">Status</th></tr>
+<tr><td>Buttons with no action wired</td><td>0. The pass flagged 17, all of them false alarms: map zoom and the city list on the map (they have their own listener), donut segments (links), and a disabled pager arrow.</td><td><span class="pill ok">Clean</span></td></tr>
+<tr><td>Buttons that do nothing when clicked</td><td>0 real cases. Only "All" on Communications, which is already selected.</td><td><span class="pill ok">Clean</span></td></tr>
+<tr><td>Actions that throw an error / missing handlers</td><td>0 / 0. The smoke test also passes (140 routes, 4,770 actions).</td><td><span class="pill ok">Clean</span></td></tr>
+<tr><td>Pop-ups and drawers</td><td>47 opened from pages; every button inside works. Pop-ups opened from inside other pop-ups (second level) were not crawled.</td><td><span class="pill ok">Clean</span></td></tr>
+<tr><td>Wrong IDs and unknown pages</td><td>"SE not found", "Customer not found" and "Page not found" states exist. The Page not found screen still shows the period and city filters.</td><td><span class="pill part">Minor</span></td></tr>
+<tr><td>Empty sections</td><td>The 1 Dec pop-up review items are fixed in v752: Sunday plan, Nudge 0 SEs, Audit history, internal notes. Incentives' Earnings composition still has a large empty area (I4).</td><td><span class="pill part">1 left</span></td></tr>
+<tr><td>What "works" means in this prototype</td><td>Approve, send, propose and similar actions show a toast and update the screen. Nothing is saved after a reload. That's expected for a prototype, but each one needs a real API and a defined success or failure state (see section 5).</td><td><span class="pill na">Note</span></td></tr>
+</table>
+
+<h2 id="features">2 · The 97 CM features, one by one</h2>
+<p class="sub">Source: "Partnr – Features, User Stories &amp; Estimation v1.0" (CM Web Dashboard, 97 features). Where the 12 Nov client call changed a feature, the client's answer wins. "Missing" means I couldn't find it on any page, tab, detail page or pop-up.</p>
+<h3>Missing (11)</h3>
+<table><tr><th class="id">ID</th><th>Feature</th><th>What I found</th><th class="st">Status</th></tr>
+<tr><td class="id">CM-24</td><td>Automatic plan-change log</td><td>Client-confirmed: the AI re-plans by itself and "the CM only sees what changed". Beat Plans has no "what changed today / since yesterday" list (moved, added or dropped visits, and why).</td><td><span class="pill miss">Missing</span></td></tr>
+<tr><td class="id">CM-58</td><td>Escalations (up the chain)</td><td>SEs escalate to the CM ("Escalated to you" in Nudges). The CM has no "escalate to National Head" action and no list of what they escalated, though approvals and escalations go ASM → National Head → VP.</td><td><span class="pill miss">Missing</span></td></tr>
+<tr><td class="id">CM-60</td><td>GMV month-end projection</td><td>No month-end projection on Overview, Sales Analytics or Targets. Targets only shows "Ways to close the gap by 30 Nov".</td><td><span class="pill miss">Missing</span></td></tr>
+<tr><td class="id">CM-06</td><td>Queue: location fixes</td><td>No queue for SEs asking to fix a shop's location or their check-in location.</td><td><span class="pill miss">Missing</span></td></tr>
+<tr><td class="id">CM-09</td><td>Queue: shop (customer) requests</td><td>No queue for requests raised by shops through the SE.</td><td><span class="pill miss">Missing</span></td></tr>
+<tr><td class="id">CM-76</td><td>Fair-workday compliance and gate</td><td>Only mentioned in Nudges rules. Not shown per SE, and not as a gate condition on Incentives.</td><td><span class="pill miss">Missing</span></td></tr>
+<tr><td class="id">CM-83</td><td>Weekly target cut on SE leave</td><td>Not built (also flagged 1 Dec).</td><td><span class="pill miss">Missing</span></td></tr>
+<tr><td class="id">CM-93</td><td>Compare side by side (A vs B)</td><td>Sales Analytics compares with the previous period only. You can't pick two cities, stores or SEs and compare them.</td><td><span class="pill miss">Missing</span></td></tr>
+<tr><td class="id">CM-97</td><td>Report incorrect data</td><td>No "report incorrect data" on the customer page.</td><td><span class="pill miss">Missing</span></td></tr>
+<tr><td class="id">CM-86</td><td>Call-assist usage on call review</td><td>The call review doesn't show whether the SE used the pre-call brief.</td><td><span class="pill miss">Missing</span></td></tr>
+<tr><td class="id">CM-73 · 81</td><td>Call-summary fallback · Gross margin (tracked only)</td><td>No "AI summary not available, rule-based notes shown" state. Gross margin appears nowhere in Analytics.</td><td><span class="pill miss">Missing</span></td></tr>
+</table>
+
+<h3>Partly there (14)</h3>
+<table><tr><th class="id">ID</th><th>Feature</th><th>What's missing</th><th class="st">Status</th></tr>
+<tr><td class="id">CM-01</td><td>Morning stand-up (8:30–9:00)</td><td>Overview's "Today" works as the day view, but there's no stand-up agenda (the 3 to 5 things to raise with the team today, and who to call out).</td><td><span class="pill part">Partial</span></td></tr>
+<tr><td class="id">CM-23</td><td>Focus day setup</td><td>It exists in Products and Campaign detail, but not on Beat Plans, where the client expects it (set a day ahead or that morning, never mid-day). The cut-off rule isn't shown.</td><td><span class="pill part">Partial</span></td></tr>
+<tr><td class="id">CM-68</td><td>Team customer lifecycle book</td><td>Still missing from 25 Nov: the MTD GMV, orders and 30-day visits columns, the key-customer tag (10+ orders a month) and the "slipping" flag (no order in 15 days).</td><td><span class="pill part">Partial</span></td></tr>
+<tr><td class="id">CM-38</td><td>SE customer book</td><td>Organic (unmapped) customers should be view-only with a masked call. The customer page shows full phone numbers.</td><td><span class="pill part">Partial</span></td></tr>
+<tr><td class="id">CM-74</td><td>Retail GMV (≤ ₹50k per order)</td><td>It's on Products, Campaigns and Communications, but not on Overview or Targets, though it's one of the client's primary checks.</td><td><span class="pill part">Partial</span></td></tr>
+<tr><td class="id">CM-62</td><td>WhatsApp template library</td><td>Each rule shows its message, but there's no library to browse (the 24 Nov decision kept it under Rules).</td><td><span class="pill part">Partial</span></td></tr>
+<tr><td class="id">CM-29</td><td>SE journey and location</td><td>Check-in and attendance are shown. The day's GPS path against the planned route is only in Live tracking, which no menu reaches.</td><td><span class="pill part">Partial</span></td></tr>
+<tr><td class="id">CM-75</td><td>Review SE share of the dark-store target</td><td>Allocation shows gaps, but not last month, growth % or share of target against share of potential (30 Nov #13).</td><td><span class="pill part">Partial</span></td></tr>
+<tr><td class="id">CM-84</td><td>Call SOP compliance</td><td>Visits have the AI checklist. Calls don't have an SOP checklist.</td><td><span class="pill part">Partial</span></td></tr>
+<tr><td class="id">CM-87</td><td>SE profile, persona and health</td><td>Health score is there; persona isn't.</td><td><span class="pill part">Partial</span></td></tr>
+<tr><td class="id">CM-90</td><td>Orders likely missed (₹)</td><td>Shown only on one SE's Today tab. There's no team-level list with ₹ at stake.</td><td><span class="pill part">Partial</span></td></tr>
+<tr><td class="id">CM-94</td><td>What changed and why</td><td>Analytics shows customer movement against the previous 7 days, but no "why" (drivers) for GMV changes.</td><td><span class="pill part">Partial</span></td></tr>
+<tr><td class="id">CM-85</td><td>Battery warranty claims</td><td>Removed from Needs your attention on your instruction (24 Nov). Warranty orders show in Orders only. Decide: drop or keep.</td><td><span class="pill part">Decide</span></td></tr>
+<tr><td class="id">CM-39</td><td>Reassign a deactivated SE's customers</td><td>Works in Open pool ("To reassign"). Still to check: the 48-hour escalation to VP and the override reason. Also confirm only deactivated SEs' customers can be reassigned (client rule).</td><td><span class="pill part">Check</span></td></tr>
+</table>
+
+<h3>Dropped or later by client decision (3)</h3>
+<table><tr><th class="id">ID</th><th>Feature</th><th>Why</th><th class="st">Status</th></tr>
+<tr><td class="id">CM-22</td><td>Manager overlay on beat plans</td><td>12 Nov: no manual visit inserts or manual plans.</td><td><span class="pill na">Dropped</span></td></tr>
+<tr><td class="id">CM-25</td><td>Leave impact and reassignment</td><td>12 Nov: leave is approved in Darwinbox and there's no one-day cover. The dashboard only shows who is on leave (it does).</td><td><span class="pill na">Dropped</span></td></tr>
+<tr><td class="id">CM-78</td><td>AI incentive-amount recommender</td><td>Marked "Later" by the client.</td><td><span class="pill na">Later</span></td></tr>
+</table>
+
+<h3>Covered (69)</h3>
+<div class="note">CM-02 Evening/yesterday (Overview Yesterday) · 03 People queue · 04 Orders queue · 05 Can't-check-in requests · 07 Leave (view only) · 08 Field issues · 10 Approvals + delegate · 11 Alerts inbox · 12 Alert detail · 13 Compose + sent log + broadcast · 14 Suggested nudges · 15 Nudge log · 16 Contact log · 17 Leadership asks · 18 Beat today · 19 Adherence · 20/65 Dark-store coverage · 21/64 Beat calendar · 26 Team list + leaderboard · 27 SE overview · 28 SE today · 30 Visits · 31 Visit AI summary · 32 Visit quality checklist · 33 Calls · 34 Orders · 35 SE nudges &amp; messages · 36 Attendance · 37 Follow-ups · 40 Coaching list · 41 Team calls · 42 Call detail + AI · 43 Before you call · 44 Targets pacing · 45 Target change request · 46 Incentive progress · 47/48/77 Propose a drive · 49 Budget · 50 Payouts · 51–57 Orders (overview, attention, cancellations, assisted vs self, returns &amp; complaints, lost demand, order detail) · 59/96 Campaigns + SE execution gap · 61 Queue grouping (Approve / Verify / Call SEs) · 63 Route map · 66 Dark-store and city drill · 67 Brand and category · 69 Drive-by (Suspicious visits) · 70 Team table · 71 Recommended vs pitched vs ordered · 72 Next-steps tracker · 79 Order credit · 80 Payout disputes · 82 Visit-to-order · 88 Health by parameter · 89 Customer opportunities · 91 Complaints · 92 Biggest drops and gains · 95 Product detail.</div>
+
+<h2 id="day">3 · The CM's day, use case by use case</h2>
+<p class="sub">Written as the CM's questions, in the order of the day (stand-up 8:30, check-ins 9:30–10:30). One row per use case.</p>
+<table><tr><th>When</th><th>The CM needs to…</th><th>Where</th><th class="st">Status</th></tr>
+<tr><td>8:30</td><td>Run stand-up: yesterday's result, today's priorities, who to call out</td><td>Overview (Yesterday / Today). No stand-up agenda.</td><td><span class="pill part">Partial</span></td></tr>
+<tr><td>8:30</td><td>See what the AI changed in today's beat plans</td><td>Not shown (CM-24)</td><td><span class="pill miss">Missing</span></td></tr>
+<tr><td>Day before / 8:30</td><td>Set a focus day for chosen stores or SE cohorts</td><td>Products, Campaign detail. Not on Beat Plans.</td><td><span class="pill part">Partial</span></td></tr>
+<tr><td>9:30–10:30</td><td>Watch check-ins: late, not checked in, on leave, can't check in</td><td>Overview queue, My Team › Attendance</td><td><span class="pill ok">Covered</span></td></tr>
+<tr><td>All day</td><td>Act on exceptions: approve, verify, call, nudge</td><td>Overview Needs your attention, Nudges</td><td><span class="pill ok">Covered</span></td></tr>
+<tr><td>All day</td><td>Pass a problem up to the National Head (absent 3–4 days, far behind mid-month, repeated cancellations)</td><td>No escalate action, no escalation history</td><td><span class="pill miss">Missing</span></td></tr>
+<tr><td>Midday</td><td>Check field execution: visits, quality, suspicious visits</td><td>Beat Plans › Execution, Visits &amp; Calls</td><td><span class="pill ok">Covered</span></td></tr>
+<tr><td>Midday</td><td>Coach one SE: their day, calls, customers, health</td><td>SE detail (4 tabs), Before you call</td><td><span class="pill ok">Covered</span></td></tr>
+<tr><td>Evening</td><td>Review the day: orders, cancellations, complaints</td><td>Orders &amp; Service, Overview Yesterday next morning</td><td><span class="pill ok">Covered</span></td></tr>
+<tr><td>Weekly</td><td>Pace on the 4 accountable KPIs (new customers, Partnr GMV, unique ordering customers, retail GMV)</td><td>Targets has 3 of the 4 on Overview; retail GMV isn't there</td><td><span class="pill part">Partial</span></td></tr>
+<tr><td>Weekly</td><td>Weekly gates, payouts, disputes</td><td>Incentives &amp; Payouts</td><td><span class="pill ok">Covered</span></td></tr>
+<tr><td>Weekly</td><td>Weekly MIS to share upward</td><td>Reports &amp; MIS</td><td><span class="pill ok">Covered</span></td></tr>
+<tr><td>Mid-month</td><td>Will we hit the month? (projection)</td><td>No month-end projection (CM-60)</td><td><span class="pill miss">Missing</span></td></tr>
+<tr><td>Monthly</td><td>Request a local campaign or drive (design → SEP/VP approves)</td><td>Request a campaign, Propose a drive</td><td><span class="pill ok">Covered</span></td></tr>
+<tr><td>Monthly</td><td>Review the target split across SEs and ask for changes</td><td>Targets › Allocation, Request change (split review partial)</td><td><span class="pill part">Partial</span></td></tr>
+<tr><td>When an SE leaves</td><td>Reassign the deactivated SE's customers</td><td>Customers › Open pool</td><td><span class="pill ok">Covered</span></td></tr>
+<tr><td>Any time</td><td>Compare two cities, stores or SEs</td><td>Not available (CM-93)</td><td><span class="pill miss">Missing</span></td></tr>
+<tr><td>Any time</td><td>Report wrong data on a customer</td><td>Not available (CM-97)</td><td><span class="pill miss">Missing</span></td></tr>
+</table>
+
+<h2 id="modules">4 · Module by module: what's still open</h2>
+<table><tr><th>Module</th><th>Your last status</th><th>Still open (from my reviews and this check)</th></tr>
+<tr><td><b>Overview</b></td><td>Almost done</td><td>
+<ul>
+<li>No month-end projection.</li>
+<li>No retail GMV KPI.</li>
+<li>No stand-up agenda.</li>
+<li>Team health says "31 of 42 SEs", while Incentives and Targets say 48 SEs: check the headcount base.</li>
+<li>Design system items: see section 6.</li>
+</ul></td></tr>
+<tr><td><b>Nudges</b></td><td>Almost done</td><td>
+<ul>
+<li>No template library (CM-62).</li>
+<li>"Add a parameter" contradicts Settings, which says rules are set centrally (open since 24 Nov).</li>
+<li>Rules table sits inside a card.</li>
+</ul></td></tr>
+<tr><td><b>My Team</b></td><td>Nothing much left</td><td>
+<ul>
+<li>Persona missing (CM-87).</li>
+<li>The organic-customer phone isn't masked.</li>
+<li>Design system items: see section 6.</li>
+</ul></td></tr>
+<tr><td><b>Beat Plans &amp; Field</b></td><td>Complete</td><td>
+<ul>
+<li>No "what changed" log (client-confirmed).</li>
+<li>No focus-day entry point.</li>
+<li>Live tracking (SE journey) isn't reachable from any menu.</li>
+</ul></td></tr>
+<tr><td><b>Visits &amp; Calls</b></td><td>To check after publish</td><td>
+<ul>
+<li>No call SOP checklist.</li>
+<li>No call-assist usage.</li>
+<li>No fallback state when an AI summary is missing.</li>
+</ul></td></tr>
+<tr><td><b>Customers &amp; Opportunities</b></td><td>Done, with exceptions</td><td>
+<ul>
+<li>Lifecycle book: columns and flags from 25 Nov.</li>
+<li>No report-incorrect-data action.</li>
+<li>Your review of the KPIs and subtexts is still pending.</li>
+</ul></td></tr>
+<tr><td><b>Communications</b></td><td>Signed off</td><td>None found.</td></tr>
+<tr><td><b>Sales Analytics</b></td><td>To review</td><td>
+<ul>
+<li>No A vs B compare.</li>
+<li>No "why" behind changes.</li>
+<li>No gross margin.</li>
+<li>No month-end projection.</li>
+<li>No AI insight in the module (25 Nov).</li>
+</ul></td></tr>
+<tr><td><b>Reports &amp; MIS</b></td><td>To review</td><td>Rebuilt 1 Dec (weekly and monthly sections, preview pop-up). Not published yet.</td></tr>
+<tr><td><b>Products &amp; Brands</b></td><td>To review</td><td>Focus day lives here, but belongs with beat plans and campaigns. Old Products v1 route still in the code.</td></tr>
+<tr><td><b>Campaigns</b></td><td>—</td><td>Covered. Check that the focus-day cut-off (never mid-day) is enforced.</td></tr>
+<tr><td><b>Targets &amp; Allocation</b></td><td>To review</td><td>
+<ul>
+<li>No target cut on leave (CM-83).</li>
+<li>Split review is partial (CM-75).</li>
+<li>Retail GMV is missing.</li>
+<li>The "too early to project" subtext repeats on every card (T2).</li>
+<li>SE filters sit on city tables (T3).</li>
+<li>Chart colours (T4).</li>
+</ul></td></tr>
+<tr><td><b>Incentives &amp; Payouts</b></td><td>To review</td><td>
+<ul>
+<li>No fair-workday gate (CM-76).</li>
+<li>Earnings composition has an empty area (I4).</li>
+<li>Dense SE earning cards (I5).</li>
+<li>Week vs cycle numbers don't say which period they use (I6).</li>
+<li>Drive dates and maths not re-checked (I7).</li>
+</ul></td></tr>
+<tr><td><b>Orders &amp; Service</b></td><td>Minor changes</td><td>
+<ul>
+<li>No team-level "orders likely missed" list with ₹ at stake.</li>
+<li>Decide on warranty claims.</li>
+</ul></td></tr>
+<tr><td><b>Settings</b></td><td>Almost done</td><td>Coverage pop-up width.</td></tr>
+</table>
+
+<h2 id="dev">5 · Is it ready to be built? (beyond the screens)</h2>
+<p class="sub">Things a development team will ask for that the prototype doesn't answer yet.</p>
+<table><tr><th>Area</th><th>Gap</th><th class="st">Priority</th></tr>
+<tr><td>Loading and error states</td><td>No common pattern. Only a few modules have a skeleton or a retry. Needed for every card and table: loading, failed with retry, partial data, and stale data (Data freshness exists).</td><td class="p0">P0</td></tr>
+<tr><td>KPI dictionary</td><td>Each KPI needs a written definition, source, refresh rate and period rule: GMV, retail GMV, Partnr GMV, unique ordering customers, pace (50% by the 15th), health score, at-risk, on-pace. The KPI definitions drawer exists in the code, but no button opens it.</td><td class="p0">P0</td></tr>
+<tr><td>Action outcomes</td><td>Every approve, send, propose, request and reassign needs its API result defined: success, failure, pending approval, who is notified, and what the audit log stores.</td><td class="p0">P0</td></tr>
+<tr><td>Approval chain</td><td>Status of items sent upward (with National Head, with VP, approved, rejected with a reason) isn't shown consistently across Targets, Incentives, Campaigns and Settings. There's no escalate-up action.</td><td class="p0">P0</td></tr>
+<tr><td>Old code</td><td>Several old versions are still loaded:
+<ul>
+<li>Old Command Centre, Evening, Brief, Action Centre, Orders v1, Analytics v1/v3, Products v1 and Old Reports;</li>
+<li>about 160 pop-ups no button opens;</li>
+<li>5 routes defined twice (orders, order, nudges, incentives, interactions).</li>
+</ul>
+Delete them before handover so developers don't build the wrong screen. VP files stay.</td><td class="p1">P1</td></tr>
+<tr><td>Sign-in and access</td><td>No sign-in, session-expired or "no access to this city" screens for the CM. Scope by city or dark store is implied but never shown.</td><td class="p1">P1</td></tr>
+<tr><td>Integrations</td><td>Darwinbox (leave), WhatsApp (nudges), calling and recordings, HRMS (accounts), and orders and stock feeds. For each, say what the dashboard shows when the feed is late or down.</td><td class="p1">P1</td></tr>
+<tr><td>Notifications</td><td>Which CM alerts are push, email or in-app only, plus quiet hours (Settings has quiet hours). Not written down.</td><td class="p1">P1</td></tr>
+<tr><td>Screen sizes</td><td>Designed at 1440 px. CMs work from the office, but a minimum width (1280) and laptop behaviour should be stated.</td><td class="p2">P2</td></tr>
+<tr><td>Publishing</td><td>v770 (tinted priority pill) and v771 (tinted status pills, stat tiles) are waiting for the daily publish limit to reset.</td><td class="p2">P2</td></tr>
+</table>
+
+<h2 id="ds">6 · Design system: the first two modules (Overview, My Team)</h2>
+<p class="sub">You asked me to apply the design system to the first two modules. You also said to change nothing until you say so, so here is the exact list for both. Measured live against the Figma file.</p>
+<h3>Overview</h3>
+<table><tr><th>Element</th><th>Now</th><th>Change to (Figma)</th></tr>
+<tr><td>Team health split bar</td><td>12 px, square corners, no gaps</td><td>Split bar with key: 8 px, 4 px radius, 2 px gaps</td></tr>
+<tr><td>Customer base legend</td><td>Wraps to 2 lines</td><td>One line</td></tr>
+<tr><td>Field activity tiles (Visits, Calls, Orders, Conversion)</td><td>Own style</td><td>Stat tile: label + tinted icon chip, Geist value "/ total", one meta line</td></tr>
+<tr><td>Field activity gauge</td><td>Light and mid blue ticks mixed</td><td>Tick gauge from the system (done ticks one blue)</td></tr>
+<tr><td>Delta chips (c5-pill red/green)</td><td>Fully rounded, own tints</td><td>System pill tints, 6 px radius</td></tr>
+<tr><td>KPI subtexts</td><td>Start with numbers ("36% of target ↗ 2.6%")</td><td>One line, words first (your 1 Dec subtext rule)</td></tr>
+<tr><td>Header</td><td>Greeting and filters on two rows</td><td>One row</td></tr>
+<tr><td>Already right</td><td colspan="2">Cards (8 px, hairline, no shadow), section titles 18/500, progress bars 8 px/4 px with gradients, priority pills tinted, buttons 32 px</td></tr>
+</table>
+<h3>My Team</h3>
+<table><tr><th>Element</th><th>Now</th><th>Change to (Figma)</th></tr>
+<tr><td>Summary bars (17)</td><td>6 px, fully rounded</td><td>Progress bar 8 px, 4 px radius</td></tr>
+<tr><td>Attendance bars</td><td>10 px square split, and 6 px green bars</td><td>Split bar 8 px/4 px with key; progress bar 8 px</td></tr>
+<tr><td>Status pills (Compare, Leaderboard)</td><td>Tinted, but fully rounded</td><td>System pill, 6 px radius</td></tr>
+<tr><td>Priority pill in Compare (tmx-pri)</td><td>Own red, fully rounded</td><td>System priority pill</td></tr>
+<tr><td>Leaderboard and Coaching list</td><td>Table framed inside a card</td><td>Title + table as one container</td></tr>
+<tr><td>Leaderboard name cell</td><td>SE ID under the name</td><td>Name only (ID in the drawer)</td></tr>
+<tr><td>Territory performance filter</td><td>On the left of its row</td><td>Right end, like every other filter</td></tr>
+<tr><td>KPI subtexts ("45 working", "8 far behind")</td><td>Number first</td><td>Words first, one line</td></tr>
+<tr><td>"What the numbers say" AI</td><td>States the cause without the why</td><td>AI says why, briefly</td></tr>
+<tr><td>Already right</td><td colspan="2">Cards, section titles 18/500, KPI labels, SE detail page</td></tr>
+</table>
+<div class="note" style="margin-top:12px"><b>Before rolling out:</b> the automatic checker (tools/check.js) still uses old rules. It flags 36 px filters (C1) and tinted pills (D3) as errors, but both are now the system. I'll update it to the Figma values first, so it measures the right thing for every module.</div>
+
+<h2 id="todo">7 · Everything that needs doing, in order</h2>
+<ol>
+<li><span class="p0">P0</span> Beat Plans: "What changed" log for the AI's automatic re-plans (CM-24, client-confirmed).</li>
+<li><span class="p0">P0</span> Escalate to National Head action, plus an escalation list with status (CM-58).</li>
+<li><span class="p0">P0</span> Month-end projection on Overview and Targets (CM-60).</li>
+<li><span class="p0">P0</span> Retail GMV on Overview and Targets (CM-74, one of the client's 4 accountable KPIs).</li>
+<li><span class="p0">P0</span> Loading, error and stale-data states: one pattern, applied everywhere.</li>
+<li><span class="p0">P0</span> KPI dictionary, and a working "how is this calculated" on every KPI.</li>
+<li><span class="p0">P0</span> Approval status shown the same way in every module (with whom, decided, reason).</li>
+<li><span class="p1">P1</span> Focus day on Beat Plans, with the "never mid-day" cut-off (CM-23).</li>
+<li><span class="p1">P1</span> Customer book: MTD GMV, orders, 30-day visits, key-customer tag, slipping flag, masked organic phones (CM-68, CM-38).</li>
+<li><span class="p1">P1</span> Compare A vs B in Sales Analytics (CM-93), plus "why" drivers (CM-94) and gross margin (CM-81).</li>
+<li><span class="p1">P1</span> Location-fix and shop-request queues in Needs your attention (CM-06, CM-09).</li>
+<li><span class="p1">P1</span> Fair-workday gate on Incentives (CM-76), target cut on leave (CM-83), split review fields (CM-75).</li>
+<li><span class="p1">P1</span> Team "orders likely missed" list with ₹ at stake (CM-90).</li>
+<li><span class="p1">P1</span> Calls: SOP checklist (CM-84), call-assist usage (CM-86), and the state when an AI summary is missing (CM-73).</li>
+<li><span class="p1">P1</span> Report incorrect data on the customer page (CM-97); stand-up agenda on Overview (CM-01).</li>
+<li><span class="p1">P1</span> Delete the old modules and the ~160 pop-ups nothing opens; remove duplicate routes (VP files stay).</li>
+<li><span class="p1">P1</span> Design system rollout, module by module: Overview and My Team first (section 6), then the remaining 13.</li>
+<li><span class="p2">P2</span> Decisions only you can make:
+<ul>
+<li>warranty claims (CM-85);</li>
+<li>Add a parameter: is it central only?</li>
+<li>template library: keep under Rules, or build a library?</li>
+<li>persona (CM-87): build or drop?</li>
+</ul></li>
+<li><span class="p2">P2</span> Small items:
+<ul>
+<li>Earnings composition empty area;</li>
+<li>Targets T2–T4;</li>
+<li>Incentives I5–I7;</li>
+<li>filters on the Page not found screen;</li>
+<li>headcount base 42 vs 48.</li>
+</ul></li>
+<li><span class="p2">P2</span> Publish v770 and v771 once the limit resets.</li>
+</ol>
+<p class="sub" style="margin-top:24px">Limits of this check:
+<ul>
+<li>Pop-ups opened from inside other pop-ups weren't crawled.</li>
+<li>Row-level actions were tested on up to 3 rows each.</li>
+<li>Data correctness (whether numbers agree across pages) was only spot-checked.</li>
+<li>Pop-ups not opened by any button were counted, not reviewed.</li>
+</ul></p>
+</div></body></html>

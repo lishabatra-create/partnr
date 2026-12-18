@@ -1,0 +1,12 @@
+# macOS
+.DS_Store
+
+# Archives and backups (kept on disk, not in git)
+*.zip
+*.tgz
+HANDOFF-PACKAGE-11dec/
+_to_delete/
+
+# Generated output
+node_modules/
+Partnr Management Dashboard/manager-dashboard/tools/ui-shots/

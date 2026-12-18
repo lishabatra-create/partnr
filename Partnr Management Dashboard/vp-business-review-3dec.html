@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VP Sales · Sales &amp; Business Analytics · UX and UI review</title>
+<style>
+:root{--ink:#14224a;--mut:#687083;--line:#e3e7ef;--bg:#f6f7fa;--pos:#0b7a47;--warn:#a35a00;--crit:#b42318;--blue:#1d4590}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:32px 20px 80px}
+h1{font-size:26px;font-weight:600;margin:0 0 6px}h2{font-size:20px;font-weight:600;margin:40px 0 10px}h3{font-size:16px;font-weight:600;margin:22px 0 6px}
+p{margin:6px 0}.sub{color:var(--mut)}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:12px 0}
+.v{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.v div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.v b{display:block;font-size:24px;font-weight:600}.v span{color:var(--mut);font-size:12.5px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #eef1f6;vertical-align:top}th{background:#f1f3f8;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);font-weight:500}
+.t{display:inline-block;padding:1px 8px;border-radius:6px;font-size:12px;font-weight:500;border:1px solid var(--line)}
+.p0{background:#fffbfa;border-color:#fecdca;color:var(--crit)}.p1{background:#fffaf2;border-color:#f5dcb0;color:var(--warn)}.p2{background:#fafbfc;color:#4a5470}
+.ok{background:#f6fdf9;border-color:#bfe5cf;color:var(--pos)}
+ul{margin:6px 0 6px 18px;padding:0}li{margin:3px 0}
+.note{font-size:13px;color:var(--mut)}
+@media(max-width:720px){.v{grid-template-columns:1fr 1fr}}
+</style></head><body><main>
+
+<h1>VP Sales · Sales &amp; Business Analytics</h1>
+<p class="sub">UX and UI review, 3 Dec 2026. I opened all six tabs, the cluster drill-down, the map and a risk detail page in the VP view, measured the styles on screen and clicked every button and row I could reach. Nothing was changed: you asked me to keep VP files as they are, so this is a list only.</p>
+
+<div class="v"><div><b>Good base</b><span>The story is right: plan, gap, why, what to do</span></div><div><b>3 bugs</b><span>One of them is very visible</span></div><div><b>9 UX issues</b><span>Mostly about scope and drill-down</span></div><div><b>8 UI gaps</b><span>Against the design system</span></div></div>
+
+<div class="card"><b>Verdict.</b> This is the strongest VP page, because it answers "are we on plan, where is the gap, what changed, what do I do" in that order, and every risk has a detail page with owner, evidence and actions. What holds it back is not the content: it is that the page does not say clearly what period and territory each block is about, the same cluster list is sorted and drilled differently on every tab, and the look has not had the design-system pass yet (bars, pills, framed tables, colour-only statuses). It is also visibly a prototype, with a "prototype data" footnote under almost every card.</div>
+
+<h2>1 · What is on the page</h2>
+<table><tr><th>Tab</th><th>What it shows</th><th>Drill-down</th></tr>
+<tr><td>Revenue &amp; forecast</td><td>"November against plan": sold so far, month-end forecast, needed a day, progress bar with the forecast; an AI line; Plan vs actual table (5 KPIs); Where the gap comes from (7 clusters); What changed vs last month (GMV, orders, average order value); Sales through the month (cumulative / daily)</td><td>Cluster row opens Territories for that cluster. "See territories" button.</td></tr>
+<tr><td>Territories</td><td>Cluster table (CM, SEs, GMV, expected, gap, pace, today, growth, status) with Table / Map, download</td><td>Row opens the cluster's cities, as a map</td></tr>
+<tr><td>Customers</td><td>4 tiles; lifecycle by cluster (active, new, reactivated, first order pending, at risk, dormant, never ordered, acquisition)</td><td>Row opens Territories, not a customer list</td></tr>
+<tr><td>Brands &amp; categories</td><td>3 tiles; Sales by category × cluster heat table (Category / Brand toggle); Pitch funnel and CM table</td><td>CM row opens the CM profile</td></tr>
+<tr><td>Order health</td><td>AI line with Message Arjun / View risk; cancellations, returns, order bursts, warranty, pickups by cluster</td><td>View risk opens the risk detail</td></tr>
+<tr><td>Opportunities &amp; risks</td><td>6 rows with value, how it is estimated, owner, status; type filter, download</td><td>Row opens the detail page (impact, trend, evidence, CM replies, owner, interventions, history; Assign action, Request plan, Create campaign, Dismiss)</td></tr></table>
+
+<h2>2 · Bugs</h2>
+<table><tr><th>#</th><th>Where</th><th>What happens</th></tr>
+<tr><td><span class="t p0">B1</span></td><td>Risk / opportunity detail › Trend</td><td>A huge red arrow icon (about 287 × 287 px) sits next to the bar chart and pushes "8%" out of place. The arrow has no size set. It is on every detail page I opened.</td></tr>
+<tr><td><span class="t p1">B2</span></td><td>Territories</td><td>The period buttons (Today … MTD) do nothing on this tab: the table is identical for Today and Yesterday. The page label says "Month to date · 1 to 10 Nov" while "Today" is highlighted.</td></tr>
+<tr><td><span class="t p2">B3</span></td><td>Territories growth / Revenue chart</td><td>"−0%" is shown for Bangalore &amp; Kerala (a negative zero). The cumulative chart's last axis label is 25 Nov although the line runs to the end of the month.</td></tr>
+<tr><td><span class="t p2">B4</span></td><td>Opportunities &amp; risks</td><td>Sorting by What, Estimated value, Owner and Status showed no visible change when clicked. Needs a closer check: it may be sorted by a key that is already equal.</td></tr></table>
+
+<h2>3 · UX issues</h2>
+<table><tr><th>#</th><th>Issue</th><th>Why it matters</th><th>Suggestion</th></tr>
+<tr><td><span class="t p0">U1</span></td><td><b>Period and territory scope is unclear.</b> The period selector, the "Month to date" label and block titles ("Sales by category · today") disagree. Revenue and Brands react to the period, Territories does not, Customers and Order health say month to date.</td><td>A VP cannot trust a number when the period is not stated.</td><td>One rule: either each tab shows its own fixed period and the selector is hidden there, or every block follows the selector and says so in its title.</td></tr>
+<tr><td><span class="t p0">U2</span></td><td><b>Header leaks the CM view into the VP view.</b> The bell opens #/nudges (a CM page). The Morning | Evening briefing switch opens the CM's briefings. The inbox and broadcast icons are the CM's.</td><td>A VP lands on pages built for someone else.</td><td>In the VP view, point the bell at the VP Action Centre (8 open), hide the briefing switch (it is a demo aid for the CM) and keep one message icon.</td></tr>
+<tr><td><span class="t p1">U3</span></td><td><b>Drill-downs go to different places.</b> Revenue and Customers rows open Territories (and a map), Brands rows open the CM profile, risks open a detail page. Customers rows promise customer detail and land on sales by territory.</td><td>The same cluster name leads to three different destinations.</td><td>Decide the path: cluster → cities → dark stores → SEs, with the same breadcrumb on every tab; the CM is a separate link on the CM cell. Customers rows should open the cluster's customer list.</td></tr>
+<tr><td><span class="t p1">U4</span></td><td><b>Cluster order changes on every tab</b> (Hyderabad first on Territories, North Cluster 1 first on Customers and Order health, a third order in the Brands columns) with no stated sort.</td><td>The VP has to find the same cluster again each time.</td><td>One default order everywhere (for example worst pace first) and a visible sort arrow.</td></tr>
+<tr><td><span class="t p1">U5</span></td><td><b>Rows look like data, not links.</b> Rows that open something have no chevron or hover cue.</td><td>Most of the drill-down is not discovered.</td><td>Chevron at the row end and a hover tint, as on the CM tables.</td></tr>
+<tr><td><span class="t p1">U6</span></td><td><b>"Prototype sample data" footnotes under almost every card</b> ("North Cluster 1 is live data, the other clusters are sample").</td><td>Clutter, and it repeats what the "7 data issues" pill already offers.</td><td>One "Data notes" line in the page header that opens the existing data-issues drawer.</td></tr>
+<tr><td><span class="t p1">U7</span></td><td><b>Opportunities &amp; risks are a list, not a queue.</b> Every status is "Open", there is no priority, due date or last action, and no inline action: the actions only appear inside the detail page.</td><td>A VP who wants to assign three risks must open three pages.</td><td>Add priority, owner response ("CM replied"), age, and row actions (Assign, Request plan). Keep the detail page.</td></tr>
+<tr><td><span class="t p2">U8</span></td><td><b>The pitch funnel sits under Brands &amp; categories</b> but compares CMs.</td><td>People looking for CM performance will not look under brands.</td><td>Move it to CM &amp; Team Performance, or rename the block "Pitching by CM" and keep a short version here.</td></tr>
+<tr><td><span class="t p2">U9</span></td><td><b>Mixed units and long explanations.</b> Gaps read −₹15.9 L next to +₹68.4 K and +₹1.97 L; the "How it's estimated" column is a grey paragraph per row; footnotes explain colours that are not visible (At risk is "red where more than 2 points above India" but nothing is red on screen).</td><td>Slow to scan; the footnote promises something the screen does not show.</td><td>One unit per column (₹ L or ₹ Cr), the estimate behind an info icon, and either show the red highlight or drop the sentence.</td></tr></table>
+
+<h2>4 · UI against the design system</h2>
+<table><tr><th>#</th><th>Element</th><th>Now</th><th>System</th></tr>
+<tr><td>D1</td><td>Progress / forecast bars on Revenue</td><td>12 px tall, 3 px corners</td><td>8 px tall, 4 px corners</td></tr>
+<tr><td>D2</td><td>Status pills (Behind, Ahead, Open, priority)</td><td>Fully rounded (99 px)</td><td>Radius 6, system tints</td></tr>
+<tr><td>D3</td><td>Tables inside cards</td><td>Framed with their own border (Plan vs actual, clusters, lifecycle, funnel, opportunities)</td><td>Title and table in one container, no inner frame</td></tr>
+<tr><td>D4</td><td>KPI tiles on Customers and Brands</td><td>Plain tiles: no icon chip, number-led sub-lines ("₹10.2 Cr a month")</td><td>Stat tile: label, tinted chip, Geist value, one line in words</td></tr>
+<tr><td>D5</td><td>Category × cluster table</td><td>Whole cells filled red or green, one font weight for all, column headers cut ("NORTH CLUSTER 1")</td><td>No cell fills; a small coloured delta with arrow; headers on one line</td></tr>
+<tr><td>D6</td><td>Colour-only status</td><td>Map dots (five states, two similar greens), heat-table fills, red numbers in Order health</td><td>Add the label or an icon next to the colour; separate the two greens</td></tr>
+<tr><td>D7</td><td>Territory map</td><td>About 700 px tall, outline-only base, legend at the bottom edge, dark stores not named</td><td>Shorter map, legend on top, store names on hover</td></tr>
+<tr><td>D8</td><td>"What changed vs last month" charts</td><td>Three bar pairs with three different y-axes in one card, wide bars</td><td>Thin bars (the chart system), or three small stat tiles with an arrow and % and no axis</td></tr></table>
+
+<h2>5 · What a VP would still ask for</h2>
+<ul>
+<li>A way to go below the cluster: dark stores and SEs behind the gap (today the drill stops at cities).</li>
+<li>Compare two clusters (the CM side now has Compare A vs B).</li>
+<li>A year-on-year or last-three-months line next to "vs last month".</li>
+<li>Set or review the target from the gap card (a link to Targets &amp; Incentives).</li>
+<li>Download or schedule the page as the weekly executive summary (a download icon exists on two tabs; there is none on Revenue).</li>
+<li>Naming: the CM side now says "Retail GMV"; this page still says "GMV". Your call, since VP files are untouched.</li>
+</ul>
+
+<h2>6 · What works well (keep)</h2>
+<ul>
+<li>Revenue opens on one sentence of answer ("closes ₹74.5 L short of target") with the reason and one button.</li>
+<li>The forecast bar (sold, expected by today, target, forecast, hatched gap) tells the whole month in one line.</li>
+<li>Order health starts with an AI line that names the cluster and gives two actions.</li>
+<li>The detail page has the right sections: impact, trend, evidence, CM replies, owner, affected CMs, interventions, history, and a status switch.</li>
+<li>Every footnote defines its formula (expected by today, forecast, acquisition), which a VP will want.</li>
+</ul>
+
+<h2>7 · Suggested order</h2>
+<table><tr><th>Order</th><th>Items</th></tr>
+<tr><td><span class="t p0">First</span></td><td>B1 arrow, U2 header, U1 period rule, B2 Territories period</td></tr>
+<tr><td><span class="t p1">Next</span></td><td>U3 and U4 one drill path and one order, U5 row cues, U7 risk queue, D1 to D4 design-system pass</td></tr>
+<tr><td><span class="t p2">Then</span></td><td>U6, U8, U9, D5 to D8, the missing VP use cases in section 5</td></tr></table>
+
+<h2>8 · What I did not cover</h2>
+<ul>
+<li>CM &amp; Team Performance, the other page in the Business group. Tell me if "business module" meant both.</li>
+<li>Cluster, City and Dark store filters on this page: I confirmed the cluster filter changes Territories but did not test the other two.</li>
+<li>The Daily view of the revenue chart and the Brand view of the category table: I clicked them but did not review them.</li>
+<li>Small screens, and loading, empty and error states.</li>
+</ul>
+<p class="note">The VP view was switched on for the review and switched back to the CM view afterwards.</p>
+</main></body></html>

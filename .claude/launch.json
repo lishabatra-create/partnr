@@ -1,0 +1,23 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "se-app",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "/Users/unthinkable-mac/.t3/projects/partnr/Partnr Sales (App)/tools/serve.js",
+        "5174"
+      ],
+      "port": 5174
+    },
+    {
+      "name": "manager-dashboard",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "/Users/unthinkable-mac/.t3/projects/partnr/Partnr Management Dashboard/manager-dashboard/tools/serve.js",
+        "5178"
+      ],
+      "port": 5178
+    }
+  ]
+}

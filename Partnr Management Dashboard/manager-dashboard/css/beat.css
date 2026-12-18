@@ -1,0 +1,715 @@
+/* Beat Plans & Field: design-system alignment (design-system.md). Page-specific only; shared components come from refresh.css. */
+
+/* Summary strip: no card around the tiles (no card-in-card); each tile is a mini-stat card with an ink number.
+   Status colour moves from the number to a small dot before the label. */
+.r-beat .main .card.tight:has(> .stats) { background: none !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; }
+.r-beat .main .stats { gap: 16px !important; }
+.r-beat .main .stats .stat { background: #fff !important; border: 1px solid #e8ebf1 !important; border-radius: 8px !important; padding: 14px 16px !important; box-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 6px 16px -8px rgba(16, 24, 40, .10) !important; display: flex; flex-direction: column-reverse; gap: 6px; }
+.r-beat .main .stats .stat .sv { font-size: 24px !important; font-weight: 500 !important; letter-spacing: -.02em; color: #111a33 !important; line-height: 1.1; }
+.r-beat .main .stats .stat .sl { font-size: 11.5px !important; font-weight: 500 !important; letter-spacing: .06em; text-transform: uppercase; color: #5b6478 !important; display: flex; align-items: center; gap: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.r-beat .main .stats .stat:is(.neg, .crit, .warn, .pos) .sl::before { content: ''; width: 6px; height: 6px; border-radius: 50%; flex: none; }
+.r-beat .main .stats .stat:is(.neg, .crit) .sl::before { background: #e07a72; }
+.r-beat .main .stats .stat.warn .sl::before { background: #e8bd52; }
+.r-beat .main .stats .stat.pos .sl::before { background: #5cb88e; }
+.r-beat .main .card.tight:has(> .stats) > :not(.stats) { margin-top: 10px; font-size: 12px; color: #6b7385; }
+
+/* "You can do this" is the default permission: don't tag it (only escalations "Needs National Head / VP" show) */
+.app:not(.r-admin) .main .perm.direct { display: none !important; }
+
+/* Row CTAs are secondary; the reject link stays a quiet red text action */
+.r-beat .main .linkbtn.neg, .r-beat .main .btn.ghost.danger { color: #c8423b; font-weight: 600; }
+/* 7 tiles across: labels in sentence case so they fit on one line */
+.r-beat .main .stats .stat .sl { text-transform: none !important; letter-spacing: 0 !important; font-size: 12.5px !important; }
+/* KPI number with a unit ("242 / 1,904", "530 calls"): unit sits right after the number, small and muted */
+.r-beat .main .card.kpi .kv { display: flex !important; align-items: baseline; gap: 6px; }
+.r-beat .main .card.kpi .kv small { position: static !important; margin: 0 !important; font-size: 14px !important; font-weight: 400 !important; color: #6b7385 !important; letter-spacing: 0; }
+/* Every stat tile on Beat pages (incl. the SPOC plan header): ink numbers, status as a dot before the label */
+.r-beat .main .stat .sv { color: #111a33 !important; font-weight: 500 !important; }
+.r-beat .main .stat:is(.neg, .crit, .warn, .pos) .sl::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+.r-beat .main .stat:is(.neg, .crit) .sl::before { background: #e07a72; } .r-beat .main .stat.warn .sl::before { background: #e8bd52; } .r-beat .main .stat.pos .sl::before { background: #5cb88e; }
+/* Visit progress KPI: count leads ("242 / 2,117"), the total and % are secondary */
+.c5-kpi .c5-hero b.num .bx-of { font-size: 18px; font-weight: 400; color: #6b7385; letter-spacing: -.01em; }
+.c5-kpi .c5-hero b.num:has(.bx-of) { white-space: nowrap; }
+.c5-kpi .c5-hero b.num .bx-of { font-size: 16px; }
+.c5-kpi .c5-hero:has(.bx-of) { flex-wrap: wrap; row-gap: 2px; }
+/* Field Activity: only the 3 most urgent SPOCs are flagged (red tint + accent); everyone else stays neutral */
+.bx-li.urg { background: #fff6f5 !important; border-color: #f6cfca !important; box-shadow: inset 3px 0 0 #e07a72; }
+.bx-li.urg .r4 { color: #c8423b; font-weight: 500; }
+/* Coverage opportunities: the quick filter is a Command-Centre-style dropdown (.fbtn + .pop) */
+.bx-qf.bx-qf-dd { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; background: none !important; border: 0 !important; padding: 0 !important; }
+/* Field Activity SE cards (design-system §6.31): roomier, clear hierarchy — name + status, visits with a pace bar, store · area muted */
+.r-beat .bx-ll { padding: 12px !important; gap: 8px !important; }
+.r-beat .bx-li.bx-c { gap: 8px !important; padding: 12px 14px !important; border-radius: 10px !important; border-color: #e8ebf1 !important; }
+.r-beat .bx-c1 { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.r-beat .bx-c1 > b { flex: 1; min-width: 0; font-size: 14px; font-weight: 600; color: #111a33; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -.005em; }
+.r-beat .bx-st { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 9px; border-radius: 99px; font-size: 11.5px; font-weight: 600; background: #f1f3f7; color: #5b6478; }
+.r-beat .bx-st i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.r-beat .bx-st.ok { background: #e3f4ea; color: #0b7a47; } .r-beat .bx-st.wn { background: #fdf1dc; color: #b45309; } .r-beat .bx-st.bad { background: #fde4e1; color: #c0322a; } .r-beat .bx-st.nt { background: #eaf0fc; color: #1d4590; }
+.r-beat .bx-c2 { display: flex; align-items: center; gap: 10px; }
+.r-beat .bx-cv { flex: none; display: inline-flex; align-items: baseline; gap: 1px; } .r-beat .bx-cv b { font-size: 16px; font-weight: 600; color: #111a33; } .r-beat .bx-cv small { font-size: 12px; color: #6b7385; }
+.r-beat .bx-cv.bad b { color: #c8423b; } .r-beat .bx-cv.wn b { color: #b45309; } .r-beat .bx-cv.ok b { color: #0b7a47; }
+.r-beat .bx-cbar { position: relative; flex: 1; height: 6px; border-radius: 4px; background: #eef0f4; }
+.r-beat .bx-cbar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: #163a7f; } .r-beat .bx-cbar i.ok { background: #5cb88e; } .r-beat .bx-cbar i.wn { background: #e8bd52; } .r-beat .bx-cbar i.bad { background: #e07a72; }
+.r-beat .bx-cbar em { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; border-radius: 1px; background: #111a33; opacity: .55; }
+.r-beat .bx-cnone { font-size: 12px; color: #8a93a8; }
+.r-beat .bx-c3 { font-size: 12px; color: #6b7385; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .r-beat .bx-c3 .st { color: #b45309; }
+.r-beat .bx-li.bx-c .r4 { padding-top: 6px; border-top: 1px dashed #f3c9c3; }
+/* Beat plans (client, 12 Nov): AI changes log + focus days */
+.r-beat .bx-aich { margin: 0 16px 14px; padding: 12px 14px; border-radius: 8px; border: 1px solid #e6e1fb; background: linear-gradient(#fff, #fff) padding-box; background-color: #faf9ff; }
+.r-beat .bx-aich .h { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; } .r-beat .bx-aich .h svg { color: var(--ai-violet, #6d4fe0); align-self: center; }
+.r-beat .bx-aich .h b { font-size: 13.5px; font-weight: 600; color: #111a33; } .r-beat .bx-aich .h span { font-size: 12.5px; color: #6b7385; }
+.r-beat .bx-aich ul { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; }
+.r-beat .bx-aich li { display: grid; grid-template-columns: 44px 150px 160px minmax(0, 1fr); gap: 10px; align-items: baseline; padding: 6px 0; border-top: 1px solid #efedf9; font-size: 12.5px; color: #333d55; }
+.r-beat .bx-aich li .t { color: #8a93a8; font-variant-numeric: tabular-nums; } .r-beat .bx-aich li a { color: #111a33; font-weight: 500; text-decoration: none; } .r-beat .bx-aich li .k { font-weight: 600; color: #1d4590; }
+.r-beat .bx-aich li .w { color: #5b6478; } .r-beat .bx-aich .linkbtn { margin-top: 6px; }
+@media (max-width: 900px) { .r-beat .bx-aich li { grid-template-columns: 44px minmax(0, 1fr); } .r-beat .bx-aich li .k, .r-beat .bx-aich li .w { grid-column: 2; } }
+.r-beat .bx-foc { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 12px; }
+.r-beat .bx-foc .chip { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 6px 0 10px; border-radius: 99px; background: #eaf0fc; color: #1d4590; font-size: 12.5px; }
+.r-beat .bx-foc .chip button { border: 0; background: none; color: #1d4590; cursor: pointer; display: grid; place-items: center; }
+.radio-cards label.dis { opacity: .5; cursor: not-allowed; }
+.r-beat .bx-foc .chip { white-space: nowrap; }
+
+/* ---- 13 Nov 2026: AI change rule footnote, Push SKUs to pitch (modal), pitch list line on each visit ---- */
+.r-beat .bx-aich .f { margin-top: 8px; padding-top: 8px; border-top: 1px solid #efedf9; font-size: 12px; color: #6b7385; }
+.bx-pu { gap: 14px; }
+.bx-pu-q { margin: 0; display: flex; gap: 6px; align-items: flex-start; font-size: 12.5px; line-height: 1.45; color: #5b6478; }
+.bx-pu-q svg { flex: none; margin-top: 2px; color: #8a93a8; }
+.bx-pu-ai { padding: 10px 12px; border-radius: 8px; border: 1px solid #e6e1fb; background-color: #faf9ff; }
+.bx-pu-ai .h { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 13px; }
+.bx-pu-ai .h svg { color: #6d4fe0; } .bx-pu-ai .h b { font-weight: 600; color: #111a33; } .bx-pu-ai .h span { font-size: 12px; color: #6b7385; }
+.bx-pu-ai .r { display: flex; align-items: center; gap: 10px; margin-top: 8px; padding-top: 8px; border-top: 1px solid #efedf9; }
+.bx-pu-ai .r > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; font-size: 12.5px; }
+.bx-pu-ai .r b { font-weight: 600; color: #111a33; } .bx-pu-ai .r span { color: #5b6478; }
+.bx-pu-ai .r em { font-style: normal; font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #6d4fe0; margin-right: 6px; }
+.bx-pu-l { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 6px; max-height: 232px; overflow: auto; }
+.bx-pu-l label { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 7px 10px; border: 1px solid #e8ebf1; border-radius: 8px; font-size: 12.5px; color: #111a33; cursor: pointer; }
+.bx-pu-l label.on { border-color: #b9c9ee; background: #f3f6fd; }
+.bx-pu-l label.dis { cursor: not-allowed; color: #9aa2b4; }
+.bx-pu-l .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bx-pu-l .pr { color: #6b7385; font-variant-numeric: tabular-nums; }
+.bx-pu-n { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12.5px; color: #5b6478; }
+.bx-pu-n.ok b { color: #0b7a47; } .bx-pu-n.warn b { color: #a35a00; }
+.bp-st .bx-pl { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 4px; font-size: 12px; color: #5b6478; }
+.bp-st .bx-pl svg { color: #8a93a8; } .bp-st .bx-pl b { font-weight: 600; color: #1d4590; }
+.bp-st .bx-pl em { font-style: normal; color: #8a93a8; }
+
+/* ---- 16 Nov 2026 brief: CM levers are Call SE / Send nudge only (design-system §6.36) ---- */
+/* Needs your intervention: name + store/area · issue heading · evidence · contextual CTA */
+.bx-ic2 .hd { font-size: 13px; font-weight: 600; line-height: 1.35; color: #111a33; }
+.bx-ic2.crit .hd { color: #b42318; }
+.bx-ic2 .ia { display: flex; flex-wrap: wrap; gap: 6px; }
+.bx-ic2 .ia .btn svg { margin-right: 2px; }
+/* Field Activity card: broad status + reason (critical red, needs attention amber) */
+.r-beat .bx-li .r4 > span { min-width: 0; white-space: normal; line-height: 1.35; }
+.r-beat .bx-li .r4 b { font-weight: 600; }
+.r-beat .bx-li.bx-c .r4.wn { color: #b45309; border-top-color: #f1dfb8; }
+.r-live section.card.bx-live { padding: 16px 0 0 !important; overflow: hidden; }
+/* map popup reason line */
+.bx-lpp .rs { margin: 8px 0 0; font-size: 12px; color: #b42318; } .bx-lpp .rs.wn { color: #b45309; } .bx-lpp .rs b { font-weight: 600; }
+/* "Why this visit?" line */
+.bx-wv { margin-top: 3px; font-size: 12px; line-height: 1.4; color: #4b5563; }
+.bx-wv span { font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #6d4fe0; }
+.bx-wv b { font-weight: 600; color: #1d4590; }
+/* behind-schedule box: completed · remaining · priority pending · time left, with Call / Nudge */
+.bx-bh { display: flex; flex-direction: column; gap: 8px; margin: 12px 14px 0; padding: 10px 12px; border: 1px solid #f6d4d0; border-radius: 10px; background: #fff7f6; }
+.bx-bh.wn { border-color: #f3e0b5; background: #fffaf0; }
+.bx-bh .h { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12.5px; color: #b42318; }
+.bx-bh.wn .h { color: #b45309; } .bx-bh .h b { font-weight: 600; } .bx-bh .h span { color: #4b5563; }
+.bx-bh dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.bx-bh dl div { min-width: 0; } .bx-bh dt { font-size: 11px; color: #6d7794; }
+.bx-bh dd { margin: 0; font-size: 15px; font-weight: 600; color: #14224a; } .bx-bh dd i { font-style: normal; font-size: 11.5px; font-weight: 500; color: #8a93a6; }
+.bx-bh .a { display: flex; gap: 6px; flex-wrap: wrap; }
+.bp-sm .bx-bh { margin: 0; }
+/* individual beat plan: the tracking map (layers + legend + playback) sits where the sample image map was */
+.bp .bp-mapc.bx-trk { min-height: 520px; overflow: hidden; }
+.bp .bp-mapc.bx-trk .bx-tkm { position: absolute; inset: 0; }
+.bp-tl em.od { color: #b42318; }
+.bx-tlg .gf { width: 7px; height: 7px; margin-left: -10px; border-radius: 50%; border: 2px solid #2f2a7a; background: #fff; display: inline-block; box-sizing: border-box; }
+/* priority visits drawer */
+.bx-pv { align-items: center; } .bx-pv .ls b { font-weight: 600; color: #1d4590; } .bx-pva { flex-wrap: nowrap; }
+/* area coverage */
+.bx-why.pnv b { color: #b42318; } .bx-why.pnv b svg { color: #c8423b; }
+.bx-covse { margin-top: 4px; } .bx-covse a { color: #1d4590; }
+@media (max-width: 640px) { .bx-bh dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bx-pva { flex-wrap: wrap; } }
+.bx-bh dt { white-space: normal; line-height: 1.25; }
+.r-beat .bx-wmx { display: block; max-width: 170px; white-space: normal; line-height: 1.4; color: #4b5563; }
+
+/* ---- 16 Nov comment: Beat Plan Directory redesigned to the design system (§6.2 period control, §6.4 card, §6.18 pills, §6.21 AI card, §6.23 list rows, §6.27 mini-stats) ---- */
+.r-beat section.bx-tbl > .bx-th { align-items: center; gap: 12px; padding: 0 0 16px !important; }
+.r-beat section.bx-tbl > .bx-th h3 { font-size: 16px !important; font-weight: 500 !important; letter-spacing: -.012em; color: #111a33; margin: 0; }
+.r-beat section.bx-tbl > .bx-th .sub { font-size: 12.5px !important; color: #6b7385 !important; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.r-beat section.bx-tbl > .bx-th > div:first-child { min-width: 0; }
+/* period control = the shared segmented control */
+.r-beat section.bx-tbl > .bx-th .pills { display: inline-flex; align-items: center; gap: 2px; padding: 4px; background: #fff !important; border: 1px solid #e6e9ef !important; border-radius: 12px !important; flex: none; }
+.r-beat section.bx-tbl > .bx-th .pills button { border: 0 !important; background: none !important; font-size: 13.5px !important; font-weight: 400 !important; color: #111a33 !important; padding: 7px 14px !important; border-radius: 9px !important; height: auto !important; box-shadow: none !important; }
+.r-beat section.bx-tbl > .bx-th .pills button.on { background: #f1f3f7 !important; font-weight: 600 !important; color: #111a33 !important; }
+/* AI changes log = AI card: purple→yellow diagonal fill, gradient stroke, no shadow */
+.r-beat section.bx-tbl .bx-aich { margin: 0 0 16px !important; padding: 16px 18px !important; border: 1.5px solid transparent !important; border-radius: 8px !important;
+  background: radial-gradient(70% 150% at 0% 0%, rgba(154,108,242,.16) 0%, rgba(154,108,242,.06) 50%, transparent 85%) padding-box, radial-gradient(70% 150% at 100% 100%, rgba(240,169,59,.16) 0%, rgba(240,169,59,.06) 50%, transparent 85%) padding-box, linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(to bottom right, rgba(154,108,242,.9) 0%, rgba(154,108,242,.35) 18%, rgba(154,108,242,0) 40%, rgba(240,169,59,0) 60%, rgba(240,169,59,.35) 82%, rgba(240,169,59,.9) 100%) border-box !important; box-shadow: none !important; }
+.r-beat section.bx-tbl .bx-aich .h { align-items: center; gap: 8px; }
+.r-beat section.bx-tbl .bx-aich .h svg { color: #6d4fe0; width: 14px; height: 14px; }
+.r-beat section.bx-tbl .bx-aich .h b { font-size: 14px; font-weight: 500; }
+.r-beat section.bx-tbl .bx-aich .h span { font-size: 12.5px; color: #6b7385; }
+.r-beat section.bx-tbl .bx-aich ul { margin-top: 10px; }
+.r-beat section.bx-tbl .bx-aich li { grid-template-columns: 44px 150px 96px minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid rgba(17, 26, 51, .07); font-size: 13px; }
+.r-beat section.bx-tbl .bx-aich li .t { font-family: Geist, Inter, system-ui, sans-serif; font-variant-numeric: tabular-nums; font-size: 12px; color: #6b7385; }
+.r-beat section.bx-tbl .bx-aich li > a { font-size: 13.5px; font-weight: 500; color: #111a33; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.r-beat section.bx-tbl .bx-aich li .k { justify-self: start; display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 9px; border-radius: 99px; font-size: 11.5px; font-weight: 600; background: #eaf0fc; color: #1d4590; }
+.r-beat section.bx-tbl .bx-aich li .k::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.r-beat section.bx-tbl .bx-aich li .w { min-width: 0; font-size: 12px; color: #6b7385; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.r-beat section.bx-tbl .bx-aich li .w b { font-size: 13px; font-weight: 500; color: #111a33; }
+.r-beat section.bx-tbl .bx-aich li .w .linkbtn, .r-beat section.bx-tbl .bx-aich > .linkbtn { font-size: 12px !important; font-weight: 600 !important; letter-spacing: .06em; text-transform: uppercase; color: #163a7f !important; }
+.r-beat section.bx-tbl .bx-aich li .w .linkbtn { margin-left: 6px; }
+.r-beat section.bx-tbl .bx-aich > .linkbtn { margin-top: 8px; padding: 0; }
+.r-beat section.bx-tbl .bx-aich .f { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(17, 26, 51, .07); font-size: 12px; color: #6b7385; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* plans generated today = mini-stat strip with a key */
+.r-beat section.bx-tbl .bx-gen { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin: 0 0 16px !important; padding: 12px 16px !important; background: #fff !important; border: 1px solid #e8ebf1 !important; border-radius: 6px !important; box-shadow: none !important; }
+.r-beat section.bx-tbl .bx-gen > svg { color: #6d4fe0; }
+.r-beat section.bx-tbl .bx-gen .g { display: flex; align-items: baseline; gap: 6px; }
+.r-beat section.bx-tbl .bx-gen .g b { font-family: Geist, Inter, system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #111a33; font-variant-numeric: tabular-nums; }
+.r-beat section.bx-tbl .bx-gen .g span { font-size: 12.5px; color: #6b7385; }
+.r-beat section.bx-tbl .bx-gen .s { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-left: auto; font-size: 12px; color: #5b6478; }
+.r-beat section.bx-tbl .bx-gen .s span { display: inline-flex; align-items: center; gap: 6px; }
+.r-beat section.bx-tbl .bx-gen .s b { font-family: Geist, Inter, system-ui, sans-serif; font-weight: 600; color: #111a33; font-variant-numeric: tabular-nums; }
+.r-beat section.bx-tbl .bx-gen .s i { width: 8px; height: 8px; border-radius: 50%; }
+@media (max-width: 900px) { .r-beat section.bx-tbl .bx-aich li { grid-template-columns: 44px minmax(0, 1fr) auto; } .r-beat section.bx-tbl .bx-aich li .w { grid-column: 2 / -1; } .r-beat section.bx-tbl .bx-gen .s { margin-left: 0; } }
+.r-beat section.bx-tbl .bx-aich li { grid-template-columns: 44px 150px 96px minmax(0, 1fr) auto; }
+.r-beat section.bx-tbl .bx-aich li .bx-hl { font-size: 12px !important; font-weight: 600 !important; letter-spacing: .06em; text-transform: uppercase; color: #163a7f !important; padding: 0; }
+@media (max-width: 900px) { .r-beat section.bx-tbl .bx-aich li { grid-template-columns: 44px minmax(0, 1fr) auto auto; } .r-beat section.bx-tbl .bx-aich li .w { grid-column: 2 / -1; grid-row: 2; } }
+/* 16 Nov comment: plans generated today — stacked status bar like Team composition, key below */
+.r-beat section.bx-tbl .bx-gen { flex-direction: column; align-items: stretch !important; gap: 10px !important; padding: 16px !important; }
+.r-beat section.bx-tbl .bx-gen > svg { display: none; }
+.r-beat section.bx-tbl .bx-gen .g { border-right: 0 !important; padding-right: 0 !important; }
+.r-beat section.bx-tbl .bx-gen .g b { color: #111a33 !important; font-size: 18px !important; }
+.r-beat .bx-gbar { display: flex; height: 30px; gap: 2px; border-radius: 6px; overflow: hidden; background: #f1f3f7; }
+.r-beat .bx-gbar span { display: flex; align-items: center; justify-content: center; min-width: 6px; color: #fff; font-family: Geist, Inter, system-ui, sans-serif; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.r-beat section.bx-tbl .bx-gen .s { margin-left: 0 !important; }
+.r-beat section.bx-tbl .bx-gen .s i { background: #c3cad8; } .r-beat section.bx-tbl .bx-gen .s i.ip { background: #4f86ef; } .r-beat section.bx-tbl .bx-gen .s i.dn { background: #5cb88e; } .r-beat section.bx-tbl .bx-gen .s i.ns { background: #e8bd52; } .r-beat section.bx-tbl .bx-gen .s i.f { background: #e07a72; }
+/* 16 Nov comment: SE beat plan › Today's beat — no CTAs in the behind-schedule box (Call / Send nudge sit in the page header) */
+.bp-sm .bx-bh > .a { display: none !important; }
+/* 16 Nov comment: SE beat plan › Visit sequence — the selected stop is a soft navy-tint row (like the active nav item), not a heavy outlined box; its "Why this visit?" stays compact */
+.bp .bp-tl > li.on { box-shadow: none !important; outline: 0 !important; border: 0 !important; background: #eef3fd !important; border-radius: 8px !important; }
+.bp .bp-tl > li.on .mk { background: #163a7f !important; color: #fff !important; border-color: #163a7f !important; }
+.bp .bp-tl > li.on .bx-wv { margin-top: 4px; font-size: 12px; line-height: 1.4; color: #5b6478; display: -webkit-box !important; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.bp .bp-tl > li.on .bx-wv span { font-size: 11px; letter-spacing: .04em; color: #6d4fe0; margin-right: 2px; }
+.bp .bp-tl > li.on .bx-wv b { color: #111a33; font-weight: 500; }
+/* 16 Nov comment: SE beat plan › Today's beat — no playback / latest-position bar over the map */
+.bp .bp-mapc.bx-trk .bx-tkb { display: none !important; }
+/* 16 Nov comment: SE beat plan › visit & call list — titled card header with the Visits / Calls switch in the right slot (design-system §6.4, §6.2) */
+.bp .bp-list > .bx-th.bp-lh { display: flex; align-items: center; gap: 12px; padding-bottom: 16px; }
+.bp .bp-list > .bx-th.bp-lh h3 { margin: 0; font-size: 16px; font-weight: 500; letter-spacing: -.012em; color: #111a33; }
+.bp .bp-list > .bx-th.bp-lh .pills { display: inline-flex; gap: 2px; padding: 4px; background: #fff !important; border: 1px solid #e6e9ef !important; border-radius: 12px !important; }
+.bp .bp-list > .bx-th.bp-lh .pills button { border: 0 !important; background: none !important; font-size: 13.5px !important; font-weight: 400 !important; color: #111a33 !important; padding: 7px 14px !important; border-radius: 9px !important; box-shadow: none !important; height: auto !important; }
+.bp .bp-list > .bx-th.bp-lh .pills button.on { background: #f1f3f7 !important; font-weight: 600 !important; }
+/* ---- 16 Nov comment: SE beat plan › Today's beat redesigned to the design system (§6.42): header → KPI strip → one-line status → visit sequence | map. Hairlines and spacing, no boxes inside the card ---- */
+.main .bx.bp section.card.bp-ov, .bx.bp section.bp-ov { display: grid !important; grid-template-columns: minmax(320px, 5fr) minmax(0, 7fr) !important; grid-template-rows: auto auto auto 500px; grid-template-areas: "h h" "k k" "s s" "l m"; gap: 0 !important; padding: 0 !important; min-height: 0 !important; overflow: hidden; border-radius: 8px; border: 1px solid #e8ebf1; }
+.bx.bp section.bp-ov > .bp-sm { display: contents !important; }
+.bx.bp .bp-ov .bp-smh { grid-area: h; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 20px 0; min-width: 0; }
+.bx.bp .bp-ov .bp-smt { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
+.bx.bp .bp-ov .bp-smh h3 { margin: 0; font-size: 16px !important; font-weight: 500 !important; letter-spacing: -.012em; line-height: 20px; color: #14224a; white-space: nowrap; }
+.bx.bp .bp-ov .bp-ar { display: inline-flex; align-items: center; gap: 4px; min-width: 0; font-size: 12.5px; font-weight: 400; color: #6b7385; }
+.bx.bp .bp-ov .bp-ar svg { color: #a7adba; flex: none; }
+.bx.bp .bp-ov .bp-ar > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* status pill with dot (§6.18) */
+.bx.bp .bp-pl { display: inline-flex; align-items: center; gap: 6px; flex: none; height: 22px; padding: 0 9px; border-radius: 99px; font-size: 11.5px; font-weight: 600; white-space: nowrap; background: #f1f3f7; color: #5b6478; }
+.bx.bp .bp-pl::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.bx.bp .bp-pl.ok { background: #d6f1e1; color: #0b7a47; } .bx.bp .bp-pl.nv { background: #eaf0fc; color: #1d4590; }
+.bx.bp .bp-pl.wn { background: #fdeccd; color: #a35a00; } .bx.bp .bp-pl.bd { background: #fddcd8; color: #c0322a; }
+/* KPI strip: mini-stat tiles separated by hairlines (§6.6 / §6.27) */
+.bx.bp .bp-kst { grid-area: k; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 16px 20px 0; padding: 16px 0; border-top: 1px solid #eef0f4; border-bottom: 1px solid #eef0f4; }
+.bx.bp .bp-kt { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 0 16px; border-left: 1px solid #eef0f4; }
+.bx.bp .bp-kt:first-child { padding-left: 0; border-left: 0; } .bx.bp .bp-kt:last-child { padding-right: 0; }
+.bx.bp .bp-kt .l { font-size: 12px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: #5b6478; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bx.bp .bp-kt b { font-family: Geist, Inter, system-ui, sans-serif; font-size: 26px; font-weight: 500; line-height: 1.1; letter-spacing: -.025em; color: #111a33; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bx.bp .bp-kt b small { margin-left: 3px; font-size: 14px; font-weight: 500; letter-spacing: 0; color: #6b7385; }
+.bx.bp .bp-kt .f { font-size: 12px; color: #6b7385; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* simple bar (§6.17): 8px track, mid-blue gradient, grey marker at "due by now" */
+.bx.bp .bp-bar { position: relative; display: block; height: 8px; margin-top: 5px; border-radius: 4px; background: #edf1f7; }
+.bx.bp .bp-bar i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #9db7ec 0%, #7d9de0 45%, #5b80d0 80%, #3d63b8 100%); }
+.bx.bp .bp-bar u { position: absolute; top: -2px; width: 2px; height: 12px; margin-left: -1px; border-radius: 1px; background: #6d7794; }
+/* one-line status (replaces the behind-schedule box) */
+.bx.bp .bp-bhl { grid-area: s; display: flex; align-items: center; gap: 8px; min-width: 0; margin: 0 20px; padding: 12px 0; border-bottom: 1px solid #eef0f4; font-size: 12.5px; white-space: nowrap; }
+.bx.bp .bp-bhl > i { flex: none; width: 6px; height: 6px; border-radius: 50%; background: #e07a72; }
+.bx.bp .bp-bhl > b { flex: none; font-weight: 500; color: #c8423b; }
+.bx.bp .bp-bhl.wn > i { background: #e8bd52; } .bx.bp .bp-bhl.wn > b { color: #b45309; }
+.bx.bp .bp-bhl > span { min-width: 0; color: #6b7385; overflow: hidden; text-overflow: ellipsis; }
+.bx.bp .bp-bhl > span::before { content: '·'; margin-right: 8px; }
+/* visit sequence: DS list (§6.23) beside the map, same height */
+.bx.bp .bp-ov .bp-vs { grid-area: l; display: flex; flex-direction: column; gap: 8px; min-height: 0; min-width: 0; padding: 16px 12px 12px 20px; flex: none; }
+.bx.bp .bp-ov .bp-vs > .h { display: flex; align-items: center; justify-content: flex-start; gap: 6px; padding-right: 8px; font-size: 11.5px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: #6b7385; }
+.bx.bp .bp-ov .bp-vs > .h span:first-child { font-size: 11.5px; font-weight: 500; color: #6b7385; }
+.bx.bp .bp-ov .bp-vs > .h .ct { font-family: Geist, Inter, system-ui, sans-serif; font-variant-numeric: tabular-nums; color: #6b7385; }
+.bx.bp .bp-ov .bp-vs > .h .ct::before { content: '·'; margin-right: 6px; }
+.bx.bp .bp-ov .bp-tl { flex: 1 1 0; min-height: 0; max-height: none !important; overflow-y: auto; scrollbar-width: thin; padding: 0 8px 0 0; }
+.bx.bp .bp-ov .bp-tl > li { grid-template-columns: 24px minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 12px 8px; border-radius: 0; border-top: 1px solid #f0f2f6; background: none; }
+.bx.bp .bp-ov .bp-tl > li:first-child { border-top: 0; }
+.bx.bp .bp-ov .bp-tl > li:hover { background: #f6f8fc; }
+.bx.bp .bp-ov .bp-tl > li.nx { background: none; }
+.bx.bp .bp-ov .bp-tl > li::after { display: none !important; }
+.bx.bp .bp-ov .bp-tl > li.on, .bx.bp .bp-ov .bp-tl > li.on + li { border-top-color: transparent; }
+.bx.bp .bp-ov .bp-tl .mk { width: 24px !important; height: 24px !important; border: 1px solid #e3e7ee; background: #fff; color: #5b6478; font-family: Geist, Inter, system-ui, sans-serif; font-size: 11.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.bx.bp .bp-ov .bp-tl > li.dn .mk { background: #d6f1e1; border-color: #d6f1e1; color: #0b7a47; }
+.bx.bp .bp-ov .bp-tl > li.nx .mk { background: #163a7f; border-color: #163a7f; color: #fff; }
+.bx.bp .bp-ov .bp-tl .tx { gap: 2px; }
+.bx.bp .bp-ov .bp-tl .tx b { font-size: 13.5px; font-weight: 500; line-height: 18px; color: #111a33; }
+.bx.bp .bp-ov .bp-tl .tx > span { font-size: 12px; line-height: 16px; color: #6b7385; }
+.bx.bp .bp-ov .bp-tl .tx > i { display: none; }
+.bx.bp .bp-ov .bp-tl .bx-wv { margin-top: 2px; font-size: 12px; line-height: 16px; color: #6b7385; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bx.bp .bp-ov .bp-tl .bx-wv span { font-size: 11px; font-weight: 500; letter-spacing: .06em; color: #6d4fe0; margin-right: 2px; }
+.bx.bp .bp-ov .bp-tl .bx-wv b { font-weight: 500; color: #111a33; }
+.bx.bp .bp-ov .bp-tl > li.on .bx-wv { display: block !important; -webkit-line-clamp: unset; }
+.bx.bp .bp-ov .bp-tl em { display: inline-flex; align-items: center; gap: 6px; margin-top: 1px; font-size: 12px; font-weight: 500; line-height: 16px; color: #6b7385; }
+.bx.bp .bp-ov .bp-tl em::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #c3cad8; }
+.bx.bp .bp-ov .bp-tl em.dn { color: #0b7a47; } .bx.bp .bp-ov .bp-tl em.dn::before { background: #5cb88e; }
+.bx.bp .bp-ov .bp-tl em.nx { color: #1d4590; } .bx.bp .bp-ov .bp-tl em.nx::before { background: #163a7f; }
+.bx.bp .bp-ov .bp-tl em.od { color: #c8423b; } .bx.bp .bp-ov .bp-tl em.od::before { background: #e07a72; }
+/* map: beside the list, same height, hairline divider */
+.bx.bp .bp-ov .bp-mapc.bx-trk { grid-area: m; min-height: 0 !important; height: auto; border-left: 1px solid #eef0f4; border-top: 0; }
+@media (max-width: 1180px) { .bx.bp .bp-kst { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 16px; } .bx.bp .bp-kt:nth-child(4) { padding-left: 0; border-left: 0; } }
+@media (max-width: 1000px) {
+  .main .bx.bp section.card.bp-ov, .bx.bp section.bp-ov { grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: auto auto auto auto 380px; grid-template-areas: "h" "k" "s" "l" "m"; }
+  .bx.bp .bp-ov .bp-vs { padding: 16px 12px 12px 20px; } .bx.bp .bp-ov .bp-tl { flex: none; max-height: 420px !important; }
+  .bx.bp .bp-ov .bp-mapc.bx-trk { border-left: 0; border-top: 1px solid #eef0f4; min-height: 380px !important; }
+}
+@media (max-width: 640px) {
+  .bx.bp .bp-ov .bp-smh { flex-wrap: wrap; padding: 16px 16px 0; } .bx.bp .bp-ov .bp-smt { flex-direction: column; gap: 4px; }
+  .bx.bp .bp-kst { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 12px 16px 0; }
+  .bx.bp .bp-kt:nth-child(4) { padding-left: 16px; border-left: 1px solid #eef0f4; }
+  .bx.bp .bp-kt:nth-child(odd) { padding-left: 0; border-left: 0; } .bx.bp .bp-kt:nth-child(5) { grid-column: 1 / -1; }
+  .bx.bp .bp-kt b { font-size: 24px; }
+  .bx.bp .bp-bhl { margin: 0 16px; white-space: normal; flex-wrap: wrap; row-gap: 2px; } .bx.bp .bp-bhl > span { white-space: nowrap; }
+  .bx.bp .bp-ov .bp-vs { padding: 16px 8px 12px 16px; }
+}
+@media (max-width: 640px) { .bx.bp .bp-bhl > span { flex-basis: 100%; padding-left: 14px; } .bx.bp .bp-bhl > span::before { display: none; } .bx.bp .bp-bhl > b { flex: 0 1 auto; white-space: normal; } }
+/* 16 Nov comment: Field Activity SE cards — the status/reason line is a one-liner (ellipsis) */
+.r-beat .bx-li .r4 { min-width: 0; display: flex; align-items: center; gap: 6px; }
+.r-beat .bx-li .r4 > span { flex: 1; min-width: 0; white-space: nowrap !important; overflow: hidden; text-overflow: ellipsis; }
+/* 16 Nov comment: Field Activity map popup — Call / Nudge icons in the top-right corner, footer = secondary + primary on the right */
+.bx-lpp .h { display: flex; align-items: flex-start; gap: 10px; }
+.bx-lpp .h > div { flex: 1; min-width: 0; }
+.bx-lpp .h .bx-lpi { display: inline-flex; gap: 6px; flex: none; margin-left: auto; }
+.bx-lpp .a { display: flex; justify-content: flex-end; gap: 8px; }
+/* 16 Nov comment: map popup — location freshness is small light grey with a pin: "Updated 1 min ago" */
+.bx-lpp .h .bx-lpu { display: inline-flex !important; align-items: center; gap: 4px; margin-top: 2px; font-size: 11.5px !important; font-weight: 400 !important; color: #9aa2b4 !important; }
+.bx-lpp .h .bx-lpu svg { color: #9aa2b4; flex: none; }
+.bx-lpp .h .bx-lpu.warn-t { color: #b45309 !important; } .bx-lpp .h .bx-lpu.warn-t svg { color: #b45309; }
+/* 16 Nov comment: map popup — Visits / Priority / Status numbers a little larger (Geist) */
+.bx-lpp .k b { font-family: Geist, Inter, system-ui, sans-serif !important; font-size: 16px !important; font-weight: 600 !important; font-variant-numeric: tabular-nums; }
+/* 16 Nov comment: map popup — a little more space between header, stats, reason and buttons */
+.bx-lpp .k { margin-top: 14px !important; }
+.bx-lpp .rs { margin-top: 12px !important; }
+.bx-lpp .a { margin-top: 16px !important; }
+/* 16 Nov user reference: SE beat plan › Today's visits — vertical timeline (time · status circle on a connector · name + status · muted description) */
+.bp .bp-stl:has(> .bp-tli) { display: flex; flex-direction: column; gap: 0; padding: 4px 0 0; }
+.bp .bp-st.bp-tli { display: grid !important; grid-template-columns: 64px 32px minmax(0, 1fr); column-gap: 16px; align-items: start; position: relative; padding: 0 0 22px !important; border: 0 !important; background: none !important; box-shadow: none !important; border-radius: 0 !important; cursor: pointer; }
+.bp .bp-st.bp-tli:last-child { padding-bottom: 4px !important; }
+.bp .bp-tli .tt { padding-top: 6px; text-align: right; font-family: Geist, Inter, system-ui, sans-serif; font-size: 13px; font-weight: 600; color: #111a33; font-variant-numeric: tabular-nums; }
+.bp .bp-tli.planned:not(.od) .tt { color: #8a93a8; font-weight: 500; }
+.bp .bp-tli .ic { position: relative; z-index: 1; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #e9ecf2; color: #fff; }
+.bp .bp-tli .ic svg { width: 16px; height: 16px; stroke-width: 2.6; }
+.bp .bp-tli.done .ic { background: #5cb88e; }
+.bp .bp-tli.inprogress .ic { background: #fff; border: 2px solid #163a7f; box-shadow: inset 0 0 0 5px #fff, inset 0 0 0 16px #163a7f; }
+.bp .bp-tli.missed .ic, .bp .bp-tli.skipped .ic { background: #e07a72; }
+.bp .bp-tli.od .ic { background: #fff; border: 2px solid #e07a72; }
+.bp .bp-tli::before { content: ''; position: absolute; left: calc(64px + 16px + 15px); top: 34px; bottom: 2px; width: 2px; background: #dfe3ea; border-radius: 1px; }
+.bp .bp-tli.done::before { background: #a9dcc3; }
+.bp .bp-tli:last-child::before { display: none; }
+.bp .bp-tli .m { min-width: 0; padding-top: 4px; }
+.bp .bp-tli .t { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.bp .bp-tli .t a { color: #111a33; text-decoration: none; } .bp .bp-tli .t a:hover b { text-decoration: underline; }
+.bp .bp-tli .t b { font-size: 15px; font-weight: 600; color: #111a33; }
+.bp .bp-tli .sx { font-size: 12px; font-weight: 500; color: #8a93a8; }
+.bp .bp-tli .sx.pos { color: #0b7a47; } .bp .bp-tli .sx.info { color: #1d4590; } .bp .bp-tli .sx.warn { color: #b45309; } .bp .bp-tli .sx.crit, .bp .bp-tli .sx.od { color: #c8423b; }
+.bp .bp-tli .ds { margin-top: 4px; font-size: 13px; line-height: 1.45; color: #8a93a8; max-width: 640px; }
+.bp .bp-tli .ds em { font-style: normal; color: #b45309; }
+.bp .bp-tli .ds a { color: #1d4590; }
+.bp .bp-tli:hover .t b { color: #163a7f; }
+.bp .bp-tli.on .m, .bp .bp-tli.hl .m { background: #eef3fd; border-radius: 8px; margin: -4px -10px 0; padding: 8px 10px; }
+@media (max-width: 640px) { .bp .bp-st.bp-tli { grid-template-columns: 48px 28px minmax(0, 1fr); column-gap: 10px; } .bp .bp-tli::before { left: calc(48px + 10px + 13px); } .bp .bp-tli .ic { width: 28px; height: 28px; } }
+/* 16 Nov user: back buttons are a simple arrow everywhere */
+.bx-back { width: 32px !important; height: 32px !important; padding: 0 !important; display: inline-grid !important; place-items: center; border-radius: 10px !important; }
+/* 16 Nov user: no playback / latest-position bar on any map */
+.bx-tkb, .bx-mbar.bx-tkb { display: none !important; }
+/* 16 Nov user reference: tracking › Planned visits as a vertical timeline (time · status circle on a connector · name + status · muted description) */
+.bx-tkv { display: flex; flex-direction: column; gap: 0 !important; }
+.bx-tkv .bx-ic.bx-tkc { display: grid !important; grid-template-columns: 48px 28px minmax(0, 1fr); column-gap: 12px; align-items: start; position: relative; padding: 4px 6px 18px !important; border: 0 !important; background: none !important; box-shadow: none !important; border-radius: 8px !important; }
+.bx-tkv .bx-tkc .tt2 { padding-top: 5px; text-align: right; font-family: Geist, Inter, system-ui, sans-serif; font-size: 12.5px; font-weight: 600; color: #111a33; font-variant-numeric: tabular-nums; }
+.bx-tkv .bx-tkc:not(.pos):not(.bad):not(.cur) .tt2 { color: #8a93a8; font-weight: 500; }
+.bx-tkv .bx-tkc .ck { position: relative; z-index: 1; width: 28px !important; height: 28px !important; border-radius: 50% !important; display: grid !important; place-items: center; background: #e9ecf2 !important; color: #fff !important; border: 0 !important; }
+.bx-tkv .bx-tkc .ck svg { width: 14px; height: 14px; stroke-width: 2.6; }
+.bx-tkv .bx-tkc.pos .ck { background: #5cb88e !important; }
+.bx-tkv .bx-tkc.bad .ck { background: #fff !important; box-shadow: inset 0 0 0 2px #e07a72; }
+.bx-tkv .bx-tkc.cur .ck, .bx-tkv .bx-tkc.next .ck { background: #fff !important; box-shadow: inset 0 0 0 2px #163a7f, inset 0 0 0 7px #fff, inset 0 0 0 14px #163a7f; }
+.bx-tkv .bx-tkc::before { content: ''; position: absolute; left: calc(6px + 48px + 12px + 13px); top: 34px; bottom: 2px; width: 2px; border-radius: 1px; background: #dfe3ea; }
+.bx-tkv .bx-tkc.pos::before { background: #a9dcc3; }
+.bx-tkv .bx-tkc:last-child::before { display: none; }
+.bx-tkv .bx-tkc .b { min-width: 0; padding-top: 3px; }
+.bx-tkv .bx-tkc .tt { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.bx-tkv .bx-tkc .tt .nm { font-size: 14px; font-weight: 600; color: #111a33; }
+.bx-tkv .bx-tkc .sx { font-size: 12px; font-weight: 500; color: #8a93a8; }
+.bx-tkv .bx-tkc .sx.pos { color: #0b7a47; } .bx-tkv .bx-tkc .sx.info { color: #1d4590; } .bx-tkv .bx-tkc .sx.warn { color: #b45309; } .bx-tkv .bx-tkc .sx.crit, .bx-tkv .bx-tkc .sx.neg { color: #c8423b; }
+.bx-tkv .bx-tkc .ds { margin-top: 3px; font-size: 12.5px; line-height: 1.45; color: #8a93a8; }
+.bx-tkv .bx-tkc .ds em { font-style: normal; color: #b45309; }
+.bx-tkv .bx-tkc.on { background: #eef3fd !important; }
+/* 16 Nov user: pending / remaining counts on the Beat Plans KPI cards are red */
+.bx-pend, .bx-pend b { color: #c8423b !important; }
+/* 16 Nov comment: Field Activity SE cards — dark store · area sits right under the name */
+.r-beat .bx-li.bx-c > .bx-c1 { order: 1; } .r-beat .bx-li.bx-c > .bx-c3 { order: 2; margin-top: -4px; } .r-beat .bx-li.bx-c > .bx-c2 { order: 3; } .r-beat .bx-li.bx-c > .r4, .r-beat .bx-li.bx-c > .r5 { order: 4; }
+/* 16 Nov comment: Field Activity SE cards — Call / Send nudge icons on the right */
+.r-beat .bx-li.bx-c { position: relative; text-align: left; }
+.r-beat .bx-li.bx-c > .bx-c3 { padding-right: 64px; }
+.r-beat .bx-li.bx-c > .bx-cact { position: absolute; right: 12px; top: 38px; display: inline-flex; gap: 4px; order: 5; }
+.r-beat .bx-li.bx-c > .bx-cact .btn.icon { width: 26px; height: 26px; padding: 0; display: grid; place-items: center; border-radius: 8px; }
+.r-beat .bx-li.bx-c > .bx-cact .btn.icon svg { width: 13px; height: 13px; }
+/* 16 Nov comment: map credit reduced to the legally required OpenStreetMap attribution — tiny, light, bottom-right */
+#bx-lmap-slot .bx-lmx ~ div:last-child, #bx-lmap-slot > div > div:nth-of-type(5) { font-size: 10px !important; color: #a3abbd !important; text-align: right; }
+/* 16 Nov comment: map popup — one AI insight line instead of the status text ("4 visits should have been completed by now · 0 done") */
+.bx-lpp .bx-lai { display: flex; align-items: flex-start; gap: 8px; margin-top: 12px; padding: 10px 12px; border-radius: 8px; border: 1.5px solid transparent; background: var(--ai-fill) padding-box, var(--ai-border) border-box; font-size: 12.5px; line-height: 1.45; color: #333d55; }
+.bx-lpp .bx-lai svg { flex: none; margin-top: 2px; color: #6d4fe0; }
+.bx-lpp .bx-lai b { font-weight: 600; color: #111a33; font-family: Geist, Inter, system-ui, sans-serif; }
+/* 16 Nov comment: map popup — "Behind schedule" (and any negative status) in red; on-schedule stays green */
+.bx-lpp .k b.neg { color: #c8423b !important; } .bx-lpp .k b.pos { color: #0b7a47 !important; }
+/* 16 Nov comment: map popup text hierarchy — name > values > meta > labels */
+.bx-lpp .h > div > b { font-size: 16px !important; font-weight: 600 !important; color: #111a33 !important; letter-spacing: -.01em; line-height: 1.25; }
+.bx-lpp .h > div > span:not(.bx-lpu) { font-size: 13px !important; color: #5b6478 !important; margin-top: 2px; }
+.bx-lpp .k span { font-size: 11px !important; font-weight: 500 !important; letter-spacing: .06em; text-transform: uppercase; color: #8a93a8 !important; }
+.bx-lpp .k b { font-size: 16px !important; font-weight: 600 !important; color: #111a33; margin-top: 2px; }
+.bx-lpp .k b { font-family: Geist, Inter, system-ui, sans-serif !important; font-variant-numeric: tabular-nums; }
+.bx-lpp .k > div:last-child b { font-family: Inter, system-ui, sans-serif !important; font-size: 14px !important; } /* status is a word, not a number */
+.bx-lpp .a .btn { font-size: 13px !important; }
+/* 16 Nov comment: no Call / Send nudge buttons inside any behind-schedule box (tracking view, beat plan) — they're in the header */
+.bx-bh > .a { display: none !important; }
+/* 16 Nov comment: behind-schedule box — vertical hairline dividers between Completed · Remaining · Priority pending · Time left */
+.bx-bh dl { gap: 0 !important; }
+.bx-bh dl > div { padding: 0 12px; border-left: 1px solid rgba(200, 66, 59, .22); }
+.bx-bh.wn dl > div { border-left-color: rgba(180, 83, 9, .22); }
+.bx-bh dl > div:first-child { padding-left: 0; border-left: 0; }
+@media (max-width: 640px) { .bx-bh dl > div:nth-child(3) { padding-left: 0; border-left: 0; } }
+/* 16 Nov comment: behind-schedule box is a single sentence */
+.bx-bh.bx-bh1 { padding: 10px 14px; }
+.bx-bh.bx-bh1 .h { font-size: 13px; line-height: 1.45; color: #4b5563; align-items: flex-start; }
+.bx-bh.bx-bh1 .h svg { flex: none; margin-top: 2px; color: #c8423b; }
+.bx-bh.bx-bh1.wn .h svg { color: #b45309; }
+.bx-bh.bx-bh1 .h b { color: #b42318; font-weight: 600; } .bx-bh.bx-bh1.wn .h b { color: #b45309; }
+/* 16 Nov comment: activity summary — a count still at zero (0 visits, 0 priority done) shows in red */
+.bx-tkt.zero > b, .bx-tkt.zero > b i { color: #c8423b !important; }
+/* 16 Nov user: SE photo on every Field Activity card (32px avatar before the name, §5) */
+.app .bx-c .bx-c1 { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.app .bx-c .bx-c1 > .bx-cav { width: 32px; height: 32px; flex: none; border-radius: 50%; border: 1px solid #c9d6f2; object-fit: cover; }
+.app .bx-c .bx-c1 > b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* photo sits in its own left column so the name keeps the full row */
+.app .main .bx-li.bx-c { position: relative; padding-left: 58px !important; }
+.app .main .bx-c .bx-c1 > .bx-cav { position: absolute; left: 14px; top: 14px; }
+.app .main .bx-c .bx-c1 > b { min-width: 48px; }
+/* map card for an SE with no location today (opened from the Field Activity list) */
+.bx-lpp .bx-lnl { display: flex; align-items: center; gap: 6px; margin-top: 10px; padding: 8px 10px; border-radius: 8px; background: #f6f7fa; font-size: 12px; color: #5b6478; }
+
+/* 16 Nov user: Needs your intervention › View all = plain white one-line rows */
+.drawer .bx-irf { margin-bottom: 12px; }
+.drawer .bx-irl { display: flex; flex-direction: column; border: 1px solid #e8ebf1; border-radius: 8px; background: #fff; }
+.drawer .bx-irow { display: grid; grid-template-columns: minmax(180px, 1.1fr) minmax(0, 2fr) 140px auto; align-items: center; gap: 16px; padding: 12px 16px; border-bottom: 1px solid #eef0f4; background: #fff; }
+.drawer .bx-irow:last-child { border-bottom: 0; }
+.drawer .bx-irn { display: flex; align-items: center; gap: 10px; min-width: 0; text-decoration: none; color: inherit; }
+.drawer .bx-irn > span, .drawer .bx-iri { display: flex; flex-direction: column; min-width: 0; }
+.drawer .bx-irn b { font-size: 13.5px; font-weight: 500; color: #111a33; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.drawer .bx-irn i, .drawer .bx-iri i { font-style: normal; font-size: 12px; color: #6d7794; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.drawer .bx-iri b { font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.drawer .bx-iri b.neg { color: #c0322a; } .drawer .bx-iri b.wn { color: #a35a00; }
+.drawer .bx-irp { font-size: 12.5px; color: #6d7794; white-space: nowrap; } .drawer .bx-irp.neg b { color: #c0322a; font-weight: 600; }
+.drawer .bx-ira { display: flex; gap: 6px; }
+@media (max-width: 760px) { .drawer .bx-irow { grid-template-columns: 1fr auto; } .drawer .bx-iri, .drawer .bx-irp { grid-column: 1 / -1; } }
+/* one line per SE: name · store, issue · evidence */
+.drawer .bx-irow { padding: 10px 16px; grid-template-columns: minmax(220px, 1.2fr) minmax(0, 2.4fr) 130px auto; }
+.drawer .bx-irn > span, .drawer .bx-iri { flex-direction: row !important; align-items: baseline; gap: 8px; overflow: hidden; }
+.drawer .bx-irn > span > *, .drawer .bx-iri > * { flex: none; max-width: 100%; }
+.drawer .bx-irn > span > i, .drawer .bx-iri > i { flex: 1 1 auto; min-width: 0; }
+.drawer .bx-irn .av { width: 28px; height: 28px; }
+/* 16 Nov comment: attention rows in Today's beat execution — soft coral wash across the row (Needs-attention wash, §1.6), no left stroke */
+.app .main tr.bx-att > td { background: #fff4f2 !important; }
+.app .main tr.bx-att:hover > td { background: #ffece8 !important; }
+.app .main tr.bx-att td:last-child, .app .main tr.bx-att td:nth-last-child(2) { color: #c0322a; }
+/* 16 Nov user: map legend right-aligned */
+.app .bx-lmk { left: auto !important; right: 12px !important; justify-content: flex-end; }
+/* 16 Nov comment: "No recent activity" reads as attention — soft red pill (§6.18 down tone) */
+.app .bx-pill.crit { background: #fddcd8 !important; color: #c0322a !important; }
+/* 16 Nov user: KPI hero reads "281 / 524" — the total is smaller and muted, the unit follows */
+.app .main .c5-kpi .c5-hero > b small { font-size: .62em; font-weight: 500; color: #8a93a8; letter-spacing: 0; }
+/* 16 Nov comment: Needs your intervention — even 16px rhythm: header → AI line → SE cards */
+.app .main section.bx-iss { display: flex !important; flex-direction: column; gap: 16px; }
+.app .main section.bx-iss > * { margin-top: 0 !important; margin-bottom: 0 !important; }
+/* 16 Nov comment: AI changes list — reason only, one line */
+.app .bx-aich li .w { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1; }
+.app .bx-aich li .bx-hl { display: none !important; }
+/* 16 Nov comment: "See all" sits top-right of the AI changes card, tertiary CTA style */
+.app .bx-aich > .h { display: flex; align-items: center; gap: 8px; }
+.app .bx-aich > .h .bx-aich-all { margin-left: auto; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: #163a7f; background: none; padding: 4px 0; }
+/* 16 Nov user: timeline time column starts at the card's left edge (aligned with the header), not right-aligned in a wide column */
+.bp .bp-st.bp-tli { grid-template-columns: 44px 32px minmax(0, 1fr) !important; column-gap: 14px !important; }
+.bp .bp-tli .tt { text-align: left !important; }
+.bp .bp-tli::before { left: calc(44px + 14px + 15px) !important; }
+.bp .bp-stl:has(> .bp-tli) { padding-left: 20px !important; padding-right: 20px !important; } /* time column starts exactly under the card header text */
+
+/* Planned visits timeline (17 Nov user): time starts exactly under the "Planned visits" heading, left-aligned, no uneven gap.
+   The row is pulled out by 8px on both sides so a selected row's tint still has breathing room. */
+.bx-tkv .bx-ic.bx-tkc { grid-template-columns: 40px 28px minmax(0, 1fr) !important; column-gap: 12px !important; padding: 4px 8px 18px !important; margin: 0 -8px !important; }
+.bx-tkv .bx-tkc .tt2 { text-align: left !important; }
+.bx-tkv .bx-tkc::before { left: calc(8px + 40px + 12px + 13px) !important; }
+
+/* Changed by the AI today › See all (17 Nov user): full list in a side panel */
+.bx-aichd { display: flex; flex-direction: column; gap: 16px; }
+.bx-aichd ul { list-style: none; margin: 0; padding: 0; }
+.bx-aichd .bx-aichd-r { display: grid; grid-template-columns: 52px minmax(0, 1.2fr) 96px minmax(0, 1.6fr); gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid #f1f3f7; }
+.bx-aichd .t { font-family: Geist, Inter, system-ui, sans-serif; font-variant-numeric: tabular-nums; font-size: 13px; color: #6d7794; }
+.bx-aichd .who { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.bx-aichd .who > span { display: flex; flex-direction: column; min-width: 0; }
+.bx-aichd .who a { color: #111a33; text-decoration: none; font-size: 14px; } .bx-aichd .who a:hover b { text-decoration: underline; }
+.bx-aichd .who small { font-size: 12px; color: #6d7794; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bx-aichd .k { justify-self: start; display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 99px; background: #eef3fd; color: #1d4590; font-size: 12px; font-weight: 600; }
+.bx-aichd .k::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.bx-aichd .w { font-size: 13px; line-height: 1.45; color: #4a5571; }
+@media (max-width: 700px) { .bx-aichd .bx-aichd-r { grid-template-columns: 44px minmax(0, 1fr); } .bx-aichd .k, .bx-aichd .w { grid-column: 2; } }
+
+/* Upcoming plans pop-up (17 Nov user): SE × next-7-days calendar, then one SE's day with the reason for every visit */
+.modal.wide:has(.bx-cal) { width: min(1180px, calc(100vw - 48px)); max-height: calc(100vh - 64px); }
+.bx-cal-g { border: 1px solid #e6e9ef; border-radius: 14px; overflow: auto; max-height: calc(100vh - 230px); }
+.bx-cal-g .r { display: grid; grid-template-columns: minmax(200px, 1.6fr) repeat(7, minmax(108px, 1fr)); border-bottom: 1px solid #eef0f4; }
+.bx-cal-g .r:last-child { border-bottom: 0; }
+.bx-cal-g .r > * { padding: 10px 12px; min-width: 0; }
+.bx-cal-g .r.h { position: sticky; top: 0; z-index: 2; background: #f4f6fa; font-size: 12px; font-weight: 600; color: #6d7794; }
+.bx-cal-g .r.t { position: sticky; bottom: 0; background: #f8f9fb; font-size: 12.5px; color: #6d7794; }
+.bx-cal-g .r.t b { color: #111a33; font-family: Geist, Inter, sans-serif; }
+.bx-cal-g .se { display: flex; align-items: center; gap: 10px; position: sticky; left: 0; background: #fff; z-index: 1; }
+.bx-cal-g .r.h .se, .bx-cal-g .r.t .se { background: inherit; }
+.bx-cal-g .se > span { display: flex; flex-direction: column; min-width: 0; }
+.bx-cal-g .se b { font-size: 13.5px; font-weight: 600; color: #111a33; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bx-cal-g .se i { font-style: normal; font-size: 12px; color: #8a93a8; }
+.bx-cal-g .c { display: flex; flex-direction: column; gap: 2px; text-align: left; font: inherit; font-size: 12.5px; color: #4a5470; background: #fff; border: 0; border-left: 1px solid #f1f3f7; cursor: pointer; }
+.bx-cal-g .c b { font-family: Geist, Inter, sans-serif; font-size: 15px; font-weight: 600; color: #111a33; }
+.bx-cal-g .c em { font-style: normal; font-size: 11.5px; color: #8a93a8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bx-cal-g button.c:hover { background: #eef3fd; }
+.bx-cal-g .c.off { justify-content: center; color: #9aa3b8; font-size: 12px; background: repeating-linear-gradient(135deg, #f7f8fb 0 6px, #f1f3f7 6px 12px); border-left: 1px solid #f1f3f7; }
+.bx-cal-top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.bx-cal-days { display: flex; gap: 6px; flex-wrap: wrap; }
+.bx-cal-days button { font: inherit; font-size: 12.5px; padding: 6px 10px; border-radius: 99px; border: 1px solid #e6e9ef; background: #fff; color: #4a5470; cursor: pointer; }
+.bx-cal-days button.on { background: #111a33; border-color: #111a33; color: #fff; }
+.bx-cal-why { border: 1px solid #e6e9ef; border-radius: 14px; padding: 14px 16px; margin-bottom: 16px; background: #fbfaff; }
+.bx-cal-why .h { display: flex; align-items: center; gap: 6px; color: #5b3fd6; margin-bottom: 6px; }
+.bx-cal-why p { margin: 0 0 10px; font-size: 13.5px; color: #4a5470; line-height: 1.5; }
+.bx-cal-why .mix { display: flex; flex-wrap: wrap; gap: 8px; }
+.bx-cal-why .mix span { font-size: 12.5px; padding: 4px 10px; border-radius: 99px; background: #eef2fa; color: #1d4590; }
+.bx-cal-l { display: flex; flex-direction: column; }
+.bx-cal-v { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 14px; padding: 12px 0; border-bottom: 1px solid #eef0f4; }
+.bx-cal-v .tt { font-family: Geist, Inter, sans-serif; font-size: 13px; font-weight: 600; color: #8a93a8; padding-top: 2px; }
+.bx-cal-v .t { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.bx-cal-v .t b { font-size: 14.5px; font-weight: 600; color: #111a33; }
+.bx-cal-v .w { margin-top: 3px; font-size: 13px; color: #6d7794; }
+.bx-cal-v .w .k { display: inline-block; margin-right: 8px; font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 99px; background: #eef2fa; color: #1d4590; }
+.bx-cal-g .r { grid-template-columns: minmax(190px, 1.5fr) repeat(8, minmax(96px, 1fr)); }
+.bx-cal-g .c { display: grid; grid-template-columns: auto 1fr; column-gap: 4px; align-items: baseline; align-content: start; }
+.bx-cal-g .c em { grid-column: 1 / -1; }
+.bx-cal-g .c.off { display: flex; align-items: center; }
+.r-beat .bx-tabs:has(.bx-tab-cta) { display: flex; align-items: center; }
+.r-beat .bx-tabs .bx-tab-cta { margin-left: auto; margin-bottom: 6px; }
+
+/* Beat plans calendar (17 Nov user): month → date (dates column + SE list) → SE plan */
+.bx-cal-m .wk, .bx-cal-m .gr { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.bx-cal-m .wk { margin-bottom: 8px; } .bx-cal-m .wk span { font-size: 12px; font-weight: 600; color: #8a93a8; padding-left: 4px; }
+.bx-cal-m .cd { min-height: 104px; border: 1px solid #eef0f4; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; text-align: left; font: inherit; background: #fff; }
+.bx-cal-m .cd.pad { border: 0; background: none; }
+.bx-cal-m .cd .dn { font-family: Geist, Inter, sans-serif; font-size: 13px; font-weight: 600; color: #6d7794; display: flex; align-items: center; gap: 6px; }
+.bx-cal-m .cd .dn em { font-style: normal; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 99px; background: #111a33; color: #fff; }
+.bx-cal-m .cd.past { background: #f7f8fb; } .bx-cal-m .cd.past .dn, .bx-cal-m .cd.fut .dn { color: #b3bacb; }
+.bx-cal-m .cd .s { font-size: 11.5px; color: #8a93a8; margin-top: auto; }
+.bx-cal-m .cd.pl { cursor: pointer; background: #f3f7ff; border-color: #d6e2fb; }
+.bx-cal-m .cd.pl:hover { border-color: #9db7ec; background: #eaf1ff; }
+.bx-cal-m .cd.pl.td { border-color: #111a33; }
+.bx-cal-m .cd.pl b { font-family: Geist, Inter, sans-serif; font-size: 22px; font-weight: 600; color: #111a33; margin-top: 6px; line-height: 1.1; }
+.bx-cal-m .cd .u { font-size: 12px; color: #4a5470; }
+.bx-cal-m .cd.off { background: repeating-linear-gradient(135deg, #f7f8fb 0 6px, #f1f3f7 6px 12px); }
+
+.bx-cal-s { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; min-height: 0; }
+.bx-cal-s .dl { display: flex; flex-direction: column; gap: 6px; max-height: calc(100vh - 220px); overflow: auto; }
+.bx-cal-s .dl button { font: inherit; text-align: left; border: 1px solid #eef0f4; background: #fff; border-radius: 10px; padding: 8px 10px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; }
+.bx-cal-s .dl button b { font-size: 13px; font-weight: 600; color: #111a33; } .bx-cal-s .dl button span { font-size: 11.5px; color: #8a93a8; }
+.bx-cal-s .dl button.on { background: #111a33; border-color: #111a33; } .bx-cal-s .dl button.on b, .bx-cal-s .dl button.on span { color: #fff; }
+.bx-cal-s .dl button.off { opacity: .6; }
+.bx-cal-s .dl .mo { flex-direction: row; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: #1d4590; }
+.bx-cal-s .sl { border: 1px solid #e6e9ef; border-radius: 14px; overflow: auto; max-height: calc(100vh - 220px); }
+.bx-cal-s .sh, .bx-cal-sr { display: grid; grid-template-columns: minmax(200px, 1.6fr) 90px 80px minmax(0, 2fr) 20px; align-items: center; gap: 12px; padding: 10px 16px; }
+.bx-cal-s .sh { position: sticky; top: 0; z-index: 1; background: #f4f6fa; font-size: 12px; font-weight: 600; color: #6d7794; grid-template-columns: minmax(200px, 1.6fr) 90px 80px minmax(0, 2fr) 20px; }
+.bx-cal-sr { width: 100%; font: inherit; text-align: left; background: #fff; border: 0; border-bottom: 1px solid #eef0f4; cursor: pointer; color: #4a5470; }
+button.bx-cal-sr:hover { background: #f3f7ff; }
+.bx-cal-sr .se { display: flex; align-items: center; gap: 10px; min-width: 0; } .bx-cal-sr .se > span { display: flex; flex-direction: column; min-width: 0; }
+.bx-cal-sr .se b { font-size: 13.5px; font-weight: 600; color: #111a33; } .bx-cal-sr .se i { font-style: normal; font-size: 12px; color: #8a93a8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bx-cal-sr .n { font-size: 12.5px; } .bx-cal-sr .n b { font-family: Geist, Inter, sans-serif; font-size: 15px; font-weight: 600; color: #111a33; }
+.bx-cal-sr .tg { display: flex; flex-wrap: wrap; gap: 6px; } .bx-cal-sr .tg span { font-size: 11.5px; padding: 3px 8px; border-radius: 99px; background: #eef2fa; color: #1d4590; } .bx-cal-sr .tg .p { background: #fdeccd; color: #a35a00; }
+.bx-cal-sr.off { cursor: default; background: #fafbfc; } .bx-cal-sr.off .na { grid-column: 2 / -1; font-size: 12.5px; color: #9aa3b8; }
+
+/* ---------- Beat plan calendar (17 Nov user): read-only 14-day view inside the plan-status card (.bxk-*) — no left strokes, flat, hairlines ---------- */
+:is(.app, .modal) .bxk-gen .bxk-h { display: flex; align-items: center; gap: 12px; min-width: 0; }
+:is(.app, .modal) .bxk-gen .bxk-h > svg { display: none; }
+:is(.app, .modal) .bxk-gen .bxk-h .sp { flex: 1; }
+:is(.app, .modal) .bxk-gen .bxk-h .pills { flex: none; }
+:is(.app, .modal) .bxk-bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; margin-top: 4px; }
+:is(.app, .modal) .bxk-bar > .btn { justify-self: start; }
+:is(.app, .modal) .bxk-bar > .pills { justify-self: end; }
+:is(.app, .modal) .bxk-nav { display: flex; align-items: center; gap: 10px; }
+:is(.app, .modal) .bxk-nav b { font-size: 16px; font-weight: 500; letter-spacing: -.012em; color: #14224a; min-width: 150px; text-align: center; white-space: nowrap; }
+:is(.app, .modal) .bxk-arw { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 8px; border: 1px solid #e6e9ef; background: #fff; color: #163a7f; cursor: pointer; padding: 0; }
+:is(.app, .modal) .bxk-arw:hover:not([disabled]) { background: #eef3fd; }
+:is(.app, .modal) .bxk-arw[disabled] { color: #c3cad8; cursor: default; }
+/* month grid */
+:is(.app, .modal) .bxk-month { border: 1px solid #e8ebf1; border-radius: 12px; overflow: hidden; }
+:is(.app, .modal) .bxk-dow { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); background: #f6f7fa; }
+:is(.app, .modal) .bxk-dow span { padding: 10px 12px; font-size: 11.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #6d7794; }
+:is(.app, .modal) .bxk-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px; background: #eef0f4; border-top: 1px solid #eef0f4; }
+:is(.app, .modal) .bxk-c { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-height: 112px; min-width: 0; padding: 8px 10px; background: #fff; border: 0; border-radius: 0; font: inherit; text-align: left; color: #111a33; cursor: pointer; }
+:is(.app, .modal) .bxk-c:hover { background: #f7f9fe; }
+:is(.app, .modal) .bxk-c .bxk-ct { display: flex; align-items: center; gap: 6px; width: 100%; }
+:is(.app, .modal) .bxk-c .dn { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px; border-radius: 99px; font-family: Geist, Inter, system-ui, sans-serif; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; color: #333d55; }
+:is(.app, .modal) .bxk-c .tl { font-size: 11.5px; font-weight: 600; color: #163a7f; }
+:is(.app, .modal) .bxk-c.td { background: #eaf0fc; }
+:is(.app, .modal) .bxk-c.td .dn { background: #163a7f; color: #fff; }
+:is(.app, .modal) .bxk-c .v { font-size: 12px; color: #6b7385; white-space: nowrap; }
+:is(.app, .modal) .bxk-c .v b { font-family: Geist, Inter, system-ui, sans-serif; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; color: #111a33; margin-right: 2px; }
+:is(.app, .modal) .bxk-c .o { font-size: 11.5px; color: #6b7385; font-variant-numeric: tabular-nums; }
+:is(.app, .modal) .bxk-c .fcs { display: flex; flex-wrap: wrap; gap: 4px; max-width: 100%; }
+:is(.app, .modal) .bxk-c .ai { display: inline-flex; align-items: center; gap: 4px; margin-top: auto; font-size: 11px; font-weight: 600; color: #6d4fe0; white-space: nowrap; }
+:is(.app, .modal) .bxk-c .ai svg { color: #6d4fe0; }
+:is(.app, .modal) .bxk-c.out { min-height: 52px; cursor: default; background: repeating-linear-gradient(135deg, #f0f2f6 0 4px, #fafbfc 4px 8px); }
+:is(.app, .modal) .bxk-c.out .dn { color: #a7adba; font-weight: 500; }
+:is(.app, .modal) .bxk-c.om:not(.out) .dn { color: #6b7385; }
+:is(.app, .modal) .bxk-chip, :is(.app, .modal) .bxk-more { display: inline-flex; align-items: center; height: 20px; max-width: 100%; padding: 0 8px; border-radius: 99px; font-size: 11px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: #fdeccd; color: #a35a00; }
+:is(.app, .modal) .bxk-more { background: #f1f3f7; color: #5b6478; }
+/* week grid: SE × 7 days */
+:is(.app, .modal) .bxk-week { border: 1px solid #e8ebf1; border-radius: 12px; overflow: auto; max-height: 560px; }
+:is(.app, .modal) .bxk-wg { min-width: 760px; }
+:is(.app, .modal) .bxk-wr { display: grid; grid-template-columns: minmax(180px, 1.4fr) repeat(7, minmax(78px, 1fr)); border-top: 1px solid #eef0f4; }
+:is(.app, .modal) .bxk-wr.h { position: sticky; top: 0; z-index: 1; border-top: 0; background: #f6f7fa; }
+:is(.app, .modal) .bxk-wr.h > * { padding: 10px 12px; font: inherit; font-size: 11.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #6d7794; background: none; border: 0; text-align: left; }
+:is(.app, .modal) .bxk-wr.h b { font-family: Geist, Inter, system-ui, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: 0; color: #333d55; }
+:is(.app, .modal) .bxk-wr.h button { cursor: pointer; border-radius: 8px; }
+:is(.app, .modal) .bxk-wr.h button:hover { color: #163a7f; }
+:is(.app, .modal) .bxk-wr.h .td, :is(.app, .modal) .bxk-wr.h .td b { color: #163a7f; }
+:is(.app, .modal) .bxk-wr.h .out { color: #a7adba; }
+:is(.app, .modal) .bxk-wr .se { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 8px 12px; color: #111a33; text-decoration: none; }
+:is(.app, .modal) .bxk-wr .se b { font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+:is(.app, .modal) .bxk-wr a.se:hover b { color: #163a7f; }
+:is(.app, .modal) .bxk-wr .c { position: relative; display: flex; align-items: baseline; gap: 6px; padding: 8px 12px; min-width: 0; }
+:is(.app, .modal) .bxk-wr .c b { font-family: Geist, Inter, system-ui, sans-serif; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; color: #111a33; }
+:is(.app, .modal) .bxk-wr .c em { font-style: normal; font-size: 11.5px; color: #6b7385; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+:is(.app, .modal) .bxk-wr .c.td { background: #f3f6fd; }
+:is(.app, .modal) .bxk-wr .c .fd { position: absolute; top: 8px; right: 8px; width: 6px; height: 6px; border-radius: 50%; background: #e8bd52; }
+:is(.app, .modal) .bxk-wr .c.off { align-items: center; font-size: 11.5px; color: #8a93a8; background: repeating-linear-gradient(135deg, #f0f2f6 0 4px, #fafbfc 4px 8px); }
+:is(.app, .modal) .bxk-wr .c.out { background: repeating-linear-gradient(135deg, #f0f2f6 0 4px, #fafbfc 4px 8px); }
+:is(.app, .modal) .bxk-wr.t { position: sticky; bottom: 0; background: #f6f7fa; }
+:is(.app, .modal) .bxk-wr.t .se { font-size: 12.5px; font-weight: 600; color: #333d55; }
+:is(.app, .modal) .bxk-wr.t .c.td { background: #eaf0fc; }
+/* day list (Day view + day pop-up) */
+:is(.app, .modal) .bxk-sum { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin: 0 0 16px; font-size: 12.5px; color: #5b6478; }
+:is(.app, .modal) .bxk-sum b { font-family: Geist, Inter, system-ui, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; color: #111a33; }
+:is(.app, .modal) .bxk-sum .ai { display: inline-flex; align-items: center; gap: 5px; color: #6d4fe0; }
+:is(.app, .modal) .bxk-sum .ai b { color: #6d4fe0; }
+:is(.app, .modal) .bxk-sum .f { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+:is(.app, .modal) .bxk-tbl { display: flex; flex-direction: column; }
+:is(.app, .modal) .bxk-tr { display: grid; grid-template-columns: minmax(170px, 1.5fr) minmax(110px, 1fr) 110px 80px minmax(120px, 1fr) 120px; gap: 14px; align-items: center; min-height: 52px; padding: 0 16px; border-bottom: 1px solid #eef0f4; color: #111a33; text-decoration: none; font-size: 13px; }
+.app a.bxk-tr:hover { background: #f7f9fe; }
+:is(.app, .modal) .bxk-tr.h { min-height: 40px; background: #f6f7fa; border: 0; border-radius: 10px; font-size: 11.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #6d7794; }
+:is(.app, .modal) .bxk-tr .n { text-align: right; font-family: Geist, Inter, system-ui, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; }
+:is(.app, .modal) .bxk-tr.h .n { font-family: inherit; }
+:is(.app, .modal) .bxk-tr .se { display: flex; align-items: center; gap: 8px; min-width: 0; }
+:is(.app, .modal) .bxk-tr .se b { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+:is(.app, .modal) .bxk-tr .ds { color: #5b6478; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+:is(.app, .modal) .bxk-tr .fc { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
+:is(.app, .modal) .bxk-tr .faint { font-style: normal; color: #a7adba; }
+:is(.app, .modal) .bxk-day { border-top: 1px solid #eef0f4; padding-top: 16px; }
+:is(.app, .modal) .bxk-pop .bxk-tbl { max-height: 60vh; overflow: auto; }
+@media (max-width: 900px) {
+  :is(.app, .modal) .bxk-bar { grid-template-columns: 1fr auto; } :is(.app, .modal) .bxk-bar > .bxk-nav { grid-column: 1 / -1; grid-row: 2; justify-content: center; }
+  :is(.app, .modal) .bxk-c { min-height: 76px; padding: 6px; } :is(.app, .modal) .bxk-c .o, :is(.app, .modal) .bxk-c .fcs, :is(.app, .modal) .bxk-c .ai, :is(.app, .modal) .bxk-c .tl { display: none; } :is(.app, .modal) .bxk-c .v b { font-size: 14px; }
+  :is(.app, .modal) .bxk-tbl { overflow-x: auto; } :is(.app, .modal) .bxk-tr { min-width: 760px; }
+}
+:is(.app, .modal) .bxk-tr.h > * { white-space: nowrap; }
+:is(.app, .modal) .bxk-tr { grid-template-columns: minmax(170px, 1.4fr) minmax(110px, 1fr) 118px 76px minmax(170px, 1.2fr) 112px; }
+:is(.app, .modal) .bxk-tr .fc { flex-wrap: nowrap; overflow: hidden; }
+
+/* Beat plans calendar pop-up (17 Nov user, reference "Bright" calendar): one continuous grid with hairline dividers,
+   tinted rounded header row, date number top-right, hatched days outside the plan window, today tinted — no separate boxes */
+.bx-cal-m { border: 1px solid #e8ebf1; border-radius: 8px; overflow: hidden; }
+.bx-cal-m .wk, .bx-cal-m .gr { gap: 1px !important; }
+.bx-cal-m .wk { margin: 0 !important; background: #f3f5f9; }
+.bx-cal-m .wk span { padding: 10px 12px !important; text-align: center; font-size: 11.5px !important; font-weight: 600 !important; letter-spacing: .08em; text-transform: uppercase; color: #6d7794 !important; }
+.bx-cal-m .gr { background: #eef0f4; }
+.bx-cal-m .cd { min-height: 96px !important; border: 0 !important; border-radius: 0 !important; background: #fff !important; padding: 8px 10px !important; }
+.bx-cal-m .cd .dn { align-self: flex-end; font-size: 12.5px !important; font-weight: 500 !important; color: #3b4663 !important; }
+.bx-cal-m .cd.pad, .bx-cal-m .cd.past, .bx-cal-m .cd.fut { background: repeating-linear-gradient(135deg, #fff 0 6px, #f3f5f9 6px 7px) !important; }
+.bx-cal-m .cd.pad .dn, .bx-cal-m .cd.past .dn, .bx-cal-m .cd.fut .dn { color: #b3bacb !important; }
+.bx-cal-m .cd.fut .s { display: none; }
+.bx-cal-m .cd.pl { cursor: pointer; }
+.bx-cal-m .cd.pl:hover { background: #f8faff !important; }
+.bx-cal-m .cd.pl.td { background: #eef3fd !important; box-shadow: inset 0 0 0 1.5px #163a7f; }
+.bx-cal-m .cd.pl.td .dn em { order: -1; }
+.bx-cal-m .cd.pl b { font-size: 20px !important; margin-top: 2px !important; }
+.bx-cal-m .cd .u { font-size: 11.5px; color: #6d7794; }
+.bx-cal-m .cd .s { font-size: 11px !important; }
+
+/* Beat plans calendar (17 Nov user round 2) */
+.bx-cal-m .cd .vc-tag, .bx-cal-m .cd .vc-tag.pos, .bx-cal-m .cd .vc-tag.mute { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border-radius: 99px; font-size: 11.5px; font-weight: 600; }
+.bx-cal-m .cd .vc-tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.bx-cal-m .cd .vc-tag.pos { background: #d6f1e1; color: #0b7a47; }
+.bx-cal-m .cd .vc-tag.mute { background: #f3f5f9; color: #6d7794; }
+.bx-cal-m .cd.fut .vc-tag { display: inline-flex; }
+.bx-cal-m .cd .dn { flex-direction: row; justify-content: flex-end; width: 100%; }
+/* Today: design-system chip (navy tint, navy text, 11.5/600, 99px) — not a dark pill */
+.bx-cal-m .cd .dn em { background: #eef3fd !important; color: #1d4590 !important; font-size: 11.5px !important; height: 20px; display: inline-flex; align-items: center; padding: 0 8px !important; margin-right: auto; }
+.bx-cal-m .cd.pl.td { background: #f8faff !important; box-shadow: inset 0 0 0 1px #c9d6f2 !important; }
+/* top bar: Back · date selector (‹ date ›, like the reference) · switcher on the right */
+.bx-cal-top { display: grid !important; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; margin-bottom: 16px; }
+.bx-cal-top > .btn { justify-self: start; }
+.bx-cal-top > .pills, .bx-cal-top > span:last-child { justify-self: end; }
+.bx-dsel { display: inline-flex; align-items: center; gap: 12px; }
+.bx-dsel b { min-width: 170px; text-align: center; font-size: 16px; font-weight: 600; color: #111a33; }
+.bx-dsel .ar { width: 32px; height: 32px; border-radius: 8px; border: 1px solid #e6e9ef; background: #fff; display: inline-grid; place-items: center; color: #3b4663; cursor: pointer; }
+.bx-dsel .ar:hover:not([disabled]) { background: #f3f7ff; } .bx-dsel .ar[disabled] { color: #c3cad8; cursor: default; }
+/* day list of SEs, now full width (no left date column) */
+.bx-cal-s2 .sl { border: 1px solid #e8ebf1; border-radius: 8px; overflow: hidden; }
+.bx-cal-ai { margin: 0 0 16px !important; }
+.bx-cal-s2 .sl { overflow: auto; max-height: calc(100vh - 240px); }
+.bx-cal-s2 .sh { display: grid; grid-template-columns: minmax(200px, 1.6fr) 90px 80px minmax(0, 2fr) 20px; align-items: center; gap: 12px; padding: 10px 16px; position: sticky; top: 0; z-index: 1; background: #f3f5f9; font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #6d7794; }
+.bx-cal-s2 .sh > span:nth-child(2), .bx-cal-s2 .sh > span:nth-child(3), .bx-cal-s2 .bx-cal-sr .n { text-align: right; }
+
+/* 17 Nov: Today's Beat Execution — attention rows are marked, not washed: red dot before the SE, red status pill */
+.app .main tr.bx-att > td { background: transparent !important; }
+.app .main tr.bx-att:hover > td { background: #f8faff !important; }
+.app .main tr.bx-att td:last-child, .app .main tr.bx-att td:nth-last-child(2) { color: inherit; }
+.app .main tr.bx-att > td:first-child { position: relative; }
+.app .main tr.bx-att > td:first-child::before { content: ""; position: absolute; left: 4px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: #d93a2f; }
+.app .main tr.bx-att .badge { background: #fdecea !important; color: #c0322a !important; } .app .main tr.bx-att .badge .d { background: #d93a2f !important; }
+.app.app:not([class^="app r-command"]) .main #tbl-bx-exec tr.bx-att .badge.badge { background: #fdecea !important; color: #c0322a !important; }
+
+/* ===== 17 Nov 2026 · field-ops audit (Beat): design-system status tokens, no left-border dividers or strokes, mid-blue bars ===== */
+/* warning tints use the design-system Warning token (#fdeccd / #a35a00 / #e8bd52) instead of ad-hoc yellows */
+.r-beat .bx-st.wn { background: #fdeccd; color: #a35a00; }
+.r-beat .bx-li.bx-c .r4.wn { color: #a35a00; border-top-color: #fdeccd; }
+.bx-bh.wn { border-color: #fdeccd; background: #fff; }
+.bx-bh.wn dl > div { border-left-color: transparent; }
+/* no left strokes on cards / rows: urgency is carried by the wash and the reason line */
+.bx-li.urg, .r-beat .bx-li.attn, .r-beat .bx-li.on, .bp .bp-st.hl, .bx-ic.bx-tkc.on { box-shadow: none !important; }
+.bx-i, .bx-i.warn { border-left: 0 !important; }
+/* stat strips: spacing (gap) instead of vertical left-border dividers */
+.bx.bp .bp-kt, .bx.bp .bp-kt:nth-child(n) { border-left: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
+.bx.bp .bp-kst { column-gap: 24px; }
+.bx-bh dl > div, .bx-bh dl > div:nth-child(n) { border-left: 0 !important; padding-left: 0 !important; }
+.bx-bh dl { column-gap: 24px; }
+.bp-k3, .bp-sup, .bx-sum { column-gap: 20px; }
+.bp-k3 > div, .bp-sup > div, .bx-sum > div, .bx-sum > div:nth-child(n) { border-left: 0 !important; padding-left: 0 !important; }
+/* map + itinerary split: top divider when stacked, plain gap side by side */
+.bx.bp .bp-ov .bp-mapc.bx-trk { border-left: 0 !important; }
+/* neutral progress fills use the mid-blue gradient (status-coloured fills keep their status colour) */
+.r-beat .bx-cbar i:not(.ok):not(.wn):not(.bad), .bx-mbar .tr .fill { background: linear-gradient(90deg, #9db7ec 0%, #7d9de0 45%, #5b80d0 80%, #3d63b8 100%) !important; }
+.bx-mbar .tr { background: #eef0f4 !important; }
+
+/* 17 Nov user: Field Activity progress bar — the marker is labelled ("9 due" = visits that should be done by now) */
+.app .bx-cbar { position: relative; margin-top: 14px; }
+.app .bx-cbar em .bx-dl { position: absolute; bottom: calc(100% + 2px); left: 50%; transform: translateX(-50%); font-style: normal; font-size: 10.5px; font-weight: 600; line-height: 1; color: #6d7794; white-space: nowrap; pointer-events: none; }

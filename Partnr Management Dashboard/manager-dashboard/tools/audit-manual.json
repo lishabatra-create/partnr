@@ -1,0 +1,30 @@
+{
+  "Overview": [
+    "Header: \"Good afternoon, Amit Joshi\" and the filters are not on one row; the City / Dark store filters drop below (B3).",
+    "Field activity: the gauge mixes light and mid blue ticks; filled ticks should all be the primary blue (A3, E11).",
+    "Field activity stat tiles (Visits, Calls, Orders) and the Conversion row are not the system stat tile (D10).",
+    "Team health, Customer base and Live campaigns bars use different blues and heights; they should be the split bar with key (E12) and progress bar (E1).",
+    "KPI subtexts lead with numbers (\"68% of target ↗ +1.0%\") (I1)."
+  ],
+  "Nudges": [
+    "Rules & parameters: the table sits inside a white card; a table is never framed inside a card (D11).",
+    "Nudge outcomes today: the bar blue differs from other progress bars (A3)."
+  ],
+  "Targets & Allocation": [
+    "Fixed 1 Dec: a white column showed behind the KPI AI note.",
+    "KPI AI note text is 6 lines of numbers; it should be 2 lines (max 3) saying what is happening and why (F6).",
+    "Header: Week / Month is the period control; for targets the month is the unit, so the control should be Month with the current week shown inside it (to decide).",
+    "KPI subtexts \"Expected finish 90% of target\": replace with pace for today (\"On pace for today\" / \"32% done, should be 35%\") in words (I1). Data should not show every KPI green; add realistic variation (some behind).",
+    "Ways to close the gap: title should say by when (\"Ways to close the gap by 30 Nov\"); the AI card fill is lighter than the system AI fill (F1).",
+    "Nudge cards (\"Nudge 11 SEs\"): the ₹4.84 L figure is hard to read and the layout wastes space; both cards need the same one-line subtext.",
+    "Sales target by week: show the 4 weeks of the month; the weekly target is the month target ÷ 4, so the grey target bars are equal height; vary the achieved bars (some behind) (E4).",
+    "Progress by city: the View by City filter is not the system dropdown (C2); column spacing is uneven (tight on Total / Partnr / Orders / Unique customers, wide on New / Reactivated / Status) (A8 table); sort order is unclear (should be most behind first, and say so); add search like other tables (C3).",
+    "Progress by dark store and by SE need the same treatment as by city.",
+    "Section titles: Sales target by week has its title inside the card, Progress by city outside. One rule: the title is always inside the white container; a table section is a table card (D11).",
+    "Allocation gaps: AI card not responsive (empty space on the right); tags are too long (\"Room to take more\", \"Target heavy for its potential\"); subtext one line; CTA always on the right (F1).",
+    "Allocated targets: the table sits inside a card (D11)."
+  ],
+  "Incentives & Payouts": [
+    "To review next (your notes pending)."
+  ]
+}

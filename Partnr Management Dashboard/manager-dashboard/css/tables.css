@@ -1,0 +1,143 @@
+/* =====================================================================
+   Shared table language (all pages using P.table) — Inventory / Untitled UI style.
+   White card, 8px corners, #e8ebf1 hairlines · tinted header row with rounded ends · 12px medium labels ·
+   brand-coloured sort arrows · 60px+ rows with hairline dividers · "N selected" header · Items per page + Page X of N footer.
+   ===================================================================== */
+.tbl-wrap { background: #fff; border: 1px solid #e8ebf1 !important; border-radius: 8px !important; box-shadow: none !important; overflow: hidden; }
+.card .tbl-wrap { border: 1px solid #e8ebf1 !important; }
+.tbar { gap: 8px; padding: 12px 16px; border-bottom: 1px solid #eef0f4; }
+.tbar .tsearch input { height: 36px; width: 260px; border-radius: 8px; border: 1px solid #e8ebf1; background: #fff; font-size: 13px; }
+.tbar .tsearch input:focus { border-color: #8fb0e8; box-shadow: 0 0 0 3px rgba(22, 58, 127, .08); }
+.tbar .tsearch svg { top: 11px; }
+.tbar .btn.sm, .tbar select.inp { height: 34px; border-radius: 8px !important; }
+.tscroll { padding: 0 !important; }
+table.t { font-size: 13px; border-collapse: separate; border-spacing: 0; }
+table.t thead th { background: #f4f6fa !important; color: #6d7794; font-size: 12px; font-weight: 500; letter-spacing: 0; text-transform: none; padding: 12px 14px; border-bottom: 0; white-space: nowrap; }
+table.t thead tr th:first-child { border-top-left-radius: 0 !important; border-bottom-left-radius: 0 !important; }
+table.t thead tr th:last-child { border-top-right-radius: 0 !important; border-bottom-right-radius: 0 !important; }
+table.t th.s:hover { color: #14224a; }
+table.t th .ar { color: #163a7f; opacity: .55; margin-left: 4px; font-size: 11px; }
+table.t th.sorted { color: #163a7f !important; } table.t th.sorted .ar { opacity: 1; }
+table.t td { padding: 14px 14px; border-bottom: 1px solid #eef0f4; color: #374151; vertical-align: middle; }
+table.t tr:last-child td { border-bottom: 0; }
+table.t td b, table.t td .b { color: #14224a; font-weight: 600; }
+table.t tr.click:hover td { background: #f8f9fc; }
+table.t tr.sel td { background: #f3f6fd !important; }
+table.t td.chk, table.t th.chk { width: 44px; padding-left: 16px; padding-right: 0; }
+table.t input[type="checkbox"] { width: 16px; height: 16px; accent-color: #163a7f; border-radius: 4px; }
+table.t tr.grp td { background: #fafbfc; font-weight: 600; padding-top: 10px; padding-bottom: 10px; }
+table.t tr.grp:hover td { background: #f3f5f9; }
+table.t tr.tot td { background: #fafbfc; }
+/* "N selected" replaces the header row */
+table.t thead tr.tsel-on th { background: #eef3fd !important; }
+table.t th.tsel { color: #163a7f; }
+.tsel-b { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tsel-b b { color: #163a7f; font-weight: 600; margin-right: 6px; }
+.tsel-b .btn.xs { height: 28px; border-radius: 8px !important; background: #fff; border: 1px solid #c9d6f2; color: #163a7f; }
+.tsel-b .linkbtn { margin-left: auto; }
+/* footer: Items per page (left) · range · ‹ Page X of N › (right) */
+.tfoot { display: flex; align-items: center; gap: 16px; padding: 12px 16px; border-top: 1px solid #eef0f4; color: #6d7794; font-size: 13px; }
+.tfoot .tf-ipp { display: inline-flex; align-items: center; gap: 8px; }
+.tfoot .tf-ipp select { height: 32px; border: 1px solid #e8ebf1; border-radius: 8px; padding: 0 26px 0 10px; font: inherit; color: #14224a; background-color: #fff; }
+.tfoot .tf-sum { margin-left: auto; }
+.tfoot .pg { display: inline-flex; align-items: center; gap: 8px; }
+.tfoot .pg .num { background: none !important; color: #14224a !important; padding: 0 4px !important; font-weight: 500; }
+.tfoot .pg .btn.icon { width: 34px; height: 34px; border-radius: 8px !important; border: 1px solid #e8ebf1; background: #fff; }
+.tfoot .pg .btn.icon:disabled { opacity: .45; }
+@media (max-width: 640px) { .tfoot { flex-wrap: wrap; } .tfoot .tf-sum { display: none; } .tfoot .pg { margin-left: auto; } .tbar .tsearch, .tbar .tsearch input { width: 100%; } }
+/* when rows are selected the column header row stays (for column widths) but collapses under the "N selected" row */
+table.t thead tr.th-cols { visibility: collapse; }
+table.t thead tr.th-cols th { padding-top: 0; padding-bottom: 0; line-height: 0; height: 0; }
+/* Shared KPI card icon size */
+.r-command .c5-kpi .c5-ic svg { width: 16px; height: 16px; }
+
+/* Checkboxes: never dark/grey native controls (even when the device is in dark mode) — white box, very light grey border, navy when ticked */
+:root, .app { color-scheme: light; }
+.app input[type="checkbox"] { -webkit-appearance: none; appearance: none; width: 16px; height: 16px; margin: 0; flex: none; border: 1.5px solid #d6dbe4; border-radius: 4px; background: #fff; cursor: pointer; display: inline-grid; place-content: center; vertical-align: middle; transition: background .12s, border-color .12s; }
+.app input[type="checkbox"]:hover { border-color: #b9c3d6; }
+.app input[type="checkbox"]:checked { background: #163a7f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.2 6.8 11 12 5.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat; border-color: #163a7f; }
+.app input[type="checkbox"]:indeterminate { background: #163a7f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8h7' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / 14px no-repeat; border-color: #163a7f; }
+.app input[type="checkbox"]:focus-visible { outline: 2px solid #4f86ef; outline-offset: 2px; }
+.app input[type="checkbox"]:disabled { background: #f5f6f8; border-color: #e6e9ef; cursor: not-allowed; }
+/* Segmented pill groups everywhere: white track with a hairline instead of a grey fill */
+.r-command .pills { background: #fff !important; border: 1px solid #e6eaf1 !important; }
+/* KPI card rows: 8px between cards (Command Centre, Needs attention, Team) */
+.r-command .c5-row:has(> .c5-kpi) { gap: 8px !important; }
+/* Checkbox column: never clip the box */
+.r-command table.t td.chk, .r-command table.t th.chk { padding-left: 14px !important; padding-right: 8px !important; overflow: visible !important; width: 44px; text-align: left; }
+
+/* Priority and status as standard UI tags (Untitled-style): white tag, hairline border, coloured dot, 6px corners */
+.r-command .na-p, .r-command .na-st { display: inline-flex !important; align-items: center; gap: 6px; height: 24px; padding: 0 8px !important; border: 1px solid #e4e7ec !important; border-radius: 6px !important; background: #fff !important; font-size: 12px !important; font-weight: 500 !important; color: #344054 !important; white-space: nowrap; box-shadow: none !important; }
+.r-command .na-p::before, .r-command .na-st::before { content: ''; width: 6px; height: 6px; border-radius: 50%; flex: none; box-shadow: none !important; background: #98a2b3; }
+.r-command .na-p.critical::before { background: #d92d20; } .r-command .na-p.high::before { background: #e8833a; } .r-command .na-p.medium::before { background: #4f86ef; } .r-command .na-p.low::before { background: #98a2b3; }
+.r-command .na-p.critical, .r-command .na-p.od { color: #b42318 !important; border-color: #fecdca !important; background: #fffbfa !important; }
+.r-command .na-st.s-open::before { background: #e8833a; } .r-command .na-st.s-progress::before { background: #4f86ef; } .r-command .na-st.s-awaiting::before { background: #e2a400; } .r-command .na-st.s-resolved::before { background: #17895c; }
+/* =====================================================================
+   18 Nov user: ONE table style on every page = the Cohort composition table (My Team).
+   Framed hairline box (8px corners) · light tinted header inside it · small uppercase labels, tight tracking ·
+   compact rows with hairline dividers · numbers in Geist, ink colour, right-aligned. Overrides every page-level table rule.
+   ===================================================================== */
+.app.app #main table:has(> thead) { border-collapse: separate !important; border-spacing: 0 !important; }
+.app.app #main table:has(> thead) > thead th {
+  background: #f7f8fb !important; color: #6d7794 !important; font-family: Inter, system-ui, sans-serif !important;
+  font-size: 11.5px !important; font-weight: 600 !important; letter-spacing: .04em !important; text-transform: uppercase !important;
+  padding-top: 10px !important; padding-bottom: 10px !important; height: auto !important; line-height: 1.3 !important;
+  border-top: 0 !important; border-bottom: 1px solid #eef0f4 !important; border-radius: 0 !important; box-shadow: none !important; }
+.app.app #main table:has(> thead) > thead th.sorted { color: #163a7f !important; }
+.app.app #main table:has(> thead) > tbody > tr > td { padding-top: 12px !important; padding-bottom: 12px !important; border-top: 0 !important; border-bottom: 1px solid #eef0f4 !important; }
+.app.app #main table:has(> thead) > tbody > tr:last-child > td { border-bottom: 0 !important; }
+/* the frame sits on the table's own scroll box (P.table) or on the table itself (hand-built tables) */
+.app.app #main .tscroll:has(> table) { border: 1px solid #eef0f4 !important; border-radius: 8px !important; overflow: auto; background: #fff; }
+.app.app #main table:has(> thead):not(.tscroll > table) { border: 1px solid #eef0f4 !important; border-radius: 8px !important; overflow: hidden; background: #fff; }
+.app.app #main .tbl-wrap:has(> .tscroll) { border: 0 !important; background: none !important; overflow: visible !important; }
+.app.app #main .tbl-wrap > .tbar { border-bottom: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
+.app.app #main .tbl-wrap > .tfoot { border-top: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
+/* numbers: Geist, ink, right-aligned */
+.app.app #main table:has(> thead) td.num, .app.app #main table:has(> thead) th.num { text-align: right !important; }
+.app.app #main table:has(> thead) td.num { font-family: Geist, Inter, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+/* every row the same: leaderboard top-3 rows no longer larger than the rest (rank chip stays) */
+.app.app #main table .pi-who.pi-top .pi-av { width: 36px !important; height: 36px !important; box-shadow: none !important; }
+.app.app #main table .pi-who.pi-top b { font-size: 13px !important; font-weight: 600 !important; color: #14224a !important; }
+/* labels stay on one line where the table has room (All SEs, leaderboard); elsewhere they may wrap rather than add sideways scrolling */
+.app.app #main section.tm-all table > thead th, .app.app #main #pi-board table > thead th { white-space: nowrap !important; }
+/* phone width: tables scroll sideways inside their frame (never the page); the div-built Cohort table keeps its columns; table toolbars wrap with search on its own line */
+@media (max-width: 640px) {
+  .app.app #main [role="table"].tm14-ct { overflow-x: auto !important; -webkit-overflow-scrolling: touch; }
+  .app.app #main [role="table"].tm14-ct > .tm14-cr { min-width: 600px; }
+  .app.app #main .tbl-wrap .tbar { flex-wrap: wrap !important; }
+  .app.app #main .tbl-wrap .tbar .tsearch { flex: 1 1 100% !important; width: 100% !important; min-width: 0; }
+  .app.app #main .tbl-wrap .tbar .tsearch input { width: 100% !important; }
+}
+@media (max-width: 640px) {
+  .app.app #main .ts13-ctl { flex-wrap: wrap !important; row-gap: 8px; }
+  .app.app #main .ts13-ctl > .ts13-q { flex: 1 1 100% !important; width: 100% !important; }
+  .app.app #main .cpx-perf { grid-template-columns: minmax(0, 1fr) !important; }
+  .app.app #main .cpx-perf > .tbl-wrap > .tbar { grid-column: 1 !important; grid-row: 2 !important; justify-content: flex-start !important; margin-top: 10px !important; }
+}
+/* =====================================================================
+   18 Nov user, GLOBAL rules for every page (think.md §6):
+   · 8px between the date switcher and the quick filters (smaller than the gap between sections)
+   · a section that is just a table has NO frame around it: title, search and filters sit on the page, on ONE line;
+     the table keeps its own hairline frame; an AI line goes under that row, above the table
+   · every table cell and header left-aligned; header labels on one line (the table scrolls sideways instead)
+   ===================================================================== */
+.app.app .main.main .hero2:has(+ .fbar), .app.app .main.main > .hero2.hero2:has(+ .fbar) { margin-bottom: 2px !important; padding-bottom: 6px !important; }
+.app.app .main .hero2 + .fbar { padding-bottom: 24px !important; }
+.app.app #main section.card:has(> .tbl-wrap):not(:has(> :not(.tbl-wrap):not(.ch):not(.tm5-ch):not(.ds-sh):not([class*="ai"]):not(.c5-h):not(.pi2-ch))) { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+.app.app #main section:has(> .tbl-wrap > .tbar):has(> .ch, > .tm5-ch, > .ds-sh) { display: grid !important; grid-template-columns: max-content minmax(0, 1fr); column-gap: 16px; align-items: center; }
+.app.app #main section:has(> .tbl-wrap > .tbar):has(> .ch, > .tm5-ch, > .ds-sh) > :is(.ch, .tm5-ch, .ds-sh) { grid-column: 1; grid-row: 1; margin: 0 !important; padding: 0 !important; position: static !important; }
+.app.app #main section:has(> .tbl-wrap > .tbar):has(> .ch, > .tm5-ch, > .ds-sh) > .tbl-wrap { display: contents !important; }
+.app.app #main section:has(> .tbl-wrap > .tbar):has(> .ch, > .tm5-ch, > .ds-sh) > .tbl-wrap > .tbar { grid-column: 2; grid-row: 1; justify-content: flex-end; flex-wrap: nowrap; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; }
+.app.app #main section:has(> .tbl-wrap > .tbar):has(> .ch, > .tm5-ch, > .ds-sh) > .tbl-wrap > .tbar > .sp { display: none; }
+.app.app #main section:has(> .tbl-wrap > .tbar):has(> .ch, > .tm5-ch, > .ds-sh) > .tbl-wrap > :not(.tbar),
+.app.app #main section:has(> .tbl-wrap > .tbar):has(> .ch, > .tm5-ch, > .ds-sh) > :not(.ch):not(.tm5-ch):not(.ds-sh):not(.tbl-wrap) { grid-column: 1 / -1; }
+.app.app #main section:has(> .tbl-wrap > .tbar):has(> .ch, > .tm5-ch, > .ds-sh) > .tbl-wrap > .tscroll { margin-top: 16px; }
+.app.app #main table:has(> thead) > thead > tr > th, .app.app #main table:has(> thead) > tbody > tr > td, .app.app #main table:has(> thead) td.num, .app.app #main table:has(> thead) th.num { text-align: left !important; }
+.app.app.app #main table:has(> thead) > thead > tr > th { white-space: nowrap !important; }
+@media (max-width: 900px) {
+  .app.app #main section:has(> .tbl-wrap > .tbar):has(> .ch, > .tm5-ch, > .ds-sh) { grid-template-columns: minmax(0, 1fr); }
+  .app.app #main section:has(> .tbl-wrap > .tbar):has(> .ch, > .tm5-ch, > .ds-sh) > .tbl-wrap > .tbar { grid-column: 1; grid-row: 2; justify-content: flex-start; flex-wrap: wrap; margin-top: 12px !important; }
+}
+/* 18 Nov user: every table has a white fill (no frame added) — the page canvas no longer shows through the rows */
+.app.app #main table:has(> thead), .app.app #main [role="table"], .modal table:has(> thead) { background-color: #fff !important; }
+.app.app #main .tscroll:has(> table) { background-color: #fff !important; }
