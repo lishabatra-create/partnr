@@ -1,5 +1,5 @@
 # Global components (and what the old "Overall Context" chat knew)
-Read `rules.md`, then this page. App layers: fix80 (headings, pop-ups, round close, asterisk), fix81 (buttons, chips, fields, menu text, page colours), fix82 (designer list of 20 Dec, all areas), fix83 (photo field: one size, 96, in every state; waiting for review in Figma 523:773), next free fix84–fix99.
+Read `rules.md`, then this page. App layers: fix80 (headings, pop-ups, round close, asterisk), fix81 (buttons, chips, fields, menu text, page colours), fix82 (designer list of 20 Dec, all areas), fix83 (photo field: one size, 96, in every state; waiting for review in Figma 523:773), fix84 (all global components matched to Figma), next free fix85–fix99.
 **Owns:** Figma Components page 22:3, the colour variables and text styles, and the shared look of these in the app. Module cards and screens belong to the five area chats. A change here shows on every screen, so check one screen per area, not all.
 
 ## Globals in Figma (file `zwOlzvbAPeDidw5jR1G0fX`)
@@ -19,7 +19,7 @@ Button 57:98 · Special button 68:19 · Icon button 97:52 · Icon button (outlin
 
 ## State, 20 Dec
 - Checkpoint 1f55f5a saved, not published. The app opens without errors.
-- Matching every component with Figma was stopped partway to save usage. Don't restart it unless asked.
+- Every component on page 22:3 was measured against the app on all 247 demo states and matched (fix84). Cohort tag is final (designer, 20 Dec): colour at 14%, 6px dot, ink text. Different on purpose: gold gate lock, call screen Recording tag, scheme corner tags.
 - Figma still has the old Mechanic card Band=Follow-up 450:1846 (unused) and an empty duplicate frame 466:3516 on Notifications. Delete only if the designer says so.
 
 - Card shadow (20 Dec) = Figma Shadow/Card, one value `--sh-card` in `ps-tokens`; change it there only. Coloured cards (nudge, AI, tip, streak backing, targets) keep their own shadow.
