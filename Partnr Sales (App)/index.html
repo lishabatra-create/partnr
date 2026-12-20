@@ -17285,6 +17285,7 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .cm-prof .se-logout{margin-top:24px!important;}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .device-screen:has(.cm-hs) .statusbar{background:#2457C5!important;background-image:none!important;color:#fff!important;}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .cm-hs .cm-home>.cm-fold{margin-top:0!important;}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .cm-page #cm-note{resize:none!important;}
 </style>
 <script id="fix85js">
 /* fix85 (20 Dec): Manager app. A separate demo at #/manager, starts at sign in. Tabs: Home (all mechanics), SEs, Visits. Profile and notifications open from the Home top bar.
@@ -17374,7 +17375,7 @@ const Mech=()=>{const {e,y,oe,n,we,rt,sh,Vr,z,Empty}=X(),{state:p}=oe(),go=we(),
    e("div",{className:"chips mx-chips cm-chips",role:"tablist","aria-label":"Quick filters"},chips.map(x=>e("button",{key:x.k,role:"tab","aria-selected":!s&&tab===x.k,className:"chip "+(!s&&tab===x.k?"active":""),onClick:()=>{sq("");set({tab:x.k})}},x.icon?e(x.icon,{size:16}):I(PA.star,16)," ",x.l,x.k!=="top"&&e("span",{className:"count tnum"},num(sets[x.k].length)))))),
   e("div",{className:"cm-body"},list.length?e(List,{k:s||tab,list,sort:st.sort,setSort:v=>set({sort:v}),
     label:s?num(list.length)+(list.length===1?" mechanic":" mechanics"):tab==="all"?"All mechanics":tab==="top"?"Top 50 mechanics":cur.l,hint:s?null:tab==="top"?"Best sales in the last 90 days":null})
-   :e(Empty,{icon:n.Search,title:s?`No mechanic called \u201C${q.trim()}\u201D`:`No mechanics in \u201C${cur.l}\u201D`,body:s?"Check the spelling, or search by owner, area or phone.":"Try another filter.",action:e("button",{className:"btn ghost sm",onClick:()=>{sq("");if(!s)set({tab:"all"})}},s?"Clear search":"Show all mechanics")}))),
+   :e(Empty,{icon:n.Search,title:s?`No mechanic called \u201C${q.trim()}\u201D`:`No mechanics in \u201C${cur.l}\u201D`,body:s?"Check the spelling, or search by owner or phone.":"Try another filter.",action:e("button",{className:"btn ghost sm",onClick:()=>{sq("");if(!s)set({tab:"all"})}},s?"Clear search":"Show all mechanics")}))),
   st.loc==="ask"&&e(LocAsk))};
 /* phone permission, same look as the sales app's sign in permissions */
 const LocAsk=()=>{const {e,n}=X(),b=(t,v)=>e("button",{className:"pm-dlg-b",onClick:()=>set({loc:v})},t);
@@ -17395,7 +17396,7 @@ const SePage=({id})=>{const {e,y,oe,n,we,Top,Screen,Empty}=X(),{state:p}=oe(),se
    e(Facts,{rows:[["Mechanics",se.n],["Visits this week",se.visits],["Orders this week",se.orders]]}),
    e("a",{className:"btn ghost block",href:"tel:"},e(n.Phone,{size:18})," Call")),
   e(H2,{t:"Their mechanics"}),e(Find,{v:q,set:sq,ph:"Search mechanics"}),
-  list.length?e(List,{k:s,list,sort,setSort:ss,noSe:true,label:list.length+(list.length===1?" mechanic":" mechanics")}):e(Empty,{icon:n.Search,title:`No mechanic called \u201C${q.trim()}\u201D`,body:"Check the spelling, or search by owner or area."})))};
+  list.length?e(List,{k:s,list,sort,setSort:ss,noSe:true,label:list.length+(list.length===1?" mechanic":" mechanics")}):e(Empty,{icon:n.Search,title:`No mechanic called \u201C${q.trim()}\u201D`,body:"Check the spelling, or search by owner."})))};
 const back=to=>{const go=X().we();return ()=>window.history.state&&window.history.state.idx>0?go(-1):go(to,{replace:true})};
 
 /* ---------- 3. Mechanic, then check in ---------- */
@@ -17426,19 +17427,20 @@ const MPage=({id,d})=>{const {e,y,oe,we,n,_n,Top,Screen}=X(),{state:p}=oe(),st=u
 
 /* ---------- 4. Visit running, check out, save ---------- */
 const useSec=t0=>{const {y}=X(),[,f]=y.useState(0);y.useEffect(()=>{const i=setInterval(()=>f(x=>x+1),1000);return()=>clearInterval(i)},[]);return Math.max(0,Math.floor((Date.now()-t0)/1000))};
-const Visit=({d})=>{const {e,y,oe,we,n,Top,Screen}=X(),{state:p}=oe(),st=useS(),go=we(),a=st.active,[done,sd]=y.useState(null),[note,sn]=y.useState(""),sec=useSec(a?a.t0:Date.now());
+const L=s=>s<60?s+" sec":Math.round(s/60)+" min";
+const Visit=({d})=>{const {e,y,oe,we,n,Top,Screen}=X(),{state:p}=oe(),st=useS(),go=we(),a=st.active,[done,sd]=y.useState(null),sec=useSec(a?a.t0:Date.now());
  y.useEffect(()=>{if(!a&&!done)go("/manager/home",{replace:true})},[a,done]);
- y.useEffect(()=>{if(d==="out"&&a)sd({s:1080})},[d]);
- if(!a&&!(done&&done.saved))return null;const r=team(p).by[(a||done).mid]||team(p)[0],s=done?done.s:sec,out=at(p,s*1000),len=s<60?s+" sec":Math.round(s/60)+" min",j=joint(r);
- const save=()=>{const v={id:"v"+Date.now(),mid:r.id,day:0,at:a.at,out,min:Math.round(s/60),len,joint:j,note:note.trim()};sd({s,saved:true,mid:r.id,at:a.at});set({active:null,visits:[v,...st.visits]})};
+ y.useEffect(()=>{if(d==="out"&&a)save(1080)},[d]);
+ if(!a&&!done)return null;const r=team(p).by[(a||done).mid]||team(p)[0],s=done?done.s:sec,len=L(s),j=joint(r);
+ function save(s){const v={id:"v"+Date.now(),mid:r.id,day:0,at:a.at,out:at(p,s*1000),min:Math.round(s/60),len:L(s),joint:j,note:(a.note||"").trim()};sd({s,mid:r.id,at:a.at});set({active:null,visits:[v,...st.visits]})};
  const inAt=(a||done).at;
  return e(Screen,{className:"pj-orders mx-profile cm-page"},
-  done&&!done.saved?e(Top,{title:"Check out",sub:r.m.name,onBack:()=>sd(null)}):e(Top,{title:"Visit in progress",onBack:()=>go("/manager/home"),right:e("span",{className:"cm-timer tnum",role:"timer","aria-label":"Visit time"},e(n.Clock,{size:16}),mmss(s))}),
-  done?e("div",{className:"scroll with-bar mx-pscroll"},e("div",{className:"m14-box mid"},e(Facts,{rows:[["Check-in",inAt],["Check-out",out],["Time spent",len]]})),
-    e("div",{className:"lg-f cm-f"},e("label",{className:"field-label",htmlFor:"cm-note"},"Note ",e("span",{className:"cm-opt"},"Optional")),e("textarea",{id:"cm-note",className:"input se-note",rows:4,placeholder:"What did you talk about?",value:note,onChange:v=>sn(v.target.value)})))
-   :e("div",{className:"scroll with-bar mx-pscroll"},e("div",{className:"pj-note blue mx-note"},e(n.Check,{size:15}),e("span",{className:"grow"},"Checked in at ",e("b",null,inAt))),e(Prof,{r}),e(SeRow,{r}),e(About,{r})),
-  e("div",{className:"bottom-bar vf-bar pj-col"},done?e("button",{className:"btn primary block",onClick:save,disabled:done.saved},"Save visit"):e("button",{className:"btn primary block",onClick:()=>sd({s:sec})},I(PA.out,18)," Check out")),
-  done&&done.saved&&e(Pop,{label:"Visit saved"},e(Tile,{c:"g"},e(n.Check,{size:22})),e("h3",null,"Visit saved"),e("p",null,r.m.name),e(KV,{rows:[[e(n.Clock,{size:14}),"Time spent",len],[I(PA.me,14),"Visit",j?"With "+r.se.name:"On your own"]]}),e("button",{className:"btn primary block",onClick:()=>go("/manager/home",{replace:true})},"Back to Home"),e("button",{className:"btn ghost block",onClick:()=>go("/manager/visits",{replace:true})},"See visits")))};
+  e(Top,{title:"Visit in progress",onBack:()=>go("/manager/home"),right:e("span",{className:"cm-timer tnum",role:"timer","aria-label":"Visit time"},e(n.Clock,{size:16}),mmss(s))}),
+  e("div",{className:"scroll with-bar mx-pscroll"},e("div",{className:"pj-note blue mx-note"},e(n.Check,{size:15}),e("span",{className:"grow"},"Checked in at ",e("b",null,inAt))),e(Prof,{r}),
+   e("div",{className:"lg-f cm-f"},e("label",{className:"field-label",htmlFor:"cm-note"},"Note ",e("span",{className:"cm-opt"},"Optional")),e("textarea",{id:"cm-note",className:"input se-note",rows:3,placeholder:"What did you talk about?",value:a?a.note||"":"",onChange:v=>set({active:{...a,note:v.target.value}})})),
+   e(SeRow,{r}),e(About,{r})),
+  e("div",{className:"bottom-bar vf-bar pj-col"},e("button",{className:"btn primary block",disabled:!!done,onClick:()=>save(sec)},I(PA.out,18)," Check out")),
+  done&&e(Pop,{label:"Visit saved"},e(Tile,{c:"g"},e(n.Check,{size:22})),e("h3",null,"Visit saved"),e("p",null,r.m.name),e(KV,{rows:[[e(n.Clock,{size:14}),"Time spent",len],[I(PA.me,14),"Visit",j?"With "+r.se.name:"On your own"]]}),e("button",{className:"btn primary block",onClick:()=>go("/manager/home",{replace:true})},"Back to Home"),e("button",{className:"btn ghost block",onClick:()=>go("/manager/visits",{replace:true})},"See visits")))};
 const Bar=()=>{const {e,oe,we,n}=X(),{state:p}=oe(),st=useS(),go=we(),r=team(p).by[st.active.mid],s=useSec(st.active.t0);if(!r)return null;
  return e("button",{type:"button",className:"cm-bar",onClick:()=>go("/manager/visit")},e("span",{className:"cm-bar-i"},e(n.Clock,{size:18})),e("span",{className:"cm-bar-t"},e("small",null,"Visit in progress"),e("b",null,r.m.name)),e("span",{className:"tnum cm-bar-s"},mmss(s)),e(n.Right,{size:20}))};
 
@@ -17495,7 +17497,7 @@ window.CM85={App,is:p=>/^\/manager(\/|$)/.test(p),login:p=>!p.split("/")[2],home
 /* demo menu */
 const R=(id,t,r)=>({id,t,r:"/manager"+r});
 window.CM85Flows=[{m:16,name:"Manager app",flows:[
- {id:"16A",name:"Full visit",steps:[R("16A-1","Manager sign in","?d=login"),R("16A-2","Location permission","/home?d=ask"),R("16A-3","Manager Home: all mechanics","/home?d=1"),R("16A-4","Manager: mechanic profile","/m/best?d=1"),R("16A-5","Check in at the garage","/m/best?d=ok"),R("16A-6","Manager visit in progress","/visit?d=run"),R("16A-7","Check out and save","/visit?d=out"),R("16A-8","Manager visits","/visits?d=1")]},
+ {id:"16A",name:"Full visit",steps:[R("16A-1","Manager sign in","?d=login"),R("16A-2","Location permission","/home?d=ask"),R("16A-3","Manager Home: all mechanics","/home?d=1"),R("16A-4","Manager: mechanic profile","/m/best?d=1"),R("16A-5","Check in at the garage","/m/best?d=ok"),R("16A-6","Manager visit in progress","/visit?d=run"),R("16A-7","Checked out: visit saved","/visit?d=out"),R("16A-8","Manager visits","/visits?d=1")]},
  {id:"16B",name:"From an SE",steps:[R("16B-1","All SEs","/ses?d=1"),R("16B-2","One SE and their mechanics","/ses/se1?d=1")]},
  {id:"16C",name:"Other states",steps:[R("16C-1","Manager Home: Top 50","/home?d=top"),R("16C-2","Manager Home: win back","/home?d=back"),R("16C-3","Manager notifications","/notifications?d=1"),R("16C-4","Manager profile","/profile?d=1"),R("16C-5","Manager too far to check in","/m/best?d=far"),R("16C-6","Manager location off","/m/best?d=off"),R("16C-7","No manager visits yet","/visits?d=none")]}],states:[]}];
 })();
