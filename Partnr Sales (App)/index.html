@@ -16994,8 +16994,10 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 /* fix142 (20 Dec, Mechanics): card outline = Figma Mechanic card 271:90. The outline sits on the white card only, none around the AI band */
 html body #root#root#root#root#root#root#root#root#root#root#root#root .m14-wrap.band{border:0!important}
 html body #root#root#root#root#root#root#root#root#root#root#root#root :is(.m14-wrap .m14-card,.m14-pick){border:1px solid #E1E3E8!important}
-/* no line above the facts; the space stays */
-html body #root#root#root#root#root#root#root#root#root#root#root#root .m14-card:is(.m14-wrap *,.m14-pick) .m14-facts{border-top:0!important;margin-top:0!important}
+/* line above the facts, 12 above and below */
+html body #root#root#root#root#root#root#root#root#root#root#root#root .m14-card:is(.m14-wrap *,.m14-pick) .m14-facts{border-top:1px solid #E9ECF1!important;margin-top:0!important}
+/* names = Body M strong */
+html body #root#root#root#root#root#root#root#root#root#root#root#root .m14-name{font-size:14px!important;line-height:16px!important;font-weight:500!important}
 </style>
 </body>
 </html>
