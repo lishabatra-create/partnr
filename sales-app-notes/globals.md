@@ -1,0 +1,26 @@
+# Global components (and what the old "Overall Context" chat knew)
+Read `rules.md`, then this page. App layers: fix80 (headings, pop-ups, round close, asterisk), fix81 (buttons, chips, fields, menu text, page colours), fix82 (designer list of 20 Dec, all areas), fix83 (photo field: one size, 96, in every state; waiting for review in Figma 523:773), next free fix84–fix99.
+**Owns:** Figma Components page 22:3, the colour variables and text styles, and the shared look of these in the app. Module cards and screens belong to the five area chats. A change here shows on every screen, so check one screen per area, not all.
+
+## Globals in Figma (file `zwOlzvbAPeDidw5jR1G0fX`)
+Button 57:98 · Special button 68:19 · Icon button 97:52 · Icon button (outline) 97:62 · Call control 97:75 · Unique icon button 97:96 (round pop-up close 477:2622) · Input field 130:758 · Stepper 131:98 · Segment 187:238, Segmented control 187:290 · Status tag 213:166 · Label 213:177 · Count badge 213:186 · Unique tag 213:216 · Cohort tag 213:235 · Tag on dark 213:241 · Tier medal 213:256 · Map pin 223:81 · Filter chip 230:196 · Radio option 240:187 · Pack picker 250:466 · Details row 449:254 · Icon tile 450:1841 · Partnr mark 474:1326. Icons are `Icon/...`.
+
+## How the designer wants it
+- Add a variant to the existing component, never a new look-alike or a wrapper that can't be edited.
+- Every text uses a text style, every colour a variable. Icon holders use Icon button (outline), not Icon tile.
+- Form fields are always the full Input field with its own label, error and helper.
+- Keep existing IDs and variant names, so placed copies stay linked.
+
+## Figma traps already hit
+- Setting an icon swap to the icon it already has turns it black: place a fresh copy instead.
+- Cloned variants lose the icon-swap link and icon colour: set both again.
+- Binding a colour variable resets see-through fills to solid: set the opacity again (on-dark track 14%, tag 12%, back button 14%).
+- After changing a size, check that nothing overlaps on the page.
+
+## State, 20 Dec
+- Checkpoint 1f55f5a saved, not published. The app opens without errors.
+- Matching every component with Figma was stopped partway to save usage. Don't restart it unless asked.
+- Figma still has the old Mechanic card Band=Follow-up 450:1846 (unused) and an empty duplicate frame 466:3516 on Notifications. Delete only if the designer says so.
+
+## To do
+Nothing open from the designer.
