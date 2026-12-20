@@ -1,5 +1,5 @@
 # Global components (and what the old "Overall Context" chat knew)
-Read `rules.md`, then this page. App layers: fix80 (headings, pop-ups, round close, asterisk), fix81 (buttons, chips, fields, menu text, page colours), fix82 (designer list of 20 Dec, all areas), fix83 (photo field: one size, 96, in every state; waiting for review in Figma 523:773), fix84 (all global components matched to Figma), fix85 (Manager app, see manager.md), next free fix86–fix99.
+Read `rules.md`, then this page. App layers: fix80 (headings, pop-ups, round close, asterisk), fix81 (buttons, chips, fields, menu text, page colours), fix82 (designer list of 20 Dec, all areas), fix83 (photo field: one size, 96, in every state; waiting for review in Figma 523:773), fix84 (all global components matched to Figma), fix85 (Manager app, see manager.md), fix86 (page titles, AI gradient, no lifecycle tags), next free fix87–fix99.
 **Owns:** Figma Components page 22:3, the colour variables and text styles, and the shared look of these in the app. Module cards and screens belong to the five area chats. A change here shows on every screen, so check one screen per area, not all.
 
 ## Globals in Figma (file `zwOlzvbAPeDidw5jR1G0fX`)
@@ -23,6 +23,10 @@ Button 57:98 · Special button 68:19 · Icon button 97:52 · Icon button (outlin
 - Figma still has the old Mechanic card Band=Follow-up 450:1846 (unused) and an empty duplicate frame 466:3516 on Notifications. Delete only if the designer says so.
 
 - Card shadow (20 Dec) = Figma Shadow/Card, one value `--sh-card` in `ps-tokens`; change it there only. Coloured cards (nudge, AI, tip, streak backing, targets) keep their own shadow.
+
+- Page titles (designer, 20 Dec, later than the 14/16 note in beat-plan.md): Heading M 16/20 SemiBold on every page, both apps, and in Figma Screen header 553:388. Layer fix86.
+- AI gradient = Figma style "AI graident", in the app `var(--ai-grad) center/100% 100% no-repeat`. Use it for AI cards; don't type the colours.
+- No Active, Lapsing, Churned or Dormant tags anywhere (designer, 20 Dec; hidden in fix86). "No orders yet" and KYC tags stay.
 
 ## To do
 Nothing open from the designer.

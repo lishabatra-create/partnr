@@ -19,3 +19,5 @@ Screen header = Figma 553:388 as edited by the designer (20 Dec): `.topbar` rule
 Main tabs without a back arrow (Mechanics, Order history, Your earnings, manager SEs and Visits) use the same Screen header type, in fix123: 54 high, title 14/16 Medium, lined up with the cards at 16.
 
 Demo menu, modules 5 to 7 (20 Dec): regrouped in the order an SE works by `set1(m, [[group, [[old step, name]]]])` in the last fix123 demo block. Beat plan: Today's plan, Past and coming days, Can't do a visit, Platinum mechanic missed an order, Beat plan done. Visits: brief, Check in, During, Finish, Photo not accepted, After. Calls: Make a call, After the call. One state sits in one place; step ids are made from the position. `show` scrolls Finish visit states to the part they name. Add a new state there.
+
+Designer rule (20 Dec): re-organise demo states, do not remove them. Put back: Report wrong location form, Beat plan after the report, No products to recommend. "Today's plan is ready" notification is hidden whenever `SE180.block` is set (leave, weekly off). Call and navigate from a mechanic profile stay allowed on leave (designer's decision).
