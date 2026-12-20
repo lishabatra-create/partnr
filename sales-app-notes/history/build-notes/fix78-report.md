@@ -28,6 +28,8 @@ What I did:
 
 ## 3. Battery replacement (`#/requests/battery`, `#/requests/battery/new`)
 
+> Replaced on 20 Dec: the designer removed the serial check (found / not found) and the serial-mismatch demo reason. See `part-4-orders.md`, Round 2.
+
 Per the designer's update: status tracking already exists, so I only added the rejection reason and left the other statuses alone.
 
 | Client requirement | Status | Detail |

@@ -13,8 +13,21 @@ Read `README.md` first. App layer ids: **fix160–fix179**. Existing layer in th
 ## Built on 18 Dec (client list)
 - Checkout: cash on delivery only ("The only option. The mechanic pays in cash when the order arrives."), picker disabled.
 - Order detail: "Return items · Return available until <date>" within 3 days of delivery; after that "Return window closed on <date>". Demo: `#/orders/PO-1501` (open), `#/orders/PO-1550` (closed), state "Return request". Demo clock Thu 22 Oct.
-- Battery: serial check against the mechanic's purchases (found / not found), warranty photo required, supply-chain line, "Reason for rejection" on rejected cards, demo BR-2033. Demo: "Cart with items", `#/requests/battery`.
+- Battery: warranty photo required, supply-chain line, "Reason for rejection" on rejected cards, demo BR-2033. Demo: "Cart with items", `#/requests/battery`.
+
+## Built on 20 Dec (improvement round)
+- Style: one layer, **fix160**. New markup in the bundle uses `s4-*` classes (no observers). Next free id: fix161.
+- Freeze fixed at the source: `fix58js` and `fix64js` (shared) read every style first and write after. Orders lists also render 20 cards and add 20 on scroll (`S4More`); the product list uses it too.
+- Bundle helpers: `S4State` (status, colour, banner text per order), `S4Tl` (timeline), `S4Tag` (tag colour). Change status copy there, once.
+- Status colours: yellow = Running late, No arrival time, Pending; red = Not delivered, Going back to the store; grey = Returned, Cancelled.
+- Order history shows the 5 latest orders and "View all orders (n)"; search and filters live on All orders. Needs attention scrolls by hand, no autoplay.
+- Clearing the search goes back to the catalogue. A failed order shows the "Order not placed" pop-up (Try again / Back to cart). Bulk shows "Add 40 more to reach 100 units" / "Minimum reached" and turns Place order on or off.
+- Order details: Source sits in the Delivery card; the timeline shows on delivered and closed orders; Return items is on Track order and Order details, for 3 days after delivery.
+- Figma: 7 new Status variants on Order status hero 274:212 and 3 on Timeline row 274:241.
+
+## Round 2 (designer, 20 Dec, final)
+- Battery: the app never checks the serial number. It is a normal required field: no found / not found result, no warning, no blocking. Another team handles it. Cards show the status tag (Submitted, In review, Approved, Replaced, Rejected) and, when rejected, the team's reason. The check was removed from fix78 / fix78js; BR-2033's demo reason is no longer a serial mismatch.
 
 ## Open
 - Place order's "Incentives earned card" 410:434 duplicates the Targets one (314:39, Part 5) by name: make it a variant of that one or rename (coordinate with Part 5).
-- Designer decisions pending: should battery serial "not found" block sending or only warn (now warns)? Return sheet copy "Your CM checks every return" OK?
+- Return sheet copy "Your CM checks every return before it is picked up.": asked on 20 Dec, not answered in round 2.
