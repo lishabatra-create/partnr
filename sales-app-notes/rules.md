@@ -10,6 +10,6 @@
 - Button 48 (small 40), corner 8; primary black gradient, border #4B5563; secondary white-grey, border #E1E3E8. Already on `.btn`.
 - Field 48, corner 12, border #E1E3E8, label above it 12 Medium; error #D93025. Chip 36, corner 10. Tag 24, corner 8.
 - Icon holder = Icon button (outline): 36 or 48, corner 8, white + #E1E3E8, red #FDECEA, or green #E7F6EE. No circles, except photos, medals, coins, map pins and the round 52 pop-up close (32 below the card).
-- Cards corner 12, small 8. Divider 1px solid #E9ECF1. Page #F6F7F9. Spacing 4, 8, 12, 16, 20, 24, 32.
+- Cards corner 12, small 8. Card shadow: always `var(--sh-card)` (Figma Shadow/Card), never typed out; visit and call cards use Shadow/Pop-up. Divider 1px solid #E9ECF1. Page #F6F7F9. Spacing 4, 8, 12, 16, 20, 24, 32.
 - Shared styles (headings, pop-ups, buttons, chips, fields) are in layers fix80 and fix81: don't repeat or override them.
 - Words: Gurugram. CM, never ASM. New customers, Reactivated customers and First orders are three different things. No long dashes. "Behind", never "At risk". Made-up data only.

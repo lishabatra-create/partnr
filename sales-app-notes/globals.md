@@ -22,5 +22,7 @@ Button 57:98 · Special button 68:19 · Icon button 97:52 · Icon button (outlin
 - Matching every component with Figma was stopped partway to save usage. Don't restart it unless asked.
 - Figma still has the old Mechanic card Band=Follow-up 450:1846 (unused) and an empty duplicate frame 466:3516 on Notifications. Delete only if the designer says so.
 
+- Card shadow (20 Dec) = Figma Shadow/Card, one value `--sh-card` in `ps-tokens`; change it there only. Coloured cards (nudge, AI, tip, streak backing, targets) keep their own shadow.
+
 ## To do
 Nothing open from the designer.
