@@ -726,3 +726,21 @@ body .app .or3 section.or9-ai:not(#a) .or9-tx { display: flex; flex-direction: c
 body .app .or3 section.or9-ai:not(#a) .or9-tx b { font-family: Poppins, Inter, sans-serif !important; font-size: 16px !important; line-height: 20px !important; font-weight: 600 !important; letter-spacing: -0.01em !important; color: #111318 !important; }
 body .app .or3 section.or9-ai:not(#a) .or9-tx span { font-family: Poppins, Inter, sans-serif !important; font-size: 14px !important; line-height: 22px !important; font-weight: 400 !important; color: #4b5563 !important; }
 body .app .or3 section.or9-ai:not(#a) .or7-i > .btn { margin: 0 !important; height: 40px !important; padding: 0 16px !important; }
+/* 22 Dec user: Order trend line chart, newer Figma Line chart (69:376). Fills the card height without stretching the line or dot */
+.or3 .or7-top > section.or3-c:has(.or9-lc) { display: flex; flex-direction: column; }
+.or9-lc { flex: 1 1 auto; display: flex; gap: 12px; min-height: 248px; }
+.or9-sc { flex: none; width: 44px; display: flex; flex-direction: column; padding: 9px 0 26px; font-family: Geist, Inter, sans-serif; font-size: 12px; line-height: 18px; font-weight: 500; color: #6b7280; white-space: nowrap; }
+.or9-ch { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 8px; padding-top: 9px; }
+.or9-pl { position: relative; flex: 1 1 auto; min-height: 200px; }
+.or9-pl > i { position: absolute; left: 0; right: 0; height: 1px; background: #e9ecf1; }
+.or9-pl > i.z { background: #e1e3e8; transform: translateY(-1px); }
+.or9-pl > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.or9-dot { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #2450A3; box-shadow: 0 0 0 2px #fff; box-sizing: border-box; }
+.or9-hits { position: absolute; inset: 0; display: grid; }
+.or9-hit { position: relative; outline: none; }
+.or9-hit:hover, .or9-hit:focus-visible { background: rgba(36, 80, 163, .05); }
+.or3 .or9-hit:hover .or3-tip, .or3 .or9-hit:focus .or3-tip { display: block; bottom: auto; top: 8px; }
+.or9-dt { display: grid; font-family: Poppins, Inter, sans-serif; font-size: 12px; line-height: 18px; letter-spacing: -0.01em; color: #6b7280; text-align: center; white-space: nowrap; }
+.or9-dt > span.now { font-weight: 500; letter-spacing: 0; color: #111318; }
+.or9-sc > div { position: relative; flex: 1 1 auto; }
+.or9-sc span { position: absolute; right: 0; transform: translateY(-50%); }

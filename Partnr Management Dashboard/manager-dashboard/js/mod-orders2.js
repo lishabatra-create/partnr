@@ -672,12 +672,32 @@
   }
   /* 1 · Order Trend: day-wise line (orders · GMV · avg order), with a 7-day average; the AI line says rising or slowing */
   P.A.or2TrM = (d) => { S.trM = d.v; };
+  /* 22 Dec user: line chart from the newer Figma file (Line chart 69:376): dark blue line with a soft fill, straight segments, one dot on the
+     latest point, grid and scale on the left, the last date in bold. It fills the card's height without stretching: the line is drawn with a
+     non-scaling stroke and the dot is a round HTML mark placed by percent, so neither distorts when the card grows. */
+  function lineChart9(o) {
+    const n = o.labels.length; const vals = o.v.filter((x) => x != null); if (!n || !vals.length) return P.empty('No orders yet', 'Nothing to chart for this period.', 'chart');
+    const raw = Math.max(1, ...vals) / 4; const mag = Math.pow(10, Math.floor(Math.log10(raw))); const step = [1, 2, 2.5, 5, 10].map((k) => k * mag).find((k) => k >= raw); const max = step * 4;
+    const X = (i) => ((i + 0.5) / n) * 100, Y = (x) => 100 - (x / max) * 100;
+    const pts = o.v.map((x, i) => (x == null ? null : [X(i), Y(x)])); const live = pts.filter(Boolean); const last = live[live.length - 1]; const li = pts.lastIndexOf(last);
+    const d = live.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(2)} ${p[1].toFixed(2)}`).join(' ');
+    const area = `${d} L${last[0].toFixed(2)} 100 L${live[0][0].toFixed(2)} 100 Z`;
+    const scale = [4, 3, 2, 1, 0].map((k) => `<span style="top:${100 - k * 25}%">${o.fmt(step * k)}</span>`).join('');
+    const grid = [0, 25, 50, 75].map((t) => `<i style="top:${t}%"></i>`).join('') + '<i class="z" style="top:100%"></i>';
+    const hits = o.labels.map((l, i) => (o.v[i] == null ? '<span></span>' : `<span class="or9-hit" tabindex="0"><div class="or3-tip"><b>${esc(l)}</b><span>${esc(o.name)}<em class="num">${o.fmt(o.v[i])}</em></span></div></span>`)).join('');
+    const dates = o.labels.map((l, i) => `<span class="${i === n - 1 ? 'now' : ''}">${i === n - 1 || (i % o.skip === 0 && n - 1 - i >= o.skip) ? esc(l) : ''}</span>`).join('');
+    return `<div class="or9-lc"><div class="or9-sc"><div>${scale}</div></div><div class="or9-ch"><div class="or9-pl">${grid}
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="or9g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2450A3" stop-opacity="0.18"/><stop offset="1" stop-color="#2450A3" stop-opacity="0"/></linearGradient></defs><path d="${area}" fill="url(#or9g)"/><path d="${d}" fill="none" stroke="#2450A3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
+      <b class="or9-dot" style="left:${last[0]}%;top:${last[1]}%" title="${esc(o.labels[li])}: ${o.fmt(o.v[li])}"></b><div class="or9-hits" style="grid-template-columns:repeat(${n},1fr)">${hits}</div></div>
+      <div class="or9-dt" style="grid-template-columns:repeat(${n},1fr)">${dates}</div></div></div>`;
+  }
+
   function anTrend3(w, os) {
     // 25 Nov user: one line, no 7-day average, no "Last 30 days"; follows the global period; average order per day is the second tab
     void os; const m = S.trM === 'aov' ? 'aov' : 'orders'; const B = buckets(w);
     const val = (xs) => { if (m === 'orders') return xs.length; const live = xs.filter((o) => !isCan(o)); return live.length ? Math.round(P.sum(live, 'amount') / live.length) : null; };
     const v = B.map((b) => (b.fut ? null : val(b.os))); const fmt = m === 'orders' ? (x) => N(x) : (x) => K(x);
-    const line = P.ch.line({ labels: B.map((b) => b.l), h: 250, skipLabel: B.length > 16 ? 5 : B.length > 8 ? 2 : 1, fmt, series: [{ l: m === 'orders' ? 'Orders' : 'Average order', c: '#3d63b8', v, w: 2.5, area: true, fade: 0.22, dots: B.length > 16 ? 3 : 1 }] });
+    const line = lineChart9({ labels: B.map((b) => b.l), v, fmt, name: m === 'orders' ? 'Orders' : 'Average order', skip: B.length > 16 ? 5 : B.length > 8 ? 2 : 1 });
     const vv = v.filter((x) => x != null); const h = Math.floor(vv.length / 2); const p0 = P.sum(vv.slice(0, h), (y) => y) / Math.max(1, h), p1 = P.sum(vv.slice(h), (y) => y) / Math.max(1, vv.length - h); const ch = p0 ? p1 / p0 - 1 : 0;
     const dir = vv.length < 4 || w.a === w.b ? '' : `<span class="or3-d ${ch > 0.03 ? 'up' : ch < -0.03 ? 'dn' : ''}" title="Second half of the period vs the first half">${ch > 0.03 ? '▲ Rising' : ch < -0.03 ? '▼ Falling' : 'Flat'}</span>`;
     const sw = seg('or2TrM', [['orders', 'All orders'], ['aov', 'Average order']], m, 'Measure');
