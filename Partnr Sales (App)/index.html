@@ -17481,13 +17481,13 @@ window.addEventListener("offline",()=>set({net:"off"}));window.addEventListener(
 
 /* Mechanic card: Figma Mechanic card, Band=Manager */
 const Strip=({r})=>{const {e,we,n}=X(),go=we();return e("button",{type:"button",className:"cm-seb",onClick:()=>go("/manager/ses/"+r.se.id)},e(Av,{se:r.se,s:24}),e("b",null,r.se.name),e("small",null,"Sales executive"))};
-const Card=({r,noSe})=>{const {e,oe,we,_n,n}=X(),go=we(),st=useS(),open=()=>go("/manager/m/"+r.id),on=st.active&&team(oe().state).by[st.active.mid]===r,start=()=>on?go("/manager/visit"):go("/manager/m/"+r.id,{state:{go:true}});
+const Card=({r,noSe,ai})=>{const {e,oe,we,_n,n}=X(),go=we(),st=useS(),open=()=>go("/manager/m/"+r.id),on=st.active&&team(oe().state).by[st.active.mid]===r,start=()=>on?go("/manager/visit"):go("/manager/m/"+r.id,{state:{go:true}});
  return e("div",{className:"m14-wrap cm-card"+(noSe?"":" cm-b")},e("div",{className:"m14-card",role:"button",tabIndex:0,onClick:open,onKeyDown:v=>{if(v.key==="Enter"&&v.target===v.currentTarget)open()}},
   e("div",{className:"m14-top"},e(Ph,{r}),e("span",{className:"m14-nm"},e("b",{className:"m14-name"},r.m.name),
    e("span",{className:"m14-sub"},e("span",{className:"m14-own"},r.m.owner),e("span",{className:"m14-dot"},"\u00b7"),I(["M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0","M12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6"],12),e("span",{className:"m14-dist"},st.loc==="on"?_n(r.dist):r.m.area)),
    window.M14.tags(r.fx))),
   e(Facts,{rows:[["Last SE visit",ago(r.visit)],["Last order",r.fx.st.last?ago(r.fx.st.sinceLast):"Never"],["Avg order",avg(r)]]}),
-  e("div",{className:"cm-ai"},I(SPARK,20,1.75),e("span",null,why(r))),
+  ai&&e("div",{className:"cm-ai"},I(SPARK,20,1.75),e("span",null,why(r))), /* AI reason on Top 50 only (designer, 21 Dec) */
   e("div",{className:"cm-acts",onClick:v=>v.stopPropagation()},e("a",{className:"btn ghost sm",href:maps(r),target:"_blank",rel:"noreferrer"},e(n.Nav,{size:20,strokeWidth:1.5})," Navigate"),e("button",{type:"button",className:"btn primary sm cm-start",onClick:start},e(n.LogIn,{size:20,strokeWidth:1.5}),on?" Open visit":" Start visit"))),
   !noSe&&e(Strip,{r}))};
 
@@ -17495,7 +17495,7 @@ const SORT=[["near","Nearest to me"],["sales","Highest sales"],["visit","Longest
 const sorter=k=>k==="sales"?(a,b)=>b.gmv-a.gmv:k==="visit"?(a,b)=>(b.visit==null?1e4:b.visit)-(a.visit==null?1e4:a.visit):(a,b)=>a.dist-b.dist;
 const List=({list,sort,setSort,noSe,label,k,hint})=>{const {e,y,n,Sheet}=X(),[o,so]=y.useState(false),l=y.useMemo(()=>[...list].sort(sorter(sort)),[list,sort]);
  return e("div",null,e("div",{className:"mx-listhead"},e("span",{className:"cm-lh"},e("b",{className:"tnum"},label),hint&&e("small",null,hint)),e("button",{className:"mx-sort","aria-haspopup":"dialog",onClick:()=>so(true)},SORT.find(x=>x[0]===sort)[1]," ",e(n.Down,{size:16}))),
-  e(window.M14.Pages,{key:k+sort,list:l,className:"mx-list",row:r=>e(Card,{key:r.id,r,noSe})}),
+  e(window.M14.Pages,{key:k+sort,list:l,className:"mx-list",row:r=>e(Card,{key:r.id,r,noSe,ai:k==="top"})}),
   e(Sheet,{open:o,onClose:()=>so(false),className:"vf-sheet m14-sheet",title:"Sort by"},e(window.M14.Radio,{label:"Sort by",list:SORT,v:sort,onPick:v=>{setSort(v);so(false)}})))};
 const num=v=>v.toLocaleString("en-IN");
 
