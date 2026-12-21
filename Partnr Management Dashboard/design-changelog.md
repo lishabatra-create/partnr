@@ -6,6 +6,20 @@ Every visual or content change to the prototype gets one line here: date, page, 
 
 A Claude line always says why the change was made. Older changes (before 30 Nov) were never logged; the two found on 30 Nov are listed at the end.
 
+## 22 Dec 2026 · CM Settings and My profile
+
+Asked by the user unless marked. CM only; VP Settings and the VP profile menu are unchanged. Code: `js/mod-account.js`, `css/account.css`.
+
+- Settings has three tabs: Preferences, Rules & Alerts, Approvals. My account and Activity log left Settings.
+- Profile menu: photo, name and role always show, then My profile, Help, Switch view, Log out.
+- My profile: light blue band with the photo on its edge, Your details, Reports to, Your coverage, Activity log. Old account and activity links open it.
+- Coverage pop-ups and Settings tables use the Figma table. Group rows use the Figma "Table group row" with its new Dot option off.
+- Rules & Alerts: each trigger is a sentence with its value in bold.
+- Approvals, While you are away: dates show the year. Quiet hours keeps its height when switched on or off.
+- Sidebar (all pages): the logo stays on top while scrolling, and choosing a page keeps the scroll position.
+- (Claude) No Export on the activity log, to match "no export button on any table" (21 Dec).
+- Mismatches found elsewhere are in `known-mismatches.md`, not fixed.
+
 ## 21 Dec 2026 · Customer tier as a tag
 
 User: "tier should be shown by tag."

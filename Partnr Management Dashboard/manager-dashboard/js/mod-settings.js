@@ -1,5 +1,5 @@
 /* Settings (CM-facing) — final structure, 23 Nov 2026
-   Two tabs: My Account (profile · coverage · preferences · security) and Rules & Alerts (every alert has an adjustable trigger and reaches the CM straight away; no on/off).
+   21 Dec 2026: the pages (Settings tabs, My profile, Activity log, profile menu) are drawn by mod-account.js. This file keeps the data, the saved preferences, the rule list and the save handlers.
    Owns #/admin (mod-admin.js hands over unless an old admin tab is opened by direct link; that configuration stays intact but is no longer linked from Settings).
    Sources: D.manager, D.clusters / D.cities / D.stores, the versioned config registry P.CFG / P.setCfg (thresholds), the role-based policy P.PERM.
    Personal preferences save automatically to this browser (prototype: nothing is sent to a server). */
@@ -45,76 +45,11 @@
   P.S.st = P.S.st || {};
   const S = P.S.st; S.open = S.open || { field: 1 }; S.q = S.q || '';
 
-  /* ================= Tab 1 · My Account (profile · coverage · preferences · security) ================= */
+  /* ================= the CM's coverage and name (pages live in mod-account.js) ================= */
   const cov = () => { const cl = D.clusters.filter((x) => x.inScope); const ids = cl.map((x) => x.id); const cities = D.cities.filter((x) => ids.includes(x.cluster)); const stores = D.stores.filter((s) => ids.includes(s.cluster)); const sids = stores.map((x) => x.id); return { cl, cities, stores, ses: D.ses.filter((s) => sids.includes(s.store)) }; };
   const mtd = (xs) => { const g = P.sum(xs, (s) => s.p.mtd.gmv), t = P.sum(xs, (s) => s.p.mtd.tgt); return { g, t, a: t ? g / t : null }; };
   const nameOf = () => PR.contact.name || M.name;
-  function account() {
-    const f = (l, v) => `<div class="st-f"><span>${l}</span><b>${v}</b></div>`;
-    const c = PR.contact; const C = cov();
-    const cl0 = C.cl[0] || {}; const clLbl = `${esc(String(cl0.full || '').split(' · ')[1] || '')} cluster (${esc(cl0.name || '')})`;
-    const tile = (l, v, num) => `<div class="st-bt"><span>${l}</span><b class="${num ? 'num' : ''}">${v}</b></div>`;
-    // banner card: the manager's photo, name, role · cluster, then detail tiles (Man&#8288;ager keeps P.term from shortening the role)
-    const prof = `<section class="cc5 st-c st-bn" id="st-prof"><div class="st-bnb"><button type="button" class="btn sm st-bne" data-act="modal" data-n="stContact">${ic('edit', 13)}Edit profile</button></div><div class="st-bnh">${P.av(M.name, M.photo, 'st-bna')}<div class="st-bnn"><b>${esc(nameOf())}</b><span>Cluster Man&#8288;ager (CM) · ${clLbl}</span></div></div>
-      <div class="st-btg">${tile('Employee ID', esc(M.id), 1)}${tile('Reports to', esc(M.reportsTo.name))}${tile('Phone', c.phone ? esc(c.phone) : `<button type="button" class="st-add" data-act="modal" data-n="stContact">+ Add phone</button>`, 1)}${tile('Email', `<span title="${esc(c.email || M.email || 'amit.joshi@partnr.in')}">${esc(c.email || M.email || 'amit.joshi@partnr.in')}</span>`)/* 24 Nov comment: show the added email only, no "+ Add email" CTA (edit it via Edit profile) */}</div></section>`;
-    // sections sit on the page background: heading, then one bordered surface (no card around them)
-    const secH = (id, t, sub, body) => `<section class="st-sec" id="${id}"><div class="st-sh"><h3>${t}</h3>${sub ? `<p>${sub}</p>` : ''}</div>${body}</section>`;
-    // coverage: 2 × 2 Command Centre KPI tiles (four separate cards); a whole tile opens the existing pop-up with the detail
-    const KIC = { Cluster: 'layers', Cities: 'pin', 'Dark stores': 'store', SEs: 'users' };
-    const kt = (k, l, v, foot) => `<${k ? `button type="button" class="cc5 c5-kpi st-kc" data-act="modal" data-n="stCovM" data-k="${k}" aria-haspopup="dialog"` : 'div class="cc5 c5-kpi st-kc st-kc0"'}><div class="c5-kh st-kh"><span>${l}</span><span class="c5-ic">${ic(KIC[l] || 'layers', 16)}</span></div><div class="c5-hero"><b class="num">${v}</b></div>${foot ? `<div class="st-kf">${foot}</div>` : ''}</${k ? 'button' : 'div'}>`;
-    const covC = secH('st-cov', 'Assigned coverage', '', `<div class="st-kg4">${kt('', 'Cluster', esc(cl0.name || ''))/* 24 Nov comment: no "North cluster" line under the cluster code */}${kt('cities', 'Cities', C.cities.length)}${kt('stores', 'Dark stores', C.stores.length)}${kt('ses', 'SEs', P.num(C.ses.length))}</div>`);
-    const per = [['today', 'Today'], ['yday', 'Yesterday'], ['l7', 'Last 7 days'], ['mtd', 'Month to date'], ['lm', 'Last month']];
-    // dashboard defaults: one table, every choice is the same segmented control
-    const dd = (ch, cur, opts, lab) => `<select class="inp st-dd" data-ch="${ch}" aria-label="${esc(lab)}">${opts.map(([v, l]) => `<option value="${v}" ${v === cur ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
-    const pr = (l, d, v) => `<div class="st-pr"><div class="st-l"><b>${l}</b></div><div class="st-prv">${v}</div></div>`; void 0; /* 24 Nov user: no subtext under Language, Quiet hours, summaries */
-    void per;
-    // 24 Nov user: preferences = language, number format, start of week
-    const pref = secH('st-pref', 'Preferences', '', `<div class="st-box">
-      ${pr('Language', 'For the dashboard and AI insights.', dd('stLang', PR.lang, [['en', 'English'], ['hi', 'Hindi']], 'Language'))}</div>`); /* 24 Nov user: no Number format or Week starts on */
-    const hrs = []; for (let h = 5; h <= 23; h++) for (const m of ['00', '30']) hrs.push([`${String(h).padStart(2, '0')}:${m}`, `${h > 12 ? h - 12 : h}:${m} ${h >= 12 ? 'pm' : 'am'}`]);
-    const notif = secH('st-notif', 'Notifications', '', `<div class="st-box">
-      ${pr('Quiet hours', '', `<span class="st-qh2">${PR.quiet.on ? `<span>From</span>${dd('stQf', PR.quiet.from, hrs, 'Quiet from')}<span>until</span>${dd('stQt', PR.quiet.to, hrs, 'Quiet until')}` : ''}${seg('stQuiet', PR.quiet.on ? 'on' : 'off', [['off', 'Off'], ['on', 'On']], 'Quiet hours')}</span>`)} ${''/* 24 Nov user: the times sit at the right end of the quiet-hours row */}
-      ${pr('Morning summary', 'Before the 8:30 stand-up.', dd('stSumAm', PR.sumAm, hrs.filter(([v]) => v < '09:00'), 'Morning summary time'))}
-      ${pr('End of day summary', 'How the day closed.', dd('stSumPm', PR.sumPm, hrs.filter(([v]) => v >= '17:00'), 'End of day summary time'))}</div>`);
-    // rules & alerts: read-only here (set centrally); one request button
-    const rl = RULES.map((r) => `<div class="st-rlr"><span class="st-rn"><b>${esc(r.name)}</b><small>${esc(r.gl)}</small></span><span class="st-rv">${esc(valTxt(r))}</span><span class="st-rs">${esc(r.you)}</span></div>`).join('');
-    const rulesS = secH('st-rl', 'Rules &amp; alerts', '', `<div class="st-box st-rlb"><div class="st-rlh"><span>Rule</span><span>Trigger</span><span>Where it shows</span></div>${rl}</div>`);
-    // approvals: who decides what · contacts · leave · delegation
-    const NH = M.reportsTo, VP = M.vp || { name: 'VP of Sales', role: 'VP of Sales' };
-    const APR = [['Local incentive drive', 'VP'], ['Target change for a city or store', 'VP'], ['Rule or threshold change', 'VP'], ['Campaign request', 'VP'], ['Payout dispute', 'VP'], ['Discount or budget', 'VP']];
-    const ct = (l, p) => `<div class="st-ct">${P.av(p.name, p.photo, 'sm')}<div class="st-l"><b>${esc(p.name)}</b><span>${esc(l)}</span></div><span class="num st-mu">${esc(p.phone || (p === NH ? '98110 20002' : '98110 20001'))}</span></div>`;
-    const dg = PR.deleg; const dgName = dg ? ((D.managers || []).find((x) => x.id === dg.to) || {}).name || dg.to : '';
-    const dgP = dg ? (((D.managers || []).find((x) => x.id === dg.to)) || (dg.to === NH.id || dg.to === 'NH-02' ? NH : { name: dgName })) : null;
-    const dgV = dgP ? `<span class="st-dgs">${P.av(dgP.name, dgP.photo, 'sm')}<span class="st-l"><b>${esc(dgP.name)}</b><span>${esc(dg.from)} to ${esc(dg.to2)}</span></span></span>` : '<span class="st-mu">No one selected</span>';
-    const appr = secH('st-appr', 'Approvals', '', `<div class="st-two st-two-a"><div class="st-box"><div class="st-rlh st-ah"><span>Your reporting man\u2060ager</span></div><div class="st-cts">${ct('VP of Sales', VP)}</div>
-        <div class="st-rlh st-ah st-dgh"><span>Delegate approvals</span></div><div class="st-ct st-dg2">${dgP ? '' : `<span class="st-dg0">${ic('users', 16)}</span><div class="st-l"><b>No one selected</b><span>Your approvals stay with you while you are away</span></div>`}<div class="st-prv st-inl">${dgP ? dgV : ''}${dg ? `<button type="button" class="btn sm" data-act="modal" data-n="stDelegM">Change</button><button type="button" class="btn sm" data-act="stDelegOff">Stop</button>` : `<button type="button" class="btn sm" data-act="modal" data-n="stDelegM">Set up</button>`}</div></div></div>
-      <div class="st-box"><div class="st-rlh st-ah"><span>Decision</span><span>Approved by</span></div>${APR.map(([a, b]) => `<div class="st-ar"><span>${a}</span><b>${b}</b></div>`).join('')}</div></div>`);
-    const help = secH('st-help', 'Help', '', `<div class="st-box st-hlp">${[['sparkle', 'What\'s new', 'Changes in the latest release'], ['phone', 'Contact support', 'Call or message the Partnr team']].map(([i, t, d]) => `<button type="button" class="st-hb" data-act="toast" data-msg="${esc(t)} (prototype)"><span class="li2">${ic(i, 15)}</span><span class="st-l"><b>${t}</b><span>${d}</span></span>${ic('right', 15)}</button>`).join('')}</div>`);
-    // security: sign-in is owned by the Partnr account; this dashboard only hands off to it
-    const sec = secH('st-secu', 'Security', '', `<div class="st-pid"><span class="st-pidi" aria-hidden="true">${ic('lock', 20)}</span><div class="st-l"><b>Sign-in, password and verification</b><span>You sign in with your mobile number${c.phone ? ' ' + esc(c.phone) : ''} and a one-time code. Change it in your Partnr account.</span></div><span class="st-inl"><button type="button" class="btn sm" data-act="stSignOut">Sign out of other devices</button><button type="button" class="btn sm" data-act="toast" data-msg="Opens your Partnr account in a new tab (prototype)">Manage sign-in ${ic('out', 13)}</button></span></div>`);
-    const out = `<div class="st-out"><button type="button" class="btn st-outb" data-act="stSignOutMe">${ic('logout', 15)}Sign out</button></div>`;
-    void sec; return prof + covC + pref + notif + rulesS + appr + help + out; /* 24 Nov user: Sign out back at the end of the page */ /* 24 Nov user: no Security section (sign-in lives in the Partnr account) and no second Sign out (it is in the profile menu) */
-  }
-  // coverage pop-ups: cities · dark stores · SEs (read-only; SE rows open the SE profile)
-  const achCell = (a) => (a == null ? '<span class="st-mu">—</span>' : `<span class="st-xn"><b class="${a < 0.7 ? 'neg' : ''}">${P.pct(a)}</b><i class="st-xb"><i style="width:${Math.min(100, a * 100).toFixed(0)}%"></i></i></span>`);
-  const salesCell = (m) => `<span class="st-xn"><b>${P.inr(m.g)}</b><small>/ ${P.inr(m.t)}</small></span>`;
-  const bandChip = (b) => { const x = (P.BAND || {})[b] || [b, '']; const cls = { pos: 'ok', warn: 'ap', crit: 'no' }[x[1]] || ''; return `<span class="st-chip ${cls}">${esc(x[0])}</span>`; };
-  P.modals.stCovM = (m) => {
-    const C = cov(); const k = m.k; const city = (id) => (D.cities.find((x) => x.id === id) || {}).name || id;
-    if (k === 'cities') {
-      const rows = C.cities.map((ct) => { const ss = C.stores.filter((s) => s.city === ct.id); const xs = C.ses.filter((s) => ss.some((st) => st.id === s.store)); return { ct, ss, xs, m: mtd(xs) }; }).sort((a, b) => b.m.g - a.m.g);
-      return { wide: 1, title: `${C.cities.length} cities`,
-        body: `<div class="st-x st-xc3"><div class="st-xr hd"><span>City</span><span>Dark stores</span><span>SEs</span></div>${rows.map((r) => `<div class="st-xr"><span class="st-xw"><b>${esc(r.ct.name)}</b><small>${r.ss.map((s) => esc(s.short || s.name)).join(', ')}</small></span><span class="st-xn"><b>${r.ss.length}</b></span><span class="st-xn"><b>${r.xs.length}</b></span></div>`).join('')}</div>` };
-    }
-    if (k === 'stores') {
-      const g = C.cities.map((ct) => [ct, C.stores.filter((s) => s.city === ct.id).map((st) => { const xs = C.ses.filter((s) => s.store === st.id); return { st, xs, m: mtd(xs), behind: xs.filter((s) => s.band === 'red').length }; })]).filter((x) => x[1].length);
-      return { wide: 1, title: `${C.stores.length} dark stores`,
-        body: `<div class="st-x st-xs3"><div class="st-xr hd"><span>Dark store</span><span>SEs</span><span>Far behind</span></div>${g.map(([ct, rs]) => `<div class="st-xg"><b>${esc(ct.name)}</b><span>${rs.length} dark store${rs.length === 1 ? '' : 's'}</span></div>${rs.map((r) => `<div class="st-xr"><span class="st-xw"><b>${esc(r.st.short || r.st.name)}</b><small>${esc(r.st.id)}</small></span><span class="st-xn"><b>${r.xs.length}</b></span><span class="st-xn"><b class="${r.behind ? 'neg' : ''}">${r.behind}</b></span></div>`).join('')}`).join('')}</div>` };
-    }
-    const g = C.stores.map((st) => [st, C.ses.filter((s) => s.store === st.id).map((s) => ({ s, m: mtd([s]) })).sort((a, b) => (a.m.a || 0) - (b.m.a || 0))]).filter((x) => x[1].length);
-    return { wide: 1, title: `${P.num(C.ses.length)} SEs`,
-      body: `<div class="st-x st-xe3"><div class="st-xr hd"><span>SE</span><span>Cohort</span><span>Status</span></div>${g.map(([st, rs]) => `<div class="st-xg"><b>${esc(st.short || st.name)}</b><span>${esc(city(st.city))} · ${rs.length} SE${rs.length === 1 ? '' : 's'}</span></div>${rs.map((r) => `<div class="st-xr go" role="button" tabindex="0" data-act="stGo" data-href="${esc(P.L.se(r.s.id))}"><span class="st-xwho">${P.av(r.s.name, r.s.photo, 'sm')}<span class="st-xw"><b>${esc(r.s.name)}</b><small>${esc(r.s.id)}</small></span></span><span>${P.cohort ? P.cohort(r.s.cohort) : esc(r.s.cohort)}</span><span>${bandChip(r.s.band)}</span></div>`).join('')}`).join('')}</div>` }; /* 24 Nov user: coverage pop-ups show who and where, not sales or targets; no subtitle; no Open My Team button */
-  };
+  // the coverage pop-ups (cities, dark stores, SEs) are drawn in mod-account.js with the Figma table
   P.A.stGo = (d) => { P.S.modal = null; P.go(d.href); return false; };
 
   /* ================= Tab 3 · Notifications & AI ================= */
@@ -280,14 +215,6 @@
   };
 
   /* ================= shell: four horizontal tabs (the app's tab component) ================= */
-  const TABS = [['account', 'My account'], ['log', 'Activity log']]; /* 24 Nov user: the first tab is My account, not Settings */
-  P.settingsView = (Rt) => {
-    const q = Rt.q || {}; const t = TABS.some((x) => x[0] === q.s) ? q.s : 'account';
-    if (t === 'rules' && S.lastTab !== 'rules') { S.open = { field: 1 }; S.q = ''; } S.lastTab = t;
-    const body = t === 'log' ? activity() : account(); void rules;
-    return `<div class="st">${P.tabs(TABS.map(([id, l]) => ({ id, l })), t, (id) => '#/admin?s=' + id)}<div class="st-main">${body}</div></div>`;
-  };
-
   /* ================= Tab 2 · Activity log: what the CM sent, decided, requested and changed ================= */
   const AGO = (min) => Date.now() - min * 60000;
   function logRows() {
@@ -299,18 +226,7 @@
     (PR.log || []).forEach((x) => out.push(x));
     return out.sort((a, b) => b.at - a.at);
   }
-  const LT = [['all', 'All'], ['nudge', 'Nudges sent'], ['decision', 'Decisions'], ['request', 'Requests'], ['setting', 'Settings changes']];
-  const when = (t) => { const d = new Date(t); const min = Math.round((Date.now() - t) / 60000); return min < 60 ? `${Math.max(1, min)} min ago` : min < 1440 ? `${Math.round(min / 60)} h ago` : d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }); };
-  function activity() {
-    const ty = S.lt || 'all'; const all = logRows(); const xs = all.filter((x) => ty === 'all' || x.type === ty);
-    const seg2 = `<div class="pseg" role="tablist" aria-label="Show">${LT.map(([k, l]) => `<button type="button" role="tab" class="${ty === k ? 'on' : ''}" aria-selected="${ty === k}" data-act="stLt" data-v="${k}">${l}</button>`).join('')}</div>`;
-    const TL = { nudge: 'Nudge', decision: 'Decision', request: 'Request', setting: 'Settings' };
-    const tbl = P.table({ id: 'st-log', rows: xs.map((x, i) => Object.assign({ id: 'l' + i }, x)), noun: 'entries', pageSize: 15, noCols: true, sort: { k: 'at', d: -1 },
-      cols: [{ k: 'at', l: 'Time', v: (r) => r.at, r: (r) => `<span class="num">${esc(when(r.at))}</span>` }, { k: 'type', l: 'Type', v: (r) => TL[r.type] || r.type, r: (r) => `<span class="st-tag">${esc(TL[r.type] || r.type)}</span>` }, { k: 't', l: 'Activity', v: (r) => r.t, r: (r) => `<b>${esc(r.t)}</b>${r.d ? `<div class="small muted">${esc(r.d)}</div>` : ''}` }] });
-    /* 24 Nov user: filters at the right end with Export beside them; no entry count */
-    return `<section class="st-sec" id="st-log"><div class="st-sh st-lh"><h3>Activity log</h3><span class="st-lhr">${seg2}</span></div>${tbl}</section>`;
-  }
-  P.A.stLt = (d) => { S.lt = d.v; };
+  P.acct = { cov, mtd, nameOf, RULES, logRows };
 
   /* ---------- new Settings handlers ---------- */
   P.C.stLang = (v) => { PR.lang = v; save(v === 'hi' ? 'Language set to Hindi' : 'Language set to English'); };
@@ -384,7 +300,6 @@
   .st-lh{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .st .st-lh:not(#ds){display:flex!important;flex-direction:row!important;justify-content:space-between!important;align-items:center!important;text-align:left}.st .st-lh h3{margin:0!important}.st-lhr{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto}#tbl-st-log .tbar{display:none!important}
   #tbl-st-log table{table-layout:fixed;width:100%}#tbl-st-log th:nth-child(1){width:180px}#tbl-st-log th:nth-child(2){width:200px}#tbl-st-log td,#tbl-st-log th{padding-left:20px!important;padding-right:20px!important}
-  .st-x.st-xc3 .st-xr{grid-template-columns:minmax(0,1fr) 140px 100px}.st-x.st-xs3 .st-xr{grid-template-columns:minmax(0,1fr) 100px 120px}.st-x.st-xe3 .st-xr{grid-template-columns:minmax(0,1fr) 160px 160px}
   .st-qh{display:flex;align-items:center;gap:10px;margin:-4px 20px 16px;padding:10px 14px;border-radius:8px;background:#f6f8fc;font-size:13px;color:#5b6478}.st-qh .st-dd{width:auto}.st .st-qh .cdd:not(#ds){width:124px!important;min-width:0!important;flex:none}
   .st-cks{display:flex;flex-wrap:wrap;gap:6px 14px;max-height:150px;overflow:auto;padding:8px 10px;border:1px solid #e8ebf1;border-radius:8px}.st-ck{display:inline-flex;align-items:center;gap:6px;font-size:13px}.st-cks-se{max-height:180px}
   .st{display:flex;flex-direction:column;gap:20px;color:#14224a}
@@ -476,17 +391,6 @@
   .st .st-kc .c5-pace span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .st-ro{display:flex;flex-direction:column;gap:3px}.st-ro span{font-size:12px;color:#6d7794}.st-ro b{font-size:14px;font-weight:500;color:#111a33}
   .st-rog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:12px 14px;border-radius:8px;background:#f7f8fb}
-  .modal.wide:has(.st-x){width:min(980px,calc(100vw - 48px))}
-  .st-x{display:flex;flex-direction:column}
-  .st-xr{display:grid;align-items:center;gap:16px;padding:12px 4px;border-bottom:1px solid #f1f3f7}
-  .st-x4 .st-xr{grid-template-columns:minmax(0,1.6fr) 100px 70px 170px 150px}.st-x5 .st-xr{grid-template-columns:minmax(0,1.4fr) 70px 170px 150px 90px}.st-x6 .st-xr{grid-template-columns:minmax(0,1.4fr) 110px 170px 150px 120px}
-  .st-xr.hd{padding:0 4px 8px;font-size:11.5px;font-weight:500;color:#6d7794;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid #eef0f4}
-  .st-xr.go{cursor:pointer}.st-xr.go:hover{background:#f8faff}.st-xr.go:focus-visible{outline:2px solid #4f86ef;outline-offset:-2px}
-  .st-xg{display:flex;align-items:baseline;gap:8px;padding:16px 4px 6px}.st-xg b{font-size:13px;font-weight:600;color:#111a33}.st-xg span{font-size:12px;color:#6d7794}
-  .st-xw{display:flex;flex-direction:column;gap:2px;min-width:0}.st-xw b{font-size:13.5px;font-weight:500;color:#111a33;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.st-xw small{font-size:12px;color:#6d7794;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .st-xwho{display:flex;align-items:center;gap:10px;min-width:0}
-  .st-xn{display:flex;flex-direction:column;gap:4px;font-variant-numeric:tabular-nums}.st-xn b{font-size:13px;font-weight:600;color:#111a33;font-family:Geist,Inter,sans-serif}.st-xn b.neg{color:#c8423b}.st-xn small{font-size:12px;color:#6d7794}
-  .st-xb{display:block;height:4px;width:90px;border-radius:99px;background:#eef0f4;overflow:hidden}.st-xb>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#9db7ec,#3d63b8)}
   .st-chip{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:6px;border:1px solid #e3e7ef;background:#fafbfc;font-size:12px;font-weight:500;color:#33405e;white-space:nowrap}.st-chip::before{content:'';width:6px;height:6px;border-radius:50%;background:#a3acc4}
   .st-chip.ok{color:#0b7a47;background:#f6fdf9;border-color:#bfe5cf}.st-chip.ok::before{background:#17895c}.st-chip.ap{color:#a35a00;background:#fffaf2;border-color:#f5dcb0}.st-chip.ap::before{background:#e8833a}.st-chip.no{color:#b42318;background:#fffbfa;border-color:#fecdca}.st-chip.no::before{background:#c0322a}
   @media (max-width:1100px){.st-kg{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -535,7 +439,7 @@
   .st-tag{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}.st-tag i{width:6px;height:6px;border-radius:50%;background:currentColor}
   .st .st-rt .st-rh,.st .st-rt .st-rr{grid-template-columns:160px minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) 110px}
   .st .st-rt .st-rr{padding-top:12px;padding-bottom:12px}
-  @media (max-width:760px){.st-x .st-xr{grid-template-columns:minmax(0,1fr) auto!important}.st-x .st-xr>*:nth-child(n+3){display:none}.st-rog{grid-template-columns:1fr}}
+  @media (max-width:760px){.st-rog{grid-template-columns:1fr}}
   body.pfx-noai .hm-ais,body.pfx-noai .in2-d1,body.pfx-noai .in2-sai,body.pfx-noai .cpx-rai,body.pfx-noai .bx-lai,body.pfx-noai .ng-ai{display:none!important}
   @media (max-width:1100px){.st-pf{flex-direction:column;align-items:flex-start;gap:18px}.st-fg{padding-left:0;border-left:0;width:100%}}
   @media (max-width:760px){.st-fg{grid-template-columns:repeat(2,minmax(0,1fr))}.st-csg{grid-template-columns:repeat(2,minmax(0,1fr))}.st-r{flex-wrap:wrap}.st-cvr{grid-template-columns:1fr}.st-rh{display:none}.st-rr{grid-template-columns:1fr auto}.st-rv{grid-column:1}.st .st-seg{flex-wrap:wrap}}

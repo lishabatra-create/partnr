@@ -70,3 +70,6 @@
 
 /* 20 Nov user: on hover / when active, the nav icon and label stay exactly where they are (the icon keeps its 5px chip box instead of collapsing to 0) */
 .app .side a[href^="#/"]:hover > svg, .app .side a[href^="#/"].on > svg { padding: 5px !important; margin: -5px 0 -5px -5px !important; }
+/* 22 Dec user: the logo row stays in place while the sidebar scrolls (its scroll position is kept across pages in P.render) */
+.app:not(#a):not(#b) .side .brand { position: sticky; top: 0; z-index: 3; flex: none; background: #fff; }
+.app:not(#a):not(#b):not(.collapsed) .side .brand { top: -22px; } /* cancels the sidebar's own top padding */

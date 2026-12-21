@@ -784,9 +784,9 @@
     const root = document.getElementById('app'); if (!root) return;
     const ae = document.activeElement; const fid = ae && ae.id; let ss = null, se = null;
     try { if (fid && ae.selectionStart != null) { ss = ae.selectionStart; se = ae.selectionEnd; } } catch (e) { /* not text */ }
-    const scrollers = {}; root.querySelectorAll && root.querySelectorAll('.db,.tscroll,.pop .opts,.transcript').forEach((el, i) => { scrollers[i] = el.scrollTop; }); const fsl = root.querySelector && root.querySelector('.fbar-f'); const fsx = fsl ? fsl.scrollLeft : 0;
+    const scrollers = {}; root.querySelectorAll && root.querySelectorAll('.side,.db,.tscroll,.pop .opts,.transcript').forEach((el, i) => { scrollers[i] = el.scrollTop; }); const fsl = root.querySelector && root.querySelector('.fbar-f'); const fsx = fsl ? fsl.scrollLeft : 0;
     root.innerHTML = P.html();
-    root.querySelectorAll && root.querySelectorAll('.db,.tscroll,.pop .opts,.transcript').forEach((el, i) => { if (scrollers[i]) el.scrollTop = scrollers[i]; });
+    root.querySelectorAll && root.querySelectorAll('.side,.db,.tscroll,.pop .opts,.transcript').forEach((el, i) => { if (scrollers[i]) el.scrollTop = scrollers[i]; });
     if (fid) { const el = document.getElementById(fid); if (el) { el.focus(); try { if (ss != null) el.setSelectionRange(ss, se); } catch (e) { /* ignore */ } } }
     P.after.forEach((f) => { try { f(); } catch (e) { console.error(e); } });
     P.stickCheck();
