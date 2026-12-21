@@ -744,29 +744,41 @@
     return `<div class="c5-row or3-row or6-eq" id="or-sec-del">${outC}${anCanc(w, os)}</div>`;
   }
 
+  // 22 Dec user: an Order drivers finding opens the orders behind it (the order log filters cannot express "these two stores" or "this reason, this week")
+  P.modals.or2Drv = (m) => {
+    const f = (S.drv || {})[m.k]; if (!f) return { title: 'Order drivers', body: P.empty('Nothing here any more', 'This finding changed since the page loaded.', 'check') };
+    const head = ['Order', 'Customer', 'SE', 'Dark store', 'Placed', 'Amount', 'Status'];
+    const row = (o) => `<tr class="go" data-act="modal" data-n="or2Ord" data-id="${o.id}" tabindex="0"><td><b class="mono">${esc(o.id)}</b></td><td><b class="or3-nm">${esc((D.mechById[o.mech] || {}).name || o.mech)}</b></td><td>${o.se ? esc(seName(o.se)) : '<span class="muted">No SE</span>'}</td><td>${esc(stName(o.store))}<small class="or3-sub">${esc((D.cityById[o.city] || {}).name || '')}</small></td><td><span class="small">${X.odate(o)}</span></td><td class="r"><b class="num">${P.inr(o.amount, { full: 1 })}</b></td><td>${X.stB(o.status)}</td></tr>`;
+    const os = f.os.slice().sort((a, b) => X.placedAgoMin(a) - X.placedAgoMin(b)); let body = '';
+    if (f.grp) { const g = P.groupBy(os, f.grp); Object.entries(g).sort((a, b) => b[1].length - a[1].length).forEach(([name, xs]) => { const id = 'drv-' + m.k + '-' + name; const shut = !!(S.gShut || {})[id]; body += grpRow({ grp: name, n: N(xs.length), id }, head.length) + (shut ? '' : xs.map(row).join('')); }); }
+    else body = os.map(row).join('');
+    return { title: esc(f.t), sub: esc(f.d), wide: true, body: `<div class="t2-mt"><table class="t2-tbl or3-mtb or8-drv"><thead><tr>${head.map((h, i) => `<th class="${i === 5 ? 'r' : ''}">${h}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>`, foot: '' };
+  };
+
   /* Order Intelligence (23 Nov user, AI card): up to 3 findings the order data supports, each with one link to the orders behind it */
   function anIntel(w, os) {
     const F = [];
     // delays concentrated in a few dark stores
     const dl = os.filter((o) => !isCan(o) && delayed(o)); if (dl.length >= 5) { const by = Object.entries(P.groupBy(dl, (o) => o.store)).map(([id, x]) => ({ id, n: x.length })).sort((a, b) => b.n - a.n); const top = by.slice(0, 2); const sh = P.sum(top, 'n') / dl.length; const stores = P.uniq(os.map((o) => o.store)).length;
-      if (by.length > 2 && sh >= 0.3) F.push({ t: `Delays sit in ${top.length === 1 ? 'one dark store' : 'two dark stores'}`, d: `${top.map((x) => stName(x.id)).join(' and ')}: ${pc(sh)} of ${N(dl.length)} delays.`, l: 'View affected orders', h: tabHref('log', { view: 'risk' }) }); }
+      if (by.length > 2 && sh >= 0.3) F.push({ t: `Delays sit in ${top.length === 1 ? 'one dark store' : 'two dark stores'}`, d: `${top.map((x) => stName(x.id)).join(' and ')}: ${pc(sh)} of ${N(dl.length)} delays.`, l: 'View affected orders', k: 'delay', os: dl.filter((o) => top.some((x) => x.id === o.store)), grp: (o) => stName(o.store) }); }
     // repeated returns among a few mechanics
     const r14 = D.orders.filter((o) => o.daysAgo <= 13 && inScope(o) && !o.kam && isRet(o)); const rm = Object.entries(P.groupBy(r14, (o) => o.mech)).filter(([, x]) => x.length >= 2);
-    const rmN = P.sum(rm, ([, x]) => x.length); if (rm.length >= 2 && rmN / Math.max(1, r14.length) >= 0.2) F.push({ t: 'A few customers make most returns', d: `${N(rm.length)} customers: ${N(rmN)} of ${N(r14.length)} returns in 14 days.`, l: 'Investigate pattern', h: tabHref('log', { view: 'repret' }) });
+    const rmN = P.sum(rm, ([, x]) => x.length); if (rm.length >= 2 && rmN / Math.max(1, r14.length) >= 0.2) F.push({ t: 'A few customers make most returns', d: `${N(rm.length)} customers: ${N(rmN)} of ${N(r14.length)} returns in 14 days.`, l: 'Investigate pattern', k: 'ret', os: rm.flatMap(([, x]) => x), grp: (o) => (D.mechById[o.mech] || {}).name || o.mech });
     // a cancellation reason rising week on week
     const c7 = D.orders.filter((o) => o.daysAgo <= 6 && inScope(o) && !o.kam && isCan(o)), cp = D.orders.filter((o) => o.daysAgo >= 7 && o.daysAgo <= 13 && inScope(o) && !o.kam && isCan(o));
     const rs = P.uniq(c7.map((o) => o.cancelReason).filter(Boolean)).map((r) => ({ r, a: c7.filter((o) => o.cancelReason === r).length, b: cp.filter((o) => o.cancelReason === r).length })).filter((x) => x.a >= 4 && x.a > x.b * 1.3).sort((x, y) => (y.a - y.b) - (x.a - x.b));
     const RL = { 'Price changed': 'Pricing-related', 'Delivery delay': 'Delivery-delay', 'Out of stock': 'Out-of-stock', 'Wrong item added': 'Wrong-item', 'Ordered elsewhere': '“Ordered elsewhere”', 'Duplicate order': 'Duplicate-order' };
-    if (rs[0]) F.push({ t: `${RL[rs[0].r] || rs[0].r} cancellations are rising`, d: `${N(rs[0].a)} this week, ${N(rs[0].b)} last week.`, l: 'View cancellation details', h: tabHref('log', { view: 'can' }) });
+    if (rs[0]) F.push({ t: `${RL[rs[0].r] || rs[0].r} cancellations are rising`, d: `${N(rs[0].a)} this week, ${N(rs[0].b)} last week.`, l: 'View cancellation details', k: 'can', os: c7.filter((o) => o.cancelReason === rs[0].r) });
     // orders with no SE contact growing
     const nc = (a, b) => { const x = ords(a, b); return x.length ? x.filter((o) => how(o) === 'none').length / x.length : 0; }; const n1 = nc(0, 6), n0 = nc(7, 13);
-    if (F.length < 3 && n1 > n0 + 0.04) F.push({ t: 'More orders with no SE contact', d: `${pc(n1)} this week, ${pc(n0)} last week.`, l: 'View these orders', h: tabHref('log', { view: 'p-org' }) });
+    if (F.length < 3 && n1 > n0 + 0.04) F.push({ t: 'More orders with no SE contact', d: `${pc(n1)} this week, ${pc(n0)} last week.`, l: 'View these orders', k: 'nose', os: ords(0, 6).filter((o) => how(o) === 'none') });
     // unplanned visits converting better than planned
     if (F.length < 3) { const A = actSum(scopeSes(), 0, 6); const x = ords(0, 6); const pv = visitsWithOrder(x.filter((o) => assoc(o).v && assoc(o).v.planned), null) / Math.max(1, A.cv), uv = visitsWithOrder(x.filter((o) => assoc(o).v && !assoc(o).v.planned), null) / Math.max(1, A.uv);
       if (A.uv >= 10 && uv > pv * 1.3) F.push({ t: 'Unplanned visits convert better', d: `${pc(uv)} unplanned vs ${pc(pv)} planned, last 7 days.`, l: 'Open Beat Plans', h: '#/beat' }); }
     if (!F.length) return '';
+    S.drv = {}; F.forEach((f) => { if (f.os) S.drv[f.k] = f; }); // 22 Dec user: each finding opens a pop-up with exactly the orders behind it
     return `<section class="or3-na3 or3-aic or7-intel s6"><div class="or3-nah"><h3>${ic('sparkle', 16)}Order drivers</h3></div>
-      <div class="or7-il">${F.slice(0, 3).map((f) => `<div class="or7-i"><b>${esc(f.t)}</b><span>${esc(f.d)}</span><a href="${f.h}">${esc(f.l)}${ic('right', 13)}</a></div>`).join('')}</div></section>`;
+      <div class="or7-il">${F.slice(0, 3).map((f) => `<div class="or7-i"><b>${esc(f.t)}</b><span>${esc(f.d)}</span>${f.os ? `<a href="#" data-act="modal" data-n="or2Drv" data-k="${f.k}">${esc(f.l)}${ic('right', 13)}</a>` : `<a href="${f.h}">${esc(f.l)}${ic('right', 13)}</a>`}</div>`).join('')}</div></section>`;
   }
 
   /* Order Performance by Geography (23 Nov user): one table, City | SE | Dark Store switch; orders, GMV, cancelled, delayed */
