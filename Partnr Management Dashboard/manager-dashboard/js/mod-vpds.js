@@ -20,8 +20,10 @@
   /* (4b) a section head with a table toolbar below it: the toolbar joins the head row (title left, search / filters / export at the right end) */
   const bars2 = (root) => root.querySelectorAll('.main .tbl-wrap').forEach((w) => { const bar = w.querySelector(':scope > .tbar'); const hdr = w.previousElementSibling; if (!bar || !hdr || !hdr.matches('.vp-sh, .vp-psh') || hdr.classList.contains('vp-hbar') || bar.querySelector('.tt') || hdr.querySelector('.fbtn, select, .pseg, button')) return;
     const t = document.createElement('div'); t.className = 'c5-ht'; while (hdr.firstChild) t.appendChild(hdr.firstChild); hdr.appendChild(t); hdr.appendChild(bar); hdr.classList.add('vp-hbar'); });
-  let q = 0; const run = () => { if (q || !isVP()) return; q = setTimeout(() => { q = 0; const m = document.querySelector('.app .main'); if (!m) return; try { scope(document); kpis(document); bars(document); bars2(document); plain(document); strip(m); } catch (e) { /* never block a render */ } }, 80); };
+  const pass = () => { const m = document.querySelector('.app .main'); if (!m) return; try { scope(document); kpis(document); bars(document); bars2(document); plain(document); strip(m); } catch (e) { /* never block a render */ } };
+  let q = 0; const run = () => { if (q || !isVP()) return; q = setTimeout(() => { q = 0; pass(); }, 80); };
+  const now = () => { if (isVP()) pass(); run(); }; /* 22 Dec user: card padding lands in the same frame as the render, so tables do not change width a moment later */
   const start = () => { run(); try { new MutationObserver(run).observe(document.body, { childList: true, subtree: true }); } catch (e) { /* ignore */ } };
-  (P.after = P.after || []).push(run);
+  (P.after = P.after || []).push(now);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

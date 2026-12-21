@@ -109,6 +109,7 @@
 <script src="js/mod-account.js"></script>
 <script src="js/mod-vpds.js"></script>
 <script src="js/mod-typescale.js"></script>
+<script src="js/mod-colwidth.js"></script>
 <script>P.init();</script>
 <script>/* Preview on this computer only: the page refreshes itself when a file changes (never on the live site). Waits while a pop-up is open or something is being typed. */
 if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && !navigator.webdriver) (function () { var v = null; (function t() { fetch('/__v').then(function (r) { return r.ok ? r.text() : Promise.reject(); }).then(function (x) { var a = document.activeElement; if (v && x !== v && !document.querySelector('.modal, .drawer') && !(a && /INPUT|TEXTAREA/.test(a.tagName))) return location.reload(); if (!v) v = x; setTimeout(t, 3000); }).catch(function () { v && setTimeout(t, 5000); }); })(); })();</script>

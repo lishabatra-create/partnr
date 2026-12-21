@@ -404,7 +404,7 @@
       // 23 Nov user: no Call / Check icons in the rows; the row opens the order
     ];
     const viewsSeg = '';
-    let tbl = P.table({ id: 'or2-log', rows, cols, noun: 'orders', noCols: true, exportIcon: true, sort: { k: 'daysAgo', d: -1 }, rowAct: { act: 'modal', args: (o) => ({ n: 'or2Ord', id: o.id }) }, pageSize: 25, export: true,
+    let tbl = P.table({ id: 'or2-log', rows, cols, noun: 'orders', sizeRows: () => D.orders.filter((o) => o.daysAgo <= 14 && inScope(o) && !o.kam && o.se).map((o) => Object.assign(Object.create(o), { id: o.id, _a: assoc(o) })), noCols: true, exportIcon: true, sort: { k: 'daysAgo', d: -1 }, rowAct: { act: 'modal', args: (o) => ({ n: 'or2Ord', id: o.id }) }, pageSize: 25, export: true,
         empty: { t: 'No orders match', s: 'Change the search, the filters or the period.' } });
     // 23 Nov comment: the Export button sits beside the filters; the table's own toolbar row (count + export) goes
     let exp = ''; tbl = tbl.replace(/<button class="btn sm icon" data-act="export"[\s\S]*?<\/button>/, (m0) => { exp = m0; return ''; }).replace(/<div class="tbar">(?:\s|<span class="sp"><\/span>|<span class="muted small">[^<]*<\/span>|<!--[\s\S]*?-->)*<\/div>/, ''); /* 8 Dec comment: Export always leaves the table toolbar for the right end of the filters, whatever else the toolbar holds */

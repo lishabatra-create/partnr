@@ -497,6 +497,7 @@
         ${cfg.select ? `<td class="chk" data-stop="1"><input type="checkbox" aria-label="Select row" data-act="tsel" data-t="${cfg.id}" data-id="${esc(r.id)}" ${sel.has(r.id) ? 'checked' : ''}></td>` : ''}
         ${cols.map((c) => `<td class="${c.num ? 'num' : ''} ${c.cls || ''}">${c.r ? c.r(r) : esc(r[c.k])}</td>`).join('')}</tr>`;
     };
+    if (P.colCand) P.colCand(cfg, cols, rowHtml); // 22 Dec user: column widths never change with search, filters, sort or page (mod-colwidth.js)
     let body = '';
     if (!total) body = `<tr><td colspan="${cols.length + (cfg.select ? 1 : 0)}">${P.empty((cfg.empty || {}).t || 'No matching records', (cfg.empty || {}).s || 'Try changing filters or search.')}</td></tr>`;
     else if (st.g && cfg.groups) {

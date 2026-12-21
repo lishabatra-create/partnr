@@ -141,3 +141,6 @@ table.t thead tr.th-cols th { padding-top: 0; padding-bottom: 0; line-height: 0;
 /* 18 Nov user: every table has a white fill (no frame added) — the page canvas no longer shows through the rows */
 .app.app #main table:has(> thead), .app.app #main [role="table"], .modal table:has(> thead) { background-color: #fff !important; }
 .app.app #main .tscroll:has(> table) { background-color: #fff !important; }
+
+/* 22 Dec user: column widths stay the same through search, filters, sorts and pages (js/mod-colwidth.js). A value wider than its column wraps. */
+td.cw-wrap:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f), td.cw-wrap:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) *:not(.badge):not(.pt-tag):not(svg) { white-space: normal !important; overflow-wrap: anywhere; }
