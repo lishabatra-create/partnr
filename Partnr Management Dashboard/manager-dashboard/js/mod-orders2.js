@@ -744,9 +744,9 @@
     return `<div class="c5-row or3-row or6-eq" id="or-sec-del">${outC}${anCanc(w, os)}</div>`;
   }
 
-  // 22 Dec user: an Order drivers finding opens the orders behind it (the order log filters cannot express "these two stores" or "this reason, this week")
+  // 22 Dec user: an Order insights finding opens the orders behind it (the order log filters cannot express "these two stores" or "this reason, this week")
   P.modals.or2Drv = (m) => {
-    const f = (S.drv || {})[m.k]; if (!f) return { title: 'Order drivers', body: P.empty('Nothing here any more', 'This finding changed since the page loaded.', 'check') };
+    const f = (S.drv || {})[m.k]; if (!f) return { title: 'Order insights', body: P.empty('Nothing here any more', 'This finding changed since the page loaded.', 'check') };
     const head = ['Order', 'Customer', 'SE', 'Dark store', 'Placed', 'Amount', 'Status'];
     const row = (o) => `<tr class="go" data-act="modal" data-n="or2Ord" data-id="${o.id}" tabindex="0"><td><b class="mono">${esc(o.id)}</b></td><td><b class="or3-nm">${esc((D.mechById[o.mech] || {}).name || o.mech)}</b></td><td>${o.se ? esc(seName(o.se)) : '<span class="muted">No SE</span>'}</td><td>${esc(stName(o.store))}<small class="or3-sub">${esc((D.cityById[o.city] || {}).name || '')}</small></td><td><span class="small">${X.odate(o)}</span></td><td class="r"><b class="num">${P.inr(o.amount, { full: 1 })}</b></td><td>${X.stB(o.status)}</td></tr>`;
     const os = f.os.slice().sort((a, b) => X.placedAgoMin(a) - X.placedAgoMin(b)); let body = '';
@@ -777,7 +777,8 @@
       if (A.uv >= 10 && uv > pv * 1.3) F.push({ t: 'Unplanned visits convert better', d: `${pc(uv)} unplanned vs ${pc(pv)} planned, last 7 days.`, l: 'Open Beat Plans', h: '#/beat' }); }
     if (!F.length) return '';
     S.drv = {}; F.forEach((f) => { if (f.os) S.drv[f.k] = f; }); // 22 Dec user: each finding opens a pop-up with exactly the orders behind it
-    return `<section class="or3-na3 or3-aic or7-intel s6"><div class="or3-nah"><h3>${ic('sparkle', 16)}Order drivers</h3></div>
+  // 22 Dec user: heading renamed from Order drivers to Order insights (most findings are patterns, not drivers)
+    return `<section class="or3-na3 or3-aic or7-intel s6"><div class="or3-nah"><h3>${ic('sparkle', 16)}Order insights</h3></div>
       <div class="or7-il">${F.slice(0, 3).map((f) => `<div class="or7-i"><b>${esc(f.t)}</b><span>${esc(f.d)}</span>${f.os ? `<a href="#" data-act="modal" data-n="or2Drv" data-k="${f.k}">${esc(f.l)}${ic('right', 13)}</a>` : `<a href="${f.h}">${esc(f.l)}${ic('right', 13)}</a>`}</div>`).join('')}</div></section>`;
   }
 
