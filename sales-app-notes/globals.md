@@ -1,5 +1,5 @@
 # Global components (and what the old "Overall Context" chat knew)
-Read `rules.md`, then this page. App layers: fix80 (headings, pop-ups, round close, asterisk), fix81 (buttons, chips, fields, menu text, page colours), fix82 (designer list of 20 Dec, all areas), fix83 (photo field: one size, 96, in every state; waiting for review in Figma 523:773), fix84 (all global components matched to Figma), fix85 (Manager app, see manager.md), fix86 (page titles, AI gradient, no lifecycle tags), fix87 (section spacing, pop-up spacing, day states, dropdowns, targets pop-up), next free fix88–fix99.
+Read `rules.md`, then this page. App layers: fix80 (headings, pop-ups, round close, asterisk), fix81 (buttons, chips, fields, menu text, page colours), fix82 (designer list of 20 Dec, all areas), fix83 (photo field: one size, 96, in every state; waiting for review in Figma 523:773), fix84 (all global components matched to Figma), fix85 (Manager app, see manager.md), fix86 (page titles, AI gradient, no lifecycle tags), fix87 (section spacing, pop-up spacing, day states, dropdowns, targets pop-up), next free fix89–fix99.
 **Owns:** Figma Components page 22:3, the colour variables and text styles, and the shared look of these in the app. Module cards and screens belong to the five area chats. A change here shows on every screen, so check one screen per area, not all.
 
 ## Globals in Figma (file `zwOlzvbAPeDidw5jR1G0fX`)
@@ -26,7 +26,7 @@ Button 57:98 · Special button 68:19 · Icon button 97:52 · Icon button (outlin
 
 - Page titles (designer, 20 Dec, later than the 14/16 note in beat-plan.md): Heading M 16/20 SemiBold on every page, both apps, and in Figma Screen header 553:388. Layer fix86.
 - AI gradient = Figma style "AI graident", in the app `var(--ai-grad) center/100% 100% no-repeat`. Use it for AI cards; don't type the colours.
-- No Active, Lapsing, Churned or Dormant tags anywhere (designer, 20 Dec; hidden in fix86). "No orders yet" and KYC tags stay.
+- Mechanic tags (designer, 21 Dec, replaces the 20 Dec rule): Active (green), Inactive (red, no order 60+ days = Win back), No orders yet (grey), KYC done, KYC pending; same in SE and Manager apps. No Lapsing, Churned or Dormant.
 
 - fix87 (designer, 20 Dec): **section spacing is 40 above a section title, 16 below, on every page**. A carousel keeps 6 or 20 of its own below, so the title after it gets 34 or 20. New pages follow it.
 - fix87: pop-ups with an icon on top: 24 top, 16 sides; icon 48, 12, title, 4, text, 16, content, 16, button.
@@ -37,3 +37,4 @@ Button 57:98 · Special button 68:19 · Icon button 97:52 · Icon button (outlin
 Nothing open from the designer.
 
 - 21 Dec (designer): cash on delivery only, no payment picker; no incoming or missed calls; Leaderboard My Cluster and India only; Quick wins and Close today's gap removed from the code; lifecycle demo states removed; no "Your CM checks every return" note; Help = CM, VP Sales, HR; demo module 15 is "Profile"; Reply to a CM message opens a reply box in the same pop-up (fix88js), never a chat.
+- fix88: search bars corner radius 8 (Figma 258:238), 21 Dec.

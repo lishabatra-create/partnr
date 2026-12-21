@@ -22,7 +22,7 @@ SE-60,6. Visits,"PITCH THESE shows up to 6 products picked by AI for this mechan
 SE-24,7. Calls,"After a call, the AI summary is saved on its own and the SE fills in nothing. The call ended screen shows the AI summary, or a no-summary message."
 SE-23,7. Calls,The pre-call brief and the call screen show the mechanic's tier and type. The SE makes calls from the plan only.
 SE-43,8. Mechanics,"A new mechanic is added without CM approval. Only a possible duplicate is sent for a check. Statuses: Added: assigned to you, Sent for a check."
-SE-40,8. Mechanics,"Mechanic tags: No orders yet, KYC done, KYC pending, and the tier medal."
+SE-40,8. Mechanics,"Every mechanic card, profile, brief and list in the SE app and the Manager app uses one set of tags. Customer status (one per mechanic): Active (green): ordered in the last 60 days; Inactive (red): no order for 60+ days, the same rule as the Win back filter; No orders yet (grey): signed up but never ordered. KYC (one per mechanic): KYC done (green); KYC pending (yellow). Extra tags only when they apply: Not verified yet (new mechanic still being checked), Transferred (moved from another SE). The tier medal (Platinum, Gold, Silver) sits on the mechanic's photo, not as a tag."
 SE-30,9. Placing an order,Payment is cash on delivery.
 SE-37,10. Orders,Delivered orders show a Return items button for 3 days after delivery. After 3 days the button no longer shows.
 SE-46,11. Targets & incentives,"Milestone cards motivate the SE to reach the next milestone: Next milestone reached, Near maximum, Maximum reached."
