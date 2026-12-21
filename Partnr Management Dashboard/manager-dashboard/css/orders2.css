@@ -317,34 +317,10 @@
 .or3-se small { font-size: 12px; color: #6d7794; }
 /* order pop-up */
 .or4 { display: flex; flex-direction: column; gap: 20px; }
-.or4-st { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.or4-q { display: inline-flex; align-items: center; height: 22px; padding: 0 10px; border-radius: 99px; background: #eef3fd; color: #163a7f; font-size: 12px; font-weight: 600; }
-.or4-k { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-.or4-k > div { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 1px solid #e8ebf1; border-radius: 8px; background: #fff; min-width: 0; }
-.or4-k span { font-size: 12px; color: #6d7794; }
-.or4-k b { font-size: 18px; font-weight: 600; color: #14224a; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.or4-k b.num { font-family: Geist, Inter, sans-serif; font-variant-numeric: tabular-nums; }
-.or4-k small { font-size: 12px; color: #6d7794; }
-.or4-pp { display: flex; flex-wrap: wrap; gap: 12px; }
-.or4-pp > a, .or4-pp > .none { flex: 1 1 220px; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid #e8ebf1; border-radius: 8px; text-decoration: none; color: inherit; min-width: 0; }
-.or4-pp > a:hover { border-color: #c9d6f2; }
-.or4-pp > a > span { display: flex; flex-direction: column; min-width: 0; }
-.or4-pp b { font-size: 13.5px; font-weight: 600; color: #14224a; }
-.or4-pp small { font-size: 12px; color: #6d7794; }
-.or4-pp > .none { color: #6d7794; font-size: 13px; }
 .or4-2 { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 20px; align-items: start; }
-@media (max-width: 760px) { .or4-k { grid-template-columns: repeat(2, minmax(0, 1fr)); } .or4-2 { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .or4-2 { grid-template-columns: minmax(0, 1fr); } }
 .or4-s h4 { margin: 0 0 10px; font-size: 14px; font-weight: 600; color: #14224a; }
 .or4-s .t2-mt { max-height: 260px; }
-.or4-cl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-@media (max-width: 760px) { .or4-cl { grid-template-columns: minmax(0, 1fr); } }
-.or4-c { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border: 1px solid #e8ebf1; border-radius: 8px; min-width: 0; }
-.or4-c > i { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: #eef1f6; color: #8a96b3; }
-.or4-c.on > i { background: #e3f4ec; color: #2f8f63; }
-.or4-c > span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.or4-c b { font-size: 13px; font-weight: 600; color: #14224a; line-height: 1.35; }
-.or4-c:not(.on) b { color: #5b6478; font-weight: 500; }
-.or4-c small { font-size: 12px; color: #6d7794; }
 
 /* ===== 23 Nov user: Analysis tab · one palette, one bar shape, hover numbers ===== */
 /* bars: the whole bar has 8px corners (columns: 8px top, square at the baseline); square segments with a 2px white gap */
@@ -411,16 +387,6 @@
 .or3 > .or3-sec { margin-top: 24px !important; margin-bottom: 0 !important; }
 .or3 > .tabs + .or3-sec { margin-top: 0 !important; }
 /* 23 Nov comment: order pop-up opens with one order card (mechanic and SE, status on the right) */
-.or4-hd { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; padding: 16px 20px; border: 1px solid #e8ebf1; border-radius: 8px; background: #fff; }
-.or4-hd .p { display: flex; align-items: center; gap: 12px; min-width: 0; text-decoration: none; color: inherit; }
-.or4-hd .p + .p { padding-left: 24px; border-left: 0; position: relative; }
-.or4-hd .p + .p::before { content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; width: 1px; background: #eef1f6; }
-.or4-hd .p > span { display: flex; flex-direction: column; min-width: 0; }
-.or4-hd .p small { font-size: 11.5px; color: #6d7794; }
-.or4-hd .p b { font-size: 15px; font-weight: 600; color: #14224a; }
-.or4-hd .p em { font-style: normal; font-size: 12px; color: #6d7794; }
-.or4-hd .p:hover b { color: #2f5fc4; }
-.or4-hd .or4-st { margin-left: auto; }
 /* 23 Nov comment: Fulfilment Timeline sits in its own card with even spacing; the time never wraps */
 .or4-2 > .or4-s:last-child { padding: 16px 20px 20px; border: 1px solid #e8ebf1; border-radius: 8px; background: #fff; }
 .or4-2 > .or4-s:last-child h4 { margin-bottom: 16px; }
@@ -433,10 +399,6 @@
 .or4-2 > .or4-s, .or4 > .or4-s { padding: 16px 20px 20px; border: 1px solid #e8ebf1; border-radius: 8px; background: #fff; }
 .or4-2 > .or4-s h4, .or4 > .or4-s h4 { margin-bottom: 16px; }
 .or4-2 > .or4-s:first-child .t2-mt { border: 0; }
-.or4-c > i { width: 32px !important; height: 32px !important; border-radius: 8px !important; }
-.or4-c.on > i { background: #e3f4ec; color: #2f8f63; }
-.or4-c:not(.on) > i { background: #f1f3f7; color: #9aa3b8; }
-.or4-c { align-items: center !important; }
 
 /* ===== 23 Nov user: Analysis rebuilt around the beat plan · plain section titles, one chart per job ===== */
 .or3 .or5-br { display: flex; gap: 2px; margin-bottom: 8px; font-size: 12.5px; color: #5b6478; }
@@ -464,7 +426,6 @@
 .or3 .or5-fn .l { font-size: 12px; color: #5b6478; }
 .or3 .or5-fn .rt { font-size: 12px; font-weight: 600; color: #3d63b8; font-family: Geist, Inter, sans-serif; }
 .or3 .or5-fn .h + .st .bx b { color: #14224a; } .or3 .or5-fn .st .bx[style*="#9db7ec"] b { color: #14224a; }
-.or4-hd .or4-call { margin-left: -12px; flex: none; } /* 23 Nov comment: Call SE sits next to the SE, not in the footer */
 
 /* ===== 23 Nov user: Analysis rebuilt from the original brief (Module 3) ===== */
 .or3 .or5-fns.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -520,14 +481,6 @@
 /* 23 Nov comment: Items and Fulfilment Timeline cards are the same height */
 .or4-2 { align-items: stretch !important; } .or4-2 > .or4-s { height: auto; box-sizing: border-box; }
 /* 23 Nov comment ("spacing not okay"): order card = two equal halves (customer | SE + call) lined up with the value tiles below, status on the right */
-.or4-hd { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: center; gap: 0 !important; padding: 16px 20px !important; }
-.or4-hd .p { gap: 12px; padding: 0 20px 0 0; }
-.or4-hd .p + .p { padding: 0 20px !important; }
-.or4-hd .p + .p::before { left: 0; top: -4px; bottom: -4px; }
-.or4-hd .p .av { width: 40px !important; height: 40px !important; flex: none; }
-.or4-hd .or4-call { margin-left: 0 !important; grid-column: 2; grid-row: 1; justify-self: end; margin-right: 20px !important; }
-.or4-hd .or4-st { grid-column: 3; grid-row: 1; margin-left: 0 !important; justify-content: flex-end; }
-.or4-hd > .p:first-child { grid-column: 1; grid-row: 1; } .or4-hd > .p:nth-child(2) { grid-column: 2; grid-row: 1; padding-right: 60px !important; }
 /* 23 Nov comment: order items as a list, not a boxed table */
 .or4-it h4 small { margin-left: 6px; font-size: 12px; font-weight: 500; color: #6d7794; }
 .or4-il { display: flex; flex-direction: column; }
@@ -536,7 +489,7 @@
 .or4-il img, .or4-il .ph { width: 36px; height: 36px; border-radius: 8px; object-fit: cover; background: #f4f6fa; display: grid; place-items: center; color: #9aa3b8; }
 .or4-il .n { display: flex; flex-direction: column; min-width: 0; } .or4-il .n b { font-size: 13px; font-weight: 600; color: #14224a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .or4-il .n small { font-size: 12px; color: #6d7794; }
 .or4-il .q { font-size: 12.5px; color: #6d7794; white-space: nowrap; } .or4-il .t { text-align: right; font-size: 13.5px; font-weight: 600; color: #14224a; }
-.or4-tot { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; padding-top: 12px; border-top: 1px solid #e8ebf1; font-size: 13px; color: #5b6478; } .or4-tot b { font-size: 16px; font-weight: 600; color: #14224a; }
+
 /* 23 Nov user reference: legend chips above the line chart */
 .or3 .or7-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
 .or3 .or7-chips span { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border: 1px solid #e8ebf1; border-radius: 8px; font-size: 12.5px; font-weight: 500; color: #3a4256; background: #fff; }
@@ -697,3 +650,32 @@ body .app .main .or3 .or3-na3.or3-attn .or3-g:not(#ds) { background: #fff !impor
 .or3 .or7-dn.c { gap: 28px !important; padding-top: 8px; }
 .or3 .or7-unit { font-size: 12px; color: #6d7794; margin: -4px 0 6px; }
 .or3 .or7-gai:not(#ds):not(#or) > span { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }
+
+/* 22 Dec user: order pop-up, one fixed layout for every order (mod-orders2.js or2Ord) */
+.or5 { gap: 16px; }
+.or5-who { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 16px 0; border: 1px solid #e8ebf1; border-radius: 8px; background: #fff; }
+.or5-who > .p { padding: 0 16px; } .or5-who > .p + .p { border-left: 1px solid #eef1f6; }
+.or5-who .p { display: flex; align-items: center; gap: 12px; min-width: 0; text-decoration: none; color: inherit; }
+.or5-who div.p > a.p { flex: 1; }
+.or5-who .av, .or5-ph { width: 40px !important; height: 40px !important; flex: none; }
+.or5-ph { display: grid; place-items: center; border-radius: 50%; background: #f1f3f7; color: #6d7794; }
+.or5-who .p > span:not(.av):not(.or5-ph) { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.or5-who small { font-size: 12px; line-height: 16px; color: #6d7794; }
+.or5-who b { font-size: 14px; line-height: 20px; font-weight: 600; color: #14224a; }
+.or5-who a:hover b { color: #2f5fc4; }
+.or5-call { flex: none; } .or5-call:disabled { opacity: .4; cursor: default; }
+.or5-f { display: grid; grid-template-columns: minmax(0, 10fr) minmax(0, 17fr) minmax(0, 8fr) minmax(0, 11fr); padding: 16px 0; border: 1px solid #e8ebf1; border-radius: 8px; background: #fff; }
+.or5-f > div { padding: 0 16px; min-width: 0; } .or5-f > div + div { border-left: 1px solid #eef1f6; }
+.or5-f > div > span { display: block; margin-bottom: 6px; font-size: 12px; line-height: 16px; color: #6d7794; }
+.or5-f .v { min-height: 44px; font-size: 14px; line-height: 24px; font-weight: 600; color: #14224a; }
+.or5-f .v > small { display: block; font-size: 12px; line-height: 18px; font-weight: 400; color: #6d7794; }
+.or5-tot { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid #e8ebf1; }
+.or5-tot > div { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; line-height: 20px; color: #5b6478; }
+.or5-tot b { font-size: 13.5px; font-weight: 600; color: #14224a; } .or5-tot > div:first-child b { font-size: 16px; }
+.or5 .or5-tl .tline .te { min-height: 52px; padding-bottom: 0; }
+.or5 .or5-tl .tline .tb { padding-bottom: 0; }
+.or5 .or5-tl .tdot { align-self: stretch; } .or5 .or5-tl .te:last-child .tdot::before { display: none; } .or5 .or5-tl .te:first-child .tdot::before { top: 8px; }
+.or5-f .tg-sub { margin-top: 0; font-size: 12px; line-height: 18px; font-weight: 400; color: #6d7794; } .or5-f .tg-more:is(:hover, :focus-visible) { color: #2450a3; }
+.or5-tl .tb small { display: block; font-size: 12px; line-height: 16px; color: #6d7794; }
+.or5-tl .te:has(i.n) .tb b { color: #6d7794; font-weight: 500; }
+@media (max-width: 760px) { .or5-who { grid-template-columns: minmax(0, 1fr); gap: 12px; } .or5-who > .p + .p { border-left: 0; } .or5-f { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 12px; } }
