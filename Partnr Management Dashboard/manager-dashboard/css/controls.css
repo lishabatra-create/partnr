@@ -2608,7 +2608,7 @@ body .app .main .tbar:not(#a):not(#b):not(#c) { display: flex; align-items: cent
 body .app .main .tbar > .sp:not(#a):not(#b) { display: none; }
 body .app .main .tbar > .tt:not(#a):not(#b) { margin-right: auto; }
 /* Orders & Service: Order log filters at the right, room between the columns */
-body .app .main #tbl-or2-log table.t:not(#a):not(#b):not(#c) { min-width: 1500px; }
+body .app .main #tbl-or2-log table.t:not(#a):not(#b):not(#c) { min-width: 1400px; }
 body .app .main #tbl-or2-log :is(th, td):not(#a):not(#b):not(#c) { padding-right: 24px !important; }
 
 /* the one change style: arrow, sign, value */

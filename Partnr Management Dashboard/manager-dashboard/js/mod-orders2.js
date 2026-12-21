@@ -286,7 +286,7 @@
   // An order the SE placed, or the mechanic placed with the SE at the shop, counts as a visit even when no visit was logged ("visit not logged").
   const contact = (o) => { const a = assoc(o); return a.v ? 'visit' : a.c ? 'call' : (chOf(o) !== 'self' && o.se) ? 'visit' : 'none'; };
   const noLog = (o) => contact(o) === 'visit' && !assoc(o).v;
-  const ACTL = (o) => { const c = contact(o); return c === 'visit' ? (noLog(o) ? 'Visit (not logged)' : 'Visit') : c === 'call' ? 'Call' : 'No SE visit or call'; };
+  const ACTL = (o) => { const c = contact(o); return c === 'visit' ? (noLog(o) ? 'Visit (not logged)' : 'Visit') : c === 'call' ? 'Call' : 'None'; };
   const isIn = (o) => { const c = assoc(o).c; return !!(c && c.dir === 'in'); };
 
   /* ---------------- AI line at the top (one finding, one action) ---------------- */
@@ -386,7 +386,7 @@
     // 23 Nov user: fewer filters (no View, Value, Beat Plan or Reason); SE activity has no "Visit and call"; filters sit right of the title
     const VL = (VIEWS.find((x) => x[0] === v) || [])[1];
     const srch = `<label class="tsearch">${ic('search')}<span class="sr">Search orders</span><input id="or2-lq" data-in="or2Lq" autocomplete="off" value="${esc(S.lq || '')}" placeholder="Search order, mechanic or SE">${S.lq ? `<button type="button" class="or3-qx" data-act="or2LqClr" aria-label="Clear search">${ic('x', 14)}</button>` : ''}</label>`;
-    const tools = `<div class="or3-lf">${srch}${v !== 'all' && VL ? `<a class="or3-chip" href="${tabHref('log')}" title="Show all orders">${esc(VL)}${ic('x', 12)}</a>` : ''}${dd('se', 'SE', scopeSes().slice().sort((a, b) => a.name.localeCompare(b.name)).map((x) => [x.id, x.name, '']), f.se)}${dd('status', 'Status', ['Placed', 'Delivered', 'Not delivered', 'Cancelled', 'Returned'].map((x) => [x, x, '']), f.status)}${dd('src', 'Placed by', [['se', 'SE'], ['cust', 'Customer']].map(([k2, l]) => [k2, l, '']), f.src)}${dd('int', 'SE activity', [['visit', 'Visit', ''], ['call', 'Call', ''], ['none', 'No SE visit or call', '']], f.int)}${dd('flag', 'Issue', FLAGS.map(([k2, l]) => [k2, l, '']), f.flag)}${['status', 'src', 'int', 'flag'].some((k) => f[k]) ? '<button type="button" class="or3-lnk" data-act="or2LfClr">Clear</button>' : ''}</div>`;
+    const tools = `<div class="or3-lf">${srch}${v !== 'all' && VL ? `<a class="or3-chip" href="${tabHref('log')}" title="Show all orders">${esc(VL)}${ic('x', 12)}</a>` : ''}${dd('se', 'SE', scopeSes().slice().sort((a, b) => a.name.localeCompare(b.name)).map((x) => [x.id, x.name, '']), f.se)}${dd('status', 'Status', ['Placed', 'Delivered', 'Not delivered', 'Cancelled', 'Returned'].map((x) => [x, x, '']), f.status)}${dd('src', 'Placed by', [['se', 'SE'], ['cust', 'Customer']].map(([k2, l]) => [k2, l, '']), f.src)}${dd('int', 'SE activity', [['visit', 'Visit', ''], ['call', 'Call', ''], ['none', 'None', '']], f.int)}${dd('flag', 'Issue', FLAGS.map(([k2, l]) => [k2, l, '']), f.flag)}${['status', 'src', 'int', 'flag'].some((k) => f[k]) ? '<button type="button" class="or3-lnk" data-act="or2LfClr">Clear</button>' : ''}</div>`;
     const fl0 = flagger(); const flag = (o) => { const x = fl0(o); return x.some((t) => t[0] === 'hv') ? x.filter((t) => t[0] !== 'delay') : x; }; // High-value delay already says Delayed; the Delayed filter still finds these orders
     // 22 Dec user: only Placed and Amount sort; newest first to start
     const cols = [
