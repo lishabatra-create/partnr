@@ -365,3 +365,24 @@
   const start = () => { fix(document.body); try { new MutationObserver(run).observe(document.body, { childList: true, subtree: true }); } catch (e) {} };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
+
+/* 22 Dec 2026 user: "+x more" after the first tag of a table cell opens a light tooltip with every tag (P.tagsMore in core.js). It sits on the page, not in the table, so the table's scroll area never cuts it. */
+(function () {
+  const P = window.P; if (!P || typeof document === 'undefined') return;
+  let tip = null; let at = null;
+  const hide = () => { if (tip) tip.style.display = 'none'; at = null; };
+  const show = (m) => {
+    if (at === m) return; const all = m.querySelector('.tg-all'); if (!all) return;
+    if (!tip) { tip = document.createElement('div'); tip.className = 'tg-tip'; tip.id = 'tg-tip'; tip.setAttribute('role', 'tooltip'); document.body.appendChild(tip); }
+    at = m; tip.innerHTML = all.innerHTML; tip.style.display = 'flex';
+    const r = m.getBoundingClientRect(), t = tip.getBoundingClientRect();
+    tip.style.left = Math.max(8, Math.min(r.left + r.width / 2 - t.width / 2, document.documentElement.clientWidth - t.width - 8)) + 'px';
+    tip.style.top = (r.top - t.height - 8 > 128 ? r.top - t.height - 8 : r.bottom + 8) + 'px'; // above, or below when the page header would cover it
+  };
+  const of = (e) => (e.target && e.target.closest ? e.target.closest('.tg-more') : null);
+  document.addEventListener('mouseover', (e) => { const m = of(e); if (m) show(m); else hide(); });
+  document.addEventListener('focusin', (e) => { const m = of(e); if (m) show(m); else hide(); });
+  document.addEventListener('focusout', hide); document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
+  window.addEventListener('scroll', hide, true); window.addEventListener('resize', hide);
+  (P.after = P.after || []).push(hide);
+})();

@@ -400,7 +400,7 @@
       { k: 'status', nosort: 1, l: 'Status', v: (o) => o.status, r: (o) => X.stB(o.status) },
       { k: 'source', nosort: 1, l: 'Placed by', v: (o) => byOf(o), r: (o) => `<span class="small">${byOf(o) === 'se' ? 'SE' : 'Customer'}</span>` },
       { k: 'int', nosort: 1, l: 'SE activity', v: (o) => ACTL(o), r: (o) => `<span class="small">${esc(ACTL(o).replace(' (not logged)', ''))}</span>${o._a.sim ? '<span class="or3-sim" title="Sample data">· sample</span>' : ''}` }, // same rule as the KPIs
-      { k: 'flag', nosort: 1, l: 'Issue', v: (o) => flag(o).length, r: (o) => flag(o).map(([, l, t]) => P.badge(l, t)).join(' ') || '<span class="faint">—</span>' },
+      { k: 'flag', nosort: 1, l: 'Issue', v: (o) => flag(o).length, r: (o) => P.tagsMore(flag(o).sort((a, b) => (b[0] === f.flag) - (a[0] === f.flag)).map(([, l, t]) => P.badge(l, t))) || '<span class="faint">—</span>' },
       // 23 Nov user: no Call / Check icons in the rows; the row opens the order
     ];
     const viewsSeg = '';
