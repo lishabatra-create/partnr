@@ -377,11 +377,6 @@
     // 22 Dec user: search beside the filters; every word must match the order ID, mechanic, SE, dark store or city
     const ws = String(S.lq || '').toLowerCase().split(/\s+/).filter(Boolean);
     if (ws.length) os = os.filter((o) => { const t = [o.id, (D.mechById[o.mech] || {}).name, seName(o.se), stName(o.store), (D.cityById[o.city] || {}).name].join(' ').toLowerCase(); return ws.every((x) => t.includes(x)); });
-    // 25 Nov user: the first page shows the range of cases (statuses and attention flags), not 25 look-alike recent orders
-    if (v === 'all' && !ws.length && !Object.values(f).some(Boolean) && !R.q.mech) { const kind = (o) => (o.burst ? 'burst' : delayed(o) ? 'delay' : isCan(o) ? (X.wb(o).stage === 'Not called' ? 'canwb' : 'can') : isRet(o) ? 'ret' : o.amount >= 5000 ? 'hv' : o.status);
-      const srt = os.slice().sort((a, b) => X.placedAgoMin(a) - X.placedAgoMin(b)); const g = P.groupBy(srt, kind); const ks = Object.keys(g); const head = []; let i = 0;
-      while (head.length < 25 && ks.some((k) => g[k].length > i)) { ks.forEach((k) => { if (head.length < 25 && g[k][i]) head.push(g[k][i]); }); i++; }
-      const hs = new Set(head.map((o) => o.id)); os = head.concat(srt.filter((o) => !hs.has(o.id))); }
     if (f.flag) { const fl = flagger(); os = os.filter((o) => fl(o).some((x) => x[0] === f.flag)); }
     return { v, rows: os.map((o) => Object.assign(Object.create(o), { id: o.id, _a: assoc(o), _att: attIds.has(o.id) || delayed(o) })) };
   }
@@ -393,22 +388,23 @@
     const srch = `<label class="tsearch">${ic('search')}<span class="sr">Search orders</span><input id="or2-lq" data-in="or2Lq" autocomplete="off" value="${esc(S.lq || '')}" placeholder="Search order, mechanic or SE">${S.lq ? `<button type="button" class="or3-qx" data-act="or2LqClr" aria-label="Clear search">${ic('x', 14)}</button>` : ''}</label>`;
     const tools = `<div class="or3-lf">${srch}${v !== 'all' && VL ? `<a class="or3-chip" href="${tabHref('log')}" title="Show all orders">${esc(VL)}${ic('x', 12)}</a>` : ''}${dd('se', 'SE', scopeSes().slice().sort((a, b) => a.name.localeCompare(b.name)).map((x) => [x.id, x.name, '']), f.se)}${dd('status', 'Status', ['Placed', 'Delivered', 'Not delivered', 'Cancelled', 'Returned'].map((x) => [x, x, '']), f.status)}${dd('src', 'Placed by', [['se', 'SE'], ['cust', 'Customer']].map(([k2, l]) => [k2, l, '']), f.src)}${dd('int', 'SE activity', [['visit', 'Visit', ''], ['call', 'Call', ''], ['none', 'No SE visit or call', '']], f.int)}${dd('flag', 'Issue', FLAGS.map(([k2, l]) => [k2, l, '']), f.flag)}${['status', 'src', 'int', 'flag'].some((k) => f[k]) ? '<button type="button" class="or3-lnk" data-act="or2LfClr">Clear</button>' : ''}</div>`;
     const fl0 = flagger(); const flag = (o) => { const x = fl0(o); return x.some((t) => t[0] === 'hv') ? x.filter((t) => t[0] !== 'delay') : x; }; // High-value delay already says Delayed; the Delayed filter still finds these orders
+    // 22 Dec user: only Placed and Amount sort; newest first to start
     const cols = [
-      { k: 'id', l: 'Order', lock: 1, r: (o) => `<b class="mono">${o.id}</b>` },
-      { k: 'mech', l: 'Mechanic', v: (o) => D.mechById[o.mech].name, r: (o) => `<b class="or3-nm">${esc(D.mechById[o.mech].name)}</b>` },
-      { k: 'se', l: 'SE', v: (o) => seName(o.se), r: (o) => (o.se ? esc(seName(o.se)) : '<span class="muted">No SE</span>') },
-      { k: 'store', l: 'Dark store', v: (o) => stName(o.store), r: (o) => `${esc(stName(o.store))}<div class="small muted">${esc((D.cityById[o.city] || {}).name || '')}</div>` },
+      { k: 'id', nosort: 1, l: 'Order', lock: 1, r: (o) => `<b class="mono">${o.id}</b>` },
+      { k: 'mech', nosort: 1, l: 'Mechanic', v: (o) => D.mechById[o.mech].name, r: (o) => `<b class="or3-nm">${esc(D.mechById[o.mech].name)}</b>` },
+      { k: 'se', nosort: 1, l: 'SE', v: (o) => seName(o.se), r: (o) => (o.se ? esc(seName(o.se)) : '<span class="muted">No SE</span>') },
+      { k: 'store', nosort: 1, l: 'Dark store', v: (o) => stName(o.store), r: (o) => `${esc(stName(o.store))}<div class="small muted">${esc((D.cityById[o.city] || {}).name || '')}</div>` },
       { k: 'daysAgo', l: 'Placed', v: (o) => -X.placedAgoMin(o), r: (o) => `<span class="small">${X.odate(o)}</span>` },
       { k: 'amount', l: 'Amount', num: 1, r: (o) => `<b class="num">${P.inr(o.amount, { full: 1 })}</b>${o.kam ? ' ' + P.badge('KAM', 'dark') : ''}` },
-      { k: 'partnr', l: 'Partnr', num: 1, hide: 1, r: (o) => (o.partnr ? P.inr(o.partnr, { full: 1 }) : '<span class="faint">—</span>') },
-      { k: 'status', l: 'Status', v: (o) => o.status, r: (o) => X.stB(o.status) },
-      { k: 'source', l: 'Placed by', v: (o) => byOf(o), r: (o) => `<span class="small">${byOf(o) === 'se' ? 'SE' : 'Customer'}</span>` },
-      { k: 'int', l: 'SE activity', v: (o) => ACTL(o), r: (o) => `<span class="small">${esc(ACTL(o).replace(' (not logged)', ''))}</span>${o._a.sim ? '<span class="or3-sim" title="Sample data">· sample</span>' : ''}` }, // same rule as the KPIs
-      { k: 'flag', l: 'Issue', v: (o) => flag(o).length, r: (o) => flag(o).map(([, l, t]) => P.badge(l, t)).join(' ') || '<span class="faint">—</span>' },
+      { k: 'partnr', nosort: 1, l: 'Partnr', num: 1, hide: 1, r: (o) => (o.partnr ? P.inr(o.partnr, { full: 1 }) : '<span class="faint">—</span>') },
+      { k: 'status', nosort: 1, l: 'Status', v: (o) => o.status, r: (o) => X.stB(o.status) },
+      { k: 'source', nosort: 1, l: 'Placed by', v: (o) => byOf(o), r: (o) => `<span class="small">${byOf(o) === 'se' ? 'SE' : 'Customer'}</span>` },
+      { k: 'int', nosort: 1, l: 'SE activity', v: (o) => ACTL(o), r: (o) => `<span class="small">${esc(ACTL(o).replace(' (not logged)', ''))}</span>${o._a.sim ? '<span class="or3-sim" title="Sample data">· sample</span>' : ''}` }, // same rule as the KPIs
+      { k: 'flag', nosort: 1, l: 'Issue', v: (o) => flag(o).length, r: (o) => flag(o).map(([, l, t]) => P.badge(l, t)).join(' ') || '<span class="faint">—</span>' },
       // 23 Nov user: no Call / Check icons in the rows; the row opens the order
     ];
     const viewsSeg = '';
-    let tbl = P.table({ id: 'or2-log', rows, cols, noun: 'orders', noCols: true, exportIcon: true, sort: { k: null, d: -1 }, rowAct: { act: 'modal', args: (o) => ({ n: 'or2Ord', id: o.id }) }, pageSize: 25, export: true,
+    let tbl = P.table({ id: 'or2-log', rows, cols, noun: 'orders', noCols: true, exportIcon: true, sort: { k: 'daysAgo', d: -1 }, rowAct: { act: 'modal', args: (o) => ({ n: 'or2Ord', id: o.id }) }, pageSize: 25, export: true,
         empty: { t: 'No orders match', s: 'Change the search, the filters or the period.' } });
     // 23 Nov comment: the Export button sits beside the filters; the table's own toolbar row (count + export) goes
     let exp = ''; tbl = tbl.replace(/<button class="btn sm icon" data-act="export"[\s\S]*?<\/button>/, (m0) => { exp = m0; return ''; }).replace(/<div class="tbar">(?:\s|<span class="sp"><\/span>|<span class="muted small">[^<]*<\/span>|<!--[\s\S]*?-->)*<\/div>/, ''); /* 8 Dec comment: Export always leaves the table toolbar for the right end of the filters, whatever else the toolbar holds */
