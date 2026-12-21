@@ -137,17 +137,18 @@
     return { c, text: c.call.sum.disc, st };
   }
   function talkingPoints(s) {
-    const out = [];
+    const out = []; const from = []; const add = (t, k) => { out.push(t); from.push(k); };
     commitsOf(s.id).filter(openT).forEach((t) => {
-      if (t.prog) out.push(`Ask about the ${t.prog[1] - t.prog[0]} remaining customers${t.rem ? ` (${t.rem.join(', ')})` : ''} and whether another visit is required.`);
-      else if (t.who === 's') out.push(`Check progress on “${t.t}” (due ${t.due}).`);
-      else out.push(`Update ${first(s)} on your action: “${t.t}”.`);
+      if (t.prog) add(`Ask about the ${t.prog[1] - t.prog[0]} remaining customers${t.rem ? ` (${t.rem.join(', ')})` : ''} and whether another visit is required.`, 'confirmed actions');
+      else if (t.who === 's') add(`Check progress on “${t.t}” (due ${t.due}).`, 'confirmed actions');
+      else add(`Update ${first(s)} on your action: “${t.t}”.`, 'confirmed actions');
     });
     const ms = msgsOf(s.id); const lm = ms[ms.length - 1];
-    if (lm && lm.from === 's' && lm.k === 'text') out.push(`Reply to their latest message: “${lm.tx}”`);
-    const miss = ms.filter((x) => x.k === 'call' && x.call.miss && x.day === 0).pop(); if (miss) out.push(`They tried to call you at ${hm(miss.min)} — ask what they needed.`);
-    const fo = fuOver(s.id); if (fo && out.length < 4) out.push(`${fo} customer follow-up${fo === 1 ? ' is' : 's are'} overdue in their book (field data).`);
-    return out.slice(0, 4);
+    if (lm && lm.from === 's' && lm.k === 'text') add(`Reply to their latest message: “${lm.tx}”`, 'conversation history');
+    const miss = ms.filter((x) => x.k === 'call' && x.call.miss && x.day === 0).pop(); if (miss) add(`They tried to call you at ${hm(miss.min)} — ask what they needed.`, 'call log');
+    const fo = fuOver(s.id); if (fo && out.length < 4) add(`${fo} customer follow-up${fo === 1 ? ' is' : 's are'} overdue in their book (field data).`, 'field data');
+    // 22 Dec user: the footer names only the sources these points actually came from
+    const r = out.slice(0, 4); r.src = [...new Set(from.slice(0, 4))]; return r;
   }
 
   /* ---------- message rendering ---------- */
@@ -646,12 +647,16 @@
   /* ---------- Before You Call (replaces the old "log a call" modal everywhere Call SE is used) ---------- */
   P.modals.call = (m) => {
     seed(); const s = D.seById[m.se]; if (!s) return { title: 'SE not found', body: '' };
-    const ld = lastDisc(s.id); const ts = commitsOf(s.id); const tp = talkingPoints(s); const any = D.comms.some((x) => x.se === s.id);
-    const body = !any ? `<div class="cm-byc-0">${ci('chat', 26)}<b>No previous conversation with ${esc(first(s))}</b><span>There’s no call or message history yet, so there’s nothing to recap. You can start the call now.</span></div>`
+    const ld = lastDisc(s.id); const ts = commitsOf(s.id); const tp = talkingPoints(s); // 22 Dec user: a call that never connected (cancelled, unanswered or declined) is not a previous conversation
+    const real = (x) => x.k !== 'call' || (!x.call.miss && !x.call.cancel && x.call.dur > 0);
+    const any = D.comms.some((x) => x.se === s.id && real(x));
+    const srcL = tp.src && tp.src.length ? 'From ' + tp.src.join(' and ').replace(/ and (?=[^,]* and )/, ', ') : 'From your conversation history and confirmed actions';
+    const tpS = tp.length ? `<section class="ai"><h4>${ci('sparkle', 13)}Suggested talking points</h4><ol class="cm-tp">${tp.map((t) => `<li>${esc(t)}</li>`).join('')}</ol><span class="cm-src">${srcL} · optional to cover all</span></section>` : '';
+    const body = !any ? `<div class="cm-byc-0">${ci('chat', 26)}<b>No previous conversation with ${esc(first(s))}</b><span>Nothing has been discussed yet, so there’s nothing to recap. You can start the call now.</span></div>${tpS ? `<div class="cm-byc">${tpS}</div>` : ''}`
       : `<div class="cm-byc">
-        <section><h4>Previous discussion</h4>${ld ? `<div class="cm-bp"><span class="d">${dayL(ld.c.day)}, ${hm(ld.c.min)} · ${ld.c.call.dir === 'out' ? 'you called' : esc(first(s)) + ' called'} · ${mmss(ld.c.call.dur)}</span><p>${esc(ld.text)}</p><ul class="cm-dots">${ld.c.call.sum.take.slice(0, 3).map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>` : '<p class="muted small">No recorded call yet — only messages.</p>'}</section>
+        <section><h4>Previous discussion</h4>${ld ? `<div class="cm-bp"><span class="d">${dayL(ld.c.day)}, ${hm(ld.c.min)} · ${ld.c.call.dir === 'out' ? 'you called' : esc(first(s)) + ' called'} · ${mmss(ld.c.call.dur)}</span><p>${esc(ld.text)}</p><ul class="cm-dots">${ld.c.call.sum.take.slice(0, 3).map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>` : '<p class="muted small">No recorded call yet. Only messages.</p>'}</section>
         <section><h4>Outstanding commitments</h4>${ts.length ? `<ul class="cm-tl">${ts.slice().sort((a, b) => (openT(b) ? 1 : 0) - (openT(a) ? 1 : 0)).slice(0, 4).map((t) => `<li class="${openT(t) ? '' : 'dn'}"><span class="ck">${openT(t) ? '' : ci('check', 11)}</span><div><b>${esc(t.t)}</b><span>${t.who === 'm' ? 'You' : esc(first(s))} · due ${esc(t.due)}${t.prog ? ' · ' + progL(t) : ''} · ${openT(t) ? 'Pending' : 'Completed'}</span></div></li>`).join('')}</ul>` : '<p class="muted small">No commitments recorded.</p>'}</section>
-        <section class="ai"><h4>${ci('sparkle', 13)}Suggested talking points</h4>${tp.length ? `<ol class="cm-tp">${tp.map((t) => `<li>${esc(t)}</li>`).join('')}</ol>` : '<p class="muted small">Nothing outstanding — a general check-in is fine.</p>'}<span class="cm-src">From your conversation history and confirmed actions · optional to cover all</span></section></div>`;
+        <section class="ai"><h4>${ci('sparkle', 13)}Suggested talking points</h4>${tp.length ? `<ol class="cm-tp">${tp.map((t) => `<li>${esc(t)}</li>`).join('')}</ol>` : '<p class="muted small">Nothing outstanding — a general check-in is fine.</p>'}<span class="cm-src">${srcL} · optional to cover all</span></section></div>`;
     return { title: `Before you call — ${esc(s.name)}`, sub: `${esc(P.storeName(s.store))} · ${esc(seArea(s))} · ${esc(s.phone || '')}`, body,
       foot: `<span class="sp"></span><button class="btn primary" data-act="cmStart" data-se="${s.id}">${ci('phone', 14)}Start Call</button>` };
   };
