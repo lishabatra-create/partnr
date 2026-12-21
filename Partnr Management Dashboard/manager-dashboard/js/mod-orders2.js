@@ -895,7 +895,8 @@
       : s === 'Returning' ? step('Follow-up', at(1440), 'Return pickup pending', 'o') : s === 'Returned' ? step('Follow-up', at(2880), 'Returned', 'o') : step('Follow-up', '', 'None');
     const time = `<div class="or4-s or5-tl"><h4>Timeline</h4><ol>${(isCan(o) ? (canAt ? [step('Placed', X.odate(o)), step('Confirmed', at(20)), end, step('Delivered'), fu] : [step('Placed', X.odate(o)), end, step('Out for delivery'), step('Delivered'), fu]) : [step('Placed', X.odate(o)), step('Confirmed', conf && at(20)), step('Out for delivery', out && at(100), wait), end, fu]).join('')}</ol></div>`;
     const has = (k) => fl.some((y) => y[0] === k);
-    const foot = has('delay') ? `<button type="button" class="btn primary" data-act="or2EscO" data-id="${o.id}">Escalate to Store Ops</button>` : has('wb') ? `<button type="button" class="btn primary" data-act="orWbCall" data-id="${o.id}">Log win-back call</button>` : '';
+    // 22 Dec user: escalation is a fallback, so it is a secondary button here too
+    const foot = has('delay') ? `<button type="button" class="btn" data-act="or2EscO" data-id="${o.id}">Escalate to Store Ops</button>` : has('wb') ? `<button type="button" class="btn primary" data-act="orWbCall" data-id="${o.id}">Log win-back call</button>` : '';
     return { title: `Order ${esc(o.id)}`, wide: true, body: `<div class="or4 or5">${who1}${time}<div class="or5-row">${facts}${items}</div></div>`, foot: foot ? `<div class="t2-mf">${foot}</div>` : '' };
   };
   // old links (#/order/<id>) open the Order Log with the order pop-up on top
