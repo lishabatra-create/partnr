@@ -215,7 +215,7 @@
     // 25 Nov user: one Review button per card, no ⋯ menu; escalations are a menu inside the pop-up
     const RVL = { stuck: 'Review orders', burst: 'Review orders', repcs: 'Review SEs', hiret: 'Review SEs', repc: 'Review customers', war: 'Review claims', pick: 'Review pickups', cmp: 'Review complaints', stock: 'Review orders', repr: 'Review customers', req: 'Review requests' };
     const cta = (x) => `<button type="button" class="btn sm" data-act="modal" data-n="or2Case" data-k="${x.k}">${esc(RVL[x.k] || 'Review')}</button>`;
-    const cardH = (x) => `<div class="or3-g">
+    const cardH = (x) => `<div class="or3-g" role="button" tabindex="0" data-act="modal" data-n="or2Case" data-k="${x.k}" aria-label="${esc(x.t)}: see the details">
         <div class="or3-gt"><span class="or3-dot s${Math.min(3, x.sev)}"></span><b>${esc(x.t)}</b></div>
         <div class="or3-gw">${esc(x.why)}${x.v ? ` <b class="num">${K(x.v)}</b> at stake.` : ''}</div>
         <div class="or3-gf">${faces(x.ses)}<span data-stop="1">${cta(x)}</span></div></div>`;
