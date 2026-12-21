@@ -694,3 +694,5 @@ body .app .main .or3 .or3-na3.or3-attn .or3-g:not(#ds) { background: #fff !impor
 .or5-tl li.g + li.g:last-child::before { background: var(--green); } .or5-tl li.g + li.r:last-child::before { background: var(--red); }
 
 /* 22 Dec user: Needs your attention: no warning icon, no arrow; the whole card still opens the item */
+/* 22 Dec user: repeated cancellations by one SE · the SE is named once above the table, with call and message */
+.or8-one { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 4px 16px; }
