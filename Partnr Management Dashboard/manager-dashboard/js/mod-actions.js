@@ -190,18 +190,18 @@
       case 'unpub': cat = 'beatplan'; appr = true; pri = 'high'; role = 'Publish'; why = 'Plan not published — today’s visits are blocked'; due = 'due now'; break;
       case 'beatchange': cat = 'beatplan'; appr = true; dec = true; pri = 'high'; role = 'Decide'; why = 'Plan needs changes before today’s visits'; due = 'due now'; break;
       case 'noack': cat = 'beatplan'; resp = 'other'; owner = seName; role = 'Monitor'; why = 'Published plan not yet acknowledged'; wf = 'awaiting'; break;
-      case 'visitreq': cat = /cancel/i.test(o.kind2 || '') ? 'orders' : /Prospect|Location/.test(o.kind2 || '') ? 'verify' : 'exceptions'; appr = true; dec = true; pri = slaBand(left, win); role = o.decision === 'National Head' ? 'Forward' : 'Decide'; why = o.detail || o.kind2 || 'Request awaiting decision'; due = fmtL(left); break;
+      case 'visitreq': cat = /cancel/i.test(o.kind2 || '') ? 'orders' : /Prospect|Location/.test(o.kind2 || '') ? 'verify' : 'exceptions'; appr = true; dec = true; pri = slaBand(left, win); role = o.decision === 'VP' ? 'Forward' : 'Decide'; why = o.detail || o.kind2 || 'Request awaiting decision'; due = fmtL(left); break;
       case 'short': cat = 'perf'; resp = 'other'; owner = seName; role = 'Monitor'; why = 'Several visits under the short-visit threshold (coached from Team)'; break;
       case 'nudgeesc': cat = 'nudgetask'; pri = o.resent ? 'high' : 'medium'; role = 'Follow up'; why = 'High-priority nudge unacknowledged for over 60 min (escalation rule)'; wf = 'awaiting'; break;
       case 'commit': cat = 'nudgetask'; pri = 'medium'; resp = 'other'; owner = seName; role = 'Monitor'; why = 'Task you assigned is overdue with the SE'; due = 'overdue'; wf = 'awaiting'; break;
       case 'followup': cat = 'nudgetask'; resp = 'other'; owner = seName; role = 'Monitor'; why = 'Task with the SE, not yet due'; due = o.due ? 'due ' + o.due.toLowerCase() : ''; wf = 'progress'; break;
       case 'custfu': cat = 'critfu'; resp = 'other'; owner = seName; role = 'Monitor'; why = 'SE’s promised follow-up is overdue; assign a task if it slips further'; break;
       case 'complaint': { const crit = ag >= P.cfg('na_complaint_crit_h') * 60; cat = 'complaints'; pri = crit && o.csev === 'High' ? 'critical' : crit || o.csev === 'High' ? 'high' : 'medium'; const mineC = crit || o.owner === D.manager.name; resp = mineC ? 'mine' : 'other'; owner = mineC ? 'You' : o.owner || 'Support'; role = mineC ? 'Escalate' : 'Monitor'; why = `Open ${Math.round(ag / 60)} h, past the ${P.cfg(crit ? 'na_complaint_crit_h' : 'na_complaint_h')} h ${crit ? 'escalation' : 'resolution'} window`; wf = o.cstatus === 'In progress' ? 'progress' : null; break; }
-      case 'issue': { const big = o.itype === 'Safety' || o.itype === 'Suspicious'; cat = o.itype === 'Delivery' ? 'orders' : o.itype === 'Pricing' ? 'pricing' : o.itype === 'Quality' ? 'orders' : 'safety'; pri = o.itype === 'Safety' ? 'critical' : big ? 'high' : 'low'; resp = big ? 'mine' : 'other'; owner = big ? 'You' : 'Operations'; role = big ? 'Escalate' : 'Monitor'; why = `${o.itype} issue reported by ${seName}`; if (o.istatus === 'Seen') wf = 'progress'; if (o.istatus === 'Escalated') { wf = 'awaiting'; resp = 'other'; owner = o.escTo || 'National Head'; role = 'Monitor'; } break; }
+      case 'issue': { const big = o.itype === 'Safety' || o.itype === 'Suspicious'; cat = o.itype === 'Delivery' ? 'orders' : o.itype === 'Pricing' ? 'pricing' : o.itype === 'Quality' ? 'orders' : 'safety'; pri = o.itype === 'Safety' ? 'critical' : big ? 'high' : 'low'; resp = big ? 'mine' : 'other'; owner = big ? 'You' : 'Operations'; role = big ? 'Escalate' : 'Monitor'; why = `${o.itype} issue reported by ${seName}`; if (o.istatus === 'Seen') wf = 'progress'; if (o.istatus === 'Escalated') { wf = 'awaiting'; resp = 'other'; owner = o.escTo || 'VP'; role = 'Monitor'; } break; }
       case 'cancel': { const big = (o.amount || 0) >= P.cfg('na_cancel_high'); const wwin = P.cfg('na_winback_h') * 60; const wl = wwin - ag; cat = 'orders'; const late = big && wl < 0;
         pri = late ? 'high' : big ? slaBand(wl, wwin) : 'low'; resp = late ? 'mine' : 'other'; owner = late ? 'You' : seName; role = late ? 'Assign' : 'Monitor'; why = `Cancelled ${P.inr(o.amount || 0, { full: 1 })}; ${late ? 'win-back deadline passed without a call' : 'SE to make the win-back call'}`; due = big ? (wl < 0 ? 'win-back overdue ' + P.age(-wl) : 'win-back due in ' + P.age(wl)) : ''; wf = late ? null : 'progress'; break; }
       case 'return': cat = 'orders'; appr = true; dec = true; pri = slaBand(left, win); role = 'Decide'; why = o.detail || 'Return awaiting approval'; due = fmtL(left); break;
-      case 'reassign': cat = 'ownership'; appr = true; dec = true; pri = slaBand(left, win); role = o.decision === 'National Head' ? 'Forward' : 'Decide'; why = 'Customer transfer awaiting decision'; due = fmtL(left); break;
+      case 'reassign': cat = 'ownership'; appr = true; dec = true; pri = slaBand(left, win); role = o.decision === 'VP' ? 'Forward' : 'Decide'; why = 'Customer transfer awaiting decision'; due = fmtL(left); break;
       case 'kyc': cat = 'verify'; resp = 'other'; owner = 'KYC review'; role = 'Monitor'; why = 'KYC in the review pipeline (approver not confirmed)'; wf = asked ? 'awaiting' : 'progress'; break;
       case 'loc': cat = 'verify'; appr = true; dec = true; pri = slaBand(left, win); role = 'Decide'; why = 'Location fix submitted by the SE'; due = fmtL(left); break;
       case 'closed': cat = 'verify'; pri = 'medium'; role = 'Verify'; why = 'Shop reported closed on repeated visits'; break;
@@ -226,7 +226,7 @@
     // after the Manager acts, someone else responds next
     if (o.out === 'acted' && resp === 'mine') { resp = 'other'; owner = k === 'complaint' || k === 'issue' ? 'Operations' : seName; role = 'Monitor'; wf = wf || (asked || dec || k === 'nudgeesc' ? 'awaiting' : 'progress'); }
     if (asked && !fin(o.out)) wf = 'awaiting';
-    if (k === 'reassign' && /National Head/.test(o.sst || '') && !fin(o.out)) { resp = 'other'; owner = 'National Head'; role = 'Monitor'; wf = 'awaiting'; } // CM suggested, National Head approves
+    if (k === 'reassign' && /VP/.test(o.sst || '') && !fin(o.out)) { resp = 'other'; owner = 'VP'; role = 'Monitor'; wf = 'awaiting'; } // CM suggested, VP approves
     // v11 issue types: one business category + one issue type per case
     cat = { leave: 'leave', exceptions: /Short visit/i.test(o.kind2 || '') ? 'visitver' : k === 'cci' ? 'attendance' : 'beatchange', verify: 'custverify', orders: k === 'return' || o.itype === 'Quality' ? 'returns' : o.itype === 'Delivery' ? 'delivery' : 'cancel' }[cat] || cat;
     if (k === 'leave') cat = 'leave';
@@ -515,7 +515,7 @@
       if (x.kyc || x.transfer) return; const se = D.seById[x.se]; if (!se) return; // a transfer's approval is listed once, as the transfer
       const base = x.status === 'Pending' ? 'open' : /Forwarded|Info/.test(x.status) ? 'acted' : 'resolved';
       const btn = base !== 'open' ? null : x.decision === 'Manager' ? bA('Approve', 'acApprove', { id: x.id }, 'dark') : bA('Forward', 'acForward', { id: x.id });
-      push({ detail: x.detail, sst: x.status, kind2: x.kind, decision: x.decision, id: x.id, k: aKind(x), title: se.name + ' · ' + x.kind + (x.decision === 'National Head' ? ' (National Head decides)' : x.decision === 'Unconfirmed' ? ' (approver not confirmed)' : ''), sub: x.detail + (x.status !== 'Pending' ? ' · ' + x.status : ''), se: x.se, g: se, ageMin: x.ageMin || 30, base, btn, overdue: base === 'open' && slaLeft(x.ageMin) < 0, href: P.L.se(x.se) });
+      push({ detail: x.detail, sst: x.status, kind2: x.kind, decision: x.decision, id: x.id, k: aKind(x), title: se.name + ' · ' + x.kind + (x.decision === 'VP' ? ' (VP decides)' : x.decision === 'Unconfirmed' ? ' (approver not confirmed)' : ''), sub: x.detail + (x.status !== 'Pending' ? ' · ' + x.status : ''), se: x.se, g: se, ageMin: x.ageMin || 30, base, btn, overdue: base === 'open' && slaLeft(x.ageMin) < 0, href: P.L.se(x.se) });
     });
     // Client, 12 Nov: leave is approved in Darwinbox, not here — the dashboard only shows who is on leave (Team › Attendance). No leave items in Needs attention.
     (false ? (D.leaveReqs || []) : []).forEach((x) => {
@@ -617,7 +617,7 @@
     const after = it.resp === 'sug' ? 'Applying records it as acted; the result is tracked here.' : it.dec ? 'Approve or reject closes the case and notifies the SE. Asking for info moves it to Awaiting response.' : it.role === 'Monitor' ? `${esc(it.owner)} acts on this. It becomes yours only if it escalates.` : 'The case moves to In progress or Awaiting response until the result is recorded.';
     const sel = (v) => (it.out === v ? 'selected' : '');
     const track = it.out === 'open' ? '' : `<select class="inp" data-ch="naOut" data-id="${esc(it.id)}" aria-label="Record the result" style="width:auto;height:30px"><option value="acted" ${sel('acted')}>Still in progress</option><option value="resolved" ${sel('resolved')}>Resolved</option><option value="noeffect" ${sel('noeffect')}>Resolved · no effect</option>${ns && ns.manual ? '<option value="auto">Use source status</option>' : ''}</select>`;
-    const decide = !open ? '' : it.dec && mine ? `<button class="btn" data-act="naDecide" data-id="${esc(it.id)}" data-v="ask">Ask for info…</button><button class="btn" data-act="naDecide" data-id="${esc(it.id)}" data-v="reject">Reject…</button><button class="btn primary" data-act="naDecide" data-id="${esc(it.id)}" data-v="approve">${it.role === 'Forward' ? 'Forward to National Head' : 'Approve'}</button>`
+    const decide = !open ? '' : it.dec && mine ? `<button class="btn" data-act="naDecide" data-id="${esc(it.id)}" data-v="ask">Ask for info…</button><button class="btn" data-act="naDecide" data-id="${esc(it.id)}" data-v="reject">Reject…</button><button class="btn primary" data-act="naDecide" data-id="${esc(it.id)}" data-v="approve">${it.role === 'Forward' ? 'Forward to VP' : 'Approve'}</button>`
       : (mine || it.resp === 'sug') && it.out === 'open' && it.btn ? NA.btn(Object.assign({}, it.btn, { cls: 'primary' }), '') : '';
     return { title: esc(it.title), sub: '', wide: true,
       pre: `<div class="na-dh"><span class="na-did">${esc(it.id)}</span><span class="na-p ${it.pri}">${PRI[it.pri][0]}</span><span class="na-st s-${it.wf}">${STAT(it)}</span></div>`,
@@ -650,10 +650,10 @@
   };
   function applyDecision(id, v, note) {
     const it = find(id); if (!it) return; CACHE = null;
-    const L = { approve: it.role === 'Forward' ? 'Forwarded to National Head' : 'Approved', reject: 'Rejected', ask: 'Asked for info' }[v];
+    const L = { approve: it.role === 'Forward' ? 'Forwarded to VP' : 'Approved', reject: 'Rejected', ask: 'Asked for info' }[v];
     const wr = /^WAR-/.test(id) && P.orx ? P.orx.warr().find((x) => x.id === id) : null; if (wr) wr.status = v === 'approve' ? 'Approved' : v === 'reject' ? 'Rejected' : 'Needs info';
     const ap = D.approvals.find((x) => x.id === id), lv = (D.leaveReqs || []).find((x) => x.id === id), cc = (D.cciCases || []).find((x) => x.id === id), lf = (D.locFixes || []).find((x) => x.id === id), tr = (D.transfers || []).find((x) => x.id === id);
-    if (ap) { ap.status = v === 'approve' ? (it.role === 'Forward' ? 'Forwarded to National Head' : 'Approved') : v === 'reject' ? 'Rejected' : 'Info requested'; if (v !== 'approve') ap.reason = note; }
+    if (ap) { ap.status = v === 'approve' ? (it.role === 'Forward' ? 'Forwarded to VP' : 'Approved') : v === 'reject' ? 'Rejected' : 'Info requested'; if (v !== 'approve') ap.reason = note; }
     else if (lv) { lv.status = v === 'approve' ? 'Approved' : v === 'reject' ? 'Rejected' : 'Needs info'; lv.hrms = v === 'ask' ? 'Pending in HRMS' : 'Decision sent to HRMS'; if (v !== 'approve') lv.note = note; }
     else if (cc) cc.status = v === 'approve' ? 'Accepted' : v === 'reject' ? 'Flagged' : 'Asked SE';
     else if (lf) lf.status = v === 'approve' ? 'Accepted' : v === 'reject' ? 'Kept saved' : 'Asked SE';
@@ -697,7 +697,7 @@
   /* ---------- route ---------- */
   const TABS = [['all', 'Priority view'], ['spocs', 'SEs & team'], ['customers', 'Customers'], ['beat', 'Beat plans'], ['orders', 'Orders & service'], ['approvals', 'Approvals & requests']];
   NA.TABS = TABS;
-  P.NAV.forEach(([, items]) => items.forEach((it) => { if (it[0] === 'actions') { it[1] = 'Action Centre'; it[2] = 'alert'; it[3] = () => NA.items().filter(NA.isMine).length; } }));
+  P.NAV.forEach(([, items]) => items.forEach((it) => { if (it[0] === 'actions') { it[1] = 'Action Centre'; it[2] = 'alert'; it[3] = () => (P.acCount ? P.acCount() : NA.items().filter(NA.isMine).length); } }));
   // Old Action Centre links (#/actions?tab=…, ?type=, ?sev=, ?q=) map to the nearest new tab; nudge tools moved to Settings.
   (P.legacy = P.legacy || []).push((R) => {
     if (R.name !== 'actions' || R.arg) return null;
@@ -1053,7 +1053,7 @@
   P.A.acReopenT = (d) => { P.setAlert(d.id, 'New', 'Undo resolve'); P.S.toasts = P.S.toasts.filter((t) => t.id !== +d.tid); };
   P.modals.acEscalate = (o) => {
     const a = D.alerts.find((x) => x.id === o.id) || {};
-    return { title: 'Escalate to National Head', sub: `${esc(a.title || '')} → ${esc(D.manager.reportsTo.name)}`, body: `<div class="form"><div class="row">${P.permBadge('alert.escalate')}</div><div class="fld"><label for="ac-er">Reason</label><textarea class="inp" id="ac-er" name="reason" placeholder="Why does this need the National Head?"></textarea></div><div class="note">Escalation path: SE → Manager → National Head → VP of Sales. You stay informed of the outcome.</div></div>`, foot: `<span class="sp"></span><button class="btn" data-act="close" data-w="modal">Cancel</button><button class="btn primary" data-act="acEscalateDo" data-id="${esc(o.id)}">${P.ic('flag')}Escalate</button>` };
+    return { title: 'Escalate to VP', sub: `${esc(a.title || '')} → ${esc(D.manager.reportsTo.name)}`, body: `<div class="form"><div class="row">${P.permBadge('alert.escalate')}</div><div class="fld"><label for="ac-er">Reason</label><textarea class="inp" id="ac-er" name="reason" placeholder="Why does this need the VP?"></textarea></div><div class="note">Escalation path: SE → Manager → VP. You stay informed of the outcome.</div></div>`, foot: `<span class="sp"></span><button class="btn" data-act="close" data-w="modal">Cancel</button><button class="btn primary" data-act="acEscalateDo" data-id="${esc(o.id)}">${P.ic('flag')}Escalate</button>` };
   };
   P.A.acEscalateDo = (d) => {
     const v = P.vals('.modal');
@@ -1064,7 +1064,7 @@
   P.A.acAKind = (d) => { S.akind = d.v; };
   const appr = (id) => D.approvals.find((x) => x.id === id);
   P.A.acApprove = (d) => { const x = appr(d.id); if (!x) return; x.status = 'Approved'; P.log('Approved ' + x.kind + ' · ' + D.seById[x.se].name); P.toast(x.kind + ' approved · SE notified'); };
-  P.A.acForward = (d) => { const x = appr(d.id); if (!x) return; x.status = 'Forwarded to National Head'; P.log('Forwarded ' + x.kind + ' to National Head'); P.toast('Forwarded to ' + D.manager.reportsTo.name); };
+  P.A.acForward = (d) => { const x = appr(d.id); if (!x) return; x.status = 'Forwarded to VP'; P.log('Forwarded ' + x.kind + ' to VP'); P.toast('Forwarded to ' + D.manager.reportsTo.name); };
   P.A.acUndoAppr = (d) => { const x = appr(d.id); if (x) { x.status = 'Pending'; delete x.reason; } };
   P.modals.acReject = (o) => { const x = appr(o.id) || {}; return { title: 'Reject request', sub: esc(x.kind || ''), body: `<div class="fld"><label for="ac-rr">Reason (shared with the SE)</label><textarea class="inp" id="ac-rr" name="reason" placeholder="e.g. Please complete the priority visits first"></textarea></div>`, foot: `<span class="sp"></span><button class="btn" data-act="close" data-w="modal">Cancel</button><button class="btn danger fill" data-act="acRejectDo" data-id="${esc(o.id)}">Reject</button>` }; };
   P.A.acRejectDo = (d) => { const x = appr(d.id); if (!x) return; const v = P.vals('.modal'); x.status = 'Rejected'; x.reason = v.reason || 'No reason given'; P.log('Rejected ' + x.kind); P.S.modal = null; P.toast('Request rejected · SE notified'); };
@@ -1179,13 +1179,13 @@
     const r = o.id ? D.nudgeRules.find((x) => x.id === o.id) : null;
     if (!canEditRules()) return { title: r ? 'Edit rule' : 'New nudge rule', sub: 'CM editing of templates and nudge rules is switched off.', body: `${P.err('Nudge rules and templates are managed centrally. Ask your admin to enable CM editing, or request a change.', 'info')}<div class="row mt8">${P.cfgBadge('asm_edit_templates')}<a class="btn sm" href="#/admin?tab=decisions">Open settings</a></div>`, foot: `<span class="sp"></span><button class="btn" data-act="close" data-w="modal">Close</button><button class="btn primary" data-act="acReqChange" data-what="${esc(r ? r.name : 'New nudge rule')}">Request change</button>` };
     const sel = (name, opts, cur) => `<select class="inp" name="${name}" id="ac-nr-${name}">${opts.map((x) => `<option ${x === cur ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>`;
-    return { title: r ? 'Edit rule · creates v' + (r.ver + 1) : 'New nudge rule', sub: 'Rules apply only to SEs in your scope. Central rules need National Head.', wide: true,
+    return { title: r ? 'Edit rule · creates v' + (r.ver + 1) : 'New nudge rule', sub: 'Rules apply only to SEs in your scope. Central rules need VP.', wide: true,
       body: `<div class="grid g-32" style="gap:20px"><div class="form">
         <div class="fld"><label for="ac-nr-name">Rule name</label><input class="inp" id="ac-nr-name" name="name" value="${esc(r ? r.name : '')}" placeholder="e.g. No Partnr pitch by 2 pm"></div>
         <div class="fld"><label for="ac-nr-trigger">Trigger condition</label>${sel('trigger', ['No check-in 15 min after 8:00', 'Sales < 40% of day target at 13:00', 'No visit check-in for 120 min during work hours', 'Plan published, not opened in 60 min', 'Cohort gate < 60% on Friday 10:00', 'High-value mechanic inactive (threshold awaiting confirmation)', 'Complaint open 48 h'], r ? r.trigger : '')}<span class="hint">Thresholds are illustrative until confirmed.</span></div>
         <div class="two"><div class="fld"><label for="ac-nr-recipients">Recipients</label>${sel('recipients', ['SE', 'Assigned SE', 'SE; Manager', 'SE; Manager if 60 min'], r ? r.recipients : 'SE')}</div><div class="fld"><label for="ac-nr-pri">Priority</label>${sel('pri', ['High', 'Medium', 'Low'], r ? r.pri : 'Medium')}</div></div>
         <div class="two"><div class="fld"><label for="ac-nr-window">Time window</label>${sel('window', ['08:15–11:00', '10:00–18:00', '13:00', 'Fri 10:00', 'Any'], r ? r.window : '10:00–18:00')}</div><div class="fld"><label for="ac-nr-freq">Frequency cap</label>${sel('freq', ['Max 1 per SE per day', 'Max 2 per SE per day', 'Max 3 per SE per week', 'Weekly', 'Once per complaint'], r ? r.freq : 'Max 1 per SE per day')}</div></div>
-        <div class="two"><div class="fld"><label for="ac-nr-sched">Schedule</label>${sel('sched', ['Every working day', 'Mon–Sat', 'Fridays only'], 'Every working day')}</div><div class="fld"><label for="ac-nr-escalate">Escalation</label>${sel('escalate', ['None', 'Manager on 2nd trigger', 'Manager after 60 min', 'National Head if 3 days in a row'], r ? r.escalate : 'None')}</div></div>
+        <div class="two"><div class="fld"><label for="ac-nr-sched">Schedule</label>${sel('sched', ['Every working day', 'Mon–Sat', 'Fridays only'], 'Every working day')}</div><div class="fld"><label for="ac-nr-escalate">Escalation</label>${sel('escalate', ['None', 'Manager on 2nd trigger', 'Manager after 60 min', 'VP if 3 days in a row'], r ? r.escalate : 'None')}</div></div>
         <div class="fld"><label for="ac-nr-msg">Message to SE</label><textarea class="inp" id="ac-nr-msg" name="msg" data-in="nprev">${esc(r ? r.name : 'You are behind today’s pace. 3 Partnr Switch shops are near you.')}</textarea></div>
         <div class="row">${P.permBadge('rule.edit')}</div></div>
         <div><div class="phone"><div class="scr"><div class="xs" style="opacity:.8;text-align:center;margin-bottom:10px">Preview</div><div class="ntf"><img src="assets/partnr-mark.png" alt=""><div><b>Partnr Sales</b><div id="nprev">${esc(r ? r.name : 'You are behind today’s pace. 3 Partnr Switch shops are near you.')}</div><div class="faint xs mt4">Automated · tap to respond</div></div></div></div></div></div></div>`,
@@ -1280,7 +1280,7 @@
   P.A.acQAsk = (d) => { const x = QSRC[d.q]().find((i) => i.id === d.id); if (!x) return; x.status = 'Asked SE'; P.S.modal = { n: 'message', se: x.se, text: d.q === 'cci' ? 'Please share a selfie at the store and your location so I can mark today present.' : 'Please share a clear shop photo and your location for this visit.' }; };
   P.A.acKyc = (d) => { const k = D.kycPipe.find((x) => x.id === d.id); if (!k) return; k.stage = d.v; P.log('KYC ' + k.id + ' → ' + d.v); if (d.v === 'Approved') { const m = D.mechById[k.mech]; if (m.kyc !== 'Verified') m.kyc = 'Verified'; } P.toast(esc(D.mechById[k.mech].name) + ' · ' + d.v + (d.v === 'Needs info' ? ' · SE asked for documents' : '')); };
   P.A.acKycStage = (d) => { S.kycStage = S.kycStage === d.v ? '' : d.v; };
-  P.modals.acFiEsc = (o) => { const x = D.fieldIssues.find((i) => i.id === o.id) || {}; const to = x.type === 'Safety' || x.type === 'Suspicious' ? 'National Head' : 'Support / Ops'; return { title: 'Escalate field issue', sub: esc((x.type || '') + ' · ' + (x.note || '')) + ' → ' + to, body: `<div class="fld"><label for="ac-fe">Note</label><textarea class="inp" id="ac-fe" name="note" placeholder="What should they know?"></textarea></div>`, foot: `<span class="sp"></span><button class="btn" data-act="close" data-w="modal">Cancel</button><button class="btn primary" data-act="acFiEscDo" data-id="${esc(o.id)}" data-to="${to}">${P.ic('flag')}Escalate</button>` }; };
+  P.modals.acFiEsc = (o) => { const x = D.fieldIssues.find((i) => i.id === o.id) || {}; const to = x.type === 'Safety' || x.type === 'Suspicious' ? 'VP' : 'Support / Ops'; return { title: 'Escalate field issue', sub: esc((x.type || '') + ' · ' + (x.note || '')) + ' → ' + to, body: `<div class="fld"><label for="ac-fe">Note</label><textarea class="inp" id="ac-fe" name="note" placeholder="What should they know?"></textarea></div>`, foot: `<span class="sp"></span><button class="btn" data-act="close" data-w="modal">Cancel</button><button class="btn primary" data-act="acFiEscDo" data-id="${esc(o.id)}" data-to="${to}">${P.ic('flag')}Escalate</button>` }; };
   P.A.acFiEscDo = (d) => { const x = D.fieldIssues.find((i) => i.id === d.id); if (!x) return; const v = P.vals('.modal'); x.status = 'Escalated'; x.escalatedTo = d.to; x.escNote = v.note || ''; P.log('Escalated ' + x.id + ' to ' + d.to); P.S.modal = null; P.toast('Escalated to ' + d.to); };
   P.drawers.acCci = (o) => {
     const x = D.cciCases.find((i) => i.id === o.id); if (!x) return { title: 'Not found', body: '' };
@@ -1568,7 +1568,7 @@
     remind: (i) => (!i.se ? 'No SE on the case' : i.resp === 'sug' ? 'Suggestion' : ''),
     assign: (i) => (!i.se ? 'No SE on the case' : D.tasks.some((t) => t.status !== 'Done' && t.se === i.se && (i.mech ? t.mech === i.mech : true) && /just now/.test(t.created)) ? 'Follow-up already assigned today' : ''),
     escalate: (i) => (i.out !== 'open' ? 'Already escalated or in progress' : ['complaint', 'issue', 'cancel'].includes(i.k) ? '' : 'Not an escalation case'),
-    approve: (i) => (!i.dec ? (i.owner === 'Approver not confirmed' ? 'Approver not confirmed' : 'Not a formal request') : !NA.isMine(i) ? 'Not yours to decide' : i.role === 'Forward' ? 'National Head decides; forward one by one' : !i.btn || !DIRECT.has(i.btn.act) ? 'Needs individual review' : ''),
+    approve: (i) => (!i.dec ? (i.owner === 'Approver not confirmed' ? 'Approver not confirmed' : 'Not a formal request') : !NA.isMine(i) ? 'Not yours to decide' : i.role === 'Forward' ? 'VP decides; forward one by one' : !i.btn || !DIRECT.has(i.btn.act) ? 'Needs individual review' : ''),
   };
   const B_L = { remind: 'Send reminder', assign: 'Assign follow-up', escalate: 'Escalate', approve: 'Approve' };
   ['remind', 'assign', 'escalate', 'approve'].forEach((a) => { P.A['na10B' + a] = (d) => { P.S.modal = { n: 'na10BulkM', a, ids: d.ids, t: d.t }; }; });
@@ -1787,15 +1787,15 @@
   /* ---------- 13 Nov case actions: Flag for PIP · Escalate (returns) ---------- */
   P.A.naPip = (d) => {
     const s = D.seById[d.se]; if (!s) return; D.pipFlags = D.pipFlags || {}; D.pipFlags[d.se] = 1; D.naState[d.id] = { out: 'acted', at: P.clock() }; CACHE = null;
-    hist(d.id, 'Flagged for a performance plan · sent to the National Distribution Head'); P.S.drawer = null;
-    P.toast(`${esc(s.name)} flagged for PIP · the National Distribution Head decides`);
+    hist(d.id, 'Flagged for a performance plan · sent to the VP'); P.S.drawer = null;
+    P.toast(`${esc(s.name)} flagged for PIP · the VP decides`);
   };
   P.A.naEsc = (d) => {
     const it = find(d.id); if (!it) return; D.naState[d.id] = { out: 'acted', at: P.clock() }; CACHE = null;
-    hist(d.id, 'Escalated to the National Distribution Head (return rate over ' + P.pct(+P.cfg('high_returns_se') || 0.1) + ')'); P.S.drawer = null;
-    P.toast('Escalated to the National Distribution Head · tracked here until it closes');
+    hist(d.id, 'Escalated to the VP (return rate over ' + P.pct(+P.cfg('high_returns_se') || 0.1) + ')'); P.S.drawer = null;
+    P.toast('Escalated to the VP · tracked here until it closes');
   };
-  /* ---------- Suggest reassignment (lapsing customers): AI-ranked; CM suggests, National Head approves; nothing moves automatically ---------- */
+  /* ---------- Suggest reassignment (lapsing customers): AI-ranked; CM suggests, VP approves; nothing moves automatically ---------- */
   const rsDist = (a, b) => Math.hypot((a.pos || {}).x - (b.pos || {}).x, (a.pos || {}).y - (b.pos || {}).y) * 0.35; // map units → km (illustrative)
   const rsCands = (s) => D.ses.filter((x) => x.id !== s.id && x.store === s.store && !['leave', 'off'].includes(x.att.status) && x.band !== 'red').sort((a, b) => (b.pace - a.pace) || ((a.mechs || []).length - (b.mechs || []).length));
   P.modals.reassignSuggest = (m) => {
@@ -1808,10 +1808,10 @@
     const opt = cands.map((x) => `<option value="${x.id}" ${x.id === to.id ? 'selected' : ''}>${esc(x.name)} · ${P.pct(x.pace)} of target pace · ${(x.mechs || []).length} customers</option>`).join('');
     const row = ({ c, d, rep }, i) => `<label class="na-rs-r"><input type="checkbox" name="mech" value="${c.id}" data-multi="1" ${i < pre ? 'checked' : ''}><span class="n"><b>${esc(c.name)}</b><small>${rep === 2 ? 'Repeat buyer' : rep ? 'High lifetime value' : 'Occasional buyer'} · ${c.orders90 || 0} orders in 90 days</small></span><span class="v">${c.lastOrderDays != null ? c.lastOrderDays + ' d' : 'never'}<small>last order</small></span><span class="v">${c.lastVisitDays != null ? c.lastVisitDays + ' d' : 'never'}<small>last visit</small></span><span class="v">${d.toFixed(1)} km<small>from ${esc(fn(to))}</small></span></label>`;
     return { title: 'Suggest reassignment', sub: `${esc(s.name)} · ${ranked.length} lapsing customers not visited`, wide: true,
-      body: `<div class="form"><div class="na-rs-steps"><span class="on">1 · You suggest</span>${ic('right', 12)}<span>2 · National Head approves</span>${ic('right', 12)}<span>3 · Customers move</span></div>
+      body: `<div class="form"><div class="na-rs-steps"><span class="on">1 · You suggest</span>${ic('right', 12)}<span>2 · VP approves</span>${ic('right', 12)}<span>3 · Customers move</span></div>
         <div class="fld"><label for="rs-to">Proposed receiving SE</label><select class="inp" id="rs-to" name="to" data-ch="naRsTo">${opt}</select><span class="hint">AI pick: same dark store, best pace, lightest book. You can change it.</span></div>
         <div class="fld"><span class="lb">${ic('sparkle', 13)} AI-ranked customers <span class="muted">· repeat-order behaviour first, then distance to ${esc(fn(to))}</span></span>${ranked.length ? `<div class="na-rs-l">${ranked.map(row).join('')}</div>` : '<div class="muted small">No lapsing customers right now.</div>'}</div>
-        <div class="note">${ic('info', 13)} Earned incentives stay with ${esc(fn(s))}, the current SE. Nothing moves until the National Head approves.</div></div>`,
+        <div class="note">${ic('info', 13)} Earned incentives stay with ${esc(fn(s))}, the current SE. Nothing moves until the VP approves.</div></div>`,
       foot: `<span class="sp"></span><button class="btn" data-act="close" data-w="modal">Cancel</button><button class="btn primary" data-act="naRsSubmit" data-se="${s.id}" data-to="${to.id}" ${ranked.length ? '' : 'disabled title="No customers to suggest"'}>Send suggestion</button>` };
   };
   P.C.naRsTo = (v) => { if (P.S.modal) P.S.modal.to = v; };
@@ -1821,13 +1821,13 @@
     ids = ids.filter((id) => D.mechById[id] && D.mechById[id].se === s.id && !D.mechById[id].pendingTransfer);
     if (!ids.length) { P.toast('Choose at least one customer', { err: 1 }); return false; }
     D.transfers = D.transfers || []; const id = 'TR-' + (601 + D.transfers.length); const at = 'Today ' + P.clock();
-    const ap = { id: 'AP-' + (950 + D.approvals.length), kind: 'Mechanic reassignment', se: to.id, detail: `${ids.length} lapsing customer${ids.length > 1 ? 's' : ''} ${s.name} → ${to.name} (${P.storeName(to.store)}) · suggested by the CM`, at: 'just now', ageMin: 0, decision: 'National Head', status: 'Forwarded to National Head', note: 'CM suggests, National Head approves (client, 13 Nov)', transfer: id };
+    const ap = { id: 'AP-' + (950 + D.approvals.length), kind: 'Mechanic reassignment', se: to.id, detail: `${ids.length} lapsing customer${ids.length > 1 ? 's' : ''} ${s.name} → ${to.name} (${P.storeName(to.store)}) · suggested by the CM`, at: 'just now', ageMin: 0, decision: 'VP', status: 'Forwarded to VP', note: 'CM suggests, VP approves (client, 13 Nov)', transfer: id };
     D.approvals.unshift(ap);
-    D.transfers.unshift({ id, mechs: ids, from: Object.fromEntries(ids.map((x) => [x, s.id])), to: to.id, reason: 'Lapsing customers, SE not visiting', note: 'Earned incentives stay with ' + s.name, eff: 'On approval', status: 'Forwarded to National Head', decision: 'National Head', perm: 'mech.reassign.store', by: D.manager.name, raisedBy: 'CM', at, ageMin: 0, appr: ap.id, history: [{ at, by: D.manager.name, note: 'Suggested · awaiting National Head' }] });
+    D.transfers.unshift({ id, mechs: ids, from: Object.fromEntries(ids.map((x) => [x, s.id])), to: to.id, reason: 'Lapsing customers, SE not visiting', note: 'Earned incentives stay with ' + s.name, eff: 'On approval', status: 'Forwarded to VP', decision: 'VP', perm: 'mech.reassign.store', by: D.manager.name, raisedBy: 'CM', at, ageMin: 0, appr: ap.id, history: [{ at, by: D.manager.name, note: 'Suggested · awaiting VP' }] });
     ids.forEach((x) => { const m = D.mechById[x]; m.pendingTransfer = id; (m.ownership = m.ownership || []).push({ from: s.name, to: to.name, date: '13 Nov', reason: 'Lapsing customers, SE not visiting', by: D.manager.name, status: 'Pending approval', req: id }); });
     if (D.naState['LP-' + s.id] == null) D.naState['LP-' + s.id] = { out: 'acted', at: P.clock() };
-    CACHE = null; P.log(`Suggested reassignment ${id}: ${ids.length} customers ${s.name} → ${to.name} · awaiting National Head`);
-    P.S.modal = null; P.toast(`Suggestion sent · ${ids.length} customers to ${esc(to.name)} once the National Head approves`, { link: ['Approvals', '#/actions?tab=approvals'] });
+    CACHE = null; P.log(`Suggested reassignment ${id}: ${ids.length} customers ${s.name} → ${to.name} · awaiting VP`);
+    P.S.modal = null; P.toast(`Suggestion sent · ${ids.length} customers to ${esc(to.name)} once the VP approves`, { link: ['Approvals', '#/actions?tab=approvals'] });
   };
   // Toggle issue types without closing the menu (the route change clears popovers, so reopen it right after)
   P.A.na11Tog = (d) => {
@@ -1933,7 +1933,7 @@
           { cat: 'delivery', resp: big ? 'mine' : 'other', owner: big ? 'You' : 'Store Ops', role: big ? 'Escalate' : 'Monitor', pri: big ? 'high' : 'medium', why: `An inventory problem, not a selling one: ${os.length} open orders include this SKU`, after: 'Store Ops' }); });
     }
     // requests the CM sent upward (Incentives change requests · Targets change requests): visible until decided
-    (D.changeRequests || []).filter((c) => c.by === D.manager.name && c.status !== 'Draft').forEach((c) => { const to = /National/.test(c.status) ? D.manager.reportsTo.name : /VP/.test(c.status) ? D.manager.vp.name : '';
+    (D.changeRequests || []).filter((c) => c.by === D.manager.name && c.status !== 'Draft').forEach((c) => { const to = /VP/.test(c.status) ? D.manager.vp.name : '';
       add({ id: c.id, k: 'sent', dir: 'sent', sst: c.status, g: null, ageMin: 1440 * 2, base: /With/.test(c.status) ? 'acted' : c.status === 'Approved' ? 'resolved' : 'noeffect', title: `Sent · ${c.title}`, sub: `${c.impact || ''} · submitted ${c.at}`, open: { n: 'in2Req', id: c.id } },
         { cat: 'reqsent', resp: 'other', owner: to || 'Approver', role: 'Monitor', wf: 'awaiting', pri: /VP/.test(c.status) ? 'medium' : 'low', why: `${c.status}${c.reason ? ' · ' + c.reason : ''}` }); });
     ((P.S.tg && P.S.tg.reqs) || []).filter((r) => r.mine).forEach((r) => {
@@ -2026,14 +2026,14 @@
   P.A.naQa = (d) => { if (d.v === 'call') { P.S.pop = null; P.S.modal = { n: 'qaCall' }; return; } if (d.v === 'camp') { P.S.pop = null; P.S.modal = { n: 'campaignNew' }; return; } P.S.pop = null; if (d.v === 'vp') P.S.modal = { n: 'naVpM' }; if (d.v === 'task') P.A.task({}); if (d.v === 'nudge') P.A.nudge({}); if (d.v === 'esc') P.S.modal = { n: 'naEscM' }; };
   // Request VP Approval: the authorised routes already exist (Incentives, Targets); this only starts them and tracks them under Sent
   P.modals.naVpM = () => { const opt = (a, t, sub, ok) => `<button type="button" class="na-vp-o" data-act="naVpGo" data-a="${a}" ${ok ? '' : 'disabled'}><b>${t}</b><span>${sub}</span></button>`;
-    return { title: 'Request VP Approval', sub: `Requests go to ${esc(D.manager.reportsTo.name)} (National Distribution Head) first, then ${esc(D.manager.vp.name)} (VP of Sales), as the approval rules require.`,
+    return { title: 'Request VP Approval', sub: `Requests go to ${esc(D.manager.vp.name)}, VP of Sales, as the approval rules require.`,
       body: `<div class="na-vp">${opt('changeRequest', 'Incentive scheme change', 'Gate threshold, bonus or payout cap · Incentives', !!P.modals.changeRequest)}${opt('in2Propose', 'Local incentive drive', 'You design it; it needs approval before it goes live · Incentives', !!P.A.in2Propose)}${opt('tgReqOpen', 'Target change', 'Move target between dark stores or change one store · Targets', !!P.A.tgReqOpen)}</div>
         <p class="na-vp-n">${ic('info', 13)}Each request is tracked under Approvals &amp; Requests › Sent by me until it is decided.</p>`,
       foot: `<a class="btn ghost" href="#/actions?at=appr&dir=sent" data-act="close" data-w="modal">Track Sent Requests</a><span class="sp"></span><button class="btn" data-act="close" data-w="modal">Cancel</button>` }; };
   P.A.naVpGo = (d) => { P.S.modal = null; if (P.modals[d.a]) { P.S.crForm = null; P.S.modal = { n: d.a }; } else if (P.A[d.a]) P.A[d.a]({}); reset(); };
 
   /* ---------- Escalate (authority + reason, tracked until resolved) ---------- */
-  const ESC_TO = () => [[D.manager.reportsTo.name + ' (National Distribution Head)', 'nh'], [D.manager.vp.name + ' (VP of Sales)', 'vp'], ['Store Ops', 'ops'], ['Support lead', 'sup']];
+  const ESC_TO = () => [[D.manager.vp.name + ' (VP of Sales)', 'vp'], ['Store Ops', 'ops'], ['Support lead', 'sup']];
   const escDefault = (it) => (!it ? 'nh' : ['stuck', 'pickup', 'stock'].includes(it.k) ? 'ops' : it.k === 'complaint' ? 'sup' : 'nh');
   P.A.naEsc = (d) => { P.S.pop = null; P.S.modal = { n: 'naEscM', id: d.id || '' }; };
   P.modals.naEscM = (m) => { const it = m.id ? find(m.id) : null;
@@ -2108,37 +2108,59 @@
       if (i.k === 'pool') return { kind: 'Affected customers', name: `${P.num(n)} customers`, sub: t.split(' · ')[0], icon: 'wrench' };
       if (i.k === 'tgrp') return { kind: 'Affected SEs', name: `${P.num(n)} SEs`, sub: 'One group message', icon: 'users' };
       if (i.k === 'campgap') return { kind: 'Affected campaign', name: t.split(' · ')[0], sub: i.sub || '', icon: 'sparkle' };
-      if (i.k === 'sent') return { kind: 'Waiting on', name: 'National Head', sub: i.sub || '', icon: 'shield' };
+      if (i.k === 'sent') return { kind: 'Waiting on', name: 'VP', sub: i.sub || '', icon: 'shield' };
       if (m && (!se || ['complaint', 'custfu', 'closed', 'kyc', 'loc', 'return', 'cancel'].includes(i.k))) return { kind: 'Affected customer', name: m.name, sub: stN(m.store), icon: 'wrench' };
       if (se) return { kind: 'Affected SE', name: se.name, sub: stN(se.store), se };
       return { kind: 'Affected', name: t.split(' · ')[0], sub: '', icon: 'alert' }; };
-    /* 11 Dec user: structured cards. A header row names the columns (Issue · Affected · Location · Time) and every card lines up
-       under it. Each issue type has its own icon, all in one tile style (no photos). Who and where moved out of the issue column. */
-    const ICK = { nci: 'clock', cci: 'clock', achk: 'usercheck', absent3: 'calendar', behind15: 'trenddn', tcall: 'trenddn', twa: 'trenddn', tgrp: 'users', cancels: 'x', cancel: 'x',
-      lowvisits: 'route', idle4: 'pause', retse: 'undo', return: 'undo', war: 'shield', pipact: 'flag', pipflag: 'flag', disc: 'wallet', pool: 'userplus', reassign: 'swap', commit: 'check',
-      custfu: 'phone', followup: 'phone', nudgeesc: 'bell', sysnudge: 'bell', closed: 'store', visitreq: 'route', driveby: 'eye', evidgrp: 'eye', loc: 'pin', kyc: 'lock', issue: 'alert',
-      preq: 'receipt', stuck: 'cart', stock: 'box', sent: 'send', intent: 'star', firstord: 'userplus', campgap: 'megaphone' };
-    const ic17 = (i) => (/^ai-/.test(i.k) ? 'sparkle' : ICK[i.k] || 'alert');
-    const city17 = (id) => ((D.cityById || {})[id] || {}).name || '';
-    const KIND = (k) => String(k || '').replace(/^Affected\s+/i, '').replace(/^./, (c) => c.toUpperCase());
-    const card17 = (i) => { const a = aff17(i); const od = i.overdue; const m = i.mech && D.mechById[i.mech]; const se = a.se;
-      const loc = se ? [stN(se.store), city17(se.city)] : m && a.kind === 'Affected customer' ? [stN(m.store), city17(m.city)] : [a.sub || '', ''];
-      const det = String(i.why || i.sub || '');
-      const btn = `<span class="na17-act" data-stop="1">${i.qa && i.btn && i.out === 'open' ? NA.btn(Object.assign({}, i.btn, { cls: 'na11-a' }), 'sm') : act11(i) || `<button type="button" class="btn sm na11-a" data-act="naOpen" data-id="${esc(i.id)}">Review</button>`}</span>`;
-      return `<article class="na17-c p-${i.pri}" role="button" tabindex="0" data-act="naOpen" data-id="${esc(i.id)}">
-        <span class="na17-ic">${ic(ic17(i), 18)}</span>
-        <div class="na17-m"><div class="na17-t"><b>${esc(issue17(i))}</b><span class="na11-p p-${i.pri}">${PRI[i.pri][0]}</span></div>${det ? `<p class="na17-d" title="${esc(det)}">${esc(det)}</p>` : ''}</div>
-        <div class="na17-w"><b title="${esc(a.name)}">${esc(a.name)}</b><small>${esc(KIND(a.kind))}</small></div>
-        <div class="na17-w na17-l2">${loc[0] ? `<b title="${esc(loc[0])}">${esc(loc[0])}</b>` : '<b class="na17-na">Several</b>'}${loc[1] ? `<small>${esc(loc[1])}</small>` : ''}</div>
-        <div class="na17-tm"><span class="${od ? 'od' : ''}">${od ? esc(time11(i)[0]) : 'Received ' + esc(P.age(i.ageMin || 0)) + ' ago'}</span>${od ? `<small>Received ${esc(P.age(i.ageMin || 0))} ago</small>` : ''}</div>${btn}</article>`; };
-    const head17 = `<div class="na17-hd" aria-hidden="true"><span></span><span>Issue</span><span>Affected</span><span>Location</span><span>Time</span><span></span></div>`;
+    /* 21 Dec user: one table for every issue. Grouped by priority (the heading says it once), repeated issues combined into one row
+       that opens, Low closed at first. A combined row sits under the highest priority inside it; an issue of another priority shows its
+       own pill when the row is open. Columns: Issue · Who · Waiting · action. The full reason and received time are in the drawer. */
+    const VPN = (t) => String(t || '').replace(/(the )?\bVP\b/g, 'the VP');
+    const TYPE18 = { stock: 'Stock-out on open orders', sent: 'Request sent for approval', campgap: 'Campaign behind schedule' };
+    const type18 = (i) => TYPE18[i.k] || issue17(i);
+    const WHY18 = { cancel: 'Win-back deadline passed without a call', return: 'Customers asked to return an order', idle4: 'No visits for hours, even after a system nudge', tcall: 'Bottom of the team today', twa: 'Short of the sales pace for this time of day', tgrp: 'Short of the sales pace for this time of day',
+      disc: 'SE disagrees with what was counted or paid', pipact: 'Under 80% of the weekly target for 6 weeks in a row', preq: 'Parts customers asked for that aren’t in stock', stock: 'Open orders include products that are out of stock', achk: 'T-shirt, liveness or random selfie check not passed',
+      cancels: 'High share of orders cancelled in the last 7 days', sent: 'Waiting for the VP’s decision', cci: 'Could not check in; accept the day or flag it' };
+    const why18 = (i) => (i.k === 'stock' ? `${P.num(i.n || 0)} open order${i.n === 1 ? '' : 's'} include this product` : i.k === 'sent' ? VPN(String(i.why || '').replace(/^With VP · /, '')) : VPN(String(i.why || i.sub || '')).split(/;\s/)[0]);
+    const icTile = (n) => `<span class="ac-ic">${ic(n, 16)}</span>`;
+    const face = (s) => P.av(s.name, s.photo, 'sm');
+    const who18 = (i) => { const a = aff17(i); const p0 = String(i.title || '').split(' · ')[0];
+      if (i.k === 'sent') return { n: 'With the VP', s: String(i.sub || '').split(' · ')[0], h: icTile('send') };
+      if (i.k === 'campgap') return { n: a.name, s: a.sub, h: icTile('megaphone') };
+      if (i.k === 'stuck') return { n: a.name.split(' · ')[0], s: [p0, a.sub].filter(Boolean).join(' · '), h: icTile('receipt') };
+      return { n: a.name, s: i.k === 'tgrp' ? 'Rest of the team' : a.sub, h: a.se ? face(a.se) : icTile(a.icon) }; };
+    // who a combined row is about: how many, where, and up to two photos
+    const whoAll = (L) => { const A = L.map(aff17); const ses = P.uniq(A.filter((a) => a.se).map((a) => a.se.id)).map((id) => D.seById[id]); const grp = P.sum(L.filter((i) => i.k === 'tgrp'), (i) => i.n || 0);
+      const k = L[0].k; const names = P.uniq(A.map((a) => a.name)); const pl = (n, o, m) => `${P.num(n)} ${n === 1 ? o : m}`;
+      const st = P.uniq(k === 'stock' ? L.flatMap((i) => String(i.sub || '').split(/,\s*/)) : A.map((a) => (a.se || a.icon === 'wrench' ? a.sub : '')).filter(Boolean));
+      const n = ses.length ? pl(ses.length + grp, 'SE', 'SEs') : k === 'stock' ? pl(L.length, 'product', 'products') : k === 'sent' ? pl(L.length, 'request', 'requests') : k === 'campgap' ? pl(L.length, 'campaign', 'campaigns') : k === 'stuck' ? pl(P.sum(L, (i) => i.n || 0), 'order', 'orders') : pl(names.length, 'customer', 'customers');
+      return { n, s: k === 'sent' ? 'With the VP' : places(st.join(', ')), t: names.join(', '), h: ses.length > 1 ? `<span class="ac-st">${ses.slice(0, 2).map(face).join('')}</span>` : ses.length ? face(ses[0]) : icTile(k === 'stock' ? 'box' : k === 'sent' ? 'send' : A[0].icon) }; };
+    const wait18 = (i) => (i.overdue ? `<span class="od">${esc(time11(i)[0])}</span>` : `<span>${esc(P.age(i.ageMin || 0))} ago</span>`);
+    const btn18 = (i) => (i.qa && i.btn && i.out === 'open' ? NA.btn(Object.assign({}, i.btn, { cls: 'na11-a' }), 'sm') : act11(i) || `<button type="button" class="btn sm na11-a" data-act="naOpen" data-id="${esc(i.id)}">Review</button>`);
+    const whoC = (w) => `<div class="ac-w" role="cell">${w.h}<span class="ac-x"><b title="${esc(w.t || w.n)}">${esc(w.n)}</b>${w.s ? `<small title="${esc(w.s)}">${esc(w.s)}</small>` : ''}</span></div>`;
+    const one18 = (i, sub, pri) => { const kid = sub ? ({ stock: String(i.title || '').split(' · ')[0], sent: String(i.title || '').split(' · ')[1] })[i.k] : ''; const t = sub ? kid || why18(i) : issue17(i); const w = sub && !kid ? '' : why18(i);
+      return `<div class="ac-r${sub ? ' sub' : ''}" role="row" data-act="naOpen" data-id="${esc(i.id)}"><div class="ac-i" role="cell"><span class="ac-x"><b class="${sub && !kid ? 'pl' : ''}" role="button" tabindex="0" data-act="naOpen" data-id="${esc(i.id)}" title="${esc(VPN(i.why || t))}">${esc(t)}</b>${w ? `<small title="${esc(VPN(i.why || w))}">${esc(w)}</small>` : ''}</span>${sub && i.pri !== pri ? `<span class="na11-p p-${i.pri}">${PRI[i.pri][0]}</span>` : ''}</div>${whoC(who18(i))}<div class="ac-t" role="cell">${wait18(i)}</div><div class="ac-a" role="cell" data-stop="1">${btn18(i)}</div></div>`; };
+    const many18 = (g) => { const on = !!(P.S.ac18 || {})[g.t]; const same = P.uniq(g.L.map(why18)); const k = `data-act="acTog" data-k="${esc(g.t)}"`;
+      return `<div class="ac-r grp${on ? ' on' : ''}" role="row" ${k}><div class="ac-i" role="cell"><span class="ac-cv" aria-hidden="true">${ic('right', 16)}</span><span class="ac-x"><b role="button" tabindex="0" aria-expanded="${on}" ${k}>${esc(g.t)}</b><small>${esc(same.length === 1 ? same[0] : WHY18[g.L[0].k] || same[0])}</small></span></div>${whoC(whoAll(g.L))}<div class="ac-t" role="cell">${wait18(g.top)}</div><div class="ac-a" role="cell"><button type="button" class="btn sm na11-a" ${k} aria-expanded="${on}">${on ? 'Close' : `Review ${P.num(g.L.length)}`}</button></div></div>${on ? g.L.map((i) => one18(i, true, g.pri)).join('') : ''}`; };
+    // the case panel uses the same words as the row (there is no VP level)
+    { const c0 = P.drawers.naCase; P.drawers.naCase = (o) => { const x = c0(o); if (x) ['title', 'sub', 'pre', 'body', 'foot'].forEach((k) => { if (typeof x[k] === 'string') x[k] = VPN(x[k]); }); return x; }; }
+    P.A.acTog = (d) => { P.S.ac18 = P.S.ac18 || {}; P.S.ac18[d.k] = !P.S.ac18[d.k]; };
+    P.A.acSec = (d) => { P.S.ac18s = P.S.ac18s || {}; P.S.ac18s[d.k] = d.v === '1'; };
+    const table18 = (rows) => { const by = {}; rows.forEach((i) => { const t = type18(i); (by[t] = by[t] || []).push(i); }); // rows arrive most urgent first
+      const G = Object.entries(by).map(([t, L]) => ({ t, L, pri: L[0].pri, u: Math.max(...L.map(urg11)) })).map((g) => Object.assign(g, { top: g.L.slice().sort((a, b) => urg11(b) - urg11(a))[0] }));
+      const secs = Object.keys(PRI).map((p) => [p, G.filter((g) => g.pri === p).sort((a, b) => b.u - a.u)]).filter((x) => x[1].length);
+      return `<section class="cc5 ac"><h3>Issues to act on</h3><div class="ac-tb" role="table" aria-label="Issues to act on"><div class="ac-hd" role="row"><span role="columnheader">Issue</span><span role="columnheader">Who</span><span role="columnheader">Waiting</span><span role="columnheader" aria-label="Action"></span></div>${secs.map(([p, gs]) => { const set = (P.S.ac18s || {})[p]; const on = set == null ? p !== 'low' || secs.length === 1 : set;
+        return `<div class="ac-s" role="rowgroup"><button type="button" class="ac-sh${on ? ' on' : ''}" data-act="acSec" data-k="${p}" data-v="${on ? 0 : 1}" aria-expanded="${on}"><span class="ac-cv">${ic('right', 16)}</span><i class="p-${p}"></i><b>${PRI[p][0]}</b><span class="num">${P.num(P.sum(gs, (g) => g.L.length))}</span></button>${on ? gs.map((g) => (g.L.length > 1 ? many18(g) : one18(g.L[0]))).join('') : ''}</div>`; }).join('')}</div></section>`; };
+    /* 21 Dec: the side-nav and bell count is the number of issues in this table */
+    const all17 = () => NA.items().filter((i) => i.resp !== 'sug' && !fin(i.out) && AREAS.some((a) => a[0] === i.area) && CAT_BY[i.cat] && !CAT_BY[i.cat].hide);
+    P.acCount = () => all17().length;
     const render17 = (R) => {
       if (P.clearNonGeo) P.clearNonGeo();
-      const s = q11(R); const all = NA.items().filter((i) => i.resp !== 'sug' && !fin(i.out) && AREAS.some((a) => a[0] === i.area) && CAT_BY[i.cat] && !CAT_BY[i.cat].hide);
+      const s = q11(R); const all = all17();
       const base = all.filter((i) => NA.inTab(i, s.at) && (!s.pri || i.pri === s.pri));
       const tabs = P.tabs([{ id: 'all', l: 'All', c: P.num(base.length) }].concat(AREAS.map(([id]) => ({ id, l: AREA17[id] || id, c: P.num(base.filter((i) => i.area === id).length) }))), s.c || 'all', (id) => h17({ c: id === 'all' ? null : id })).replace('class="tabs"', 'class="tabs na17-tabs"');
       const rows = base.filter((i) => !s.c || i.area === s.c).sort((a, b) => PRI[a.pri][1] - PRI[b.pri][1] || urg11(b) - urg11(a));
-      const list = rows.length ? `<div class="na17-l">${head17}${rows.map(card17).join('')}</div>` : P.empty('Nothing to act on here', s.pri || s.at !== 'all' ? 'Try All priorities or another action type.' : 'Nothing needs you in this area for the selected geography.', 'check');
+      const list = rows.length ? table18(rows) : P.empty('Nothing to act on here', s.pri || s.at !== 'all' ? 'Try All priorities or another action type.' : 'Nothing needs you in this area for the selected geography.', 'check');
       return `<div class="c5 na17">${sysLine()}${tabs}${list}</div>`; };
     if (P.routes && P.routes.actions) { const rc = P.routes.actions; rc.actions = (R) => (R.q.esc === '1' ? '' : hdr17(R)); const r0 = rc.render; rc.render = (R) => (R.q.esc === '1' ? r0(R) : render17(R)); }
     P.css(`
@@ -2146,25 +2168,29 @@
     .app.r-actions .na17 .na-sysq{order:-1;border:0!important;background:none!important;padding:0!important;box-shadow:none!important}
     .app.r-actions .na17 .na-sysq-h{display:inline-flex;align-items:center;gap:8px;padding:0!important;background:none!important;border:0;font:400 13px/18px Inter,sans-serif;color:#687083;cursor:pointer;width:auto}
     .app.r-actions .na17 .na-sysq-h b{color:#14224a}.app.r-actions .na17 .na-sysq-t{color:#163a7f;font-weight:600;display:inline-flex;align-items:center;gap:4px;margin-left:4px}
-    .app.r-actions .na17-l{display:flex;flex-direction:column;gap:8px}body .app.r-actions .main .na17-l > .na17-c:not(#a){margin:0!important}
-    .app.r-actions :is(.na17-c,.na17-hd){display:grid;grid-template-columns:40px minmax(0,2.4fr) minmax(0,1fr) minmax(0,1fr) 128px 136px;align-items:center;column-gap:24px;padding:16px 20px;}
-    .app.r-actions .na17-hd{padding-top:0;padding-bottom:0;font:600 12px/16px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#687083}.app.r-actions .na17-hd > span:nth-child(5){text-align:right}
-    .app.r-actions .na17-c{background:#fff;border:1px solid #e8ebf1;border-radius:8px;cursor:pointer}
-    .app.r-actions .na17-c:hover{border-color:#c3cad6;background:#fcfcfd}.app.r-actions .na17-c:focus-visible{outline:2px solid #6f8fd6;outline-offset:1px}
-    .app.r-actions .na17-m{display:flex;flex-direction:column;gap:4px;min-width:0;max-width:760px}
-    .app.r-actions .na17-lead{align-self:start;display:grid;place-items:center;width:40px;height:40px}.app.r-actions .na17-lead .av{width:40px!important;height:40px!important}
-    .app.r-actions .na17-d{margin:0;font:400 13px/18px Inter,sans-serif;color:#33405e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .app.r-actions .na17-t{display:flex;align-items:center;gap:10px;min-width:0}.app.r-actions .na17-t b{font:600 14px/20px Inter,sans-serif;color:#14224a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .app.r-actions .na17-a{display:flex;align-items:center;gap:10px;min-width:0;font:400 12.5px/18px Inter,sans-serif;color:#687083}.app.r-actions .na17-a .na17-n + .na17-s{padding-left:10px;border-left:1px solid #e3e7ef}
-    .app.r-actions .na17-ic{width:40px;height:40px;border-radius:10px;align-self:start;background:#eef3fd;color:#163a7f;display:grid;place-items:center;flex:none}
-    .app.r-actions .na17-k{color:#687083;white-space:nowrap}.app.r-actions .na17-n{font-weight:500;color:#33405e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.app.r-actions .na17-s{display:inline-flex;align-items:center;gap:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.app.r-actions .na17-s svg{color:#8a93a8;flex:none}
-    .app.r-actions .na17-w{display:flex;flex-direction:column;gap:2px;min-width:0}.app.r-actions .na17-w b{font:500 13.5px/18px Inter,sans-serif;color:#14224a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.app.r-actions .na17-w small{font:400 12px/16px Inter,sans-serif;color:#687083;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.app.r-actions .na17-w b.na17-na{color:#687083;font-weight:400}
-    .app.r-actions .na17-tm{display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:2px;min-width:0;font:500 13px/18px Inter,sans-serif;color:#33405e}.app.r-actions .na17-tm .od{color:#c0322a;font-weight:600}.app.r-actions .na17-tm small{font:400 12px/16px Inter,sans-serif;color:#687083}
-    .app.r-actions .na17-act{display:flex;justify-content:flex-end;min-width:0}
+    body .app.r-actions .main .ac:not(#a):not(#b){padding:20px 20px 0!important;display:flex;flex-direction:column;gap:16px}.app.r-actions .ac > *{margin:0!important}
+    .app.r-actions .ac h3{font:500 18px/26px Inter,sans-serif;color:#14224a}
+    .app.r-actions :is(.ac-hd,.ac-r){display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1.3fr) 112px 132px;align-items:center;column-gap:20px;padding:18px 20px}
+    .app.r-actions .ac-hd{padding:10px 20px;background:#f7f8fb;border-radius:8px;font:600 12px/16px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#687083}
+    .app.r-actions .ac-s + .ac-s{border-top:1px solid #e8ebf1}
+    .app.r-actions .ac-sh{display:flex;align-items:center;gap:8px;width:100%;padding:20px 20px 12px;border:0;background:none;text-align:left;cursor:pointer;font:600 14px/20px Inter,sans-serif;color:#14224a}.app.r-actions .ac-sh:not(.on){padding-bottom:20px}
+    .app.r-actions .ac-sh b{font-weight:600}.app.r-actions .ac-sh .num{font:500 14px/20px Geist,Inter,sans-serif;color:#687083}
+    .app.r-actions .ac-sh i{width:8px;height:8px;border-radius:50%;background:#c4ccd9}.app.r-actions .ac-sh i.p-critical{background:#c0322a}.app.r-actions .ac-sh i.p-high{background:#efa266}.app.r-actions .ac-sh i.p-medium{background:#9db7ec}
+    .app.r-actions .ac-cv{display:inline-grid;place-items:center;width:16px;height:16px;flex:none;color:#8a93a8;transition:transform .15s}.app.r-actions .on > .ac-cv,.app.r-actions .ac-r.on .ac-cv{transform:rotate(90deg)}
+    .app.r-actions .ac-r{border-top:1px solid #e8ebf1;cursor:pointer}.app.r-actions .ac-r:hover{background:#f6f7f9}.app.r-actions .ac-r.sub{background:#fafbfc;padding-top:12px;padding-bottom:12px}.app.r-actions .ac-r.sub:hover{background:#f6f7f9}
+    .app.r-actions .ac-i{display:flex;align-items:center;gap:8px;min-width:0;padding-left:24px}.app.r-actions .ac-r.grp .ac-i{padding-left:0}
+    .app.r-actions .ac-i .na11-p{flex:none}
+    .app.r-actions .ac-x{display:flex;flex-direction:column;gap:2px;min-width:0}.app.r-actions .ac-x > *{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .app.r-actions .ac-x b{font:600 14px/20px Inter,sans-serif;color:#14224a}.app.r-actions .ac-x b.pl{font-weight:400;color:#33405e}.app.r-actions .ac-x small{font:400 13px/18px Inter,sans-serif;color:#687083}
+    .app.r-actions .ac-x b:focus-visible,.app.r-actions .ac-sh:focus-visible{outline:2px solid #6f8fd6;outline-offset:2px;border-radius:4px}
+    .app.r-actions .ac-w{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;gap:12px;min-width:0}
+    .app.r-actions .ac-w .av:not(#a){width:36px!important;height:36px!important}.app.r-actions .ac-ic{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#eef3fd;color:#163a7f}
+    .app.r-actions .ac-st{display:flex;width:40px}.app.r-actions .ac-st .av:not(#a):not(#b){width:26px!important;height:26px!important;box-shadow:0 0 0 2px #fff;flex:none}.app.r-actions .ac-st .av + .av{margin-left:-12px}
+    .app.r-actions .ac-t{font:400 14px/20px Inter,sans-serif;color:#33405e;white-space:nowrap}.app.r-actions .ac-t .od{color:#c0322a;font-weight:500}
+    .app.r-actions .ac-a{display:flex;justify-content:flex-end}
+    @media (max-width:1100px){.app.r-actions :is(.ac-hd,.ac-r){grid-template-columns:minmax(0,1.6fr) minmax(0,1.2fr) 92px 124px;column-gap:16px;padding-left:12px;padding-right:12px}.app.r-actions .ac-sh{padding-left:12px;padding-right:12px}}
+    @media (max-width:760px){body .app.r-actions .main .ac:not(#a):not(#b){padding:16px 16px 0!important}.app.r-actions .ac-hd{display:none}.app.r-actions .ac-sh{padding-left:0;padding-right:0}.app.r-actions .ac-r{grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:16px 0}.app.r-actions .ac-r.sub{padding-left:12px;padding-right:12px}.app.r-actions .ac-i{grid-column:1/-1;padding-left:0}.app.r-actions .ac-x > :is(b,small){white-space:normal}.app.r-actions .ac-w{grid-column:1;grid-row:2}.app.r-actions .ac-t{grid-column:1;grid-row:3}.app.r-actions .ac-a{grid-column:2;grid-row:2/4;align-self:center}}
     .app.r-actions .na17 .tabs{margin:0}
-    /* narrower screens: Affected and Location sit side by side under the issue; the header row hides */
-    @media (max-width:1180px){.app.r-actions .na17-hd{display:none}.app.r-actions .na17-c{grid-template-columns:40px minmax(0,1fr) 120px 128px;row-gap:10px}.app.r-actions .na17-ic{grid-row:1/3}.app.r-actions .na17-m{grid-column:2;grid-row:1}.app.r-actions .na17-w{grid-row:2;grid-column:2;flex-direction:row;align-items:baseline;gap:6px}.app.r-actions .na17-l2{grid-column:2;grid-row:3}.app.r-actions .na17-tm{grid-column:3;grid-row:1/3}.app.r-actions .na17-act{grid-column:4;grid-row:1/3}}
-    @media (max-width:760px){.app.r-actions .na17-c{grid-template-columns:40px minmax(0,1fr) auto;column-gap:12px;row-gap:8px;padding:16px}.app.r-actions .na17-ic{grid-row:1}.app.r-actions .na17-m{grid-column:2/-1}.app.r-actions .na17-w{grid-column:2/-1;grid-row:auto}.app.r-actions .na17-l2{grid-column:2/-1;grid-row:auto}.app.r-actions .na17-tm{grid-column:2;grid-row:auto;align-items:flex-start;text-align:left}.app.r-actions .na17-act{grid-column:3;grid-row:auto}.app.r-actions .na17-d{white-space:normal}.app.r-actions .na17-t{flex-wrap:wrap}.app.r-actions .na17-t b{white-space:normal}}
     /* the design-system radio, on the left of every single-choice option */
     .pop .opt .ds-rd{width:16px;height:16px;border-radius:50%;border:1.5px solid #c3cad6;background:#fff;flex:none;display:inline-grid;place-items:center;margin-right:2px}.pop .opt .ds-rd.on{border-color:#163a7f}.pop .opt .ds-rd.on::after{content:'';width:8px;height:8px;border-radius:50%;background:#163a7f}
     .pop .opt:has(> .ds-rd){display:flex;align-items:center;gap:10px}

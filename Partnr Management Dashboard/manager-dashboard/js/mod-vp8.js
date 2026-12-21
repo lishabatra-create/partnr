@@ -6,7 +6,7 @@
    - "What changed vs last month": three stat tiles instead of three bar charts with three y-axes
    - Opportunities & risks: priority, due, status and inline actions (Assign, Request plan); the long "how it is estimated" text moves into a tooltip
    - the pitch funnel moves to CM & Team Performance (it compares CMs)
-   - the VP header: the bell opens the VP Action Centre, messages open Communications, the broadcast icon opens a VP broadcast, no CM briefing switch */
+   - the VP header: the bell opens the VP Action Centre, the broadcast icon opens a VP broadcast, no CM briefing switch */
 (function () {
   const P = window.P; if (!P || typeof document === 'undefined' || !P.vpA) return;
   const esc = P.esc || ((x) => String(x == null ? '' : x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])));
@@ -86,8 +86,7 @@
 
   /* ---- the VP header ---- */
   P.after && P.after.push(() => { if (!isVP()) return; const hd = document.querySelector('header.top2'); if (!hd) return;
-    const sw = hd.querySelector('.brsw'); if (sw) sw.remove();
+    const sw = hd.querySelector('.brsw'); if (sw) sw.remove(); hd.querySelectorAll('.br-top').forEach((x) => x.remove()); /* the briefings are CM pop-ups */
     const bell = hd.querySelector('a.na-hbtn'); if (bell) { bell.setAttribute('href', '#/vpactions'); bell.setAttribute('title', 'Action Centre'); const n = document.querySelector('.side a[href="#/vpactions"] .b, .side a[href="#/vpactions"] [class*="badge"], .side a[href="#/vpactions"] .n'); const hc = bell.querySelector('.cm-hc'); if (hc && n) hc.textContent = n.textContent.trim(); }
-    const msg = hd.querySelector('button.cm-hbtn'); if (msg) { msg.setAttribute('data-act', 'go'); msg.setAttribute('data-href', '#/vpcomms'); msg.setAttribute('title', 'Communications'); msg.setAttribute('aria-label', 'Communications'); const hc = msg.querySelector('.cm-hc'); if (hc) hc.remove(); }
     const bc = hd.querySelector('button[data-n="broadcast"]'); if (bc) { bc.removeAttribute('data-n'); bc.setAttribute('data-act', 'vpBcNew'); bc.setAttribute('title', 'New broadcast'); bc.setAttribute('aria-label', 'New broadcast'); } });
 })();

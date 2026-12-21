@@ -132,6 +132,32 @@
   /* 9 Dec user: "we record the SE's whole day, so show time spent on visits, calls, breaks…" (VP and CM SE pages).
      P.seDay(id, {name, ci:'09:40'|null, idleH, off}) → a card: the day as one strip from check-in to now, a tile per activity, one AI line.
      Sample split until the SE app's activity log is wired: travel and visits alternate, a call block or two, lunch around 13:30. */
+  function dayReal(id, ci, now) {
+    const D = P.D || window.PD; const mn = (t) => { const [a, b] = String(t).split(':').map(Number); return a * 60 + (b || 0); };
+    const is = D.interactions.filter((i) => i.se === id && i.day === 0 && i.outcome !== 'In progress' && mn(i.time) < now).map((i) => ({ k: i.type === 'visit' ? 'visit' : 'call', a: mn(i.time), d: Math.max(1, +i.dur || 1), x: i.type === 'visit' && !i.beat })).sort((p, q) => p.a - q.a);
+    const seg = []; const act = (D.seById[id] || {}).act || {}; const t0 = Math.min(ci, is.length ? is[0].a : ci); let t = t0, lunch = false;
+    const gap = (to) => { let g = to - t; if (g <= 0) return;
+      if (t < ci) { const d = Math.min(to, ci) - t; seg.push(['pre', t, d]); t += d; g = to - t; if (g <= 0) return; }
+      if (!lunch && t < 14 * 60 + 15 && to > 13 * 60 && g >= 25) { lunch = true; const d = Math.min(35, g - 8); const tr = Math.min(g - d, 20); seg.push(['travel', t, tr]); t += tr; seg.push(['brk', t, d]); t += d; g = to - t; }
+      const tr = Math.min(g, 45); if (tr > 0) { seg.push(['travel', t, tr]); t += tr; } if (to > t) { seg.push(['idle', t, to - t]); t = to; } };
+    is.forEach((e) => { gap(e.a); const a = Math.max(t, e.a), d = Math.min(Math.max(1, e.a + e.d - a), now - a); if (d > 0) { seg.push([e.k, a, d]); t = a + d; } });
+    const since = Math.min(+act.since || 0, now - t); const last = { idle: 'idle', store: 'store', visit: 'visit', call: 'call', travel: 'travel' }[act.status];
+    let live = null; if (since > 0 && last) { gap(now - since); if (now > t) { seg.push([last, t, now - t]); if (last === 'visit' || last === 'call') live = last; } } else gap(now);
+    return { seg, t0, ci, nV: is.filter((e) => e.k === 'visit').length, nX: is.filter((e) => e.x).length, nC: is.filter((e) => e.k === 'call').length, live };
+  }
+  function dayHtml(seg, t0, end, K0, x) {
+    const esc = P.esc; const K = Object.assign({}, K0, { store: ['At the dark store', '#8a93a8'], pre: ['Before check-in', '#eef1f6'] }); const span = Math.max(1, end - t0);
+    const hm = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(Math.round(m % 60)).padStart(2, '0')}`; const dur = (m) => (m >= 60 ? `${Math.floor(m / 60)} h ${Math.round(m % 60)} m` : `${Math.round(m)} m`);
+    const tot = {}; seg.forEach(([k, , d]) => { tot[k] = (tot[k] || 0) + d; }); const pl = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+    const strip = `<div class="sd-strip" role="img" aria-label="The day from ${hm(t0)} to ${hm(end)}">${seg.map(([k, a, d]) => `<i style="flex:${d};background:${K[k][1]}" data-vh="${esc(`<b>${K[k][0].replace(/s$/, '')}</b><span>${hm(a)} to ${hm(a + d)} · ${dur(d)}</span>`)}"></i>`).join('')}</div>`;
+    const tk = []; for (let m = Math.ceil(t0 / 60) * 60; m <= end; m += 120) tk.push(m);
+    const axis = `<div class="sd-ax">${tk.map((m) => `<span style="left:${((m - t0) / span * 100).toFixed(1)}%">${m === 720 ? '12 PM' : m > 720 ? `${m / 60 - 12} PM` : `${m / 60} AM`}</span>`).join('')}</div>`;
+    const wk = Math.max(1, end - x.ci); const sm = (k) => (k === 'visit' ? pl(x.nV, 'visit') + (x.live === 'visit' ? ' + 1 now' : '') + (x.nX ? ` · ${x.nX} not in the plan` : '') : k === 'call' ? pl(x.nC, 'call') + (x.live === 'call' ? ' + 1 now' : '') : `${Math.round(tot[k] / wk * 100)}% of the day`);
+    const tiles = ['visit', 'call', 'travel', 'store', 'brk', 'idle'].filter((k) => tot[k]).map((k) => `<div class="sd-t"><span><i style="background:${K[k][1]}"></i>${K[k][0]}</span><b class="num">${dur(tot[k])}</b><small>${sm(k)}</small></div>`).join('');
+    const sell = (tot.visit || 0) + (tot.call || 0);
+    const top = !sell ? `No visit or call logged since check-in at ${hm(x.ci)}.` : (tot.idle || 0) >= 90 ? `Nothing was logged for ${dur(tot.idle)}; visits and calls took ${dur(sell)}.` : (tot.travel || 0) > (tot.visit || 0) ? `Travel took longer than visits. ${dur(sell)} of ${dur(wk)} went on visits and calls.` : `${Math.round(sell / wk * 100)}% of the day went on visits and calls.`;
+    return `${strip}${axis}<div class="sd-ts">${tiles}</div><div class="ds-ai ds-ai-strip sd-ai" role="note">${P.ic ? P.ic('sparkle').replace('<svg ', '<svg style="width:15px;height:15px" ') : ''}<span>${esc(top)}</span></div>`;
+  }
   P.seDay = (id, o) => { o = o || {}; const esc = P.esc; const h = (t) => { let x = 7; t = String(t); for (let i = 0; i < t.length; i++) x = (x * 31 + t.charCodeAt(i)) >>> 0; return x; };
     const r = (k, a, b) => a + (h(id + k) % 1000) / 1000 * (b - a);
     const nowD = P.D && P.D.now ? P.D.now : new Date(); const now = Math.min(19 * 60, nowD.getHours() * 60 + nowD.getMinutes());
@@ -139,6 +165,8 @@
     if (o.off || !o.ci) return card(`<p class="vp-mu sd-none">${esc(o.name || 'The SE')} has not checked in today, so there is no activity to show.</p>`);
     const [ch, cm] = String(o.ci).split(':').map(Number); const t0 = ch * 60 + (cm || 0); if (now <= t0 + 10) return card('<p class="vp-mu sd-none">Checked in a few minutes ago; the day fills in as visits and calls are logged.</p>');
     const K = { visit: ['Visits', '#1f3a7a'], call: ['Calls', '#5b7fd0'], travel: ['Travel', '#a9bde9'], brk: ['Breaks', '#dfe5f1'], idle: ['No activity', '#f3bcb6'] };
+    /* 21 Dec user: on the CM's SE page the strip follows the visits and calls the SE logged today, so its counts match Today's status */
+    if (o.real) { const x = dayReal(id, t0, now); return card(dayHtml(x.seg, x.t0, now, K, x)); }
     const seg = []; let t = t0, n = 0; const idleFrom = o.idleH ? now - o.idleH * 60 : 1e9; let lunch = false;
     while (t < Math.min(now, idleFrom) && n < 60) { n++; const k = n % 6 === 0 ? 'call' : n % 2 ? 'travel' : 'visit';
       if (!lunch && t >= 13 * 60 + 10) { lunch = true; seg.push(['brk', t, Math.round(r('lu', 30, 45))]); t += seg[seg.length - 1][2]; continue; }

@@ -116,7 +116,7 @@
       c.objective = x.desc; c.scope = scopeClusters(c); c.kpi = OBJ[c.obj].m;
       c.offerTxt = c.offer && offerById[c.offer] ? offerById[c.offer].name : 'None (no customer discount)';
       c.hist = histFor(c); c.v = 1;
-      if (c.status === 'Pending Approval') c.approval = { by: NH().name, level: 'National Head', submitted: c.submitted };
+      if (c.status === 'Pending Approval') c.approval = { by: NH().name, level: 'VP', submitted: c.submitted };
       return c;
     });
     D.campaigns.length = 0; out.forEach((c) => D.campaigns.push(c));
@@ -126,13 +126,13 @@
     const h = [{ at: c.created, by: c.owner, what: 'Created as draft' }];
     const ap = c.approvedBy === 'vp' ? VP().name : NH().name;
     if (['Pending Approval', 'Changes requested', 'Upcoming', 'Active', 'Completed', 'Cancelled', 'Paused'].includes(c.status)) h.push({ at: c.submitted || c.created, by: c.owner, what: 'Submitted for approval' });
-    if (c.status === 'Changes requested') h.push({ at: '9 Nov', by: NH().name + ' · National Head', what: 'Asked for changes', note: c.ask });
-    if (['Upcoming', 'Active', 'Completed', 'Paused', 'Cancelled'].includes(c.status)) h.push({ at: c.submitted || c.created, by: ap + ' · National Head', what: 'Approved' });
+    if (c.status === 'Changes requested') h.push({ at: '9 Nov', by: NH().name + ' · VP', what: 'Asked for changes', note: c.ask });
+    if (['Upcoming', 'Active', 'Completed', 'Paused', 'Cancelled'].includes(c.status)) h.push({ at: c.submitted || c.created, by: ap + ' · VP', what: 'Approved' });
     if (c.status === 'Upcoming') h.push({ at: c.created, by: 'System', what: 'Scheduled · starts ' + c.start, note: 'Beat plans include it from ' + c.start });
     if (['Active', 'Completed', 'Paused'].includes(c.status)) h.push({ at: c.start, by: 'System', what: 'Went live', note: 'AI beat plans started prioritising the audience' });
-    if (c.id === 'CMP-PS20') h.push({ at: '5 Nov', by: NH().name + ' · National Head', what: 'Target raised', note: 'Partnr target raised 10% after the first week' });
+    if (c.id === 'CMP-PS20') h.push({ at: '5 Nov', by: NH().name + ' · VP', what: 'Target raised', note: 'Partnr target raised 10% after the first week' });
     if (c.id === 'CMP-WB11') h.push({ at: '6 Nov', by: c.owner, what: 'Audience updated', note: 'Dynamic audience: customers who lapse during the campaign are added' });
-    if (c.status === 'Cancelled') h.push({ at: c.cancelled, by: NH().name + ' · National Head', what: 'Cancelled', note: c.cancelWhy });
+    if (c.status === 'Cancelled') h.push({ at: c.cancelled, by: NH().name + ' · VP', what: 'Cancelled', note: c.cancelWhy });
     if (c.status === 'Completed') h.push({ at: c.end, by: 'System', what: 'Completed', note: 'Results frozen for the performance review' });
     if (c.inc && c.inc.status === 'Pending') h.push({ at: c.submitted, by: c.owner, what: 'SE incentive proposed', note: `Waiting for ${SEP} / VP · not shared with SEs` });
     return h;
@@ -472,7 +472,7 @@
     const tiles = [
       ['Active', 'Active', cnt(['Active', 'Paused']), behind ? `<span class="neg">${behind} behind pace</span>` : 'all on pace', 'live'],
       ['Upcoming', 'Scheduled', cnt('Upcoming'), nextUp ? `next starts ${esc(nextUp.start)}` : 'none scheduled', 'Upcoming'],
-      ['Pending Approval', 'Pending approval', cnt('Pending Approval'), cnt('Pending Approval') ? `with ${esc(NH().name.split(' ')[0])} (National Head)` : 'nothing waiting', 'Pending Approval'],
+      ['Pending Approval', 'Pending approval', cnt('Pending Approval'), cnt('Pending Approval') ? `with ${esc(NH().name.split(' ')[0])} (VP)` : 'nothing waiting', 'Pending Approval'],
       ['Draft', 'Drafts', cnt(['Draft', 'Changes requested']), cnt('Changes requested') ? `<span class="neg">${cnt('Changes requested')} need${cnt('Changes requested') === 1 ? 's' : ''} changes</span>` : 'private to you', 'Draft'],
       ['Completed', 'Completed', cnt('Completed'), `${scoped.filter((c) => c.status === 'Completed' && calc(c).health === 'achieved').length} met target`, 'Completed'],
     ];
@@ -795,7 +795,7 @@
   function route(c) {
     const r = []; const ses = geoSes(c); const cl = P.uniq(ses.map((s) => s.cluster)).length;
     const newInc = c.inc && c.inc.status !== 'Approved';
-    r.push(['nh', `${NH().name} · National Distribution Head`, 'approves the campaign, target and audience']);
+    r.push(['nh', `${NH().name} · VP`, 'approves the campaign, target and audience']);
     if (cl > 1 && c.prio === 'High') r.push(['vp', `${VP().name} · VP of Sales`, 'high priority across more than one cluster']);
     if (newInc) r.push(['sep', `${SEP} / VP`, 'approves the new SE incentive (you design it)']);
     const direct = !newInc && c.prio !== 'High' && ses.length <= 12 && cl === 1 && (c.offer == null || offerById[c.offer]);
@@ -906,16 +906,16 @@
   const now = () => 'Today ' + P.clock();
   P.A.cqoSubmit = (d) => { const c = find(d.id); if (!c) return; const v = validate(c); if (v.err.length) { P.toast(v.err[0], { err: 1 }); P.go('#/campaignsold/new?id=' + c.id + '&step=6'); return; }
     const rt = route(c); if (rt.direct) { c.status = dOf(c.start) <= TODAY ? 'Active' : 'Upcoming'; c.hist.push({ at: now(), by: D.manager.name, what: c.status === 'Active' ? 'Activated' : 'Scheduled', note: 'Within your controls; beat plans pick it up at the next update' }); bump(c); P.log('Scheduled campaign ' + c.name); P.toast(`${esc(c.name)} ${c.status === 'Active' ? 'is live' : 'is scheduled'} · plans update at 06:30`); return; }
-    c.status = 'Pending Approval'; c.submitted = fmtD(TODAY); c.approval = { by: NH().name, level: 'National Head', submitted: c.submitted }; c.hist.push({ at: now(), by: D.manager.name, what: 'Submitted for approval', note: rt.steps.map((x) => x[1].split(' · ')[0]).join(' → ') });
+    c.status = 'Pending Approval'; c.submitted = fmtD(TODAY); c.approval = { by: NH().name, level: 'VP', submitted: c.submitted }; c.hist.push({ at: now(), by: D.manager.name, what: 'Submitted for approval', note: rt.steps.map((x) => x[1].split(' · ')[0]).join(' → ') });
     if (c.inc && c.inc.status !== 'Approved') { c.inc.status = 'Pending'; c.hist.push({ at: now(), by: D.manager.name, what: 'SE incentive proposed', note: `Waiting for ${SEP} / VP · not shared with SEs` }); }
     bump(c); P.log('Submitted campaign ' + c.name + ' for approval'); P.toast('Sent to ' + esc(NH().name) + ' for approval', { link: ['View', hrefC(c, 'approval')] }); };
   P.A.cqoWithdraw = (d) => { const c = find(d.id); if (!c) return; c.status = 'Draft'; c.approval = null; c.hist.push({ at: now(), by: D.manager.name, what: 'Withdrawn to draft' }); bump(c); P.toast('Withdrawn · back in drafts'); };
   P.A.cqoDecide = (d) => { const c = find(d.id); if (!c) return; P.S.pop = null;
     if (d.v === 'inc') { c.inc.status = 'Approved'; c.hist.push({ at: now(), by: `${SEP} / VP`, what: 'SE incentive approved', note: 'Now active; SEs can be told' }); bump(c); P.toast('Incentive approved'); return; }
-    if (d.v === 'approve') { if (c.inc && c.inc.status === 'Pending') { c.hist.push({ at: now(), by: NH().name + ' · National Head', what: 'Approved', note: `Activation waits for the SE incentive (${SEP} / VP)` }); c.status = 'Upcoming'; bump(c); P.toast('Campaign approved · waiting for the incentive approval'); return; }
-      c.status = dOf(c.start) <= TODAY ? 'Active' : 'Upcoming'; c.hist.push({ at: now(), by: NH().name + ' · National Head', what: 'Approved' }, { at: now(), by: 'System', what: c.status === 'Active' ? 'Went live' : 'Scheduled · starts ' + c.start }); }
-    if (d.v === 'changes') { c.status = 'Changes requested'; c.ask = 'Please split the target by dark store and confirm the offer dates.'; c.hist.push({ at: now(), by: NH().name + ' · National Head', what: 'Asked for changes', note: c.ask }); }
-    if (d.v === 'reject') { c.status = 'Rejected'; c.hist.push({ at: now(), by: NH().name + ' · National Head', what: 'Rejected', note: 'Overlaps an existing campaign for the same SEs' }); }
+    if (d.v === 'approve') { if (c.inc && c.inc.status === 'Pending') { c.hist.push({ at: now(), by: NH().name + ' · VP', what: 'Approved', note: `Activation waits for the SE incentive (${SEP} / VP)` }); c.status = 'Upcoming'; bump(c); P.toast('Campaign approved · waiting for the incentive approval'); return; }
+      c.status = dOf(c.start) <= TODAY ? 'Active' : 'Upcoming'; c.hist.push({ at: now(), by: NH().name + ' · VP', what: 'Approved' }, { at: now(), by: 'System', what: c.status === 'Active' ? 'Went live' : 'Scheduled · starts ' + c.start }); }
+    if (d.v === 'changes') { c.status = 'Changes requested'; c.ask = 'Please split the target by dark store and confirm the offer dates.'; c.hist.push({ at: now(), by: NH().name + ' · VP', what: 'Asked for changes', note: c.ask }); }
+    if (d.v === 'reject') { c.status = 'Rejected'; c.hist.push({ at: now(), by: NH().name + ' · VP', what: 'Rejected', note: 'Overlaps an existing campaign for the same SEs' }); }
     bump(c); P.toast('Approver decision recorded: ' + esc(ST[c.status].l)); };
   P.A.cqoReq = (d) => { const c = find(d.id); if (!c) return; P.S.pop = null; c.hist.push({ at: now(), by: D.manager.name, what: d.k === 'pause' ? 'Pause requested' : 'Cancellation requested', note: `Sent to ${NH().name}; the campaign keeps running until approved` }); P.toast(`${d.k === 'pause' ? 'Pause' : 'Cancellation'} request sent to ${esc(NH().name)}`); };
   P.A.cqoDup = (d) => { const c = find(d.id); if (!c) return; const n = Object.assign({}, c, { id: 'CMP-N' + (D.campaigns.length + 1), name: c.name + ' (copy)', status: 'Draft', start: fmtD(new Date(TODAY.getTime() + 2 * DAY)), end: fmtD(new Date(TODAY.getTime() + 16 * DAY)), owner: D.manager.name, created: fmtD(TODAY), hist: [{ at: now(), by: D.manager.name, what: 'Created as draft', note: 'Copied from ' + c.name }], inc: null, v: 1, seT: null }); D.campaigns.push(n); bump(n); P.go(hrefC(n)); };

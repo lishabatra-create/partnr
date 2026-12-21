@@ -123,7 +123,7 @@
     ['Business', [['vpanalytics', 'Sales & Business Analytics', 'chart'], ['vpteam', 'CM & Team Performance', 'usercheck'], ['vpcustomers', 'Customers', 'wrench'], ['vpproducts', 'Products & Brands', 'box'], ['vporders', 'Orders', 'receipt']]],
     ['Field', [['vpbeat', 'Beat plans', 'route'], ['vpvisits', 'Visits & calls', 'phone'], ['vpnudges', 'Nudges', 'send']]], // 7 Dec user: Visits & calls, as on the CM dashboard // 4 Dec user: Reassignment is a tab of Customers
     ['Growth', [['vpcampaigns', 'Campaigns', 'megaphone'], ['vptargets', 'Targets & Allocation', 'target'], ['vpincentives', 'Incentives & Payouts', 'wallet']]], // 8 Dec user: split in two, as on the CM dashboard
-    ['Operations', [['vpactions', 'Action Centre', 'zap', () => Q.filter((x) => !x.done).length], ['vpreports', 'Reports & MIS', 'list'], ['vpcomms', 'Communications', 'msg']]], // 7 Dec user: the VP's own Communications page, with the CMs
+    ['Operations', [['vpactions', 'Action Centre', 'zap', () => Q.filter((x) => !x.done).length], ['vpreports', 'Reports & MIS', 'list']]], // 21 Dec user: Communications removed
     ['Administration', [['admin', 'Settings', 'settings']]],
   ];
   const CM_NAV = P.NAV;
@@ -132,10 +132,11 @@
   P.A.vpRole = (d) => { P.S.pop = null; const r = d.v === 'vp' ? 'vp' : 'cm'; if (r === role) return; role = r; try { localStorage.setItem(RKEY, r); } catch (e) { /* ignore */ } applyRole();
     P.toast(r === 'vp' ? 'Switched to the VP dashboard' : 'Switched to the CM dashboard', { icon: 'check' }); P.go(r === 'vp' ? '#/vpcommand' : '#/command'); };
   // Opening the app on the CM home while in VP view lands on the VP home (and the reverse)
+  const REPORTS_OFF = true; // 21 Dec user: Reports hidden for now
   const origOnRoute = P.onRoute; P.onRoute = () => {
     try {
       const h = (P.useHash ? location.hash : P.cur || location.hash) || '';
-      const to = role === 'vp' && (h === '' || h === '#/' || h.startsWith('#/command')) ? '#/vpcommand' : role === 'cm' && h.startsWith('#/vp') ? '#/command' : null;
+      const to = (/^#\/(vp)?comms\b/.test(h) || (REPORTS_OFF && /^#\/(vp)?reports\b/.test(h))) ? (role === 'vp' ? '#/vpcommand' : '#/command') /* 21 Dec: Communications removed, Reports hidden; old links open the home page */ : role === 'vp' && (h === '' || h === '#/' || h.startsWith('#/command')) ? '#/vpcommand' : role === 'cm' && h.startsWith('#/vp') ? '#/command' : null;
       if (to) { if (P.useHash) { location.hash = to; return; } P.cur = to; }
     } catch (e) { /* ignore */ }
     origOnRoute(); };
@@ -317,7 +318,7 @@
     for (let i = -21; i <= 42; i++) { const d = addD(T0, i); const wd = d.getDay();
       if (wd === 1) it.push({ d, ty: 'Review', t: 'Weekly review with CMs', who: 'All CMs', when: '10:00', href: '#/vpteam?tab=cms', w: 3 });
       if (wd === 6) it.push({ d, ty: 'Payout', t: "Week's earnings confirmed", who: 'All SEs', when: '18:00', href: '#/vpincentives', w: 3 });
-      if (addD(d, 1).getDate() === 1) it.push({ d, ty: 'Review', t: `${MONL[d.getMonth()]} month close`, who: 'All clusters', when: '', href: '#/vpreports', w: 3 }); }
+      if (addD(d, 1).getDate() === 1) it.push({ d, ty: 'Review', t: `${MONL[d.getMonth()]} month close`, who: 'All clusters', when: '', href: '#/vpanalytics', w: 3 }); }
     S.fups.filter((f) => !f.cl || f.cl === 'all' || inV.has(f.cl)).forEach((f) => { const [y, m, dd] = f.at.split('-').map(Number); it.push({ d: new Date(y, m, dd), ty: 'Follow-up', t: f.t, who: f.cl && f.cl !== 'all' ? `${cmN(f.cl)} · ${clN(f.cl)}` : 'All CMs', when: '', href: f.cl && f.cl !== 'all' ? `#/vpcm/${f.cl}` : '#/vpteam?tab=cms', w: 4, fu: f }); });
     return { it, TY };
   };
@@ -469,7 +470,6 @@
   vpRoute('vptargets', 'Targets & Incentives', soon('Targets & Incentives', ['National target setting and allocation to clusters, stores and SEs', 'Target-change and incentive-scheme approvals', 'Payout oversight and escalated disputes (waiting on the feature list)']));
   vpRoute('vpactions', 'Action Centre', soon('Action Centre', ['Approvals, escalations and explanation requests in one place', 'Assign corrective actions to CMs and track replies', 'Whether each intervention improved the metric']));
   vpRoute('vpreports', 'Reports & MIS', soon('Reports & MIS', ['National, cluster, CM, customer, order, campaign and incentive reports', 'Weekly and monthly executive summaries', 'Request reports or explanations from CMs and track responses']));
-  vpRoute('vpcomms', 'Communications', soon('Communications', ['National and territory broadcasts with acknowledgement tracking', 'Messages to CMs and SEs (audience rules waiting on the feature list)', 'Nudge effectiveness and adoption by CM']));
   // Settings in VP view: the CM settings page belongs to the CM; VP settings come later
   const adm = P.routes.admin; if (adm && !adm._vp) { adm._vp = 1; const r0 = adm.render; adm.render = (R) => (role === 'vp' ? soon('VP Settings', ['Your profile and dashboard defaults', 'National rules and thresholds you own', 'Only the settings a VP can change'])() : r0(R)); }
 

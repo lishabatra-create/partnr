@@ -340,11 +340,10 @@
   P.route('mechanic', { noFilters: true, noPeriod: true, title: (R) => esc((D.mechById[R.arg] || {}).name || 'Customer'), back: () => S.lastList || '#/mechanics', crumbs: (R) => [['Customers & Opportunities', '#/mechanics'], [(D.mechById[R.arg] || {}).name || R.arg]], render: detail });
 
   function normQ(R) {
-    let tab = R.q.tab || 'overview';
+    let tab = R.q.tab || 'all';
     const q = Object.assign({}, R.q);
     if (tab === 'directory' || tab === 'opportunities') tab = 'all';
     if (tab === 'reassign') { tab = q.se || q.mech ? 'all' : 'pool'; if (tab === 'pool' && !q.origin) q.origin = 'prev'; }
-    if (tab === 'coverage') tab = 'overview';
     if (q.pool) tab = 'pool';
     if (q.opp && OPP_ALIAS[q.opp]) q.opp = OPP_ALIAS[q.opp];
     if (q.opp === 'reactivation') { delete q.opp; q.kpi = 'inactive'; }
@@ -352,7 +351,7 @@
     if (!q.kpi && q.life) { const l = P.list(q.life)[0]; if (LIFE_ALIAS[l]) q.kpi = LIFE_ALIAS[l]; else q.st = l; }
     if (q.kpi && !KPI_BY[q.kpi]) delete q.kpi;
     if (q.se && !q.spoc) q.spoc = q.se;
-    if (!['overview', 'all', 'pool'].includes(tab)) tab = 'overview';
+    if (!['all', 'pool'].includes(tab)) tab = 'all';
     return { tab, q };
   }
   function applyQ(R, q) {
@@ -368,10 +367,9 @@
     const clean = R.hash.replace(/([?&])reset=1(&|$)/, (x, a, b) => (b ? a : '')).replace(/[?&]$/, '');
     if (tab === 'all') S.lastAll = clean; if (tab === 'pool') S.lastPool = clean;
     S.lastList = clean;
-    const tabs = P.tabs([{ id: 'overview', l: 'All customers' }, { id: 'pool', l: 'Open pool' }], tab === 'all' ? 'overview' : tab, (id) => (id === 'pool' ? (S.lastPool && tab !== 'pool' ? S.lastPool : '#/mechanics?tab=pool') : (S.cxView === 'table' && S.lastAll ? S.lastAll : '#/mechanics')));
-    if (tab === 'all') S.cxView = 'table'; else if (tab === 'overview') S.cxView = 'map';
+    const tabs = P.tabs([{ id: 'overview', l: 'All customers' }, { id: 'pool', l: 'Open pool' }], tab === 'all' ? 'overview' : tab, (id) => (id === 'pool' ? (S.lastPool && tab !== 'pool' ? S.lastPool : '#/mechanics?tab=pool') : (S.lastAll || '#/mechanics')));
     return `${scopeChips()}${tabs}` +
-      (tab === 'pool' ? poolTab(R, q) : overview(R, q, tab === 'all'));
+      (tab === 'pool' ? poolTab(R, q) : overview(R, q));
   }
 
   /* ---------- SE selector (page filter row; cluster, city and dark store come from the global filter) ---------- */
@@ -398,10 +396,11 @@
   P.A.cxResetAll = () => { P.A.pclear(); S.area = []; S.spoc = []; S.adv = {}; S.map.sel = null; P.resetPages(); };
 
   /* ================= TAB 1 · OVERVIEW ================= */
-  function overview(R, q, table) {
-    if (!table) S.lastReset = null;
+  /* 21 Dec user: no Map view; the customer list is a table only */
+  function overview(R, q) {
+    if (q.reset !== '1') S.lastReset = null;
     const ms = scopeMechs();
-    return kpiRow(ms) + oppIntel(ms) + geoSection(ms, table ? allTab(R, q) : null);
+    return kpiRow(ms) + oppIntel(ms) + `<section class="card cx-geo cx-geo-full cx-geo-tbl">${allTab(R, q)}</section>`;
   }
   P.A.cxAiT = () => { S.aiOpen = S.aiOpen === false; };
   /* AI insights + Needs your decision in one expandable strip (client, 16 Nov): the one-line finding, then one card per decision with its own action */
@@ -819,6 +818,7 @@
     if (q.kpi) ms = ms.filter((m) => KPI_BY[q.kpi].fn(fx.get(m.id)));
     if (q.opp) ms = ms.filter((m) => OPP_BY[q.opp].fn(fx.get(m.id)));
     if (q.ox && OX[q.ox]) ms = ms.filter((m) => OX[q.ox].fn(m, fx.get(m.id)));
+    if (WX[q.ox]) ms = ms.filter((m) => WX[q.ox].fn(m, fx.get(m.id)));
     if (q.cov) ms = ms.filter((m) => fx.get(m.id).cov.k === q.cov);
     if (q.st) ms = ms.filter((m) => fx.get(m.id).status === q.st || m.life === q.st);
     if (q.case) { const c = caseById(q.case); const set = new Set(c ? c.mechs : []); ms = ms.filter((m) => set.has(m.id)); }
@@ -865,6 +865,7 @@
     const c = [];
     if (q.kpi && q.kpi !== 'total') c.push(x(KPI_BY[q.kpi].l, hrefQ(q, { kpi: null })));
     if (q.opp) c.push(x('Opportunity: ' + OPP_BY[q.opp].l, hrefQ(q, { opp: null, cov: null })));
+    if (WX[q.ox] || OX[q.ox]) c.push(x((WX[q.ox] || OX[q.ox]).l, hrefQ(q, { ox: null })));
     if (q.cov) c.push(x('Coverage: ' + COV[q.cov][0], hrefQ(q, { cov: null })));
     if (q.st) c.push(x('Status: ' + ((STATUS[q.st] || [])[0] || D.lifeLabels[q.st] || q.st), hrefQ(q, { st: null })));
     if (q.case) { const cs = caseById(q.case); c.push(x('Case: ' + (cs ? cs.title : 'no longer open in this scope'), hrefQ(q, { case: null }))); }
@@ -885,7 +886,7 @@
       `<a class="opt" href="${P.L.mech(m.id)}?tab=history">${sm('receipt', 13)} View orders</a>`,
       `<a class="opt" href="${P.L.mech(m.id)}?tab=history">${sm('phone', 13)} View calls &amp; visits</a>`,
       '<div class="opt-sep" role="separator"></div>',
-      se ? (inPlan ? `<a class="opt" href="${P.L.beat(se.id)}">${sm('route', 13)} View beat plan</a>` : `<div class="opt" data-act="cxBeat" data-id="${m.id}">${sm('send', 13)} Ask SE to visit</div>`) : '',
+      se ? (inPlan ? `<a class="opt" href="${P.L.beat(se.id)}">${sm('route', 13)} Beat plan calendar</a>` : `<div class="opt" data-act="cxBeat" data-id="${m.id}">${sm('send', 13)} Ask SE to visit</div>`) : '',
       se ? `<div class="opt" data-act="cxBulk" data-k="task" data-ids="${m.id}">${sm('check', 13)} Assign follow-up</div>` : '',
       se ? `<div class="opt" data-act="nudge" data-se="${se.id}" data-text="${esc('About ' + m.name + ' (' + m.id + '): ' + f.next.l)}">${sm('send', 13)} Nudge SE</div>` : '',
       m.pendingTransfer ? `<div class="opt" data-act="drawer" data-n="cxTransfers" data-mech="${m.id}">${sm('clock', 13)} Transfer pending — view</div>` : needsRe(m) ? `<div class="opt" data-act="cxReOpen" data-ids="${m.id}">${sm('swap', 13)} Reassign SE</div>` : '',
@@ -900,11 +901,15 @@
   const g90 = (m) => Math.round((m.orders90 || 0) * (m.aov || 0));
   const gMtd = (m, fx) => Math.round(((fx.get(m.id) || {}).ordP || 0) * (m.aov || 0));
   const v30 = (m) => (m.lastVisitDays == null || m.lastVisitDays > 30 ? 0 : 1 + Math.floor(D.seeded('v30' + m.id)() * 4));
-  let KEYCUT = null; const isKey = (m) => { if (KEYCUT == null) { const a = D.mechanics.map((x) => amg(x)).filter(Boolean).sort((x, y) => y - x); KEYCUT = a[Math.floor(a.length * 0.1)] || Infinity; } return amg(m) >= KEYCUT && amg(m) > 0; };
+  /* 21 Dec user: "each customer has key customer. NO, only on some" · key = top 10% by average monthly GMV AND ordering often (4+ orders in 90 days) */
+  let KEYCUT = null; const isKey = (m) => { if (KEYCUT == null) { const a = D.mechanics.map((x) => amg(x)).filter(Boolean).sort((x, y) => y - x); KEYCUT = a[Math.floor(a.length * 0.1)] || Infinity; } return amg(m) >= KEYCUT && (m.orders90 || 0) >= 4; };
+  /* 21 Dec user: tier (platinum, gold, silver) from average monthly GMV · sample cut-offs until the client confirms the rule */
+  let TCUT = null; const tierOf = (m) => { if (!TCUT) { const a = D.mechanics.map((x) => amg(x)).filter(Boolean).sort((x, y) => y - x); TCUT = [a[Math.floor(a.length * 0.1)], a[Math.floor(a.length * 0.4)]]; } const v = amg(m); return !v ? '' : v >= TCUT[0] ? 'Platinum' : v >= TCUT[1] ? 'Gold' : 'Silver'; };
   function dirCols(fx) {
     return [
       { k: 'name', l: 'Mechanic', lock: 1, r: mechCell, cls: 'wrap cx-cw' },
-      { k: 'key', l: 'Account', v: (m) => (isKey(m) ? 0 : 1), r: (m) => (isKey(m) ? P.badge('Key customer', 'info') : '<span class="muted">Regular</span>') }, /* 3 Dec user: the Key customer tag is its own column so it no longer stretches the row */
+      { k: 'key', l: 'Account', v: (m) => (isKey(m) ? 0 : 1), r: (m) => (isKey(m) ? P.badge('Key customer', 'info') : '<span class="muted">Regular</span>') },
+      { k: 'tier', l: 'Tier', v: (m) => ({ Platinum: 0, Gold: 1, Silver: 2 }[tierOf(m)] || (tierOf(m) ? 0 : 3)), r: (m) => { const t = tierOf(m); return t ? `<span class="cx-tier ${t.toLowerCase()}"><i></i>${t}</span>` : '<span class="muted">--</span>'; }, tip: 'By average monthly GMV: Platinum = top 10%, Gold = next 30%, Silver = the rest. -- = no order yet' }, /* 21 Dec user: tier column (sample rule) */ /* 3 Dec user: the Key customer tag is its own column so it no longer stretches the row */
       { k: 'store', l: 'Dark store', v: (m) => P.storeName(m.store), r: (m) => `${esc(P.storeName(m.store))}<div class="muted xs">${esc(m.area)}, ${esc((D.cityById[m.city] || {}).name || m.city)}${m.unmapped ? ' · not in DS mapping' : ''}</div>`, cls: 'wrap cx-dw' },
       { k: 'se', l: 'Assigned SE', v: (m) => (seOf(m) || { name: '~' }).name, r: (m) => (m.se ? P.who(m.se, false) : P.badge('Unassigned', 'warn')) },
       { k: 'status', l: 'Status', v: (m) => fx.get(m.id).status, r: (m) => statusB(fx.get(m.id)) },
@@ -931,7 +936,7 @@
   function bulkFor(t, extra) {
     const st = P.S.t[t]; const sel = (st && st.sel || []).map((id) => D.mechById[id]).filter(Boolean);
     const anyA = sel.some((m) => m.se), anyU = sel.some((m) => !m.se);
-    return [anyA && { l: 'Add to Beat Plans', act: 'cxBulkBeat', icon: 'route' }, anyA && { l: 'Assign Follow-up', act: 'cxBulkTask', icon: 'check' }, anyA && { l: 'Nudge SEs', act: 'cxBulkNudge', icon: 'send' }, { l: 'Export Selected', act: 'cxBulkExport', icon: 'download' }].concat(extra || []).filter(Boolean);
+    return [anyA && { l: 'Add to Beat Plans', act: 'cxBulkBeat', icon: 'route' }, anyA && { l: 'Assign Follow-up', act: 'cxBulkTask', icon: 'check' }, anyA && { l: 'Nudge SEs', act: 'cxBulkNudge', icon: 'send' }].concat(extra || []).filter(Boolean);
   }
   function selTools(t, rows) {
     const st = P.S.t[t]; if (!st || !st.sel.length) return '';
@@ -943,12 +948,14 @@
   function allTab(R, q) {
     const fx = facts(); const rows = listRows(q);
     if (P.S.t['cx-all'] && P.S.t['cx-all'].s === 'avgGmv') P.S.t['cx-all'].s = 'amg';
-    if (!P.S.t['cx-all']) P.S.t['cx-all'] = { s: 'amg', d: -1, p: 0, q: '', sel: [], hid: null, ps: 25, g: null, open: {} };
+    if (!P.S.t['cx-all']) P.S.t['cx-all'] = { s: 'last', d: 1, p: 0, q: '', sel: [], hid: null, ps: 25, g: null, open: {} };
     const conflict = q.kpi === 'never' && (q.opp === 'reorder' || q.opp === 'declining') ? P.err('These filters conflict: customers who never ordered cannot be due a reorder or declining. Remove one filter.', 'info') : '';
     const empty = q.opp ? { t: 'No matching opportunity', s: 'No customer in this scope matches “' + OPP_BY[q.opp].l + '”. Try a wider geography or remove other filters.' } : { t: 'No customers match these filters', s: 'Remove a filter or widen the geography.' };
-    return `<div class="cx-all">${activeChips(q)}${conflict}${insight(q, rows)}<div class="cx-cards">` +
-      P.table({ id: 'cx-all', title: '', rows, cols: dirCols(fx), select: true, noCols: true, noun: 'customers', pageSize: 25, search: searchStr, ph: 'Search mechanic, shop, phone or ID', sort: { k: 'gmvP', d: -1 },
-        rowGo: (m) => P.L.mech(m.id), tools: selTools('cx-all', rows) + oppSel(q), bulk: bulkFor('cx-all'), empty }) + `</div></div>`;
+    /* 21 Dec user: title, search and filters on one line; filter chips and notes sit under it */
+    const under = activeChips(q) + conflict + insight(q, rows);
+    return `<div class="cx-all"><div class="cx-cards">` +
+      P.table({ id: 'cx-all', title: '<h2>All customers</h2>', rows, cols: dirCols(fx), select: true, noCols: true, noun: 'customers', pageSize: 25, search: searchStr, ph: 'Search mechanic, shop, phone or ID', sort: { k: 'gmvP', d: -1 },
+        rowGo: (m) => P.L.mech(m.id), tools: selTools('cx-all', rows) + oppSel(q), bulk: bulkFor('cx-all'), empty }).replace('<div class="tscroll"', (x) => (under ? `<div class="cx-under">${under}</div>` : '') + x) + `</div></div>`;
   }
   P.A.cxAdvOpen = () => { S.advDraft = JSON.parse(JSON.stringify(S.adv)); P.S.drawer = { n: 'cxAdv' }; };
   P.A.cxAdvT = (d) => { const dr = S.advDraft = S.advDraft || {}; const a = dr[d.k] = dr[d.k] || []; const i = a.indexOf(d.v); if (i >= 0) a.splice(i, 1); else a.push(d.v); if (!a.length) delete dr[d.k]; };
@@ -1080,7 +1087,7 @@
     return `<div class="cx-pool">${kpis}${aiCard}
       ${chips.length ? `<div class="fbar cx-chips">${chips.map(([l, h]) => `<span class="chip">${esc(l)}<a href="${h}" class="cx-chipx" aria-label="Remove filter">${sm('x', 12)}</a></span>`).join('')}</div>` : ''}
       <div class="cx-cards">${P.table({ id: 'cx-pool', title: 'Open pool', rows, cols, select: true, noCols: true, noun: 'customers', pageSize: 10, search: searchStr, ph: 'Search customer, shop, phone or ID', sort: { k: 'mix', d: 1 }, rowGo: (m) => P.L.mech(m.id), tools: tools + selTools('cx-pool', rows),
-        bulk: [{ l: 'Reassign selected', act: 'cxReOpen', icon: 'swap' }, { l: 'Export selected', act: 'cxBulkExport', icon: 'download' }],
+        bulk: [{ l: 'Reassign selected', act: 'cxReOpen', icon: 'swap' }],
         empty: { t: 'No customers match', s: 'Change the type or priority filter.' } })}</div></div>`;
   }
   // AI: commercially important unassigned customers; routine automatic reassignment vs genuine exceptions
@@ -1130,7 +1137,7 @@
     P.log(`${from ? 'Reassigned' : 'Assigned'} ${m.name} (${m.id}) → ${to.name}${o.approvedBy ? ' · approved by ' + o.approvedBy : ''}${moved ? ' · ' + moved + ' open task(s) moved' : ''}`);
     return true;
   }
-  const APPR_L = { nh: 'National Head', vp: 'VP of Sales', unc: 'Approver not confirmed' };
+  const APPR_L = { nh: 'VP', vp: 'VP of Sales', unc: 'Approver not confirmed' };
   function submitTransfer(items, w) {
     const by = P.groupBy(items, (p) => p.who || 'Approver not confirmed');
     return Object.entries(by).map(([who, ps]) => {
@@ -1300,10 +1307,10 @@
       foot: `<span class="sp"></span><button class="btn primary" data-act="cxReGo" ${ok ? '' : 'disabled'}>${to ? `Send for approval · ${esc(to.name.split(' ')[0])}` : 'Send for approval'}</button>` };
   };
   P.A.cxReGo = () => { const r = S.re; if (!r || !r.to || !r.why) return; const to = D.seById[r.to];
-    const items = r.ids.map((id) => D.mechById[id]).filter((m) => m && needsRe(m) && !m.pendingTransfer).map((m) => ({ m, who: 'National Head', key: 'mech.reassign.store', cross: m.store !== to.store }));
+    const items = r.ids.map((id) => D.mechById[id]).filter((m) => m && needsRe(m) && !m.pendingTransfer).map((m) => ({ m, who: 'VP', key: 'mech.reassign.store', cross: m.store !== to.store }));
     if (!items.length) { P.toast('These customers already have a pending request', { err: 1 }); return; }
     submitTransfer(items, { to: r.to, reason: r.why === 'Other' ? (r.note || 'Other') : r.why, note: r.note || '', eff: 'On approval', moveTasks: true });
-    S.reSel = S.reSel.filter((id) => !r.ids.includes(id)); S.re = null; P.S.modal = null; P.toast(`Request sent: ${P.num(items.length)} customer${items.length > 1 ? 's' : ''} to ${to.name} · awaiting National Head`, { icon: 'check' }); };
+    S.reSel = S.reSel.filter((id) => !r.ids.includes(id)); S.re = null; P.S.modal = null; P.toast(`Request sent: ${P.num(items.length)} customer${items.length > 1 ? 's' : ''} to ${to.name} · awaiting VP`, { icon: 'check' }); };
 
   /* ================= Assign SE / Reassign-Transfer wizard (5 steps) ================= */
   const REASONS = ['SE departure', 'Territory change', 'Workload balancing', 'Mechanic relocation', 'Customer request', 'Relationship/service issue', 'Manager-initiated reassignment', 'Open Pool assignment', 'Other'];
@@ -1399,7 +1406,7 @@
         <div class="row wrap mt12">${m0 ? `<a class="btn sm" href="${P.L.mech(m0.id)}?tab=profile">View customer</a>` : ''}${to ? `<a class="btn sm" href="${P.L.se(to.id, 'mechanics')}">View SE portfolio</a>` : ''}<a class="btn sm ghost" href="#/mechanics?tab=pool">Open Pool</a>${r.pend.length ? '<button class="btn sm ghost" data-act="drawer" data-n="cxTransfers">Transfer requests</button>' : ''}</div></div>`;
       foot = `<span class="sp"></span>${cancel}`;
     }
-    return { title: `${verb} · ${ms.length} customer${ms.length > 1 ? 's' : ''}`, sub: w.mode === 'assign' ? 'Give unassigned customers an owner. Shared records update everywhere.' : 'Permanent owner change · within the same dark store you approve it yourself; a move to another dark store goes to the National Distribution Head (assumed rule). For a one-off visit use the beat plan instead.', wide: true, body, foot };
+    return { title: `${verb} · ${ms.length} customer${ms.length > 1 ? 's' : ''}`, sub: w.mode === 'assign' ? 'Give unassigned customers an owner. Shared records update everywhere.' : 'Permanent owner change · within the same dark store you approve it yourself; a move to another dark store goes to the VP (assumed rule). For a one-off visit use the beat plan instead.', wide: true, body, foot };
   };
   P.A.cxWizStep = (d) => { const w = S.wiz; if (!w) return; const v = +d.v; if (v >= 3 && !w.to) { P.toast('Choose a receiving SE', { err: 1 }); return; } if (v >= 3 && w.reason === 'Other' && !String(w.note || '').trim()) { P.toast('Explain the “Other” reason in the note', { err: 1 }); w.step = 2; return; } w.step = v; };
   P.A.cxWizTo = (d) => { if (S.wiz) S.wiz.to = d.id; };
@@ -1532,9 +1539,9 @@
   };
   P.A.cxCaseEsc = (d) => {
     const c = caseFind(d.id); if (!c) return; const m = D.mechById[c.mechs[0]] || {};
-    const a = { id: 'AL-' + (9800 + D.alerts.length), type: 'customer', title: 'Escalated · ' + c.title, sev: c.sev === 'critical' ? 'critical' : 'warning', cat: 'Customers', se: c.ses[0] || null, mech: m.id || null, store: m.store, city: m.city, cluster: m.cluster, ageMin: 0, evidence: c.sub, impact: 'Escalated from Customers & Opportunities', next: 'National Head review', act: 'task', status: 'Escalated', owner: D.manager.reportsTo.name + ' (National Head)', history: [{ at: now(), by: D.manager.name, note: 'Escalated — operational blocker' }] };
+    const a = { id: 'AL-' + (9800 + D.alerts.length), type: 'customer', title: 'Escalated · ' + c.title, sev: c.sev === 'critical' ? 'critical' : 'warning', cat: 'Customers', se: c.ses[0] || null, mech: m.id || null, store: m.store, city: m.city, cluster: m.cluster, ageMin: 0, evidence: c.sub, impact: 'Escalated from Customers & Opportunities', next: 'VP review', act: 'task', status: 'Escalated', owner: D.manager.reportsTo.name + ' (VP)', history: [{ at: now(), by: D.manager.name, note: 'Escalated — operational blocker' }] };
     D.alerts.unshift(a); setCase(c, 'Escalated', 'Alert ' + a.id + ' · ' + (P.PERM['alert.escalate'] || [])[1]);
-    P.S.drawer = null; P.toast('Escalated to National Head · tracked as ' + a.id, { link: ['Needs attention', '#/actions?tab=approvals'] });
+    P.S.drawer = null; P.toast('Escalated to VP · tracked as ' + a.id, { link: ['Needs attention', '#/actions?tab=approvals'] });
   };
   P.A.cxB = (d) => {
     const c = caseFind(d.id); if (!c) return; const m = D.mechById[c.mechs[0]];
@@ -2186,11 +2193,7 @@
     .cx-case{flex-wrap:wrap}.cx-cta{width:100%;padding-left:20px}.cx-cta .btn{width:100%}
     .cx-prev{grid-template-columns:1fr}.cx-cand{grid-template-columns:16px 28px minmax(0,1fr);}.cx-cand>.right{grid-column:3;align-items:flex-start;flex-direction:row;gap:6px}
     .cx-head .note{margin-left:0}.cx-mk{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .cx-cards table.t,.cx-cards tbody{display:block;width:100%}.cx-cards thead{display:none}
-    .cx-cards tbody tr{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:3px 8px;padding:10px 6px;border-bottom:1px solid var(--line-2)}
-    .cx-cards tbody td{display:block;border:0!important;padding:0!important;white-space:normal!important;text-align:left!important;min-width:0}
-    .cx-cards tbody td.chk{grid-row:1/span 8}.cx-cards tbody td:not(.chk){grid-column:2}.cx-cards tbody td:last-child{grid-column:3;grid-row:1}
-    .cx-cards .tbar .tsearch{flex:1 1 100%}.cx-cards .tbar .tsearch input{width:100%}.cx-cards tbody tr.grp{display:block}.cx-cards tbody tr.grp td{display:table-cell}.cx-cards .tscroll{overflow:visible;max-height:none}
+    .cx-cards .tbar .tsearch{flex:1 1 100%}.cx-cards .tbar .tsearch input{width:100%}
     .modal .df,.drawer .df{position:sticky;bottom:0;background:var(--surface);flex-wrap:wrap}
   }`);
 
@@ -2278,20 +2281,42 @@
   }
 
   /* ---------- AI section on All Customers: up to three opportunities, ranked by value at stake ---------- */
+  /* 21 Dec user: "these should be what the beat plan is not taking care of" · win-backs, first orders and brand switches go into the beat
+     plan by themselves, so they left this section. What stays needs the CM: a reason a visit can't fix, no SE at all, or a key customer
+     who still orders (so the plan sees nothing wrong) but spends much less. */
+  const WHYB = { price: 'Price', credit: 'Credit', inventory: 'Out of stock', delivery: 'Late delivery' };
+  const triesOf = (m) => (IDX.int[m.id] || []).filter((i) => i.outcome !== 'In progress');
+  const whyB = (m) => { const c = {}; triesOf(m).forEach((i) => (i.issues || []).forEach((k) => { if (WHYB[k]) c[k] = (c[k] || 0) + 1; })); return (Object.entries(c).sort((a, b) => b[1] - a[1])[0] || [])[0] || null; };
+  const WX = {
+    blocked: { l: 'Visited, still not buying', fn: (m, f) => { const t = triesOf(m); return !!m.se && !f.closed && !f.tx && t.length >= 2 && !t.some((i) => i.outcome === 'Order placed') && !!whyB(m); } },
+    nose: { l: 'No SE to visit them', fn: (m) => needsRe(m) && !m.pendingTransfer },
+    slip: { l: 'Key customers buying less', fn: (m, f) => !!m.se && !f.closed && isKey(m) && f.tx && f.gmvPrev >= HV_MIN && f.gmvP <= f.gmvPrev * 0.6 },
+  };
+  const wxSet = (k, ms) => { const fx = facts(); return ms.filter((m) => WX[k].fn(m, fx.get(m.id))).sort((a, b) => amg(b) - amg(a)); };
   function oppIntel(ms) {
-    const sets = oppSets(ms);
-    const n = (k) => sets[k].act.length; const pl = (v, one, many) => (v === 1 ? one : many);
+    const B = wxSet('blocked', ms), N = wxSet('nose', ms), L = wxSet('slip', ms); const fx = facts(); const cs = (n) => `<b>${P.num(n)}</b> ${n === 1 ? 'customer' : 'customers'}`;
+    const top = Object.entries(P.groupBy(B, whyB)).sort((a, b) => b[1].length - a[1].length).slice(0, 2).map(([k, xs]) => `${WHYB[k].toLowerCase()} (${P.num(xs.length)})`).join(' and ');
     const C = [
-      { k: 'recovery', h: 'Customer recovery', cta: 'Nudge SEs', act: 'cxNudgeOpen',
-        b: n('recovery') ? `<b>${P.num(n('recovery'))}</b> ${pl(n('recovery'), 'customer', 'customers')} overdue for reorder. <b>${P.inr(sets.recovery.val)}</b> historical monthly GMV.` : 'No customers overdue for reorder right now.' },
-      { k: 'first', h: 'First-order conversion', cta: 'Nudge SEs', act: 'cxNudgeOpen',
-        b: n('first') ? `<b>${P.num(n('first'))}</b> verified ${pl(n('first'), 'customer hasn’t', 'customers haven’t')} placed their first order.` : 'Every verified customer has placed a first order.' },
-      { k: 'partnr', h: 'Partnr brand opportunity', cta: 'Nudge SEs', act: 'cxPitchOpen',
-        b: n('partnr') ? `<b>${P.num(n('partnr'))}</b> ${pl(n('partnr'), 'customer buys', 'customers buy')} competitor brands and ${pl(n('partnr'), 'has', 'have')} low Partnr share.` : 'No customers with low Partnr share right now.' },
+      { k: 'blocked', n: B.length, cta: 'See their reasons', b: B.length ? `${cs(B.length)} had 2 or more visits or calls and no order, mostly over ${top}. Another visit won’t fix that.` : 'Nobody is held back by price, credit, stock or delivery right now.' },
+      { k: 'nose', n: N.length, cta: 'Reassign customers', href: '#/mechanics?tab=pool', b: N.length ? `${cs(N.length)} lost their SE, so no beat plan includes them. They used to bring <b>${P.inr(P.sum(N, amg))}</b> a month.` : 'Every customer who had an SE still has one.' },
+      { k: 'slip', n: L.length, cta: 'See customers', b: L.length ? `<b>${P.num(L.length)}</b> key ${L.length === 1 ? 'customer still orders but spends' : 'customers still order but spend'} at least 40% less: <b>${P.inr(P.sum(L, (m) => fx.get(m.id).gmvPrev - fx.get(m.id).gmvP))}</b> down on the period before.` : 'No key customer’s spending has dropped sharply.' },
     ];
-    const card = (c) => `<div class="cx-oi2-c"><h3 class="cx-oi2-h">${esc(c.h)}</h3><p class="cx-oi2-b">${c.b}</p>${n(c.k) ? `<button type="button" class="linkbtn cx-oi2-a" data-act="${c.act}" data-k="${c.k}">${esc(c.cta)} ${sm('right', 12)}</button>` : '<span class="cx-oi2-a"></span>'}</div>`;
-    return `<section class="cx-aid cx-oi cx-oi2"><div class="cx-aid-h">${sm('sparkle', 16)}<div class="t"><b class="cx-oi-t">Customer opportunities</b></div></div><div class="cx-oi2-g">${C.map(card).join('')}</div></section>`;
+    const card = (c) => `<div class="cx-oi2-c"><h3 class="cx-oi2-h">${esc(WX[c.k].l)}</h3><p class="cx-oi2-b">${c.b}</p>${!c.n ? '<span class="cx-oi2-a"></span>' : c.href ? `<a class="linkbtn cx-oi2-a" href="${c.href}">${esc(c.cta)} ${sm('right', 12)}</a>` : `<button type="button" class="linkbtn cx-oi2-a" data-act="modal" data-n="cxWatch" data-k="${c.k}">${esc(c.cta)} ${sm('right', 12)}</button>`}</div>`;
+    return `<section class="cx-aid cx-oi cx-oi2"><div class="cx-aid-h">${sm('sparkle', 16)}<div class="t"><b class="cx-oi-t">Needs you, not the beat plan</b></div></div><div class="cx-oi2-g">${C.map(card).join('')}</div></section>`;
   }
+  P.modals.cxWatch = (d) => {
+    const k = d.k === 'slip' ? 'slip' : 'blocked'; const fx = facts(); const xs = wxSet(k, scopeMechs()); const N = 10;
+    const msg = (m) => { const s = D.seById[m.se], f = String(s.name).split(' ')[0]; return k === 'slip' ? `Hi ${f}, ${m.name} is ordering much less than before. Please find out why on your next visit and tell me.` : `Hi ${f}, ${m.name} isn’t ordering because of ${WHYB[whyB(m)].toLowerCase()}. What do they need to order again?`; };
+    const row = (m) => { const s = D.seById[m.se], f = fx.get(m.id); const n = triesOf(m).length;
+      return `<div class="cx-wr"><div class="m"><a href="${P.L.mech(m.id)}">${esc(m.name)}</a><small>${esc(P.storeName(m.store))}</small></div><div class="s">${P.av(s.name, s.photo, 'sm')}<b>${esc(s.name)}</b></div>
+        <div class="w">${k === 'slip' ? `<b class="num">${P.inr(f.gmvP)}</b><small>was ${P.inr(f.gmvPrev)}</small>` : `<b class="num">${P.num(n)} tries</b><small>Last order ${m.lastOrderDays == null ? 'never' : P.daysAgo(m.lastOrderDays).toLowerCase()}</small>`}</div>
+        <div class="v">${k === 'slip' ? `<b class="num neg">−${P.pct(1 - f.gmvP / f.gmvPrev)}</b>` : `<b class="num">${amg(m) ? P.inr(amg(m)) : '--'}</b><small>${amg(m) ? 'a month' : 'no orders yet'}</small>`}</div>
+        <div class="a"><button type="button" class="btn sm icon" data-act="call" data-se="${s.id}" title="Call ${esc(s.name)}" aria-label="Call ${esc(s.name)}">${P.ic('phone')}</button><button type="button" class="btn sm icon" data-act="modal" data-n="nudge" data-ses="${s.id}" data-text="${esc(msg(m).slice(0, 160))}" title="Send nudge" aria-label="Send nudge">${P.ic('send')}</button></div></div>`; };
+    const grp = (t, L) => `<div class="cx-wg">${t ? `<div class="cx-wh"><b>${t}</b><span class="num">${P.num(L.length)}</span></div>` : ''}${L.slice(0, N).map(row).join('')}</div>`;
+    const more = `<a class="btn" href="#/mechanics?tab=all&ox=${k}" data-act="close" data-w="modal">View all ${P.num(xs.length)} in the table</a>`;
+    return { wide: true, title: WX[k].l, sub: `${P.num(xs.length)} customers · ${esc(P.per().label)}`,
+      body: `<div class="cx-w">${k === 'slip' ? grp('', xs) : Object.entries(P.groupBy(xs, whyB)).sort((a, b) => b[1].length - a[1].length).map(([w, L]) => grp(WHYB[w], L)).join('')}</div>`, foot: `<span class="sp"></span>${more}` };
+  };
 
   /* ---------- Direct actions from the AI section (18 Nov): nothing is sent until the Manager confirms ---------- */
   const NUDGE_MSG = { recovery: 'Please call your customers who are overdue for reorder before your next visit, and carry the win-back offer. Your list is in the app.',

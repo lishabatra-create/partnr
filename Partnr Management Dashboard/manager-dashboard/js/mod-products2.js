@@ -653,7 +653,7 @@
     { id: 'PA1', at: '6 Nov', type: 'push', item: 'ASK-DP', what: 'Pushed to 12 SEs’ pitch list', res: '+9 buyers since · ₹ per order back up 6%', st: ['Improved Since', 'pos'] },
     { id: 'PA2', at: '4 Nov', type: 'nudge', item: 'HERO-CK', what: 'Nudged 5 SEs in Gurgaon', res: '2 fewer buyers since · nudges read, no visits to lost buyers', st: ['No Change Since', 'crit'], next: 'Call them' },
     { id: 'PA3', at: '6 Nov', type: 'flag', item: 'P-OIL-SL', what: 'Flagged the stock-out at 3 stores to store ops', res: 'Still out of stock at 3 stores', st: ['Waiting', 'warn'] },
-    { id: 'PA4', at: '8 Nov', type: 'camp', item: 'P-BS', what: 'Requested a local campaign for Ballabgarh', res: 'With Rakesh Sinha for approval', st: ['Pending', 'info'] },
+    { id: 'PA4', at: '8 Nov', type: 'camp', item: 'P-BS', what: 'Requested a local campaign for Ballabgarh', res: 'With Meera Kapoor for approval', st: ['Pending', 'info'] },
   ];
   const ACT_IC = { push: 'megaphone', nudge: 'send', flag: 'flag', camp: 'plus', call: 'phone' };
   if (typeof document !== 'undefined') document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-pbt]'); if (!b) return;

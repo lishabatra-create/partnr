@@ -1,4 +1,4 @@
-/* Module 9 — Campaigns · 18 Nov 2026 rebuild: global campaigns (set by the VP / National Distribution Head) and local campaigns (requested by the CM).
+/* Module 9 — Campaigns · 18 Nov 2026 rebuild: global campaigns (set by the VP) and local campaigns (requested by the CM).
    Screens and measures: the "18 Nov 2026 rebuild" section near the end (overview3 · detail3 · request3). Older renderers below are kept only for reference.
    --- previous header ---
    Module 9 — Campaigns (redesign, 16 Nov 2026 brief)
@@ -116,7 +116,7 @@
       c.objective = x.desc; c.scope = scopeClusters(c); c.kpi = OBJ[c.obj].m;
       c.offerTxt = c.offer && offerById[c.offer] ? offerById[c.offer].name : 'None (no customer discount)';
       c.hist = histFor(c); c.v = 1;
-      if (c.status === 'Pending Approval') c.approval = { by: NH().name, level: 'National Head', submitted: c.submitted };
+      if (c.status === 'Pending Approval') c.approval = { by: NH().name, level: 'VP', submitted: c.submitted };
       return c;
     });
     D.campaigns.length = 0; out.forEach((c) => D.campaigns.push(c));
@@ -126,13 +126,13 @@
     const h = [{ at: c.created, by: c.owner, what: 'Created as draft' }];
     const ap = c.approvedBy === 'vp' ? VP().name : NH().name;
     if (['Pending Approval', 'Changes requested', 'Upcoming', 'Active', 'Completed', 'Cancelled', 'Paused'].includes(c.status)) h.push({ at: c.submitted || c.created, by: c.owner, what: 'Submitted for approval' });
-    if (c.status === 'Changes requested') h.push({ at: '9 Nov', by: NH().name + ' · National Head', what: 'Asked for changes', note: c.ask });
-    if (['Upcoming', 'Active', 'Completed', 'Paused', 'Cancelled'].includes(c.status)) h.push({ at: c.submitted || c.created, by: ap + ' · National Head', what: 'Approved' });
+    if (c.status === 'Changes requested') h.push({ at: '9 Nov', by: NH().name + ' · VP', what: 'Asked for changes', note: c.ask });
+    if (['Upcoming', 'Active', 'Completed', 'Paused', 'Cancelled'].includes(c.status)) h.push({ at: c.submitted || c.created, by: ap + ' · VP', what: 'Approved' });
     if (c.status === 'Upcoming') h.push({ at: c.created, by: 'System', what: 'Scheduled · starts ' + c.start, note: 'Beat plans include it from ' + c.start });
     if (['Active', 'Completed', 'Paused'].includes(c.status)) h.push({ at: c.start, by: 'System', what: 'Went live', note: 'AI beat plans started prioritising the audience' });
-    if (c.id === 'CMP-PS20') h.push({ at: '5 Nov', by: NH().name + ' · National Head', what: 'Target raised', note: 'Partnr target raised 10% after the first week' });
+    if (c.id === 'CMP-PS20') h.push({ at: '5 Nov', by: NH().name + ' · VP', what: 'Target raised', note: 'Partnr target raised 10% after the first week' });
     if (c.id === 'CMP-WB11') h.push({ at: '6 Nov', by: c.owner, what: 'Audience updated', note: 'Dynamic audience: customers who lapse during the campaign are added' });
-    if (c.status === 'Cancelled') h.push({ at: c.cancelled, by: NH().name + ' · National Head', what: 'Cancelled', note: c.cancelWhy });
+    if (c.status === 'Cancelled') h.push({ at: c.cancelled, by: NH().name + ' · VP', what: 'Cancelled', note: c.cancelWhy });
     if (c.status === 'Completed') h.push({ at: c.end, by: 'System', what: 'Completed', note: 'Results frozen for the performance review' });
     if (c.inc && c.inc.status === 'Pending') h.push({ at: c.submitted, by: c.owner, what: 'SE incentive proposed', note: `Waiting for ${SEP} / VP · not shared with SEs` });
     return h;
@@ -481,7 +481,7 @@
     const tiles = [
       ['Active', 'Active', cnt(['Active', 'Paused']), behind ? `<span class="neg">Behind pace · ${behind}</span>` : 'All on pace', 'live'],
       ['Upcoming', 'Scheduled', cnt('Upcoming'), nextUp ? `next starts ${esc(nextUp.start)}` : 'none scheduled', 'Upcoming'],
-      ['Pending Approval', 'Pending approval', cnt('Pending Approval'), cnt('Pending Approval') ? `with ${esc(NH().name.split(' ')[0])} (National Head)` : 'nothing waiting', 'Pending Approval'],
+      ['Pending Approval', 'Pending approval', cnt('Pending Approval'), cnt('Pending Approval') ? `with ${esc(NH().name.split(' ')[0])} (VP)` : 'nothing waiting', 'Pending Approval'],
       ['Draft', 'Drafts', cnt(['Draft', 'Changes requested']), cnt('Changes requested') ? `<span class="neg">${cnt('Changes requested')} need${cnt('Changes requested') === 1 ? 's' : ''} changes</span>` : 'private to you', 'Draft'],
       ['Completed', 'Completed', cnt('Completed'), `${scoped.filter((c) => c.status === 'Completed' && calc(c).health === 'achieved').length} met target`, 'Completed'],
     ];
@@ -805,7 +805,7 @@
   function route(c) {
     const r = []; const ses = geoSes(c); const cl = P.uniq(ses.map((s) => s.cluster)).length;
     const newInc = c.inc && c.inc.status !== 'Approved';
-    r.push(['nh', `${NH().name} · National Distribution Head`, 'approves the campaign, target and audience']);
+    r.push(['nh', `${NH().name} · VP`, 'approves the campaign, target and audience']);
     if (cl > 1 && c.prio === 'High') r.push(['vp', `${VP().name} · VP of Sales`, 'high priority across more than one cluster']);
     if (newInc) r.push(['sep', `${SEP} / VP`, 'approves the new SE incentive (you design it)']);
     const direct = !newInc && c.prio !== 'High' && ses.length <= 12 && cl === 1 && (c.offer == null || offerById[c.offer]);
@@ -843,7 +843,7 @@
     const tblH = ov === 'stores'
       ? `<thead><tr><th>#</th><th>Dark store</th><th class="num">SEs</th><th class="num">Achieved</th><th class="num">Target</th><th class="num">% of target</th></tr></thead><tbody>${bySt.map((x, i) => `<tr><td class="num muted">${i + 1}</td><td><b>${esc(short(x.k))}</b></td><td class="num">${x.n}</td><td class="num">${fmtM(c, x.act)}</td><td class="num">${fmtM(c, x.tgt)}</td><td class="num"><b class="${x.a >= 1 ? 'pos' : 'neg'}">${P.pct(x.a)}</b></td></tr>`).join('')}</tbody>`
       : `<thead><tr><th>#</th><th>SE</th><th>Dark store</th><th class="num">Achieved</th><th class="num">Own target</th><th class="num">% of own target</th></tr></thead><tbody>${(ov === 'low' ? bot5 : top5).map(seRow).join('')}</tbody>`;
-    const sum = card(12, 'cpx-out', `${head(`Outcome summary · ${esc(c.start)} to ${esc(c.end)}`, `<a class="cc-va" href="#/reports">Reports & MIS</a>`)}
+    const sum = card(12, 'cpx-out', `${head(`Outcome summary · ${esc(c.start)} to ${esc(c.end)}`, '')}
       <div class="cpx-otb">${P.pills([['top', 'Top SEs'], ['low', 'Lowest SEs'], ['stores', 'Dark stores']], ov, (id) => P.href({ ov: id }))}<span class="muted small">${ov === 'stores' ? 'Best to lowest, by achieved ÷ target' : 'Ranked by % of their own target, not absolute GMV'}</span></div>
       <div class="tbl-wrap"><table class="tbl cpx-ot">${tblH}</table></div>
       ${ai(`${R.ach >= 1 ? `Met target at ${B(P.pct(R.ach))}` : `Closed at ${B(P.pct(R.ach))} of target`}; ${B(P.pct(R.reach))} of the audience was reached. ${ex ? `${B(ex)} SEs reached under 70% of the team's reach (execution gap). ` : ''}${B(P.num(unconv))} customers didn't convert${R.contNoConv ? `, ${P.num(R.contNoConv)} of them after a contact` : ''}.`, `<a class="btn xs" href="${followHref(c, R)}">Follow-up campaign</a>`)}
@@ -912,16 +912,16 @@
   const now = () => 'Today ' + P.clock();
   P.A.cpxSubmit = (d) => { const c = find(d.id); if (!c) return; const v = validate(c); if (v.err.length) { P.toast(v.err[0], { err: 1 }); P.go('#/campaigns/new?id=' + c.id + '&step=6'); return; }
     const rt = route(c); if (rt.direct) { c.status = dOf(c.start) <= TODAY ? 'Active' : 'Upcoming'; c.hist.push({ at: now(), by: D.manager.name, what: c.status === 'Active' ? 'Activated' : 'Scheduled', note: 'Within your controls; beat plans pick it up at the next update' }); bump(c); P.log('Scheduled campaign ' + c.name); P.toast(`${esc(c.name)} ${c.status === 'Active' ? 'is live' : 'is scheduled'} · plans update at 06:30`); return; }
-    c.status = 'Pending Approval'; c.submitted = fmtD(TODAY); c.approval = { by: NH().name, level: 'National Head', submitted: c.submitted }; c.hist.push({ at: now(), by: D.manager.name, what: 'Submitted for approval', note: rt.steps.map((x) => x[1].split(' · ')[0]).join(' → ') });
+    c.status = 'Pending Approval'; c.submitted = fmtD(TODAY); c.approval = { by: NH().name, level: 'VP', submitted: c.submitted }; c.hist.push({ at: now(), by: D.manager.name, what: 'Submitted for approval', note: rt.steps.map((x) => x[1].split(' · ')[0]).join(' → ') });
     if (c.inc && c.inc.status !== 'Approved') { c.inc.status = 'Pending'; c.hist.push({ at: now(), by: D.manager.name, what: 'SE incentive proposed', note: `Waiting for ${SEP} / VP · not shared with SEs` }); }
     bump(c); P.log('Submitted campaign ' + c.name + ' for approval'); P.toast('Sent to ' + esc(NH().name) + ' for approval', { link: ['View', hrefC(c, 'approval')] }); };
   P.A.cpxWithdraw = (d) => { const c = find(d.id); if (!c) return; c.status = 'Draft'; c.approval = null; c.hist.push({ at: now(), by: D.manager.name, what: 'Withdrawn to draft' }); bump(c); P.toast('Withdrawn · back in drafts'); };
   P.A.cpxDecide = (d) => { const c = find(d.id); if (!c) return; P.S.pop = null;
     if (d.v === 'inc') { c.inc.status = 'Approved'; c.hist.push({ at: now(), by: `${SEP} / VP`, what: 'SE incentive approved', note: 'Now active; SEs can be told' }); bump(c); P.toast('Incentive approved'); return; }
-    if (d.v === 'approve') { if (c.inc && c.inc.status === 'Pending') { c.hist.push({ at: now(), by: NH().name + ' · National Head', what: 'Approved', note: `Activation waits for the SE incentive (${SEP} / VP)` }); c.status = 'Upcoming'; bump(c); P.toast('Campaign approved · waiting for the incentive approval'); return; }
-      c.status = dOf(c.start) <= TODAY ? 'Active' : 'Upcoming'; c.hist.push({ at: now(), by: NH().name + ' · National Head', what: 'Approved' }, { at: now(), by: 'System', what: c.status === 'Active' ? 'Went live' : 'Scheduled · starts ' + c.start }); }
-    if (d.v === 'changes') { c.status = 'Changes requested'; c.ask = 'Please split the target by dark store and confirm the offer dates.'; c.hist.push({ at: now(), by: NH().name + ' · National Head', what: 'Asked for changes', note: c.ask }); }
-    if (d.v === 'reject') { c.status = 'Rejected'; c.hist.push({ at: now(), by: NH().name + ' · National Head', what: 'Rejected', note: 'Overlaps an existing campaign for the same SEs' }); }
+    if (d.v === 'approve') { if (c.inc && c.inc.status === 'Pending') { c.hist.push({ at: now(), by: NH().name + ' · VP', what: 'Approved', note: `Activation waits for the SE incentive (${SEP} / VP)` }); c.status = 'Upcoming'; bump(c); P.toast('Campaign approved · waiting for the incentive approval'); return; }
+      c.status = dOf(c.start) <= TODAY ? 'Active' : 'Upcoming'; c.hist.push({ at: now(), by: NH().name + ' · VP', what: 'Approved' }, { at: now(), by: 'System', what: c.status === 'Active' ? 'Went live' : 'Scheduled · starts ' + c.start }); }
+    if (d.v === 'changes') { c.status = 'Changes requested'; c.ask = 'Please split the target by dark store and confirm the offer dates.'; c.hist.push({ at: now(), by: NH().name + ' · VP', what: 'Asked for changes', note: c.ask }); }
+    if (d.v === 'reject') { c.status = 'Rejected'; c.hist.push({ at: now(), by: NH().name + ' · VP', what: 'Rejected', note: 'Overlaps an existing campaign for the same SEs' }); }
     bump(c); P.toast('Approver decision recorded: ' + esc(ST[c.status].l)); };
   P.A.cpxReq = (d) => { const c = find(d.id); if (!c) return; P.S.pop = null; c.hist.push({ at: now(), by: D.manager.name, what: d.k === 'pause' ? 'Pause requested' : 'Cancellation requested', note: `Sent to ${NH().name}; the campaign keeps running until approved` }); P.toast(`${d.k === 'pause' ? 'Pause' : 'Cancellation'} request sent to ${esc(NH().name)}`); };
   P.A.cpxDup = (d) => { const c = find(d.id); if (!c) return; const n = Object.assign({}, c, { id: 'CMP-N' + (D.campaigns.length + 1), name: c.name + ' (copy)', status: 'Draft', start: fmtD(new Date(TODAY.getTime() + 2 * DAY)), end: fmtD(new Date(TODAY.getTime() + 16 * DAY)), owner: D.manager.name, created: fmtD(TODAY), hist: [{ at: now(), by: D.manager.name, what: 'Created as draft', note: 'Copied from ' + c.name }], inc: null, v: 1, seT: null }); D.campaigns.push(n); bump(n); P.go(hrefC(n)); };
@@ -1061,7 +1061,7 @@
     const drafts = D.campaigns.filter((c) => ['Draft', 'Changes requested'].includes(c.status));
     const r6 = react6(); const crit = D.ses.filter(CRIT[1][2]).map((s) => s.id);
     const opt = (href, t, s, icn) => `<a class="cpx-qs" href="${href}" data-act="go" data-href="${href}">${ic(icn, 16)}<span><b>${esc(t)}</b><em>${esc(s)}</em></span>${ic('right', 14)}</a>`;
-    return { title: 'New campaign', sub: 'Start blank, from a recommendation, or continue a draft.', body: `<div class="cpx-qsl">${opt('#/campaigns/new', 'Start a blank campaign', 'Products or a goal, the people, the dates and the target; sent to the National Distribution Head', 'plus')}
+    return { title: 'New campaign', sub: 'Start blank, from a recommendation, or continue a draft.', body: `<div class="cpx-qsl">${opt('#/campaigns/new', 'Start a blank campaign', 'Products or a goal, the people, the dates and the target; sent to the VP', 'plus')}
       ${opt(`#/campaigns/new?obj=reactivation&ses=${r6.join(',')}&from=recommendation`, `Reactivation for ${plural(r6.length, 'SE')} behind`, 'Recommended: lowest reactivation vs expected this month', 'sparkle')}
       ${crit.length ? opt(`#/campaigns/new?obj=partnr_switch&ses=${crit.join(',')}&from=recommendation`, `Partnr push for ${plural(crit.length, 'SE')}`, 'Recommended: on target for GMV, Partnr share under 16%', 'sparkle') : ''}
       ${drafts.map((c) => opt(`#/campaigns/new?id=${c.id}`, `Continue: ${c.name}`, ST[c.status].l + ' · ' + c.start + ' – ' + c.end, 'edit')).join('')}</div>`, foot: '' };
@@ -1164,7 +1164,7 @@
 
   /* ======================================================================================================
      18 Nov 2026 rebuild (user's definition, campaigns-kpi-logic-18nov.md)
-     · Global campaigns: set by the VP of Sales or the National Distribution Head. The CM can't change them; they follow them and push their SEs.
+     · Global campaigns: set by the VP. The CM can't change them; they follow them and push their SEs.
      · Local campaigns: the CM drafts one for specific SEs, a cohort, a city or dark stores and REQUESTS it; it runs only once approved.
      Every number is measured on facts the campaign has: scope (SEs, dark stores) × dates × what it promotes. No unsettled attribution.
        Result      product campaign: sales of the promoted products only (line value) by in-scope customers inside the dates.
@@ -1180,7 +1180,7 @@
   const GOALDEF3 = { first: 'first ₹1,200+ order from onboarded customers who never ordered', react: '₹1,200+ order from customers with no order in 60+ days', repeat: '₹1,200+ order from regular buyers (2+ orders in 90 days)' };
   const PROD3 = (c) => ['partnr', 'cross'].includes(c.obj);
   const KIND3 = (c) => (c.kind || (c.owner === D.manager.name ? 'local' : 'global'));
-  const SETBY3 = (c) => (KIND3(c) === 'local' ? 'you' : c.setBy || `${NH().name} (National Distribution Head)`);
+  const SETBY3 = (c) => (KIND3(c) === 'local' ? 'you' : c.setBy || `${NH().name} (VP)`);
   const typeTxt3 = (c) => (KIND3(c) === 'local' ? 'Local · requested by you' : `Global · set by ${SETBY3(c).split(' (')[0]}`);
   const pill3 = (l, tone) => `<span class="cq3-pill ${tone || ''}">${esc(l)}</span>`;
   const ST3 = { on: ['On pace', ''], behind: ['Behind', 'neg'], early: ['Too early', 'mute'], hit: ['Target met', ''], missed: ['Missed target', 'neg'], na: ['Not live', 'mute'] };
@@ -1269,7 +1269,7 @@
     const kpis = `<div class="c5-row cq3-k3">
       ${P.kpiCard({ l: 'Live campaigns on pace', icon: 'target', v: `${P.num(onN)}<small>/${P.num(judged.length)}</small>`, chip: bhN ? P.ktag(`Behind · ${bhN}`, 'dn') : '', foot: [`${LM.length - judged.length ? `${LM.length - judged.length} too early to judge · ` : ''}campaign to date`], href: P.href({ tab: null }), t: 'On pace = the result so far is at or above where it should be by today (target × working days used ÷ working days). Campaigns in their first 2 working days are too early to judge.' })}
       ${P.kpiCard({ l: 'SEs behind on a campaign', icon: 'users', v: `${P.num(seBh.length)}<small>/${P.num(SA.length)}</small>`, foot: [`Execution gap ${exN} · Conversion gap ${coN}`], href: '#cq3-se', t: 'SEs with a target in a live campaign who are below where they should be by today on at least one. Execution gap = they visited under 70% as many of their target customers as the campaign average; conversion gap = they visited, but the result is behind.' })}
-      ${P.kpiCard({ l: 'Your requests', icon: 'send', v: P.num(reqs.length), chip: chg ? P.ktag(`${chg} need changes`, 'dn') : '', foot: [reqs.length ? `waiting for ${esc(NH().name.split(' ')[0])} (National Distribution Head)` : 'nothing waiting'], href: P.href({ tab: 'requested' }), t: 'Local campaigns you requested that are waiting for a decision, or sent back for changes.' })}
+      ${P.kpiCard({ l: 'Your requests', icon: 'send', v: P.num(reqs.length), chip: chg ? P.ktag(`${chg} need changes`, 'dn') : '', foot: [reqs.length ? `waiting for ${esc(NH().name.split(' ')[0])} (VP)` : 'nothing waiting'], href: P.href({ tab: 'requested' }), t: 'Local campaigns you requested that are waiting for a decision, or sent back for changes.' })}
     </div>`;
 
     /* Q: what can I do today to move these campaigns? (one AI block, max 3 lines) · A: nudge / focus day / request a local campaign */
@@ -1303,7 +1303,7 @@
       { k: 'a', l: '', nosort: 1, r: (r) => (r.c.status === 'Changes requested' ? `<a class="btn xs" href="#/campaigns/new?id=${r.c.id}">Edit and resend</a>` : '') }];
     const rows = list.map((c) => ({ id: c.id, c, M: m3(c, seOK) }));
     const tbl = P.table({ id: 'cq3-all-' + tab, rows, cols, noun: 'campaigns', pageSize: 10, noCols: 1, export: false, rowGo: (r) => hrefC(r.c), sort: tab === 'live' ? { k: 'st', d: 0 } : undefined, empty: tab === 'requested' ? 'You have no requests waiting.' : 'Nothing here.' });
-    const all = `<section class="cc5 cpx-c s12 cq3-all">${head3('All campaigns', '', 'Global campaigns are set by the VP of Sales or the National Distribution Head. Local campaigns are ones you requested. Every figure is campaign to date, for ' + scopeL + '.')}${tabsH}${seOK ? `<div class="cpx-note">${ic('info', 13)}<span>Showing ${scopeL}: each campaign's target is the sum of these SEs' targets.</span></div>` : ''}${tbl}</section>`;
+    const all = `<section class="cc5 cpx-c s12 cq3-all">${head3('All campaigns', '', 'Global campaigns are set by the VP. Local campaigns are ones you requested. Every figure is campaign to date, for ' + scopeL + '.')}${tabsH}${seOK ? `<div class="cpx-note">${ic('info', 13)}<span>Showing ${scopeL}: each campaign's target is the sum of these SEs' targets.</span></div>` : ''}${tbl}</section>`;
 
     /* Q: which SEs are behind, and who's doing well? · A: call / nudge */
     const bh = seBh.slice().sort((x, y) => (x.pace || 0) - (y.pace || 0)); const top = SA.filter((e) => !e.behind && e.pace != null).sort((x, y) => y.pace - x.pace).slice(0, 3);
@@ -1394,7 +1394,7 @@
   }
   // a request (or a scheduled campaign): what was asked, where it stands, who decides
   function request3view(c, M) {
-    const chain = [['You', 'Request sent', c.status === 'Changes requested' ? 'back' : 'done'], [`${NH().name} · National Distribution Head`, 'Approves the campaign, people and target', c.status === 'Pending Approval' ? 'cur' : ['Upcoming', 'Active'].includes(c.status) ? 'done' : c.status === 'Changes requested' ? 'back' : '']];
+    const chain = [['You', 'Request sent', c.status === 'Changes requested' ? 'back' : 'done'], [`${NH().name} · VP`, 'Approves the campaign, people and target', c.status === 'Pending Approval' ? 'cur' : ['Upcoming', 'Active'].includes(c.status) ? 'done' : c.status === 'Changes requested' ? 'back' : '']];
     if (c.inc) chain.push([`${SEP} / VP`, 'Approve the SE incentive', c.inc.status === 'Approved' ? 'done' : c.inc.status === 'Pending' ? 'cur' : '']);
     chain.push(['Live', 'AI beat plans put the target customers first from the start date', c.status === 'Upcoming' ? 'cur' : '']);
     void 0; const sim = false && c.status === 'Pending Approval' ? `<div class="cpx-sim"><span class="muted small">Prototype only · simulate the decision:</span>${xsBtn('Approve', `data-act="cq3Decide" data-id="${c.id}" data-v="approve"`)}${xsBtn('Ask for changes', `data-act="cq3Decide" data-id="${c.id}" data-v="changes"`)}${xsBtn('Reject', `data-act="cq3Decide" data-id="${c.id}" data-v="reject"`)}</div>` : '';
@@ -1408,9 +1408,9 @@
   }
   P.A.cq3Withdraw = (d) => { const c = find(d.id); if (!c) return; c.status = 'Changes requested'; c.ask = 'Withdrawn by you'; c.hist.push({ at: now(), by: D.manager.name, what: 'Request withdrawn' }); bump(c); P.toast('Request withdrawn · edit and resend it when ready'); };
   P.A.cq3Decide = (d) => { const c = find(d.id); if (!c) return;
-    if (d.v === 'approve') { c.status = dOf(c.start) <= TODAY ? 'Active' : 'Upcoming'; c.hist.push({ at: now(), by: NH().name + ' · National Head', what: 'Approved' }); }
-    if (d.v === 'changes') { c.status = 'Changes requested'; c.ask = 'Lower the target to what these SEs did before, plus 15%.'; c.hist.push({ at: now(), by: NH().name + ' · National Head', what: 'Asked for changes', note: c.ask }); }
-    if (d.v === 'reject') { c.status = 'Rejected'; c.hist.push({ at: now(), by: NH().name + ' · National Head', what: 'Rejected', note: 'Overlaps a global campaign for the same SEs' }); }
+    if (d.v === 'approve') { c.status = dOf(c.start) <= TODAY ? 'Active' : 'Upcoming'; c.hist.push({ at: now(), by: NH().name + ' · VP', what: 'Approved' }); }
+    if (d.v === 'changes') { c.status = 'Changes requested'; c.ask = 'Lower the target to what these SEs did before, plus 15%.'; c.hist.push({ at: now(), by: NH().name + ' · VP', what: 'Asked for changes', note: c.ask }); }
+    if (d.v === 'reject') { c.status = 'Rejected'; c.hist.push({ at: now(), by: NH().name + ' · VP', what: 'Rejected', note: 'Overlaps a global campaign for the same SEs' }); }
     bump(c); P.toast('Decision recorded: ' + esc(ST[c.status] ? ST[c.status].l : c.status)); };
 
   /* ======================================================================================================
@@ -1486,7 +1486,7 @@
       ${w.incOn ? `<div class="two"><div class="fld"><label for="cq3-ia">Reward per SE who hits their target (₹)</label><input class="inp" id="cq3-ia" inputmode="numeric" data-ch="cq3C" data-k="incAmt" value="${esc(w.incAmt)}"></div><div class="cqa-aic cq4-bud"><span class="cpx-lbl">${ic('sparkle', 13)}Budget if everyone hits it</span><b class="num">${P.inr((+w.incAmt || 0) * M.R.ses.length)}</b><span>for ${plural(M.R.ses.length, 'SE')} · ${P.inr((+w.incAmt || 0) * Math.round(M.R.ses.length * 0.55))} if about half reach their target, as in past campaigns</span></div></div>` : ''}`);
     const grp = (arr, cls, t) => (arr.length ? `<div class="cq3-rvg ${cls}"><b>${t} · ${arr.length}</b>${arr.map(([h, e]) => `<div class="cq3-rvi"><span>${esc(h)}</span><em>${esc(e)}</em></div>`).join('')}</div>` : '');
     const rv = `<section class="cq3-fs cq3-rv">${grp(ck.blk, 'blk', 'Fix before sending')}${grp(ck.conf, 'conf', 'Check before sending')}${grp(ck.inf, 'inf', 'Good to know')}
-      <div class="cq3-send"><span class="muted small">Goes to ${esc(NH().name)} (National Distribution Head). Nothing changes for SEs until it's approved.</span><button type="button" class="btn primary" data-act="cq3Send" ${ck.blk.length ? `disabled title="${esc(ck.blk[0][0])}"` : ''}>${ic('send', 14)}${w.forId ? 'Resend request' : 'Send request'}</button></div></section>`;
+      <div class="cq3-send"><span class="muted small">Goes to ${esc(NH().name)} (VP). Nothing changes for SEs until it's approved.</span><button type="button" class="btn primary" data-act="cq3Send" ${ck.blk.length ? `disabled title="${esc(ck.blk[0][0])}"` : ''}>${ic('send', 14)}${w.forId ? 'Resend request' : 'Send request'}</button></div></section>`;
     return `<div class="c5 cpx cq3 cq3-form"><section class="cc5">${s1}${s2}${s3}${s4}${s5}${rv}</section></div>`;
   }
 
@@ -1497,7 +1497,7 @@
   // seed: who set each campaign, and the uplift / share of the target list it asks for
   const SEED3 = { 'CMP-PS20': { u3: 0.25 }, 'CMP-BRK': { u3: 0.2 }, 'CMP-CK': { u3: 0.15 }, 'CMP-SPK': { u3: 0.15 }, 'CMP-DIW': { u3: 0.3 }, 'CMP-CLT': { u3: 0.1 }, 'CMP-WB11': { tr3: 0.5 }, 'CMP-FOE': { tr3: 0.45 }, 'CMP-RPT': { tr3: 0.85 }, 'CMP-WB6': { tr3: 0.6 }, 'CMP-SNP1': { tr3: 0.3 }, 'CMP-WB10': { tr3: 0.3 } };
   D.campaigns.forEach((c) => { Object.assign(c, SEED3[c.id] || {}); c.kind = c.owner === D.manager.name ? 'local' : 'global';
-    if (c.kind === 'global') c.setBy = c.owner === 'Sales ops' ? `${VP().name} (VP of Sales)` : `${NH().name} (National Distribution Head)`;
+    if (c.kind === 'global') c.setBy = c.owner === 'Sales ops' ? `${VP().name} (VP of Sales)` : `${NH().name} (VP)`;
     if (c.status === 'Draft') { c.status = 'Pending Approval'; c.submitted = c.submitted || c.created; } });
   /* ---------- keep the shared record in step (Command Centre, My Team and Home read target / achieved) ---------- */
   function sync3(c) { try { const M = m3(c); Object.assign(c, { target: Math.round(M.target), achieved: Math.round(M.result) }); } catch (e) { /* keep the old values */ } }
@@ -1768,7 +1768,7 @@
       const grp = (arr0, cls, t) => { let arr = arr0; if (cls === 'inf') { const al = arr0.filter(([hh]) => /^Runs alongside /.test(hh)); if (al.length > 1) arr = [[`Runs alongside ${al.length} campaigns`, `${al.map(([hh]) => hh.replace(/^Runs alongside /, '').replace(/ \(.*\)$/, '')).join(', ')} · one visit can cover them`]].concat(arr0.filter((x) => !al.includes(x))); } return (arr.length ? `<div class="cq3-rvg ${cls}"><b>${t} · ${arr.length}</b>${arr.map(([hh, e]) => (cls === 'inf' ? `<div class="cq3-rvi"><span>${esc(hh)}</span><em>${esc(e)}</em></div>` : `<button type="button" class="cq3-rvi go" data-act="cq4Go" data-s="${stepFor(hh + ' ' + e)}" title="Go to ${esc(STEPS4[stepFor(hh + ' ' + e) - 1])}"><span>${esc(hh)}</span><em>${esc(e)}</em>${ic('right', 13)}</button>`)).join('')}</div>` : ''); };
       const multi = P.uniq(M.R.ses.map((s) => s.cluster)).length > 1;
       const rows = [[1, 'Goal and target', `${esc((GOALS4.find((x) => x[0] === w.obj) || [0, GOAL3[c.obj]])[1])} · ${fmt3(M, M.target)}${esc(unit3(M))}`], [1, 'Who', esc(reach)], [2, 'Products and offer', `${w.skus.length ? plural(w.skus.length, 'product') : 'No specific products'} · ${w.offNew ? `new offer: ${esc(w.onm || 'unnamed')} (pricing team approves)` : w.offer && offerById[w.offer] ? esc(offerById[w.offer].name) : 'no offer'}`], [3, 'Dates', `${esc(c.start)} to ${esc(c.end)} · ${plural(M.T.total, 'working day')}`]];
-      const chain = [['You', 'Send the request', 'done'], [`${NH().name} · National Distribution Head`, 'Approves the campaign, people and target · usually within a working day', ''], [`${VP().name} · VP of Sales`, multi ? 'Also approves: it spans more than one cluster' : 'Only when a campaign spans more than one cluster', multi ? '' : 'skip']].concat(w.incOn ? [[`${SEP} / VP`, 'Approves the SE incentive', '']] : []).concat([['Live', 'AI beat plans put the target customers first from the start date', '']]);
+      const chain = [['You', 'Send the request', 'done'], [`${NH().name} · VP`, 'Approves the campaign, people and target · usually within a working day', ''], [`${VP().name} · VP of Sales`, multi ? 'Also approves: it spans more than one cluster' : 'Only when a campaign spans more than one cluster', multi ? '' : 'skip']].concat(w.incOn ? [[`${SEP} / VP`, 'Approves the SE incentive', '']] : []).concat([['Live', 'AI beat plans put the target customers first from the start date', '']]);
       body = `${ck.blk.length ? '' : `<div class="cpx-nt ok">${ic('check', 14)}<span>Ready to send${ck.conf.length ? `; ${plural(ck.conf.length, 'point')} to check first` : ''}.</span></div>`}${grp(ck.blk, 'blk', 'Fix before sending')}${grp(ck.conf.filter(([hh]) => !/incentive/i.test(hh)), 'conf', 'Check before sending')}
         ${rows.map(([n, t, v]) => `<div class="cpw-rv"><div class="cpw-rvh"><b>${t}</b><button type="button" class="cq4-ed" data-act="cq4Go" data-s="${n}" title="Edit ${esc(t)}" aria-label="Edit ${esc(t)}">${ic('edit', 14)}</button></div><div class="cq4-rvv">${v}</div></div>`).join('')}
         ` + (chain ? '' : ''); }
@@ -2051,7 +2051,7 @@
     }
     const stepOf = (t) => (/name|why|date|start|end|day|week/i.test(t) ? 3 : /product|offer|sku|pitch/i.test(t) ? 2 : 1); const bad = new Set(ck.blk.map(([hh, e]) => stepOf(hh + ' ' + e)));
     const stepOk = st === 1 ? !!(T.obj && T.mode && (w.mode === 'all' || (w[w.mode] || []).length) && (T.u || T.tr)) : st === 2 ? ((w.obj !== 'cross' && !M.P3) || w.skus.length > 0) : st === 3 ? !!(T.start && T.end && w.end >= w.start) && !!(w.name || '').trim() : true;
-    const foot = `<div class="cq5-foot">${st > 1 ? `<button type="button" class="btn" data-act="cq4Step" data-d="-1">Previous</button>` : '<span></span>'}<span class="sp"></span>${st < 4 ? `<button type="button" class="btn primary" data-act="cq4Step" data-d="1" ${stepOk ? '' : 'disabled'}>Next</button>` : `<span class="cq5-to">This will be sent to <b>${esc(NH().name)}</b>, National Distribution Head, for approval.</span><button type="button" class="btn primary" data-act="cq3Send" ${ck.blk.length ? `disabled title="${esc(ck.blk[0][0])}"` : ''}>${w.forId ? 'Resend request' : 'Send request'}</button>`}</div>`;
+    const foot = `<div class="cq5-foot">${st > 1 ? `<button type="button" class="btn" data-act="cq4Step" data-d="-1">Previous</button>` : '<span></span>'}<span class="sp"></span>${st < 4 ? `<button type="button" class="btn primary" data-act="cq4Step" data-d="1" ${stepOk ? '' : 'disabled'}>Next</button>` : `<span class="cq5-to">This will be sent to <b>${esc(NH().name)}</b>, VP, for approval.</span><button type="button" class="btn primary" data-act="cq3Send" ${ck.blk.length ? `disabled title="${esc(ck.blk[0][0])}"` : ''}>${w.forId ? 'Resend request' : 'Send request'}</button>`}</div>`;
     request5.last = { body, foot, st, bad }; /* 3 Dec user: the same wizard also draws in a pop-up */
     return `<div class="cq5"><section class="cq5-card">${stepper5(st, bad, true)}<h2 class="cq5-h">${esc(STEPS4[st - 1])}</h2><div class="cq5-body">${body}</div>${foot}</section></div>`;
   }

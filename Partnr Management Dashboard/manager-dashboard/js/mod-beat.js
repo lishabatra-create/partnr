@@ -239,7 +239,7 @@
     return `<section class="card bx-live bx-trk"><div class="bx-tkh">
         <button class="btn sm icon bx-back" data-act="bxTrkX" title="Back to team map" aria-label="Back to team map">${sm('left', 16)}</button>
         <div class="who">${P.av(s.name, s.photo, '')}<div><b>${esc(s.name)}</b><span>${esc(sto)} · ${pill(s)}${(() => { const ph = pill(s); return ph.includes('>' + esc(act) + '<') ? '' : `<span class="bx-pill info">${esc(act)}</span>`; })()}</span></div></div>
-        <span class="sp"></span><div class="a"><button class="btn sm icon" data-act="call" data-se="${s.id}" title="Call" aria-label="Call">${P.ic('phone')}</button><button class="btn sm icon" ${nAttr(s)} title="Send nudge" aria-label="Send nudge">${P.ic('send')}</button><a class="btn sm" href="${P.L.se(s.id)}">View Profile</a><a class="btn sm" href="${P.L.beat(s.id)}">View Beat Plan</a></div></div>
+        <span class="sp"></span><div class="a"><button class="btn sm icon" data-act="call" data-se="${s.id}" title="Call" aria-label="Call">${P.ic('phone')}</button><button class="btn sm icon" ${nAttr(s)} title="Send nudge" aria-label="Send nudge">${P.ic('send')}</button><a class="btn sm" href="${P.L.se(s.id)}">View Profile</a><a class="btn sm" href="${P.L.beat(s.id)}">Beat plan calendar</a></div></div>
       <div class="bx-tkg"><aside class="bx-tkl">${bhBox(s)}<div class="bx-tkst"><div class="h"><b>Activity summary</b><span>Today · updated ${esc(live ? hm(live.t) : D.nowL)}</span></div><div class="g">${tiles}</div></div>
         <div class="bx-tkvh"><b>Planned visits</b><span>${t.stops.length} stops · ${doneN} completed${T == null ? '' : ' by ' + hm(T)}</span></div>
         <div class="bx-tkv">${cards || P.empty('No beat plan today', isUnav(s) ? UNAV[s.att.status] : 'Nothing was planned.', 'route')}</div></aside>
@@ -334,7 +334,7 @@
     const html = `<div class="bx-lpp"><div class="h">${P.av(s.name, s.photo, 'sm')}<div><b>${esc(s.name)}</b><span>${esc(P.storeName(s.store).replace(/ \(.*\)/, ''))} · ${esc((P.ACT[s.act.status] || ['—'])[0])}</span><span class="bx-lpu ${stale(s) ? 'warn-t' : ''}">${sm('pin', 11)}${esc(gpsNone(s) ? 'Location unavailable' : String(locTxt(s)).replace(/^Location\s*/i, 'Updated '))}</span></div><span class="bx-lpi"><button class="btn xs icon" data-bxa="call" data-se="${s.id}" title="Call" aria-label="Call">${P.ic('phone')}</button><button class="btn xs icon" data-bxa="modal" data-n="nudge" data-ses="${s.id}" title="Send nudge" aria-label="Send nudge">${P.ic('send')}</button></span></div>
       <div class="k"><div><span>Visits</span><b>${e.done}/${e.planned}</b></div><div><span>Priority</span><b>${e.prDone}/${e.pr}</b></div><div><span>Status</span><b class="${xSt(s)[1] === 'pos' ? 'pos' : xSt(s)[1] ? 'neg' : ''}">${esc(xSt(s)[0])}</b></div></div>
       ${cs || (e.due && e.done < e.due) ? `<div class="bx-lai">${sm('sparkle', 13)}<span>${e.due ? `<b>${P.num(e.due)} visit${e.due === 1 ? '' : 's'}</b> should have been completed by now · <b>${P.num(e.done)}</b> done` : esc(cs.reason)}${e.prOD ? ` · <b>${P.num(e.prOD)}</b> priority overdue` : ''}${s.att.status === 'nci' ? ' · not checked in' : ''}</span></div>` : ''}
-      <div class="a"><a class="btn xs" href="${P.L.beat(s.id)}">View beat plan</a><button class="btn xs dark" data-bxa="bxTrk" data-se="${s.id}">Track activity</button></div></div>`; // 16 Nov comment: Call/Nudge icons top-right, no close ×, no View profile; one secondary + one primary on the right
+      <div class="a"><a class="btn xs" href="${P.L.beat(s.id)}">Beat plan calendar</a><button class="btn xs dark" data-bxa="bxTrk" data-se="${s.id}">Track activity</button></div></div>`; // 16 Nov comment: Call/Nudge icons top-right, no close ×, no View profile; one secondary + one primary on the right
     const pop = window.L.popup({ className: 'bx-lpop', closeButton: false, autoClose: true, maxWidth: 450, minWidth: 430, offset: [0, -12], autoPanPaddingTopLeft: [20, 60], autoPanPaddingBottomRight: [20, 20] }).setContent(html);
     if (m) m.bindPopup(pop).openPopup(); else { pop.setContent(html).setLatLng(LV.map.getCenter()).openOn(LV.map); }
     keepPopClear(pop, 56);
@@ -785,7 +785,7 @@
       ${kpiA({ l: 'Visit progress', icon: 'route', href: '#/beat?tab=execution', v: `${P.num(dn)}<small> / ${P.num(pl)}</small>`, bar: seg([{ v: dn, c: '#5cb88e', l: 'Completed' }, { v: pl - dn, c: '#d5dbe6', l: 'Not completed by day end' }]), foot: [`${cb(tn(pl ? dn / pl : 1, 0.9, 0.8), P.pct(pl ? dn / pl : 0))} done · <b>${P.num(pl - dn)}</b> not completed by day end`] })}
       ${kpiA({ l: 'Visits generating orders', icon: 'cart', href: '#', attr: 'data-act="drawer" data-n="bxProd"', v: `${P.num(T('prod'))}<small> / ${P.num(dn)}</small>`, bar: P.kbar(dn ? T('prod') / dn : 0), foot: [`${cb(tn(dn ? T('prod') / dn : 0, 0.4, 0.34), P.pct(dn ? T('prod') / dn : 0))} of completed visits · goal 40%`] })}
       ${kpiA({ l: 'SEs below plan', icon: 'clock', href: '#/beat?tab=execution&qf=behind', v: `${P.num(below)}<small> / ${P.num(withP)}</small>`, t: 'Completed under 75% of their planned visits in the period', bar: seg([{ v: below, c: '#e3827a', l: 'Below plan' }, { v: Math.max(0, withP - below), c: '#e3e7ef', l: 'On plan' }]), foot: [`${cb(tn(1 - (withP ? below / withP : 0), 0.9, 0.8), P.pct(withP ? below / withP : 0))} of SEs with a plan`] })}
-      ${kpiA({ l: 'Priority visits not completed', icon: 'flag', href: '#', attr: 'data-act="drawer" data-n="bxPrio"', v: `${P.num(T('prP') - T('prD'))}<small> / ${P.num(T('prP'))}</small>`, bar: P.kbar(T('prP') ? T('prD') / T('prP') : 0), foot: [`${cb(tn(T('prP') ? T('prD') / T('prP') : 1, 0.95, 0.85), P.pct(T('prP') ? T('prD') / T('prP') : 0))} completed`] })}
+      ${kpiA({ l: 'Priority visits not completed', icon: 'flag', href: '#', attr: 'data-act="modal" data-n="bxPrio"', v: `${P.num(T('prP') - T('prD'))}<small> / ${P.num(T('prP'))}</small>`, bar: P.kbar(T('prP') ? T('prD') / T('prP') : 0), foot: [`${cb(tn(T('prP') ? T('prD') / T('prP') : 1, 0.95, 0.85), P.pct(T('prP') ? T('prD') / T('prP') : 0))} completed`] })}
     </div>`;
   }
 
@@ -885,11 +885,11 @@
   P.after.push(() => { if (X.keepY == null || typeof window === 'undefined') return; const y = X.keepY; X.keepY = null; window.scrollTo(0, y); requestAnimationFrame(() => window.scrollTo(0, y)); });
   P.A.bxIssAll = () => { X.issAll = !X.issAll; };
   // one card per SE: name + dark store · one issue heading · one evidence line · the contextual Call / Nudge (the drawer adds the other contact action)
-  const issCard = (x, full) => `<div class="bx-ic2 ${x.sev ? 'warn' : 'crit'}"><div class="w"><a href="${P.L.se(x.s.id)}"><b>${esc(x.s.name)}</b></a><span>${esc(x.where)}</span></div><b class="hd">${esc(x.head)}</b><p>${esc(x.ev)}</p><div class="ia"><button class="btn xs" ${x.a[1]}>${sm(x.a[2], 12)}${esc(x.a[0])}</button>${full ? `<button class="btn xs" ${x.b[1]}>${sm(x.b[2], 12)}${esc(x.b[0])}</button><a class="btn xs" href="${P.L.beat(x.s.id)}">View beat plan</a>` : ''}</div></div>`;
+  const issCard = (x, full) => `<div class="bx-ic2 ${x.sev ? 'warn' : 'crit'}"><div class="w"><a href="${P.L.se(x.s.id)}"><b>${esc(x.s.name)}</b></a><span>${esc(x.where)}</span></div><b class="hd">${esc(x.head)}</b><p>${esc(x.ev)}</p><div class="ia"><button class="btn xs" ${x.a[1]}>${sm(x.a[2], 12)}${esc(x.a[0])}</button>${full ? `<button class="btn xs" ${x.b[1]}>${sm(x.b[2], 12)}${esc(x.b[0])}</button><a class="btn xs" href="${P.L.beat(x.s.id)}">Beat plan calendar</a>` : ''}</div></div>`;
   // 16 Nov user: the View-all drawer is a plain white list, ONE line per SE, icon-only Call / Nudge / Beat plan, and a filter for SEs with the most priority visits not done
   const issRow = (x) => { const e = ex(x.s); const pl = Math.max(0, (e.pr || 0) - (e.prDone || 0)); const acts = [x.a, x.b].filter(Boolean);
     const callA = acts.find((t) => t[2] === 'phone'), nudA = acts.find((t) => t[2] === 'send') || acts.find((t) => t !== callA);
-    return `<div class="bx-irow"><a class="bx-irn" href="${P.L.se(x.s.id)}">${P.av(x.s.name, x.s.photo, 'sm')}<span><b>${esc(x.s.name)}</b><i>${esc(x.where)}</i></span></a><span class="bx-iri"><b class="${x.sev ? 'wn' : 'neg'}">${esc(x.head)}</b><i>${esc(x.ev)}</i></span><span class="bx-irp ${pl ? 'neg' : ''}" title="Priority visits not done yet">${pl ? `<b class="num">${pl}</b> priority pending` : 'No priority pending'}</span><span class="bx-ira" data-stop="1">${callA ? `<button class="btn xs icon" ${callA[1]} title="${esc(callA[0])}" aria-label="${esc(callA[0])}">${sm('phone', 14)}</button>` : ''}${nudA ? `<button class="btn xs icon" ${nudA[1]} title="${esc(nudA[0])}" aria-label="${esc(nudA[0])}">${sm('send', 14)}</button>` : ''}<a class="btn xs icon" href="${P.L.beat(x.s.id)}" title="View beat plan" aria-label="View beat plan">${sm('route', 14)}</a></span></div>`; };
+    return `<div class="bx-irow"><a class="bx-irn" href="${P.L.se(x.s.id)}">${P.av(x.s.name, x.s.photo, 'sm')}<span><b>${esc(x.s.name)}</b><i>${esc(x.where)}</i></span></a><span class="bx-iri"><b class="${x.sev ? 'wn' : 'neg'}">${esc(x.head)}</b><i>${esc(x.ev)}</i></span><span class="bx-irp ${pl ? 'neg' : ''}" title="Priority visits not done yet">${pl ? `<b class="num">${pl}</b> priority pending` : 'No priority pending'}</span><span class="bx-ira" data-stop="1">${callA ? `<button class="btn xs icon" ${callA[1]} title="${esc(callA[0])}" aria-label="${esc(callA[0])}">${sm('phone', 14)}</button>` : ''}${nudA ? `<button class="btn xs icon" ${nudA[1]} title="${esc(nudA[0])}" aria-label="${esc(nudA[0])}">${sm('send', 14)}</button>` : ''}<a class="btn xs icon" href="${P.L.beat(x.s.id)}" title="Beat plan calendar" aria-label="Beat plan calendar">${sm('route', 14)}</a></span></div>`; };
   P.A.bxIssF = (d) => { X.issF = d.v; };
   P.drawers.bxIss = () => { const all = bxIssues(teamSes()); const f = X.issF === 'prio' ? 'prio' : 'all';
     const pl = (x) => Math.max(0, (ex(x.s).pr || 0) - (ex(x.s).prDone || 0)); const nP = all.filter((x) => pl(x) > 0).length;
@@ -980,7 +980,7 @@
     const id = 'bxm-' + s.id; const open = P.S.pop === id; const e = ex(s);
     const c = caseOf(s); const call = [`${sm('phone')} Call SE`, `href="#" data-act="call" data-se="${s.id}"`], ndg = [`${sm('send')} Send nudge`, `href="#" ${nAttr(s)}`];
     // the CM's only levers are Call SE and Send nudge (contextual one first); the rest is navigation
-    const items = c && c.act === 'call' ? [call, ndg] : [ndg, call]; items.push([`${sm('route')} View beat plan`, `href="${P.L.beat(s.id)}"`]);
+    const items = c && c.act === 'call' ? [call, ndg] : [ndg, call]; items.push([`${sm('route')} Beat plan calendar`, `href="${P.L.beat(s.id)}"`]);
     if (onDuty(s)) items.push([`${sm('pin')} View on map`, `href="#" data-act="bxOnMap" data-se="${s.id}"`]); items.push([`${sm('users')} View profile`, `href="${P.L.se(s.id)}"`]);
     return `<span class="bx-mw" data-stop="1"><button class="btn xs icon" data-act="pop" data-id="${open ? '' : id}" aria-label="Actions for ${esc(s.name)}" aria-expanded="${open}">${P.ic('more')}</button>${open ? `<div class="pop r tm-menu" data-stop="1">${items.map(([l, a]) => `<a ${a}>${l}</a>`).join('')}</div>` : ''}</span>`;
   }
@@ -1005,6 +1005,7 @@
         <div class="tbl-wrap mt8"><div class="tscroll"><table class="t"><thead><tr><th>Time</th><th>SE</th><th>Customer</th><th>Objective</th><th>${t === 'prod' ? 'Order' : 'Recorded outcome'}</th><th></th></tr></thead><tbody>${list.sort((a, b) => toMin(b.v.time) - toMin(a.v.time)).slice(0, 80).map(row).join('') || '<tr><td colspan="6">' + P.empty('None', '') + '</td></tr>'}</tbody></table></div></div>${list.length > 80 ? `<div class="note">Showing the latest 80 of ${list.length}.</div>` : ''}` };
   };
   P.A.bxProdT = (d) => { X.prodT = d.v; };
+  P.modals.bxPrio = () => P.drawers.bxPrio(); // 21 Dec user: "this should be a pop-up not a side drawer"
   P.drawers.bxPrio = () => {
     const ses = teamSes();
     if (!LIVE()) { const A = ses.map(agg); return { title: 'Priority visits · ' + esc(P.per().label), sub: 'Sample history for earlier days', body: `<div class="bx-sum">${[['Priority planned', P.sum(A, (a) => a.prP)], ['Completed', P.sum(A, (a) => a.prD)], ['Not completed', P.sum(A, (a) => a.prP - a.prD)]].map(([l, v]) => `<div><span>${l}</span><b>${P.num(v)}</b></div>`).join('')}</div>` }; }
@@ -1097,6 +1098,7 @@
     if (!out.length) out.push({ t: `${P.num(e.planned)} customers due today`, p: esc(whyMix(vs, 4)) || 'Routine coverage · every target is on pace.' });
     return out;
   }
+  P.bpWhy = (s) => { const e = ex(s); return e.planned ? `<div class="bp sp-why">${bpWhy(s, e)}</div>` : ''; }; // 21 Dec user: shown at the end of the SE's Activity tab
   function bpWhy(s, e) {
     const pr = e.vs.filter((v) => v.prio === 'High'); const ch = aiChOf(s);
     const card = (t, p) => `<div class="bp-aic"><b>${t}</b><p>${p}</p></div>`;
@@ -1591,13 +1593,12 @@
     const head = `<section class="card sp2-h bp-h"><div class="sp2-top">${P.av(s.name, s.photo, 'lg')}
       <div class="sp2-id"><div class="nm"><h2>${esc(s.name)}</h2></div><div class="ds-tags">${cohT}${P.attB(s)}<span class="ds-tag ${xT}">Beat · ${esc(xs[0])}</span></div></div>
       <div class="sp2-acts" data-stop="1"><button type="button" class="btn sm" data-act="call" data-se="${s.id}">${P.ic('phone')}Call ${esc(s.name.split(' ')[0])}</button><button type="button" class="btn sm icon" ${nAttr(s)} title="Send nudge" aria-label="Send nudge">${P.ic('send')}</button><a class="btn sm" href="${P.L.se(s.id)}">View SE profile</a></div></div>
-      <div class="sp2-tiles"><div><span>SE ID</span><b>${esc(s.id)}</b></div><div><span>Dark store</span><b><a class="t3-lk" href="#/tstore/${encodeURIComponent(s.store)}">${esc(P.storeName(s.store).replace(/ \(.*\)/, ''))}</a></b></div><div><span>Field status</span><b>${esc(actL || '-')}</b></div><div><span>Planned route</span><b>${trk(s).plannedKm.toFixed(1)} km</b></div></div></section>`;
+      <div class="sp2-tiles"><div><span>POC ID</span><b>${esc(s.id)}</b></div><div><span>Dark store</span><b><a class="t3-lk" href="#/tstore/${encodeURIComponent(s.store)}">${esc(P.storeName(s.store).replace(/ \(.*\)/, ''))}</a></b></div><div><span>Field status</span><b>${esc(actL || '-')}</b></div><div><span>Planned route</span><b>${trk(s).plannedKm.toFixed(1)} km</b></div></div></section>`;
     /* 8 Dec user (approved): week strip; another day shows that day's visits (past: done, ahead: the AI's plan) */
     const wkS = P.cmStrip ? P.cmStrip(s) : ''; const wOff = P.vtOff ? P.vtOff('cmbp-' + s.id) : 0;
     if (wOff) return `<div class="r-team bx bp">${head}${wkS}${P.cmDayCard(s, wOff)}</div>`;
     if (!e.planned) return `<div class="r-team bx bp">${head}${wkS}${P.card({ body: P.empty(isUnav(s) ? UNAV[s.att.status] + ' today' : 'No beat plan for today', isUnav(s) ? (s.att.status === 'leave' && lvTxt(s, 0) ? `No plan today. Its ${lvTxt(s, 0)}.` : 'SEs on leave or weekly off get no plan for the day.') : 'Nothing was generated for this SE today. The AI plans again at 06:30.', 'route') })}</div>`;
-    const ovS = bpSummary(s, e, calls); const kcM = ovS.match(/<!--BPKC-->[\s\S]*?<!--\/BPKC-->/); const ov = `${kcM ? kcM[0] : ''}<section class="card np bp-ov">${kcM ? ovS.replace(kcM[0], '') : ovS}<div class="bp-mapc bx-trk" data-se="${s.id}"><div class="bx-tkm"><div class="bx-lmap" id="bx-lmap-slot"></div>${trkBar(s, trk(s), trT(trk(s)))}</div></div></section>`;
-    const sug = bpWhy(s, e);
+    const ovS = bpSummary(s, e, calls); const kcM = ovS.match(/<!--BPKC-->[\s\S]*?<!--\/BPKC-->/); const ov = `<section class="card np bp-ov">${kcM ? ovS.replace(kcM[0], '') : ovS}<div class="bp-mapc bx-trk" data-se="${s.id}"><div class="bx-tkm"><div class="bx-lmap" id="bx-lmap-slot"></div>${trkBar(s, trk(s), trT(trk(s)))}</div></div></section>`;
     const view = X.bpv === 'calls' ? 'calls' : 'visits';
     const er = enRoute(s);
     const stopRow = (v) => { const m = D.mechById[v.mech]; const live = b.visits.find((x) => x.id === v.id) || v; const it = live.interaction && D.intById[live.interaction];
@@ -1615,7 +1616,7 @@
     const note = b.note ? `<div class="sp2-note">${P.ic('msg')}<div><b>Manager instructions</b> · ${esc(b.note.by)} · ${esc(b.note.at)}<p>${esc(b.note.t)}</p></div></div>` : '';
     const list = `<section class="card bp-list" id="bp-list"><div class="bx-th bp-lh"><div><h3>Today’s visits and calls</h3></div><span class="sp"></span>${P.pills([['visits', `Visits · ${e.planned}`], ['calls', `Calls · ${callL.length}`]], view, (id) => `data-act="bxBpv" data-v="${id}"`)}</div>
       ${note}<div class="bp-stl">${view === 'calls' ? callsH : stops}</div></section>`;
-    return `<div class="r-team bx bp">${head}${wkS}${ov}${sug}${list}</div>`;
+    return `<div class="r-team bx bp">${head}${wkS}${ov}${list}</div>`;
   }
   // plan history: original plan, every manager change, publication status · no version labels up front
   P.drawers.bxHist = (m) => { const s = D.seById[m.se]; const b = plan(s.id); const orig = b.orig ? b.orig.vs : (b.snaps && b.snaps[1]) || snapOf(b);

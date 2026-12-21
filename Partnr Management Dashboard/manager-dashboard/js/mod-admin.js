@@ -32,14 +32,14 @@
       const tab = R.q.tab || 'users';
       const fn = { thresholds: () => P.thresholdsView(), nudgelog, decisions, focus, users, assignments, mappings, access, rules, cohorts, incentive, targets, campaign, templates, data, audit }[tab] || users;
       const failed = D.integrations.filter((i) => i.status !== 'Healthy').length;
-      return `<div class="errbox info">${ic('lock', 15)} <div>Permission-controlled. You can view everything in your scope; items marked <b>Needs National Head</b> open a change request instead of editing directly. Not part of the daily workflow.</div></div>
+      return `<div class="errbox info">${ic('lock', 15)} <div>Permission-controlled. You can view everything in your scope; items marked <b>Needs VP</b> open a change request instead of editing directly. Not part of the daily workflow.</div></div>
         ${S.reqs.length ? `<div class="note">${ic('send', 13)} ${S.reqs.length} change request${S.reqs.length > 1 ? 's' : ''} sent to ${esc(D.manager.reportsTo.name)} this session.</div>` : ''}
         ${P.tabs(ADMIN_TABS.map(([id, l]) => ({ id, l, c: id === 'data' && failed ? failed : id === 'decisions' ? DECISIONS.length : '', tone: id === 'decisions' ? 'crit' : 'crit' })), tab, (id) => '#/admin?tab=' + id)}${fn(R)}`;
     },
   });
 
   function users() {
-    const rows = [{ id: D.manager.reportsTo.id, name: D.manager.reportsTo.name, role: 'National Head', level: 2, scope: 'North (NC1, NC2)', status: 'Active', store: null }, { id: D.manager.id, name: D.manager.name, role: 'Manager', level: 3, scope: 'NC1 · North', status: 'Active (you)', store: null }]
+    const rows = [{ id: D.manager.reportsTo.id, name: D.manager.reportsTo.name, role: 'VP', level: 2, scope: 'North (NC1, NC2)', status: 'Active', store: null }, { id: D.manager.id, name: D.manager.name, role: 'Manager', level: 3, scope: 'NC1 · North', status: 'Active (you)', store: null }]
       .concat(D.ses.map((s) => ({ id: s.id, name: s.name, role: 'Sales Executive', level: 4, scope: P.storeName(s.store) + ' · ' + s.city, status: s.att.status === 'leave' ? 'On leave' : 'Active', store: s.store, cohort: s.cohort, phone: s.phone })));
     const cols = [
       { k: 'name', l: 'Name', r: (u) => (u.level === 4 ? P.who(u.id) : `<b>${esc(u.name)}</b><div class="small muted">${u.id}</div>`), lock: 1 },
@@ -51,7 +51,7 @@
       { k: 'status', l: 'Status', r: (u) => P.badge(u.status, /Active/.test(u.status) ? 'pos' : 'info') },
       { k: 'x', l: '', nosort: 1, r: (u) => (u.level === 4 ? `<button class="btn xs" data-act="modal" data-n="adReq" data-what="Edit user ${esc(u.name)}" data-perm="admin.users">Request change</button>` : '') },
     ];
-    return `<div class="card tight"><div class="sec-t">Hierarchy</div><div class="row wrap gap4">${D.hierarchy.map((h, i) => `${i ? ic('right', 14) : ''}<span class="badge ${h.level === 3 ? 'dark' : 'out'}">L${h.level} · ${esc(h.role)}</span>`).join('')}</div><div class="note mt8">Approval path: SE → Manager → National Head → VP of Sales. CM and Cluster Head roles are consolidated into Manager.</div></div>
+    return `<div class="card tight"><div class="sec-t">Hierarchy</div><div class="row wrap gap4">${D.hierarchy.map((h, i) => `${i ? ic('right', 14) : ''}<span class="badge ${h.level === 3 ? 'dark' : 'out'}">L${h.level} · ${esc(h.role)}</span>`).join('')}</div><div class="note mt8">Approval path: SE → Manager → VP. CM and Cluster Head roles are consolidated into Manager.</div></div>
       ${sec('Users', `${rows.length} users in your scope`, 'admin.users', P.table({ id: 'ad-users', rows, cols, noun: 'users', search: (u) => u.name + ' ' + u.id + ' ' + u.scope, ph: 'Search users', groups: [{ k: 'role', l: 'Role', fn: (u) => u.role }, { k: 'store', l: 'Dark store', fn: (u) => u.store || '—', label: (k) => (k === '—' ? 'Management' : P.storeName(k)) }] }), reqBtn('Add new user', 'admin.users'))}`;
   }
 
@@ -82,7 +82,7 @@
   P.adPermLabel = label;
   P.adCampPerms = () => campRows();
   function access() {
-    const L = { direct: 'Manager', nh: 'National Head', vp: 'VP of Sales', unc: 'Not confirmed' };
+    const L = { direct: 'Manager', nh: 'VP', vp: 'VP of Sales', unc: 'Not confirmed' };
     const groups = { 'Field actions': ['nudge', 'task', 'message', 'call', 'beat.edit', 'beat.publish', 'visit.reassign.store', 'visit.reassign.cross'], Customers: ['mech.reassign.store', 'mech.reassign.cross', 'order.cancel'], Alerts: ['alert.resolve', 'alert.escalate'], 'Targets & incentives': ['target.adjust', 'target.total', 'scheme.change', 'discrepancy.decide', 'cohort.change'], 'Campaigns & rules': ['campaign.create', 'campaign.assign', 'rule.edit', 'rule.global', 'admin.users'] };
     return sec('Access rights', 'What a Manager can do directly vs. what needs higher approval', 'admin.users',
       `${P.err('Assumed permission matrix — the client has not confirmed these rules (Q&A rows 10, 13, 58, 64). Shown so decisions can be reviewed.', '')}
@@ -117,7 +117,7 @@
   P.modals.adProgram = (m) => {
     const p = D.programs.find((x) => x.id === m.id) || { name: '', objective: '', components: ['order'], slabs: {}, gate: 'Cohort gate must be open', cohorts: ['Blue', 'Yellow', 'Orange', 'Green'], period: 'Weekly', status: 'Draft' };
     const comps = p.components || (p.id === 'INC-OPD' ? ['order'] : p.id === 'INC-PBM' ? ['partnr'] : p.id === 'INC-NCB' ? ['ft'] : p.id === 'INC-TSM' ? ['sales'] : p.id === 'INC-FWD' ? ['fwd'] : []);
-    return { title: p.id ? 'Program · ' + esc(p.name) : 'New incentive program', sub: 'Saved as a draft. Publishing needs National Head approval. ' + P.permBadge('scheme.change'), wide: true,
+    return { title: p.id ? 'Program · ' + esc(p.name) : 'New incentive program', sub: 'Saved as a draft. Publishing needs VP approval. ' + P.permBadge('scheme.change'), wide: true,
       body: `<div class="form"><div class="two"><div class="fld"><label for="pg-n">Name</label><input class="inp" id="pg-n" name="name" value="${esc(p.name)}" placeholder="e.g. Week 47 Partnr push"></div><div class="fld"><label for="pg-pe">Period</label><select class="inp" id="pg-pe" name="period">${['Weekly', 'Monthly'].map((x) => `<option ${p.period === x ? 'selected' : ''}>${x}</option>`).join('')}</select></div></div>
         <div class="fld"><span class="lb">Components and slabs</span>${COMPS.map(([k, l, def]) => `<div class="row" style="padding:4px 0"><label class="row small" style="min-width:200px"><input type="checkbox" name="comp" data-multi="1" value="${k}" ${comps.includes(k) ? 'checked' : ''}> <b>${l}</b></label><input class="inp" style="height:32px" name="slab_${k}" value="${esc((p.slabs || {})[k] || def)}" aria-label="${l} slabs"></div>`).join('')}</div>
         <div class="two"><div class="fld"><label for="pg-g">Gate</label><select class="inp" id="pg-g" name="gate">${['Cohort gate must be open', 'No gate', 'Fair-workday gate only'].map((x) => `<option ${p.gate === x ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
@@ -130,7 +130,7 @@
     const v = P.vals('.modal'); if (!String(v.reason || '').trim()) { P.toast('Add a reason first', { err: 1 }); return false; }
     const comps = v.comp || []; const slabs = {}; comps.forEach((k) => { slabs[k] = v['slab_' + k]; });
     const src = D.programs.find((x) => x.id === d.id);
-    const draft = { id: 'INC-D' + (D.programs.length + 1), name: v.name || (src ? src.name + ' (draft)' : 'New program'), objective: src ? src.objective : 'Draft program', eligible: 'Cohorts: ' + (v.coh || []).join(', '), kpi: comps.join(', '), thresholds: comps.map((k) => slabs[k]).join(' · '), gate: v.gate, payout: v.period, period: v.period, status: 'Draft — needs National Head', version: src ? src.version + '-draft' : 'v0.1', components: comps, slabs, cohorts: v.coh || [], reason: v.reason };
+    const draft = { id: 'INC-D' + (D.programs.length + 1), name: v.name || (src ? src.name + ' (draft)' : 'New program'), objective: src ? src.objective : 'Draft program', eligible: 'Cohorts: ' + (v.coh || []).join(', '), kpi: comps.join(', '), thresholds: comps.map((k) => slabs[k]).join(' · '), gate: v.gate, payout: v.period, period: v.period, status: 'Draft — needs VP', version: src ? src.version + '-draft' : 'v0.1', components: comps, slabs, cohorts: v.coh || [], reason: v.reason };
     D.programs.push(draft); P.log('Saved incentive program draft “' + draft.name + '” · ' + v.reason); P.S.modal = null; P.toast('Program draft saved · send for approval from Change requests');
   };
 
@@ -151,7 +151,7 @@
   function targets() {
     const w = P.wk();
     return sec('Target settings', 'How targets are set and edited', 'target.adjust',
-      `${P.kvList([['Target KPIs', P.WKPIS.map((k) => esc(k.l)).join(', ') + ' ' + P.illus('Final list pending')], ['Granularity', 'Per SE × week × KPI · monthly view = roll-up of weeks'], ['Daily target', `Week target ÷ ${w.len} days ${P.cfgBadge('week_len')}`], ['Derived target formula', esc(P.cfg('derived_target_formula')) + ' ' + P.cfgBadge('derived_target_formula')], ['Edits', 'Reason and effective date required · versioned'], ['Current version', `v${D.targetVersions[D.targetVersions.length - 1].v} · ${esc(D.targetVersions[D.targetVersions.length - 1].status)}`], ['Who approves', 'SE target changes: National Head · Territory total: VP of Sales']])}
+      `${P.kvList([['Target KPIs', P.WKPIS.map((k) => esc(k.l)).join(', ') + ' ' + P.illus('Final list pending')], ['Granularity', 'Per SE × week × KPI · monthly view = roll-up of weeks'], ['Daily target', `Week target ÷ ${w.len} days ${P.cfgBadge('week_len')}`], ['Derived target formula', esc(P.cfg('derived_target_formula')) + ' ' + P.cfgBadge('derived_target_formula')], ['Edits', 'Reason and effective date required · versioned'], ['Current version', `v${D.targetVersions[D.targetVersions.length - 1].v} · ${esc(D.targetVersions[D.targetVersions.length - 1].status)}`], ['Who approves', 'SE target changes: VP · Territory total: VP of Sales']])}
       <div class="row mt12 wrap">${P.permBadge('target.total')}<span class="sp"></span><button class="btn sm" data-act="modal" data-n="wtUpload">${P.ic('download')}Target upload (CSV)</button><a class="btn sm" href="#/targets?tab=weekly">Weekly targets</a><a class="btn sm" href="#/targets?tab=allocation">Open allocation</a></div>`);
   }
 
@@ -189,11 +189,11 @@
     return [['Customers without a dark store (unmapped)', unmC, 'warn'], ['Orders from unmapped stores', unmO, 'warn'], ['Orders with a dark store but no POC (MTD)', noPoc, 'warn'], ['Customers in the open pool (no SE)', pool, 'info'], ['Dark stores missing DS type or maturity', noType, noType ? 'crit' : 'pos'], ['SEs without a valid dark store', noStore, noStore ? 'crit' : 'pos']];
   }
   P.A.adSheetSync = (d) => { const x = D.mapSheets.find((y) => y.id === d.id); if (x) { x.status = 'Healthy'; x.last = 'Today ' + P.clock(); P.log('Re-synced mapping sheet · ' + x.name); P.toast(x.name + ' synced'); } };
-  function campRows() { return [['Create campaign draft', 'direct', 'Manager drafts; publishing needs approval'], ['Set discount or budget', 'nh', 'National Head (central team owns offers)'], ['Choose participating SEs', 'direct', 'Manager within scope'], ['Set local targets', 'unc', 'Not confirmed'], ['Add local offer', 'nh', 'National Head'], ['Publish campaign', 'nh', 'National Head']]; }
+  function campRows() { return [['Create campaign draft', 'direct', 'Manager drafts; publishing needs approval'], ['Set discount or budget', 'nh', 'VP (central team owns offers)'], ['Choose participating SEs', 'direct', 'Manager within scope'], ['Set local targets', 'unc', 'Not confirmed'], ['Add local offer', 'nh', 'VP'], ['Publish campaign', 'nh', 'VP']]; }
   function campaign() {
     const rows = campRows();
     return sec('Campaign permissions', 'Managers cannot authorise discounts or budgets on their own', 'campaign.create',
-      `<table class="t"><thead><tr><th>Capability</th><th>Your access</th><th>Note</th></tr></thead><tbody>${rows.map(([a, l, n]) => `<tr><td class="b">${a}</td><td><span class="perm ${l}">${{ direct: 'You can do this', nh: 'Needs National Head', unc: 'Rule not confirmed' }[l]}</span></td><td class="small muted">${n}</td></tr>`).join('')}</tbody></table><div class="row mt12"><span class="sp"></span><a class="btn sm" href="#/campaigns">Open campaigns</a></div>`);
+      `<table class="t"><thead><tr><th>Capability</th><th>Your access</th><th>Note</th></tr></thead><tbody>${rows.map(([a, l, n]) => `<tr><td class="b">${a}</td><td><span class="perm ${l}">${{ direct: 'You can do this', nh: 'Needs VP', unc: 'Rule not confirmed' }[l]}</span></td><td class="small muted">${n}</td></tr>`).join('')}</tbody></table><div class="row mt12"><span class="sp"></span><a class="btn sm" href="#/campaigns">Open campaigns</a></div>`);
   }
 
   function templates() {
@@ -220,6 +220,6 @@
   }
 
   /* ---------- Request change ---------- */
-  P.modals.adReq = (o) => ({ title: 'Request change', sub: `Goes to ${esc(D.manager.reportsTo.name)} (National Head)`, body: `<div class="form"><div class="row">${P.permBadge(o.perm || 'admin.users')}</div><div class="fld"><label for="ad-rw">Change</label><input class="inp" id="ad-rw" name="what" value="${esc(o.what || '')}"></div><div class="fld"><label for="ad-rr">Reason</label><textarea class="inp" id="ad-rr" name="reason" placeholder="Why is this needed?"></textarea></div></div>`, foot: `<span class="sp"></span><button class="btn" data-act="close" data-w="modal">Cancel</button><button class="btn primary" data-act="adReqSend">${P.ic('send')}Send request</button>` });
+  P.modals.adReq = (o) => ({ title: 'Request change', sub: `Goes to ${esc(D.manager.reportsTo.name)} (VP)`, body: `<div class="form"><div class="row">${P.permBadge(o.perm || 'admin.users')}</div><div class="fld"><label for="ad-rw">Change</label><input class="inp" id="ad-rw" name="what" value="${esc(o.what || '')}"></div><div class="fld"><label for="ad-rr">Reason</label><textarea class="inp" id="ad-rr" name="reason" placeholder="Why is this needed?"></textarea></div></div>`, foot: `<span class="sp"></span><button class="btn" data-act="close" data-w="modal">Cancel</button><button class="btn primary" data-act="adReqSend">${P.ic('send')}Send request</button>` });
   P.A.adReqSend = () => { const v = P.vals('.modal'); const w = v.what || 'Configuration change'; S.reqs.push({ what: w, reason: v.reason || '' }); P.log('Requested change: ' + w); P.S.modal = null; P.toast('Request sent to ' + D.manager.reportsTo.name); };
 })();

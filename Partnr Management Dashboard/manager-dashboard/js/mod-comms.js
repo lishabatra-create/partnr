@@ -1,4 +1,4 @@
-/* Communications (#/comms) — Manager ↔ SE conversations: messages, voice notes, calls, AI call summaries and
+/* Calling (Before You Call, call window, call details). The Communications page and inbox were removed on 21 Dec; message helpers below are unused. Originally: messages, voice notes, calls, AI call summaries and
    the commitments agreed in them. Separate from Calls & Visits (SE ↔ customer interactions), which stays as it is.
    Access: Messages icon in the header (drawer) and Field Operations › Communications (full workspace); both read the
    same D.comms history and unread counts. Every "Call SE" action in the app opens Before You Call, then the floating
@@ -284,7 +284,7 @@
        conversation on the right, an empty pane until one is opened. No KPI row, no side rail.
      · An AI "Needs You" card above the messenger lists what is owed (leadership asks, SEs waiting, missed calls, promises),
        like My Team's Reach out today; each tile filters the list or opens the conversation.
-     · Conversations are not only SEs: the CM's leadership (VP of Sales, National Distribution Head) and groups
+     · Conversations are not only SEs: the CM's leadership (VP of Sales, VP) and groups
        (the CM's team group, the CMs' group, the leadership announcements channel). */
   const CT = () => D.cmContacts || {};
   const isSE = (id) => !!D.seById[id];
@@ -298,11 +298,11 @@
   /* leadership + groups: same storage as SE threads (D.comms, keyed by conversation id) */
   function seedX() {
     if (D._cmSeedX) return; D._cmSeedX = 1;
-    const M = D.manager || {}; const vp = (M.vp || {}).name || 'Meera Kapoor', ndh = (M.reportsTo || {}).name || 'Rakesh Sinha';
+    const M = D.manager || {}; const vp = (M.vp || {}).name || 'Meera Kapoor', ndh = (M.reportsTo || {}).name || 'Meera Kapoor';
     const team = P.ses().map((s) => s.id); const CMS = ['Pooja Bansal', 'Sandeep Arora', 'Kunal Mehra', 'Neha Gupta', 'Vikram Rao', 'Rohit Malhotra'];
     D.cmContacts = {
       VP: { kind: 'lead', name: vp, role: 'VP of Sales' },
-      NDH: { kind: 'lead', name: ndh, role: 'National Distribution Head · you report to them' },
+      NDH: { kind: 'lead', name: ndh, role: 'VP · you report to them' },
       'G-TEAM': { kind: 'group', name: 'NC1 Team · All SEs', members: team, admin: 1, ico: 'users' },
       'G-CMS': { kind: 'group', name: 'North CMs', members: [ndh].concat(CMS), ico: 'users' },
       'G-LEAD': { kind: 'group', name: 'Partnr Sales North · Announcements', members: [vp, ndh].concat(CMS), ro: 1, ico: 'megaphone' },
@@ -626,7 +626,7 @@
     /* 1 Dec user: the CM's own calls open in the same layout as the approved visit / call pop-up · header with tiles, then AI summary and recording side by side */
     const c = x.call; const sm = c.sum; const fn = esc(String(s.name).split(' ')[0]);
     const tile = (l, v) => `<span class="vc-ht"><em>${l}</em><b>${v}</b></span>`;
-    const head = `<section class="vc-c vc-hd vc-hd5"><div class="vc-h5t"><div class="vc-h5n"><b>${esc(s.name)}</b><span class="vc-tag mute">${esc(callType(c))}</span></div><span class="vc-hda"><button type="button" class="btn sm" data-act="call" data-se="${s.id}">${P.ic('phone')}Call ${fn}</button><button type="button" class="btn sm" data-act="cmMsg" data-se="${s.id}" data-w="dr">${P.ic('msg')}Message</button></span></div>
+    const head = `<section class="vc-c vc-hd vc-hd5"><div class="vc-h5t"><div class="vc-h5n"><b>${esc(s.name)}</b><span class="vc-tag mute">${esc(callType(c))}</span></div><span class="vc-hda"><button type="button" class="btn sm" data-act="call" data-se="${s.id}">${P.ic('phone')}Call ${fn}</button><button type="button" class="btn sm" data-act="message" data-se="${s.id}">${P.ic('msg')}Message</button></span></div>
       <div class="vc-h5g">${tile('When', `${dayL(x.day)}, ${hm(x.min)}`)}${tile('Duration', c.miss ? 'Missed' : mmss(c.dur))}${tile('Dark store', esc(P.storeName(s.store).replace(/ \(.*\)/, '')))}${tile('Recording', c.rec ? 'With consent' : 'Not recorded')}</div></section>`;
     const sb = sumBlock(x, true);
     const ai = `<section class="vc-c vc-aic"><h4>${ci('sparkle', 14)}AI summary</h4>${sb || `<p class="muted">${c.rec ? 'The summary is being prepared.' : `${esc(callType(c))}${c.miss ? '' : ' · ' + mmss(c.dur)} · not recorded, so there is no summary.`}</p>`}</section>`;
@@ -640,30 +640,8 @@
   P.A.cmCol = (d) => { if (d.w === 'dr') S.dcol = !S.dcol; else S.col = !S.col; };
   P.A.cmMsg = (d) => { (S.cd = S.cd || {})[d.w] = null; if (d.w === 'dr') { S.dtab = 'messages'; S.dcur = d.se; S.dcol = false; return; } S.cur = d.se; S.col = false; P.go('#/comms?se=' + d.se); return false; };
   P.C.cmFm = (v) => { S.f = v; }; P.C.cmFc = (v) => { S.fc = v; };
-  P.route('comms', {
-    title: 'Communications', hdr2: true, noPeriod: true, filters: ['cluster', 'city', 'store'],
-    render: (R) => {
-      seed(); const tab = R.q.tab === 'calls' ? 'calls' : 'messages'; S.full = R.q.full === '1' && !!R.q.se && tab === 'messages';
-      if (S.full) return `<div class="cm-page cm-fullp">${chats(R, 'msg')}</div>`;
-      if (R.q.f && R.q.f !== S._fq) { S.f = R.q.f; S._fq = R.q.f; } else if (!R.q.f) S._fq = null;
-      const unM = unreadMsgs(); const unC = missedOpen();
-      const tabs = P.tabs([{ id: 'messages', l: 'Messages', c: unM || '' }, { id: 'calls', l: 'Calls', c: unC || '' }], tab, (id) => '#/comms' + (id === 'messages' ? (S.cur ? '?se=' + S.cur : '') : '?tab=' + id));
-      return `<div class="cm-page">${tabs}${tab === 'calls' ? callsNeeds() : needsCard()}${tab === 'calls' ? callLog('pg') : chats(R, 'msg')}</div>`;
-    },
-  });
-  P.L.comms = (se) => '#/comms' + (se ? '?se=' + se : '');
-
-  /* ---------- header Messages drawer ---------- */
-  P.drawers.cmInbox = (o) => {
-    seed(); if (o.se && o._k !== 1) { S.dcur = o.se; o._k = 1; } const tab = S.dtab === 'calls' ? 'calls' : 'messages';
-    const unM = D.comms.filter((x) => x.from === 's' && x.un && x.k !== 'call').length; const unC = D.comms.filter((x) => x.k === 'call' && x.call.miss && x.un).length;
-    const tabs = `<nav class="tabs cm-dtabs" role="tablist">${[['messages', 'Messages', unM], ['calls', 'Calls', unC]].map(([id, l, c]) => `<a role="tab" href="#" class="${tab === id ? 'on' : ''}" data-act="cmDTab" data-v="${id}">${l}${c ? `<span class="tc">${c}</span>` : ''}</a>`).join('')}</nav>`;
-    const full = `#/comms?${tab === 'calls' ? 'tab=calls&' : ''}${S.dcur ? 'se=' + S.dcur : ''}`;
-    return { title: 'Communications', sub: `${P.cmUnread()} unread across your team`, body: `<div class="cm-dbox">${tabs}${tab === 'calls' ? callLog('dr') : chats({ q: {} }, 'msg', 'dr')}</div>`,
-      hact: `<a class="x cm-xp" href="${full}" data-act="cmFull" data-se="${S.dcur || ''}" title="Expand to full page" aria-label="Expand to full page">${ci('max', 15)}</a>` };
-  };
-  P.A.cmDTab = (d) => { S.dtab = d.v; S.dctx = false; S.rec = null; };
-  P.A.cmFull = (d) => { P.S.drawer = null; if (d.se) S.cur = d.se; S.ctx = !!S.dctx; S.cd = S.cd || {}; S.cd.pg = S.cd.dr || null; P.go('#/comms' + (S.dtab === 'calls' ? '?tab=calls' + (d.se ? '&se=' + d.se : '') : d.se ? '?se=' + d.se : '')); return false; };
+  /* 21 Dec user: the Communications module (page, sidebar item, header Messages button and inbox drawer) is removed.
+     This file keeps calling: Before You Call, the call window and call details. Message buttons open the short pop-up in core.js. */
 
   /* ---------- Before You Call (replaces the old "log a call" modal everywhere Call SE is used) ---------- */
   P.modals.call = (m) => {
@@ -671,14 +649,12 @@
     const ld = lastDisc(s.id); const ts = commitsOf(s.id); const tp = talkingPoints(s); const any = D.comms.some((x) => x.se === s.id);
     const body = !any ? `<div class="cm-byc-0">${ci('chat', 26)}<b>No previous conversation with ${esc(first(s))}</b><span>There’s no call or message history yet, so there’s nothing to recap. You can start the call now.</span></div>`
       : `<div class="cm-byc">
-        <section><h4>Previous discussion</h4>${ld ? `<div class="cm-bp"><span class="d">${dayL(ld.c.day)}, ${hm(ld.c.min)} · ${ld.c.call.dir === 'out' ? 'you called' : esc(first(s)) + ' called'} · ${mmss(ld.c.call.dur)}</span><p>${esc(ld.text)}</p><ul class="cm-dots">${ld.c.call.sum.take.slice(0, 3).map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>` : '<p class="muted small">No recorded call yet — only messages. Check the conversation history below.</p>'}</section>
+        <section><h4>Previous discussion</h4>${ld ? `<div class="cm-bp"><span class="d">${dayL(ld.c.day)}, ${hm(ld.c.min)} · ${ld.c.call.dir === 'out' ? 'you called' : esc(first(s)) + ' called'} · ${mmss(ld.c.call.dur)}</span><p>${esc(ld.text)}</p><ul class="cm-dots">${ld.c.call.sum.take.slice(0, 3).map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>` : '<p class="muted small">No recorded call yet — only messages.</p>'}</section>
         <section><h4>Outstanding commitments</h4>${ts.length ? `<ul class="cm-tl">${ts.slice().sort((a, b) => (openT(b) ? 1 : 0) - (openT(a) ? 1 : 0)).slice(0, 4).map((t) => `<li class="${openT(t) ? '' : 'dn'}"><span class="ck">${openT(t) ? '' : ci('check', 11)}</span><div><b>${esc(t.t)}</b><span>${t.who === 'm' ? 'You' : esc(first(s))} · due ${esc(t.due)}${t.prog ? ' · ' + progL(t) : ''} · ${openT(t) ? 'Pending' : 'Completed'}</span></div></li>`).join('')}</ul>` : '<p class="muted small">No commitments recorded.</p>'}</section>
         <section class="ai"><h4>${ci('sparkle', 13)}Suggested talking points</h4>${tp.length ? `<ol class="cm-tp">${tp.map((t) => `<li>${esc(t)}</li>`).join('')}</ol>` : '<p class="muted small">Nothing outstanding — a general check-in is fine.</p>'}<span class="cm-src">From your conversation history and confirmed actions · optional to cover all</span></section></div>`;
     return { title: `Before you call — ${esc(s.name)}`, sub: `${esc(P.storeName(s.store))} · ${esc(seArea(s))} · ${esc(s.phone || '')}`, body,
       foot: `<span class="sp"></span><button class="btn primary" data-act="cmStart" data-se="${s.id}">${ci('phone', 14)}Start Call</button>` };
   };
-  P.A.message = (d) => { P.S.drawer = { n: 'cmInbox', se: d.se }; };
-  P.A.cmOpen = () => { P.S.drawer = { n: 'cmInbox' }; P.S.pop = null; };
 
   /* ---------- AI call summary drawer ---------- */
   P.drawers.cmSum = (o) => {
@@ -797,21 +773,7 @@
     on.forEach((n) => D.cmTasks.push({ id: nid('CMT'), se: x.se, t: n.t, who: n.who, due: n.due, st: 'Pending', src: x.id, at: 'confirmed' })); sm.conf = true; sm.next = on; P.toast(`${on.length} follow-up${on.length === 1 ? '' : 's'} confirmed and tracked`); };
   P.A.cmTask = (d) => { const t = D.cmTasks.find((x) => x.id === d.id); if (!t) return; t.st = openT(t) ? 'Done' : 'Pending'; if (t.st === 'Done' && t.prog) t.prog = [t.prog[1], t.prog[1]]; P.toast(t.st === 'Done' ? 'Marked done' : 'Reopened'); };
 
-  /* ---------- shell hooks: nav icon + header Messages button with unread count ---------- */
-  const fo = P.NAV.find(([g]) => g === 'Field Operations'); if (fo && !fo[1].some((x) => x[0] === 'comms')) fo[1].push(['comms', 'Communications', 'info', () => { seed(); return P.cmUnread(); }]);
   P.after.push(() => {
-    const a = document.querySelector('.side a[href="#/comms"] svg'); if (a && !a.dataset.cm) { a.outerHTML = ci('chat', 18).replace('<svg ', '<svg data-cm="1" '); }
-    const hd = document.querySelector('header.top'); const hb = hd && hd.querySelector('.cm-hbtn');
-    if (hb) { const n = P.cmUnread(); const c = hb.querySelector('.cm-hc'); hb.setAttribute('aria-label', 'Messages' + (n ? ', ' + n + ' unread' : '')); if (n && c) c.textContent = n > 99 ? '99+' : n; else if (n) hb.insertAdjacentHTML('beforeend', `<span class="cm-hc">${n > 99 ? '99+' : n}</span>`); else if (c) c.remove(); }
-    if (hd && !hb) {
-      seed(); const n = P.cmUnread(); const bell = hd.querySelector('.na-hbtn') || [...hd.querySelectorAll('button.icon-btn')].find((b) => b.getAttribute('aria-label') === 'Notifications');
-      const html = `<button class="icon-btn cm-hbtn" data-act="cmOpen" aria-label="Messages${n ? ', ' + n + ' unread' : ''}" title="Messages">${ci('chat', 18)}${n ? `<span class="cm-hc">${n > 99 ? '99+' : n}</span>` : ''}</button>`;
-      if (bell && bell.classList.contains('na-hbtn')) bell.insertAdjacentHTML('beforebegin', html); else if (bell && bell.parentElement) bell.parentElement.insertAdjacentHTML('beforebegin', html); else hd.insertAdjacentHTML('beforeend', html);
-    }
-    // Communications: title and the cluster / city / dark-store filters share one row
-    if (P.R && P.R.name === 'comms') { const h = document.querySelector('#main > .hero2'); const fb = document.querySelector('#main > .fbar-main'); if (h && fb && !h.contains(fb)) { h.classList.add('cm-hrow'); h.appendChild(fb); } }
-    // opening a conversation brings the whole workspace into view (KPIs scroll away), so the composer is never below the fold
-    if (P.R && P.R.name === 'comms' && P.R.q.tab !== 'calls') { const w = document.querySelector('.cm-ws.cm-ws3'); const k = w ? S.cur : null; if (w && k !== S._sv) { S._sv = k; setTimeout(() => { const w2 = document.querySelector('.cm-ws.cm-ws3'); if (w2) w2.scrollIntoView({ block: 'start' }); }, 120); } else if (!w) S._sv = null; }
     // keep threads scrolled to the newest message (or to a linked message)
     document.querySelectorAll('.cm-thr').forEach((t) => { const hl = t.querySelector('[data-hl]'); const ais = t.parentElement && t.parentElement.querySelector('.cm-ais'); const key = t.dataset.se + ':' + t.children.length + (hl ? hl.id : '') + (ais ? (ais.classList.contains('open') ? ':x' : ':c') : '');
       if (t._k !== key) { t._k = key; if (hl) { hl.classList.add('hl'); hl.scrollIntoView({ block: 'center' }); } else t.scrollTop = t.scrollHeight; } });

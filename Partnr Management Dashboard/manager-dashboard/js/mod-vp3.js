@@ -767,7 +767,6 @@
   P.navOwner.vptargetset = 'vptargets';
   { const rowF3 = P.rowF; P.rowF = (name) => { const n = name || (P.R && P.R.name); return n === 'vptargetset' || (n === 'vptargets' && P.R && P.R.name === 'vptargets' && ['setting', 'cohorts', 'history'].includes((P.R.q || {}).tab)) ? [] : rowF3(name); }; }
   vpRoute('vpincentives', 'Incentives & Payouts', incentivesPage, { actions: (R) => (R.q.tab === 'programs' ? `<button type="button" class="btn sm primary" data-act="vpProgEdit" data-id="">${ic('plus', 14)}New program</button>` : '') });
-  vpRoute('vpcomms', 'Communications', comms, { actions: () => `<button type="button" class="btn sm primary" data-act="vpBcNew">${ic('send', 14)}New broadcast</button>` });
   vpRoute('vpreports', 'Reports & MIS', reports);
   const adm = P.routes.admin; if (adm && adm._vp) { const r0 = adm.render; adm.render = (R) => (P.role() === 'vp' ? settings(R) : r0(R)); const t0 = adm.title; adm.title = (R) => (P.role() === 'vp' ? 'Settings' : typeof t0 === 'function' ? t0(R) : t0 || 'Settings'); }
 

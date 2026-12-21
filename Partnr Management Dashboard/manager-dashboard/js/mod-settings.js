@@ -81,12 +81,12 @@
     const rulesS = secH('st-rl', 'Rules &amp; alerts', '', `<div class="st-box st-rlb"><div class="st-rlh"><span>Rule</span><span>Trigger</span><span>Where it shows</span></div>${rl}</div>`);
     // approvals: who decides what · contacts · leave · delegation
     const NH = M.reportsTo, VP = M.vp || { name: 'VP of Sales', role: 'VP of Sales' };
-    const APR = [['Local incentive drive', 'National Head, then VP'], ['Target change for a city or store', 'National Head'], ['Rule or threshold change', 'National Head'], ['Campaign request', 'National Head'], ['Payout dispute', 'National Head'], ['Discount or budget', 'VP']];
+    const APR = [['Local incentive drive', 'VP'], ['Target change for a city or store', 'VP'], ['Rule or threshold change', 'VP'], ['Campaign request', 'VP'], ['Payout dispute', 'VP'], ['Discount or budget', 'VP']];
     const ct = (l, p) => `<div class="st-ct">${P.av(p.name, p.photo, 'sm')}<div class="st-l"><b>${esc(p.name)}</b><span>${esc(l)}</span></div><span class="num st-mu">${esc(p.phone || (p === NH ? '98110 20002' : '98110 20001'))}</span></div>`;
     const dg = PR.deleg; const dgName = dg ? ((D.managers || []).find((x) => x.id === dg.to) || {}).name || dg.to : '';
     const dgP = dg ? (((D.managers || []).find((x) => x.id === dg.to)) || (dg.to === NH.id || dg.to === 'NH-02' ? NH : { name: dgName })) : null;
     const dgV = dgP ? `<span class="st-dgs">${P.av(dgP.name, dgP.photo, 'sm')}<span class="st-l"><b>${esc(dgP.name)}</b><span>${esc(dg.from)} to ${esc(dg.to2)}</span></span></span>` : '<span class="st-mu">No one selected</span>';
-    const appr = secH('st-appr', 'Approvals', '', `<div class="st-two st-two-a"><div class="st-box"><div class="st-rlh st-ah"><span>Your reporting man\u2060agers</span></div><div class="st-cts">${ct('Reporting man\u2060ager · National Head', NH)}${ct('VP of Sales', VP)}</div>
+    const appr = secH('st-appr', 'Approvals', '', `<div class="st-two st-two-a"><div class="st-box"><div class="st-rlh st-ah"><span>Your reporting man\u2060ager</span></div><div class="st-cts">${ct('VP of Sales', VP)}</div>
         <div class="st-rlh st-ah st-dgh"><span>Delegate approvals</span></div><div class="st-ct st-dg2">${dgP ? '' : `<span class="st-dg0">${ic('users', 16)}</span><div class="st-l"><b>No one selected</b><span>Your approvals stay with you while you are away</span></div>`}<div class="st-prv st-inl">${dgP ? dgV : ''}${dg ? `<button type="button" class="btn sm" data-act="modal" data-n="stDelegM">Change</button><button type="button" class="btn sm" data-act="stDelegOff">Stop</button>` : `<button type="button" class="btn sm" data-act="modal" data-n="stDelegM">Set up</button>`}</div></div></div>
       <div class="st-box"><div class="st-rlh st-ah"><span>Decision</span><span>Approved by</span></div>${APR.map(([a, b]) => `<div class="st-ar"><span>${a}</span><b>${b}</b></div>`).join('')}</div></div>`);
     const help = secH('st-help', 'Help', '', `<div class="st-box st-hlp">${[['sparkle', 'What\'s new', 'Changes in the latest release'], ['phone', 'Contact support', 'Call or message the Partnr team']].map(([i, t, d]) => `<button type="button" class="st-hb" data-act="toast" data-msg="${esc(t)} (prototype)"><span class="li2">${ic(i, 15)}</span><span class="st-l"><b>${t}</b><span>${d}</span></span>${ic('right', 15)}</button>`).join('')}</div>`);
@@ -147,13 +147,13 @@
       R('driveby', 'Short visit / drive-by', 'Flags visits that are too short or checked in outside the customer’s location.', [['short_visit', null, null, 'Short visit'], ['geofence_m', 50, 500, 'Outside the geofence by'], ['driveby_pct', 0.05, 0.5, 'Alert you when drive-bys pass']], 'rule.edit', ['Visits & Calls', 'Beat Plans & Field'], 'When the share is crossed'),
     ]],
     ['sales', 'Sales & targets', [
-      R('pace', 'Red / green sales pace', 'Sets when an SE is far behind or on track against target pace.', [['bucket_red_below', 0.4, 0.95, 'Far behind below'], ['bucket_green_from', 0.8, 1.2, 'On track from']], 'rule.global', ['Command Centre', 'My Team', 'Sales Analytics', 'Reports & MIS'], 'When an SE turns red'),
+      R('pace', 'Red / green sales pace', 'Sets when an SE is far behind or on track against target pace.', [['bucket_red_below', 0.4, 0.95, 'Far behind below'], ['bucket_green_from', 0.8, 1.2, 'On track from']], 'rule.global', ['Command Centre', 'My Team', 'Sales Analytics'], 'When an SE turns red'),
       R('zero', 'Zero orders', 'Flags SEs with visits but no orders by the set time.', [['zero_orders_after', '11:00', '18:00', 'No orders by']], 'rule.edit', ['Command Centre alerts', 'Nudges'], 'At the trigger time'),
       R('behind', 'Behind target for weeks', 'Flags an SE who stays below the target line week after week.', [['pip_pct', 0.5, 1, 'Below this share of weekly target'], ['pip_flag_wk', 1, 6, 'For this many weeks in a row']], 'rule.edit', ['My Team', 'Targets'], 'Monday morning'),
       R('gate', 'Incentive gate at risk', 'Flags SEs unlikely to clear their incentive gate before month end.', [['gate_risk_days', 3, 15, 'Days before month end'], ['gate_risk_pct', 0.3, 0.95, 'Gate progress below']], 'rule.edit', ['Incentives & Payouts', 'My Team'], 'At the trigger date'),
     ]],
     ['cust', 'Customers', [
-      R('lapse', 'Customer lapse', 'A customer becomes inactive after this many days without an order.', [['inactive_days', 30, 120, 'Inactive after']], 'rule.global', ['Customers & Opportunities', 'Campaigns', 'Reports & MIS'], 'In the SE’s customer list'),
+      R('lapse', 'Customer lapse', 'A customer becomes inactive after this many days without an order.', [['inactive_days', 30, 120, 'Inactive after']], 'rule.global', ['Customers & Opportunities', 'Campaigns'], 'In the SE’s customer list'),
       R('hvrisk', 'High-value customer at risk', 'Flags a high-value customer whose ordering is slipping.', [['hv_drop_pct', 0.2, 0.8, 'Orders drop by'], ['hv_quiet_days', 7, 60, 'Or no order for']], 'rule.edit', ['Customers & Opportunities', 'Command Centre alerts'], 'As soon as it’s flagged'),
       R('complaint', 'Customer complaints', 'Escalates complaints that stay unresolved.', [['complaint_open_h', 12, 120, 'Complaint still open after']], 'rule.edit', ['Orders & Service', 'Command Centre alerts'], 'When the time passes'),
     ]],
@@ -170,7 +170,7 @@
   const ruleById = (id) => RULES.find((r) => r.id === id);
   const CF = (id) => P.CFG[id];
   const act = (r) => { const p = (P.PERM[r.perm] || ['unc'])[0]; return p === 'direct' ? 'edit' : p === 'nh' || p === 'vp' ? 'req' : 'view'; };
-  const approver = (r) => ((P.PERM[r.perm] || [])[0] === 'vp' ? `${(M.vp || {}).name || 'VP of Sales'} (VP of Sales)` : `${M.reportsTo.name} (National Head)`);
+  const approver = (r) => ((P.PERM[r.perm] || [])[0] === 'vp' ? `${(M.vp || {}).name || 'VP of Sales'} (VP of Sales)` : `${M.reportsTo.name} (VP)`);
   const scope = (r) => (act(r) === 'edit' ? `${(D.clusters.find((x) => x.inScope) || {}).name || 'Your cluster'} · your territory` : 'All clusters · central');
   const valTxt = (r) => r.params.map(([id]) => (CF(id) ? P.cfgFmt(id) : '—')).join(' · ');
   const lastH = (r) => r.params.map(([id]) => CF(id)).filter(Boolean).map((c) => c.history[c.history.length - 1]).sort((a, b) => (b.week > a.week ? 1 : -1))[0] || {};
@@ -308,7 +308,7 @@
     const tbl = P.table({ id: 'st-log', rows: xs.map((x, i) => Object.assign({ id: 'l' + i }, x)), noun: 'entries', pageSize: 15, noCols: true, sort: { k: 'at', d: -1 },
       cols: [{ k: 'at', l: 'Time', v: (r) => r.at, r: (r) => `<span class="num">${esc(when(r.at))}</span>` }, { k: 'type', l: 'Type', v: (r) => TL[r.type] || r.type, r: (r) => `<span class="st-tag">${esc(TL[r.type] || r.type)}</span>` }, { k: 't', l: 'Activity', v: (r) => r.t, r: (r) => `<b>${esc(r.t)}</b>${r.d ? `<div class="small muted">${esc(r.d)}</div>` : ''}` }] });
     /* 24 Nov user: filters at the right end with Export beside them; no entry count */
-    return `<section class="st-sec" id="st-log"><div class="st-sh st-lh"><h3>Activity log</h3><span class="st-lhr">${seg2}<button class="btn sm" data-act="export" data-t="st-log" data-n="${xs.length}">${ic('download', 15)}Export</button></span></div>${tbl}</section>`;
+    return `<section class="st-sec" id="st-log"><div class="st-sh st-lh"><h3>Activity log</h3><span class="st-lhr">${seg2}</span></div>${tbl}</section>`;
   }
   P.A.stLt = (d) => { S.lt = d.v; };
 
@@ -324,7 +324,7 @@
   P.A.stSignOutMe = () => { P.toast('Signed out (prototype)', { icon: 'check' }); };
   P.A.stSignOut = () => { save('Signed out of other devices'); };
   P.A.stReqSend = () => { const v = P.vals ? P.vals('.modal') : {}; if (String(v.why || '').trim().length < 5) { P.toast('Say what should change', { err: 1 }); return false; } reqs().push({ rule: v.rule, status: 'Pending', why: v.why, at: Date.now() }); P.S.modal = null; P.toast('Request sent to ' + M.reportsTo.name, { icon: 'check' }); };
-  P.modals.stDelegM = () => { const peers = (D.managers || []).filter((x) => x.id !== M.id); const opts = peers.length ? peers.map((x) => [x.id, x.name]) : [['NH-02', M.reportsTo.name + ' (National Head)']]; const dg = PR.deleg || {};
+  P.modals.stDelegM = () => { const peers = (D.managers || []).filter((x) => x.id !== M.id); const opts = peers.length ? peers.map((x) => [x.id, x.name]) : [['NH-02', M.reportsTo.name + ' (VP)']]; const dg = PR.deleg || {};
     return { title: 'Delegate approvals', sub: 'Approvals that need you go to this person between these dates. You still see them.',
       body: `<div class="form"><div class="fld"><label for="st-dt">Send my approvals to</label><select class="inp" id="st-dt" name="to">${opts.map(([v, l]) => `<option value="${v}" ${dg.to === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></div><div class="two"><div class="fld"><label for="st-df">From</label><input class="inp" id="st-df" name="from" type="date" value="${esc(dg.from || '')}"></div><div class="fld"><label for="st-du">Until</label><input class="inp" id="st-du" name="to2" type="date" value="${esc(dg.to2 || '')}"></div></div></div>`,
       foot: `<span class="sp"></span><button class="btn" data-act="close" data-w="modal">Cancel</button><button class="btn primary" data-act="stDelegSave">Save</button>` }; };

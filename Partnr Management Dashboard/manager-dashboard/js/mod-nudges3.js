@@ -42,7 +42,7 @@
     x5: { t: 'Absent 3+ days without leave', grp: 'Attendance & activity', pri: 'C', own: 'Escalation', why: 'No check-in for 3 working days and no leave in Darwinbox.', fix: 'check-in recorded or leave applied' },
     x6: { t: 'Consistently behind target', grp: 'Targets & incentives', pri: 'H', own: 'SYS', /* 24 Nov user: a coaching issue (My Team), not a same-day hand-off */ why: 'Under 80% of target in 3 of the last 4 weeks (the client’s PIP base).', fix: 'a week back above 80%' },
     x7: { t: 'Customers lapsing', grp: 'Plan & customer', pri: 'H', own: 'SYS', /* 24 Nov user: the SE works the list; the CM sees it in Customers */ why: 'Regular customers with no order in 60+ days and no visit in 2 weeks.', fix: 'visits or orders from these customers' },
-    x4: { t: 'Far behind month target', grp: 'Targets & incentives', pri: 'H', own: 'Escalation', why: 'Under a quarter of the expected month pace after the 15th. Also sent to the National Distribution Head.', fix: 'month pace back above 80%' },
+    x4: { t: 'Far behind month target', grp: 'Targets & incentives', pri: 'H', own: 'Escalation', why: 'Under a quarter of the expected month pace after the 15th. Also sent to the VP.', fix: 'month pace back above 80%' },
   };
   const ORDER = ['x5', 'n4', 'n1', 'n23', 'n11', 'x6', 'n18', 'n17', 'x2', 'x7', 'n13', 'x1', 'x4'];
 
@@ -85,11 +85,11 @@
       if ((s.gate === 'atrisk' && (s.gatePct || 1) < 0.6) || sample().gate.has(s.id)) { const gp = Math.min(s.gatePct || 0.5, 0.55); add('n13', `Gate at ${P.pct(gp)} · ${Math.max(1, Math.round((1 - gp) * 6))} new customers short`, { sysAt: 600 }); }
       if (((s.quality || {}).shortVisits || 0) >= 6) add('x1', `${s.quality.shortVisits} short visits today · average ${s.quality.avgVisitMin} min`, { sysAt: NOW - 60 });
       // 19 Nov: added from the audit gap list
-      if (ABS.has(s.id)) add('x5', `No check-in since ${['Mon', 'Sat', 'Fri'][hsh(s.id) % 3]} · no leave applied`, { sysAt: 630, esc: 'National Distribution Head' });
+      if (ABS.has(s.id)) add('x5', `No check-in since ${['Mon', 'Sat', 'Fri'][hsh(s.id) % 3]} · no leave applied`, { sysAt: 630, esc: 'VP' });
       const cp = (D.complaints || []).filter((k) => k.se === s.id && k.status !== 'Resolved' && (k.ageH || 0) >= 48); if (cp.length) add('n18', `${cp[0].type} · open ${Math.round(cp[0].ageH / 24)} days${cp.length > 1 ? ` · +${cp.length - 1} more` : ''}`, { sysAt: NOW - 120 });
       const lw = (s.p || {}).lweek || {}, tw = (s.p || {}).week || {}; if (lw.tgt && tw.tgt && lw.gmv < 0.8 * lw.tgt && tw.gmv < 0.8 * tw.tgt && (s.pace || 1) < 0.8) add('x6', `Last week ${P.pct(lw.gmv / lw.tgt)} · this week ${P.pct(tw.gmv / tw.tgt)} of target`, { sysAt: 540 });
       const lp = lapsing(s); if (lp.length >= 8) add('x7', `${lp.length} regulars lapsing · usual order ${P.inr(Math.round(P.sum(lp, 'aov') / Math.max(1, lp.length)))}`, { sysAt: 540 });
-      if (D.elapsedDays >= 15 && (s.pace || 1) < 0.25) add('x4', `Month at ${P.pct(s.pace)} of expected pace`, { sysAt: 540, esc: 'National Distribution Head' });
+      if (D.elapsedDays >= 15 && (s.pace || 1) < 0.25) add('x4', `Month at ${P.pct(s.pace)} of expected pace`, { sysAt: 540, esc: 'VP' });
     });
     // one card per SE: the highest-priority reason leads, the rest show as "also"
     const by = {}; out.filter((x) => ruleOn(x.code) && ruleOf(x.code).ho !== 'se' /* 24 Nov user: only what is handed to the CM */).sort((a, b) => ORDER.indexOf(a.code) - ORDER.indexOf(b.code)).forEach((x) => { (by[x.se] = by[x.se] || []).push(x); });
@@ -177,13 +177,13 @@
   function vpStrip() {
     const vs = VP.filter((v) => !S.vpRead[v.id] && v.at <= NOW); if (!vs.length) return '';
     const team = P.ses().filter((x) => !off(x)).length;
-    /* 19 Nov user: messages come from the VP of Sales or the National Distribution Head — photo, name and role first, then topic and message. No seen bar, no "Reply needed". */
+    /* 19 Nov user: messages come from the VP of Sales or the VP — photo, name and role first, then topic and message. No seen bar, no "Reply needed". */
     const card = (v) => { const toTeam = /SEs/.test(v.to); const M = D.manager || {};
-      const who = v.from === 'ndh' ? [(M.reportsTo || {}).name || 'National Head', 'National Distribution Head'] : [(M.vp || {}).name || 'VP', 'VP of Sales'];
+      const who = v.from === 'ndh' ? [(M.reportsTo || {}).name || 'VP', 'VP'] : [(M.vp || {}).name || 'VP', 'VP of Sales'];
       return `<article class="cc5 ng-vc ng-vc2"><div class="ng-vpw">${P.av(who[0], null, 'md')}<span><b>${esc(who[0])}</b><small>${esc(who[1])} · ${hm(v.at)}</small></span><span class="sp"></span>${priTag(v.kind)}</div>
         <h3 class="ng-vtt">${esc(v.topic || 'Message')}</h3>
         <p class="ng-vtx">${esc(v.t)}</p>
-        <div class="ng-vft"><a class="btn sm" href="#/comms?se=${v.from === 'ndh' ? 'NDH' : 'VP'}">Reply</a><span class="sp"></span>${toTeam ? `<button type="button" class="btn sm" data-act="ng3VpRemind">Remind SEs</button>` : ''}<button type="button" class="btn primary sm" data-act="ng3Vp" data-id="${v.id}">${v.kind === 'M' ? 'Confirm seen' : v.kind === 'P' ? 'Mark read' : 'Acknowledge'}</button></div></article>`; };
+        <div class="ng-vft"><span class="sp"></span>${toTeam ? `<button type="button" class="btn sm" data-act="ng3VpRemind">Remind SEs</button>` : ''}<button type="button" class="btn primary sm" data-act="ng3Vp" data-id="${v.id}">${v.kind === 'M' ? 'Confirm seen' : v.kind === 'P' ? 'Mark read' : 'Acknowledge'}</button></div></article>`; };
     /* 19 Nov user: card layout; more than 2 → carousel, 2 cards at a time */
     if (vs.length <= 2) return `<section class="ng-vp"><div class="ng-lh"><h2>From Leadership</h2><span class="ng-n">${vs.length}</span></div><div class="ng-vg">${vs.map(card).join('')}</div></section>`;
     const i = Math.min(Math.max(0, S.vpi || 0), vs.length - 2);
@@ -216,7 +216,7 @@
     x6: (x) => `${P.pct(x.s.p.week.gmv / Math.max(1, x.s.p.week.tgt))} this week`,
     x7: (x) => `${lapsing(x.s).length} lapsing`,
   };
-  const LINE = { n4: 'System nudged at 2 h idle · no activity since', n1: 'Check-ins closed at 10:30 · reminder sent', n23: 'The SE app flagged 3 ignored reminders', n11: 'Nudged at 1 PM · still under half of expected', n17: 'Each cancellation nudged the SE to call the customer', x2: 'Returns above 10% of orders this week', n13: 'Weekly gate under 60% · missing it forfeits the week', x1: 'Shorter than the minimum for the customer type', x4: 'Also sent to the National Distribution Head', x5: 'Also sent to the National Distribution Head', n18: 'Open over 48 hours', x6: 'Under 80% in 3 of the last 4 weeks', x7: 'No order in 60+ days, no visit in 2 weeks' };
+  const LINE = { n4: 'System nudged at 2 h idle · no activity since', n1: 'Check-ins closed at 10:30 · reminder sent', n23: 'The SE app flagged 3 ignored reminders', n11: 'Nudged at 1 PM · still under half of expected', n17: 'Each cancellation nudged the SE to call the customer', x2: 'Returns above 10% of orders this week', n13: 'Weekly gate under 60% · missing it forfeits the week', x1: 'Shorter than the minimum for the customer type', x4: 'Also sent to the VP', x5: 'Also sent to the VP', n18: 'Open over 48 hours', x6: 'Under 80% in 3 of the last 4 weeks', x7: 'No order in 60+ days, no visit in 2 weeks' };
   function needs(H) {
     const open = H.filter((x) => !handled(x)); const done = H.filter(handled);
     if (!open.length) return `<section class="ng-need"><div class="ng-lh"><h2>Needs your nudge</h2></div><div class="cc5 ng-empty">${P.empty('Nothing needs you', 'The system is handling today’s nudges. New hand-overs appear here.', 'check')}</div></section>`;
@@ -416,7 +416,7 @@
         <td class="ng-tc">${esc(R.trig)}${R.val == null ? '' : ` <b>${esc(R.val)}</b>${R.unit ? ` ${esc(R.unit)}` : ''}`}${chg && !R.central ? '<em>Changed by you</em>' : ''}</td>
         <td class="ng-msgc"><span title="${esc(msgOf(id))}">${esc(msgOf(id))}</span></td>
         <td>${priTag(R.pri)}</td>
-        <td class="ng-ho2">${R.ho === 'nh' ? 'You and the National Head' : HOL[R.ho]}</td>
+        <td class="ng-ho2">${R.ho === 'nh' ? 'You and the VP' : HOL[R.ho]}</td>
         <td>${R.central ? `<span class="ng-cen" title="Set by Partnr for every cluster">${ic('lock', 12)}Central</span>` : '<span class="ng-you">You</span>'}</td>
         <td><span class="ng-ost ${on ? 'on' : ''}">${on ? 'On' : 'Off'}</span></td>
         <td>${R.esc ? '<span class="ng-esc2">Only to you, not the SE</span>' : `<span class="ng-md">${ruleMode(id) === 'approve' ? 'After your approval' : 'Automatically'}</span>`}</td>
@@ -433,20 +433,22 @@
   // edit one parameter (two fields per row)
   P.modals.ng3Edit = (m) => { const id = m.c; const R = ruleOf(id); const on = ruleOn(id); const s0 = sampleSE();
     const msgBox = (ro) => `<div class="fld"><label class="lb" for="ne-msg">Message <span class="muted">· preview for ${esc(first(s0))}, AI fills each SE's own figures</span></label>${ro ? `<div class="ng-msgp">${esc(msgOf(id))}</div>` : `<textarea class="inp" id="ne-msg" name="msg" rows="3">${esc(msgOf(id))}</textarea>`}<p class="ng-pvh">${(S.rules[id] || {}).msg ? 'Edited · waiting for Partnr to approve the message' : 'Approved message'}</p></div>`;
-    if (R.central) return { title: esc(R.name), sub: 'Set centrally by Partnr for every cluster',
-      body: `<div class="ng-form"><div class="ng-cvl"><div><span>When it fires</span><b>${esc(R.trig)}${R.val == null ? '' : ` ${esc(R.val)}${R.unit ? ' ' + esc(R.unit) : ''}`}</b></div><div><span>If not fixed</span><b>${esc(R.ho === 'nh' ? 'You and the National Head' : HOL[R.ho])}</b></div><div><span>Priority</span><b>${esc(({ C: 'Critical', H: 'High', N: 'Normal', P: 'Positive' })[R.pri] || '')}</b></div></div>${msgBox(true)}</div>`,
+    if (0) return { title: esc(R.name), sub: 'Set centrally by Partnr for every cluster',
+      body: `<div class="ng-form"><div class="ng-cvl"><div><span>When it fires</span><b>${esc(R.trig)}${R.val == null ? '' : ` ${esc(R.val)}${R.unit ? ' ' + esc(R.unit) : ''}`}</b></div><div><span>If not fixed</span><b>${esc(R.ho === 'nh' ? 'You and the VP' : HOL[R.ho])}</b></div><div><span>Priority</span><b>${esc(({ C: 'Critical', H: 'High', N: 'Normal', P: 'Positive' })[R.pri] || '')}</b></div></div>${msgBox(true)}</div>`,
       foot: `<span class="sp"></span><button class="btn" data-act="close" data-w="modal">Close</button>` };
     const sel = (nm, idf, opts, cur, dis) => `<select class="inp" id="${idf}" name="${nm}" ${dis ? 'disabled' : ''}>${opts.map(([v, l]) => `<option value="${v}" ${String(cur) === String(v) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
     const F = (idf, l, inner) => `<div class="fld"><label class="lb" for="${idf}">${l}</label>${inner}</div>`;
-    return { title: 'Edit ' + esc(R.name), sub: esc(R.trig) + (R.val != null ? ` ${esc(R.val)}${R.unit ? ' ' + esc(R.unit) : ''}` : ''),
+    /* 21 Dec user: a rule set centrally shows every setting, switched off; the CM can edit its message only */
+    const cen = !!R.central; const lk = cen ? 'disabled' : '';
+    return { title: 'Edit ' + esc(R.name), sub: cen ? 'Set centrally by Partnr. You can edit the message only.' : esc(R.trig) + (R.val != null ? ` ${esc(R.val)}${R.unit ? ' ' + esc(R.unit) : ''}` : ''),
       body: `<div class="ng-form">
-        <div class="ng-add2">${R.val != null ? F('ne-v', 'Threshold' + (R.unit ? ` (${esc(R.unit)})` : ''), `<input class="inp" id="ne-v" name="val" value="${esc(R.val)}" ${/:/.test(String(R.val)) ? 'inputmode="numeric" pattern="[0-2][0-9]:[0-5][0-9]"' : 'type="number" min="0"'}>`) : F('ne-v', 'Threshold', '<input class="inp" id="ne-v" value="None, it fires on the event" disabled>')}
-          ${F('ne-o', 'Status', sel('on', 'ne-o', [['1', 'On'], ['0', 'Off']], on ? '1' : '0', R.esc))}</div>
-        <div class="ng-add2">${F('ne-m', 'How it’s sent', R.esc ? '<input class="inp" id="ne-m" value="Only to you (escalation)" disabled>' : sel('mode', 'ne-m', [['auto', 'Automatically'], ['approve', 'After my approval']], ruleMode(id)))}
-          ${F('ne-h', 'If not fixed', R.esc ? '<input class="inp" id="ne-h" value="You and the National Head" disabled>' : sel('ho', 'ne-h', [['cm', 'Hand to me'], ['se', 'Leave with the SE']], R.ho))}</div>
-        <div class="ng-add2">${F('ne-p', 'Priority', sel('pri', 'ne-p', [['C', 'Critical'], ['H', 'High'], ['N', 'Normal'], ['P', 'Positive']], R.pri))}<div></div></div>${msgBox(false)}</div>`,
+        <div class="ng-add2">${R.val != null ? F('ne-v', 'Threshold' + (R.unit ? ` (${esc(R.unit)})` : ''), `<input class="inp" id="ne-v" name="val" value="${esc(R.val)}" ${lk} ${/:/.test(String(R.val)) ? 'inputmode="numeric" pattern="[0-2][0-9]:[0-5][0-9]"' : 'type="number" min="0"'}>`) : F('ne-v', 'Threshold', '<input class="inp" id="ne-v" value="None, it fires on the event" disabled>')}
+          ${F('ne-o', 'Status', sel('on', 'ne-o', [['1', 'On'], ['0', 'Off']], on ? '1' : '0', R.esc || cen))}</div>
+        <div class="ng-add2">${F('ne-m', 'How it’s sent', R.esc ? '<input class="inp" id="ne-m" value="Only to you (escalation)" disabled>' : sel('mode', 'ne-m', [['auto', 'Automatically'], ['approve', 'After my approval']], ruleMode(id), cen))}
+          ${F('ne-h', 'If not fixed', R.esc ? '<input class="inp" id="ne-h" value="You and the VP" disabled>' : sel('ho', 'ne-h', [['cm', 'Hand to me'], ['se', 'Leave with the SE']], R.ho, cen))}</div>
+        <div class="ng-add2">${F('ne-p', 'Priority', sel('pri', 'ne-p', [['C', 'Critical'], ['H', 'High'], ['N', 'Normal'], ['P', 'Positive']], R.pri, cen))}<div></div></div>${msgBox(false)}</div>`,
       foot: `<span class="sp"></span><button class="btn" data-act="close" data-w="modal">Cancel</button><button class="btn primary" data-act="ng3EditGo" data-c="${id}">Save changes</button>` }; };
-  P.A.ng3EditGo = (d) => { const v = P.vals('.modal'); const r = (S.rules[d.c] = S.rules[d.c] || {}); const R = ruleOf(d.c);
+  P.A.ng3EditGo = (d) => { const v = P.vals('.modal'); const r = (S.rules[d.c] = S.rules[d.c] || {}); const R = ruleOf(d.c); if (R.central) ['val', 'on', 'mode', 'ho', 'pri'].forEach((k) => delete v[k]);
     if (v.val != null && v.val !== '' && R.val != null && !R.central) r.val = v.val; if (v.on != null) r.on = v.on === '1'; if (v.msg != null && v.msg.trim() && v.msg.trim() !== msgOf(d.c)) r.msg = v.msg.trim().replace(new RegExp('^' + first(sampleSE()) + '\\b'), '{name}'); if (v.mode) r.mode = v.mode; if (v.ho) r.ho = v.ho; if (v.pri) r.pri = v.pri;
     P.S.modal = null; P.toast('Saved · applies from the next check'); };
   P.C.ng3RMs = (v, el) => { (S.rules[el.dataset.c] = S.rules[el.dataset.c] || {}).mode = v; P.toast(v === 'approve' ? 'From now on these nudges wait for your approval' : 'The system will send these by itself'); };

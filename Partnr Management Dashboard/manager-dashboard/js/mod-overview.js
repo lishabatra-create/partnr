@@ -22,7 +22,7 @@
   (P.legacy = P.legacy || []).push((R) => (R.name === 'command' || R.name === 'home' ? Object.assign({}, R, { name: 'overview', arg: null, hash: R.hash.replace(/^#\/(command|home)/, '#/overview') }) : null));
   if (P.PAGE_F) P.PAGE_F.overview = []; // 24 Nov user: Overview is territory totals, so only City and Dark store filter it
   const stg = () => (P.ccx && P.ccx.stage ? P.ccx.stage() : D.nowMin < 660 ? 'morning' : D.nowMin >= 1020 ? 'evening' : 'midday');
-  P.route('overview', { title: 'Overview', heading: 'Here’s what you need to know<span class="ov-brf"><button type="button" class="linkbtn" data-act="modal" data-n="brMorning">Morning briefing</button><button type="button" class="linkbtn" data-act="modal" data-n="brEvening">Evening briefing</button></span>', /* 10 Dec user: the briefings open from the Overview; the top bar holds Quick actions */ /* 1 Dec user: the 24 Nov comparison line was my own call; the greeting line is back (the comparison is in each card's hover) */ kicker: () => ({ morning: 'Good morning, ', midday: 'Good afternoon, ', evening: 'Good evening, ' }[stg()] || 'Good afternoon, ') + D.manager.name, hdr2: true, periodSeg: true, filters: ['cluster', 'city', 'store'], render });
+  P.route('overview', { title: 'Overview', heading: 'Here’s what you need to know', /* 21 Dec user: the two briefing buttons moved to one sun icon in the top bar (mod-brief.js) */ /* 1 Dec user: the 24 Nov comparison line was my own call; the greeting line is back (the comparison is in each card's hover) */ kicker: () => ({ morning: 'Good morning, ', midday: 'Good afternoon, ', evening: 'Good evening, ' }[stg()] || 'Good afternoon, ') + D.manager.name, hdr2: true, periodSeg: true, filters: ['cluster', 'city', 'store'], render });
 
   /* ---------- shared bits (all from the existing design system) ---------- */
   const ticks = (v, exp, title) => (P.ccx && P.ccx.tickStrip ? P.ccx.tickStrip({ v, exp, title, n: 36 }) : '');
@@ -161,20 +161,21 @@
   /* 10 Dec user: no "on track or recoverable" headline; one bar per city (dark store / SE under a filter) of how many SEs are
      on pace, slightly behind and behind on GMV pace (client bands: under 60% · 60 to 90% · 90% or more), most behind first */
   const BAND3 = [['on', 'On pace', 'linear-gradient(90deg,#a3dcc0,#5cb88e)'], ['slight', 'Slightly behind', 'linear-gradient(90deg,#f9cfa6,#efa266)'], ['behind', 'Behind', 'linear-gradient(90deg,#f3bcb6,#e3827a)']]; /* 11 Dec user: design-system gradient fills */
+  P.A.ovThl = (d) => { P.S.ov.thl = d.v === 'store' ? 'store' : 'city'; };
   function territory(ses, R) {
     const exp = Math.max(0.05, R.exp || 1); const tg = (xs) => P.sum(xs, (s) => s.target.gmv) / buf() * R.days / D.monthDays;
     const paceOf = (xs) => P.tot(xs, 'gmv', R.cur) / Math.max(1, tg(xs)) / exp; const bOf = (s) => { const p = paceOf([s]); return p < 0.6 ? 'behind' : p < 0.9 ? 'slight' : 'on'; };
-    const S = ses.filter((s) => s.band !== 'new'); const nN = ses.length - S.length; const L = lvl();
+    const S = ses.filter((s) => s.band !== 'new'); const nN = ses.length - S.length; const L0 = lvl(); const L = L0 === 'city' && P.S.ov.thl === 'store' ? 'store' : L0; /* 21 Dec user: a CM owns cities and the dark stores under them, so the card shows either */ const cOf = (s) => LVL.city[1](s.city);
     const by = {}; S.forEach((s) => { const k = keyOf(s, L, true); (by[k] = by[k] || []).push(s); });
-    const rows = Object.entries(by).map(([id, xs]) => { const c = { on: 0, slight: 0, behind: 0 }; xs.forEach((s) => { c[bOf(s)]++; }); return { id, name: LVL[L][1](id), n: xs.length, c, sc: (c.behind * 2 + c.slight) / xs.length }; }).sort((a, b) => b.sc - a.sc);
+    const rows = Object.entries(by).map(([id, xs]) => { const c = { on: 0, slight: 0, behind: 0 }; xs.forEach((s) => { c[bOf(s)]++; }); return { id, name: LVL[L][1](id), ct: L === 'store' ? cOf(xs[0]) : '', n: xs.length, c, sc: (c.behind * 2 + c.slight) / xs.length }; }).sort((a, b) => b.sc - a.sc);
     const tot = { on: 0, slight: 0, behind: 0 }; S.forEach((s) => { tot[bOf(s)]++; });
     const low = S.slice().sort((a, b) => paceOf([a]) - paceOf([b])).slice(0, 3);
-    const ai = `${B(P.num(tot.behind))} SEs are behind ${esc(R.lab)}. Furthest behind: ${low.map((s) => `${esc(s.name)} (${P.pct(paceOf([s]))})`).join(', ')}.`;
-    const hd = head('Team health', '', `${askAi(ai, withGeo('#/team?nv=1'))}${va(withGeo('#/team?nv=1'), 'Open My Team')}`);
+    const ai = `${B(P.num(tot.behind))} ${tot.behind === 1 ? 'SE is' : 'SEs are'} behind ${esc(R.lab)}. Furthest behind: ${low.map((s) => `${esc(s.name)} (${esc(cOf(s))}, ${P.pct(paceOf([s]))})`).join(', ')}.`;
+    const hd = head('Team health', '', `${L0 === 'city' ? `<span class="pseg ov-seg" role="tablist" aria-label="Show by">${[['city', 'Cities'], ['store', 'Dark stores']].map(([v, l]) => `<button type="button" role="tab" aria-selected="${L === v}" class="${L === v ? 'on' : ''}" data-act="ovThl" data-v="${v}">${l}</button>`).join('')}</span>` : ''}${askAi(ai, withGeo('#/team?nv=1'))}${va(withGeo('#/team?nv=1'), 'Open My Team')}`);
     const href = (x) => (L === 'se' ? `#/se/${x.id}?nv=1` : withGeo('#/team?nv=1&' + (L === 'store' ? 'store' : 'city') + '=' + x.id));
     const bar = (c, n) => `<span class="ov-hb">${BAND3.map(([k, l, col]) => (c[k] ? `<i style="flex:${c[k] / n};background:${col}" title="${esc(l)}: ${c[k]} SE${c[k] === 1 ? '' : 's'}">${c[k]}</i>` : '')).join('')}</span>`;
     return card(6, 'ov-th3', `${hd}
-      <div class="ov-hrs">${rows.map((x) => `<a class="ov-hr" href="${href(x)}"><span class="nm"><b>${esc(x.name)}</b><small>${P.num(x.n)} SE${x.n === 1 ? '' : 's'}</small></span>${bar(x.c, x.n)}</a>`).join('') || `<div class="c5-empty">No SEs with a target here.</div>`}</div>
+      <div class="ov-hrs${L === 'store' ? ' sc' : ''}" tabindex="0" aria-label="Team health list">${rows.map((x) => `<a class="ov-hr" href="${href(x)}"><span class="nm"><b>${esc(x.name)}</b><small>${x.ct ? esc(x.ct) + ' · ' : ''}${P.num(x.n)} SE${x.n === 1 ? '' : 's'}</small></span>${bar(x.c, x.n)}</a>`).join('') || `<div class="c5-empty">No SEs with a target here.</div>`}</div>
       <div class="ov-hlg">${BAND3.map(([k, l, col]) => `<span><i style="background:${col}"></i>${esc(l)} <b class="num">${P.num(tot[k])}</b></span>`).join('')}${nN ? `<em class="muted">${P.num(nN)} new SE${nN === 1 ? '' : 's'} not scored yet</em>` : ''}</div>`);
   }
   P.css(`
@@ -256,12 +257,10 @@
       <span class="v"><b class="num">${P.num(Math.round(x.a))}</b><small>/ ${P.num(Math.round(x.b))}</small><em class="${k}">${x.r == null ? '' : P.pct(x.r)}</em></span></a>`; };
     const seg = `<span class="pseg ov-seg" role="tablist" aria-label="Measure">${FAM.map(([v, l]) => `<button type="button" role="tab" aria-selected="${mi === FAM.findIndex((x) => x[0] === v)}" class="${FAM[mi][0] === v ? 'on' : ''}" data-act="ovFa" data-v="${v}">${l}</button>`).join('')}</span>`;
     const tr = tB ? tA / tB : null; const tk = stK(tr);
-    const lowC = Object.entries(by).map(([id, xs]) => ({ name: LVL[L][1](id), c: fieldData(xs, R).conv })).filter((x) => x.c < T.conv - 0.05).sort((x, y) => x.c - y.c)[0];
-    return card(0, 'ov-ex ov-fa5', `${head('Field activity', '', `${seg}${va(withGeo('#/beat?tab=execution'), 'Open Beat Plans & Field')}`)}
-      <p class="ov-fas">Team: <b class="num">${P.num(Math.round(tA))}</b> ${ML.toLowerCase()} of <b class="num">${P.num(Math.round(tB))}</b> ${TL}${tr == null ? '' : `, <span class="${tk}">${P.pct(tr)}</span>`}. Worst ${({ city: 'city', store: 'dark store', se: 'SE' })[L] || 'place'} first.</p>
+    return card(0, 'ov-ex ov-fa5', `${head('Field activity', '', seg /* 21 Dec user: no View All */)}
+      <p class="ov-fas"><b class="num">${P.num(Math.round(tA))}</b><span>/ ${P.num(Math.round(tB))} ${ML.toLowerCase()} ${TL}</span>${tr == null ? '' : `<em class="${tk}">${P.pct(tr)}</em>`}</p>
       <div class="ov-bll">${rows.map(row).join('') || '<div class="c5-empty">No field activity in this period.</div>'}</div>
-      <div class="ov-blk"><span><i class="bar"></i>Done</span><span><i class="tick"></i>${TL === 'planned' ? 'Planned' : TL === 'last period' ? 'Last period' : 'Target by now'}</span></div>
-      <div class="ov-cvl" title="Visits that led to an order ÷ visits done"><span>Conversion</span><b class="num">${P.pct(T.conv)}</b><small>of visits became orders${lowC ? ` · lowest: <strong>${esc(lowC.name)}</strong> ${P.pct(lowC.c)}` : ''}</small></div>`);
+      <div class="ov-blk"><span><i class="bar"></i>Done</span><span><i class="tick"></i>${TL === 'planned' ? 'Planned' : TL === 'last period' ? 'Last period' : 'Target by now'}</span></div>`); /* 21 Dec user: conversion line removed */
   }
   P.css(`
   .ov .ov-fa5{display:flex;flex-direction:column;gap:16px}.ov .ov-fa5 > *{margin:0!important}.ov .ov-fa5 .c5-r{display:flex;align-items:center;gap:12px}
@@ -293,7 +292,7 @@
   /* ---------- 3b · Needs your attention ---------- */
   const LANE_IC = { approve: 'check', verify: 'eye', people: 'users' };
   /* 3 Dec user: the Action Centre badge (side nav and bell) is the same total as Overview › Needs your attention */
-  P.naCount = () => { try { return naData(P.ses()).total; } catch (e) { return 0; } };
+  P.naCount = () => { try { return P.acCount ? P.acCount() : naData(P.ses()).total; } catch (e) { return 0; } };
   function attention(ses) {
     const N = naData(ses); const PRI = (P.NA && P.NA.PRI) || { critical: ['Critical'], high: ['High'], medium: ['Medium'], low: ['Low'] };
     const actL = (r) => (LANES.find((x) => x[0] === r.tab) || LANES[0])[3]; const sumOf = (k) => P.sum(N.rows.filter((r) => k === 'all' || r.tab === k), (r) => r.n);
@@ -334,10 +333,38 @@
     const dl = (k, good) => { const d = k === 'react' ? Math.round(rD) : Math.round(N[k] - T[k]); if (!d) return '<em class="ov-cd">no change</em>'; const ok = d * good > 0; return `<em class="ov-cd ${ok ? 'pos' : 'neg'}">${d > 0 ? '+' : '−'}${P.num(Math.abs(d))}</em>`; };
     const bar = `<span class="ov-hb ov-cbb4">${CB4.map(([k, l, col]) => (N[k] ? `<i style="flex:${N[k] / tot};background:${col}" title="${esc(l)}: ${P.num(N[k])}"></i>` : '')).join('')}</span>`;
     const keys = `<div class="ov-cbk">${CB4.map(([k, l, col, opp, good]) => `<a href="${mlink(opp)}"><span class="kl"><i style="background:${col}"></i>${esc(l)}</span><span class="kv"><b class="num">${P.num(N[k])}</b><small>${P.pct(N[k] / tot)}</small></span>${dl(k, good)}</a>`).join('')}</div>`;
-    const LN = { city: 'cities', store: 'dark stores', se: 'SEs' }[L] || 'places';
-    const tbl = rows.length ? `<table class="c5-t ov-tt ov-cbt"><thead><tr><th>Most slipping ${LN}</th><th>Stopped ordering</th><th>No first order yet</th><th>Active</th></tr></thead><tbody>${rows.slice(0, 4).map((x) => `<tr class="c5-tr" data-act="go" data-href="${withGeo('#/mechanics?tab=all&opp=reorder&' + (L === 'city' ? 'city' : L === 'store' ? 'store' : 'se') + '=' + x.id)}"><td><b>${esc(x.name)}</b></td><td><b class="num${x.lost ? ' neg' : ''}">${P.num(x.lost)}</b></td><td><b class="num">${P.num(x.nev)}</b></td><td><span class="ov-fvt"><b class="num">${P.num(x.act)}</b><small>/ ${P.num(x.n)}</small></span></td></tr>`).join('')}</tbody></table>` : '';
-    return card(6, 'ov-cb4', `${hd}${bar}${keys}<div class="ov-tbox">${tbl}</div>`);
+    /* 21 Dec user: "it is not likely all 3 will be from the same city". Three separate problems, each with its own ranking.
+       Ranked by the share of that place's customers (not the count), so the biggest city doesn't top every list.
+       Ordering less = still ordering, but at most half the value of the 21 days before, over the last 21 days (my call) */
+    const V = {}; D.orders.forEach((o) => { if (o.status === 'Cancelled' || o.daysAgo > 41) return; const v = (V[o.mech] = V[o.mech] || [0, 0]); v[o.daysAgo <= 20 ? 0 : 1] += o.amount; });
+    const less = (m) => { const v = V[m.id]; return !!v && v[0] > 0 && v[1] > 0 && v[0] <= v[1] / 2; };
+    const PB = [['Stopped ordering', 'Ordered in the 30 days before, nothing in the last 30 days', (m) => thenS(m) === 'active' && nowS(m) === 'inactive', 'reorder'], ['Ordering less', 'Still ordering, but spent half or less of what they spent in the 21 days before', less, 'reorder'], ['No first order', 'Registered but never ordered', (m) => nowS(m) === 'never', 'firstorder']];
+    const fk = L === 'city' ? 'city' : L === 'store' ? 'store' : 'se';
+    // one scale for all nine bars, so a longer bar is always a bigger share
+    const mxR = Math.max(0.01, ...PB.flatMap(([, , f]) => Object.values(by).map((xs) => xs.filter(f).length / Math.max(1, xs.length))));
+    const col = ([t, tip, f, opp]) => { const rk = Object.entries(by).map(([id, xs]) => { const n = xs.filter(f).length; return { id, name: LVL[L][1](id), n, of: xs.length, r: n / Math.max(1, xs.length) }; }).filter((x) => x.n).sort((a, b) => b.r - a.r).slice(0, 3); /* 21 Dec user: top 3, with bars */
+      return `<div class="ov-sl"><div class="ov-slh" title="${esc(tip)}">${t}</div>${rk.map((x) => `<a href="${withGeo(`#/mechanics?tab=all&opp=${opp}&${fk}=${x.id}`)}" title="${esc(x.name)}: ${P.num(x.n)} of ${P.num(x.of)} customers"><span class="nm">${esc(x.name)}</span><b class="num">${P.pct(x.r)}</b><span class="b"><i style="width:${(x.r / mxR * 100).toFixed(1)}%"></i></span></a>`).join('') || '<p class="muted small">None right now</p>'}</div>`; };
+    const LN = { city: 'city', store: 'dark store', se: 'SE' }[L] || 'place';
+    return card(6, 'ov-cb4', `${hd}${bar}${keys}<div class="ov-slw"><div class="ov-slt"><h4>Where customers are slipping</h4><span>Share of each ${LN}’s customers, worst first</span></div><div class="ov-sls">${PB.map(col).join('')}</div></div>`);
   }
+  P.css(`
+  .ov .ov-slw{display:flex;flex-direction:column;gap:12px;padding-top:16px;border-top:1px solid #e8ebf1;flex:1}
+  .ov .ov-slt h4{margin:0;font:600 14px/20px Inter,sans-serif;color:#14224a}.ov .ov-slt span{font:400 12.5px/18px Inter,sans-serif;color:#687083}
+  .ov .ov-sls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;flex:1}
+  .ov .ov-sl{display:flex;flex-direction:column;min-width:0}.ov .ov-slh{font:500 12.5px/18px Inter,sans-serif;color:#687083;padding-bottom:8px;border-bottom:1px solid #e8ebf1}
+  .ov .ov-sl a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #e8ebf1;color:inherit;text-decoration:none;flex:1 0 auto}.ov .ov-sl a:last-child{border-bottom:0}.ov .ov-sl a:hover .nm b{color:#163a7f}
+  .ov .ov-sl .nm{display:flex;flex-direction:column;min-width:0}.ov .ov-sl .nm b{font:600 13.5px/18px Inter,sans-serif;color:#14224a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ov .ov-sl .nm small{font:400 12px/16px Geist,Inter,sans-serif;color:#687083}
+  .ov .ov-sl a > b{font:600 14px/20px Geist,Inter,sans-serif;color:#14224a;flex:none}
+  @media (max-width:600px){.ov .ov-sls{grid-template-columns:1fr;gap:16px}}
+  /* Team health: dark stores scroll inside the card */
+  .ov .ov-hrs{flex:1}.ov .ov-hrs .ov-hr{flex:1 0 auto}.ov .ov-hrs.sc{flex:1 1 0;min-height:420px;overflow-y:auto;overscroll-behavior:contain}
+  body .app .main .ov :is(.ov-fa5,.ov-th3,.ov-cb4,.ov-pm2,.ov-br) .c5-h:not(#a):not(#b){align-items:center!important}.ov .ov-th3 .c5-r{display:flex;align-items:center;gap:12px}
+  /* Brands: the full list, scrolling inside the card */
+  .ov .ov-br .ov-brl{flex:1 1 0;min-height:272px;overflow-y:auto;overscroll-behavior:contain;padding-right:12px;margin-right:-12px!important}.ov .ov-br .ov-brr{flex:none}
+  /* Top and Least selling: rows share the card height, so the two lists line up */
+  .ov .ov-pm2 .ov-prl{flex:1}.ov .ov-pm2 .ov-pr{flex:1 0 auto}
+  @media (max-width:1100px){.ov .ov-br .ov-brl{flex:none;height:300px}}
+  `);
   P.css(`
   .ov .ov-cb4{display:flex;flex-direction:column;gap:16px}.ov .ov-cb4 > *{margin:0!important}.ov .ov-cbb4{height:16px}
   .ov .ov-cbk{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:12px 16px} /* 11 Dec: wraps to 2 × 2 when the card is narrow, so labels never run into each other */.ov .ov-cbk a{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:inherit;min-width:0}
@@ -382,15 +409,15 @@
   /* 11 Dec user: What's selling by category and by brand are two cards side by side, 50/50 */
   function sales(ses) { let cat = '';
     if (P.ccx && P.ccx.trend) { if (P.ccx.reset) P.ccx.reset(); cat = P.ccx.trend(ses).replace(/<span role="button" tabindex="0" class="c5-askb[\s\S]*?<\/svg><\/span>/g, '')
-      .replace(/<div class="c5-sub">[^<]*<\/div>/, '').replace('<div class="c5-r"></div>', `<div class="c5-r">${va(withGeo('#/products2'), 'Open Products & Brands')}</div>`).replace(/class="cc5 s\d+ /, 'class="cc5 s6 ').replace('What’s selling', 'What’s selling · by category'); }
+      .replace(/<div class="c5-sub">[^<]*<\/div>/, '').replace('<div class="c5-r"></div>', `<div class="c5-r">${va(withGeo('#/products2'), 'Open Products & Brands')}</div>`).replace(/class="cc5 s\d+ /, 'class="cc5 s6 ').replace('What’s selling', 'What’s selling by category'); }
     return cat + brands(ses, ''); }
   function brands(ses, seg) { const X = salesData(ses); const m = {}, pv = {}; const sk = (l) => D.skuById[l.sku] || {};
     X.cur.forEach((o) => (o.lines || []).forEach((l) => { const b = sk(l).brand || 'Other'; m[b] = (m[b] || 0) + l.qty * l.price * X.f; }));
     X.prv.forEach((o) => (o.lines || []).forEach((l) => { const b = sk(l).brand || 'Other'; pv[b] = (pv[b] || 0) + l.qty * l.price * X.fp; }));
-    const rows = Object.entries(m).map(([b, g]) => ({ b, g, ch: P.chg(g, pv[b] || 0) })).sort((a, b) => b.g - a.g).slice(0, 8); const mx = rows.length ? rows[0].g : 1; const tot = P.sum(Object.values(m), (x) => x) || 1;
+    const rows = Object.entries(m).map(([b, g]) => ({ b, g, ch: P.chg(g, pv[b] || 0) })).sort((a, b) => b.g - a.g); /* 21 Dec user: every brand, the list scrolls */ const mx = rows.length ? rows[0].g : 1; const tot = P.sum(Object.values(m), (x) => x) || 1;
     const chip = (c) => (c == null || !isFinite(c) ? '' : `<span class="ov-bch ${c >= 0 ? 'up' : 'dn'}">${c >= 0 ? ARU : ARD}${P.pct(Math.abs(c))}</span>`);
-    return card(6, 'ov-br', `${head('What’s selling · by brand', '', va(withGeo('#/products2?tab=brands'), 'Open Products & Brands'))}
-      <div class="ov-brl">${rows.map((x) => `<div class="ov-brr${x.b === 'Partnr' ? ' pz' : ''}"><span class="nm">${esc(x.b)}</span><span class="bar"><i style="width:${(x.g / mx * 100).toFixed(1)}%"></i></span><span class="v"><b class="num">${P.inr(x.g)}</b><small>${P.pct(x.g / tot)} of sales</small></span>${chip(x.ch)}</div>`).join('') || '<div class="c5-empty">No sales in this period.</div>'}</div>`); }
+    return card(6, 'ov-br', `${head('What’s selling by brand', '', va(withGeo('#/products2?tab=brands'), 'Open Products & Brands'))}
+      <div class="ov-brl" tabindex="0" aria-label="All brands by sales">${rows.map((x) => `<div class="ov-brr${x.b === 'Partnr' ? ' pz' : ''}"><span class="nm">${esc(x.b)}</span><span class="bar"><i style="width:${(x.g / mx * 100).toFixed(1)}%"></i></span><span class="v"><b class="num">${P.inr(x.g)}</b><small>${P.pct(x.g / tot)} of sales</small></span>${chip(x.ch)}</div>`).join('') || '<div class="c5-empty">No sales in this period.</div>'}</div>`); }
   P.A.ovSb = (d) => { P.S.ov.sb = d.v === 'brand' ? 'brand' : 'cat'; };
   P.css(`
   .ov .ov-seg{display:inline-flex;padding:2px;border-radius:10px;background:#f6f7f9;border:1px solid #e8ebf1;height:36px}.ov .ov-seg button{border:0;background:none;padding:0 12px;border-radius:8px;font:500 13px Inter,sans-serif;color:#687083;cursor:pointer}.ov .ov-seg button.on{background:#fff;color:#163a7f;box-shadow:0 1px 2px rgba(20,34,74,.08)}

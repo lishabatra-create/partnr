@@ -97,83 +97,8 @@
   // the dark hover card (DS §11): title, sub-line, status mini bar, counts
   const card4 = (u, sub) => { const k = { act: u.ord, risk: u.risk, lap: u.lapsed, none: u.pend }; const t = Math.max(1, u.n);
     return `<div class="vz-hc"><b>${esc(u.name)}</b><small>${esc(sub)}</small><span class="vz-hcb">${Object.keys(PIN).map((x) => `<i style="flex:${(k[x] / t).toFixed(4)};background:${PIN[x][1]}"></i>`).join('')}</span>${Object.keys(PIN).map((x) => `<span class="vz-hcr"><i style="background:${PIN[x][1]}"></i>${PIN[x][0]}<em>${n0(k[x])}</em></span>`).join('')}<span class="vz-hcr vz-hct">Customers<em>${n0(u.n)}</em></span>${u.ses != null ? `<span class="vz-hcr">SEs<em>${n0(u.ses)}</em></span>` : ''}</div>`; };
-  const CMAP = { map: null, host: null, base: null, dots: null, sig: '', osm: null };
-  const ensureCM = () => { if (CMAP.map || !window.L) return; const Lf = window.L;
-    CMAP.host = document.createElement('div'); CMAP.host.className = 'vz-cm';
-    CMAP.host.innerHTML = `<div class="vz-cmap"></div><div class="vz-cmz"><button type="button" class="btn sm icon" data-cm="in" aria-label="Zoom in">+</button><button type="button" class="btn sm icon" data-cm="out" aria-label="Zoom out">−</button></div><div class="vz-cmk"></div><span class="vz-cmsrc"></span>`;
-    CMAP.map = Lf.map(CMAP.host.querySelector('.vz-cmap'), { zoomControl: false, attributionControl: false, minZoom: 4, maxZoom: 16, zoomSnap: 0.25, wheelPxPerZoomLevel: 90 }); CMAP.map.setView([22.5, 80], 5);
-    CMAP.map.createPane('vzlbl').style.zIndex = 640; CMAP.map.getPane('vzlbl').style.pointerEvents = 'none';
-    CMAP.map.on('zoomend', () => setTimeout(unclash, 0)); CMAP.base = Lf.layerGroup().addTo(CMAP.map); CMAP.dots = Lf.layerGroup().addTo(CMAP.map);
-    CMAP.host.addEventListener('click', (e) => { const b = e.target.closest('[data-cm]'); if (!b) return; e.preventDefault(); e.stopPropagation(); if (b.dataset.cm === 'in') CMAP.map.zoomIn(); else CMAP.map.zoomOut(); });
-  };
-  // street tiles: loaded on first use, shown only for a Delhi NCR city or dark store
-  const useOSM = (on) => { const m = CMAP.map; if (on && !CMAP.osm && P.osmBase) CMAP.osm = P.osmBase(m).catch(() => false);
-    ['osm', 'plbl'].forEach((pn) => { const el = m.getPane(pn); if (el) el.style.display = on ? '' : 'none'; }); if (on && CMAP.osm) CMAP.osm.then(() => ['osm', 'plbl'].forEach((pn) => { const el = m.getPane(pn); if (el) el.style.display = (S.mcity && hasTiles(S.mcity)) ? '' : 'none'; })); };
-  let fitPts = [];
-  const fitCM = () => { if (fitPts.length) CMAP.map.fitBounds(fitPts, { paddingTopLeft: [64, 64], paddingBottomRight: [404, 64], maxZoom: S.mst ? 15 : S.mcity ? 13 : S.mcl ? 8 : 6 }); };
-  const lbl = (pos, t, r) => window.L.marker(pos, { pane: 'vzlbl', interactive: false, keyboard: false, icon: window.L.divIcon({ className: 'vz-ml', html: `<span style="--r:${Math.round(r || 9)}px">${esc(t)}</span>`, iconSize: null }) });
-  // place each bubble label below, above or beside its bubble, whichever does not collide with a label already placed
-  const unclash = () => { const ms = []; CMAP.dots.eachLayer((l) => { if (l.options && l.options.pane === 'vzlbl' && l._icon) ms.push(l); }); const placed = [];
-    const hit = (r) => placed.some((q) => r.left < q.right + 4 && r.right > q.left - 4 && r.top < q.bottom + 2 && r.bottom > q.top - 2);
-    ms.forEach((l) => { const sp = l._icon.firstChild; let ok = null; for (const c of ['', 'up', 'rt', 'lt']) { sp.className = c; const r = sp.getBoundingClientRect(); if (!hit(r)) { ok = r; break; } } if (!ok) { sp.className = ''; ok = sp.getBoundingClientRect(); } placed.push(ok); }); };
-  const drawCM = () => { const Lf = window.L; const sc = scope(); const Gx = window.PGEO && window.PGEO.india; const st2 = (P.vpGeo || {}).st2cl || {}; CMAP.base.clearLayers(); CMAP.dots.clearLayers(); fitPts = [];
-    const cl = S.mcl && sc.N.cl.some((c) => c.id === S.mcl) ? S.mcl : ''; const city = cl && S.mcity && sc.rows.some((r) => r.cl === cl && r.city === S.mcity) ? S.mcity : ''; const st = city && S.mst ? S.mst : '';
-    const osmOn = !!city && hasTiles(city); useOSM(osmOn);
-    if (osmOn && CITYT.has(city) && P.osmCityAdd) { if (!CITYD[city]) { P.osmCityAdd(CMAP.map, city).then((d) => { CITYD[city] = d; if (S.mcity === city) drawCM(); }).catch(() => { CITYT.delete(city); if (S.mcity === city) drawCM(); }); } else P.osmCityAdd(CMAP.map, city); }
-    const cls = unitsOf(sc, 'cluster'); const byId = Object.fromEntries(cls.map((u) => [u.id, u]));
-    if (Gx && !osmOn) Gx.states.forEach((g) => { const id = st2[g.n]; const u = byId[id]; const ring = g.p.map((r) => r.map(([x, y]) => [y, x]));
-      const mine = !!u && (!cl || id === cl); const fill = city ? (id === cl ? '#f5f3ee' : '#ecebe6') : mine ? '#d6e1f7' : '#edf0f5';
-      const pg = Lf.polygon(ring.map((r) => [r]), { color: fill, weight: 0.6, fillRule: 'nonzero', fillColor: fill, fillOpacity: 1, interactive: !!u && !cl });
-      if (u && !cl) { pg.bindTooltip(card4(u, `Cluster · CM ${u.cm}`), { sticky: true, className: 'vz-mtt', direction: 'right', offset: [14, 0] }); pg.on('click', () => { S.mcl = id; S.mcity = ''; S.mst = ''; P.render(); }); }
-      pg.addTo(CMAP.base); if (!city && mine) ring.forEach((r) => r.forEach((pt) => fitPts.push(pt))); });
-    if (Gx && Gx.lines && !osmOn) Lf.polyline(Gx.lines.map((l) => l.map(([x, y]) => [y, x])), { color: city ? '#cfccc4' : '#c9d1de', weight: city ? 1.2 : 0.8, dashArray: city ? '5 4' : null, interactive: false }).addTo(CMAP.base);
-    const bubbles = (us, lv, mx) => { const sh = ordShade(us); us.forEach((u) => { const pos = lv === 'cluster' ? centre(unitsOf(sc, 'city', u.id)) : LL[u.name]; if (!pos) return;
-      const m = Lf.circleMarker(pos, { radius: 9 + 17 * Math.sqrt(u.n / mx), color: '#fff', weight: 2, fillColor: sh(u), fillOpacity: 0.92 });
-      m.bindTooltip(card4(u, lv === 'cluster' ? `Cluster · CM ${u.cm}` : `City · ${byId[u.cl] ? byId[u.cl].name : ''}`), { direction: 'right', offset: [14, 0], className: 'vz-mtt' });
-      m.on('click', () => { if (lv === 'cluster') { S.mcl = u.id; S.mcity = ''; } else S.mcity = u.name; S.mst = ''; P.render(); }); m.addTo(CMAP.dots);
-      lbl(pos, u.name, m.options.radius).addTo(CMAP.dots); if (lv === 'city') fitPts.push(pos); }); };
-    let key;
-    if (!cl) { bubbles(cls, 'cluster', Math.max(1, ...cls.map((u) => u.n))); key = `<span class="vz-cmkb"><i></i><i></i></span>Circle size = customers · darker = more of them ordering`; }
-    else if (!city) { fitPts = []; const us = unitsOf(sc, 'city', cl); bubbles(us, 'city', Math.max(1, ...us.map((u) => u.n))); key = `<span class="vz-cmkb"><i></i><i></i></span>Circle size = customers · darker = more of them ordering`; }
-    else { const rs = sc.rows.filter((r) => r.cl === cl && r.city === city && (!st || r.store === st));
-      rs.forEach((r) => { const pos = cuPos(r); fitPts.push(pos); const pk = pinOf(r.life);
-        Lf.circleMarker(pos, { radius: 4.5, color: '#fff', weight: 1.5, fillColor: PIN[pk][1], fillOpacity: 1 })
-          .bindTooltip(`<div class="vz-hc"><b>${esc(r.name)}</b><small>${esc(r.store)} · SE ${esc(r.se || 'none')}</small><span class="vz-hcr"><i style="background:${PIN[pk][1]}"></i>${esc((LIFE[r.life] || [r.life])[0])}<em></em></span><span class="vz-hcr">Last order<em>${r.last == null ? 'None yet' : r.last === 0 ? 'Today' : r.last + ' days ago'}</em></span><span class="vz-hcr">GMV · 30 days<em>${r.gmv ? L(r.gmv) : '₹0'}</em></span></div>`, { direction: 'right', offset: [10, 0], className: 'vz-mtt' })
-          .on('click', () => { P.go('#/vpmechanic/' + encodeURIComponent(r.id)); }).addTo(CMAP.dots); });
-      [...new Set(rs.map((r) => r.store))].forEach((s2) => { const pos = stPos(s2, city); const mk = Lf.marker(pos, { icon: Lf.divIcon({ className: 'vz-dsm', html: `<i></i><span>${esc(s2)}</span>`, iconSize: null }), keyboard: false, interactive: !st, zIndexOffset: 500 });
-        if (!st) mk.on('click', () => { S.mst = s2; P.render(); }); mk.addTo(CMAP.dots); });
-      key = Object.values(PIN).map(([l, c]) => `<span class="vz-cmkd"><i style="background:${c}"></i>${esc(l)}</span>`).join('') + '<span class="vz-cmkd"><i class="sq"></i>Dark store</span>'; }
-    CMAP.host.querySelector('.vz-cmk').innerHTML = key; CMAP.host.querySelector('.vz-cmsrc').textContent = osmOn ? '© OpenStreetMap contributors' : ''; fitCM(); setTimeout(unclash, 0); };
-  P.after.push(() => { const slot = document.getElementById('vz-cmap-slot'); if (!slot || !window.L) return; ensureCM(); if (!CMAP.map) return; if (CMAP.host.parentNode !== slot) { slot.insertBefore(CMAP.host, slot.firstChild); CMAP.sig = ''; } CMAP.map.invalidateSize();
-    const f = P.S.f || {}; const sig = [S.mcl || '', S.mcity || '', S.mst || '', [].concat(f.cluster || []).join(',')].join('|'); if (sig !== CMAP.sig) { CMAP.sig = sig; drawCM(); setTimeout(() => { CMAP.map.invalidateSize(); drawCM(); }, 120); } });
-  const mapC = (sc) => { const cl = S.mcl && sc.N.cl.find((c) => c.id === S.mcl) ? S.mcl : ''; if (!cl) S.mcity = ''; const city = S.mcity && sc.rows.some((r) => r.cl === cl && r.city === S.mcity) ? S.mcity : ''; if (!city) S.mst = ''; const st = S.mst || '';
-    const c = cl ? sc.N.cl.find((z) => z.id === cl) : null;
-    const rs = sc.rows.filter((r) => (!cl || r.cl === cl) && (!city || r.city === city) && (!st || r.store === st)); const A = agg(rs); const I = agg(sc.rows);
-    const parts = LORD.map((l) => ({ k: l, l: LIFE[l][0], v: rs.filter((r) => r.life === l).length, c: LIFE[l][2], d: LDEF[l] })); const name = st || city || (c ? c.name : 'All India');
-    const q = (o) => (o.risk + o.lapsed) / Math.max(1, o.n); const pe = (o) => o.pend / Math.max(1, o.n);
-    const wq = !cl ? unitsOf(sc, 'cluster').sort((x, y) => q(y) - q(x))[0] : null;
-    const why = wq ? `<b>${esc(wq.name)}</b> has the largest share gone quiet, <b>${pc(q(wq))}</b> against ${pc(q(I))} across India, mostly because lapsing customers there get the fewest visits.`
-      : q(A) > q(I) + 0.01 ? `<b>${pc(q(A))}</b> of its customers are at risk or lapsed against ${pc(q(I))} across India, mostly because lapsing customers get the fewest visits here.`
-      : pe(A) > pe(I) + 0.01 ? `<b>${n0(A.pend)}</b> customers have not placed a first order (${pc(pe(A))} against ${pc(pe(I))} across India), mostly because sign-ups wait too long for a first visit.`
-      : `<b>${pc(A.ord / Math.max(1, A.n))}</b> of its customers are ordering, at or above India's ${pc(I.ord / Math.max(1, I.n))}, because fewer customers here have gone quiet.`;
-    const crumbs = [['', 'All India', 'mcl']].concat(cl ? [[cl, c.name, 'mcity']] : []).concat(city ? [[city, city, 'mst']] : []).concat(st ? [[st, st, '']] : []);
-    const bc = `<nav class="vz-cmbc">${crumbs.map(([v, l, k2], i) => (i === crumbs.length - 1 ? `<b>${esc(l)}</b>` : `<button type="button" data-act="vpcust" data-k="${k2}" data-v="">${esc(l)}</button>`)).join(ic('right'))}</nav>`;
-    const kidsLv = !cl ? 'cluster' : !city ? 'city' : !st ? 'store' : ''; const kids = kidsLv ? unitsOf(sc, kidsLv, cl || null, city || null) : [];
-    const kAct = { cluster: 'mcl', city: 'mcity', store: 'mst' }[kidsLv]; const kHead = { cluster: 'Clusters', city: 'Cities', store: 'Dark stores' }[kidsLv];
-    let list = '';
-    if (kids.length) list = `<p class="vx-sh vz-cmh">${kHead}</p><div class="vz-cml">${kids.map((k2) => `<button type="button" class="vz-cmr" data-act="vpcust" data-k="${kAct}" data-v="${esc(kidsLv === 'cluster' ? k2.id : k2.name)}"><span class="vz-cmrn"><b>${esc(k2.name)}</b><small>${pc(k2.ord / Math.max(1, k2.n))} ordering</small></span><span class="num">${n0(k2.n)}</span>${ic('right')}</button>`).join('')}</div>`;
-    else { // a dark store: every customer, exceptions first, with a status filter (DS §11 map pattern)
-      const pf = PIN[S.mpf] ? S.mpf : ''; const RANK = { lap: 0, risk: 1, none: 2, act: 3 };
-      const all = rs.slice().sort((x, y) => RANK[pinOf(x.life)] - RANK[pinOf(y.life)] || (y.gmv || 0) - (x.gmv || 0)); const shown = all.filter((r) => !pf || pinOf(r.life) === pf);
-      list = `<p class="vx-sh vz-cmh">Customers</p><div class="vz-cmf">${[['', 'All', all.length]].concat(Object.keys(PIN).map((x) => [x, PIN[x][0], all.filter((r) => pinOf(r.life) === x).length])).map(([v, l, nn]) => `<button type="button" class="${pf === v ? 'on' : ''}" data-act="vpcust" data-k="mpf" data-v="${v}">${esc(l)} ${n0(nn)}</button>`).join('')}</div>
-        <div class="vz-cml">${shown.map((r) => `<a class="vz-cmr vz-cmc2" style="--pd:${PIN[pinOf(r.life)][1]}" href="#/vpmechanic/${encodeURIComponent(r.id)}"><span class="vz-cmrn"><b>${esc(r.name)}</b><small>${esc((LIFE[r.life] || [r.life])[0])} · ${r.last == null ? 'no order yet' : r.last === 0 ? 'ordered today' : `last order ${r.last} days ago`}</small></span><span class="num">${r.gmv ? L(r.gmv) : '₹0'}</span></a>`).join('')}</div>`; }
-    const donut = P.donut({ parts, size: 188, center: pc(A.ord / Math.max(1, A.n)), sub: 'ordering', label: 'Customers by lifecycle stage' });
-    const panel = `${bc}<h4>${esc(name)}</h4><p class="vz-cmps">${c ? `CM ${esc(c.cm)} · ` : ''}${n0(A.n)} customers</p>
-      <div class="vz-cmdn" data-vhp="${esc(JSON.stringify(parts.filter((pp) => pp.v > 0).map((pp) => hov(pp.l + ' customers', pp.v, A.n, pp.d))))}">${donut}</div>
-      <div class="vz-cms3"><span><b class="num">${n0(A.ord)}</b>Ordering</span><span><b class="num">${n0(A.risk + A.lapsed)}</b>At risk or lapsed</span><span><b class="num">${n0(A.pend)}</b>Not ordered yet</span></div>
-      <p class="vq-ai">${ic('sparkle')}<span>${why}</span></p>${list}`;
-    const mv = S.mv === 'table' ? 'table' : 'map'; const sw = seg('mv', mv, [['map', 'Map view'], ['table', 'Table view']]);
-    if (mv === 'table') { /* 9 Dec user: where customers are not ordering; dark stores with the lowest ordering share first */
+  /* 21 Dec user: no Map view; dark stores as a table only, lowest ordering share first */
+  const mapC = (sc) => {
       const us = unitsOf(sc, 'store').map((u) => Object.assign(u, { sh: u.ord / Math.max(1, u.n), not: u.n - u.ord }));
       const t = P.table({ id: 'vz-mtab', rows: us, cols: [
         { k: 'name', l: 'Dark store', v: (u) => u.name, r: (u) => `<b>${esc(u.name)}</b>` },
@@ -181,8 +106,7 @@
         { k: 'sh', l: 'Ordering', num: 1, tip: 'Customers who ordered in the last 30 days', v: (u) => u.sh, r: (u) => `<span class="${u.sh < 0.4 ? 'neg' : ''}">${pc(u.sh)}</span>` },
         { k: 'not', l: 'Not ordering', num: 1, v: (u) => u.not, r: (u) => n0(u.not) },
         { k: 'risk', l: 'At risk', num: 1, v: (u) => u.risk, r: (u) => n0(u.risk) }], search: (u) => u.name, ph: 'Search dark store', sort: { k: 'sh', d: 1 }, noCols: true, exportIcon: true, pageSize: 10 });
-      return `<section class="vp-ps vp-ttl vs-tc vz-mtc">${t.replace('<div class="tbar">', `<div class="tbar"><span class="tt"><h3 class="vp-tth">Customer map</h3></span>${sw}`)}</section>`; }
-    return card('Customer map', `<div id="vz-cmap-slot" class="vz-cmslot"><aside class="vz-cmp">${panel}</aside></div>`, sw, 'vz-cmc'); };
+      return `<section class="vp-ps vp-ttl vs-tc vz-mtc">${t.replace('<div class="tbar">', `<div class="tbar"><span class="tt"><h3 class="vp-tth">Customers by dark store</h3></span>`)}</section>`; };
   // hover pop-ups for the lifecycle bar and the map donut: the segments get their text from the container's data-vhp, in order
   P.after.push(() => { document.querySelectorAll('.vz [data-vhp]').forEach((box) => { let L2 = []; try { L2 = JSON.parse(box.getAttribute('data-vhp')); } catch (e) { return; }
       const segs = box.querySelector('svg.dsc-dn') ? [...box.querySelectorAll('svg.dsc-dn > circle, svg.dsc-dn > a > circle')].slice(1) : [...box.querySelectorAll('.dsc-sb > i')];

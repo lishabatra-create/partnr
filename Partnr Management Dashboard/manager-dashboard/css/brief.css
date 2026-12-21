@@ -46,3 +46,25 @@
 .br-dg { padding: 10px 10px 4px; font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #8a93a8; }
 .br-rx > b { display: block !important; } .br-rx > b * { display: inline !important; }
 .br-rx > span * , .br-cf li *:not(b) { display: inline !important; }
+
+/* 21 Dec user: clearer KPIs, attention on the soft red card, AI suggestions as white inner cards, no footer buttons */
+body .modal:has(.br):not(#a):not(#b) { width: min(720px, calc(100vw - 32px)) !important; max-width: 720px !important; }
+.modal .br:not(#a) { gap: 24px; }
+.modal .br .br-s:not(#a) { gap: 12px; }
+.modal .br .br-h h4:not(#a) { font: 600 16px/24px Inter, sans-serif !important; color: #14224a; }
+.modal .br .br-g:not(#a) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.modal .br .br-st:not(#a):not(#b) { padding: 16px 20px !important; gap: 4px; }
+.modal .br .br-st .l:not(#a) { font: 500 13px/18px Inter, sans-serif; color: #687083; }
+.modal .br .br-st > b:not(#a) { font: 600 26px/32px Geist, Inter, sans-serif !important; color: #14224a; }
+.modal .br .br-st > b small:not(#a) { font: 500 15px/20px Geist, Inter, sans-serif !important; color: #687083; }
+.modal .br .br-st .s:not(#a) { font: 400 13px/18px Inter, sans-serif; color: #687083; }
+.modal .br .br-att:not(#a):not(#b) { padding: 20px !important; border: 1px solid #f7cac6; border-radius: 8px; background: radial-gradient(60% 120% at 0% 0%, rgba(245, 118, 98, .16) 0%, rgba(245, 118, 98, .06) 50%, transparent 80%), radial-gradient(60% 120% at 100% 100%, rgba(245, 118, 98, .12) 0%, rgba(245, 118, 98, .05) 50%, transparent 80%), #fef6f5; }
+.modal .br .br-ai:not(#a):not(#b):not(#c) { padding: 20px !important; gap: 12px; }
+.modal .br .br-r:not(#a):not(#b):not(#c) { padding: 16px !important; gap: 16px; border: 1px solid #e8ebf1 !important; border-radius: 8px !important; background: #fff !important; }
+.modal .br .br-r.nd:not(#a):not(#b):not(#c) { grid-template-columns: minmax(0, 1fr) auto; background: rgba(255, 255, 255, .92) !important; }
+.modal .br .br-rx:not(#a) { gap: 4px; }
+.modal .br .br-rx > b:not(#a) { font: 600 14px/20px Inter, sans-serif; color: #14224a; } .modal .br .br-rx > span:not(#a) { font: 400 13px/20px Inter, sans-serif; color: #687083; }
+.modal .br .br-cf:not(#a) { gap: 12px; } .modal .br .br-cf > div:not(#a):not(#b) { padding: 16px 20px !important; }
+.br-tpop { min-width: 200px; top: calc(100% + 6px); } .br-tpop .opt { gap: 10px; padding: 10px 12px; } .br-tpop .opt svg { color: #4a5672; flex: none; }
+@media (max-width: 600px) { .modal .br .br-g:not(#a) { grid-template-columns: 1fr 1fr; gap: 8px; } .modal .br .br-st:not(#a):not(#b) { padding: 12px !important; } .modal .br .br-att:not(#a):not(#b), .modal .br .br-ai:not(#a):not(#b):not(#c) { padding: 12px !important; } .modal .br .br-r:not(#a):not(#b):not(#c) { gap: 12px; padding: 12px !important; } }
+.modal .br .br-rx > b:not(#a) > span:not(#b) { font: inherit !important; color: inherit !important; }

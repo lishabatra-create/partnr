@@ -346,7 +346,7 @@
     const team = P.ses().filter((y) => y.store === st.id && !away(y)).sort((a1, b1) => (a1.mechs || []).length - (b1.mechs || []).length);
     return { name: 'Vikram Sethi', id: 'SE-0399', store: st.id, since: 2, cust: pool.map((m, i) => ({ m, sug: team[i % Math.max(1, team.length)] })), team }; };
   const reasCard = () => { if (RA.done) return ''; const X = deact(); if (!X.cust.length) return '';
-    return `<section class="card t2-ra"><div><b>${esc(X.name)} was deactivated ${X.since} days ago</b><span>${X.cust.length} customers in ${esc(P.storeName(X.store))} have no SE. Unassigned for over 48 hours goes to the National Head.</span></div><button type="button" class="btn primary sm" data-act="modal" data-n="t2ra">Reassign ${X.cust.length} customers</button></section>`; };
+    return `<section class="card t2-ra"><div><b>${esc(X.name)} was deactivated ${X.since} days ago</b><span>${X.cust.length} customers in ${esc(P.storeName(X.store))} have no SE. Unassigned for over 48 hours goes to the VP.</span></div><button type="button" class="btn primary sm" data-act="modal" data-n="t2ra">Reassign ${X.cust.length} customers</button></section>`; };
   P.modals.t2ra = () => { const X = deact(); const opts = (cur) => X.team.map((y) => `<option value="${y.id}" ${y.id === cur ? 'selected' : ''}>${esc(y.name)} · ${(y.mechs || []).length} customers</option>`).join('');
     return { title: `Reassign ${esc(X.name)}'s customers`, sub: `${X.cust.length} customers · suggested SE is in the same dark store with the lightest book · a change needs a reason`, wide: true,
       body: `<div class="t2-mt"><table class="t2-tbl"><thead><tr><th>Customer</th><th>Suggested SE</th><th>Reason if changed</th></tr></thead><tbody>${X.cust.map((c) => { const cur = RA.pick[c.m.id] || (c.sug || {}).id; const chg = c.sug && cur !== c.sug.id;
@@ -520,7 +520,7 @@
        cohort's five targets as tiles (label, value / expected by now, one bar), not long bar rows. */
     /* 11 Dec user: the design-system progress bar everywhere on My Team (component 41:24): 8 tall, 2px corners, #edf1f7 track,
        gradient state fill by pace: green 90%+, amber 60 to 90%, red under 60% */
-    P.dsBar = (p, t) => { const r = p == null ? null : Math.round(p * 100) / 100; const k = r == null ? 'n' : r < 0.6 ? 'r' : r < BEH ? 'a' : 'g';
+    P.dsBar = (p, t) => { const r = p == null ? null : Math.round(p * 100) / 100; const k = r == null ? 'n' : r < 0.6 ? 'r' : 'b'; /* 21 Dec user: blue, and red only when behind pace; orange, yellow and green are cohort colours here */
       return `<span class="ds-pbar ${k}"${t ? ` title="${esc(t)}"` : ''}><i style="width:${p == null ? 0 : (Math.min(1, p) * 100).toFixed(1)}%"></i></span>`; };
     const stC = (p) => (p == null ? '#c3cad6' : rp(p) < 0.6 ? '#d9443a' : rp(p) < BEH ? '#e8833a' : '#2fa36b');
     /* 11 Dec user: each cohort slice is a gradient of its colour; the chosen slice sits further out and the rest fade, so the choice shows */
@@ -543,7 +543,8 @@
       const sel = rows.find((r) => r.c === S4.coh) || rows.filter((r) => r.c !== 'None').sort((a, b) => a.avg - b.avg)[0] || rows[0];
       const N = ses.length; const sh = (n) => Math.round((n / Math.max(1, N)) * 100) + '%';
       return `<section class="card t4-coh"><div class="t4-h"><h3>Team by cohort</h3></div>
-        <div class="t4-cb"><div class="t4-dn">${donut4(rows, N, sel)}<span class="t4-dc" data-def="${P.num(N)}|SEs"><b>${P.num(N)}</b><small>SEs</small></span></div></div>
+        <div class="t4-cb"><div class="t4-dn">${donut4(rows, N, sel)}<span class="t4-dc" data-def="${P.num(N)}|SEs"><b>${P.num(N)}</b><small>SEs</small></span></div>
+          <div class="t4-cl" role="radiogroup" aria-label="Cohort">${rows.map((r) => `<button type="button" class="t4-cr${r === sel ? ' on' : ''}" role="radio" aria-checked="${r === sel}" data-act="t4coh" data-c="${esc(r.c)}" style="--c:${r.col}"><i class="t4-sw"></i><span>${esc(r.l)}${r.c === 'None' ? '' : ' cohort'}</span><b class="cn">${P.num(r.n)}</b><small class="cs">${sh(r.n)}</small></button>`).join('')}</div></div>
         <div class="t4-cps">${cohTiles(sel)}</div></section>`; };
     // 10 Dec user (3rd): a cohort is chosen by clicking its slice; hovering only names it in the centre of the donut
     if (!P._t4hov2) { P._t4hov2 = 1;
@@ -702,7 +703,7 @@
 
     P.css(`
     .app.r-team .t4-kpis .t4-kc{cursor:pointer}.app.r-team .t4-kpis .c5-hero b small.t4-of{font:500 15px Geist,Inter,sans-serif;color:#8a93a8;margin-left:4px;letter-spacing:0}.app.r-team .t4-kpis .t4-avg{font:500 13px Inter,sans-serif;color:#687083;margin-left:6px;letter-spacing:0}
-    .app.r-team .t4-two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:16px;align-items:stretch;margin:16px 0 24px}
+    .app.r-team .t4-two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px;align-items:stretch;margin:16px 0 24px}
     .app.r-team .t4-two>.card{margin:0!important;padding:20px!important;display:flex;flex-direction:column;gap:16px;min-width:0}
     .app.r-team .t4-h{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:28px}
     .app.r-team .t4-h h3{margin:0;font:500 18px/26px Inter,sans-serif;letter-spacing:-.012em;color:#14224a}
@@ -916,6 +917,13 @@
       ${od ? `<div class="t3-big"><b class="num">${od}</b><span>follow-up${od === 1 ? '' : 's'} overdue</span></div>` : ''}
       ${ok ? '' : `<div class="t3-aia"><button type="button" class="btn sm" data-act="call" data-se="${s.id}">${ic('phone', 14)}Call</button><button type="button" class="btn sm primary" data-act="modal" data-n="nudge" data-ses="${s.id}" data-text="${esc(msg)}">${ic('send', 14)}Send nudge</button></div>`}</section>`;
   }
+  P.tgt18 = (o) => { const W = (x) => (Math.max(0, Math.min(1, x || 0)) * 100).toFixed(1) + '%'; const beh = (p) => p != null && p < 0.85;
+    const word = (p) => (p == null ? '' : p >= 0.995 && p <= 1.005 ? 'On pace' : p > 1 ? `${P.pct(p - 1)} ahead` : `${P.pct(1 - p)} behind`);
+    const bar = (r, p) => `<span class="b"><i class="${beh(p) ? 'r' : ''}" style="width:${W(r)}"></i>${o.exp != null ? `<u style="left:${W(p > 0 && r > 0 ? r / p : o.exp)}"></u>` : ''}</span>`; // the tick is that target's own expected share, so bar, tick and "behind" always agree
+    const w = (r, p) => (o.exp != null ? `<em class="${beh(p) ? 'r' : ''}">${word(p)}</em>` : `<em>${P.pct(r)}</em>`);
+    return `<section class="card t3-c t3-tg t3-tg3"><div class="t3-h"><h3>Targets</h3>${o.exp != null ? '<span class="t3-meta"><u></u>Expected by now</span>' : ''}</div>
+      <div class="tp"><div class="n"><b class="num">${P.pct(o.ach)}</b><span>${esc(o.of)}</span>${o.exp != null ? `<em class="${beh(o.pace) ? 'r' : ''}">${word(o.pace)}${/pace/.test(word(o.pace)) ? '' : ' pace'}</em>` : ''}</div>${bar(o.ach, o.pace)}</div>
+      <div class="rs">${o.rows.map((r) => `<div class="tr3"><span class="l">${esc(r.l)}</span>${bar(r.r, r.p)}<span class="v"><b class="num">${r.a}</b><small>/ ${r.t}</small></span>${w(r.r, r.p)}</div>`).join('')}</div></section>`; };
   // GMV against target over 6 periods, as % of the target due (one scale, no stretched bars)
   function paceBars(s) {
     const pts = [['Yesterday', 'yday', 1], ['Today', 'today', null], ['Last week', 'lweek', 1], ['This week', 'week', null], ['Last month', 'lm', 1], ['This month', 'mtd', null]].map(([l, k, full]) => {
@@ -936,7 +944,7 @@
       <div class="t3-h"><h3>Health score</h3></div>
       ${P.gauge(f, H.score, '/ 100', null, null)}
       <div class="t3-gs"><span class="t3-hw ${t}"><i></i>${word}</span><span class="t3-psn" title="${esc(H.persona[1])}">${esc(H.persona[0])}</span></div>
-      ${H.strengths[0] || H.risks[0] ? `<div class="t3-sr">${H.strengths[0] ? `<span class="ok">Strongest: ${esc(H.strengths[0].l.toLowerCase())}</span>` : ''}${H.risks[0] ? `<span class="rk">Weakest: ${esc(H.risks[0].l.toLowerCase())}</span>` : ''}</div>` : ''}</section>`;
+      <div class="t3-lo"><span class="h">Lowest scores</span>${H.PAR.slice().sort((a, b) => a.v - b.v).slice(0, 3).map((x) => `<div class="lr3" title="${esc(x.d)}"><span>${esc(x.l)}</span><span class="b"><i class="${x.v < 0.55 ? 'r' : ''}" style="width:${Math.max(3, x.v * 100).toFixed(0)}%"></i></span><b class="num">${Math.round(x.v * 100)}</b></div>`).join('')}</div></section>`; /* 21 Dec user: "a lot of negative space": the three lowest of the 13 parts fill the card */
   }
   // 23 Nov comment: overall target completion first, then one card per metric in the Campaign card style (value / target · bar with the expected line · pace in words)
   function targets(s, k, M) {
@@ -953,14 +961,19 @@
     const gt = tone(pace) || 'w'; const GG = { g: ['#a3dcc0', '#5cb88e'], w: ['#f9cfa6', '#efa266'], r: ['#f4b6af', '#e3827a'] }[gt];
     const R = 80, cx = 100, cy = 96, L = Math.PI * R, f = Math.max(0.01, Math.min(1, ach)); const ang = Math.PI * (1 - f), kx = cx + R * Math.cos(ang), ky = cy - R * Math.sin(ang); const arc = `M ${cx - R} ${cy} A ${R} ${R} 0 0 1 ${cx + R} ${cy}`;
     const gauge = P.gauge(f, P.pct(ach), '', null, null); void kx; void ky; void arc; void L;
+    /* 21 Dec user: "targets and health score bar look completely the same": the gauge stays with Health score (a score out of 100);
+       Targets is one long progress bar and a bar per target, each with a tick for where it should be by now */
+    void gauge; void cards;
+    return P.tgt18({ of: `of the target for ${({ today: 'today', yday: 'yesterday', l7: 'the last 7 days', week: 'this week', mtd: 'this month' })[k] || perL(k).toLowerCase()}`, ach, pace, exp: now ? dn : null,
+      rows: M.map((r) => { const f = r.money ? P.inr : (x) => (x > 0 && x < 10 && x % 1 ? (Math.round(x * 10) / 10).toFixed(1) : P.num(x, 0)); return { l: r.l, a: f(r.a), t: f(r.full), r: r.full ? r.a / r.full : 0, p: r.p }; }) });
     return `<section class="card t3-c t3-tg t3-tg2"><div class="t3-h"><h3>Targets</h3></div>
       <div class="t3-to t3-to2">${gauge}<div class="t3-tov"><span class="m">of the target for ${esc(({ today: 'today', yday: 'yesterday', l7: 'the last 7 days', week: 'this week', mtd: 'this month' })[k] || perL(k).toLowerCase())}</span><span class="s ${tone(pace)}">${now ? word(pace) : ''}</span></div></div>
       <div class="t3-tcs">${cards}</div></section>`;
   }
 
   // brand and category mix from this SE's orders in the selected period (share of sales; no team tick, no duplicate label)
-  const win = (k) => { const W = P.wk(); return k === 'today' ? [0, 0] : k === 'yday' ? [1, 1] : k === 'week' ? [0, W.day - 1] : [0, D.now.getDate() - 1]; };
-  const pwin = (k) => { const W = P.wk(); const [a, b] = win(k); const n = b - a + 1; return k === 'week' ? [W.day - 1 + 1, W.day - 1 + 7] : k === 'mtd' ? [D.now.getDate(), D.now.getDate() + 29] : [a + 7, b + 7]; };
+  const win = (k) => { const W = P.wk(); return k === 'today' ? [0, 0] : k === 'yday' ? [1, 1] : k === 'l7' ? [0, 6] /* 21 Dec: Last 7 days used the whole month */ : k === 'week' ? [0, W.day - 1] : [0, D.now.getDate() - 1]; };
+  const pwin = (k) => { const W = P.wk(); const [a, b] = win(k); const n = b - a + 1; return k === 'l7' ? [7, 13] : k === 'week' ? [W.day - 1 + 1, W.day - 1 + 7] : k === 'mtd' ? [D.now.getDate(), D.now.getDate() + 29] : [a + 7, b + 7]; };
   function mixAgg(s, w, key) { const m = {}; let t = 0; (D.orders || []).forEach((o) => { if (o.se !== s.id || o.kam || o.status === 'Cancelled' || o.daysAgo < w[0] || o.daysAgo > w[1]) return; (o.lines || []).forEach((l) => { const sku = D.skuById[l.sku] || {}; const id = key(sku); if (!id) return; const v = l.qty * l.price; m[id] = (m[id] || 0) + v; t += v; }); }); return { m, t }; }
   function mixCard(s, k, title, key, nameOf, n, withChange) {
     const note = ''; // 30 Nov user: the mix always follows the selected period; with no sales it says so instead of switching to this month
@@ -994,9 +1007,10 @@
   function overview(s) {
     const k = per(); const M = metrics(s, k); const catName = (id) => ((D.categories || []).find((c) => c.id === id) || {}).name || ({ spr: 'Spare parts' })[id] || id; /* 24 Nov: catalogue-only SKUs carry cat 'spr' */
     return `<div class="sp2-body t3b">${verdict(s, k, M)}<div class="t3-r1 t3-r1b">${ring(s)}${targets(s, k, M)}</div>
-      <div class="t3-r2">${mixCard(s, k, 'Top brands', (x) => x.brand, (id) => id, 6, false)}${mixCard(s, k, 'Category mix', (x) => x.cat, catName, 6, false)}</div>${P.seTrainCard ? P.seTrainCard(s) : ''}${P.seDay ? P.seDay(s.id, { name: String(s.name || '').split(' ')[0], ci: s.att && (s.att.status === 'in' || s.att.status === 'late') ? s.att.time : null, off: !s.att || s.att.status === 'leave' }) : ''}</div>`; /* 9 Dec user: the day as time on visits, calls, breaks */
+      <div class="t3-r2">${mixCard(s, k, 'Top brands', (x) => x.brand, (id) => id, 6, false)}${mixCard(s, k, 'Category mix', (x) => x.cat, catName, 6, false)}</div>${P.seTrainCard ? P.seTrainCard(s) : ''}${P.seDay ? P.seDay(s.id, { name: String(s.name || '').split(' ')[0], ci: s.att && (s.att.status === 'in' || s.att.status === 'late') ? s.att.time : null, off: !s.att || s.att.status === 'leave', real: 1 }) : ''}</div>`; /* 9 Dec user: the day as time on visits, calls, breaks */
   }
   function header(h, s) {
+    /* 21 Dec user: "Beat plan calendar" in the header opens this SE's own beat plan (link built in mod-team.js) */
     // geography is dark store · city · cluster only (no 4th level)
     h = h.replace(/(<\/svg> [^<·]+ · [^<·]+ · [^<·]+) · [^<]+(<\/span>)/, '$1$2');
     // gates as tags in the header (moved out of the targets footer)
@@ -1013,7 +1027,7 @@
     if (tags) h = h.replace('</div></div>\n        <div class="sp2-acts"', `</div><div class="t3-gates">${tags}</div></div>\n        <div class="sp2-acts"`);
     // 24 Nov user: the SE card is spacious like the Settings profile · detail tiles under the name
     { const ten = (s.tenureDays || 0) >= 365 ? `${(s.tenureDays / 365).toFixed(1)} years` : (s.tenureDays || 0) >= 60 ? `${Math.round(s.tenureDays / 30)} months` : `${s.tenureDays || 0} days`;
-      void ten; const ph = String(s.phone || '').replace(/\D/g, ''); const T = [['SE ID', esc(s.id)], ['Dark store', `<a class="t3-lk" href="#/tstore/${encodeURIComponent(s.store)}">${esc(P.storeName(s.store).replace(/ \(.*\)$/, ''))}</a>`], ['Phone', ph.length >= 4 ? `<span class="t3-ph">${S.ph && S.ph[s.id] ? esc(s.phone) : `+91 •••••• ${ph.slice(-4)}`}<button type="button" class="t3-eye" data-act="t3Ph" data-se="${s.id}" title="${S.ph && S.ph[s.id] ? 'Hide' : 'Show'} the number" aria-label="${S.ph && S.ph[s.id] ? 'Hide' : 'Show'} the number">${ic('eye', 14)}</button></span>` : '—'], ['Customers', P.num((s.mechs || []).length)]]; /* 30 Nov user: no tenure tile; the phone is masked; the dark store opens its page */
+      void ten; const ph = String(s.phone || '').replace(/\D/g, ''); const T = [['POC ID', esc(s.id)], ['Dark store', `<a class="t3-lk" href="#/tstore/${encodeURIComponent(s.store)}">${esc(P.storeName(s.store).replace(/ \(.*\)$/, ''))}</a>`], ['Phone', ph.length >= 4 ? `<span class="t3-ph">${S.ph && S.ph[s.id] ? esc(s.phone) : `+91 •••••• ${ph.slice(-4)}`}<button type="button" class="t3-eye" data-act="t3Ph" data-se="${s.id}" title="${S.ph && S.ph[s.id] ? 'Hide' : 'Show'} the number" aria-label="${S.ph && S.ph[s.id] ? 'Hide' : 'Show'} the number">${ic('eye', 14)}</button></span>` : '—'], ['Customers', P.num((s.mechs || []).length)]]; /* 30 Nov user: no tenure tile; the phone is masked; the dark store opens its page */
       h = h.replace(/(<section class="card sp2-h">[\s\S]*?)(<\/section>)/, (m0, a1, a2) => `${a1}<div class="sp2-tiles">${T.map(([l, v]) => `<div><span>${l}</span><b>${v}</b></div>`).join('')}</div>${a2}`); }
     // period control: the design-system segmented control
     h = h.replace(/<div class="sp-persw">[\s\S]*?<\/div><\/div>/, ''); // 30 Nov user: the period control sits on the tab row of the tabs that use it
@@ -1028,8 +1042,11 @@
   const lab = (t) => `<span class="t3-lab ${tone(t)}">${t}</span>`;
   // 23 Nov user: the period is a page filter, so the table-level "Period" dropdown goes
   const dropDW = (h) => { for (let g = 0; g < 4; g++) { const i = h.search(/<span class="tm14-dd" data-stop="1"><button type="button" class="fbtn (?:on)?\s*" data-act="pop" data-id="dd-spdw"/); if (i < 0) break; const r = takeEl(h, i, 'span'); if (!r) break; h = h.slice(0, r[0]) + h.slice(r[1]); } return h; };
-  const dwFor = (k) => (k === 'today' || k === 'yday' ? k : k === 'week' ? String(Math.max(1, P.wk().day)) : String(Math.max(1, D.now.getDate())));
+  const dwFor = (k) => (k === 'today' || k === 'yday' ? k : k === 'l7' ? '7' : k === 'week' ? String(Math.max(1, P.wk().day)) : String(Math.max(1, D.now.getDate())));
   const perSeg = () => { const k = per(); return `<div class="sp-persw"><div class="pseg" role="tablist" aria-label="Period">${SPP.map(([v, l]) => `<button type="button" role="tab" aria-selected="${v === k}" class="${v === k ? 'on' : ''}" data-act="spPer" data-v="${v}">${SEGL[v] || l}</button>`).join('')}</div></div>`; };
+  // each Activity list keeps its own period; the last 7 days to start with, because today is already at the top of the tab
+  const secP = (x) => ((P.S.tm.spSec = P.S.tm.spSec || {})[x] || 'l7');
+  P.A.spSec = (d) => { (P.S.tm.spSec = P.S.tm.spSec || {})[d.s] = d.v; };
   const bodyOf = (h) => { const i = h.indexOf('<div class="sp2-body">'); const r = i >= 0 ? takeEl(h, i, 'div') : null; return r ? h.slice(i + 22, r[1] - 6) : ''; };
   // Visits & calls: whole row opens a centred pop-up; objective and outcome as labels; date over a grey time; no "View details"
   function vcTab(h, s0) {
@@ -1092,7 +1109,7 @@
     { const k = per(); const ok = (o) => o.se === s.id && !o.kam && o.status !== 'Cancelled'; const inW = (o, a2, b2) => o.daysAgo >= a2 && o.daysAgo <= b2;
       const pw = k === 'today' ? [1, 1, 'yesterday'] : k === 'yday' ? [2, 2, 'the day before'] : k === 'week' ? [7, 7 + w1, 'the same days last week'] : null;
       const all = (D.orders || []).filter(ok); const prv = pw ? all.filter((o) => inW(o, pw[0], pw[1])) : [];
-      const g = P.sum(os, 'amount'); const sh = g ? P.sum(os, (o) => o.partnr || 0) / g : 0; const lbl = { today: 'today', yday: 'yesterday', week: 'this week', mtd: 'this month' }[k];
+      const g = P.sum(os, 'amount'); const sh = g ? P.sum(os, (o) => o.partnr || 0) / g : 0; const lbl = { today: 'today', yday: 'yesterday', week: 'this week', mtd: 'this month', l7: 'in the last 7 days' }[k];
       h = h.replace(/<b[^>]*>\d+<\/b> orders in the last 7 days vs \d+ the week before; Partnr is (<b[^>]*>)[^<]*<\/b> of order value/, (m0, bo) => `${bo}${P.num(os.length)}</b> order${os.length === 1 ? '' : 's'} ${lbl}${pw ? ` vs ${P.num(prv.length)} ${pw[2]}` : ''}; Partnr is ${bo}${P.pct(sh)}</b> of order value`); }
     const a = h.indexOf('<div class="sp2-body">'); if (a > 0) h = h.slice(0, a + 22) + block + h.slice(a + 22);
     return h.replace(/data-act="go" data-href="#\/order\/([^"]+)"/g, 'data-act="modal" data-n="t3ord" data-id="$1"');
@@ -1110,7 +1127,7 @@
     // 30 Nov user: the insights are one AI strip (text + one nudge), not a card with tiles
     h = h.replace(/<section class="card sp15-pi sp-ic[^"]*">[\s\S]*?<\/section>(?=\s*<div class="tbl-wrap")/, (blk) => { const ps = []; blk.replace(/<p>([\s\S]*?)<\/p>/g, (m0, t) => { ps.push(t.replace(/\s*·\s*\d+ already visited[^<]*$/, '')); return m0; }); const btn = (blk.match(/<a class="btn sm" data-act="nudge"[^>]*>[\s\S]*?<\/a>/) || [''])[0]; return ps.length ? `<div class="sp-ais ds-ai-strip">${ic('sparkle', 16)}<span>${ps.slice(0, 2).map((t) => (/[.!]$/.test(t.trim()) ? t.trim() : t.trim() + '.')).join(' ')}</span>${btn}</div>` : ''; });
     // 23 Nov user: the tag (Repeat order due, Follow-up overdue…) replaces the Next action text; Status keeps only the status
-    h = h.replace(/(<td class="[^"]*"><b>[^<]*<\/b>)(<div class="sp-bk-tags">[\s\S]*?<\/div>)(<\/td>(?:\s*<td[^>]*>[\s\S]*?<\/td>){3}\s*<td class="[^"]*">)(?:<b class="sp-nx">[^<]*<\/b>|[\s\S]*?(?=<\/td>))/g, '$1$3$2');
+    if (0) h = h.replace(/(<td class="[^"]*"><b>[^<]*<\/b>)(<div class="sp-bk-tags">[\s\S]*?<\/div>)(<\/td>(?:\s*<td[^>]*>[\s\S]*?<\/td>){3}\s*<td class="[^"]*">)(?:<b class="sp-nx">[^<]*<\/b>|[\s\S]*?(?=<\/td>))/g, '$1$3$2');
     h = h.replace(/<div class="sp15-pic[^"]*"\s*><b>Repeat orders due<\/b>[\s\S]*?<\/div><\/div>/, '');
     h = h.replace(/(<a class="btn sm" data-act="nudge"[^>]*>)Ask [^<]*(<svg[\s\S]*?<\/svg>)?<\/a>/g, '$1Send nudge</a>');
     return h.replace(/(<div class="sp-ica">[\s\S]*?)<a class="linkbtn"[^>]*>[^<]*<\/a>/g, '$1');
@@ -1119,11 +1136,11 @@
   Object.defineProperty(rc, 'noPeriod', { configurable: true, get: () => true }); // 30 Nov user: the period control moved onto the tabs that use it
   const orig = rc.render;
   // 23 Nov user: 4 tabs · Overview (with Attendance) · Today's activity · Visits, Calls & Orders · Customer Book
-  const TMAP = { attendance: 'overview', orders: 'vc', visits: 'vc', calls: 'vc', sales: 'overview', targets: 'overview', campaigns: 'overview', performance: 'overview', weeks: 'overview', focus: 'overview', incentives: 'overview', customers: 'book', mechanics: 'book', billed: 'book', beat: 'today', journey: 'today', nudges: 'today', activity: 'today', actions: 'today', followups: 'today', ctasks: 'today' };
+  const TMAP = { attendance: 'overview', orders: 'today', visits: 'today', calls: 'today', vc: 'today', sales: 'overview', targets: 'overview', campaigns: 'overview', performance: 'overview', weeks: 'overview', focus: 'overview', incentives: 'overview', customers: 'book', mechanics: 'book', billed: 'book', beat: 'today', journey: 'today', nudges: 'today', activity: 'today', actions: 'today', followups: 'today', ctasks: 'today' };
   const navFix = (h, s, tab) => h.replace(/<nav class="tabs sp2-tabs"[\s\S]*?<\/nav>/, (nav) => {
-    nav = nav.replace(/<a role="tab"[^>]*href="[^"]*[?&]tab=(?:orders|attendance)(?:&[^"]*)?"[^>]*>[\s\S]*?<\/a>/g, '');
+    nav = nav.replace(/<a role="tab"[^>]*href="[^"]*[?&]tab=(?:orders|attendance|vc)(?:&[^"]*)?"[^>]*>[\s\S]*?<\/a>/g, '');
     const n = (D.interactions || []).filter((i) => i.se === s.id).length + (D.orders || []).filter((o) => o.se === s.id && !o.kam).length;
-    nav = nav.replace(/(href="[^"]*[?&]tab=vc[^"]*"[^>]*>)Visits &amp; Calls(?:<span class="tc">\d+<\/span>)?/, `$1Visits, calls &amp; orders`); void n; /* 24 Nov user: the all-time count meant nothing */
+    nav = nav.replace(/(href="[^"]*[?&]tab=today[^"]*"[^>]*>)Today’s activity(?:<span class="tc">\d+<\/span>)?/, '$1Activity'); void n; /* 21 Dec user: Today's activity and Visits, calls & orders are one tab */
     return nav;
   });
   rc.render = function (R) {
@@ -1136,14 +1153,20 @@
     const html = sub(tab); let h = html;
     try {
       h = header(h, s); h = navFix(h, s, tab);
-      if (tab === 'vc') { h = vcTab(h, s); const ob = bodyOf(ordersTab(sub('orders'), s)); const i = h.indexOf('<div class="sp2-body">'); const r = i >= 0 ? takeEl(h, i, 'div') : null; if (r && ob) h = h.slice(0, r[1] - 6) + ob + h.slice(r[1] - 6); }
-      if (tab === 'today') h = todayTab(h, s); if (tab === 'book') h = bookTab(h);
+      if (tab === 'today') { h = todayTab(h, s);
+        /* 21 Dec user: Activity = today first, then Visits, Calls and Orders placed as separate sections, each with its own period */
+        const pick = (sec) => { const k = secP(sec); return `<div class="pseg t3-psg" role="tablist" aria-label="Period">${SPP.map(([v, l]) => `<button type="button" role="tab" aria-selected="${v === k}" class="${v === k ? 'on' : ''}" data-act="spSec" data-s="${sec}" data-v="${v}">${SEGL[v] || l}</button>`).join('')}</div>`; };
+        const at = (sec, fn) => { const f = P.S.f, o = f.period, w = P.S.tm.spDw, m = P.S.tm.vcm; f.period = secP(sec); P.S.tm.spDw = dwFor(secP(sec)); try { return fn(); } finally { f.period = o; P.S.tm.spDw = w; P.S.tm.vcm = m; } };
+        const list = (sec, mode, title) => at(sec, () => { P.S.tm.vcm = mode; const x = sub('vc'); return bodyOf(vcTab(x, s)).replace(/<div class="sp-vch"><h3>Visits &amp; calls<\/h3><\/div>/, `<div class="sp-vch"><h3>${title}</h3></div>${pick(sec)}`).replace('<section class="card"', `<section id="sp-${mode}s" class="card"`); });
+        const ords = at('o', () => bodyOf(ordersTab(sub('orders'), s)).replace(/<h3>Orders<\/h3><div class="sub">([^·]*·[^·]*?) ·[\s\S]*?<\/div><\/div><span class="sp"><\/span>/, `<h3>Orders placed</h3><div class="sub">$1</div></div><span class="sp"></span>${pick('o')}`).replace('<section class="card"><div class="ds-sh">', '<section id="sp-orders" class="card"><div class="ds-sh">'));
+        const i = h.indexOf('<div class="sp2-body">'); const r = i >= 0 ? takeEl(h, i, 'div') : null; if (r) h = h.slice(0, r[1] - 6) + list('v', 'visit', 'Visits') + list('c', 'call', 'Calls') + ords + (P.bpWhy ? P.bpWhy(s) : '') + h.slice(r[1] - 6);
+        const go = { visits: 'sp-visits', vc: 'sp-visits', calls: 'sp-calls', orders: 'sp-orders' }[t0]; if (go && P.S.tm.spGo !== R.hash && typeof document !== 'undefined') { P.S.tm.spGo = R.hash; setTimeout(() => { const e = document.getElementById(go); if (e) window.scrollTo({ top: e.getBoundingClientRect().top + window.scrollY - 80 }); }, 60); } } if (tab === 'book') h = bookTab(h);
       if (tab === 'overview') { const att = bodyOf(sub('attendance')).replace(/\s*<b>Suggested:[^<]*<\/b>/, '').replace('<div class="sp2-as">', '<div class="sp2-as t3-as">').replace(/<div class="sp2-fr">[\s\S]*?<\/span><\/div>/, ''); const b = h.indexOf('<div class="sp2-body">'); const e = h.lastIndexOf('</div>'); if (b > 0 && e > b) h = h.slice(0, b) + overview(s).replace(/<\/div>$/, att + '</div>') + h.slice(e); }
       // the page period sits on the tab row for the period-based tabs (Today's activity is today; the Customer Book is current)
-      if (tab === 'vc' || tab === 'overview') { const kk = per(); const ctl = `<div class="t3-persw"><div class="pseg" role="tablist" aria-label="Period">${SPP.map(([v, l]) => `<button type="button" role="tab" aria-selected="${v === kk}" class="${v === kk ? 'on' : ''}" data-act="fset" data-k="period" data-v="${v}">${SEGL[v] || l}</button>`).join('')}</div></div>`; h = /<div class="sp2-tabrow">/.test(h) ? h.replace(/(<div class="sp2-tabrow">[\s\S]*?<\/nav>)/, (m0) => m0 + ctl) : h.replace(/<nav class="tabs sp2-tabs"[\s\S]*?<\/nav>/, (nav) => `<div class="sp2-tabrow">${nav}${ctl}</div>`); }
+      if (tab === 'overview') { const kk = per(); const ctl = `<div class="t3-persw"><div class="pseg" role="tablist" aria-label="Period">${SPP.map(([v, l]) => `<button type="button" role="tab" aria-selected="${v === kk}" class="${v === kk ? 'on' : ''}" data-act="fset" data-k="period" data-v="${v}">${SEGL[v] || l}</button>`).join('')}</div></div>`; h = /<div class="sp2-tabrow">/.test(h) ? h.replace(/(<div class="sp2-tabrow">[\s\S]*?<\/nav>)/, (m0) => m0 + ctl) : h.replace(/<nav class="tabs sp2-tabs"[\s\S]*?<\/nav>/, (nav) => `<div class="sp2-tabrow">${nav}${ctl}</div>`); }
     } catch (err) { console.error(err); return html; }
     if (typeof document !== 'undefined') setTimeout(() => { try { document.querySelectorAll('.nav a').forEach((a) => { const hr = a.getAttribute('href'); if (hr === '#/team') a.classList.add('on'); }); document.querySelectorAll('.crumbs a').forEach((a) => { const hr = a.getAttribute('href') || ''; if (/^#\/team(\?|$)/.test(hr) && !/nv=1/.test(hr)) a.setAttribute('href', hr.replace(/^#\/team\??/, '#/team?nv=1' + (hr.includes('?') ? '&' : ''))); }); } catch (e) { /* headless */ } }, 0);
-    return `<div class="t3v t3-tab-${tab}">${h}</div>`;
+    return `<div class="t3v t3-tab-${tab}${tab === 'today' ? ' t3-tab-vc' : ''}">${h}</div>`;
   };
   // breadcrumb: back to My Team (new)
   const crumbs0 = rc.crumbs; if (crumbs0) rc.crumbs = function (R) { const c = crumbs0.apply(this, arguments); if (!NV(R) || !Array.isArray(c)) return c; return c.map(([l, hr]) => [l, hr ? String(hr).replace(/^#\/team(\?|$)/, (m0, q) => '#/team?nv=1' + (q ? '&' : '')) : hr]); };

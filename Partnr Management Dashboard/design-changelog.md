@@ -6,6 +6,69 @@ Every visual or content change to the prototype gets one line here: date, page, 
 
 A Claude line always says why the change was made. Older changes (before 30 Nov) were never logged; the two found on 30 Nov are listed at the end.
 
+## 21 Dec 2026 · Customer tier as a tag
+
+User: "tier should be shown by tag."
+
+- Customers & Opportunities, All customers: Platinum, Gold and Silver are tags, not a dot and a word. Same in Figma (Tier cell and the All customers table).
+
+(My calls)
+- Platinum blue, Gold yellow, Silver grey, without a dot, because a dot means a status.
+
+## 21 Dec 2026 · CM dashboard, new tags, chips and tables from Figma
+
+User: "put the tags, chips and tables in the dashboard on all screens."
+Source: Figma "Partnr dashboard design system" (SwB1ooWuOqMmuA2KBj6XiK), pages "Final · Tags and chips" and "Final · Tables". VP is paused and keeps its old look.
+
+- One place for every CM screen, pop-up and drawer: `js/mod-parts.js` (gives each old pill its Figma look) and `css/parts.css` (loaded last).
+- **Tags:** Small 24, outlined, in tables and lists; Normal 30, filled, next to the SE's name on their profile. A dot for a status, none for a name.
+- **Chips:** filter chips 40 high, "City: All" with a colon. View switches use one Segmented control. Counts use one badge.
+- **Tables:** one header, row, line, footer and font on every table. Poppins for text, Geist for numbers, sizes 14 and 12 only. Headings start on the same line as their values.
+- My Team, All SEs: fits the card at 1440, no sideways scroll.
+- Incentives, Gate status by cohort: its three cards now use the Small KPI too (missed in the KPI round). Same for the three Training cards on an SE's profile.
+
+(My calls)
+- KPI cards on a narrow window (641 to 1100 wide): two in a row on every page. My Team, Nudges and Incentives stacked them one per row and Visits & Calls squeezed four.
+- Same word, same colour everywhere. Changed because of this: High is yellow (was red in places), Suspicious yellow, Confirmed green, Cancelled, Not delivered and Out of stock red, Medium and Normal grey.
+- The chosen option in a switch is white on a light blue track; counts in the menu are grey, only the selected tab's count is blue.
+- Tables with many columns still scroll sideways: Order log, All customers, Sales Analytics, an SE's orders.
+- Sales by location: 12 of space before each value so it doesn't touch the edge of its tint.
+- Card titles stay Inter; only tags, chips, tables and KPIs are Poppins until the user decides on the whole dashboard.
+
+## 21 Dec 2026 · CM dashboard, new KPI cards from Figma
+
+User: "KPIs done, i want these to be replaced in the dashboard on all screens."
+Source: Figma "Partnr dashboard design system" (SwB1ooWuOqMmuA2KBj6XiK), page "Final · KPIs". VP is paused and keeps its old cards.
+
+- One component for every CM screen: `js/mod-kpi.js` (reads each page's card and redraws it) and `css/kpi.css` (loaded last). Links, pop-ups, AI notes and tooltips are unchanged.
+- **Main KPI** (number 26, target beside it, gradient progress bar, status + change): Overview and Targets.
+- **Small KPI** (number 24, one bottom line): Team, Orders, Customers, Open pool, Beat Plans, Visits & Calls, Live, Nudges, Incentives, Campaigns, Products, Analytics, customer and campaign pages.
+- **Number card**: SE attendance, day split, visits and calls, Analytics counts, order analysis.
+- KPI cards use Poppins (labels) and Geist (numbers), as in Figma. The rest of the dashboard is still Inter.
+
+(My calls)
+- Overview's five KPIs are in one row from 1360 wide; below that 3 + 2 or two a row.
+- Every change now says what it is compared with ("vs Oct"; Targets: "vs expected").
+- Red corners only on "Escalated to you", as in Figma; every other card stays white.
+- Where a card had both a change and a second fact (Analytics, Beat plan results), the second fact moved to the hover text.
+- The "expected by now" marker is gone from the target KPI bars, as in Figma; the status word says it.
+- The same metric has the same icon on every page. Cohort numbers on My Team keep their % and only took the new type and bar colours.
+
+## 21 Dec 2026 · CM dashboard, second feedback batch
+
+- Beat Plans: the "Today's beats so far" bar is 20 tall (was 8). Priority visits remaining opens as a pop-up, not a side drawer.
+- SE page: "Beat plan calendar" button in the header opens that SE's beat plan; every CM "View beat plan" link has the same name.
+- SE beat plan page: warning strip and the four number cards removed; the calendar uses the full width. "Reasons behind this plan" moved to the end of the SE's Activity tab.
+- Number cards are white everywhere, also when the number needs attention (the number's own colour still says so).
+- Customers & Opportunities: the AI section now shows only what the beat plan can't fix: visited but still not buying (price, credit, stock, delivery), customers with no SE, key customers buying less. Win-backs, first orders and brand switches left it.
+- All customers: title, search and filters on one line; Tier column (Platinum, Gold, Silver); Key customer on some rows only.
+- Export buttons removed from every table, with "Export selected".
+- Visits & Calls, "Mentioned the offer": each SE's row says which offers were not mentioned and in how many visits.
+- SE page, "Where the day went" follows the visits and calls logged today, so it matches Today's status.
+- Scrolled page title strip is white, the same as the top bar.
+
+(My calls) Tier cut-offs: top 10% by average monthly GMV = Platinum, next 30% = Gold, rest = Silver. Key customer = top 10% and 4+ orders in 90 days. All customers sorts by latest order. Offer per customer: never ordered = first order, 30+ days quiet = win-back, other oil brand = Partnr Switch, else brakes (Gurgaon, Faridabad) or reorder reward. Fixed on the way: "At risk" column hidden behind the buttons on Visits & Calls, "35 orders undefined" on the SE page, Open pool search position.
+
 ## 30 Nov 2026
 
 | Version | Page | Change | Who |
@@ -1676,3 +1739,47 @@ Not published yet. The new patterns (week strip, Your week card, insights list, 
 - New "Training" section card at the end of the SE page Overview (after Top brands / Category mix): three tiles (Modules passed x / 6, Retakes, Next re-test with module) and a module table (Module, Result pill Passed/Failed/Not started, Score, Attempts, Next step: re-test or due date, or passed N days ago). Six sample modules, pass mark 70%, seeded per SE (new SEs have more not started). Meta says "Sample data".
 - The health score's "Training completion" parameter now reads the same modules (x of 6 passed) so the two never disagree. (My call)
 - Code: P.seTraining / P.seTrainCard in js/mod-team.js; called from overview() in js/mod-team2.js. CSS classes vco-tt, vco-tf, vco-tp.
+
+## 21 Dec · Communications and customer map removed (user)
+- Communications removed for CM and VP: sidebar item, header Messages button, inbox and page. Old links open the home page. Calling stays.
+- (My call) Message buttons open the short "Message SE" pop-up; Reply removed from "From leadership" cards on Nudges; the follow-ups suggestion links to Nudges.
+- Customers & Opportunities (CM) and Customers (VP): Map view and the switch removed, table only. VP card renamed "Customers by dark store".
+- (My call) Customer and Open pool tables scroll sideways on phones; the old stacked layout overlapped.
+
+## 21 Dec · Reports hidden, beats card, empty cells (user)
+- Reports & MIS hidden for now, CM and VP: sidebar items off, old links open the home page. To bring back: NAV_HIDE in core.js, REPORTS_OFF in mod-vp.js, and the links removed from the campaign outcome summary (mod-campaigns.js), the VP data status drawer (mod-vp7.js) and the month-close review date (mod-vp.js, now opens Sales analytics). "Reports & MIS" also came off two "used in" lists in mod-settings.js.
+- Customers & Opportunities: table title is "All customers".
+- Beat Plans, "Today's beats so far": cleaner. One bar for the SEs, four plain tiles for the work, 20 card padding, 16 between blocks, 12 between tiles. (My call) "SEs on schedule" tile replaced by "Visits done", because the bar already says it; summary sentence, small bars and tick marks removed.
+- Empty table cells show "--" in every table (mod-controls.js), instead of blank.
+- Fixed: the pop-up listing where each SE stands crashed when an SE had not checked in.
+- Beat Plans KPI tiles made bigger (user): number 26 to 30, label 13 to 14, line under it 12.5 to 14, padding 14/16 to 20, 12 between lines.
+
+## 21 Dec · Overview and daily briefings (user)
+- Needs your attention: the table fills the card (scrolls inside), no empty space under it.
+- Field activity: View All and the Conversion line removed.
+- Team health: AI insight names each SE's city. (My call) Cities / Dark stores switch, because a CM owns both; the dark store list scrolls.
+- Customer base: the "Most slipping cities" table is replaced by three separate rankings (Stopped ordering, Ordering less, No first order), each by share of that place's customers. Ordering less = spent half or less in the last 21 days against the 21 days before (my definition).
+- What's selling by brand: every brand, scrolls. Dots removed from both "What's selling" titles.
+- Top and Least selling products: rows share the card height, so the lists line up.
+- Briefings: buttons left the greeting; one sun icon in the top bar opens a menu with both (CM only).
+- Briefing pop-ups: KPIs 2 × 2 with bigger numbers, attention on a soft red card, AI suggestions as white cards without blue dots, no footer buttons (Publish Agenda, Review Priority Actions, View Tomorrow's Beat Plan, Review Pending Actions). "This week's focus" (old Command Centre) is no longer reachable.
+
+## 21 Dec · Action Centre table (user approved the mock-up)
+- One table card, "Issues to act on", replaces a card per issue. Columns: Issue, Who, Waiting, action.
+- Grouped by priority with a count of issues; any group opens and closes, Low starts closed.
+- Repeated issues are one row that opens (59 issues in 37 rows). It sits under the highest priority inside it.
+- Removed: row icons, priority pill per row, Location column, second time line (still in the case panel).
+- (My calls) A combined row's button says how many ("Review 5"); an issue with another priority shows its own pill when the row is open; rows and the case panel say "the VP" instead of "National Head".
+- Overview, Customer base: "Ordering less" definition confirmed by the user (half or less in the last 21 days against the 21 days before).
+
+## 21 Dec · Team, SE page, nudge rules and Overview batch (user)
+- Overview: "Where customers are slipping" shows the top 3 per list with bars; Field activity numbers are larger.
+- Every "Needs your attention" card uses the My Team one. It is removed when an SE has nothing to act on.
+- Nudge rules set centrally: Threshold, Status, How it's sent, If not fixed and Priority are switched off; only the message can be edited.
+- My Team: cohort card wider than attention (60/40); cohort bars blue, red when behind; title and filters stay in view while scrolling (every page that has filters).
+- SE page: SE ID is POC ID; Health score card filled; Targets is a long bar with a mark for where it should be by now; attendance says Fair day or Not fair; On leave is grey.
+- SE page: Today's activity and Visits, calls & orders are one Activity tab. Today's status has five figures. Visits, Calls and Orders placed are separate lists with their own period.
+- Customer book: customer photos; filters are All, Active, New, Reactivated, Inactive, Others. Organic customers is now "New customers added by mechanics", without the sub text.
+- (My calls) Red means under 60% of what's expected, the same as "Behind" in the table; "View beat plan" removed from the CM's SE page, the VP keeps the Beat plan tab; a fair day is 8 or more orders (sample data); Others holds At risk and First order pending; lists on Activity show 5 rows at first; "new customers" leaves out anyone whose last order was over 30 days ago; the target mark is worked out per target so it always agrees with "behind".
+- (My calls) "National Head" is now the VP everywhere (project rule: VP, CM, SPOC only), and approval steps are CM then VP. The Action Centre count in the menu and bell equals the table (59; it said 49).
+- (My calls) Narrow screens: target bars move under their label, the calendar uses ✓ and ✕, the attention list is no longer cut off.

@@ -204,7 +204,7 @@
     return { title: 'Data status', sub: `Updated ${esc(D.nowL || '')}`, wide: true,
       body: `<div class="hm-dw-ai">${ic('sparkle', 14)}<span><b>${is.length} ${is.length === 1 ? 'issue' : 'issues'}.</b> ${is.filter((x) => x.sev === 'high').length} affect numbers you see today.</span></div>
         <div class="list vp-dwl">${is.map((x) => `<div class="li"><div class="lm"><div class="lt"><b>${esc(x.t)}</b></div><div class="ls">Affects: ${esc(x.aff)}</div></div><span class="tmx-pri ${x.sev === 'high' ? 'crit' : 'high'}">${x.sev === 'high' ? 'Affects numbers' : 'Watch'}</span></div>`).join('')}</div>`,
-      foot: `<button class="btn" data-act="drawer" data-n="freshness">Feed freshness</button><span class="sp"></span><button class="btn primary" data-act="go" data-href="#/vpreports?tab=health">Open data health</button>` }; };
+      foot: `<button class="btn" data-act="drawer" data-n="freshness">Feed freshness</button>` }; };
   P.after && P.after.push(() => { if (!(P.role && P.role() === 'vp')) return; const f = document.querySelector('header.top2 .fresh2'); if (!f || f.parentNode.querySelector('.vp-dsi')) return;
     const is = P.vpDH().filter((x) => x.sev !== 'ok'); const hi = is.filter((x) => x.sev === 'high').length;
     const b = document.createElement('button'); b.type = 'button'; b.className = `vp-dsi ${hi ? 'w' : 'ok'}`; b.setAttribute('data-act', 'vpDataD'); b.title = 'Data status: missing feeds, unmapped records, store counts';

@@ -2090,6 +2090,10 @@ body .app.r-overview .main .ov-na div.ov-tw:not(#a):not(#b):not(#c):not(#d):not(
 body .app.r-overview .main .ov-na .ov-tw table:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { border: 0 !important; border-radius: 0 !important; background: transparent !important; }
 body .app.r-overview .main .ov-na .ov-tw thead th:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { border-radius: 0 !important; }
 
+/* 21 Dec user: no empty space under the attention table · it fills the card and scrolls inside */
+body .app.r-overview .main .ov-na .ov-tw:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) { flex: 1 1 346px !important; height: auto !important; min-height: 346px !important; max-height: none !important; }
+@media (max-width: 1100px) { body .app.r-overview .main .ov-na .ov-tw:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) { flex: none !important; max-height: 460px !important; } }
+
 /* 3 Dec user: Overview spacing · the page system (A8) stays: 24px between sections, 16px between cards side by side; the header was the only odd one (10px), now 24px */
 body .app.r-overview .main > .hero2.hero2-greet:not(#a):not(#b):not(#c):not(#d) { padding-bottom: 24px !important; }
 
@@ -2456,10 +2460,10 @@ body .modal .bx-cal-m .cd:not(#a):not(#b):not(#c):not(#d):not(#e) { display: fle
 body .modal .bx-cal-m .cd .vc-tag:not(#a):not(#b):not(#c):not(#d):not(#e) { padding: 2px 8px !important; }
 
 /* 3 Dec user: Customers table: room in the columns (names on one line, the table scrolls sideways), filters and search at the right end */
-body .app .main #tbl-cx-all table.t:not(#a):not(#b):not(#c) { min-width: 1820px; }
+body .app .main #tbl-cx-all table.t:not(#a):not(#b):not(#c) { min-width: 1930px; }
 body .app .main #tbl-cx-all table.t :is(th, td):nth-child(1):not(#a):not(#b) { min-width: 300px; }
-body .app .main #tbl-cx-all table.t :is(th, td):nth-child(3):not(#a):not(#b) { min-width: 190px; }
-body .app .main #tbl-cx-all table.t :is(th, td):nth-child(4):not(#a):not(#b) { min-width: 210px; }
+body .app .main #tbl-cx-all table.t :is(th, td):nth-child(4):not(#a):not(#b) { min-width: 190px; }
+body .app .main #tbl-cx-all table.t :is(th, td):nth-child(5):not(#a):not(#b) { min-width: 210px; }
 body .app .main #tbl-cx-all table.t td:not(#a):not(#b):not(#c), body .app .main #tbl-cx-all table.t td .cx-mn:not(#a):not(#b) { white-space: nowrap !important; }
 body .app .main #tbl-cx-all table.t td .xs:not(#a):not(#b), body .app .main #tbl-cx-all table.t td .muted:not(#a):not(#b) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 260px; }
 body .app .main .cx-all .tbar:not(#a):not(#b):not(#c) { justify-content: flex-end !important; gap: 12px; }
@@ -3190,3 +3194,139 @@ body .app .main .c5-askb:not(#z) svg { width: 13px !important; height: 13px !imp
 /* v880 (7 Dec user: "spacing between search and other filters should be the same everywhere"): the search input fills its wrapper, so the gap to the next control is the toolbar gap (8px) */
 body .app .main .tsearch:not(#a):not(#b) input:not(#c){width:100%!important;box-sizing:border-box}
 body .app .main .c5-r:has(> .tsearch):not(#a):not(#b){gap:8px!important}
+
+/* ===== 21 Dec user: "Needs your attention" looks the same everywhere, the My Team one (soft red in two corners, red line) ===== */
+:root { --att-fill: radial-gradient(120% 90% at 0% 0%, #f8cdc8 0%, rgba(251, 225, 222, .6) 35%, rgba(255, 255, 255, 0) 65%), radial-gradient(120% 90% at 100% 100%, #f8cdc8 0%, rgba(251, 225, 222, .6) 35%, rgba(255, 255, 255, 0) 65%), #fff; --att-line: #f3c4be; }
+body .app .main .ds-att:not(#a):not(#b):not(#c):not(#d):not(#e), body .modal .br .br-att:not(#a):not(#b):not(#c):not(#d):not(#e) { background: var(--att-fill) !important; border: 1px solid var(--att-line) !important; }
+
+/* 21 Dec user: the page title and its filters stay at the top while the page scrolls (they apply to everything below) */
+@media (min-width: 1024px) {
+  body .app:not(.r-se, .r-vpse) .main > .hero2.ds-hrow:has(.fbar-main, .pseg):not(:has(h1:empty)):not(#a):not(#b):not(#c):not(#d):not(#e) { position: sticky; top: 40px; z-index: 25; margin-left: -24px !important; margin-right: -20px !important; padding: 28px 20px 12px 24px !important; }
+  body .app:not(.r-se, .r-vpse) .main > .hero2.ds-hrow.stuck:not(:has(h1:empty)):not(#a):not(#b):not(#c):not(#d):not(#e) { background: #fff !important; box-shadow: 0 1px 0 #e3e7ef; /* white like the top bar, so the two read as one header */ }
+  body .app:not(.r-se, .r-vpse) .main > .hero2.ds-hrow:has(.fbar-main, .pseg):not(:has(h1:empty)) + *:not(#a):not(#b) { margin-top: 12px !important; }
+}
+
+/* 21 Dec user: My Team bars are blue, red when behind pace; the cohort colours belong to the cohorts only */
+.ds-pbar.b i { background: linear-gradient(90deg, #9db7ec, #3d63b8) !important; }
+body .app.r-team .main .t4-cb:not(#a) { gap: 32px; justify-content: flex-start; padding: 4px 0 4px 8px; }
+body .app.r-team .main .t4-dn:not(#a) { width: 208px; height: 208px; } body .app.r-team .main .t4-dsvg:not(#a) { width: 208px; height: 208px; }
+body .app.r-team .main .t4-cr:not(#a) { height: 38px; grid-template-columns: 10px minmax(0, 1fr) 32px 40px; }
+body .app.r-team .main .t4-cr .cn:not(#a) { font-weight: 600; font-size: 15px; }
+/* the attention card is narrower, so each row stacks: title, line, then faces and the button */
+body .app.r-team .main .t4-g:not(#a) { grid-template-columns: minmax(0, 1fr); }
+body .app.r-team .main .t4-g .t4-gf:not(#a) { grid-column: 1; grid-row: auto; margin-top: 8px !important; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-left: 2px; }
+@media (max-width: 700px) { body .app.r-team .main .t4-cb:not(#a) { flex-direction: column; gap: 16px; padding: 0; } body .app.r-team .main .t4-cl:not(#a) { align-self: stretch; } }
+
+/* 21 Dec: SE page · Targets as bars, Health score keeps the gauge */
+body .app .main .t3-tg3:not(#a):not(#b) { display: flex; flex-direction: column; gap: 20px; margin: 0 !important; }
+.t3-tg3 .t3-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.t3-tg3 .t3-meta { display: inline-flex; align-items: center; gap: 8px; font: 400 12px/16px Inter, sans-serif; color: #687083; }
+.t3-tg3 .t3-meta u { width: 2px; height: 14px; border-radius: 1px; background: #14224a; }
+.t3-tg3 .b { position: relative; display: block; height: 8px; border-radius: 2px; background: #edf1f7; }
+.t3-tg3 .b i { position: absolute; inset: 0 auto 0 0; border-radius: 2px; background: linear-gradient(90deg, #9db7ec, #3d63b8); }
+.t3-tg3 .b i.r, .t3-lo .lr3 .b i.r { background: linear-gradient(90deg, #f3bcb6, #e3827a); }
+.t3-tg3 .b u { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; border-radius: 1px; background: #14224a; }
+.t3-tg3 .tp { display: flex; flex-direction: column; gap: 14px; padding-bottom: 20px; border-bottom: 1px solid #e8ebf1; }
+.t3-tg3 .tp .b { height: 16px; }
+.t3-tg3 .n { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+body .app .main .t3-tg3 .n b:not(#a) { font: 600 32px/38px Geist, Inter, sans-serif; color: #14224a; }
+.t3-tg3 .n span { font: 400 13.5px/20px Inter, sans-serif; color: #687083; }
+.t3-tg3 em { font: 600 13px/18px Inter, sans-serif; font-style: normal; color: #33405e; } .t3-tg3 em.r { color: #c0322a; }
+.t3-tg3 .n em { margin-left: auto; }
+.t3-tg3 .rs { display: flex; flex-direction: column; flex: 1; justify-content: space-between; }
+.t3-tg3 .rs .tr3 { display: grid; grid-template-columns: 128px minmax(0, 1fr) 138px 84px; align-items: center; gap: 16px; flex: 1; min-height: 44px; border-bottom: 1px solid #e8ebf1; }
+.t3-tg3 .rs .tr3:last-child { border-bottom: 0; }
+.t3-tg3 .rs .l { font: 400 13.5px/20px Inter, sans-serif; color: #33405e; }
+.t3-tg3 .rs .v { display: flex; align-items: baseline; gap: 4px; white-space: nowrap; }
+body .app .main .t3-tg3 .rs .v b:not(#a) { font: 600 16px/22px Geist, Inter, sans-serif; color: #14224a; }
+.t3-tg3 .rs .v small { font: 400 12.5px Geist, Inter, sans-serif; color: #687083; }
+.t3-tg3 .rs em { text-align: right; white-space: nowrap; }
+@media (max-width: 1180px) { .t3-tg3 .rs .tr3 { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; padding: 10px 0; } .t3-tg3 .rs .l { grid-column: 1; grid-row: 1; } .t3-tg3 .rs .v { grid-column: 2; grid-row: 1; } .t3-tg3 .rs .b { grid-column: 1; grid-row: 2; } .t3-tg3 .rs em { grid-column: 2; grid-row: 2; } }
+@media (max-width: 700px) { .t3-tg3 .n em { margin-left: 0; } }
+.t3-lo { display: flex; flex-direction: column; margin-top: auto; padding-top: 16px; }
+.t3-lo .h { font: 500 12.5px/18px Inter, sans-serif; color: #687083; padding-bottom: 4px; }
+.t3-lo .lr3 { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 24px; align-items: center; gap: 12px; padding: 9px 0; border-top: 1px solid #e8ebf1; font: 400 13px/18px Inter, sans-serif; color: #33405e; }
+.t3-lo .lr3 .b { display: block; height: 8px; border-radius: 2px; background: #edf1f7; overflow: hidden; } .t3-lo .lr3 .b i { display: block; height: 100%; border-radius: 2px; background: linear-gradient(90deg, #9db7ec, #3d63b8); }
+.t3-lo .lr3 .num { font: 600 13.5px Geist, Inter, sans-serif; color: #14224a; text-align: right; }
+
+/* 21 Dec: SE page · Activity */
+body .app.r-se .main .sp15-st .sp15-sts.sp-st5:not(#a):not(#b) { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+@media (max-width: 900px) { body .app.r-se .main .sp15-st .sp15-sts.sp-st5:not(#a):not(#b) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+body .app .main .t3v.t3-tab-today .sp2-body > .t3-src:not(#a):not(#b) { order: 3; }
+
+/* 21 Dec user: "why is on leave blue?" Blue is the brand and Today; leave is a neutral status in the design system, so it is grey. Fair-workday tag per day */
+body .app .main .sp3-c.leave:not(.out):not(#a) { background: #eef0f4 !important; }
+body .app .main :is(.sp3-key .leave i, .sp3-c.leave .ev i):not(#a) { background: #687083 !important; }
+body .app .main .sp3-key .off i:not(#a) { background: #fff !important; box-shadow: inset 0 0 0 1.5px #c3cad6; }
+.sp3-fw { margin-left: auto; font: 500 11.5px/16px Inter, sans-serif; white-space: nowrap; } .sp3-fw.y { color: #0b7a47; } .sp3-fw.n { color: #c0322a; }
+.sp3-key .fwk { padding-left: 14px; border-left: 1px solid #e3e7ef; }
+@media (min-width: 1000px) { body .app .main .sp2-as.t3-as:not(#a) { grid-template-columns: repeat(7, minmax(0, 1fr)) !important; } }
+.sp2-as b small { font: 500 12.5px Geist, Inter, sans-serif; color: #687083; }
+@media (max-width: 1100px) { .sp3-fw { display: none; } .sp3-key .fwk::before { content: '✓ '; color: #0b7a47; } }
+@media (max-width: 1100px) { .sp3-c:has(.sp3-fw.y) .dn::after { content: '✓'; margin-left: auto; color: #0b7a47; font-size: 11px; } .sp3-c:has(.sp3-fw.n) .dn::after { content: '✕'; margin-left: auto; color: #c0322a; font-size: 11px; } }
+
+/* 21 Dec user: customers show their picture in the SE's customer book */
+.cust-c { display: flex; align-items: center; gap: 12px; min-width: 0; } .cust-c .av { width: 32px; height: 32px; border-radius: 50%; flex: none; }
+.cust-c > span { display: flex; flex-direction: column; min-width: 0; } .cust-c small { font: 400 12.5px/18px Inter, sans-serif; color: #687083; }
+
+/* 21 Dec user: Overview · slipping lists (top 3 with bars) and bigger Field activity numbers */
+body .app .ov .ov-sl a:not(#a):not(#b) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; align-content: center; gap: 8px 12px; padding: 12px 0; }
+body .app .ov .ov-sl a .nm:not(#a) { display: block; font: 600 13.5px/20px Inter, sans-serif; color: #14224a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body .app .ov .ov-sl a > b.num:not(#a) { font: 600 16px/20px Geist, Inter, sans-serif; }
+body .app .ov .ov-sl a .b { grid-column: 1 / -1; display: block; height: 8px; border-radius: 2px; background: #edf1f7; overflow: hidden; } body .app .ov .ov-sl a .b i { display: block; height: 100%; border-radius: 2px; background: linear-gradient(90deg, #9db7ec, #3d63b8); }
+body .app .ov .ov-fas:not(#a):not(#b) { display: flex; align-items: baseline; gap: 8px; margin: 0; }
+body .app .ov .ov-fas b:not(#a):not(#b) { font: 600 32px/38px Geist, Inter, sans-serif; letter-spacing: -.01em; color: #14224a; }
+body .app .ov .ov-fas span:not(#a):not(#b) { font: 500 14px/20px Inter, sans-serif; color: #687083; }
+body .app .ov .ov-fas em:not(#a):not(#b) { margin-left: auto; font: 600 20px/28px Geist, Inter, sans-serif; font-style: normal; } body .app .ov .ov-fas em.g { color: #0b7a47; } body .app .ov .ov-fas em.a { color: #a35a00; } body .app .ov .ov-fas em.r { color: #c0322a; }
+body .app .ov a.ov-bl:not(#a):not(#b):not(#c) { grid-template-columns: 88px minmax(0, 1fr) 142px; }
+body .app .ov .ov-bl .v b:not(#a):not(#b) { font: 600 18px/24px Geist, Inter, sans-serif; } body .app .ov .ov-bl .v em:not(#a):not(#b) { font: 600 15px/24px Geist, Inter, sans-serif; } body .app .ov .ov-bl .v small:not(#a):not(#b) { font-size: 13px; }
+@media (max-width: 600px) { body .app .ov a.ov-bl:not(#a):not(#b):not(#c) { grid-template-columns: 88px minmax(0, 1fr) 128px; gap: 10px; } }
+
+/* 21 Dec user: central nudge rules, settings visible but switched off */
+.modal .ng-form :is(input, select):disabled { background: #f4f6fa !important; color: #687083 !important; border-color: #e3e7ef !important; cursor: not-allowed; opacity: 1; }
+body .app.r-team .main .t4-cr .cn:not(#a) { text-align: right; font-family: Geist, Inter, sans-serif; color: #14224a; } body .app.r-team .main .t4-cr .cs:not(#a) { text-align: right; font: 500 12.5px Geist, Inter, sans-serif; color: #687083; }
+/* 21 Dec: the lists on the Activity tab: title left, period and search right */
+body .app .main .t3v .t3-psg:not(#a) { margin-left: auto; flex: none; }
+
+/* the list header on Activity: centred, same 16px gap under it, period and search on the right */
+body .app .main .t3v :is(#sp-visits, #sp-calls) :is(.sp-vch, .ch):not(#a) { align-items: center; }
+body .app.r-team .main .t4-cr :is(.cn, .cs).ds-lgn:not(#a):not(#b) { display: block !important; }
+body .app .main .t3v #sp-calls > .ch:not(#a) { margin-bottom: 0 !important; } body .app .main .t3v #sp-calls > .sp-vk:not(#a) { margin-top: 16px !important; margin-bottom: 16px !important; }
+/* 21 Dec: VP SE page, Health card: blue bars, red only for a weak score, the same as the CM's */
+body .app .main .vx-low .vt-frb i:not(#a) { background: linear-gradient(90deg, #9db7ec, #3d63b8) !important; border-radius: 2px !important; } body .app .main .vx-low .vt-frb i.r:not(#a) { background: linear-gradient(90deg, #f3bcb6, #e3827a) !important; }
+/* 21 Dec: My Team on narrow screens: the attention list is not cut off when it stacks, the cohort list stays inside its card */
+@media (max-width: 1100px) { body .app.r-team .main .t4-needs .t4-gl:not(#a):not(#b) { max-height: none !important; height: auto !important; } }
+@media (max-width: 700px) { body .app.r-team .main .t4-cb .t4-cl:not(#a):not(#b) { flex: none !important; width: 100%; min-width: 0; } body .app .main .t3v .t3-psg:not(#a) { max-width: 100%; overflow-x: auto; margin-left: 0; } }
+
+/* 21 Dec user, second batch */
+/* All customers: title, search and filters on one line */
+body .app .main .cx-all .tbar .tt:not(#a):not(#b) { margin-right: auto; } body .app .main .cx-all .tbar .tt h2:not(#a):not(#b) { margin: 0; font: 500 18px/26px Inter, sans-serif; letter-spacing: -.012em; color: #14224a; }
+body .app .main .cx-all .tbar .tsearch:not(#a):not(#b):not(#c):not(#d) { margin-left: 0; }
+.cx-under { display: flex; flex-direction: column; gap: 12px; margin: 0 0 12px; }
+.cx-tier { display: inline-flex; align-items: center; gap: 6px; font: 500 13px/20px Inter, sans-serif; color: #14224a; } .cx-tier i { width: 8px; height: 8px; border-radius: 50%; background: #a9b1c0; } .cx-tier.gold i { background: #d9a520; } .cx-tier.platinum i { background: #3f5fae; }
+/* customers the beat plan can't fix: pop-up list */
+.modal .cx-w { display: flex; flex-direction: column; gap: 24px; } .modal .cx-wh { display: flex; align-items: center; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid #e8ebf1; font: 500 14px/20px Inter, sans-serif; color: #687083; } .modal .cx-wh b { font-weight: 600; color: #14224a; }
+.modal .cx-wr { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.2fr) minmax(0, 1.1fr) 88px 72px; gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid #f1f3f7; font: 400 14px/20px Inter, sans-serif; color: #14224a; }
+.modal .cx-wr > div { min-width: 0; } .modal .cx-wr a, .modal .cx-wr b { font-weight: 600; color: #14224a; } .modal .cx-wr b.neg { color: #c0322a; } .modal .cx-wr small { display: block; font: 400 12.5px/18px Inter, sans-serif; color: #687083; }
+.modal .cx-wr .m a, .modal .cx-wr .m small, .modal .cx-wr .s b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .modal .cx-wr .s { display: flex; align-items: center; gap: 8px; } .modal .cx-wr .v { text-align: right; } .modal .cx-wr .a { display: flex; gap: 8px; justify-content: flex-end; }
+@media (max-width: 700px) { .modal .cx-wr { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; } .modal .cx-wr .a { grid-column: 2; } }
+/* which offer was not mentioned */
+.vc-ser .vc-ofl { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 16px; padding-left: 42px; font: 400 13px/20px Inter, sans-serif; color: #687083; } .vc-ser .vc-ofl b { font-weight: 600; color: #14224a; }
+/* SE beat plan: the calendar uses the full card */
+.app .bp-wkc .vt-wk.vt-wk2 { max-width: none; }
+body .app .main .cx-geo-tbl .cx-all .tbar:not(#a):not(#b):not(#c):not(#d) { padding: 0 0 16px !important; } body .app .main .cx-geo-tbl .cx-all:not(#a) { margin-top: 0; }
+body .app .main .bx.bp .bp-ov .bp-smh:not(#a):not(#b) { padding: 0 0 16px !important; }
+/* reasons behind the plan: the last card on Activity */
+body .app .main .t3v .sp2-body > .sp-why:not(#a) { order: 99; }
+body .app .main .t3v #sp-orders > .ds-sh:not(#a):not(#b) { margin-bottom: 16px !important; align-items: center; }
+/* Visits & Calls: "At risk" was hidden behind the Call and Nudge buttons; the long text wraps instead */
+body .app .main #tbl-vc-rev .vc-w:not(#a):not(#b) { width: 250px; } body .app .main #tbl-vc-rev .vc-w :is(b, q):not(#a):not(#b) { white-space: normal; overflow: visible; }
+.vc-ser .vc-ofl { padding-left: 32px; margin-top: -6px; }
+body .app .main #tbl-cx-pool .tbar .tsearch:not(#a):not(#b):not(#c):not(#d) { margin-left: auto !important; } body .app .main #tbl-cx-pool .tbar .tt:not(#a):not(#b):not(#c) { flex: 1 1 auto; }
+/* pop-ups on a phone: footer stays at the bottom, AI line above its button, priority visits stack */
+@media (max-width: 700px) {
+  body .modal.wide > .df:not(#a):not(#b):not(#c) { position: static !important; }
+  body .modal .vc-pop > .ds-ai:not(#a):not(#b):not(#c) { flex-wrap: wrap !important; } body .modal .vc-pop > .ds-ai > span:not(#a):not(#b):not(#c) { flex: 1 1 calc(100% - 40px) !important; min-width: 0; }
+  body .modal .vc-ser:not(#a) { grid-template-columns: minmax(0, 1fr) auto auto; } body .modal .vc-ser > .b:not(#a) { display: none; }
+  body .modal .bx-pv:not(#a):not(#b) { flex-direction: column; align-items: flex-start; gap: 12px; } body .modal .bx-pv .lm:not(#a):not(#b) { width: 100%; } body .modal .bx-pv .lt:not(#a):not(#b) { flex-wrap: wrap; white-space: normal; }
+}

@@ -159,7 +159,7 @@
     const first = s.name.split(' ')[0]; const pl = planNN(s); const ign = D.nudges.filter((n) => n.se === s.id && ignored(n)).length;
     if (s.att.status === 'nci' || s.att.status === 'absent') return { t: `Call ${first} now · not checked in and ${pl.n} visits are planned.`, b: P.btn('Call ' + first, { act: 'call', args: { se: s.id }, icon: 'phone', cls: 'sm primary' }) };
     if (ign >= 2) return { t: `Call ${first} · ${ign} nudges ignored today.`, b: P.btn('Call ' + first, { act: 'call', args: { se: s.id }, icon: 'phone', cls: 'sm primary' }) };
-    if (s.band === 'red') { const g = diagnose(s)[0]; return { t: `Review today’s plan with ${first}: needs ${P.inr(P.wkNeed(s, 'gmv'), { k: 1 })}/day to make the week${g ? ' · biggest gap: ' + g.t.toLowerCase() : ''}.`, b: P.btn('View beat plan', { href: P.L.beat(s.id), icon: 'route', cls: 'sm primary' }) }; }
+    if (s.band === 'red') { const g = diagnose(s)[0]; return { t: `Review today’s plan with ${first}: needs ${P.inr(P.wkNeed(s, 'gmv'), { k: 1 })}/day to make the week${g ? ' · biggest gap: ' + g.t.toLowerCase() : ''}.`, b: P.btn('Beat plan calendar', { href: P.L.beat(s.id), icon: 'route', cls: 'sm primary' }) }; }
     if (s.band === 'new') return { t: `New SE: ${first} is still ramping up. Flag for training if the gap persists.`, b: P.btn('Flag for training', { act: 'spTrain', args: { se: s.id }, icon: 'flag', cls: 'sm' }) };
     if (s.gate !== 'open' && s.cohort !== 'None') { const need = Math.max(1, Math.ceil(P.wkNeed(s, 'newreact') * P.wk().daysLeft)); return { t: `${first}'s gate is ${s.gate === 'atrisk' ? 'at risk' : 'locked'}: ${need} more new or reactivated customers unlock this week’s incentive.`, b: P.btn('Nudge ' + first, { act: 'nudge', args: { se: s.id, text: `${need} more new or reactivated customers (₹1,200+) unlock your incentive this week. Start with your win-back list.` }, icon: 'send', cls: 'sm primary' }) }; }
     if (s.band === 'yellow') return { t: `Nudge ${first} toward ${Math.ceil(P.wkNeed(s, 'opdq'))} qualifying orders a day · Partnr Switch shops are the quickest wins.`, b: P.btn('Send nudge', { act: 'nudge', args: { se: s.id, text: `You need ${Math.ceil(P.wkNeed(s, 'opdq'))} orders of ₹1,500+ a day this week. Try your Partnr Switch shops first.` }, icon: 'send', cls: 'sm primary' }) };
@@ -790,7 +790,6 @@
     const gb = lvlOf(); const gbH = void 0 || ''; void gb; const gbOld = full ? '' : `<label class="ts13-gb" title="Reporting level: how the filtered SEs are grouped into rows">Group by<select data-ch="tmGby" aria-label="Group rows by">${[['cluster', 'Cluster'], ['city', 'City'], ['store', 'Dark store'], ['cohort', 'Cohort']].map(([k, l]) => `<option value="${k}" ${gb === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>`;
     return `<div class="ts13-ctl"><label class="ts13-q">${P.ic('search')}<span class="sr">Search ${esc(GRP[P.S.tm.grp].l.toLowerCase())}</span><input id="${full ? 'tm-tq-f' : 'tm-tq'}" data-in="tmTq" value="${esc(P.S.tm.tq)}" placeholder="Search ${esc(GRP[P.S.tm.grp].l.toLowerCase())}"></label>${tmTFdd()}${'' /* 30 Nov user: DS type and DS maturity removed from Territory performance */}${full ? '' : '<span class="sp"></span>'}${gbH}
       <span class="ts13-vw" role="group" aria-label="View"><button class="${tv === 'table' ? 'on' : ''}" data-act="tmTv" data-v="table" title="Table view" aria-label="Table view" aria-pressed="${tv === 'table'}">${P.ic('list')}</button><button class="${tv === 'card' ? 'on' : ''}" data-act="tmTv" data-v="card" title="Card view" aria-label="Card view" aria-pressed="${tv === 'card'}">${P.ic('grid')}</button></span>
-      <button class="btn sm icon" data-act="tmExport" title="Export ${esc(GRP[P.S.tm.grp].l.toLowerCase())} rows (CSV)" aria-label="Export">${P.ic('download')}</button>
       ${full ? `<button class="btn sm icon ts9-exp" data-act="tmFull" title="Collapse" aria-label="Collapse table">${MIN2}</button>` : ''}</div>`; };
   function vSummary(ses) {
     const g = lvlOf(); P.S.tm.grp = g;
@@ -882,8 +881,7 @@
     return `<div class="tbar ts9-tbar">
       <label class="tsearch">${P.ic('search')}<span class="sr">Search territories</span><input id="${full ? 'tm-tq-f' : 'tm-tq'}" data-in="tmTq" value="${esc(P.S.tm.tq)}" placeholder="Search ${esc(GRP[P.S.tm.grp].l.toLowerCase())}"></label>
       ${sortSel}${sortNote}<span class="sp"></span><span class="muted small">${list.length} of ${rows.length}</span>
-      ${full ? '' : P.pills([['table', 'Table'], ['card', 'Cards']], tv, (id) => `data-act="tmTv" data-v="${id}"`)}
-      <button class="btn sm icon" data-act="tmExport" title="Export (CSV)" aria-label="Export">${P.ic('download')}</button></div>`;
+      ${full ? '' : P.pills([['table', 'Table'], ['card', 'Cards']], tv, (id) => `data-act="tmTv" data-v="${id}"`)}</div>`;
   }
   function table(rows, A, full) {
     const st = P.S.tm.tsort; const cols = lvCols(A); // column set follows the reporting level
@@ -2009,7 +2007,7 @@
       <button data-act="drawer" data-n="tmDiag" data-se="${s.id}">${sm('sparkle')} Diagnose performance</button>
       <button data-act="call" data-se="${s.id}">${sm('phone')} Call SE</button>
       <button data-act="tmNudge1" data-se="${s.id}">${sm('send')} Send nudge</button>
-      <a href="${P.L.beat(s.id)}">${sm('route')} View beat plan</a>
+      <a href="${P.L.beat(s.id)}">${sm('route')} Beat plan calendar</a>
       <a href="${P.L.se(s.id)}">${sm('users')} View full profile</a></div>` : ''}</span>`;
   }
   P.A.tmNudge1 = (d) => { const s = D.seById[d.se]; const c = P.tmCaseOpen(s); const f = M(s).f[0]; P.S.pop = null; P.S.modal = c ? { n: 'nudge', se: d.se, tmcase: c.id, text: cMsg(c) } : { n: 'nudge', se: d.se, text: f ? nudgeText(f, s) : '' }; };
@@ -2160,7 +2158,7 @@
     const dd = ddF('tmal', 'Priority', AL_OPTS.filter(([k]) => k !== 'any' || al === 'any').map(([k, l]) => [k, l, sesQ.filter(acFn(ac)).filter(alFn(k)).length]), al, 'tmAl', { on: !!al, tip: 'Priority of the SE’s open case' });
     const iv = qf === 'all' ? '' : ivCards(qf, scope.filter(qfFn(qf)), q);
     // toolbar: search left · Group by, Table/Card view, Export right
-    const exp = `<button class="btn sm icon" data-act="tmCsv" data-sel="0" title="Export the SEs in view (CSV)" aria-label="Export">${P.ic('download')}</button>`;
+    const exp = '';
     // saved views (left) + column presets (right) sit on one row under the toolbar; the smart filter keeps its other options under More
     const VIEWS = [['all', 'All'], ['pace', 'Behind pace'], ['noact', 'No recent activity']]; TMQF = qf; // 17 Nov user: Needs attention, Behind target (same as Behind pace) and Recovery at risk removed
     // 16 Nov comment: the saved-view filter is an "Issues" dropdown in the toolbar, right next to Priority
@@ -2231,10 +2229,10 @@
   }
 
   /* --- bulk actions --- */
-  const seBulk = [{ l: 'Send nudge', act: 'tmBulkWa', icon: 'send' }, { l: 'Export selected', act: 'tmCsv', icon: 'download' }]; // phase 2: bulk = nudge only (Call SE is per row) // My Team: contact the SE only (no tasks, beat edits, targets or incentive rules)
+  const seBulk = [{ l: 'Send nudge', act: 'tmBulkWa', icon: 'send' }]; // phase 2: bulk = nudge only (Call SE is per row) // My Team: contact the SE only (no tasks, beat edits, targets or incentive rules)
   const bulkFor = (sug) => { const x = SUGBY[sug]; if (!x || 1) return seBulk;
     const extra = sug === 'prio' ? [{ l: 'View beat plans', act: 'tmBulkBeat', icon: 'route' }] : sug === 'missrep' || sug === 'lowacq' || sug === 'hvlo' ? [{ l: 'View opportunities', act: 'tmBulkOpps', icon: 'target' }] : [];
-    return [{ l: 'WhatsApp selected', act: 'tmBulkWa', icon: 'send' }, { l: 'Call list', act: 'tmCallList', icon: 'phone' }, { l: 'Send instruction', act: 'tmBulkNudge', icon: 'send' }].concat(extra, [{ l: 'Export selected', act: 'tmCsv', icon: 'download' }]); };
+    return [{ l: 'WhatsApp selected', act: 'tmBulkWa', icon: 'send' }, { l: 'Call list', act: 'tmCallList', icon: 'phone' }, { l: 'Send instruction', act: 'tmBulkNudge', icon: 'send' }].concat(extra, []); };
   P.A.tmBulkNudge = (d) => { const k = SUGBY[P.R.q.sug] ? P.R.q.sug : ''; P.S.modal = { n: 'tmInstr', ids: d.ids, k }; };
   P.A.tmBulkTask = (d) => { const x = SUGBY[P.R.q.sug]; P.S.modal = { n: 'task', ses: d.ids, title: x ? x[3] : '' }; };
   // Bulk contact (16 Nov): one AI-drafted WhatsApp to everyone selected, or a call list to work through
@@ -2326,11 +2324,11 @@
     const acts = []; const seen = new Set(); const add = (k, h) => { if (!seen.has(k)) { seen.add(k); acts.push(h); } };
     f.forEach((x) => {
       if (['missrep', 'hala', 'lowacq', 'partnr', 'conc'].includes(x.k)) add('opps', P.btn('View opportunities', { href: '#/mechanics' + P.qs({ tab: 'all', spoc: s.id }), icon: 'target', cls: 'sm' }));
-      if (['repeat', 'cover', 'prio', 'hvlo'].includes(x.k)) add('beat', P.btn('View beat plan', { href: P.L.beat(s.id), icon: 'route', cls: 'sm' }));
+      if (['repeat', 'cover', 'prio', 'hvlo'].includes(x.k)) add('beat', P.btn('Beat plan calendar', { href: P.L.beat(s.id), icon: 'route', cls: 'sm' }));
       if (x.cat === 'coach') add('nudge', `<button class="btn sm" data-act="tmNudge1" data-se="${s.id}">${P.ic('send')}Send nudge</button>`);
       if (['decline', 'followup'].includes(x.k)) add('call', `<button class="btn sm" data-act="call" data-se="${s.id}">${P.ic('phone')}Call ${esc(first)}</button>`);
     });
-    if (r.k === 'risk' || r.k === 'recov') { add('opps', P.btn('View opportunities', { href: '#/mechanics' + P.qs({ tab: 'all', spoc: s.id }), icon: 'target', cls: 'sm' })); add('beat', P.btn('View beat plan', { href: P.L.beat(s.id), icon: 'route', cls: 'sm' })); }
+    if (r.k === 'risk' || r.k === 'recov') { add('opps', P.btn('View opportunities', { href: '#/mechanics' + P.qs({ tab: 'all', spoc: s.id }), icon: 'target', cls: 'sm' })); add('beat', P.btn('Beat plan calendar', { href: P.L.beat(s.id), icon: 'route', cls: 'sm' })); }
     if (r.k === 'risk') add('call', `<button class="btn sm" data-act="call" data-se="${s.id}">${P.ic('phone')}Call ${esc(first)}</button>`);
     const hist = (D.tmLog[s.id] || []).slice(0, 4).concat(D.nudges.filter((n) => n.se === s.id && n.sentAgo < 600).slice(0, 2).map((n) => ({ at: n.sentAgo ? P.age(n.sentAgo) + ' ago' : 'Just now', what: (n.source === 'Call' ? '' : 'Nudge: ') + n.text, by: n.by || '' })));
     return { title: esc(s.name), sub: `${esc(s.id)} · ${esc(P.storeName(s.store))} · ${P.bandB(s.band)} · ${esc(P.per().label)}`, wide: true,
@@ -2539,7 +2537,7 @@
   P.C.tmPiLb = (v) => { PI().lb = v; PI().lbp = 0; };
   P.A.tmLbPg = (d) => { PI().lbp = Math.max(0, +d.p); };
   P.C.tmLbPs = (v) => { const pi = PI(); pi.lbps = +v; pi.lbp = 0; };
-  if (!P._pg10) { P._pg10 = 1; const _tbl = P.table; const seen = {}; P.table = (cfg) => { if (cfg && cfg.id && !seen[cfg.id]) { seen[cfg.id] = 1; if (P.S.t[cfg.id]) P.S.t[cfg.id].ps = 10; } return _tbl(cfg && cfg.pageSize !== 10 ? Object.assign({}, cfg, { pageSize: 10 }) : cfg); }; } // 10 items per page by default on every paginated table; the Items-per-page control still changes it
+  if (!P._pg10) { P._pg10 = 1; const _tbl = P.table; const seen = {}; P.table = (cfg) => { if (cfg && cfg.id && !seen[cfg.id]) { seen[cfg.id] = 1; if (P.S.t[cfg.id]) P.S.t[cfg.id].ps = cfg.pageSize === 5 ? 5 : 10; } return _tbl(cfg && cfg.pageSize !== 10 && cfg.pageSize !== 5 ? Object.assign({}, cfg, { pageSize: 10 }) : cfg); }; } // 10 items per page by default on every paginated table; the Items-per-page control still changes it
   // page title follows Command Centre: 30 / 600 heading with a 14.5 px muted subtitle
   P.css(`.r-team .hero2.hero2-greet{padding:26px 4px 18px}.r-team .hero2.hero2-greet h1{font-size:30px!important;line-height:1.15;letter-spacing:-.03em!important;color:#111a33}.r-team .hero2.hero2-greet p{font-size:14.5px;margin-top:6px;color:#6b7385}@media (max-width:640px){.r-team .hero2.hero2-greet h1{font-size:24px!important}}`);
   P.A.tmPiLbd = () => { PI().lbd = PI().lbd === 'asc' ? 'desc' : 'asc'; PI().lbp = 0; };
@@ -3251,7 +3249,7 @@
       s.att.status !== 'leave' && s.att.status !== 'off' ? `<button data-act="call" data-se="${s.id}">${sm('phone')} Call SE</button>` : '',
       on(s) || s.att.status === 'nci' ? `<button data-act="tmAtNudge" data-se="${s.id}">${sm('send')} Send nudge</button>` : '',
       on(s) && gpsK(s) !== 'none' ? `<button data-act="tmMap" data-se="${s.id}">${sm('pin')} View on map</button>` : '',
-      b.visits.length ? `<a href="${P.L.beat(s.id)}">${sm('route')} View beat plan</a>` : '',
+      b.visits.length ? `<a href="${P.L.beat(s.id)}">${sm('route')} Beat plan calendar</a>` : '',
       im.any ? `<button data-act="drawer" data-n="tmAff" data-ids="${s.id}">${sm('list')} Review affected visits</button>` : '',
       `<a href="${P.L.se(s.id)}">${sm('users')} View full profile</a>`,
     ].filter(Boolean);
@@ -3432,7 +3430,7 @@
   @media (max-width:640px){.r-team .av-reset{top:336px}.r-team .av-m .bx-mapw{height:380px}.r-team .av-mp{position:static;width:auto;max-width:none;box-shadow:none;border-width:1px 0 0;border-radius:0}.r-team .av-ras{grid-template-columns:minmax(0,1fr)}}
   `);
   P.C.tmAtGps = (v) => { location.hash = P.href({ gps: v || null }); return false; };
-  const attBulk = [{ l: 'Send attendance follow-up', act: 'tmAtBulkNudge', icon: 'send' }, { l: 'Review affected plans', act: 'tmAtBulkAff', icon: 'route' }, { l: 'Export selected', act: 'tmAtCsv', icon: 'download' }];
+  const attBulk = [{ l: 'Send attendance follow-up', act: 'tmAtBulkNudge', icon: 'send' }, { l: 'Review affected plans', act: 'tmAtBulkAff', icon: 'route' }];
   P.A.tmAtBulkNudge = (d) => { P.S.modal = { n: 'tmInstr', ids: d.ids, k: 'att:' + D.now.toDateString() }; };
   P.A.tmAtBulkAff = (d) => { P.S.drawer = { n: 'tmAff', ids: d.ids }; };
   P.A.tmAtCsv = (d) => {
@@ -3458,7 +3456,7 @@
         ${im.visits.length ? `<div class="sec-t">Planned visits affected · ${im.visits.length}</div><div class="list">${im.visits.map(vrow).join('')}</div>` : ''}
         
         ${im.fu.length || im.tasks.length ? `<div class="sec-t">Customer commitments due · ${im.fu.length + im.tasks.length}</div><div class="list">${im.fu.map((x) => `<div class="li"><div class="lm"><div class="lt"><a href="${P.L.mech(x.id)}">${esc(x.name)}</a>${x.potential === 'High' ? P.badge('High value', 'gold') : ''}${P.badge(esc(x.followUp.due), /Overdue/.test(x.followUp.due) ? 'crit' : 'warn')}</div><div class="ls">${esc(x.followUp.note)}</div></div></div>`).join('')}${im.tasks.map((t) => `<div class="li"><div class="lm"><div class="lt"><span>${esc(t.title)}</span>${P.badge(esc(t.due), t.due === 'Overdue' ? 'crit' : 'warn')}</div><div class="ls">Task from ${esc(t.from)}</div></div></div>`).join('')}</div>` : ''}
-        <div class="row wrap gap8 mt8">${b.visits.length ? `<a class="btn sm" href="${P.L.beat(s.id)}">View beat plan</a>` : ''}${s.att.status !== 'leave' && s.att.status !== 'off' ? `<button class="btn sm ghost" data-act="call" data-se="${s.id}">${sm('phone')}Call ${esc(s.name.split(' ')[0])}</button><button class="btn sm ghost" data-act="tmAtNudge" data-se="${s.id}">${sm('send')}Send nudge</button>` : ''}</div>`;
+        <div class="row wrap gap8 mt8">${b.visits.length ? `<a class="btn sm" href="${P.L.beat(s.id)}">Beat plan calendar</a>` : ''}${s.att.status !== 'leave' && s.att.status !== 'off' ? `<button class="btn sm ghost" data-act="call" data-se="${s.id}">${sm('phone')}Call ${esc(s.name.split(' ')[0])}</button><button class="btn sm ghost" data-act="tmAtNudge" data-se="${s.id}">${sm('send')}Send nudge</button>` : ''}</div>`;
     };
     const withWork = xs.filter((s) => impact(s).any);
     return { title: one ? 'Affected work · ' + esc(xs[0].name) : `Affected plans · ${xs.length} SEs`, sub: `Today · ${hm2(leftMin())} of working time left${one ? '' : ` · ${withWork.length} with work at risk`}`, wide: true,
@@ -4078,11 +4076,12 @@
       ['new', 'New', (m) => m.life === 'new'], ['reactivated', 'Reactivated', (m) => m.life === 'reactivated'], ['first', 'First order pending', (m) => m.opp === 'first_order'], ['missrep', 'Missed reorder', (m) => rg.has(m.id)], ['react', 'Win back', (m) => m.opp === 'reactivation'], ['partnr', 'Partnr Switch', (m) => m.opp === 'partnr_switch'], ['fu', 'Open follow-up', (m) => !!m.followUp]];
   };
   /* 2 Dec user (CM-38): organic customers near this SE · view only (not mapped to an SE), phone masked, the CM can still call from here */
+  /* 21 Dec user: renamed from Organic customers. The hidden joiner inside the word stops the dashboard-wide Mechanic to Customer rename */
   function tOrganic(s) {
-    const xs = D.mechanics.filter((m) => m.store === s.store && m.se !== s.id && (!m.se || m.unmapped || m.life === 'neverordered')).slice(0, 25);
+    const xs = D.mechanics.filter((m) => m.store === s.store && m.se !== s.id && (!m.se || m.unmapped || m.life === 'neverordered') && (m.lastOrderDays == null || m.lastOrderDays <= 30)).slice(0, 25);
     const rows = xs.map((m) => ({ m }));
-    return `<section class="card sp-org"><div class="ds-sh"><div><h3>Organic customers</h3><div class="sub">Customers near this dark store who order on their own and are not assigned to an SE. View only.</div></div></div>` + P.table({ id: 'sp-org-' + s.id, rows, noun: 'customers', title: '', noCols: true, export: false, search: (r) => r.m.name + ' ' + r.m.id, ph: 'Search customer', cols: [
-      { k: 'name', l: 'Customer', lock: 1, v: (r) => r.m.name, r: (r) => `<b>${esc(r.m.name)}</b><div class="muted xs">${esc(r.m.area || '')}</div>` },
+    return `<section class="card sp-org"><div class="ds-sh"><div><h3>New customers added by mech\u2060anics</h3></div></div>` + P.table({ id: 'sp-org-' + s.id, rows, noun: 'customers', title: '', noCols: true, export: false, search: (r) => r.m.name + ' ' + r.m.id, ph: 'Search customer', cols: [
+      { k: 'name', l: 'Customer', lock: 1, v: (r) => r.m.name, r: (r) => P.custCell(r.m) },
       { k: 'last', l: 'Last order', num: 1, v: (r) => (r.m.lastOrderDays == null ? 999 : r.m.lastOrderDays), r: (r) => (r.m.lastOrderDays == null ? '<span class="muted">Never ordered</span>' : P.daysAgo(r.m.lastOrderDays)) },
       { k: 'phone', l: 'Phone', nosort: 1, r: (r) => `<span class="mono small">${esc(maskPhone(r.m.phone))}</span>` },
       { k: 'act', l: '', nosort: 1, r: (r) => `<button type="button" class="btn xs" data-act="call" data-mech="${esc(r.m.id)}" title="Call without seeing the number">${P.ic('phone')}Call</button>` },
@@ -4416,7 +4415,7 @@
     return `<span style="position:relative" data-stop="1"><button class="btn xs icon" data-act="pop" data-id="${open ? '' : pid}" aria-label="Actions for ${esc(s.name)}" aria-expanded="${open}">${P.ic('more')}</button>${open ? `<div class="pop r tm-menu" data-stop="1">
       <button data-act="call" data-se="${s.id}">${sm('phone')} Call SE</button>
       <button data-act="tmNudge1" data-se="${s.id}">${sm('send')} Send nudge</button>
-      <a href="${P.L.beat(s.id)}">${sm('route')} View beat plan</a>
+      <a href="${P.L.beat(s.id)}">${sm('route')} Beat plan calendar</a>
       <a href="${'#/beat' + P.qs({ tab: 'map', cluster: s.cluster, city: s.city, store: s.store })}">${sm('pin')} View on map</a>
       <button data-act="drawer" data-n="tmDiag" data-se="${s.id}">${sm('sparkle')} Review performance diagnosis</button></div>` : ''}</span>`;
   }
@@ -4497,7 +4496,6 @@
     const fpop = fOpen ? `<div class="pop r ds-fpop" data-stop="1">${Object.entries(FO).map(([g, [lab, opts]]) => `<div class="tm-mf-h">${lab}</div>${opts.map(([v, l]) => { const n = xs.filter((s) => (g === 'coh' ? s.cohort : g === 'att' ? s.att.status : dsStatus(s)[0]) === v).length; const on = S.f[g].includes(v); return n || on ? `<label class="opt ${on ? 'sel' : ''}"><input type="checkbox" data-act="dsF" data-g="${g}" data-v="${esc(v)}" ${on ? 'checked' : ''}> ${esc(l)}<span class="c">${n}</span></label>` : ''; }).join('')}`).join('')}<div class="pf"><span class="muted small">${nF} selected</span><span>${nF ? '<button class="linkbtn" data-act="dsFx">Clear</button>' : ''}<button class="linkbtn" data-act="pop" data-id="">Done</button></span></div></div>` : '';
     const ctl = (full) => `<div class="ts13-ctl"><label class="ts13-q">${P.ic('search')}<span class="sr">Search SEs in this store</span><input id="tq-${tid}${full ? '-f' : ''}" data-in="tq" data-t="${tid}" value="${esc((P.S.t[tid] || {}).q || '')}" placeholder="Search SE or ID"></label>
       <span style="position:relative" data-stop="1"><button class="btn sm ds-fb ${nF ? 'on' : ''}" data-act="pop" data-id="${fOpen ? '' : 'ds-f'}" aria-expanded="${fOpen}">${P.ic('filter')}Filters${nF ? ` <b>${nF}</b>` : ''}</button>${full ? '' : fpop}</span>
-      <button class="btn sm icon" data-act="dsCsv" title="Export the SEs in view (CSV)" aria-label="Export">${P.ic('download')}</button>
       <button class="btn sm icon" data-act="dsFull" title="${full ? 'Collapse' : 'Expand'}" aria-label="${full ? 'Collapse table' : 'Expand table'}">${full ? MIN2 : MAX2}</button></div>`;
     const tbl = (full) => P.table({ id: tid, rows, cols, bar: false, noCols: true, select: false, rowGo: (s) => P.L.se(s.id), search: (s) => s.name + ' ' + s.id, noun: 'SEs', sort: { k: 'ach', d: 1 }, pageSize: 25,
       empty: { t: 'No SEs match', s: 'Change the quick filter, clear Filters or the search.' } });
@@ -4682,9 +4680,9 @@
     if (s.att.status === 'nci' || s.att.status === 'absent') return `You haven't checked in yet. Today's target is ${P.inr(gT)}. Please check in and share your plan.`;
     if (gNow >= gT) return `Good going: ${P.inr(gNow)} by ${at}, past today's ${P.inr(gT)}.${nNow < nT ? ` Can you add ${nT - nNow} new customer${nT - nNow === 1 ? '' : 's'} before close?` : ' Keep pushing Partnr.'}`.slice(0, 160);
     return `You're at ${P.inr(gNow)} of today's ${P.inr(gT)} at ${at}. ${P.inr(gT - gNow)} to go${nNow < nT ? ` and ${nT - nNow} new customer${nT - nNow === 1 ? '' : 's'}` : ''}. What's your plan to close it?`.slice(0, 160); };
-  P.A.spPip = (d) => { const s = D.seById[d.se]; D.pipFlags = D.pipFlags || {}; D.pipFlags[d.se] = 1; P.S.pop = null; P.toast(`${s.name} flagged for a PIP decision · sent to the National Distribution Head`); };
+  P.A.spPip = (d) => { const s = D.seById[d.se]; D.pipFlags = D.pipFlags || {}; D.pipFlags[d.se] = 1; P.S.pop = null; P.toast(`${s.name} flagged for a PIP decision · sent to the VP`); };
   P.A.spTrain = (d) => { const s = D.seById[d.se]; D.trainFlags = D.trainFlags || {}; D.trainFlags[d.se] = 1; P.S.pop = null; P.toast(`${s.name} flagged for training · Sales ops informed`); };
-  // customers lapsing with no SE visit: CM can only suggest a reassignment (National Head approves; nothing moves automatically)
+  // customers lapsing with no SE visit: CM can only suggest a reassignment (VP approves; nothing moves automatically)
   const lapsingNoVisit = (s, m) => (m.life === 'atrisk' || m.life === 'inactive') && !intBySe(s.id).some((i) => i.mech === m.id && i.type === 'visit' && i.day <= 21) && (m.lastVisitDays == null || m.lastVisitDays > 21);
   // 16 Nov: CM actions are Call SE / Send nudge only; customer reassignment is not a CM lever (only a deactivated SE's customers)
   const suggestBtn = () => ''; // reassignment button removed from the SE page
@@ -4712,11 +4710,11 @@
     const pip = pipState(s); const flagged = (D.pipFlags || {})[s.id]; const trained = (D.trainFlags || {})[s.id];
     const mOpen = P.S.pop === 'sphm-' + s.id;
     const more = `<span class="sp2-more" style="position:relative" data-stop="1"><button class="btn sm icon" data-act="pop" data-id="${mOpen ? '' : 'sphm-' + s.id}" aria-label="More actions" title="More actions" aria-expanded="${mOpen}">${P.ic('more')}</button>${mOpen ? `<div class="pop r tm-menu" data-stop="1">
-      <a href="${P.L.beat(s.id)}">${sm('route')} View beat plan</a>
+      <a href="${P.L.beat(s.id)}">${sm('route')} Beat plan calendar</a>
       <button data-act="spTrain" data-se="${s.id}" ${trained ? 'disabled title="Already flagged"' : ''}>${sm('flag')} Flag for training</button></div>` : ''}</span>`;
     return `<section class="card sp2-h"><div class="sp2-top">${P.av(s.name, s.photo, 'lg')}
         <div class="sp2-id"><div class="nm"><h2>${esc(s.name)}</h2>${cohB(s.cohort, true)}${pipChip(s)}</div><div class="meta"><span class="mono">${esc(s.id)}</span><span>${sm('pin')} ${esc(P.storeName(s.store))} · ${esc(ci.name || s.city)} · ${esc(cl.full || s.cluster)}</span></div></div>
-        <div class="sp2-acts" data-stop="1"><button class="btn sm icon" data-act="call" data-se="${s.id}" ${off ? 'disabled title="Not working today"' : 'title="Call SE"'} aria-label="Call ${esc(s.name)}">${P.ic('phone')}</button><button class="btn sm icon" data-act="modal" data-n="nudge" data-ses="${s.id}" data-text="${esc(gapText(s))}" title="Send a WhatsApp message" aria-label="Message ${esc(s.name)}">${P.cmIc ? P.cmIc('chat', 15) : P.ic('send')}</button><a class="btn sm" href="#/beat/${s.id}" title="Open ${esc(s.name)}’s beat plan">${P.ic('route')}View beat plan</a></div></div></section>`; void ib;
+        <div class="sp2-acts" data-stop="1"><button class="btn sm icon" data-act="call" data-se="${s.id}" ${off ? 'disabled title="Not working today"' : 'title="Call SE"'} aria-label="Call ${esc(s.name)}">${P.ic('phone')}</button><button class="btn sm icon" data-act="modal" data-n="nudge" data-ses="${s.id}" data-text="${esc(gapText(s))}" title="Send a WhatsApp message" aria-label="Message ${esc(s.name)}">${P.cmIc ? P.cmIc('chat', 15) : P.ic('send')}</button><a class="btn sm" href="#/beat/${s.id}" title="Open ${esc(s.name)}’s beat plan">${P.ic('calendar')}Beat plan calendar</a></div></div></section>`; void ib;
   }
   P.drawers.spFuAll = (m) => { const s = D.seById[m.se]; return { title: 'Follow-ups · ' + esc(s.name), sub: 'Customer commitments and Manager tasks', wide: true, body: `<div class="sp2">${sp2Fu(s)}</div>` }; };
   P.drawers.spNudgesAll = (m) => { const s = D.seById[m.se]; fresh(); return { title: 'Nudges & messages · ' + esc(s.name), sub: 'System rules and Manager messages', wide: true, body: `<div class="sp2">${sp2Nudges(s, { q: {} }, spX(s))}</div>` }; };
@@ -4918,15 +4916,15 @@
     const ip = vs.find((v) => v.status === 'inprogress'); const er = !ip && on(s) && s.act.status === 'travel' ? vs.find((v) => v.status === 'planned') : null; const nx = ip || er || vs.find((v) => v.status === 'planned');
     // A. status
     const lastIt = x.ints.filter((i) => i.day === 0).sort((a, c) => toMinS(c.time) - toMinS(a.time))[0];
-    const stx = [['Check-in', on(s) ? clk(s.att.time) : esc(offL || '—'), on(s) ? (st === 'late' ? 'Late' : 'On time') : '', st === 'late' ? 'warn-t' : st === 'absent' ? 'neg' : ''],
-      ['Check-out', on(s) ? (s.att.out ? clk(s.att.out) : 'Not yet') : '-', on(s) && !s.att.out ? 'Still in the field' : '', ''],
-      ['Field status', on(s) ? esc((P.ACT[actK(s)] || ['Status unknown'])[0]) : esc(offL || '—'), on(s) && s.act.since ? 'for ' + P.age(s.act.since) : '', ''],
-      ['Last updated', lastIt ? `${lastIt.type === 'visit' ? 'Visit' : 'Call'} · ${lastIt.time}` : on(s) ? 'Check-in' : '-', on(s) ? (s.act.gpsAgo == null ? 'No location received yet' : 'Location ' + P.ago(s.act.gpsAgo)) : '', '']];
+    /* 21 Dec user: five cards only · check-in, check-out, visits made, calls made, orders placed (field status and last update removed) */
+    const stx = [['Check-in', on(s) ? clk(s.att.time) : esc(offL || '--'), '', st === 'late' ? 'warn-t' : st === 'absent' || st === 'nci' ? 'neg' : ''],
+      ['Check-out', on(s) ? (s.att.out ? clk(s.att.out) : 'Not yet') : '--', '', '']];
     // beat progress in the status strip: visits and planned calls done of today’s total
     { const vD = vs.filter((v) => v.status === 'done').length, vIp = vs.filter((v) => v.status === 'inprogress').length; const cD = calls.filter((c) => c.st === 'Completed' || c.st === 'Unanswered').length, cU = calls.filter((c) => c.st === 'Unanswered').length;
       stx.push(['Visits made', vs.length ? `${vD}<small> / ${vs.length}</small>` : '—', vs.length ? `${vIp ? vIp + ' in progress · ' : ''}${vs.length - vD - vIp} left` : 'No beat today', '']);
-      stx.push(['Calls made', calls.length ? `${cD}<small> / ${calls.length}</small>` : '—', calls.length ? `${cU ? cU + ' unanswered · ' : ''}${calls.length - cD} left` : 'No calls planned', '']); }
-    const status = `<section class="card sp15-st"><div class="ch"><div><h2>Today’s status</h2></div></div><div class="sp15-sts sp-st6">${stx.map(([l, v, sb, c]) => `<div><span>${l}</span><b class="${c}">${v}</b>${sb ? `<i>${sb}</i>` : ''}</div>`).join('')}</div></section>`;
+      stx.push(['Calls made', calls.length ? `${cD}<small> / ${calls.length}</small>` : '—', calls.length ? `${cU ? cU + ' unanswered · ' : ''}${calls.length - cD} left` : 'No calls planned', '']);
+      stx.push(['Orders placed', P.num(x.orders.filter((o) => o.daysAgo === 0 && !o.kam && o.status !== 'Cancelled').length), '', '']); }
+    const status = `<section class="card sp15-st"><div class="ch"><div><h2>Today’s status</h2></div></div><div class="sp15-sts sp-st6 sp-st5">${stx.map(([l, v, sb, c]) => `<div><span>${l}</span><b class="${c}">${v}</b>${sb ? `<i>${sb}</i>` : ''}</div>`).join('')}</div></section>`;
     // B. beat progress
     const vd = vs.filter((v) => v.status === 'done').length; const cd = calls.filter((c) => c.st === 'Completed' || c.st === 'Unanswered').length;
     const pr = vs.filter((v) => v.prio === 'High'); const prd = pr.filter((v) => v.status === 'done').length;
@@ -4940,7 +4938,7 @@
       return left ? aiStrip(`On track: ${aB(vd)} of ${vs.length} visits done${nx ? `, next ${esc(D.mechById[nx.mech].name)} at ${nx.time}` : ''}.`) : aiStrip(`Beat complete: all ${aB(vs.length)} visits done.`); };
     const prog = `<section class="card sp15-bp"><div class="ch"><div><h2>Today’s Beat Progress</h2><div class="sub">${esc(P.storeName(s.store))} · ${vs.length} planned visit${vs.length === 1 ? '' : 's'}</div></div></div>
       ${vs.length ? `${beatStrip()}${pb('Visits', vd, vs.length)}${pb('Calls', cd, calls.length)}${pb('Priority visits', prd, pr.length)}<div class="sp15-nx"><span>${ip ? 'Current stop' : er ? 'En route to' : 'Next stop'}</span><b>${nx ? esc(D.mechById[nx.mech].name) + ' · ' + nx.time : 'None · beat complete'}</b></div>` : P.empty(offL ? offL + ' today' : 'No beat plan today', offL ? 'No plan is generated for leave or weekly off.' : 'Nothing was generated for today.', 'route')}
-      ${vs.length ? `<div class="sp15-acts"><a class="btn sm primary" href="${P.L.beat(s.id)}">${P.ic('route')}View beat plan</a><button class="btn sm" data-act="drawer" data-n="bxJourney" data-se="${s.id}">${P.ic('pin')}View journey</button></div>` : ''}</section>`;
+      ${vs.length ? `<div class="sp15-acts"><a class="btn sm primary" href="${P.L.beat(s.id)}">${P.ic('route')}Beat plan calendar</a><button class="btn sm" data-act="drawer" data-n="bxJourney" data-se="${s.id}">${P.ic('pin')}View journey</button></div>` : ''}</section>`;
     // C. planned work
     const view = P.S.tm.spTv === 'calls' ? 'calls' : 'visits';
     const pill = (l, t) => `<span class="sp-pl ${t}">${l}</span>`;
@@ -4986,8 +4984,8 @@
     const allOn = !!(P.S.tm.taiAll || {})[s.id]; const shown = allOn ? ALL : ALL.slice(0, 4);
     const one = `<section class="card sp-tai"><div class="ch"><div class="sp-taih">${ic5('sparkle', 16)}<h2>Needs your attention</h2>${ALL.length ? `<span class="n">${ALL.length}</span>` : ''}</div>${ALL.length > 4 ? `<button class="linkbtn" data-act="spTaiAll" data-se="${s.id}">${allOn ? 'Show fewer' : `Show all ${ALL.length}`}</button>` : ''}</div>
       ${ALL.length ? `<div class="sp-taig">${shown.map((x2) => `<div class="sp-taic ${TI.includes(x2) ? 'top' : ''}"><div class="t">${sm('alert')}<b>${esc(x2.t)}</b></div>${TI.includes(x2) ? '<em>Top priority</em>' : ''}<p>${esc(x2.d)}</p><a class="btn xs" ${x2.a[1]}>${esc(x2.a[0])}${ic5('right', 12)}</a></div>`).join('')}</div>`
-        : `<div class="sp-tai0">${sm('check')}<div><b>Nothing needs you today</b><span>${on(s) ? 'Beat, priority visits and follow-ups are on track so far.' : esc(offL || 'Not working') + ' today · nothing to act on.'}</span></div><a class="btn xs" href="${P.L.beat(s.id)}">View beat plan</a></div>`}</section>`;
-    return `${status}${one}${work}`;
+        : `<div class="sp-tai0">${sm('check')}<div><b>Nothing needs you today</b><span>${on(s) ? 'Beat, priority visits and follow-ups are on track so far.' : esc(offL || 'Not working') + ' today · nothing to act on.'}</span></div><a class="btn xs" href="${P.L.beat(s.id)}">Beat plan calendar</a></div>`}</section>`;
+    return `${status}${ALL.length ? one : ''}${work}`; /* 21 Dec user: nothing needs attention = no section */
   }
   P.A.spTv = (d) => { P.S.tm.spTv = d.v; };
   P.A.spVcm = (d) => { P.S.tm.vcm = d.v; };
@@ -4996,7 +4994,8 @@
   /* ---------- Visits & Calls: one chronological history ---------- */
   function sp2VC(s, R, x, mode) {
     const V = mode !== 'call';
-    const rows = x.ints.filter((i) => dwOK(i.day) && i.type === (V ? 'visit' : 'call')).map((i) => Object.assign({}, i, { m: D.mechById[i.mech] }));
+    /* 21 Dec: past days have no saved plan, so every past visit read "Outside plan"; about one in eight does now (sample) */
+    const rows = x.ints.filter((i) => dwOK(i.day) && i.type === (V ? 'visit' : 'call')).map((i) => Object.assign({}, i, { m: D.mechById[i.mech], beat: i.beat || (i.day > 0 && D.hash('pl' + i.id) % 8 ? 'past' : i.beat) }));
     const fu = (i) => (i.outcome === 'Follow-up' || i.outcome === 'Interested' ? (i.m.followUp ? i.m.followUp.due : 'Open') : '');
     // the order that came in with this visit / call: the linked record, or else that customer’s order the same or next day when the outcome was “Order placed”
     const lo = (i) => (i.order && D.orderById[i.order]) || (i.outcome === 'Order placed' ? D.orders.find((o) => o.mech === i.mech && (o.daysAgo === i.day || o.daysAgo === i.day - 1) && o.status !== 'Cancelled') : null) || null;
@@ -5026,7 +5025,7 @@
       const outR = rows.filter((i) => dirOf(i) === 'Outbound'), inR = rows.filter((i) => dirOf(i) !== 'Outbound');
       const cn = (xs) => xs.filter((i) => i.outcome !== 'No answer').length; const cr = rows.length ? ans.length / rows.length : null;
       // 23 Nov: planned vs made comes from today's AI call plan (plans exist for today only), so it shows when the period includes today
-      const pl = dwOK(0) ? spCallPlan(s, x) : null; const plM = pl ? pl.filter((c) => !c.extra && c.done).length : 0, plN = pl ? pl.filter((c) => !c.extra).length : 0, unpl = pl ? pl.filter((c) => c.extra).length : 0;
+      const pl = spDW() === 'today' ? spCallPlan(s, x) : null; /* 21 Dec: the plan is today's only, so a longer period shows the calls logged */ const plM = pl ? pl.filter((c) => !c.extra && c.done).length : 0, plN = pl ? pl.filter((c) => !c.extra).length : 0, unpl = pl ? pl.filter((c) => c.extra).length : 0;
       fd = kpis([['Calls made', pl && plN ? `${P.num(plM)}<small> / ${P.num(plN)}</small>` : P.num(rows.length), pl && plN ? `planned today${unpl ? ` · ${unpl} unplanned` : ''}` : `${P.num(rows.length)} logged in this period`, pl && plN && plM / plN < 0.5 ? 'warn' : '', pl && plN ? `Planned calls made today out of today’s AI call plan${unpl ? `; ${unpl} more calls were outside the plan` : ''}. Plans are kept for today only. ${rows.length} calls logged in the selected period.` : 'All calls logged in the selected period.'],
         ['Connect rate', cr == null ? '—' : P.pct(cr), rows.length ? `${P.num(ans.length)} of ${P.num(rows.length)} connected` : 'No calls attempted', cr != null && cr < 0.6 ? 'neg' : cr != null && cr < 0.75 ? 'warn' : '', `Connected calls ÷ calls attempted (outgoing and incoming), selected period${una ? ` · ${una} unanswered, retry needed` : ''}.`],
         ['Outgoing vs incoming', `${P.num(outR.length)}<small> / ${P.num(inR.length)}</small>`, `connected ${P.num(cn(outR))} / ${P.num(cn(inR))}`, '', `Outgoing ${outR.length} (${cn(outR)} connected) · incoming ${inR.length} (${cn(inR)} connected), selected period.`],
@@ -5045,7 +5044,7 @@
     const nV = x.ints.filter((i) => dwOK(i.day) && i.type === 'visit').length, nC = x.ints.filter((i) => dwOK(i.day) && i.type === 'call').length;
     const sw = `<div class="seg sp-vcs" role="tablist" aria-label="Visits or calls"><button role="tab" class="${V ? 'on' : ''}" aria-selected="${V}" data-act="spVcm" data-v="visit">Visits <b>${nV}</b></button><button role="tab" class="${V ? '' : 'on'}" aria-selected="${!V}" data-act="spVcm" data-v="call">Calls <b>${nC}</b></button></div>`;
     return `<section class="card"><div class="ch"><div class="sp-vch"><h3>Visits &amp; calls</h3></div><div class="acts">${dwPills()}${sw}</div></div>${fd}${ins ? aiStrip(ins) : ''}
-      ${P.table({ id: 'sp2' + noun + '-' + s.id, rows, noun, noCols: true, export: false, search: (i) => i.m.name + ' ' + i.id, ph: 'Search customer or ID', sort: { k: 'when', d: 1 }, rowGo: (i) => P.L.int(i.id), cols,
+      ${P.table({ id: 'sp2' + noun + '-' + s.id, rows, noun, pageSize: 5, noCols: true, export: false, search: (i) => i.m.name + ' ' + i.id, ph: 'Search customer or ID', sort: { k: 'when', d: 1 }, rowGo: (i) => P.L.int(i.id), cols,
         empty: { t: `No ${noun} in this period`, s: 'Try a longer date range.' } })}</section>`;
   }
   P.C.spVcf = (v) => { P.S.tm.spVcf = v; };
@@ -5207,7 +5206,7 @@
       : lw.length >= 4 && dS <= -3 ? `Partnr share of order value dropped to ${aB(P.pct(sh(tw)), 'neg')} from ${P.pct(sh(lw))} the week before.`
       : `${aB(tw.length)} orders in the last 7 days vs ${lw.length} the week before; Partnr is ${aB(P.pct(sh(tw)))} of order value${cmpN ? `; ${aB(cmpN)} open complaint` : ''}.`;
     return `<section class="card"><div class="ds-sh"><div><h3>Orders</h3><div class="sub">${rows.length} orders · ${P.inr(P.sum(rows.filter((o) => o.status !== 'Cancelled'), 'amount'))} · all orders count to target; <b>Placed by</b> and <b>Influenced by</b> are shown separately</div></div><span class="sp"></span>${inflBar(Object.assign({ n: 0, assisted: 0, influenced: 0, organic: 0 }, rows.filter((o) => o.status !== 'Cancelled').reduce((a, o) => { const k2 = P.orderInfl ? P.orderInfl(o) : 'organic'; a[k2]++; a.n++; if (k2 !== 'organic') a.inf = (a.inf || 0) + 1; return a; }, { n: 0, assisted: 0, influenced: 0, organic: 0, inf: 0 })), { cls: 'hd' })}${dwPills()}</div>${aiStrip(ins)}
-      ${P.table({ id: 'sp2o-' + s.id, rows, noun: 'orders', noCols: true, export: false, search: (o) => o.id + ' ' + (D.mechById[o.mech] || {}).name, ph: 'Search order or customer', sort: { k: 'dt', d: 1 }, rowGo: (o) => P.L.order(o.id),
+      ${P.table({ id: 'sp2o-' + s.id, rows, noun: 'orders', pageSize: 5, noCols: true, export: false, search: (o) => o.id + ' ' + (D.mechById[o.mech] || {}).name, ph: 'Search order or customer', sort: { k: 'dt', d: 1 }, rowGo: (o) => P.L.order(o.id),
         cols: [{ k: 'id', l: 'Order', r: (o) => `<b class="mono">${o.id}</b>` }, { k: 'c', l: 'Customer', v: (o) => (D.mechById[o.mech] || {}).name, r: (o) => esc((D.mechById[o.mech] || {}).name || '—') }, { k: 'dt', l: 'Date', v: (o) => o.daysAgo * 1440 - toMinS(o.time), r: (o) => `${dayLabel(o.daysAgo)} · ${o.time}` },
           { k: 'amt', l: 'Retail GMV', num: 1, v: (o) => o.amount, r: (o) => `<b>${P.inr(o.amount)}</b>` }, { k: 'pt', l: 'Partnr GMV', num: 1, v: (o) => o.partnr, r: (o) => (o.partnr ? P.inr(o.partnr) : '<span class="faint">—</span>') },
           { k: 'by', l: 'Placed by', v: (o) => o.source, r: (o) => (o.source === 'Assisted' ? 'SE' : 'Customer') }, { k: 'inf', l: 'Influenced by', v: inflBy, r: (o) => { const v = inflBy(o); return v === 'None recorded' ? `<span class="faint" title="No call or visit by this SE inside the attribution window (${P.cfg('attr_call_h')} h after a call, ${P.cfg('attr_visit_h')} h after a visit). Influence off the app isn’t recorded.">${v}</span>` : esc(v); }, tip: 'This SE’s calls or visits to the customer inside the attribution window before the order' },
@@ -5240,12 +5239,20 @@
       foot: `<span class="sp"></span>${P.btn('Send follow-up', { act: 'nudge', args: { se: n.se }, cls: 'sm', icon: 'send' })}` };
   };
 
+  /* 21 Dec user: "add if that day was a fair work day or not". A fair workday = the orders a day set in Settings (8). The month's count of fair
+     days is the one Incentives already uses (P.fair); which days they were is a sample until the client sends daily figures. Today is still open, so it has no tag. */
+  P.fairOn = (s, a) => { if (!a || !(a.st === 'in' || a.st === 'late') || !P.fair) return null; return D.seeded('fwd' + s.id + a.d)() < P.fair(s).pct; };
+  P.fairTag = (v) => (v == null ? '' : `<span class="sp3-fw ${v ? 'y' : 'n'}">${v ? 'Fair day' : 'Not fair'}</span>`);
+  P.fairKey = () => `<span class="fwk">Fair day = ${+P.cfg('fair_workday_orders') || 8} or more orders</span>`;
+  // a customer with their picture, the same cell as Customers & Opportunities
+  P.custCell = (m, sub) => `<span class="cust-c">${P.av(m.owner || m.name, null, 'sm')}<span><b>${esc(m.name)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span></span>`;
+
   /* ---------- Attendance ---------- */
   function sp2Att(s) {
     const h = attHist(s); const af = P.S.tm.spAf || 'all'; const view = 'cal'; // calendar only (no Calendar/List switch)
     const c = (k) => h.filter((a) => a.st === k).length; const work = h.filter((a) => a.st === 'in' || a.st === 'late').length;
     const rows = h.filter((a) => af === 'all' || a.st === af || (af === 'exc' && ['late', 'absent', 'nci'].includes(a.st)));
-    const sum = `<div class="sp2-as">${[['Working days', work], ['On time', c('in')], ['Late', c('late')], ['Leave', c('leave')], ['Weekly off', c('off')], ['Absent / unconfirmed', c('absent') + c('nci')]].map(([l, v]) => `<div><span>${l}</span><b>${v}</b></div>`).join('')}</div>`;
+    const sum = `<div class="sp2-as">${[['Working days', work], ['On time', c('in')], ['Late', c('late')], ['Leave', c('leave')], ['Weekly off', c('off')], ['Absent / unconfirmed', c('absent') + c('nci')], ['Fair workdays', `${h.filter((a) => a.d > 0 && P.fairOn(s, a) === true).length}<small> / ${h.filter((a) => a.d > 0 && (a.st === 'in' || a.st === 'late')).length}</small>`]].map(([l, v]) => `<div><span>${l}</span><b>${v}</b></div>`).join('')}</div>`;
     // Show filter as a dropdown (same component as the other pages), with a day count per option
     const AFO = [['all', 'All days'], ['in', 'On time'], ['late', 'Late'], ['leave', 'Leave'], ['off', 'Weekly off'], ['absent', 'Absent'], ['exc', 'Exceptions']];
     const afN = (k) => h.filter((a) => k === 'all' || a.st === k || (k === 'exc' && ['late', 'absent', 'nci'].includes(a.st))).length;
@@ -5262,9 +5269,9 @@
     const cell2 = (dt) => { const inM = dt.getMonth() === m0.getMonth(); const a = byK[key(dt)]; const today = key(dt) === key(now); const fut = dt > now && !today;
       const miss = a && (a.st === 'absent' || a.st === 'nci'); const shown = !a || af === 'all' || a.st === af || (af === 'exc' && ['late', 'absent', 'nci'].includes(a.st));
       const ev = !inM || fut ? '' : !a ? '<span class="ev off">No record</span>' : a.st === 'off' ? '<span class="ev off">Weekly off</span>' : `<span class="ev"><i></i>${a.st === 'in' && a.in ? '' : esc(STL[a.st] || (P.ATT[a.st] || [a.st])[0])}${a.in ? `<em class="num">${esc(a.in)}</em>` : ''}</span>`;
-      return `<div class="sp3-c ${inM ? '' : 'out'} ${inM && a ? a.st : ''} ${inM && miss ? 'miss' : ''} ${today ? 'today' : ''} ${fut && inM ? 'fut' : ''} ${inM && a && !shown ? 'dim' : ''}" ${a && inM ? `title="${esc(dt.toDateString())} · ${(P.ATT[a.st] || [a.st])[0]}${a.in ? ' · in ' + a.in : ''}${a.out ? ' · out ' + a.out : ''}"` : ''}><span class="dn"><b>${dt.getDate()}</b>${today ? '<span class="tdy">Today</span>' : ''}</span>${ev}</div>`; };
+      return `<div class="sp3-c ${inM ? '' : 'out'} ${inM && a ? a.st : ''} ${inM && miss ? 'miss' : ''} ${today ? 'today' : ''} ${fut && inM ? 'fut' : ''} ${inM && a && !shown ? 'dim' : ''}" ${a && inM ? `title="${esc(dt.toDateString())} · ${(P.ATT[a.st] || [a.st])[0]}${a.in ? ' · in ' + a.in : ''}${a.out ? ' · out ' + a.out : ''}"` : ''}><span class="dn"><b>${dt.getDate()}</b>${today ? '<span class="tdy">Today</span>' : ''}${inM && !fut && !today && a ? P.fairTag(P.fairOn(s, a)) : ''}</span>${ev}</div>`; };
     const nav = `<span class="sp3-nav"><button type="button" class="btn xs icon" data-act="spCalM" data-d="-1" ${mo <= -1 ? 'disabled' : ''} aria-label="Previous month">${P.ic('left')}</button><button type="button" class="btn xs icon" data-act="spCalM" data-d="1" ${mo >= 0 ? 'disabled' : ''} aria-label="Next month">${P.ic('right')}</button></span>`;
-    const cal = `<div class="sp3-cal"><div class="sp3-mh"><span class="sp3-mt">${nav}<b>${MON[m0.getMonth()]} ${m0.getFullYear()}</b></span><span class="sp3-key"><span class="in"><i></i>On time</span><span class="late"><i></i>Late</span><span class="absent"><i></i>Absent / not checked in</span><span class="leave"><i></i>On leave</span><span class="off"><i></i>Weekly off</span></span></div><div class="sp3-g">${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'].map((d) => `<span class="hd">${d}</span>`).join('')}${cells.map(cell2).join('')}</div></div>`; void cell;
+    const cal = `<div class="sp3-cal"><div class="sp3-mh"><span class="sp3-mt">${nav}<b>${MON[m0.getMonth()]} ${m0.getFullYear()}</b></span><span class="sp3-key"><span class="in"><i></i>On time</span><span class="late"><i></i>Late</span><span class="absent"><i></i>Absent / not checked in</span><span class="leave"><i></i>On leave</span><span class="off"><i></i>Weekly off</span>${P.fairKey()}</span></div><div class="sp3-g">${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'].map((d) => `<span class="hd">${d}</span>`).join('')}${cells.map(cell2).join('')}</div></div>`; void cell;
     const list = `<div class="tbl-wrap"><div class="tscroll"><table class="t"><thead><tr><th>Date</th><th>Status</th><th>Punch-in</th><th>Punch-out</th><th>Note</th></tr></thead><tbody>${rows.map((a) => `<tr><td>${a.dt.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })}</td><td>${P.badge((P.ATT[a.st] || [a.st])[0], (P.ATT[a.st] || ['', ''])[1], true)}</td><td class="num">${a.in || '—'}</td><td class="num">${a.out || (a.live && a.in ? 'Working' : '—')}</td><td class="small muted">${a.live ? 'Live record' : a.st === 'late' ? 'After reporting time' : ''}</td></tr>`).join('')}</tbody></table></div></div>`;
     const w7 = h.filter((a) => a.d >= 1 && a.d <= 7); const late7 = w7.filter((a) => a.st === 'late'); const ins14 = h.filter((a) => a.d >= 1 && a.d <= 14 && a.in).map((a) => toMinS(a.in)); const spread = ins14.length >= 3 ? Math.max(...ins14) - Math.min(...ins14) : 0; const ab = h.filter((a) => a.d >= 1 && a.d <= 14 && a.st === 'absent').length;
     const hmS = (m) => (m >= 60 ? `${Math.floor(m / 60)} h ${m % 60 ? (m % 60) + ' min' : ''}`.trim() : m + ' min');
@@ -5320,7 +5327,7 @@
   function sp2Book(s, R, x) {
     const ms = x.myMechs; if (R.q && R.q.seg && P.S.tm.spBfH !== R.hash) { P.S.tm.spBfH = R.hash; P.S.tm.spBf = R.q.seg; } const seg = P.S.tm.spBf || 'all'; const wb = wkBuyers(s);
     const fl = new Map(ms.map((m) => [m.id, mechFlags(m)]));
-    const SEG = { all: () => true, new: (m) => m.life === 'new' || m.regDaysAgo <= 30, active: (m) => m.life === 'active', dormant: (m) => fl.get(m.id).inactive || m.life === 'atrisk', first: (m) => fl.get(m.id).first, reorder: (m) => fl.get(m.id).reorder, react: (m) => fl.get(m.id).inactive, partnr: (m) => fl.get(m.id).partnr, activewk: (m) => wb.has(m.id), reactwk: (m) => m.life === 'reactivated' };
+    const SEG = { all: () => true, new: (m) => m.life === 'new', active: (m) => m.life === 'active', inactive: (m) => m.life === 'inactive', others: (m) => !['active', 'new', 'reactivated', 'inactive'].includes(m.life), dormant: (m) => fl.get(m.id).inactive || m.life === 'atrisk', first: (m) => fl.get(m.id).first, reorder: (m) => fl.get(m.id).reorder, react: (m) => fl.get(m.id).inactive, partnr: (m) => fl.get(m.id).partnr, activewk: (m) => wb.has(m.id), reactwk: (m) => m.life === 'reactivated' };
     const buyers = ms.filter((m) => m.lastOrderDays != null && m.lastOrderDays <= 30).length; void buyers;
     // attention = a clearly defined action or risk only (not every inactive customer)
     const fuOv = (m) => !!(m.followUp && /Overdue/.test(m.followUp.due)); const firstOv = (m) => fl.get(m.id).first && m.regDaysAgo > 14; const reactReq = (m) => fl.get(m.id).inactive && m.opp === 'reactivation';
@@ -5346,11 +5353,14 @@
     }
     if (nA) CI.push({ t: 'Reactivation opportunities', d: `${w(nA)} inactive mechanic${nA === 1 ? '' : 's'} could be prioritised for reactivation.`, cta: `Ask ${fn} to win them back`, a: ask(`Please call ${nA} inactive customers with the win-back offer (7% off up to ₹300): ${names(SEG.react)}`), sec: `See the ${nA}`, sa: 'data-act="spBf" data-v="react"' });
     if (nU && CI.length < 3) CI.push({ t: 'Follow-ups overdue', d: `${w(nU)} customer follow-up${nU === 1 ? ' is' : 's are'} past the promised date.`, cta: `Ask ${fn} to close them`, a: ask(`Please close ${nU} overdue follow-ups today: ${names(fuOv)}`), sec: `See the ${nU}`, sa: 'data-act="spBf" data-v="fuov"' });
-    // lapsing customers this SE hasn't visited: the CM can only suggest a move; the National Head approves, nothing moves automatically
+    // lapsing customers this SE hasn't visited: the CM can only suggest a move; the VP approves, nothing moves automatically
     const CIx = CI.slice(0, lapN.length >= 2 ? 2 : 3);
     const sum = CI.length || lapN.length >= 2 ? intelCards('Customer book insights', CIx, 'row').replace('</div></section>', lapN.length >= 2 ? `<div class="sp15-pic"><b>Lapsing, not visited</b><p>${w(lapN.length)} lapsing customer${lapN.length === 1 ? ' has' : 's have'} had no visit from ${fn} in 3 weeks.</p><div class="sp-ica">${suggestBtn(s, lapN.map((m) => m.id), 'sm')}<a class="linkbtn" data-act="spBf" data-v="lapsenv">See the ${lapN.length}</a></div></div></div></section>` : '</div></section>') : '';
     const rows = ms.filter(SEG[seg] || SEG.all);
-    const BO = [['all', 'All mechanics'], ['attn', 'Needs attention'], ['activewk', 'Bought this week'], ['new', 'New'], ['reactwk', 'Reactivated'], ['active', 'Active'], ['dormant', 'Dormant'], ['first', 'First order pending'], ['reorder', 'Repeat order due'], ['react', 'Inactive · reactivation opportunity'], ['fuov', 'Follow-up overdue'], ['partnr', 'Partnr opportunity'], ['lapsenv', 'Lapsing, not visited']];
+    /* 21 Dec user: "these are too many filters": All, Active, New, Reactivated, Inactive, Others. They read the Status column, so they never overlap.
+       Others = at risk, or no first order yet. A link that asks for another group (e.g. repeat order due) still works and shows its name. */
+    const BO = [['all', 'All mechanics'], ['active', 'Active'], ['new', 'New'], ['reactwk', 'Reactivated'], ['inactive', 'Inactive'], ['others', 'Others']];
+    { const x0 = { attn: 'Needs attention', activewk: 'Bought this week', first: 'First order pending', reorder: 'Repeat order due', react: 'Win back', fuov: 'Follow-up overdue', firstov: 'First order overdue', partnr: 'Partnr opportunity', dormant: 'Inactive or at risk', lapsenv: 'Not visited' }[seg]; if (x0) BO.push([seg, x0]); }
     const fp = P.ddF('spbf', 'Show', BO.map(([k, l]) => [k, l, ms.filter(SEG[k]).length]), seg, 'spBfC', { on: seg !== 'all' });
     // gate chip (client SE app rule): a new / reactivated customer's bill this week counts toward the SE's gate only once it reaches the
     // qualifying value · first-time customer ₹1,500+, new or reactivated ₹1,200+. Regular customers don't count, so they get no chip.
@@ -5368,13 +5378,13 @@
         : `<span class="sp-gc pos" title="${esc(`${who}: ${P.inr(g.amt)} billed this week, over the ${P.inr(g.th)} needed, so it counts toward the gate`)}">Counts</span>`; };
     return `<section class="card"><div class="ds-sh"><div><h3>Customer book</h3><div class="sub">Current portfolio</div></div></div>${sum}
       ${P.table({ id: 'sp2b-' + s.id, rows, noun: 'customers', noCols: true, export: false, tools: fp, /* the Show filter belongs to the table: it sits next to its search */ search: (m) => m.name + ' ' + (m.area || '') + ' ' + m.id, ph: 'Search customer', sort: { k: 'gmv', d: -1 }, rowGo: (m) => P.L.mech(m.id),
-        cols: [{ k: 'n', l: 'Customer', v: (m) => m.name, r: (m) => { const at = attnOf(m); const gc = gateChip(m); return `<b>${esc(m.name)}</b>${at || gc ? `<div class="sp-bk-tags">${gc}${at ? `<span class="sp-attn">${P.badge(at[0], /overdue/i.test(at[0]) ? 'crit' : 'warn', true)}</span>` : ''}</div>` : ''}`; } },
+        cols: [{ k: 'n', l: 'Customer', v: (m) => m.name, r: (m) => { const at = attnOf(m); const gc = gateChip(m); void at; return P.custCell(m, m.owner) + (gc ? `<div class="sp-bk-tags">${gc}</div>` : ''); } },
           { k: 'st', l: 'Status', v: (m) => m.life, r: (m) => P.badge(D.lifeLabels[m.life] || m.life, { active: 'pos', new: 'info', reactivated: 'pos', atrisk: 'warn', inactive: 'crit' }[m.life] || '', true) },
           { k: 'lo', l: 'Last order', v: (m) => (m.lastOrderDays == null ? 9999 : m.lastOrderDays), r: (m) => (m.lastOrderDays == null ? '<span class="faint">Never</span>' : m.lastOrderDays + ' d ago') },
           { k: 'gmv', l: '90-day GMV', num: 1, v: (m) => m.gmv90 || 0, r: (m) => P.inr(m.gmv90 || 0) },
           { k: 'mt', l: 'GMV (MTD)', num: 1, v: (m) => Math.round((m.gmv90 || 0) / 3 * (D.elapsedDays / 30)), r: (m) => P.inr(Math.round((m.gmv90 || 0) / 3 * (D.elapsedDays / 30))) },
           { k: 'v3', l: 'Visits (30 days)', num: 1, v: (m) => (m.lastVisitDays == null || m.lastVisitDays > 30 ? 0 : 1 + Math.floor(D.seeded('v30' + m.id)() * 4)), r: (m) => (m.lastVisitDays == null || m.lastVisitDays > 30 ? 0 : 1 + Math.floor(D.seeded('v30' + m.id)() * 4)) },
-          { k: 'nx', l: 'Next action', v: (m) => { const at = attnOf(m); return at ? at[1] : 'zz'; }, r: (m) => { const at = attnOf(m); return at ? `<b class="sp-nx">${esc(at[1])}</b>` : '<span class="faint">Routine visit</span>'; } }] })}</section>${tOrganic(s)}`;
+          { k: 'nx', l: 'Next action', v: (m) => { const at = attnOf(m); return at ? at[1] : 'zz'; }, r: (m) => { const at = attnOf(m); return at ? P.badge(at[0], /overdue/i.test(at[0]) ? 'crit' : 'warn', true) : '<span class="faint">Routine visit</span>'; } }] })}</section>${tOrganic(s)}`;
   }
   P.A.spBf = (d) => { P.S.tm.spBf = d.v; };
   P.C.spBfC = (v) => { P.S.tm.spBf = v; };

@@ -25,7 +25,7 @@
       { k: 'edit', l: '', nosort: 1, r: (s) => `<button class="btn xs" data-act="modal" data-n="wtEdit" data-se="${s.id}" data-k="${k}">${P.ic('edit')}Edit</button>` },
     ];
     return `<div class="grid g4">
-        ${P.kpi({ l: 'CM week target · ' + esc(d.l), v: d.fmt(asm), sub: 'Set by National Head', icon: 'target' })}
+        ${P.kpi({ l: 'CM week target · ' + esc(d.l), v: d.fmt(asm), sub: 'Set by VP', icon: 'target' })}
         ${P.kpi({ l: 'Sum of SE targets', v: d.fmt(all), sub: `${D.ses.length} SEs`, icon: 'users' })}
         ${P.kpi({ l: 'Difference', v: (diff >= 0 ? '+' : '−') + d.fmt(Math.abs(diff)), d: P.badge(Math.abs(diff) / Math.max(1, asm) < 0.01 ? 'Balanced' : diff > 0 ? 'Under-allocated' : 'Over-allocated', Math.abs(diff) / Math.max(1, asm) < 0.01 ? 'pos' : 'warn'), sub: 'CM total − SE sum', icon: 'swap' })}
         ${P.kpi({ l: 'Achieved this week · in view', v: d.fmt(ach), prog: Math.min(1, ach / Math.max(1, sum)), tone: P.ragBar(ach / Math.max(1, sum * (D.week.day - 1 + D.dayProgress) / w.len)), sub: `${w.label} · ${P.pct(ach / Math.max(1, sum))} of ${d.fmt(sum)}`, icon: 'activity' })}
@@ -51,7 +51,7 @@
       body: `<div class="form"><div class="two"><div class="fld"><label for="wt-v">New week target</label><input class="inp" id="wt-v" name="val" type="number" value="${s.wt[k]}"></div>
         <div class="fld"><label for="wt-e">Effective date</label><input class="inp" id="wt-e" name="eff" type="date" value="2026-11-11"></div></div>
         <div class="fld"><label for="wt-r">Reason (required)</label><input class="inp" id="wt-r" name="reason" placeholder="e.g. Market day shift, store stock-out"></div>
-        <div class="note">Daily target becomes target ÷ ${P.wk().len}. Changes above your limit go to the National Head. ${P.permBadge('target.adjust')}</div>
+        <div class="note">Daily target becomes target ÷ ${P.wk().len}. Changes above your limit go to the VP. ${P.permBadge('target.adjust')}</div>
         ${s.wtHistory.length ? `<div class="sec-t">History</div>${s.wtHistory.slice(0, 4).map((h) => `<div class="small">${esc(h.at)} · ${esc(h.by)} · ${h.kpi ? esc(h.kpi) + ' ' + h.from + ' → ' + h.to + ' · ' : ''}${esc(h.reason)} (from ${esc(h.effective)})</div>`).join('')}` : ''}</div>`,
       foot: `<span class="sp"></span><button class="btn" data-act="close" data-w="modal">Cancel</button><button class="btn primary" data-act="wtSave" data-se="${s.id}" data-k="${k}">Save target</button>` };
   };
@@ -60,7 +60,7 @@
     if (!v.reason || !v.eff) { if (typeof document !== 'undefined' && document.getElementById('wt-r')) document.getElementById('wt-r').classList.add('err'); P.toast('Add a reason and an effective date', { err: 1 }); return; }
     if (P.setWeekTarget(d.se, d.k, v.val || s.wt[d.k], { reason: v.reason, effective: v.eff })) { P.S.modal = null; P.toast('Week target updated for ' + esc(s.name) + ' · effective ' + esc(v.eff)); }
   };
-  P.modals.wtUpload = () => ({ title: 'Bulk upload week targets', sub: 'CSV by phone number or SE ID. One row per SE; columns: id_or_phone, gmv, partnr, opd, opdq, newreact, firstTime.', wide: true,
+  P.modals.wtUpload = () => ({ title: 'Bulk upload week targets', sub: 'CSV by phone number or POC ID. One row per SE; columns: id_or_phone, gmv, partnr, opd, opdq, newreact, firstTime.', wide: true,
     body: `<div class="form"><div class="fld"><label for="wu-f">CSV file</label><input class="inp" id="wu-f" type="file" accept=".csv,text/csv" data-ch="wuFile" style="height:auto;padding:8px"></div>
       <div class="fld"><label for="wu-t">…or paste rows</label><textarea class="inp mono" id="wu-t" name="csv" style="min-height:120px">id_or_phone,gmv,partnr,opd,opdq,newreact,firstTime
 SE-0217,118000,21000,52,32,6,3

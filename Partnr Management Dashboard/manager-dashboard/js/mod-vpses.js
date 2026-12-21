@@ -201,7 +201,7 @@
   if (P.navOwner) { P.navOwner.vpse = 'vpteam'; P.navOwner.sedir = 'vpteam'; }
 
   /* ================= SE detail page (VP-06): the CM's SE tabs, read-only, audited ================= */
-  const TABS = [['overview', 'Overview'], ['today', 'Today'], ['beat', 'Beat plan'], ['vco', 'Visits, calls & orders'], ['book', 'Customer book']];
+  const TABS = [['overview', 'Overview'], ['activity', 'Activity'], ['beat', 'Beat plan'], ['book', 'Customer book']];
   const clock = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(Math.round(m % 60)).padStart(2, '0')}`;
   const nowMin = () => D.nowMin || 950;
   // today's stops: real SEs use their AI beat plan; generated SEs get one built from their own customer book
@@ -222,20 +222,20 @@
 
   function sePage(R) {
     const x = model().find((m) => m.s.id === R.arg); if (!x) return `<div class="vp">${P.empty ? P.empty('SE not found', 'Open an SE from SEs or Territories.', 'info') : ''}</div>`;
-    const s = x.s; const c = x.c; const tab = TABS.some((t) => t[0] === ((R.q || {}).tab)) ? R.q.tab : 'overview';
+    const s = x.s; const c = x.c; const q0 = ({ today: 'activity', vco: 'activity' })[(R.q || {}).tab] || (R.q || {}).tab; const tab = TABS.some((t) => t[0] === q0) ? q0 : 'overview'; /* 21 Dec user: Today and Visits, calls & orders are one tab, as on the CM side */
     const t = new Date(); const hh = `${String(t.getHours()).padStart(2, '0')}:${String(t.getMinutes()).padStart(2, '0')}`;
     const gate = s.pace >= 1 ? ['Weekly gate open', 'pos'] : s.pace >= 0.85 ? ['Weekly gate at risk', 'warn'] : ['Weekly gate missed', 'crit'];
     // 7 Dec user: "Build the CM, SE, customer detail pages, taking reference from the CM dashboard": the CM's SE banner (sp2-h), tags under the name, four detail tiles; the VP's action is Nudge CM
     const gTone = gate[1] === 'pos' ? 'ok' : gate[1] === 'warn' ? 'warn' : 'bad';
     const bTone = { healthy: 'ok', watch: 'warn', risk: 'bad', new: '' }[x.band];
     const tags = `<span class="tm14-coh" style="color:#344054;background:#f2f4f7"><i style="background:${COH[x.cohort] || '#a3acc4'}"></i>${esc(x.cohort)} cohort</span><span class="t3-gate ${gTone}">${esc(gate[0].replace('Weekly gate ', 'Weekly gate · '))}</span><span class="t3-gate ${bTone}">${esc(BAND[x.band][0])}</span>`;
-    const tiles = [['SE ID', esc(s.id)], ['Dark store', esc(s.store)], ['CM', `<a class="t3-lk" href="#/vpcm/${esc(s.cl)}">${esc(c.cm)}</a>`], ['Customers', n0(x.cust.length)]];
+    const tiles = [['POC ID', esc(s.id)], ['Dark store', esc(s.store)], ['CM', `<a class="t3-lk" href="#/vpcm/${esc(s.cl)}">${esc(c.cm)}</a>`], ['Customers', n0(x.cust.length)]];
     const head = `<section class="card sp2-h sp-card vx-h2"><div class="sp2-top">${P.av(s.name, (x.real && x.real.photo) || null, 'lg')}
         <div class="sp2-id"><div class="nm"><h2 data-name>${esc(s.name)}</h2></div><div class="meta"><span>${ic('pin', 13)} ${esc(s.store)} · <a class="t3-lk" href="#/vpanalytics?tab=territory&cl=${encodeURIComponent(s.cl)}&dcity=${encodeURIComponent(s.city)}">${esc(s.city)}</a> · <a class="t3-lk" href="#/vpanalytics?tab=territory&cl=${encodeURIComponent(s.cl)}">${esc(c.name)}</a></span><span class="vx-stx ${x.status[1]}">${esc(x.status[0])}</span></div><div class="t3-gates">${tags}</div></div>
         <div class="sp2-acts" data-stop="1">${nudgeCm(c.id, `${s.name} (${s.store}): ${x.main || 'please review this SE'}. What is the plan?`, 'Nudge CM')}</div></div>
         <div class="sp2-tiles">${tiles.map(([l, v]) => `<div><span>${l}</span><b>${v}</b></div>`).join('')}</div></section>`;
     const tabs = P.tabs(TABS.map(([id, l]) => ({ id, l, c: id === 'book' ? x.cust.length : '' })), tab, (id) => `#/vpse/${encodeURIComponent(s.id)}` + (id === 'overview' ? '' : '?tab=' + id));
-    const body = { overview: seOverview, today: seToday, beat: seBeat, vco: seVco, book: seBook }[tab](x);
+    const body = { overview: seOverview, activity: (y) => seToday(y) + seVco(y), beat: seBeat, book: seBook }[tab](x);
     return `<div class="vp vx vx2"><div class="t3v t3-tab-${tab}"><div class="sp2">${head}${tabs}<div class="sp2-body t3b">${body}</div></div></div><p class="vx-audit">${ic('eye', 13)}Viewed by ${esc((P.vpPerson || {}).name || 'the VP')} today ${hh}. Every view of an SE is logged.</p></div>`;
   }
   // 7 Dec user: the Overview follows the CM's SE profile: AI strip · Health score gauge | Targets gauge + the four targets · Top brands | Category mix · Attendance (tiles + month calendar) · what the CM did
@@ -265,20 +265,20 @@
       if (x.outDays > 1 && ago < x.outDays) return 'absent';
       return hs(s.id + 'a' + d) % 23 === 0 ? 'absent' : hs(s.id + 'v' + d) % 19 === 0 ? 'leave' : hs(s.id + 'l' + d) % 6 === 0 ? 'late' : 'in'; };
     const tm = (d, k) => clock(k === 'late' ? 640 + (hs(s.id + 't' + d) % 50) : 565 + (hs(s.id + 't' + d) % 40));
-    const days = []; for (let d = 1; d <= today; d++) days.push({ d, k: st(d) });
+    const days = []; for (let d = 1; d <= today; d++) days.push({ d, k: st(d) }); const fair = (d, k) => (d < today && (k === 'in' || k === 'late') ? hs(s.id + 'fw' + d) % 100 < Math.max(30, Math.min(95, s.pace * 75)) : null); /* sample until daily figures arrive */
     const n = (k) => days.filter((r) => r.k === k).length; const work = days.filter((r) => r.k !== 'off').length;
-    const tiles = [['Working days', work], ['On time', n('in')], ['Late', n('late')], ['Leave', n('leave')], ['Weekly off', n('off')], ['Absent / unconfirmed', n('absent')]];
+    const tiles = [['Working days', work], ['On time', n('in')], ['Late', n('late')], ['Leave', n('leave')], ['Weekly off', n('off')], ['Absent / unconfirmed', n('absent')], ['Fair workdays', `${days.filter((r) => fair(r.d, r.k) === true).length}<small> / ${days.filter((r) => fair(r.d, r.k) !== null).length}</small>`]];
     const LBL = { in: '', late: 'Late', absent: 'Absent', leave: 'On leave', off: 'Weekly off' };
     const first0 = new Date(y, mo, 1).getDay(); const dim = new Date(y, mo + 1, 0).getDate(); const cells = [];
     for (let i = 0; i < first0; i++) cells.push(`<div class="sp3-c out"><span class="dn"><b class="ds-num">${new Date(y, mo, i - first0 + 1).getDate()}</b></span></div>`);
     for (let d = 1; d <= dim; d++) { if (d > today) { cells.push(`<div class="sp3-c fut"><span class="dn"><b class="ds-num">${d}</b></span></div>`); continue; }
       const k = st(d); const ev = k === 'off' ? '<span class="ev off">Weekly off</span>' : k === 'in' ? `<span class="ev"><i></i><em class="num">${tm(d, k)}</em></span>` : k === 'late' ? `<span class="ev"><i></i>Late<em class="num">${tm(d, k)}</em></span>` : `<span class="ev"><i></i>${LBL[k]}</span>`;
-      cells.push(`<div class="sp3-c ${k} ${d === today ? 'today' : ''}" title="${new Date(y, mo, d).toDateString()} · ${k === 'in' ? 'On time' : LBL[k]}"><span class="dn"><b class="ds-num">${d}</b>${d === today ? '<span class="tdy">Today</span>' : ''}</span>${ev}</div>`); }
+      cells.push(`<div class="sp3-c ${k} ${d === today ? 'today' : ''}" title="${new Date(y, mo, d).toDateString()} · ${k === 'in' ? 'On time' : LBL[k]}"><span class="dn"><b class="ds-num">${d}</b>${d === today ? '<span class="tdy">Today</span>' : P.fairTag(fair(d, k))}</span>${ev}</div>`); }
     while (cells.length % 7) cells.push(`<div class="sp3-c out"><span class="dn"><b class="ds-num">${cells.length - first0 - dim + 1}</b></span></div>`);
     const mName = now.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
     return `<section class="card vx-attc"><div class="ds-sh"><div><h3>Attendance</h3></div><span class="sp"></span></div>
       <div class="sp2-as t3-as">${tiles.map(([l, v]) => `<div class="sp-tile"><span>${l}</span><b class="ds-num">${v}</b></div>`).join('')}</div>
-      <div class="sp3-cal"><div class="sp3-mh"><span class="sp3-mt"><b>${esc(mName)}</b></span><span class="sp3-key"><span class="in"><i></i>On time</span><span class="late"><i></i>Late</span><span class="absent"><i></i>Absent / not checked in</span><span class="leave"><i></i>On leave</span><span class="off"><i></i>Weekly off</span></span></div>
+      <div class="sp3-cal"><div class="sp3-mh"><span class="sp3-mt"><b>${esc(mName)}</b></span><span class="sp3-key"><span class="in"><i></i>On time</span><span class="late"><i></i>Late</span><span class="absent"><i></i>Absent / not checked in</span><span class="leave"><i></i>On leave</span><span class="off"><i></i>Weekly off</span>${P.fairKey()}</span></div>
       <div class="sp3-g">${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'].map((d) => `<span class="hd">${d}</span>`).join('')}${cells.join('')}</div></div></section>`;
   }
   // targets: overall completion gauge, then one card per target (value / target · bar with the expected line · pace in words); shared with the CM profile
@@ -287,6 +287,7 @@
     const W = (v) => (Math.max(0, Math.min(1, v)) * 100).toFixed(1) + '%';
     const f = (r) => (v) => (r.money ? L(v) : n0(v));
     const cards = R.map((r) => `<div class="t3-tc" title="${esc(r.l)}: ${f(r)(r.a)} of ${f(r)(r.t)} · expected by now ${f(r)(r.t * e)}"><span class="l">${esc(r.l)}</span><div class="v"><b class="num ds-num">${f(r)(r.a)}</b><small>/ ${f(r)(r.t)}</small></div><div class="t3-tb"><i class="${tTone(r.p)}" style="width:${W(r.a / Math.max(0.01, r.t))}"></i><u style="left:${W(e)}"></u></div><span class="s ${tTone(r.p)}">${paceWord(r.p)}</span></div>`).join('');
+    void cards; return P.tgt18({ of: 'of the target for this month', ach, pace, exp: e, rows: R.map((r) => ({ l: r.l, a: f(r)(r.a), t: f(r)(r.t), r: r.a / Math.max(0.01, r.t), p: r.p })) });
     return `<section class="card t3-c t3-tg t3-tg2 sp-card"><div class="t3-h"><h3>Targets</h3></div>
       <div class="t3-to t3-to2">${P.gauge(ach, pc(ach), '', null, null)}<div class="t3-tov"><span class="m">of the target for this month</span><span class="s ${tTone(pace)}">${paceWord(pace)}</span></div></div>
       <div class="t3-tcs">${cards}</div></section>`; }
@@ -307,8 +308,8 @@
       <div class="t3-h"><h3>Health score</h3></div>
       ${x.score == null ? `<div class="vx-hnew"><b>New joiner</b><span>Scored after the first 30 days</span></div>` : P.gauge(x.score / 100, n0(x.score), '/ 100', null, null)}
       <div class="t3-gs"><span class="t3-hw ${tone}"><i></i>${esc(BAND[x.band][0])}</span></div>
-      ${iMin >= 0 ? `<div class="t3-sr"><span class="ok">Strongest: ${esc(PARAMS[iMax].toLowerCase())}</span><span class="rk">Weakest: ${esc(PARAMS[iMin].toLowerCase())}</span></div>` : ''}
-      ${x.params.length ? `<div class="vx-low"><span class="vx-lowh">Lowest parameters</span>${x.params.map((v, i) => ({ v, i })).sort((a, b) => a.v - b.v).slice(0, 3).map((r) => `<div class="vt-fr"><span class="vt-frn"><b>${esc(PARAMS[r.i])}</b></span><span class="vt-frb"><i style="width:${Math.max(2, r.v)}%"></i></span><b class="num vx-pv ${pBand(r.v)}">${n0(r.v)}</b></div>`).join('')}<span class="vx-lowm">All 13 parameters</span></div>` : ''}</section>`;
+      ${false ? `<div class="t3-sr"><span class="ok">Strongest: ${esc(PARAMS[iMax].toLowerCase())}</span><span class="rk">Weakest: ${esc(PARAMS[iMin].toLowerCase())}</span></div>` : ''}
+      ${x.params.length ? `<div class="vx-low"><span class="vx-lowh">Lowest parameters</span>${x.params.map((v, i) => ({ v, i })).sort((a, b) => a.v - b.v).slice(0, 3).map((r) => `<div class="vt-fr"><span class="vt-frn"><b>${esc(PARAMS[r.i])}</b></span><span class="vt-frb"><i class="${r.v < 55 ? 'r' : ''}" style="width:${Math.max(2, r.v)}%"></i></span><b class="num vx-pv ${pBand(r.v)}">${n0(r.v)}</b></div>`).join('')}<span class="vx-lowm">All 13 parameters</span></div>` : ''}</section>`;
     const tgC = tgtCard(T);
     // the CM's actions on this SE (VP-only: what the CM did about it)
     const acts = []; for (let i = 0; i < x.sent; i++) acts.push({ when: i === 0 ? x.lastNudge : `${2 + i} days ago`, what: i === 0 && x.main ? `Nudge: ${x.main}` : ['Nudge: finish the planned visits', 'Nudge: call your lapsing customers', 'Coaching note: pitch the Partnr oil first'][i % 3], done: i < x.nAct });
@@ -319,7 +320,7 @@
   P.modals.vpSeHs = (m) => { const x = model().find((y) => y.s.id === m.se); if (!x) return { title: 'Health score', body: '' };
     const rows = x.params.map((v, i) => ({ p: PARAMS[i], v })).sort((a, b) => a.v - b.v);
     return { title: `${esc(x.s.name)} · health score ${n0(x.score)}`, sub: 'The 13 parameters, lowest first', wide: true,
-      body: `<div class="vx-prm">${rows.map((r) => `<div class="vt-fr"><span class="vt-frn"><b>${esc(r.p)}</b></span><span class="vt-frb"><i style="width:${Math.max(2, r.v)}%"></i></span><b class="num vx-pv ${pBand(r.v)}">${n0(r.v)}</b></div>`).join('')}</div>`,
+      body: `<div class="vx-prm">${rows.map((r) => `<div class="vt-fr"><span class="vt-frn"><b>${esc(r.p)}</b></span><span class="vt-frb"><i class="${r.v < 55 ? 'r' : ''}" style="width:${Math.max(2, r.v)}%"></i></span><b class="num vx-pv ${pBand(r.v)}">${n0(r.v)}</b></div>`).join('')}</div>`,
       foot: `<span class="sp"></span><button class="btn" data-act="close" data-w="modal">Close</button>` }; };
   function seToday(x) {
     const s = x.s; const st = stopsOf(x); const off = x.status[1] === 'notin' || x.status[1] === 'leave';
@@ -365,25 +366,30 @@
     const chC = card('What the AI changed this week', `<div class="list vt-na">${ch.slice(0, 2 + (hs(s.id + 'ch') % 2)).map((t2, i) => `<div class="li"><div class="lm"><div class="lt"><b>${t2}</b></div><div class="ls">${i === 0 ? 'Today' : `${i + 1} days ago`} · applied automatically</div></div></div>`).join('')}</div><p class="vx-note">Focus day: none set by ${esc(first(x.c.cm))} this week.</p>`, '');
     return `${k}${tbl}${row(wk, chC)}`;
   }
+  P.C.vxSecV = (v) => { (P.S.vxSec = P.S.vxSec || {}).v = v; }; P.C.vxSecC = (v) => { (P.S.vxSec = P.S.vxSec || {}).c = v; };
   function seVco(x) {
     const s = x.s; const organic = 0.2 + (hs(s.id + 'org') % 40) / 100; const st = stopsOf(x);
-    let ix = (D.interactions || []).filter((i) => i.se === s.id).map((i) => ({ day: i.day || 'Today', t: i.time || '', type: i.type === 'call' ? 'Call' : 'Visit', who: ((D.mechanics || []).find((m) => m.id === i.mech) || {}).name || i.mech, out: i.outcome || '', ord: i.order ? (i.order.v || i.order.value || 0) : 0, sum: i.review || '' }));
-    if (!ix.length) ix = x.cust.slice(0, 14).map((r, i) => ({ day: i < 4 ? 'Today' : i < 8 ? 'Yesterday' : `${Math.ceil(i / 3)} days ago`, t: clock(600 + (i % 4) * 70), type: hs(r.id + 'c') % 3 ? 'Visit' : 'Call', who: r.name, out: hs(r.id + 'o') % 3 ? 'Ordered' : 'Will order later', ord: hs(r.id + 'o') % 3 ? r.aov || 1800 : 0, sum: '' }));
+    let ix = (D.interactions || []).filter((i) => i.se === s.id).map((i) => ({ day: +i.day || 0, t: i.time || '', type: i.type === 'call' ? 'Call' : 'Visit', who: ((D.mechanics || []).find((m) => m.id === i.mech) || {}).name || i.mech, out: i.outcome || '', ord: i.order ? (i.order.v || i.order.value || 0) : 0, sum: i.review || '' }));
+    if (!ix.length) ix = x.cust.slice(0, 14).map((r, i) => ({ day: i < 4 ? 0 : i < 8 ? 1 : Math.ceil(i / 3), t: clock(600 + (i % 4) * 70), type: hs(r.id + 'c') % 3 ? 'Visit' : 'Call', who: r.name, out: hs(r.id + 'o') % 3 ? 'Ordered' : 'Will order later', ord: hs(r.id + 'o') % 3 ? r.aov || 1800 : 0, sum: '' }));
+    const dl = (d) => (d === 0 ? 'Today' : d === 1 ? 'Yesterday' : `${d} days ago`);
     const k = kpis(
       kp('Visits done', 'route', `${n0(s.vC)}<small class="ov-kt">/ ${n0(s.vP)}</small>`, [kw(`${pc(s.vC / Math.max(1, s.vP))} of planned`, s.vC / Math.max(1, s.vP) < 0.75 ? 'warn' : ''), '<span class="ov-kchg">this month</span>']),
       kp('Calls', 'phone', n0(s.calls || 0), [kw('This month', ''), '']),
       kp('Orders per visit', 'activity', (s.conv || 0).toFixed(2), [kw(s.conv >= 0.6 ? 'Good' : 'Low', s.conv >= 0.6 ? '' : 'warn'), '']),
       kp('Orders', 'cart', n0(s.orders), [kw(`${pc(organic)} self-ordered`, organic > 0.5 ? 'warn' : ''), '<span class="ov-kchg">customer ordered in the app</span>']));
     const cols = [
-      { k: 'd', l: 'When', v: (i) => i.day + i.t, r: (i) => `${esc(i.day)}<small>${esc(i.t)}</small>` },
-      { k: 'type', l: 'Type', v: (i) => i.type, r: (i) => esc(i.type) },
+      { k: 'd', l: 'When', v: (i) => i.day * 1440 - (+i.t.slice(0, 2) * 60 + +i.t.slice(3)), r: (i) => `${dl(i.day)}<small>${esc(i.t)}</small>` },
       { k: 'who', l: 'Customer', v: (i) => i.who, r: (i) => `<b>${esc(i.who)}</b>` },
       { k: 'out', l: 'Outcome', v: (i) => i.out, r: (i) => esc(i.out || 'No outcome logged') },
       { k: 'ord', l: 'Order', num: 1, v: (i) => i.ord, r: (i) => (i.ord ? L(i.ord) : '<span class="vp-mu">None</span>') },
     ];
+    /* 21 Dec user: visits and calls apart, each with its own period */
+    const SP = (P.S.vxSec = P.S.vxSec || {}); const PO = [['today', 'Today', 0], ['yday', 'Yesterday', 1], ['l7', 'Last 7 days', 6], ['mtd', 'This month', 31]];
+    const list = (ty, title, sec) => { const p = SP[sec] || 'l7'; const rs = ix.filter((i) => i.type === ty && (p === 'today' ? i.day === 0 : p === 'yday' ? i.day === 1 : i.day <= PO.find((o) => o[0] === p)[2]));
+      return tcard(title, P.table({ id: 'vpses-ix' + sec, rows: rs, cols, sort: { k: 'd', d: 1 }, search: (i) => i.who, ph: 'Search customer', noCols: true, exportIcon: true, pageSize: 10, tools: P.ddF('vxsec' + sec, 'Period', PO.map(([a, b]) => [a, b]), p, sec === 'v' ? 'vxSecV' : 'vxSecC', { on: p !== 'l7' }), empty: { t: `No ${title.toLowerCase()} in this period`, s: 'Try a longer period.' } })); };
     const how = card('How the orders came in', `<div class="vs-dn">${P.donut({ size: 148, parts: [{ l: 'Placed by the SE', v: 1 - organic, c: '#3d63b8' }, { l: 'Self-ordered in the app', v: organic, c: '#9db7ec' }], center: pc(1 - organic), sub: 'SE-placed', label: 'Orders by source', fmt: pc })}${P.chartKey([{ l: 'Placed by the SE', c: '#3d63b8' }, { l: 'Self-ordered in the app', c: '#9db7ec' }])}</div>`, kai(organic > 0.5 ? `Most of ${esc(first(s.name))}'s orders come in without a visit; the book orders on its own, so visits should go to customers who have gone quiet.` : `${esc(first(s.name))} places most orders in person, so missed visits cost sales directly.`, ''));
-    const calls = card('Call summaries', `<div class="list vt-na">${ix.filter((i) => i.type === 'Call').slice(0, 4).map((i) => `<div class="li"><div class="lm"><div class="lt"><b>${esc(i.who)}</b></div><div class="ls">${esc(i.day)} · ${esc(i.out || 'No outcome')} · AI summary: ${esc(i.sum || (i.ord ? 'Customer agreed to reorder engine oil and filters.' : 'Customer has stock for a week; asked to call back Friday.'))}</div></div></div>`).join('') || '<p class="vp-mu">No calls in this period.</p>'}</div><p class="vx-note">Visit recordings show once the client confirms VP access (consent pending).</p>`, '');
-    return `${k}${row(how, calls)}${tcard('Visits and calls', P.table({ id: 'vpses-ix', rows: ix, cols, sort: { k: 'd', d: -1 }, search: (i) => i.who, ph: 'Search customer', noCols: true, exportIcon: true, pageSize: 10 }))}`;
+    const calls = card('Call summaries', `<div class="list vt-na">${ix.filter((i) => i.type === 'Call').slice(0, 4).map((i) => `<div class="li"><div class="lm"><div class="lt"><b>${esc(i.who)}</b></div><div class="ls">${dl(i.day)} · ${esc(i.out || 'No outcome')} · AI summary: ${esc(i.sum || (i.ord ? 'Customer agreed to reorder engine oil and filters.' : 'Customer has stock for a week; asked to call back Friday.'))}</div></div></div>`).join('') || '<p class="vp-mu">No calls in this period.</p>'}</div><p class="vx-note">Visit recordings show once the client confirms VP access (consent pending).</p>`, '');
+    return `${k}${row(how, calls)}${list('Visit', 'Visits', 'v')}${list('Call', 'Calls', 'c')}`;
   }
   function seBook(x) {
     const s = x.s; const B = x.cust; const LIFE = { active: ['Active', 'pos'], new: ['New', 'info'], react: ['Reactivated', 'pos'], firstpending: ['No first order', ''], atrisk: ['At risk', 'warn'], lapsed: ['Lapsed', 'crit'] };

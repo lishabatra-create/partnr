@@ -13,8 +13,8 @@
   const cfgAdd = (id, group, label, value, type, o = {}) => { if (!P.CFG[id]) P.CFG[id] = Object.assign({ id, group, label, value, type, owner: 'Sales ops (central)', illustrative: true, effective: 'W46', history: [{ value, week: 'W46', reason: 'Initial value (illustrative)', by: 'System', at: '1 Nov' }] }, o); };
   cfgAdd('gate_blue_pct', 'Gate rules', 'Blue gate: new + reactivated customers', 0.8, 'pct', { note: 'Same rule as Yellow in the SE prototype' });
   cfgAdd('gate_orange_pct', 'Gate rules', 'Orange gate: Partnr sales of target', 0.9, 'pct');
-  cfgAdd('drive_budget_week', 'Incentives', 'CM drive budget per week', 25000, 'num', { unit: '₹', owner: 'National Head' });
-  cfgAdd('drive_cap_spoc', 'Incentives', 'Drive cap per SE per week', 600, 'num', { unit: '₹', owner: 'National Head' });
+  cfgAdd('drive_budget_week', 'Incentives', 'CM drive budget per week', 25000, 'num', { unit: '₹', owner: 'VP' });
+  cfgAdd('drive_cap_spoc', 'Incentives', 'Drive cap per SE per week', 600, 'num', { unit: '₹', owner: 'VP' });
   cfgAdd('drive_gap_pct', 'Incentives', 'Drive runner: gate gap up to', 0.15, 'pct');
   cfgAdd('one_push_pct', 'Incentives', '“One push away”: gap up to', 0.1, 'pct');
   // Monthly gate (client-confirmed 12 Nov 2026: miss it and the SE loses the whole month's incentives). Values illustrative.
@@ -141,7 +141,7 @@
   P.A.tgLvl = (d) => { P.S.tg.lvl = d.v; };
 
   /* ---- Dark-store targets (client-confirmed 12 Nov 2026): company budget → cluster → dark store → SE.
-     Store target = last month's actual × (1 + growth); default growth 12% (client: typically 10–15%). Draft → National Head. */
+     Store target = last month's actual × (1 + growth); default growth 12% (client: typically 10–15%). Draft → VP. */
   const DST_G = 12;
   P.S.dst = P.S.dst || { g: {}, split: 'potential', k: 'gmv', open: null, status: 'Draft', at: '' };
   const seLm = (s) => (s.p.lm && s.p.lm.gmv) || Math.round(s.p.pmtd.gmv / Math.max(1, D.elapsedDays) * D.monthDays);
@@ -235,7 +235,7 @@
         </tbody></table></div></div>
         <div class="dst-foot"><span class="muted small">Split to SEs</span>${P.pills([['potential', 'By potential'], ['share', 'By last month’s share'], ['equal', 'Equal']], st.split, (id) => `data-act="dstSplit" data-v="${id}"`)}
           <span class="muted small" title="Cluster budget from the published November version">vs cluster budget ${P.inr(budget)} · <b class="${Math.abs(diff) < 1000 ? '' : diff > 0 ? 'pos' : 'neg'}">${Math.abs(diff) < 1000 ? 'matches' : (diff > 0 ? '▲ ' : '▼ ') + P.inr(Math.abs(diff)) + (diff > 0 ? ' above' : ' below')}</b> ${P.illus()}</span><span class="sp"></span>
-          ${sub ? `<button type="button" class="btn sm" data-act="dstEdit">${P.ic('edit')}Edit draft</button>` : `${edited ? `<button type="button" class="btn sm" data-act="dstReset">${P.ic('undo')}Reset</button>` : ''}<button type="button" class="btn sm primary" data-act="dstSubmit" title="Goes to ${esc(D.manager.reportsTo.name)} (National Head)">${P.ic('send')}Submit for approval</button>`}</div>
+          ${sub ? `<button type="button" class="btn sm" data-act="dstEdit">${P.ic('edit')}Edit draft</button>` : `${edited ? `<button type="button" class="btn sm" data-act="dstReset">${P.ic('undo')}Reset</button>` : ''}<button type="button" class="btn sm primary" data-act="dstSubmit" title="Goes to ${esc(D.manager.reportsTo.name)} (VP)">${P.ic('send')}Submit for approval</button>`}</div>
         ${st.split === 'potential' ? `<div class="dst-rule muted small" title="New customers go where SEs have few customers · reactivations follow the inactive base (no order in ${+P.cfg('inactive_days') || 60} days) · Partnr goes where retail is high but Partnr low · growth % is smaller for high performers">${ic('info', 12)} By potential, one rule per KPI. Open a store to see each SE's why.</div>` : ''}` });
   }
   P.C.dstG = (v, el) => { const n = Math.max(0, Math.min(50, Math.round(+v))); if (isNaN(n) || n === DST_G) delete P.S.dst.g[el.dataset.id]; else P.S.dst.g[el.dataset.id] = n; };
@@ -280,9 +280,9 @@
     const pend = D.targetVersions.find((v) => v.status === 'Pending approval');
     return `
       <div class="grid g-12">
-        ${P.card({ t: 'Territory target', sub: 'Set by National Head · Nov', body: `<div class="kpi"><div class="kv">${P.inr(P.sum(scope, (s) => s.target.gmv))}</div><div class="kf">${scope.length} SEs · ${stores.length} dark stores</div></div><div class="divider"></div>${tree}<div class="note mt8">${P.permBadge('target.total')} Territory total changes go to VP of Sales.</div>` })}
+        ${P.card({ t: 'Territory target', sub: 'Set by VP · Nov', body: `<div class="kpi"><div class="kv">${P.inr(P.sum(scope, (s) => s.target.gmv))}</div><div class="kf">${scope.length} SEs · ${stores.length} dark stores</div></div><div class="divider"></div>${tree}<div class="note mt8">${P.permBadge('target.total')} Territory total changes go to VP of Sales.</div>` })}
         ${P.card({ t: 'Adjust SE targets', sub: 'Proposed split = current published split. Weighting rules not confirmed — no formula applied.', acts: `<select class="inp" style="height:32px;width:auto" data-ch="tgStore" aria-label="Dark store">${stores.map((s) => `<option value="${s.id}" ${s.id === st.store ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select>`,
-          body: `${pend && !edited ? P.err(`Revision v${pend.v} is with National Head: “${esc(pend.note)}”. You can still prepare another change.`, 'info') : ''}
+          body: `${pend && !edited ? P.err(`Revision v${pend.v} is with VP: “${esc(pend.note)}”. You can still prepare another change.`, 'info') : ''}
           <div class="tbl-wrap mt8"><div class="tscroll" style="--tmax:420px"><table class="t"><thead><tr><th>SE</th><th class="num">Last month</th><th class="num">MTD</th><th class="num">Current target</th><th class="num">Proposed</th><th class="num">Change</th><th class="num" title="Remaining target ÷ remaining working days">Today</th><th>Target basis</th></tr></thead><tbody>
           ${rows.map((r) => { const e = st.edits[r.id]; const v = e != null ? e : r.t; return `<tr><td>${P.who(r.s)}</td><td class="num">${P.inr(r.hist)}</td><td class="num">${P.inr(r.a)}</td><td class="num">${P.inr(r.t)}</td><td class="num"><input class="inp" style="height:30px;width:110px;text-align:right" inputmode="numeric" id="tge-${r.id}" data-in="tgEdit" data-id="${r.id}" value="${v}" aria-label="Proposed target for ${esc(r.s.name)}"></td><td class="num">${e != null && e !== r.t ? `<b class="${e > r.t ? 'pos' : 'neg'}">${e > r.t ? '+' : '−'}${P.inr(Math.abs(e - r.t))}</b>` : '<span class="faint">—</span>'}</td><td class="num">${(() => { const g = todayOf(v, r.a); return g > 0 ? `<span class="need">${P.inr(g, { k: 1 })} today</span>` : '<span class="need ok">Met</span>'; })()}</td><td class="small">${esc(r.s.wtBasis || '—')}</td></tr>`; }).join('')}
           </tbody></table></div></div>
@@ -293,7 +293,7 @@
             <button class="btn primary" data-act="tgSubmit" ${!edited || delta !== 0 ? 'disabled' : ''} title="${delta !== 0 ? 'Total must stay unchanged' : ''}">${P.ic('send')}Submit revision</button>
           </div>
           <div class="fld mt12"><label for="tg-note">Reason for change</label><input class="inp" id="tg-note" data-in="tgNote" value="${esc(st.note)}" placeholder="e.g. Move target from Sonipat to Gurgaon after store opening"></div>
-          <div class="note mt8">${P.permBadge('target.adjust')} SE targets publish after National Head approval.</div>` })}
+          <div class="note mt8">${P.permBadge('target.adjust')} SE targets publish after VP approval.</div>` })}
       </div>`;
   }
   P.C.tgStore = (v) => { P.S.tg.store = v; };
@@ -312,12 +312,12 @@
   };
   function history() {
     const vs = D.targetVersions.slice().reverse();
-    return `${P.card({ t: 'Versions', sub: 'Approval flow: Manager → National Head (SE / store split) → VP of Sales (territory total)', body: `<div class="list">${vs.map((v) => {
+    return `${P.card({ t: 'Versions', sub: 'Approval flow: Manager → VP (SE / store split) → VP of Sales (territory total)', body: `<div class="list">${vs.map((v) => {
       const ch = v.changes ? Object.entries(v.changes) : [];
       const tone = { Published: 'pos', 'Pending approval': 'gold', Approved: 'info', Superseded: 'out', Rejected: 'crit' }[v.status];
       return `<div class="li" style="align-items:flex-start"><span class="av">v${v.v}</span><div class="lm"><div class="lt"><span>${esc(v.note)}</span>${P.badge(v.status, tone)}</div><div class="ls">${esc(v.by)} · ${esc(v.date)}</div>
         ${ch.length ? `<div class="small mt4">${ch.map(([id, n]) => `${esc(D.seById[id].name)}: ${P.inr(D.seById[id].target0 != null && v.status === 'Published' ? D.seById[id].target0 : D.seById[id].target.gmv)} → <b>${P.inr(n)}</b>`).join(' · ')}</div>` : ''}</div>
-        <div class="row gap4">${v.status === 'Pending approval' ? `<button class="btn sm" data-act="tgApprove" data-v="${v.v}" title="Simulates the National Head's decision">${P.ic('check')}Mark approved (demo)</button><button class="btn sm ghost danger" data-act="tgWithdraw" data-v="${v.v}">Withdraw</button>` : ''}${v.status === 'Approved' ? `<button class="btn sm primary" data-act="tgPublish" data-v="${v.v}">${P.ic('send')}Publish</button>` : ''}</div></div>`;
+        <div class="row gap4">${v.status === 'Pending approval' ? `<button class="btn sm" data-act="tgApprove" data-v="${v.v}" title="Simulates the VP's decision">${P.ic('check')}Mark approved (demo)</button><button class="btn sm ghost danger" data-act="tgWithdraw" data-v="${v.v}">Withdraw</button>` : ''}${v.status === 'Approved' ? `<button class="btn sm primary" data-act="tgPublish" data-v="${v.v}">${P.ic('send')}Publish</button>` : ''}</div></div>`;
     }).join('')}</div>` })}
       ${P.card({ t: 'Audit', body: P.timeline(D.audit.filter((a) => /target|revision/i.test(a.what)).map((a) => ({ t: a.at.replace('Today ', ''), h: `<b>${esc(a.what)}</b><div class="muted small">${esc(a.by)}</div>` }))) || P.empty('No target changes yet') })}`;
   }
@@ -742,7 +742,7 @@
   P.A.tgRqStep = (d) => { const a = tgS.adj; if (+d.v === 2 && !a.reason) { P.toast('Choose a reason first', { err: 1 }); return; } if (+d.v === 2 && a.type === 'move' && a.from === a.to) { P.toast('Pick two different dark stores', { err: 1 }); return; } a.step = +d.v; };
   function rqImpact(a) {
     const m = MKk(a.k); const fT = stT(a.from, m), tT = a.to ? stT(a.to, m) : 0; const clId = stCl(a.from); const clT = (c) => P.sum(stList().filter((st) => stCl(st) === c), (st) => stT(st, m));
-    if (a.type === 'move') { const same = stCl(a.to) === clId; return { m, lines: [[P.storeName(a.from), fT, fT - a.amt], [P.storeName(a.to), tT, tT + a.amt], [`${clNm(clId)} cluster total`, clT(clId), same ? clT(clId) : clT(clId) - a.amt]].concat(same ? [] : [[`${clNm(stCl(a.to))} (cluster)`, clT(stCl(a.to)), clT(stCl(a.to)) + a.amt]]), appr: same ? 'National Head' : 'VP of Sales', why: same ? 'Your cluster total stays the same, so the National Head approves.' : 'This moves target between clusters, so the VP of Sales approves.', sum: `Move ${fmtM(m, a.amt)} of ${m.l} from ${P.storeName(a.from)} to ${P.storeName(a.to)}` }; }
+    if (a.type === 'move') { const same = stCl(a.to) === clId; return { m, lines: [[P.storeName(a.from), fT, fT - a.amt], [P.storeName(a.to), tT, tT + a.amt], [`${clNm(clId)} cluster total`, clT(clId), same ? clT(clId) : clT(clId) - a.amt]].concat(same ? [] : [[`${clNm(stCl(a.to))} (cluster)`, clT(stCl(a.to)), clT(stCl(a.to)) + a.amt]]), appr: same ? 'VP' : 'VP of Sales', why: same ? 'Your cluster total stays the same, so the VP approves.' : 'This moves target between clusters, so the VP of Sales approves.', sum: `Move ${fmtM(m, a.amt)} of ${m.l} from ${P.storeName(a.from)} to ${P.storeName(a.to)}` }; }
     const dl = a.val - fT; return { m, lines: [[P.storeName(a.from), fT, a.val], [`${clNm(clId)} cluster total`, clT(clId), clT(clId) + dl]], appr: 'VP of Sales', why: 'This changes your cluster total, so the VP of Sales approves.', sum: `Change ${P.storeName(a.from)}’s ${m.l} target from ${fmtM(m, fT)} to ${fmtM(m, a.val)}` };
   }
   P.modals.tgReq = () => {
@@ -778,9 +778,9 @@
     const ss = stList(); const by = (nm) => ss.find((st) => (P.storeName(st) || '').toLowerCase().includes(nm));
     const a = by('sonipat') || ss[0], b = by('gurgaon') || ss[1], c = ss[3] || ss[0], d2 = ss[6] || ss[1];
     return [
-      { id: 'TR-2410', what: `Move ₹4.2 L of Retail GMV from ${P.storeName(a)} to ${P.storeName(b)}`, eff: 'Rest of November', reason: 'Store potential has changed', at: '8 Nov', status: 'Pending', appr: 'National Head' },
+      { id: 'TR-2410', what: `Move ₹4.2 L of Retail GMV from ${P.storeName(a)} to ${P.storeName(b)}`, eff: 'Rest of November', reason: 'Store potential has changed', at: '8 Nov', status: 'Pending', appr: 'VP' },
       { id: 'TR-2402', what: `Change ${P.storeName(c)}’s New customers target from 40 to 34`, eff: 'Rest of November', reason: 'Store closed for some days', at: '5 Nov', status: 'Approved', appr: 'VP of Sales', dec: 'VP of Sales · 6 Nov' },
-      { id: 'TR-2399', what: `Move ₹2.0 L of Partnr GMV from ${P.storeName(d2)} to ${P.storeName(c)}`, eff: 'Rest of November', reason: 'SEs moved between stores', at: '3 Nov', status: 'Rejected', appr: 'National Head', dec: `${(D.manager.reportsTo || {}).name || 'National Head'} · 4 Nov · “Keep Partnr where the stock is”` },
+      { id: 'TR-2399', what: `Move ₹2.0 L of Partnr GMV from ${P.storeName(d2)} to ${P.storeName(c)}`, eff: 'Rest of November', reason: 'SEs moved between stores', at: '3 Nov', status: 'Rejected', appr: 'VP', dec: `${(D.manager.reportsTo || {}).name || 'VP'} · 4 Nov · “Keep Partnr where the stock is”` },
     ];
   }
   const allReqs = () => tgS.reqs.concat(seedReqs());
@@ -1043,7 +1043,7 @@
       ${P.kpi({ l: 'Open discrepancies', icon: 'flag', v: D.discrepancies.filter((x) => x.status === 'Open').length, sub: D.discrepancies.filter((x) => x.due === 'Today' && x.status !== 'Resolved').length + ' due today', href: '#/incentives?tab=discrepancies' })}
       ${P.kpi({ l: 'One push away', icon: 'zap', v: ses.filter((s) => s.payout.push).length, sub: 'SEs close to a gate or slab · ' + D.drives.filter((x) => x.status === 'Live').length + ' live drives', href: '#/incentives?tab=eligibility&push=1' })}
       ${P.kpi({ l: 'Fair-workday cut', icon: 'alert', v: ses.filter((s) => s.payout.fwd.fails).length, sub: `fewer than ${P.pct(P.cfg('fair_workday_days_pct'))} of days with ${P.cfg('fair_workday_orders')}+ orders`, href: '#/incentives?tab=payouts' })}
-      ${P.kpi({ l: 'Change requests', icon: 'send', v: D.changeRequests.filter((x) => /With/.test(x.status)).length, sub: 'awaiting National Head / VP', href: '#/incentives?tab=changes' })}
+      ${P.kpi({ l: 'Change requests', icon: 'send', v: D.changeRequests.filter((x) => /With/.test(x.status)).length, sub: 'awaiting the VP', href: '#/incentives?tab=changes' })}
     </div>
     <div class="grid g-21">
       ${P.card({ t: 'Gate status this week', sub: 'Weekly gate unlocks the week · monthly gate keeps the month', acts: cohortRO(), body: `<div class="stats">${P.stat({ l: 'Gate open', v: c((s) => s.gate === 'open'), href: '#/incentives?tab=eligibility&gate=open', tone: 'pos' })}${P.stat({ l: 'Gate at risk', v: c((s) => s.gate === 'atrisk'), href: '#/incentives?tab=eligibility&gate=atrisk', tone: 'warn' })}${P.stat({ l: 'Gate locked', v: c((s) => s.gate === 'locked'), href: '#/incentives?tab=eligibility&gate=locked', tone: 'crit' })}</div>
@@ -1163,7 +1163,7 @@
         ${cands.length ? cands.map((s) => `<tr><td class="chk"><input type="checkbox" data-act="inDriveSel" data-id="${s.id}" ${sel.includes(s.id) ? 'checked' : ''} aria-label="Include ${esc(s.name)}"></td><td>${P.who(s)}</td><td>${P.cohort(s.cohort)}</td><td>${P.gateB(s.gate)}</td><td class="num">${P.pct(Math.max(0, P.gateNeed(s) - s.gatePct))}</td><td class="num">${P.inr(driveCost(s, st.type))}</td></tr>`).join('') : `<tr><td colspan="6">${P.empty('No SEs within this gap', 'Widen the gap to see more.')}</td></tr>`}
         </tbody></table></div></div>
         <div class="row wrap"><b>${sel.length} SEs · est. ${P.inr(cost)}</b><span class="muted small">Budget left this week ${P.inr(left)} of ${P.inr(budget)} · cap ${P.inr(P.cfg('drive_cap_spoc'))} per SE ${P.cfgBadge('drive_budget_week')}</span><span class="sp"></span>
-          ${over ? `<span class="perm nh">Over your limit — needs National Head</span><button class="btn" data-act="modal" data-n="changeRequest">${P.ic('send')}Request budget</button>` : ''}
+          ${over ? `<span class="perm nh">Over your limit — needs VP</span><button class="btn" data-act="modal" data-n="changeRequest">${P.ic('send')}Request budget</button>` : ''}
           <button class="btn primary" data-act="inDriveLaunch" ${!sel.length || over ? 'disabled' : ''}>${P.ic('zap')}Launch drive</button></div></div>` })}
       ${P.card({ t: 'Drives this week', sub: 'Live and finished', body: D.drives.length ? `<div class="list">${D.drives.map((x) => `<div class="li"><div class="lm"><div class="lt"><span>${esc(x.name)}</span>${P.badge(x.status, x.status === 'Live' ? 'pos' : 'out')}</div><div class="ls">${x.ses.length} SEs · est. ${P.inr(x.cost)} · ${esc(x.at)}</div></div>${x.status === 'Live' ? `<button class="btn xs" data-act="inDriveStop" data-id="${x.id}">Stop</button>` : ''}</div>`).join('')}</div>` : P.empty('No drives yet', 'Launch one from the runner.', 'zap') })}
     </div>`;
@@ -1233,7 +1233,7 @@
         <div><div class="sec-t">SE's claim</div><div class="why">${esc(x.claim)}</div></div>
         <div><div class="sec-t">Evidence</div>${P.kvList([['System record', esc(x.evidence)], o ? ['Order', `<a href="${P.L.order(o.id)}">${esc(o.id)}</a> · ${P.inr(o.amount, { full: 1 })} · ${esc(o.status)} · ${esc(o.qualNote)}`] : null, x.kind === 'VIS' ? ['Visit rule', 'GPS within shop radius and dwell ≥ minimum ' + P.illus()] : null, x.kind === 'GATE' ? ['Gate rule', esc(D.cohorts[s.cohort].gate)] : null, ['Cohort', P.cohort(s.cohort)], ['Week', 'W45 · confirmed 14 Nov']])}
           ${x.kind === 'VIS' ? `<div class="note mt8">${P.ic('info').replace('<svg ', '<svg style="width:13px;height:13px" ')} GPS accuracy alone does not prove or disprove a visit — check photo and dwell time.</div>` : ''}</div>
-        <div><div class="sec-t">Decision</div>${done ? `<div class="why">${esc(x.decision || x.status)}</div>` : `<div class="note">${within ? P.permBadge('discrepancy.decide') + ' Within your ₹' + LIMIT + ' limit ' + P.illus() : P.badge('Above your ₹' + LIMIT + ' limit — escalate to National Head', 'gold')}</div>
+        <div><div class="sec-t">Decision</div>${done ? `<div class="why">${esc(x.decision || x.status)}</div>` : `<div class="note">${within ? P.permBadge('discrepancy.decide') + ' Within your ₹' + LIMIT + ' limit ' + P.illus() : P.badge('Above your ₹' + LIMIT + ' limit — escalate to VP', 'gold')}</div>
           <div class="fld mt8"><label for="dc-n">Note</label><input class="inp" id="dc-n" name="note" placeholder="Reason for your decision (required to reject)"></div>`}</div>
         <div><div class="sec-t">History</div>${P.timeline(hist)}</div>`,
       foot: done ? `<button class="btn" data-act="inDecide" data-id="${x.id}" data-d="reopen">${P.ic('undo')}Reopen</button>` : `<button class="btn" data-act="inDecide" data-id="${x.id}" data-d="note">Add note</button><span class="sp"></span><button class="btn" data-act="inDecide" data-id="${x.id}" data-d="escalate">${P.ic('up')}Escalate</button><button class="btn danger" data-act="inDecide" data-id="${x.id}" data-d="reject">Reject</button><button class="btn primary" data-act="inDecide" data-id="${x.id}" data-d="approve" ${within ? '' : 'disabled title="Above Manager limit"'}>${P.ic('check')}Approve</button>`,
@@ -1247,7 +1247,7 @@
     if (d.d === 'reject' && !note && typeof document !== 'undefined' && document.querySelector) { P.toast('Add a reason to reject', { err: 1 }); return; }
     if (d.d === 'approve') { if (x.amount > LIMIT) { P.toast('Above your limit — escalate instead', { err: 1 }); return; } x.status = 'Resolved'; x.decision = 'Approved by ' + D.manager.name + ' · ' + P.inr(x.amount) + ' added to next payout'; add('Approved', 'g'); }
     if (d.d === 'reject') { x.status = 'Rejected'; x.decision = 'Rejected by ' + D.manager.name; add('Rejected', 'r'); }
-    if (d.d === 'escalate') { x.status = 'Escalated'; x.owner = D.manager.reportsTo.name; add('Escalated to National Head', 'o'); }
+    if (d.d === 'escalate') { x.status = 'Escalated'; x.owner = D.manager.reportsTo.name; add('Escalated to VP', 'o'); }
     if (d.d === 'reopen') { x.status = 'Under review'; x.decision = null; x.owner = D.manager.name; add('Reopened'); }
     P.log(d.d[0].toUpperCase() + d.d.slice(1) + ' discrepancy ' + x.id);
     P.toast({ approve: 'Approved — amount added to next payout', reject: 'Rejected — SE will be notified', escalate: 'Escalated to ' + esc(D.manager.reportsTo.name), reopen: 'Case reopened' }[d.d]);
@@ -1272,24 +1272,24 @@
   };
 
   /* ---- Change requests ---- */
-  const CHAIN = ['Manager', 'National Head', 'VP of Sales'];
-  const stage = (c) => (c.status === 'Draft' ? 0 : /National/.test(c.status) ? 1 : /VP/.test(c.status) ? 2 : c.status === 'Approved' ? 3 : -1);
+  const CHAIN = ['Manager', 'VP']; /* 21 Dec: two levels only, CM then VP */
+  const stage = (c) => (c.status === 'Draft' ? 0 : /VP/.test(c.status) ? 1 : c.status === 'Approved' ? 2 : -1);
   function changes() {
-    const tone = { Draft: '', 'With National Head': 'gold', 'With VP of Sales': 'gold', Approved: 'pos', Rejected: 'crit', Withdrawn: 'out' };
-    return `<div class="row"><span class="muted small">Propose scheme changes with their financial impact. Approval: Manager → National Head → VP of Sales.</span><span class="sp"></span>${P.btn('New change request', { act: 'modal', args: { n: 'changeRequest' }, icon: 'plus', cls: 'primary' })}</div>
+    const tone = { Draft: '', 'With VP': 'gold', 'With VP of Sales': 'gold', Approved: 'pos', Rejected: 'crit', Withdrawn: 'out' };
+    return `<div class="row"><span class="muted small">Propose scheme changes with their financial impact. Approval: Manager → VP.</span><span class="sp"></span>${P.btn('New change request', { act: 'modal', args: { n: 'changeRequest' }, icon: 'plus', cls: 'primary' })}</div>
       ${D.changeRequests.map((c) => { const sg = stage(c); return `<section class="card"><div class="ch"><div><h2>${esc(c.title)}</h2><div class="sub">${esc(c.id)} · ${esc(c.by)} · ${esc(c.at)}</div></div><div class="acts">${P.badge(c.status, tone[c.status])}</div></div>
         <div class="grid g-21"><div>${P.kvList([['Reason', esc(c.reason)], ['Financial impact', `<b>${esc(c.impact)}</b> ${P.illus('Estimate')}`]])}
-          <div class="steps mt12">${CHAIN.map((l, i) => `<span class="${c.status === 'Rejected' && i === Math.max(1, sg) ? '' : i < sg || sg === 3 ? 'done' : i === sg ? 'on' : ''}">${i < sg || sg === 3 ? '✓ ' : ''}${l}</span>`).join('<span class="faint">→</span>')}${c.status === 'Approved' ? '<span class="done">Live</span>' : ''}</div></div>
+          <div class="steps mt12">${CHAIN.map((l, i) => `<span class="${c.status === 'Rejected' && i === Math.max(1, sg) ? '' : i < sg || sg === 2 ? 'done' : i === sg ? 'on' : ''}">${i < sg || sg === 2 ? '✓ ' : ''}${l}</span>`).join('<span class="faint">→</span>')}${c.status === 'Approved' ? '<span class="done">Live</span>' : ''}</div></div>
           <div>${P.timeline(c.history.map((h) => ({ t: h.at, h: `<b>${esc(h.by)}</b> · ${esc(h.note)}`, c: /Reject/.test(h.note) ? 'r' : /Approv/.test(h.note) ? 'g' : '' })))}</div></div>
-        <div class="row wrap mt8">${c.status === 'Draft' ? `<button class="btn sm primary" data-act="inCr" data-id="${c.id}" data-d="submit">${P.ic('send')}Submit to National Head</button><button class="btn sm ghost danger" data-act="inCr" data-id="${c.id}" data-d="delete">Discard</button>` : ''}${c.status === 'With National Head' && c.by === D.manager.name ? `<button class="btn sm" data-act="inCr" data-id="${c.id}" data-d="withdraw">${P.ic('undo')}Withdraw</button><button class="btn sm ghost" data-act="inCr" data-id="${c.id}" data-d="nhok" title="Simulates the National Head's decision">Mark NH approved (demo)</button>` : ''}${c.status === 'With VP of Sales' ? `<button class="btn sm ghost" data-act="inCr" data-id="${c.id}" data-d="vpok" title="Simulates the VP's decision">Mark VP approved (demo)</button>` : ''}</div></section>`; }).join('')}`;
+        <div class="row wrap mt8">${c.status === 'Draft' ? `<button class="btn sm primary" data-act="inCr" data-id="${c.id}" data-d="submit">${P.ic('send')}Submit to VP</button><button class="btn sm ghost danger" data-act="inCr" data-id="${c.id}" data-d="delete">Discard</button>` : ''}${c.status === 'With VP' && c.by === D.manager.name ? `<button class="btn sm" data-act="inCr" data-id="${c.id}" data-d="withdraw">${P.ic('undo')}Withdraw</button><button class="btn sm ghost" data-act="inCr" data-id="${c.id}" data-d="nhok" title="Simulates the VP's decision">Mark NH approved (demo)</button>` : ''}${c.status === 'With VP of Sales' ? `<button class="btn sm ghost" data-act="inCr" data-id="${c.id}" data-d="vpok" title="Simulates the VP's decision">Mark VP approved (demo)</button>` : ''}</div></section>`; }).join('')}`;
   }
   P.A.inCr = (d) => {
     const c = D.changeRequests.find((x) => x.id === d.id); if (!c) return;
     const h = (by, note) => c.history.push({ at: '10 Nov', by, note });
-    if (d.d === 'submit') { c.status = 'With National Head'; h(D.manager.name, 'Submitted'); P.toast('Sent to ' + esc(D.manager.reportsTo.name)); }
+    if (d.d === 'submit') { c.status = 'With VP'; h(D.manager.name, 'Submitted'); P.toast('Sent to ' + esc(D.manager.reportsTo.name)); }
     if (d.d === 'withdraw') { c.status = 'Withdrawn'; h(D.manager.name, 'Withdrawn'); P.toast('Request withdrawn'); }
     if (d.d === 'delete') { D.changeRequests.splice(D.changeRequests.indexOf(c), 1); P.toast('Draft discarded'); }
-    if (d.d === 'nhok') { c.status = 'With VP of Sales'; h(D.manager.reportsTo.name, 'Approved, escalated to VP'); P.toast('National Head approved (demo) — now with VP'); }
+    if (d.d === 'nhok') { c.status = 'Approved'; h(D.manager.reportsTo.name, 'Approved'); P.toast('Approved by the VP (demo)'); }
     if (d.d === 'vpok') { c.status = 'Approved'; h(D.manager.vp.name, 'Approved'); P.toast('Approved by VP of Sales (demo)'); }
     P.log('Change request ' + c.id + ' · ' + d.d);
   };
@@ -1303,7 +1303,7 @@
     else if (f.kind === 'bonus') { n = ses.length; impact = n * (+f.amount || 0) * 2; line = `${n} ${esc(f.cohort)} SEs × ₹${+f.amount || 0} × ~2 first orders each`; }
     else { n = ses.length; impact = -(P.sum(ses, 'provisional') - n * Math.min(6000, +f.amount || 6000)) * 0.1; line = `Cap affects SEs above ₹${P.num(+f.amount || 0)} per week`; }
     return {
-      title: 'Request a budget change', sub: 'Goes to the National Head; scheme and budget changes may also need the VP of Sales.', wide: true,
+      title: 'Request a budget change', sub: 'Goes to the VP; scheme and budget changes may also need the VP of Sales.', wide: true,
       body: `<div class="grid g-32" style="gap:20px"><div class="form">
         <div class="fld"><label for="cr-t">Title</label><input class="inp" id="cr-t" name="title" placeholder="e.g. Lower Orange gate to 85% for NC2"></div>
         <div class="fld"><span class="lb">Change type</span><div class="radio-cards">${[['gate', 'Gate threshold'], ['bonus', 'Add bonus'], ['cap', 'Payout cap']].map(([k, l]) => `<label><input type="radio" name="kind" data-ch="crf" data-k="kind" value="${k}" ${f.kind === k ? 'checked' : ''}><span><b>${l}</b></span></label>`).join('')}</div></div>
@@ -1313,7 +1313,7 @@
         <div><div class="sec-t">Financial impact preview</div><div class="card gold tight"><div class="kpi"><div class="kl">Est. weekly change</div><div class="kv">${impact >= 0 ? '+' : '−'}${P.inr(Math.abs(impact))}</div><div class="kf">${line}</div></div></div>
           <div class="note mt8">An estimate; the incentive team confirms the final number.</div>
           <div class="steps mt12">${CHAIN.map((l, i) => `<span class="${i === 0 ? 'on' : ''}">${l}</span>`).join('<span class="faint">→</span>')}</div></div></div>`,
-      foot: `<span class="sp"></span><button class="btn" data-act="close" data-w="modal">Cancel</button><button class="btn ghost" data-act="inCrSave" data-st="Draft" data-imp="${Math.round(impact)}" data-n="${n}">Save draft</button><button class="btn primary" data-act="inCrSave" data-st="With National Head" data-imp="${Math.round(impact)}" data-n="${n}">${P.ic('send')}Submit</button>`,
+      foot: `<span class="sp"></span><button class="btn" data-act="close" data-w="modal">Cancel</button><button class="btn ghost" data-act="inCrSave" data-st="Draft" data-imp="${Math.round(impact)}" data-n="${n}">Save draft</button><button class="btn primary" data-act="inCrSave" data-st="With VP" data-imp="${Math.round(impact)}" data-n="${n}">${P.ic('send')}Submit</button>`,
     };
   };
   P.C.crf = (v, el) => { P.S.crForm[el.dataset.k] = el.value; };

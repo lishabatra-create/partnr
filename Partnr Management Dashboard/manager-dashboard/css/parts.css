@@ -1,0 +1,143 @@
+/* 21 Dec user: the Figma tags, chips and tables on every CM screen ("Final · Tags and chips", "Final · Tables and AI cards"). Classes come from js/mod-parts.js.
+   Loaded last; body.pt-on = CM only (VP is paused). The :not(#…) parts only lift these rules above the older per-page styles. */
+
+/* ---------- Tag: Small 24 outlined, .pt-n Normal 30 filled ---------- */
+.pt-tag:not(#a):not(#b):not(#c):not(#d):not(#e) { display: inline-flex !important; flex-flow: row nowrap !important; font-style: normal !important; align-items: center !important; justify-content: center; gap: 4px !important; width: auto !important; min-width: 0 !important; max-width: 100%; height: 24px !important; min-height: 0 !important; padding: 0 8px !important; border: 1px solid var(--pb) !important; border-radius: 6px !important; background: #fff !important; box-shadow: none !important; color: var(--pt) !important; font: 500 12px/18px Poppins, Inter, sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; text-decoration: none; white-space: nowrap !important; box-sizing: border-box; flex: none; }
+.pt-tag.pt-n:not(#a):not(#b):not(#c):not(#d):not(#e) { height: 30px !important; padding: 0 12px !important; border: 0 !important; border-radius: 8px !important; background: var(--pf) !important; }
+.pt-tag:not(#a):not(#b):not(#c):not(#d):not(#e) > :is(i, .d) { display: none !important; }
+.pt-tag:not(#a):not(#b):not(#c):not(#d):not(#e) * { font: inherit !important; color: inherit !important; }
+.pt-tag:not(#a):not(#b):not(#c):not(#d):not(#e)::before, .pt-tag:not(#a):not(#b):not(#c):not(#d):not(#e)::after { content: none !important; }
+.pt-tag.pt-dot:not(#a):not(#b):not(#c):not(#d):not(#e)::before { content: '' !important; display: block !important; position: static !important; width: 6px !important; height: 6px !important; margin: 0 !important; border: 0 !important; border-radius: 50% !important; background: var(--pd) !important; box-shadow: none !important; flex: none; }
+.pt-tag.pt-green { --pt: #126e4a; --pd: #17895c; --pb: #cdeedc; --pf: #e7f6ee; }
+.pt-tag.pt-yellow { --pt: #7a5a00; --pd: #9a6d05; --pb: #ffebc2; --pf: #fff7e6; }
+.pt-tag.pt-red { --pt: #bc271d; --pd: #d93025; --pb: #fad4d0; --pf: #fdecea; }
+.pt-tag.pt-blue { --pt: #2450a3; --pd: #2450a3; --pb: #c7d6f6; --pf: #eef3fd; }
+.pt-tag.pt-grey { --pt: #4b5563; --pd: #6b7280; --pb: #e9ecf1; --pf: #f1f3f7; }
+
+/* ---------- Cohort tag ---------- */
+.pt-cohort:not(#a):not(#b):not(#c):not(#d):not(#e) { display: inline-flex !important; align-items: center; gap: 6px !important; height: 30px !important; padding: 0 12px !important; border: 0 !important; border-radius: 8px !important; background: var(--pf) !important; color: #111318 !important; font: 500 12px/18px Poppins, Inter, sans-serif !important; letter-spacing: 0 !important; white-space: nowrap; }
+.pt-cohort:not(#a):not(#b):not(#c):not(#d):not(#e) > :is(i, .d) { display: none !important; }
+.pt-cohort:not(#a):not(#b):not(#c):not(#d):not(#e)::before { content: '' !important; display: block !important; width: 6px !important; height: 6px !important; margin: 0 !important; border-radius: 50% !important; background: var(--pd) !important; flex: none; }
+.pt-cohort.pt-yellow { --pd: #e8bf1c; --pf: #fcf6df; } .pt-cohort.pt-blue { --pd: #2f6fe4; --pf: #e2ebfb; } .pt-cohort.pt-orange { --pd: #e8833a; --pf: #fceee3; } .pt-cohort.pt-green { --pd: #2e9e6a; --pf: #e2f1ea; }
+
+/* ---------- Change ---------- */
+.pt-chg:not(#a):not(#b):not(#c):not(#d):not(#e) { display: inline-flex !important; align-items: center; gap: 2px !important; height: auto !important; min-height: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; font: 500 12px/18px Geist, Inter, sans-serif !important; letter-spacing: 0 !important; white-space: nowrap; }
+.pt-chg.pt-green:not(#a):not(#b):not(#c):not(#d):not(#e), .pt-chg.pt-green:not(#a):not(#b):not(#c):not(#d):not(#e) * { color: #126e4a !important; } .pt-chg.pt-red:not(#a):not(#b):not(#c):not(#d):not(#e), .pt-chg.pt-red:not(#a):not(#b):not(#c):not(#d):not(#e) * { color: #bc271d !important; }
+.pt-chg:not(#a):not(#b):not(#c):not(#d):not(#e)::before, .pt-chg:not(#a):not(#b):not(#c):not(#d):not(#e)::after { content: none !important; }
+.pt-chg:not(#a):not(#b):not(#c):not(#d):not(#e) .pt-ar { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+/* ---------- Chip: Normal 40 beside search, Small 32 inside cards and tables ---------- */
+.pt-on .app .main :is(.fbtn, .cdd):not(#a):not(#b):not(#c):not(#d):not(#e) { display: inline-flex !important; align-items: center; gap: 6px !important; height: 40px !important; padding: 0 12px !important; border: 1px solid #e1e3e8 !important; border-radius: 8px !important; background: #fff !important; box-shadow: none !important; color: #111318 !important; font: 500 12px/18px Poppins, Inter, sans-serif !important; letter-spacing: 0 !important; }
+.pt-on .app .main .cdd.sm:not(#a):not(#b):not(#c):not(#d):not(#e) { height: 32px !important; padding: 0 10px !important; gap: 4px !important; }
+.pt-on .app .main :is(.fbtn, .cdd):not(#a):not(#b):not(#c):not(#d):not(#e) > span { font: inherit !important; color: inherit !important; }
+.pt-on .app .main .fbtn:not(#a):not(#b):not(#c):not(#d):not(#e) > .k { margin: 0 !important; }
+.pt-on .app .main .fbtn:not(#a):not(#b):not(#c):not(#d):not(#e) > .k:has(+ .v)::after { content: ':'; }
+.pt-on .app .main .fbtn:not(#a):not(#b):not(#c):not(#d):not(#e) > .k + .v { margin-left: -2px !important; }
+.pt-on .app .main :is(.fbtn, .cdd):not(#a):not(#b):not(#c):not(#d):not(#e) > svg { width: 16px !important; height: 16px !important; stroke-width: 1.5; color: inherit !important; flex: none; }
+.pt-on .app .main :is(.fbtn, .cdd):not(#a):not(#b):not(#c):not(#d):not(#e):hover { border-color: #cfd6e2 !important; }
+.pt-on .app .main :is(.fbtn.on, .fbtn[aria-expanded="true"], .cdd[aria-expanded="true"]):not(#a):not(#b):not(#c):not(#d):not(#e) { background: #eef3fd !important; border-color: #c7d6f6 !important; color: #2450a3 !important; }
+.pt-on .app .main :is(.fbtn, .cdd):disabled:not(#a):not(#b):not(#c):not(#d):not(#e) { background: #f1f3f7 !important; color: #9ca3af !important; opacity: 1; }
+
+/* search and buttons on the same line as chips */
+.pt-on .app .main .tbar .tsearch:not(#a):not(#b):not(#c):not(#d):not(#e) input { height: 40px !important; border: 1px solid #e1e3e8 !important; border-radius: 8px !important; font: 400 14px/20px Poppins, Inter, sans-serif !important; color: #111318 !important; }
+.pt-on .app .main .tbar .tsearch:not(#a):not(#b):not(#c):not(#d):not(#e) input::placeholder { color: #9ca3af !important; }
+.pt-on .app .main .tbar .tsearch:not(#a):not(#b):not(#c):not(#d):not(#e) svg { top: 50% !important; transform: translateY(-50%); }
+.pt-on .app .main .tbar > span:not([class]) > .btn:not(#a):not(#b):not(#c):not(#d):not(#e) { height: 40px !important; }
+
+/* ---------- Segmented control: 40 high, light blue track, white choice ---------- */
+.pt-on .app .main :is(.pseg, .pills, .in2-seg, .b2-seg, .ts13-vw, .cm-chips):not(#a):not(#b):not(#c):not(#d):not(#e) { gap: 0 !important; min-height: 40px !important; padding: 4px !important; border: 0 !important; border-radius: 12px !important; background: #eef3fd !important; }
+.pt-on .app .main :is(.pseg, .pills, .in2-seg, .b2-seg, .ts13-vw, .cm-chips):not(#a):not(#b):not(#c):not(#d):not(#e) > :is(button, a) { height: 32px !important; padding: 0 12px !important; border-radius: 8px !important; background: transparent !important; color: #4b5563 !important; font: 500 12px/18px Poppins, Inter, sans-serif !important; letter-spacing: 0 !important; }
+.pt-on .app .main .ts13-vw:not(#a):not(#b):not(#c):not(#d):not(#e) > :is(button, a) { padding: 0 8px !important; }
+.pt-on .app .main :is(.pseg, .pills, .in2-seg, .b2-seg, .ts13-vw, .cm-chips):not(#a):not(#b):not(#c):not(#d):not(#e) > :is(button, a):not(.on):not([aria-pressed="true"]):not([aria-selected="true"]):hover { background: #e3ebfb !important; color: #111318 !important; }
+.pt-on .app .main :is(.pseg, .pills, .in2-seg, .b2-seg, .ts13-vw, .cm-chips):not(#a):not(#b):not(#c):not(#d):not(#e) > :is(.on, [aria-pressed="true"], [aria-selected="true"]) { background: #fff !important; color: #111318 !important; }
+
+/* ---------- Count badge: Small 20 ---------- */
+.pt-on .app .side .cnt:not(#a):not(#b):not(#c):not(#d):not(#e), .pt-on .app .main :is(.tc, .ds-count, .ng-n, .cq4-shn, .c5-nacount, .c5-n.ds-num):not(#a):not(#b):not(#c):not(#d):not(#e), .pt-on .cm-hc:not(#a):not(#b):not(#c):not(#d):not(#e) { display: inline-flex !important; align-items: center; justify-content: center; width: auto !important; min-width: 20px !important; height: 20px !important; min-height: 0 !important; padding: 0 6px !important; border: 0 !important; border-radius: 20px !important; background: #e9ecf1 !important; box-shadow: none !important; color: #4b5563 !important; font: 500 12px/16px Geist, Inter, sans-serif !important; letter-spacing: 0 !important; }
+.pt-on .app .side a:is(.on, .act, .active, [aria-current="page"]) .cnt:not(#a):not(#b):not(#c):not(#d):not(#e) { background: transparent !important; color: #2450a3 !important; }
+.pt-on .app .main .tabs :is(.on, [aria-selected="true"]) .tc:not(#a):not(#b):not(#c):not(#d):not(#e) { background: linear-gradient(180deg, #2f6fe4, #2450a3) !important; color: #fff !important; }
+.pt-on .cm-hc:not(#a):not(#b):not(#c):not(#d):not(#e) { background: #bc271d !important; color: #fff !important; }
+
+/* ---------- Table ---------- */
+.pt-on .app .main .tscroll:has(> table):not(#a):not(#b):not(#c):not(#d):not(#e), .pt-on .app .main table:has(> thead):not(.tscroll > table):not(#a):not(#b):not(#c):not(#d):not(#e) { border-color: #e9ecf1 !important; }
+.pt-on .app .main table:has(> thead):not(#a):not(#b):not(#c):not(#d):not(#e) > thead > tr > th { background: #f4f8ff !important; color: #4b5563 !important; font: 500 12px/16px Poppins, Inter, sans-serif !important; letter-spacing: .05em !important; text-transform: uppercase !important; text-align: left !important; padding-top: 10px !important; padding-bottom: 10px !important; border-bottom: 1px solid #e9ecf1 !important; vertical-align: middle !important; }
+.pt-on .app .main table:has(> thead):not(#a):not(#b):not(#c):not(#d):not(#e) > thead > tr > th * { font: inherit !important; letter-spacing: inherit !important; color: inherit; }
+.pt-on .app .main table:has(> thead):not(#a):not(#b):not(#c):not(#d):not(#e) > thead > tr > th.sorted { color: #2450a3 !important; }
+.pt-on .app .main table:has(> thead):not(#a):not(#b):not(#c):not(#d):not(#e) > :is(tbody, tfoot) > tr > td { font: 400 14px/20px Poppins, Inter, sans-serif !important; letter-spacing: 0 !important; color: #111318 !important; text-align: left !important; border-bottom-color: #e9ecf1 !important; vertical-align: middle !important; }
+.pt-on .app .main table:has(> thead):not(#a):not(#b):not(#c):not(#d):not(#e) td :is(b, .b, .pb3-bs, .wn, .cx-mn, .nm):not(.ds-num):not(.num):not(.pt-tag *):not(.pt-chg *):not(.btn *) { font: 500 14px/20px Poppins, Inter, sans-serif !important; letter-spacing: 0 !important; color: #111318 !important; }
+.pt-on .app .main table:has(> thead):not(#a):not(#b):not(#c):not(#d):not(#e) td :is(small, .ws, .sub, .xs, .tg2-bs, div.muted, div.small, q, .t3-t):not(.pt-tag *):not(.pt-chg *) { font: 400 12px/18px Poppins, Inter, sans-serif !important; letter-spacing: 0 !important; color: #4b5563 !important; }
+.pt-on .app .main table:has(> thead):not(#a):not(#b):not(#c):not(#d):not(#e) td :is(span.small, span.muted, span.faint, .mono, .cx-na-t, .t2-n):not(.pt-tag):not(.pt-tag *) { font: 400 14px/20px Poppins, Inter, sans-serif !important; letter-spacing: 0 !important; }
+.pt-on .app .main table:has(> thead):not(#a):not(#b):not(#c):not(#d):not(#e) td :is(span.muted, span.faint, .b2-dash):not(.pt-tag) { color: #4b5563 !important; }
+.pt-on .app .main table:has(> thead):not(#a):not(#b):not(#c):not(#d):not(#e) td b.mono { font-weight: 500 !important; color: #111318 !important; }
+.pt-on .app .main table:has(> thead):not(#a):not(#b):not(#c):not(#d):not(#e) > :is(tbody, tfoot) > tr > td :is(span, a, div, i, em):not(.ds-num):not(.num):not(.pt-tag):not(.pt-tag *):not(.pt-chg):not(.pt-chg *):not(.t2-n):not(.btn *) { font-family: Poppins, Inter, sans-serif !important; }
+.pt-on .app .main table:has(> thead):not(#a):not(#b):not(#c):not(#d):not(#e) > :is(tbody, tfoot) > tr > td > :is(span, a):not([class]), .pt-on .app .main table:not(#a):not(#b):not(#c):not(#d):not(#e) td .vc-act { font-size: 14px !important; line-height: 20px !important; color: #111318 !important; font-weight: 400 !important; }
+/* numbers in Geist */
+.pt-on .app .main table:has(> thead):not(#a):not(#b):not(#c):not(#d):not(#e) > :is(tbody, tfoot) > tr > td.pt-num, .pt-on .app .main table:has(> thead):not(#a):not(#b):not(#c):not(#d):not(#e) td :is(b.ds-num, b.num, .num.b, .t2-n.ds-num, td > .ds-num:only-child):not(.pt-chg):not(.pt-chg *) { font: 600 14px/20px Geist, Inter, sans-serif !important; letter-spacing: 0 !important; font-variant-numeric: tabular-nums; }
+.pt-on .app .main table:has(> thead):not(#a):not(#b):not(#c):not(#d):not(#e) td :is(b.ds-num, b.num):not(.tg-bad):not(.neg):not(.pos):not(.pt-chg *) { color: #111318 !important; }
+.pt-on .app .main table:has(> thead):not(#a):not(#b):not(#c):not(#d):not(#e) td .t2-vt small { font: 500 12px/18px Geist, Inter, sans-serif !important; color: #6b7280 !important; }
+.pt-on .app .main table:has(> thead):not(#a):not(#b):not(#c):not(#d):not(#e) td .tg2-bs { font: 500 12px/18px Geist, Inter, sans-serif !important; }
+/* 21 Dec user: the customer tier is a tag, no dot */
+.pt-on .cx-tier > i { display: none; }
+/* pace word under the bar */
+.pt-on .app .main table:not(#a):not(#b):not(#c):not(#d):not(#e) .t4-pc > small { font: 500 12px/18px Poppins, Inter, sans-serif !important; }
+.pt-on .app .main table:not(#a):not(#b):not(#c):not(#d):not(#e):not(#a):not(#b):not(#c):not(#d):not(#e) .t4-pc > small.pt-bad { color: #bc271d !important; font-weight: 500 !important; }
+.pt-on .app .main table:not(#a):not(#b):not(#c):not(#d):not(#e):not(#a):not(#b):not(#c):not(#d):not(#e) .t4-pc > small.pt-warn { color: #7a5a00 !important; font-weight: 500 !important; }
+.pt-on .app .main table:not(#a):not(#b):not(#c):not(#d):not(#e):not(#a):not(#b):not(#c):not(#d):not(#e) .t4-pc > small.pt-good { color: #126e4a !important; font-weight: 500 !important; }
+/* sort arrows keep their own drawing */
+.pt-on .app .main table:has(> thead):not(#a):not(#b):not(#c):not(#d):not(#e):not(#a):not(#b):not(#c):not(#d):not(#e) > thead > tr > th .ar { font: 500 12px/16px Inter, system-ui, sans-serif !important; letter-spacing: 0 !important; }
+.pt-on .app .main #tbl-tm-roster table:not(#a):not(#b):not(#c):not(#d):not(#e):not(#a):not(#b):not(#c):not(#d):not(#e) > thead > tr > th { font-family: Poppins, Inter, sans-serif !important; padding: 10px 12px 10px 0 !important; vertical-align: middle !important; }
+.pt-on .app .main #tbl-vc-rev table:not(#a):not(#b):not(#c):not(#d):not(#e) .vc-w { width: 215px !important; }
+/* All SEs: every column fits on a laptop, nothing is cut off on the right */
+/* headings and values start on the same line */
+.pt-on .app .main #tbl-tm-roster table:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#a):not(#b):not(#c):not(#d):not(#e) > :is(thead, tbody) > tr > :is(th, td) { padding-left: 0 !important; padding-right: 12px !important; }
+.pt-on .app .main #tbl-tm-roster table:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#a):not(#b):not(#c):not(#d):not(#e) > :is(thead, tbody) > tr > :is(th, td):first-child { padding-left: 20px !important; }
+.pt-on .app .main #tbl-tm-roster table:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#a):not(#b):not(#c):not(#d):not(#e) > :is(thead, tbody) > tr > :is(th, td):last-child { padding-right: 20px !important; }
+@media (min-width: 1360px) {
+  .pt-on .app .main #tbl-tm-roster table:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#a):not(#b):not(#c):not(#d):not(#e) { table-layout: fixed !important; width: 100% !important; min-width: 0 !important; }
+  .pt-on .app .main #tbl-tm-roster table:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#a):not(#b):not(#c):not(#d):not(#e) > :is(thead, tbody) > tr > :is(th, td) { min-width: 0 !important; max-width: none !important; }
+  .pt-on .app .main #tbl-tm-roster table:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#a):not(#b):not(#c):not(#d):not(#e) > thead > tr > th:nth-child(1) { width: 18% !important; padding-left: 20px !important; }
+  .pt-on .app .main #tbl-tm-roster table:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#a):not(#b):not(#c):not(#d):not(#e) > thead > tr > th:is(:nth-child(2), :nth-child(3)) { width: 11.2% !important; }
+  .pt-on .app .main #tbl-tm-roster table:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#a):not(#b):not(#c):not(#d):not(#e) > thead > tr > th:is(:nth-child(4), :nth-child(5)) { width: 8.4% !important; }
+  .pt-on .app .main #tbl-tm-roster table:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#a):not(#b):not(#c):not(#d):not(#e) > thead > tr > th:nth-child(5) { width: 9.1% !important; }
+  .pt-on .app .main #tbl-tm-roster table:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#a):not(#b):not(#c):not(#d):not(#e) > thead > tr > th:nth-child(6) { width: 9.8% !important; }
+  .pt-on .app .main #tbl-tm-roster table:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#a):not(#b):not(#c):not(#d):not(#e) > thead > tr > th:nth-child(7) { width: 12.1% !important; }
+  .pt-on .app .main #tbl-tm-roster table:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#a):not(#b):not(#c):not(#d):not(#e) > thead > tr > th:nth-child(8) { width: 12.6% !important; }
+}
+.pt-on .app .main #tbl-tm-roster table:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j) > thead > tr > th { font: 500 12px/16px Poppins, Inter, sans-serif !important; letter-spacing: .05em !important; background: #f4f8ff !important; }
+.pt-on .app .main #tbl-tm-roster table:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j) > thead > tr > th:not(.sorted) { color: #4b5563 !important; }
+/* Progress by city: long labels take two lines, so Status is not cut off */
+.pt-on .app .main .tg3-bd table:not(#a):not(#b):not(#c):not(#d):not(#e):not(#a):not(#b):not(#c):not(#d):not(#e) > thead > tr > th:is(:nth-child(6), :nth-child(7), :nth-child(8)) { white-space: normal !important; width: 128px; min-width: 112px; }
+/* Visits & Calls: room between When and the buttons */
+.pt-on .app .main [id^="tbl-vc-"] table:not(#a):not(#b):not(#c):not(#d):not(#e):not(#a):not(#b):not(#c):not(#d):not(#e) .vc-when2 { display: inline-block; min-width: 84px; }
+.pt-on .app .main :is(#tbl-bx-exec, #tbl-vc-rev, #tbl-cx-pool, .ng-log [id^="tbl-"]) table:not(#a):not(#b):not(#c):not(#d):not(#e):not(#a):not(#b):not(#c):not(#d):not(#e) > :is(thead, tbody) > tr > :is(th, td):not(:last-child) { padding-right: 12px !important; }
+/* total row */
+.pt-on .app .main table:has(> thead):not(#a):not(#b):not(#c):not(#d):not(#e) > tfoot > tr > td, .pt-on .app .main table:has(> thead):not(#a):not(#b):not(#c):not(#d):not(#e) > tbody > tr.tot > td { background: #f4f8ff !important; }
+/* buttons in a row */
+.pt-on .app .main table:not(#a):not(#b):not(#c):not(#d):not(#e) td .btn { font: 500 14px/20px Poppins, Inter, sans-serif !important; }
+/* under the table: items per page, count, pages */
+.pt-on .app .main .tfoot:not(#a):not(#b):not(#c):not(#d):not(#e), .pt-on .app .main .tfoot:not(#a):not(#b):not(#c):not(#d):not(#e) :is(.tf-ipp, .tf-sum) { font: 400 14px/20px Poppins, Inter, sans-serif !important; color: #4b5563 !important; }
+.pt-on .app .main .tfoot:not(#a):not(#b):not(#c):not(#d):not(#e) .pg .num { font: 500 12px/18px Poppins, Inter, sans-serif !important; color: #111318 !important; }
+/* tables in pop-ups and side panels: the same header and text */
+.pt-on :is(.modal, .drawer) table:has(> thead):not(#a):not(#b):not(#c):not(#d):not(#e) > thead > tr > th { background: #f4f8ff !important; color: #4b5563 !important; font: 500 12px/16px Poppins, Inter, sans-serif !important; letter-spacing: .05em !important; text-transform: uppercase !important; text-align: left !important; }
+.pt-on :is(.modal, .drawer) table:has(> thead):not(#a):not(#b):not(#c):not(#d):not(#e) > tbody > tr > td { font-family: Poppins, Inter, sans-serif !important; color: #111318 !important; text-align: left !important; }
+.pt-on :is(.modal, .drawer) table:has(> thead):not(#a):not(#b):not(#c):not(#d):not(#e) td :is(b, small, span):not(.num):not(.ds-num):not(.pt-chg) { font-family: Poppins, Inter, sans-serif !important; }
+
+/* ---------- Tables built without <table>: Action Centre, cohorts, cities ---------- */
+.pt-on .app .main :is(.ac-hd, .tm14-cr.hd, .t4-cyr.hd):not(#a):not(#b):not(#c):not(#d):not(#e) { background: #f4f8ff !important; }
+.pt-on .app .main :is(.ac-hd, .tm14-cr.hd, .t4-cyr.hd):not(#a):not(#b):not(#c):not(#d):not(#e) > span { font: 500 12px/16px Poppins, Inter, sans-serif !important; letter-spacing: .05em !important; text-transform: uppercase !important; color: #4b5563 !important; }
+.pt-on .app .main .ac-tb:not(#a):not(#b):not(#c):not(#d):not(#e) :is(.ac-sh b, .ac-r b):not(.num) { font: 500 14px/20px Poppins, Inter, sans-serif !important; color: #111318 !important; }
+.pt-on .app .main .ac-tb:not(#a):not(#b):not(#c):not(#d):not(#e) .ac-r small { font: 400 12px/18px Poppins, Inter, sans-serif !important; color: #4b5563 !important; }
+.pt-on .app .main .ac-tb:not(#a):not(#b):not(#c):not(#d):not(#e) .ac-w { font: 400 14px/20px Poppins, Inter, sans-serif !important; }
+.pt-on .app .main .ac-tb:not(#a):not(#b):not(#c):not(#d):not(#e) .ac-sh .num { font: 400 14px/20px Poppins, Inter, sans-serif !important; color: #4b5563 !important; }
+.pt-on .app .main .ac-tb:not(#a):not(#b):not(#c):not(#d):not(#e) .btn { font: 500 14px/20px Poppins, Inter, sans-serif !important; }
+.pt-on .na-hbtn .cm-hc:not(#a):not(#b):not(#c):not(#d):not(#e):not(#a):not(#b):not(#c):not(#d):not(#e) { position: absolute !important; top: -8px !important; right: -8px !important; left: auto !important; }
+/* last odd sizes in tables: 14 for values, 12 for small text */
+.pt-on .app .main table .b2-tm:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) { font-size: 14px !important; line-height: 20px !important; }
+.pt-on .app .main table .b2-open:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) { font-size: 14px !important; line-height: 20px !important; }
+.pt-on .app .main table .pb2-d:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) { font-size: 12px !important; line-height: 16px !important; font-weight: 400 !important; }
+.pt-on .app .main table .pb3-rn:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) { font-family: Poppins, Inter, sans-serif !important; }
+.pt-on .app .main table .ds-arw:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) { font-weight: 500 !important; }
+.pt-on .app .main table .num:not(td):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) { font-weight: 500 !important; }
+/* Sales by location: keep the value off the edge of its red or green tint */
+.pt-on .app .main table.pb3-m:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j) > :is(thead, tbody) > tr > :is(th, td):not(:first-child) { padding-left: 12px !important; padding-right: 8px !important; }
+/* phone: a tag in a row keeps its full word */
+.pt-on .t3-aib > .pt-tag { flex: none; max-width: none !important; }

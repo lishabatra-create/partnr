@@ -1,0 +1,81 @@
+/* 21 Dec user: the Figma KPI components ("Final · KPIs") on every CM screen. Markup comes from js/mod-kpi.js.
+   Loaded last; the :not(#…) parts only lift these rules above the older per-page KPI styles. */
+.kx:not(#a):not(#b):not(#c):not(#d) { display: flex !important; flex-direction: column !important; align-items: stretch !important; justify-content: flex-start !important; padding: 16px !important; background: #fff !important; border: 1px solid #e9ecf1 !important; border-radius: 8px !important; box-shadow: none !important; min-height: 0 !important; height: auto !important; min-width: 0; text-align: left !important; font-family: Poppins, Inter, sans-serif !important; color: #111318; box-sizing: border-box; cursor: inherit; }
+.kx.kx-m:not(#a):not(#b):not(#c):not(#d) { gap: 12px !important; }
+.kx.kx-s:not(#a):not(#b):not(#c):not(#d) { gap: 8px !important; }
+.kx.kx-n:not(#a):not(#b):not(#c):not(#d) { gap: 8px !important; padding: 12px 16px !important; justify-content: space-between !important; }
+.kx:is(a, button, [role="button"]):not(#a):not(#b):not(#c):not(#d) { cursor: pointer; }
+.kx:is(a, button, [role="button"]):not(#a):not(#b):not(#c):not(#d):hover { border-color: #cfd6e2 !important; }
+.kx:not(#a):not(#b):not(#c):not(#d)::before, .kx:not(#a):not(#b):not(#c):not(#d)::after { content: none !important; }
+.kx :is(.kx-h, .kx-l, .kx-b, .kx-v, .kx-f, .kx-c, .kx-cv, .kx-ic):not(#a):not(#b):not(#c):not(#d) { margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; float: none; position: static; }
+.kx .kx-h:not(#a):not(#b):not(#c):not(#d) { display: flex !important; align-items: center; justify-content: space-between; gap: 8px; width: 100%; }
+.kx .kx-l:not(#a):not(#b):not(#c):not(#d) { display: flex !important; align-items: center; gap: 6px; flex: 1; min-width: 0; }
+.kx.kx-n .kx-l:not(#a):not(#b):not(#c):not(#d) { flex: none; align-items: flex-start; }
+.kx .kx-l:not(#a):not(#b):not(#c):not(#d), .kx .kx-l:not(#a):not(#b):not(#c):not(#d) span { font: 500 12px/16px Poppins, Inter, sans-serif !important; letter-spacing: .05em !important; text-transform: uppercase; color: #4b5563 !important; white-space: normal !important; }
+.kx .kx-l:not(#a):not(#b):not(#c):not(#d) .pl-s { text-transform: none !important; }
+.kx .kx-dot:not(#a):not(#b):not(#c):not(#d) { width: 8px; height: 8px; margin: 4px 0; border-radius: 2px; flex: none; }
+.kx .kx-ic:not(#a):not(#b):not(#c):not(#d) { display: inline-flex !important; align-items: center; justify-content: center; flex: none; width: 28px; height: 28px; border-radius: 8px !important; background: #eef3fd !important; color: #2450a3 !important; }
+.kx .kx-ic:not(#a):not(#b):not(#c):not(#d) svg { width: 16px !important; height: 16px !important; stroke-width: 1.5 !important; color: inherit !important; margin: 0 !important; }
+.kx.kx-m .kx-ic:not(#a):not(#b):not(#c):not(#d) { width: 34px; height: 34px; }
+.kx.kx-m .kx-ic:not(#a):not(#b):not(#c):not(#d) svg { width: 18px !important; height: 18px !important; }
+.kx .kx-b:not(#a):not(#b):not(#c):not(#d) { display: flex !important; flex-direction: column; gap: 4px; width: 100%; min-width: 0; }
+.kx.kx-m .kx-b:not(#a):not(#b):not(#c):not(#d) { gap: 8px; }
+.kx .kx-v:not(#a):not(#b):not(#c):not(#d) { display: flex !important; flex-wrap: wrap; align-items: baseline; gap: 0 4px; }
+.kx .kx-num:not(#a):not(#b):not(#c):not(#d) { font: 600 24px/32px Geist, Inter, sans-serif !important; letter-spacing: -.02em !important; color: #111318 !important; white-space: nowrap; }
+.kx.kx-m .kx-num:not(#a):not(#b):not(#c):not(#d) { font-size: 26px !important; line-height: 36px !important; }
+.kx .kx-of:not(#a):not(#b):not(#c):not(#d) { font: 500 14px/20px Geist, Inter, sans-serif !important; letter-spacing: 0 !important; color: #6b7280 !important; white-space: nowrap; }
+.kx.kx-m .kx-of:not(#a):not(#b):not(#c):not(#d) { color: #4b5563 !important; }
+.kx.kx-n .kx-of:not(#a):not(#b):not(#c):not(#d) { font-size: 12px !important; line-height: 18px !important; color: #4b5563 !important; }
+.kx .kx-bar:not(#a):not(#b):not(#c):not(#d) { display: block !important; width: 100%; height: 8px; border-radius: 2px; background: #e9ecf1; overflow: hidden; }
+.kx .kx-bar:not(#a):not(#b):not(#c):not(#d) i { display: block; height: 100%; border-radius: 2px; background: linear-gradient(90deg, #9fb8ee, #2450a3); }
+.kx .kx-bar.good:not(#a):not(#b):not(#c):not(#d) i { background: linear-gradient(90deg, #a3dfc0, #3daf78); }
+.kx .kx-bar.warn:not(#a):not(#b):not(#c):not(#d) i { background: linear-gradient(90deg, #fdd98a, #e0a526); }
+.kx .kx-bar.bad:not(#a):not(#b):not(#c):not(#d) i { background: linear-gradient(90deg, #f5aba4, #e5554a); }
+.kx .kx-f:not(#a):not(#b):not(#c):not(#d) { display: flex !important; flex-wrap: wrap; align-items: center; gap: 0 8px; min-height: 18px; }
+.kx .kx-c:not(#a):not(#b):not(#c):not(#d) { display: inline-flex !important; align-items: center; gap: 6px; color: #4b5563; }
+.kx .kx-cv:not(#a):not(#b):not(#c):not(#d) { display: inline-flex !important; align-items: center; gap: 2px; font: 500 12px/18px Geist, Inter, sans-serif !important; color: inherit !important; white-space: nowrap; }
+.kx .kx-cv:not(#a):not(#b):not(#c):not(#d) b { font: inherit !important; color: inherit !important; letter-spacing: 0 !important; }
+.kx .kx-cv:not(#a):not(#b):not(#c):not(#d) svg { width: 12px !important; height: 12px !important; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.kx :is(.kx-st, .kx-note):not(#a):not(#b):not(#c):not(#d) { font: 500 12px/18px Poppins, Inter, sans-serif !important; letter-spacing: 0 !important; color: #4b5563; }
+.kx .kx-st:not(#a):not(#b):not(#c):not(#d) { white-space: nowrap; }
+.kx .kx-cl:not(#a):not(#b):not(#c):not(#d), .kx .kx-note:not(.good):not(.warn):not(.bad):not(#a):not(#b):not(#c):not(#d) { font: 400 12px/18px Poppins, Inter, sans-serif !important; letter-spacing: -.01em !important; color: #4b5563 !important; }
+.kx .kx-cl:not(#a):not(#b):not(#c):not(#d) { white-space: nowrap; }
+.kx :is(.kx-st, .kx-note, .kx-c).good:not(#a):not(#b):not(#c):not(#d) { color: #126e4a !important; }
+.kx :is(.kx-st, .kx-note, .kx-c).warn:not(#a):not(#b):not(#c):not(#d) { color: #7a5a00 !important; }
+.kx :is(.kx-st, .kx-note, .kx-c).bad:not(#a):not(#b):not(#c):not(#d) { color: #bc271d !important; }
+/* Needs attention: red-white corners, only for "Escalated to you" */
+.kx.kx-na:not(#a):not(#b):not(#c):not(#d) { border-color: #f3c4be !important; background: radial-gradient(120% 90% at 0% 0%, #f8cdc8 0%, rgba(251, 225, 222, .6) 35%, rgba(251, 225, 222, 0) 65%), radial-gradient(120% 90% at 100% 100%, #f8cdc8 0%, rgba(251, 225, 222, .6) 35%, rgba(251, 225, 222, 0) 65%), #fff !important; }
+.kx.kx-na .kx-ic:not(#a):not(#b):not(#c):not(#d) { background: #fdecea !important; color: #d93025 !important; }
+/* Rows: Overview's five target KPIs sit in one line on a desktop, as in Figma */
+@media (min-width: 1360px) { body .app .main .ov .ov-kpis.kx-row:not(#a):not(#b) { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; } body .app .main .ov .ov-kpis.kx-row:not(#a):not(#b) > * { grid-column: auto !important; } }
+body .app .main .kx-row.ov-kpis:not(#a):not(#b) { gap: 16px !important; }
+/* nine extra KPIs on Analytics: wide enough for their labels */
+body .app .main .mini-kpis.kx-row:not(#a):not(#b) { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)) !important; gap: 12px !important; border: 0 !important; }
+/* My Team, cohort numbers: same label, number and bar as the KPI cards; the % stays on the right */
+body:not(.role-vp) .t4-tl:not(#a):not(#b):not(#c) { font-family: Poppins, Inter, sans-serif !important; border-color: #e9ecf1 !important; }
+body:not(.role-vp) .t4-tl .l:not(#a):not(#b):not(#c) { font: 500 12px/16px Poppins, Inter, sans-serif !important; letter-spacing: .05em !important; text-transform: uppercase; color: #4b5563 !important; }
+body:not(.role-vp) .t4-tl .v:not(#a):not(#b):not(#c) b { font: 600 18px/24px Geist, Inter, sans-serif !important; letter-spacing: -.01em !important; color: #111318 !important; }
+body:not(.role-vp) .t4-tl .v:not(#a):not(#b):not(#c) small { font: 500 12px/18px Geist, Inter, sans-serif !important; color: #4b5563 !important; }
+body:not(.role-vp) .t4-tl .ds-pbar:not(#a):not(#b):not(#c) { height: 8px !important; border-radius: 2px !important; background: #e9ecf1 !important; }
+body:not(.role-vp) .t4-tl .ds-pbar:not(#a):not(#b):not(#c) i { border-radius: 2px !important; background: linear-gradient(90deg, #9fb8ee, #2450a3) !important; }
+body:not(.role-vp) .t4-tl .ds-pbar.r:not(#a):not(#b):not(#c) i { background: linear-gradient(90deg, #f5aba4, #e5554a) !important; }
+body .app .main .or7-se2.kx-row:not(#a):not(#b):not(#c) { align-items: start; }
+.kx .kx-b:not(#a):not(#b):not(#c):not(#d), .kx .kx-b:not(#a):not(#b):not(#c):not(#d) * { text-transform: none !important; }
+/* Smaller screens, as in the Figma phone frame: main KPIs full width, small and number cards two in a row */
+@media (max-width: 1100px) {
+  body .app .main .sp2-as.kx-row:not(#a):not(#b):not(#c) { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)) !important; gap: 12px !important; }
+}
+/* 21 Dec user: small KPIs two in a row on a narrow window (My Team, Nudges and Incentives stacked them one per row) */
+@media (min-width: 641px) and (max-width: 1100px) {
+  body .app .main .c5-row.kx-row-s:not(#a):not(#b):not(#c) { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  body .app .main .c5-row.kx-row-s:not(#a):not(#b):not(#c) > .kx { grid-column: auto !important; }
+}
+@media (max-width: 640px) {
+  body .app .main .kx-row-m:not(#a):not(#b):not(#c) { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 12px !important; }
+  body .app .main :is(.kx-row-s, .kx-row-n):not(#a):not(#b):not(#c) { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; }
+  body .app .main .kx-row > .kx:not(#a):not(#b):not(#c):not(#d) { grid-column: auto !important; margin: 0 !important; }
+  body .app .main .kx-row-n > .kx:not(#a):not(#b):not(#c):not(#d) { padding: 12px !important; }
+}
+.kx .kx-note:not(#a):not(#b):not(#c):not(#d) { white-space: normal !important; min-width: 0; max-width: 100%; overflow: visible !important; }
+.kx :is(.kx-v, .kx-f, .kx-l, .kx-b):not(#a):not(#b):not(#c):not(#d) { justify-content: flex-start !important; text-align: left !important; }
+.kx .kx-b:not(#a):not(#b):not(#c):not(#d) { align-items: stretch !important; }

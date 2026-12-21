@@ -65,8 +65,8 @@
     ];
     // Requests linked to proposals (extends the change-request list used across the app)
     D.changeRequests.unshift(
-      { id: 'CR-44', kind: 'drive', scheme: 'DRV-14', title: 'Partnr Share Improvement Drive · North Cluster 1', reason: 'North Cluster 1 Partnr share is 18%, 4 pts below the national share.', impact: '₹15,000 budget · NC2 SEs', status: 'With National Head', by: D.manager.name, at: '9 Nov', history: [{ at: '9 Nov', by: D.manager.name, note: 'Submitted' }] },
-      { id: 'CR-43', kind: 'drive', scheme: 'DRV-15', title: 'Sonipat Weekend GMV Drive', reason: 'Sonipat Saturday GMV is 30% below weekdays.', impact: '₹3,000 budget · Sonipat SEs', status: 'With National Head', by: D.manager.name, at: '6 Nov', history: [{ at: '6 Nov', by: D.manager.name, note: 'Submitted' }] },
+      { id: 'CR-44', kind: 'drive', scheme: 'DRV-14', title: 'Partnr Share Improvement Drive · North Cluster 1', reason: 'North Cluster 1 Partnr share is 18%, 4 pts below the national share.', impact: '₹15,000 budget · NC2 SEs', status: 'With VP', by: D.manager.name, at: '9 Nov', history: [{ at: '9 Nov', by: D.manager.name, note: 'Submitted' }] },
+      { id: 'CR-43', kind: 'drive', scheme: 'DRV-15', title: 'Sonipat Weekend GMV Drive', reason: 'Sonipat Saturday GMV is 30% below weekdays.', impact: '₹3,000 budget · Sonipat SEs', status: 'With VP', by: D.manager.name, at: '6 Nov', history: [{ at: '6 Nov', by: D.manager.name, note: 'Submitted' }] },
     );
   }
   const SC = () => D.incSchemes;
@@ -571,7 +571,7 @@
     let body = '';
     if (f.done) {
       const rq = D.changeRequests.find((x) => x.id === f.done);
-      return { title: 'Proposal ' + (rq && rq.status === 'Draft' ? 'saved' : 'submitted'), sub: esc(rq ? rq.title : ''), body: `<div class="in2-ok">${sm('check', 22)}<b>${rq && rq.status === 'Draft' ? 'Draft saved' : 'Sent to ' + esc(D.manager.reportsTo.name) + ' for approval'}</b><span>${rq && rq.status === 'Draft' ? 'Submit it from Requests & approvals when it’s ready.' : 'The drive can’t go live until it’s approved. Once approved and activated it appears in Active schemes automatically.'}</span></div>${rq ? `<div class="steps mt12">${['Manager', 'National Head', 'Live'].map((l, i) => `<span class="${i === 0 ? 'done' : i === 1 && rq.status !== 'Draft' ? 'on' : ''}">${i === 0 ? '✓ ' : ''}${l}</span>`).join('<span class="faint">→</span>')}</div>` : ''}`, foot: `<span class="sp"></span><button class="btn" data-act="close" data-w="drawer">Close</button>${rq ? `<a class="btn primary" href="${href('payouts', { sec: 'req' })}" data-act="in2GoReq" data-id="${rq.id}">Track request</a>` : ''}` };
+      return { title: 'Proposal ' + (rq && rq.status === 'Draft' ? 'saved' : 'submitted'), sub: esc(rq ? rq.title : ''), body: `<div class="in2-ok">${sm('check', 22)}<b>${rq && rq.status === 'Draft' ? 'Draft saved' : 'Sent to ' + esc(D.manager.reportsTo.name) + ' for approval'}</b><span>${rq && rq.status === 'Draft' ? 'Submit it from Requests & approvals when it’s ready.' : 'The drive can’t go live until it’s approved. Once approved and activated it appears in Active schemes automatically.'}</span></div>${rq ? `<div class="steps mt12">${['Manager', 'VP', 'Live'].map((l, i) => `<span class="${i === 0 ? 'done' : i === 1 && rq.status !== 'Draft' ? 'on' : ''}">${i === 0 ? '✓ ' : ''}${l}</span>`).join('<span class="faint">→</span>')}</div>` : ''}`, foot: `<span class="sp"></span><button class="btn" data-act="close" data-w="drawer">Close</button>${rq ? `<a class="btn primary" href="${href('payouts', { sec: 'req' })}" data-act="in2GoReq" data-id="${rq.id}">Track request</a>` : ''}` };
     }
     if (f.step === 1) body = `<div class="sec-t">What should this drive improve?</div><div class="in2-objs">${Object.entries(OBJ).map(([k, x]) => `<label class="in2-obj ${f.obj === k ? 'on' : ''}"><input type="radio" name="obj" value="${k}" data-ch="in2f" data-k="obj" ${f.obj === k ? 'checked' : ''}><b>${x.l}</b><span>${x.d}</span></label>`).join('')}</div>`;
     if (f.step === 2) {
@@ -595,11 +595,11 @@
     if (f.step === 5) {
       const over = c.budget > c.avail; const short = c.cost > c.budget;
       body = `<div class="in2-dk">${[['Est. qualifying ' + o.unit, P.num(c.est)], ['Est. extra vs baseline', '+' + P.num(c.inc)], ['Est. cost', P.inr(c.cost)], ['Cost per extra ' + o.unit.replace(/s$/, ''), c.inc ? P.inr(Math.round(c.cost / c.inc)) : '—']].map(([l, v]) => `<div><b>${v}</b><span>${esc(l)}</span></div>`).join('')}</div>
-        <div><div class="sec-t">Budget</div><div class="in2-bud">${P.prog(Math.min(1, (c.committed + c.budget) / DRIVE_BUDGET), { tone: over ? 'red' : 'green' })}<span><b>${P.inr(c.budget)}</b> requested · ${P.inr(c.committed)} already committed · ${P.inr(DRIVE_BUDGET)} monthly drive budget</span></div>${over ? `<div class="note warn mt8">Above your available ${P.inr(c.avail)}. The National Head may need VP of Sales approval.</div>` : ''}${short ? `<div class="note warn mt8">Estimated cost is above the budget. SEs stop earning once the budget runs out.</div>` : ''}</div>
+        <div><div class="sec-t">Budget</div><div class="in2-bud">${P.prog(Math.min(1, (c.committed + c.budget) / DRIVE_BUDGET), { tone: over ? 'red' : 'green' })}<span><b>${P.inr(c.budget)}</b> requested · ${P.inr(c.committed)} already committed · ${P.inr(DRIVE_BUDGET)} monthly drive budget</span></div>${over ? `<div class="note warn mt8">Above your available ${P.inr(c.avail)}. The VP may need VP of Sales approval.</div>` : ''}${short ? `<div class="note warn mt8">Estimated cost is above the budget. SEs stop earning once the budget runs out.</div>` : ''}</div>
         <div><div class="sec-t">Summary</div>${P.kvList([['Drive', esc(f.name || `${geoName(f)} ${o.l} Drive`)], ['Objective', o.l], ['Eligible', `${esc(geoName(f))} · ${c.ses.length} SEs`], ['Duration', `${f.start}–${fEnd(f)} Nov · ${LEN[f.len][2]}`], ['Reward', `₹${c.rate} per ${esc(o.unit.replace(/s$/, ''))} · cap ₹${P.num(c.cap)} per SE`], ['Target', `${P.num(c.target)} ${esc(o.unit)}`]])}</div>
-        <div class="note">${P.ic('lock').replace('<svg ', '<svg style="width:13px;height:13px" ')} You can’t launch a drive yourself. It goes to ${esc(D.manager.reportsTo.name)} (National Head) and goes live once approved. Estimates use October data and are illustrative.</div>`;
+        <div class="note">${P.ic('lock').replace('<svg ', '<svg style="width:13px;height:13px" ')} You can’t launch a drive yourself. It goes to ${esc(D.manager.reportsTo.name)} (VP) and goes live once approved. Estimates use October data and are illustrative.</div>`;
     }
-    const next = f.step < 5 ? `<button class="btn primary" data-act="in2fStep" data-to="${f.step + 1}">Next${sm('right', 13)}</button>` : `<button class="btn ghost" data-act="in2fSave" data-st="Draft">Save draft</button><button class="btn primary" data-act="in2fSave" data-st="With National Head">${sm('send', 14)}Submit for approval</button>`;
+    const next = f.step < 5 ? `<button class="btn primary" data-act="in2fStep" data-to="${f.step + 1}">Next${sm('right', 13)}</button>` : `<button class="btn ghost" data-act="in2fSave" data-st="Draft">Save draft</button><button class="btn primary" data-act="in2fSave" data-st="With VP">${sm('send', 14)}Submit for approval</button>`;
     return { title: f.edit ? 'Edit performance drive' : 'Propose a drive', sub: `Step ${f.step} of 5 · ${S[f.step - 1]}`, wide: true, body: '<i class="in2-mk"></i>' + stepper + `<div class="form in2-form">${body}</div>`, foot: `${f.step > 1 ? `<button class="btn" data-act="in2fStep" data-to="${f.step - 1}">Back</button>` : ''}<span class="sp"></span><button class="btn" data-act="close" data-w="drawer">Cancel</button>${next}` };
   };
   P.A.in2fSave = (d) => {
@@ -851,19 +851,19 @@
   }
   P.A.in2At = (d) => nav({ at: d.v === 'disc' ? null : d.v });
   const DTONE = { Open: 'crit', 'Under review': 'warn', Escalated: 'info', Resolved: 'pos', Rejected: 'out' };
-  const CHAIN = ['Manager', 'National Head', 'VP of Sales'];
-  const stage = (c) => (c.status === 'Draft' ? 0 : /National/.test(c.status) ? 1 : /VP/.test(c.status) ? 2 : c.status === 'Approved' ? 3 : -1);
-  const RT = { Draft: '', 'With National Head': 'warn', 'With VP of Sales': 'warn', Approved: 'pos', Rejected: 'crit', Withdrawn: 'out' };
-  const approver = (c) => (c.status === 'Draft' ? 'You' : /National/.test(c.status) ? D.manager.reportsTo.name : /VP/.test(c.status) ? D.manager.vp.name : '—');
+  const CHAIN = ['Manager', 'VP']; /* 21 Dec: two levels only, CM then VP */
+  const stage = (c) => (c.status === 'Draft' ? 0 : /VP/.test(c.status) ? 1 : c.status === 'Approved' ? 2 : -1);
+  const RT = { Draft: '', 'With VP': 'warn', 'With VP of Sales': 'warn', Approved: 'pos', Rejected: 'crit', Withdrawn: 'out' };
+  const approver = (c) => (c.status === 'Draft' ? 'You' : /VP/.test(c.status) ? D.manager.vp.name : '—');
   const nextAct = (c) => (c.status === 'Draft' ? 'Submit' : /With/.test(c.status) ? (c.by === D.manager.name ? 'Awaiting decision' : 'Track') : c.status === 'Approved' ? (c.scheme ? 'Live' : 'Applied') : '—');
   const rType = (c) => (c.kind === 'drive' ? 'Drive proposal' : c.kind === 'prod' ? 'Product campaign proposal' : 'Scheme change');
   const rArea = (c) => { const sc = c.scheme && scById(c.scheme); if (!sc) return c.area || 'All SEs · scheme-wide'; return `${sc.elig.l} · ${ses0().filter((s) => eligOK(sc, s)).length} SEs`; };
   P.drawers.in2Req = (a) => {
     const c = D.changeRequests.find((x) => x.id === a.id) || D.changeRequests[0]; const sg = stage(c); const sc = c.scheme && scById(c.scheme);
-    const steps = `<div class="steps">${CHAIN.map((l, i) => `<span class="${i < sg || sg === 3 ? 'done' : i === sg ? 'on' : ''}">${i < sg || sg === 3 ? '✓ ' : ''}${l}</span>`).join('<span class="faint">→</span>')}<span class="faint">→</span><span class="${c.status === 'Approved' ? 'done' : ''}">Live</span></div>`;
+    const steps = `<div class="steps">${CHAIN.map((l, i) => `<span class="${i < sg || sg === 2 ? 'done' : i === sg ? 'on' : ''}">${i < sg || sg === 2 ? '✓ ' : ''}${l}</span>`).join('<span class="faint">→</span>')}<span class="faint">→</span><span class="${c.status === 'Approved' ? 'done' : ''}">Live</span></div>`;
     const mine = c.by === D.manager.name;
     const foot = c.status === 'Draft' ? `<button class="btn ghost danger" data-act="in2Cr" data-id="${c.id}" data-d="delete">Discard</button><span class="sp"></span>${sc ? `<button class="btn" data-act="in2Propose" data-from="${sc.id}">${sm('edit', 14)}Edit</button>` : ''}<button class="btn primary" data-act="in2Cr" data-id="${c.id}" data-d="submit">${sm('send', 14)}Submit</button>`
-      : c.status === 'With National Head' ? `${mine ? `<button class="btn" data-act="in2Cr" data-id="${c.id}" data-d="withdraw">${sm('undo', 14)}Withdraw</button>` : ''}<span class="sp"></span><button class="btn ghost" data-act="in2Cr" data-id="${c.id}" data-d="reject" title="Simulates the approver's decision">Mark rejected (demo)</button><button class="btn ghost" data-act="in2Cr" data-id="${c.id}" data-d="nhok" title="Simulates the National Head's decision">Mark approved (demo)</button>`
+      : c.status === 'With VP' ? `${mine ? `<button class="btn" data-act="in2Cr" data-id="${c.id}" data-d="withdraw">${sm('undo', 14)}Withdraw</button>` : ''}<span class="sp"></span><button class="btn ghost" data-act="in2Cr" data-id="${c.id}" data-d="reject" title="Simulates the approver's decision">Mark rejected (demo)</button><button class="btn ghost" data-act="in2Cr" data-id="${c.id}" data-d="nhok" title="Simulates the VP's decision">Mark approved (demo)</button>`
       : c.status === 'With VP of Sales' ? `<span class="sp"></span><button class="btn ghost" data-act="in2Cr" data-id="${c.id}" data-d="vpok" title="Simulates the VP's decision">Mark VP approved (demo)</button>`
       : `<span class="sp"></span>${sc ? `<button class="btn primary" data-act="drawer" data-n="in2Scheme" data-id="${sc.id}">View scheme</button>` : '<button class="btn" data-act="close" data-w="drawer">Close</button>'}`;
     return {
@@ -877,12 +877,12 @@
   P.A.in2Cr = (d) => {
     const c = D.changeRequests.find((x) => x.id === d.id); if (!c) return; const sc = c.scheme && scById(c.scheme);
     const h = (by, note) => c.history.push({ at: '10 Nov', by, note }); const big = sc && (sc.budget || 0) > 25000;
-    if (d.d === 'submit') { c.status = 'With National Head'; h(D.manager.name, 'Submitted'); if (sc) { sc.status = 'Pending approval'; sc.appr.push({ at: '10 Nov', by: D.manager.name, note: 'Submitted for approval' }); } P.toast('Sent to ' + esc(D.manager.reportsTo.name)); }
+    if (d.d === 'submit') { c.status = 'With VP'; h(D.manager.name, 'Submitted'); if (sc) { sc.status = 'Pending approval'; sc.appr.push({ at: '10 Nov', by: D.manager.name, note: 'Submitted for approval' }); } P.toast('Sent to ' + esc(D.manager.reportsTo.name)); }
     if (d.d === 'withdraw') { c.status = 'Withdrawn'; h(D.manager.name, 'Withdrawn'); if (sc) sc.status = 'Withdrawn'; P.toast('Request withdrawn'); }
     if (d.d === 'delete') { D.changeRequests.splice(D.changeRequests.indexOf(c), 1); if (sc && sc.status === 'Draft') SC().splice(SC().indexOf(sc), 1); P.S.drawer = null; P.toast('Draft discarded'); }
     if (d.d === 'reject') { c.status = 'Rejected'; h(D.manager.reportsTo.name, 'Rejected · budget better used in December'); if (sc) { sc.status = 'Rejected'; sc.appr.push({ at: '10 Nov', by: D.manager.reportsTo.name, note: 'Rejected' }); } P.toast('Marked rejected (demo)'); }
     const activate = () => { c.status = 'Approved'; if (sc) { sc.status = 'Active'; sc.ver = 'v1.0'; sc.appr.push({ at: '10 Nov', by: big ? D.manager.vp.name : D.manager.reportsTo.name, note: 'Approved' }, { at: '10 Nov', by: 'Sales ops', note: 'Activated' }); } };
-    if (d.d === 'nhok') { if (sc && !big) { h(D.manager.reportsTo.name, 'Approved'); activate(); P.toast('Approved and activated (demo) — now in Active schemes', { link: ['View', href('schemes', { st: 'Active' })] }); } else { c.status = 'With VP of Sales'; h(D.manager.reportsTo.name, 'Approved, escalated to VP'); P.toast('National Head approved (demo) — now with VP'); } }
+    if (d.d === 'nhok') { if (sc) { h(D.manager.reportsTo.name, 'Approved'); activate(); P.toast('Approved and activated (demo) — now in Active schemes', { link: ['View', href('schemes', { st: 'Active' })] }); } else { c.status = 'Approved'; h(D.manager.reportsTo.name, 'Approved'); P.toast('Approved by the VP (demo)'); } }
     if (d.d === 'vpok') { h(D.manager.vp.name, 'Approved'); activate(); P.toast('Approved by VP of Sales (demo)'); }
     P.log('Request ' + c.id + ' · ' + d.d);
   };
@@ -1225,7 +1225,7 @@
       <div class="two">${fld(`Team target (${esc(o.unit)})`, num('target', c.target), `Usual for these days: about ${P.num(c.base)}`)}${fld('Budget (₹)', num('budget', c.budget), `${P.inr(c.avail)} left this month`)}</div>
       ${ready ? `<p class="in2-est">Estimate: about ${P.num(c.inc)} extra ${esc(o.unit)} for ${P.inr(c.cost)}, across ${P.num(c.ses.length)} SEs. It goes to ${esc(D.manager.reportsTo.name)} for approval and goes live once approved.</p>` : ''}
     </div></div>`;
-    return { title: f.edit ? 'Edit drive' : 'Propose a drive', wide: 1, body, foot: `<span class="sp"></span><button class="btn" data-act="in2fSave" data-st="Draft">Save draft</button><button class="btn primary" data-act="in2fSave" data-st="With National Head" ${ready ? '' : 'disabled'}>Submit for approval</button>` };
+    return { title: f.edit ? 'Edit drive' : 'Propose a drive', wide: 1, body, foot: `<span class="sp"></span><button class="btn" data-act="in2fSave" data-st="Draft">Save draft</button><button class="btn primary" data-act="in2fSave" data-st="With VP" ${ready ? '' : 'disabled'}>Submit for approval</button>` };
   };
   P.C.in2fM = (v, el) => { const f = fF(); f.ids = Array.from((el && el.selectedOptions) || []).map((o) => o.value); };
   P.A.in2fDone = () => { P.S.modal = { n: 'in2Prop' }; };

@@ -35,7 +35,7 @@
   P.nudgeAskAck = askAck; P.nudgeOverdue = overdueN;
   P.L.nudges = (tab) => '#/nudges' + (tab ? '?tab=' + tab : '');
 
-  const TABS = [['overview', 'Overview'], ['history', 'Nudge history'], ['followups', 'Follow-ups']]; // Calls & messages live in Communications
+  const TABS = [['overview', 'Overview'], ['history', 'Nudge history'], ['followups', 'Follow-ups']];
   P.route('nudges', {
     title: 'Nudges & Follow-ups',
     hdr2: true, periodSeg: true, filters: ['cluster', 'city', 'store'],

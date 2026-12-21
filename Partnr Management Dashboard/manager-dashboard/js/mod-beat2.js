@@ -96,39 +96,39 @@
     const parts = [['done', 'finished their plan', doneN, G.g], ['on', 'on schedule', onN, G.b], ['beh', 'behind schedule', behN, G.a], ['ns', 'not started', nsN, G.r], ['off', 'off today', offN, G.n]].filter((x) => x[2] > 0);
     const tot = parts.reduce((a, x) => a + x[2], 0) || 1;
     const bar = `<span class="b2d-bar" role="img" aria-label="${parts.map((x) => `${x[2]} ${x[1]}`).join(', ')}">${parts.map(([, l, n, g]) => `<i style="flex:${n / tot};background:${g}" title="${P.num(n)} ${l}"></i>`).join('')}</span>`;
-    const keys = `<div class="b2d-keys">${parts.map(([, l, n, g]) => `<span class="b2d-k" style="--c:${g}">${P.num(n)} ${l}</span>`).join('')}</div>`;
+    const keys = `<div class="b2d-keys">${parts.map(([, l, n, g]) => `<span class="b2d-k" style="--c:${g}"><b class="num">${P.num(n)}</b> ${l}</span>`).join('')}</div>`;
     const vAll = P.sum(d.pl, (s) => vis(s).length), vDone = P.sum(d.pl, (s) => vis(s).filter((v) => v.status === 'done').length), vDue = P.sum(d.pl, (s) => vis(s).filter((v) => v.tMin <= now || v.status === 'done').length);
-    const dueS = d.pl.filter((s) => vis(s).some((v) => v.tMin <= now)).length; const dueP = d.pr.filter((v) => v.tMin <= now || v.status === 'done').length;
     const odN = P.sum(d.od, (x) => x.xs.length); const fDone = d.fo.filter((x) => x.v.status === 'done').length;
-    const bar2 = (v, n, e) => (P.dsBar && n ? P.dsBar(v / n).replace('</span>', `${e != null ? `<u style="left:${(Math.min(1, e / n) * 100).toFixed(1)}%" title="Should be done by now"></u>` : ''}</span>`) : '<span class="b2d-nobar"></span>');
-    const tile = (o) => `<a class="b2d-t" href="#/beat?tab=execution&open=${o.open}" title="${esc(o.tip)}"><span class="b2d-tl">${P.ic(o.icon)}<span>${o.l}</span></span>
-      <span class="b2d-tv"><b class="num">${o.v}</b>${o.of != null ? `<small>/ ${P.num(o.of)}</small>` : ''}</span>${o.bar}<span class="b2d-ts">${o.s}</span></a>`;
+    const tile = (o) => `<a class="b2d-t" href="#/beat?tab=execution&open=${o.open}" title="${esc(o.tip)}"><span class="b2d-tl">${o.l}</span>
+      <span class="b2d-tv"><b class="num">${o.v}</b>${o.of != null ? `<small class="num">/ ${P.num(o.of)}</small>` : ''}</span><span class="b2d-ts">${o.s}</span></a>`;
     const pct = vDue ? vDone / vDue : 1; const pk = pct < 0.6 ? 'r' : pct < 0.9 ? 'a' : 'g';
+    /* 21 Dec user: "this should be cleaner". Every number is said once: the bar holds the SEs, the four tiles hold the work.
+       No sentence repeating the tiles, no small bars (two of the four tiles had none, which left holes), icons and tick marks gone. */
     return `<section class="card b2d">
-      <div class="b2d-h"><div><h3>Today’s beats so far</h3><p><b class="num">${P.num(d.pl.length)}</b> SEs have a beat plan today. <b class="num">${P.num(vDone)}</b> of <b class="num">${P.num(vAll)}</b> planned visits are done, <span class="b2d-p ${pk}">${P.pct(pct)} of what should be done by now</span>.</p></div><span class="b2d-at">At ${esc(D.nowL || '')}</span></div>
-      ${bar}${keys}
+      <div class="b2d-h"><h3>Today’s beats so far</h3><span class="b2d-at">At ${esc(D.nowL || '')}</span></div>
+      <a class="b2d-se" href="#/beat?tab=execution&open=b2Sched" title="See where each SE stands">${bar}${keys}</a>
       <div class="b2d-g">
-        ${tile({ l: 'SEs on schedule', icon: 'clock', v: P.num(onN + doneN), of: d.pl.length, bar: bar2(onN + doneN, d.pl.length, dueS), open: 'b2Sched', s: behN + nsN ? `<b>${P.num(behN)}</b> behind and <b>${P.num(nsN)}</b> not started` : 'Everyone is on schedule', tip: 'On schedule = has done at least the visits due by now. Behind = fewer. Not started = visits are due but no check-in yet.' })}
-        ${tile({ l: 'Priority visits done', icon: 'flag', v: P.num(d.prD.length), of: d.pr.length, bar: bar2(d.prD.length, d.pr.length, dueP), open: 'bxPrio', s: odN ? `<b>${P.num(odN)}</b> overdue, 30+ min past their time` : 'None overdue', tip: 'High-priority visits: follow-ups, reorders and first orders. Overdue = still not done 30+ minutes after the planned time, or marked missed.' })}
-        ${tile({ l: 'First orders won', icon: 'userplus', v: P.num(d.won.length), of: d.fo.length, bar: '<span class="b2d-nobar"></span>', open: 'b2New', /* no bar: there is no "should have won by now" to measure against */ s: `<b>${P.num(fDone)}</b> shops visited so far, <b>${P.num(d.won.length)}</b> placed a first order`, tip: 'First-order visits planned today that ended in the shop’s first order.' })}
-        ${tile({ l: 'Orders from beats', icon: 'cart', v: P.num(d.ords.length), of: null, bar: '<span class="b2d-nobar"></span>', open: 'b2Ord', s: `<b>${P.inr(d.val)}</b> in total, avg <b>${P.inr(d.ords.length ? d.val / d.ords.length : 0)}</b> an order`, tip: 'Orders the SEs placed on today’s visits and calls (not cancelled).' })}
+        ${tile({ l: 'Visits done', v: P.num(vDone), of: vAll, open: 'b2Sched', s: `<span class="b2d-p ${pk}">${P.pct(pct)}</span> of visits due by now`, tip: 'Visits done today out of all planned visits. The share compares visits done with the visits due by now.' })}
+        ${tile({ l: 'Priority visits done', v: P.num(d.prD.length), of: d.pr.length, open: 'bxPrio', s: odN ? `Overdue by 30+ min: <b class="num">${P.num(odN)}</b>` : 'None overdue', tip: 'High-priority visits: follow-ups, reorders and first orders. Overdue = still not done 30+ minutes after the planned time, or marked missed.' })}
+        ${tile({ l: 'First orders won', v: P.num(d.won.length), of: d.fo.length, open: 'b2New', s: `From <b class="num">${P.num(fDone)}</b> shops visited so far`, tip: 'First-order visits planned today that ended in the shop’s first order.' })}
+        ${tile({ l: 'Orders from beats', v: P.num(d.ords.length), of: null, open: 'b2Ord', s: `Worth <b class="num">${P.inr(d.val)}</b>`, tip: `Orders the SEs placed on today’s visits and calls (not cancelled). Average ${P.inr(d.ords.length ? d.val / d.ords.length : 0)} an order.` })}
       </div></section>`;
   }
   P.css(`
-  body .app.r-beat .b2d{display:flex;flex-direction:column;gap:16px;padding:24px!important}body .app.r-beat .b2d > *{margin:0!important}
-  .r-beat .b2d-h{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}.r-beat .b2d-h h3{margin:0 0 6px;font:600 18px/24px Inter,sans-serif;color:#14224a}
-  .r-beat .b2d-h p{margin:0;font:400 14px/20px Inter,sans-serif;color:#33405e}.r-beat .b2d-h p b{font-weight:600;color:#14224a}.r-beat .b2d-p{font-weight:600}.r-beat .b2d-p.g{color:#0b7a47}.r-beat .b2d-p.a{color:#a35a00}.r-beat .b2d-p.r{color:#c0322a}
-  .r-beat .b2d-at{flex:none;font:500 12px/16px Inter,sans-serif;color:#687083;padding:4px 8px;border:1px solid #e3e7ef;border-radius:6px}
-  .r-beat .b2d-bar{display:flex;gap:2px;height:16px;border-radius:2px;overflow:hidden;background:#edf1f7}.r-beat .b2d-bar i{display:block;height:100%}
-  .r-beat .b2d-keys{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:-6px!important}.r-beat .b2d-k{display:inline-flex;align-items:center;gap:6px;font:500 13px/18px Inter,sans-serif;color:#14224a}.r-beat .b2d-k::before{content:'';width:10px;height:10px;border-radius:2px;background:var(--c);flex:none}.r-beat .b2d-sw{width:10px;height:10px;border-radius:2px;display:inline-block;flex:none}
-  .r-beat .b2d-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-top:16px;border-top:1px solid #eef0f4}
-  .r-beat .b2d-t{display:flex;flex-direction:column;gap:10px;padding:14px 16px;border:1px solid #e3e7ef;border-radius:8px;background:#fff;text-decoration:none;color:inherit;min-width:0}.r-beat .b2d-t:hover{border-color:#c3cad6;box-shadow:0 1px 2px rgba(20,34,74,.06)}
-  .r-beat .b2d-tl{display:flex;align-items:center;gap:8px;font:600 12px/16px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#687083}.r-beat .b2d-tl svg{width:16px;height:16px;color:#3d63b8;flex:none}
-  .r-beat .b2d-tv{display:flex;align-items:baseline;gap:6px}.r-beat .b2d-tv b{font:600 26px/32px Geist,Inter,sans-serif;color:#14224a}.r-beat .b2d-tv small{font:500 15px Geist,Inter,sans-serif;color:#8a93a8}
-  .r-beat .b2d-t .ds-pbar{position:relative;overflow:visible}.r-beat .b2d-t .ds-pbar u{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:#14224a;border-radius:1px}.r-beat .b2d-nobar{display:block;height:16px}
-  .r-beat .b2d-ts{font:400 13px/18px Inter,sans-serif;color:#33405e}.r-beat .b2d-ts b{font-weight:600;color:#14224a}
+  body .app.r-beat .b2d{display:flex;flex-direction:column;gap:16px;padding:20px!important}body .app.r-beat .b2d > *{margin:0!important}
+  .r-beat .b2d-h{display:flex;align-items:center;justify-content:space-between;gap:16px}.r-beat .b2d-h h3{margin:0;font:500 18px/26px Inter,sans-serif;letter-spacing:-.012em;color:#14224a}
+  .r-beat .b2d-at{flex:none;font:400 12.5px/18px Inter,sans-serif;color:#687083}
+  .r-beat .b2d-se{display:flex;flex-direction:column;gap:12px;color:inherit;text-decoration:none}
+  .r-beat .b2d-bar{display:flex;gap:2px;height:20px;border-radius:6px;overflow:hidden}.r-beat .b2d-bar i{display:block;height:100%}
+  .r-beat .b2d-keys{display:flex;flex-wrap:wrap;gap:8px 20px}.r-beat .b2d-k{display:inline-flex;align-items:center;gap:6px;font:400 13px/20px Inter,sans-serif;color:#687083}.r-beat .b2d-k b{font-weight:600;color:#14224a}.r-beat .b2d-k::before{content:'';width:8px;height:8px;border-radius:2px;background:var(--c);flex:none}
+  .r-beat .b2d-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .r-beat .b2d-t{display:flex;flex-direction:column;gap:12px;padding:20px;border:1px solid #e3e7ef;border-radius:8px;background:#fff;text-decoration:none;color:inherit;min-width:0}.r-beat .b2d-t:hover{border-color:#c3cad6}
+  body .app.r-beat .main .b2d-t:not(#a):not(#b):not(#c){padding:20px!important} /* beats the general 12px tile rule in spacing.css */
+  .r-beat .b2d-tl{font:500 14px/20px Inter,sans-serif;color:#687083}
+  .r-beat .b2d-tv{display:flex;align-items:baseline;gap:4px}.r-beat .b2d-tv b{font:600 30px/36px Geist,Inter,sans-serif;color:#14224a}.r-beat .b2d-tv small{font:500 16px/24px Geist,Inter,sans-serif;color:#687083}
+  .r-beat .b2d-ts{font:400 14px/20px Inter,sans-serif;color:#687083}.r-beat .b2d-ts b{font-weight:600;color:#14224a}.r-beat .b2d-p{font-weight:600}.r-beat .b2d-p.g{color:#0b7a47}.r-beat .b2d-p.a{color:#a35a00}.r-beat .b2d-p.r{color:#c0322a}
   @media (max-width:1100px){.r-beat .b2d-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media (max-width:600px){.r-beat .b2d-g{grid-template-columns:1fr}.r-beat .b2d-h{flex-direction:column}.r-beat .b2d-nobar{display:none}}
+  @media (max-width:420px){.r-beat .b2d-g{grid-template-columns:1fr}}
   `);
   // KPI 1: who started, when they checked in (On time / Late), and where they stand
   P.modals.b2Sched = () => { const d = data();
@@ -378,16 +378,12 @@
   const orig = rc.render;
   rc.render = function (R) {
     let h = orig.apply(this, arguments);
-    if (R && R.q && R.q.open && (P.modals[R.q.open] || (P.drawers || {})[R.q.open]) && P.S.__b2open !== R.hash) { P.S.__b2open = R.hash; const n = R.q.open; setTimeout(() => { P.S.modal = n === 'bxPrio' ? null : { n }; if (n === 'bxPrio') P.S.drawer = { n }; P.render(); }, 0); }
+    if (R && R.q && R.q.open && (P.modals[R.q.open] || (P.drawers || {})[R.q.open]) && P.S.__b2open !== R.hash) { P.S.__b2open = R.hash; const n = R.q.open; setTimeout(() => { P.S.modal = { n }; P.render(); }, 0); }
     if (R && R.arg) { // the SE's plan page: Back at the top left, beside the name (18 Nov user: "everywhere it should be at the top left")
       h = h.replace('<div class="bp-idl">', `<div class="bp-idl"><a class="b4-back" href="#/beat?tab=execution" aria-label="Back to Beat Plans" title="Back to Beat Plans">${ic('left', 16)}</a>`);
-      // 18 Nov user (second review): the warning leaves Today's beat and becomes an AI insight above it
-      const bm = h.match(/<div class="bp-bhl[^"]*"[^>]*><i><\/i><b>([^<]*)<\/b><span>([^<]*)<\/span><\/div>/);
-      if (bm) { h = h.replace(bm[0], ''); const sid = R.arg;
-        h = h.replace(h.includes('<!--BPKC-->') ? '<!--BPKC-->' : '<section class="card np bp-ov', (anchor) => `<section class="card b5-ai"><span class="b5-aic">${ic('sparkle', 16)}</span><div><b>${esc(bm[1])}</b><span>${esc(bm[2])}.</span></div><span class="sp"></span><button type="button" class="btn sm" data-act="call" data-se="${esc(sid)}">${ic('phone', 14)}Call</button><button type="button" class="btn sm" data-act="modal" data-n="nudge" data-ses="${esc(sid)}">${ic('send', 14)}Send nudge</button></section>${anchor}`); }
-      // 18 Nov user: "Why this beat plan?" sits below Today's visits and calls
-      { const ai0 = h.indexOf('<section class="card bp-ai'); const ai1 = ai0 > 0 ? blockEnd(h, ai0, 'section') : -1;
-        if (ai1 > ai0) { const why = h.slice(ai0, ai1); h = h.slice(0, ai0) + h.slice(ai1); const l0 = h.indexOf('<section class="card bp-list'); const l1 = l0 > 0 ? blockEnd(h, l0, 'section') : -1; h = l1 > l0 ? h.slice(0, l1) + why + h.slice(l1) : h.slice(0, ai0) + why + h.slice(ai0); } }
+      // 21 Dec user: "remove this completely" · the warning strip and the four number cards are gone (Activity on the SE page has them);
+      // the reasons behind the plan sit at the end of the SE's Activity tab (P.bpWhy)
+      h = h.replace(/<div class="bp-bhl[^"]*"[^>]*><i><\/i><b>[^<]*<\/b><span>[^<]*<\/span><\/div>/, '');
       // 23 Nov brief: Additional Visits · visits the SE logged today outside the assigned beat (no beat id), listed apart from the
       // planned stops. Read from the same visit records; plan adherence and planned-vs-actual are unchanged.
       { const l0 = h.indexOf('<section class="card bp-list'); const l1 = l0 > 0 ? blockEnd(h, l0, 'section') : -1; if (l1 > l0) h = h.slice(0, l1) + xtraVisits(R.arg) + h.slice(l1); }
@@ -585,6 +581,7 @@
   body .app.app.r-beat #main .bx-gbar > span[style*="5cb88e"]:not(#a),body .app.app.r-beat #main .bx-gbar > span[style*="2fa36b"]:not(#a),body .app.app.r-beat #main .bx-gbar > span[style*="17895c"]:not(#a){background:linear-gradient(90deg,#a3dcc0,#5cb88e)!important}
   body .app.r-beat .b2-tm{font:500 13px/18px Geist,Inter,sans-serif;color:#14224a;white-space:nowrap}body .app.r-beat .b2-tm.late{color:#a35a00}
   body .app.r-beat .b2-open{font:500 12.5px/18px Inter,sans-serif;color:#17895c;white-space:nowrap}body .app.r-beat .b2-onb{display:block;font:400 12px/16px Inter,sans-serif;color:#a35a00;white-space:nowrap}
+  body .app.r-beat .main .b2-s{margin-right:12px}
   body .app.r-beat .b2-dash{color:#8a93a8;white-space:nowrap}
   body .app.app.r-beat #main #tbl-bx-exec table.t:not(#a):not(#b){width:100%!important;min-width:1040px!important}
   body .app.app.r-beat #main #tbl-bx-exec table.t :is(th,td):not(#a):not(#b){padding-left:14px!important;padding-right:14px!important}

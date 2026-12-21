@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Partnr Sales Manager</title>
 <link rel="icon" href="assets/partnr-mark.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300..800&family=Geist:wght@400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300..800&family=Geist:wght@400..700&family=Poppins:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="css/leaflet.css">
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="css/refresh.css">
@@ -24,6 +24,8 @@
 <link rel="stylesheet" href="css/brief.css">
 <link rel="stylesheet" href="css/controls.css">
 <link rel="stylesheet" href="css/spacing.css">
+<link rel="stylesheet" href="css/kpi.css">
+<link rel="stylesheet" href="css/parts.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="pn-nav-g" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22"><stop offset="0" stop-color="#4f86ef"/><stop offset=".55" stop-color="#1d4590"/><stop offset="1" stop-color="#0e2557"/></linearGradient></defs></svg>
@@ -100,9 +102,13 @@
 <script src="js/mod-vpinc.js"></script>
 <script src="js/mod-controls.js"></script>
 <script src="js/mod-cards.js"></script>
+<script src="js/mod-kpi.js"></script>
+<script src="js/mod-parts.js"></script>
 <script src="js/mod-spacing.js"></script>
 <script src="js/mod-vpds.js"></script>
 <script src="js/mod-typescale.js"></script>
 <script>P.init();</script>
+<script>/* Preview on this computer only: the page refreshes itself when a file changes (never on the live site). Waits while a pop-up is open or something is being typed. */
+if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && !navigator.webdriver) (function () { var v = null; (function t() { fetch('/__v').then(function (r) { return r.ok ? r.text() : Promise.reject(); }).then(function (x) { var a = document.activeElement; if (v && x !== v && !document.querySelector('.modal, .drawer') && !(a && /INPUT|TEXTAREA/.test(a.tagName))) return location.reload(); if (!v) v = x; setTimeout(t, 3000); }).catch(function () { v && setTimeout(t, 5000); }); })(); })();</script>
 </body>
 </html>

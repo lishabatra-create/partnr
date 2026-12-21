@@ -3,7 +3,6 @@
    ("Briefings" menu), never automatically, so navigating between pages never reopens it.
    Everything is read from existing data and opens existing flows:
    · cases = Action Centre (P.NA.items, its priority order and case drawer)
-   · agenda = Command Centre's This week's focus (D.agenda, ccAgOpen to preview and confirm, read tracking)
    · nudges = the existing nudge composer · day close = P.eveningSummary (mod-evening.js) · beat plans = #/beat */
 (function () {
   'use strict';
@@ -36,11 +35,14 @@
   // leave the pop-up for an existing page or flow (the pop-up closes first, so nothing stacks)
   P.A.brGo = (d) => { P.S.modal = null; if (d.href) P.go(d.href); };
   P.A.brCase = (d) => { P.S.modal = null; P.A.naOpen({ id: d.id }); };
-  P.A.brAgenda = () => { P.S.modal = null; if (P.A.ccAgOpen) P.A.ccAgOpen({}); };
+
+  /* 21 Dec user: "give me somewhere minimal for these". One sun icon in the top bar (CM pages), opening a two-line menu */
+  P.briefBtn = () => { const op = P.S.pop === 'brief'; const o = (n, i, t) => `<div class="opt" role="menuitem" tabindex="0" data-act="modal" data-n="${n}">${ic(i, 16)}<span>${t}</span></div>`;
+    return `<span class="br-top" style="position:relative" data-stop="1"><button type="button" class="icon-btn ${op ? 'on' : ''}" data-act="pop" data-id="brief" aria-haspopup="menu" aria-expanded="${op}" aria-label="Daily briefings" title="Daily briefings">${P.ic('sun')}</button>${op ? `<div class="pop r br-tpop" role="menu"><div class="opts">${o('brMorning', 'sun', 'Morning briefing')}${o('brEvening', 'moon', 'Evening briefing')}</div></div>` : ''}</span>`; };
 
   /* ---------- shared pieces ---------- */
   const stat = (l, v, of, sub, tone) => `<div class="br-st"><span class="l">${l}</span><b class="num">${v}${of != null ? `<small> / ${of}</small>` : ''}</b><span class="s ${tone || ''}">${sub}</span></div>`;
-  const row = (dot, t, why, btn) => `<div class="br-r"><span class="br-dot ${dot}"></span><div class="br-rx"><b>${t}</b><span>${why}</span></div><span class="br-ra">${btn || ''}</span></div>`;
+  const row = (dot, t, why, btn) => `<div class="br-r${dot === 'info' ? ' nd' : ''}">${dot === 'info' ? '' : `<span class="br-dot ${dot}"></span>`}<div class="br-rx"><b><span>${t}</span></b><span>${why}</span></div><span class="br-ra">${btn || ''}</span></div>`;
   const goBtn = (l, href, cls) => `<button type="button" class="btn sm ${cls || ''}" data-act="brGo" data-href="${esc(href)}">${esc(l)}</button>`;
   const upd = (stale) => `<span class="br-upd ${stale ? 'w' : ''}"><i></i>${stale ? `Last updated 06:10 · 2 sources delayed` : `Updated ${esc(D.nowL || clock(D.nowMin))}`}</span>`;
   const shell = (title, sub, body, foot) => ({ title, sub, body: `<div class="br">${body}</div>`, foot, cls: 'br' });
@@ -69,22 +71,20 @@
     // D · suggested focus: one or two, grounded in the numbers above
     const red = ses.filter((s) => s.band === 'red'); const ro = P.NA.reorders ? P.NA.reorders().unplanned : [];
     const foc = [];
-    if (!clear && red.length) foc.push(row('info', `Follow up with ${N(red.length)} SEs behind pace`, 'Ask each one for today’s plan to close the gap at the stand-up.', `<button type="button" class="btn sm" data-act="brNudge" data-ses="${red.map((s) => s.id).join(',')}" data-text="${esc('You are behind pace this month. Share your plan for today: which shops and what you will pitch.')}">Nudge ${N(red.length)} SEs</button>`));
+    if (!clear && red.length) foc.push(row('info', `Follow up with ${N(red.length)} SEs behind pace`, 'Ask each one for today’s plan to close the gap at the stand-up.', `<button type="button" class="btn sm" data-act="brNudge" data-ses="${red.map((s) => s.id).join(',')}" data-text="${esc('You are behind pace this month. Share your plan for today: which shops and what you will pitch.')}"><span>Nudge ${N(red.length)} SEs</span></button>`));
     if (ro.length) foc.push(row('info', `Recover ${N(ro.length)} customers due to reorder`, 'Past their usual reorder gap and not in anyone’s plan yet.', goBtn('See Customers', '#/mechanics?tab=all&opp=reorder')));
-    // E · footer: one primary; the agenda shows its existing read status once published
-    const a = D.agenda; const pubd = a && a.published; const acks = pubd ? (a.acks || []).length : 0, rec = pubd ? (a.ses || D.ses).length : 0;
-    const foot = `${pubd ? `<span class="br-agst">${ic('check', 14)}Agenda published · ${N(acks)} of ${N(rec)} read</span>` : `<button type="button" class="btn" data-act="brAgenda">${ic('send', 14)}Publish Agenda</button>`}<span class="sp"></span>${goBtn('Review Priority Actions', '#/actions?st=mine', 'primary')}`;
+    const foot = ''; // 21 Dec user: Publish Agenda and Review Priority Actions removed; the pop-up is for reading
     return shell(title, sub, `${stale ? `<div class="br-stale">${ic('alert', 14)}<span>Orders and visits have not refreshed since 06:10. Numbers may be behind.</span><button type="button" class="btn sm" data-act="dataRefresh">Refresh</button></div>` : ''}
       <section class="br-s">${snap}</section>
-      <section class="br-s"><div class="br-h"><h4>What Needs Attention</h4>${total > 3 ? `<button type="button" class="linkbtn" data-act="brGo" data-href="#/actions?st=mine">All ${N(total)}</button>` : ''}</div>${att}</section>
-      ${foc.length ? `<section class="br-s br-ai"><div class="br-h"><h4><span class="br-sp">${ic('sparkle', 15)}</span>Suggested Focus for Today</h4></div>${foc.slice(0, 2).join('')}</section>` : ''}`, foot);
+      <section class="br-s${top.length ? ' br-att' : ''}"><div class="br-h"><h4>What needs attention</h4>${total > 3 ? `<button type="button" class="linkbtn" data-act="brGo" data-href="#/actions?st=mine">View All</button>` : ''}</div>${att}</section>
+      ${foc.length ? `<section class="br-s br-ai"><div class="br-h"><h4><span class="br-sp">${ic('sparkle', 15)}</span>Suggested focus for today</h4></div>${foc.slice(0, 2).join('')}</section>` : ''}`, foot);
   };
   P.A.brNudge = (d) => { P.S.modal = { n: 'nudge', ses: d.ses, text: d.text }; };
 
   /* ================= Evening Briefing: what needs closing before tomorrow? ================= */
   P.modals.brEvening = (m) => {
     const ses = P.ses(); const v = m.v || 'e-pend'; const done = v === 'e-done'; const yd = v === 'e-yday';
-    const title = yd ? 'Evening Briefing · Yesterday' : 'Evening Briefing';
+    const title = yd ? 'Evening briefing, yesterday' : 'Evening briefing';
     const sub = `${esc(dateL(yd ? 1 : 0))} · ${esc(scope())} · ${upd(false)}`;
     const key = yd ? 'yday' : 'today'; const E = P.eveningSummary ? P.eveningSummary(ses) : { vis: [], actioned: [], roll: [], rollHigh: [], fu: [], mfu: [], work: [] };
     // B · day-end performance
@@ -119,9 +119,9 @@
     const auto = done ? 0 : yd ? Math.max(0, vP - vC) : E.roll.length; const tasks = done ? 0 : E.fu.length;
     const cf = `<div class="br-cf"><div><span class="br-cft">${ic('refresh', 13)}Rolls over automatically</span><ul><li><b class="num">${N(auto)}</b> unreached visits go into ${yd ? 'today' : 'tomorrow'}'s AI Beat Plan</li><li><b class="num">${N(tasks)}</b> open tasks move to tomorrow with the same SE</li></ul></div>
       <div><span class="br-cft">${ic('flag', 13)}Needs your decision</span><ul><li><b class="num">${N(mine)}</b> cases waiting on you in the Action Centre</li><li><b class="num">${N(opp)}</b> customer opportunities still unassigned</li></ul></div></div>`;
-    const foot = `${goBtn("View Tomorrow's Beat Plan", '#/beat')}<span class="sp"></span>${goBtn('Review Pending Actions', '#/actions', 'primary')}`;
+    const foot = ''; // 21 Dec user: same as the morning briefing, no buttons at the foot
     return shell(title, sub, `<section class="br-s">${perf}</section>
-      <section class="br-s"><div class="br-h"><h4>${yd ? 'What Was Left Open' : "What Didn't Get Completed"}</h4></div>${nc}</section>
-      <section class="br-s"><div class="br-h"><h4>Carry Forward to Tomorrow</h4></div>${cf}</section>`, foot);
+      <section class="br-s${rows.length ? ' br-att' : ''}"><div class="br-h"><h4>${yd ? 'What was left open' : 'What didn’t get completed'}</h4></div>${nc}</section>
+      <section class="br-s"><div class="br-h"><h4>Carry forward to tomorrow</h4></div>${cf}</section>`, foot);
   };
 })();

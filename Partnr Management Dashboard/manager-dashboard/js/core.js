@@ -284,13 +284,13 @@
     nudge: ['direct', 'Manager'], task: ['direct', 'Manager'], message: ['direct', 'Manager'], call: ['direct', 'Manager'],
     'beat.edit': ['direct', 'Manager'], 'beat.publish': ['direct', 'Manager'], 'visit.reassign.store': ['direct', 'Manager · within a dark store'],
     'visit.reassign.cross': ['unc', 'Cross-store moves — owner not confirmed'], 'mech.reassign.store': ['direct', 'Manager · within a dark store (assumed)'],
-    'mech.reassign.cross': ['nh', 'National Head approval (assumed)'], 'alert.resolve': ['direct', 'Manager'], 'alert.escalate': ['nh', 'Escalates to National Head'],
-    'target.adjust': ['nh', 'National Head approval'], 'target.total': ['vp', 'VP of Sales'], 'scheme.change': ['nh', 'National Head → VP of Sales'],
-    'discrepancy.decide': ['direct', 'Manager up to ₹500 (illustrative); above → National Head'], 'campaign.create': ['nh', 'Draft by Manager; budget & discount by National Head'],
+    'mech.reassign.cross': ['nh', 'VP approval (assumed)'], 'alert.resolve': ['direct', 'Manager'], 'alert.escalate': ['nh', 'Escalates to VP'],
+    'target.adjust': ['nh', 'VP approval'], 'target.total': ['vp', 'VP of Sales'], 'scheme.change': ['nh', 'VP of Sales'],
+    'discrepancy.decide': ['direct', 'Manager up to ₹500 (illustrative); above → VP'], 'campaign.create': ['nh', 'Draft by Manager; budget & discount by VP'],
     'campaign.assign': ['direct', 'Manager can choose SEs'], 'order.cancel': ['unc', 'Owner not confirmed'], 'cohort.change': ['unc', 'Automatic vs manual not confirmed'],
-    'rule.edit': ['direct', 'Manager · own territory rules'], 'rule.global': ['nh', 'Central team / National Head'], 'admin.users': ['nh', 'Admin / National Head'],
+    'rule.edit': ['direct', 'Manager · own territory rules'], 'rule.global': ['nh', 'Central team / VP'], 'admin.users': ['nh', 'Admin / VP'],
   };
-  P.permBadge = (k) => { const p = P.PERM[k] || ['unc', 'Not confirmed']; const lab = { direct: 'You can do this', nh: 'Needs National Head', vp: 'Needs VP of Sales', unc: 'Rule not confirmed' }[p[0]]; return `<span class="perm ${p[0]}" title="${esc(p[1])}">${P.ic(p[0] === 'direct' ? 'check' : p[0] === 'unc' ? 'info' : 'lock')}${lab}</span>`.replace('<svg ', '<svg style="width:12px;height:12px" '); };
+  P.permBadge = (k) => { const p = P.PERM[k] || ['unc', 'Not confirmed']; const lab = { direct: 'You can do this', nh: 'Needs VP', vp: 'Needs VP of Sales', unc: 'Rule not confirmed' }[p[0]]; return `<span class="perm ${p[0]}" title="${esc(p[1])}">${P.ic(p[0] === 'direct' ? 'check' : p[0] === 'unc' ? 'info' : 'lock')}${lab}</span>`.replace('<svg ', '<svg style="width:12px;height:12px" '); };
   P.can = (k) => (P.PERM[k] || [])[0] === 'direct';
 
   /* ================= Components ================= */
@@ -355,7 +355,7 @@
   P.cohort = (c) => `<span class="cohort"><i style="background:${(D.cohorts[c] || {}).color || '#999'}"></i>${esc((D.cohorts[c] || {}).label || c)}</span>`;
   P.bandB = (b) => P.badge(P.BAND[b][0], P.BAND[b][1]);
   P.attB = (s) => P.badge(P.ATT[s.att.status][0] + (s.att.time ? ' · ' + s.att.time : ''), P.ATT[s.att.status][1], true);
-  P.actB = (s) => (s.act.status === 'offline' ? '<span class="muted">—</span>' : P.badge(P.ACT[s.act.status][0] + (s.act.since ? ' · ' + P.age(s.act.since) : ''), P.ACT[s.act.status][1]));
+  P.actB = (s) => (s.act.status === 'offline' || !P.ACT[s.act.status] /* not checked in, on leave: nothing to show */ ? '<span class="muted">—</span>' : P.badge(P.ACT[s.act.status][0] + (s.act.since ? ' · ' + P.age(s.act.since) : ''), P.ACT[s.act.status][1]));
   P.gateB = (g) => P.badge(P.GATE[g][0], P.GATE[g][1]);
   P.lifeB = (l) => P.badge(D.lifeLabels[l] || l, P.LIFE_TONE[l] || '');
   P.sevDot = (s) => `<span class="sev ${s}" title="${s}"></span>`;
@@ -515,7 +515,7 @@
         <!-- 3 Dec: no row count in the toolbar; the footer already says "1 to 10 of N" (design system C3) -->
         ${cfg.groups ? `<select class="inp" style="height:32px;width:auto;border-radius:99px" data-ch="tgroup" data-t="${cfg.id}" aria-label="Group rows"><option value="">No grouping</option>${cfg.groups.map((g) => `<option value="${g.k}" ${st.g === g.k ? 'selected' : ''}>Group by ${esc(g.l)}</option>`).join('')}</select>` : ''}
         ${cfg.noCols ? '' : `<span style="position:relative"><button class="btn sm" data-act="pop" data-id="cols-${cfg.id}" title="Choose columns">${P.ic('columns')}Columns</button>${colPop}</span>`}
-        ${cfg.export !== false ? (cfg.exportIcon ? `<button class="btn sm icon" data-act="export" data-t="${cfg.id}" data-n="${total}" aria-label="Export" title="Export">${P.ic('download')}</button>` : `<button class="btn sm" data-act="export" data-t="${cfg.id}" data-n="${total}">${P.ic('download')}Export</button>`) : ''}${cfg.tail || ''}
+        ${cfg.tail || ''}<!-- 21 Dec user: no export button on any table -->
       </div>`}
       <div class="tscroll" style="${cfg.maxH ? '--tmax:' + cfg.maxH + 'px' : ''}"><table class="t"><thead><tr class="${cfg.select && sel.size ? 'th-cols' : ''}">
         ${cfg.select ? `<th class="chk"><input type="checkbox" aria-label="Select page" data-act="tselall" data-t="${cfg.id}" data-ids="${esc(pageIds.join(','))}" ${allSel ? 'checked' : ''}></th>` : ''}
@@ -568,7 +568,7 @@
     ['Administration', [['admin', 'Settings', 'settings']]],
   ];
   // Pages kept (reachable from contextual links, breadcrumbs and the header) but no longer listed in the sidebar
-  P.NAV_HIDE = new Set(['interactions']); // 3 Dec user: Action Centre is back in the side nav // 2 Dec user (CM-29): Live Tracking is back in the side nav
+  P.NAV_HIDE = new Set(['interactions', 'reports', 'vpreports']); /* 21 Dec user: Reports & MIS hidden for now, both roles; to bring it back remove the two ids here, REPORTS_OFF in mod-vp.js and restore the links noted in the changelog */ // 3 Dec user: Action Centre is back in the side nav // 2 Dec user (CM-29): Live Tracking is back in the side nav
   // header entry to Needs attention (replaces the notification bell): same icon and count as the old sidebar item, opens the same page
   const naHdr = () => { const it = P.NAV.flatMap(([, items]) => items).find((x) => x[0] === 'actions') || []; let n = 0; try { n = it[3] ? it[3]() : 0; /* 3 Dec: the bell counts the Action Centre cases that need the CM */ } catch (e) { n = 0; } /* 25 Nov: the same count as Nudges and My Team */
     return `<a class="icon-btn na-hbtn ${P.R && P.R.name === 'actions' ? 'on' : ''}" href="#/actions" aria-label="${esc(it[1] || 'Needs attention')}${n ? ', ' + n : ''}" title="${esc(it[1] || 'Needs attention')}">${P.ic(it[2] || 'alert')}${n ? `<span class="cm-hc">${n > 99 ? '99+' : n}</span>` : ''}</a>`; };
@@ -683,6 +683,7 @@
       <span class="sp"></span>
       <span class="brsw" role="group" aria-label="Open the daily briefing (demo)" title="Demo: open the daily briefing"><button type="button" data-act="modal" data-n="brMorning">Morning</button><button type="button" data-act="modal" data-n="brEvening">Evening</button></span>
       <span class="fresh2"><button type="button" class="fresh2-t" data-act="drawer" data-n="freshness" title="Data freshness by source">Updated ${D.nowL}</button><button type="button" class="fresh2-r" data-act="dataRefresh" aria-label="Refresh data" title="Refresh data">${P.ic('refresh')}</button></span>
+      ${P.briefBtn ? P.briefBtn() : ''}
       ${rc.noFilters ? '' : `<span style="position:relative"><button class="icon-btn ${P.S.pop === 'views' ? 'on' : ''}" data-act="pop" data-id="views" aria-label="Saved views" title="Saved views">${P.ic('layers')}</button>${P.S.pop === 'views' ? viewsPop() : ''}</span>`}
       <button class="icon-btn" data-act="modal" data-n="broadcast" aria-label="Broadcast" title="Broadcast to SEs">${P.ic('megaphone')}</button>
       ${naHdr()}
@@ -713,8 +714,8 @@
   function mePop() {
     return `<div class="pop up" data-stop="1"><div style="padding:8px"><b>${esc(D.manager.name)}</b><div class="muted small">${D.manager.id} · Level 3 · Manager</div></div>
       <div class="ph">Scope</div><div class="opt" style="cursor:default">Cluster NC1 · North · ${D.cities.length} cities · ${D.stores.length} dark stores · ${D.ses.length} SEs</div>
-      <div class="ph">Reporting line</div><div class="opt" style="cursor:default;flex-wrap:wrap">SE → <b>Manager</b> → National Head (${esc(D.manager.reportsTo.name)}) → VP of Sales</div>
-      <div class="ph">Other views</div><div class="opt" style="cursor:default;color:var(--muted)">${P.ic('lock').replace('<svg ', '<svg style="width:14px;height:14px" ')} National Head & VP views — planned</div>
+      <div class="ph">Reporting line</div><div class="opt" style="cursor:default;flex-wrap:wrap">SE → <b>Manager</b> → VP (${esc(D.manager.reportsTo.name)}) → VP of Sales</div>
+      <div class="ph">Other views</div><div class="opt" style="cursor:default;color:var(--muted)">${P.ic('lock').replace('<svg ', '<svg style="width:14px;height:14px" ')} VP views — planned</div>
       <div class="pf"><a class="linkbtn" href="#/admin">Settings</a><button class="linkbtn" data-act="toast" data-msg="Signed out (prototype)">Sign out</button></div></div>`;
   }
   /* ---------- Global search ---------- */
@@ -806,7 +807,7 @@
       sc.onscroll = () => { upd(); placePop(); };
       sc.onwheel = (e) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && sc.scrollWidth > sc.clientWidth && !e.target.closest('.pop')) { sc.scrollLeft += e.deltaY; e.preventDefault(); } };
       upd(); placePop();
-      if (!P.fstripBound) { P.fstripBound = true; window.addEventListener('resize', () => P.fstrip()); window.addEventListener('scroll', () => { const s2 = document.querySelector('.fbar-f'); if (s2 && s2.querySelector('.pop')) P.fstrip(); }, { passive: true }); }
+      if (!P.fstripBound) { P.fstripBound = true; /* 21 Dec: the pinned page header gets shorter once the page scrolls */ window.addEventListener('scroll', () => { const h = document.querySelector('.main > .hero2'); if (h) h.classList.toggle('stuck', window.scrollY > 24); }, { passive: true }); window.addEventListener('resize', () => P.fstrip()); window.addEventListener('scroll', () => { const s2 = document.querySelector('.fbar-f'); if (s2 && s2.querySelector('.pop')) P.fstrip(); }, { passive: true }); }
       // keep an opened chip fully in view
       const open = sc.querySelector('.pop'); if (open) { const r = open.parentElement.getBoundingClientRect(), sr = sc.getBoundingClientRect(); if (r.right > sr.right) sc.scrollLeft += r.right - sr.right + 24; else if (r.left < sr.left) sc.scrollLeft -= sr.left - r.left + 24; upd(); placePop(); }
     } catch (e) { /* ignore */ }
@@ -893,7 +894,7 @@
   P.setAlert = (id, status, note) => {
     const a = D.alerts.find((x) => x.id === id); if (!a) return;
     const prev = a.status; a.status = status; a.history.push({ at: 'Today ' + P.clock(), by: D.manager.name, note: status + (note ? ' — ' + note : '') });
-    if (status === 'Escalated') a.owner = D.manager.reportsTo.name + ' (National Head)';
+    if (status === 'Escalated') a.owner = D.manager.reportsTo.name + ' (VP)';
     P.log(status + ' alert ' + id + ' · ' + a.title);
     return prev;
   };

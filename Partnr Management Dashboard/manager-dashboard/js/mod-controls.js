@@ -103,7 +103,7 @@
       // text: dashes out, numbers in Geist
       const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n;
       while ((n = tw.nextNode())) { const pe = n.parentElement; if (!pe || SKIP_T.has(pe.tagName) || pe.isContentEditable) continue;
-        const t = n.nodeValue; if (/[—–]|\s-\s/.test(t)) { const f = fixDash(t); if (f !== t) n.nodeValue = f; }
+        const t = n.nodeValue; if (/^\s*[—–-]\s*$/.test(t)) { const td = n.parentElement && n.parentElement.closest('td'); if (td && td.textContent.trim() === t.trim()) { n.nodeValue = '--'; continue; } } /* 21 Dec user: an empty table cell shows -- */ if (/[—–]|\s-\s/.test(t)) { const f = fixDash(t); if (f !== t) n.nodeValue = f; }
         const tt = n.nodeValue.trim(); if (tt && NUM.test(tt) && pe.textContent.trim() === tt) { if (pe instanceof SVGElement) pe.style.fontFamily = 'Geist, Inter, sans-serif'; else pe.classList.add('ds-num'); } }
       root.querySelectorAll('[title]').forEach((e) => { const t = e.getAttribute('title'); if (/[—–]|\s-\s/.test(t)) e.setAttribute('title', fixDash(t)); });
       // View All: one label
@@ -113,7 +113,7 @@
     const main = document.querySelector('.app .main'); if (!main) return;
     // 24 Nov user ("the spacing for the filters is not consistent across modules"): on every page the filter row sits inside the header,
     // right under the period control (or the page button), 8px apart, whatever the height of the title block
-    { const h = main.querySelector(':scope > .hero2'); const fb = main.querySelector(':scope > .fbar-main'); if (h && fb && !h.contains(fb)) h.appendChild(fb); if (h) h.classList.add('ds-hrow'); }
+    { const h = main.querySelector(':scope > .hero2'); const fb = main.querySelector(':scope > .fbar-main'); if (h && fb && !h.contains(fb)) h.appendChild(fb); if (h) { h.classList.add('ds-hrow'); h.classList.toggle('stuck', window.scrollY > 24); } }
     // 24 Nov user ("only keep legends below the graph, nowhere should I see numbers"): any legend (a group of 2+ colour swatches with labels)
     // keeps the swatch and the name; counts, shares and values beside the name are hidden
     { const NUM = /^[\s(·:+\u2212\-\u2013\u25b2\u25bc\u2191\u2193]*\u20b9?\s*\d[\d.,]*\s*(%|L|K|Cr|pts|x|\u00d7)?\s*\)?$/;

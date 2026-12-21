@@ -77,13 +77,7 @@
     ['RM-07', 'Request report / explanation', 'Modal', 'modal:vpRrM', 'Built', 'X-28', 'Generate now from data, or ask a CM for an explanation with owner and due date.', 'Quick actions → Request business report'],
     ['RM-08', 'CM request detail', 'Detail', '#/vpreq/:id', 'Planned', 'X-28', 'Request, owner, deadline, CM response, VP review and closure.', 'Requests to CMs'],
     ['RM-09', 'Export history', 'Tab', '#/vpreports?tab=exports', 'Planned', 'X-30', 'Every export with who, when, scope and file.', 'Reports tabs'],
-    // CO · Communications
-    ['CO-01', 'Communications overview', 'Page', '#/vpcomms', 'Partial', 'VP-12 VP-13', 'Landing shows broadcasts; an overview with acknowledgement rates is planned.', 'Sidebar'],
-    ['CO-02', 'Compose broadcast', 'Modal', 'modal:vpBcM', 'Built', 'VP-12', 'Mandate, Critical or Tip of the day with audience rules.', 'Communications'],
-    ['CO-03', 'Broadcast log', 'Tab', '#/vpcomms', 'Built', 'VP-13 X-32', 'Every broadcast with reach and acknowledgement.', 'Communications'],
-    ['CO-04', 'AI national nudge suggestions', 'Tab', '#/vpcomms?tab=suggested', 'Built', 'VP-14', 'Suggested national nudges to send or dismiss.', 'Communications tabs'],
-    ['CO-05', 'Nudge effectiveness', 'Tab', '#/vpcomms?tab=health', 'Partial', 'VP-10', 'Nudge health per CM exists; outcome effectiveness is planned.', 'Communications tabs'],
-    ['CO-06', 'Manager push & template adoption', 'Tab', '#/vpcomms?tab=push', 'Planned', 'VP-30', 'Manager push log and WhatsApp template adoption by CM.', 'Communications tabs'],
+    ['CO-02', 'Compose broadcast', 'Modal', 'modal:vpBcM', 'Built', 'VP-12', 'Mandate, Critical or Tip of the day with audience rules.', 'Header'],
     // SG · Settings & Governance
     ['SG-01', 'Settings overview', 'Page', '#/admin', 'Partial', 'X-17', 'Landing shows My account; a governance overview is planned.', 'Sidebar'],
     ['SG-02', 'Business rules & thresholds', 'Tab', '#/admin?s=rules', 'Planned', 'X-18', 'Idle, late start, zero order, drive-by, pace, fair-day, lapse, ramp, returns.', 'Settings'],

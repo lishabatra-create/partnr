@@ -3218,13 +3218,13 @@ table th.chk, table td.chk, table.t th:has(> input[type="checkbox"]), table.t td
 .c5-spot-card .main > * { width: 100% !important; height: 100% !important; margin: 0 !important; box-sizing: border-box; }
 /* KPI style everywhere (17 Nov user, reference: Customers KPIs): dark number, coloured change on the line below,
    soft red gradient + pink hairline on cards that need action; clickable cards open the AI insight */
-.app .main .c5-kpi.crit, .app .main .vc-k.crit { background: linear-gradient(160deg, #fff4f3 0%, #fffafa 55%, #fff 100%) !important; border-color: #f6dedb !important; }
+.app .main .c5-kpi.crit, .app .main .vc-k.crit { background: #fff !important; border-color: #e8ebf1 !important; /* 21 Dec user: white only */ }
 .app .main .c5-kpi .c5-hero > b.num, .app .main .c5-kpi.crit .c5-hero > b.num, .app .main .c5-kpi.pos .c5-hero > b.num { color: #111a33 !important; }
 .app .main .c5-kpi.kpi-ai { cursor: pointer; }
 .app .main .c5-kpi.kpi-ai:hover { border-color: #d9d0fb; }
 .app .vc .vc-k .vc-kf b { font-weight: 700; } .app .vc .vc-k .vc-kf b.pos { color: #0b7a47; } .app .vc .vc-k .vc-kf b.warn-t { color: #a35a00; } .app .vc .vc-k .vc-kf b.neg { color: #c0322a; }
 .app .vc .vc-k .vc-kf { font-size: 12.5px; color: #6d7794; }
-.app .vc .vc-k.crit { background: linear-gradient(160deg, #fff4f3 0%, #fffafa 55%, #fff 100%) !important; }
+.app .vc .vc-k.crit { background: #fff !important; }
 /* ===== One table style everywhere (17 Nov user) — design-system table spec =====
    Header: tinted #f3f5f9 row with 8px rounded ends, 11.5/600 uppercase +0.12em #6d7794 (sorted column keeps the same colour; only its arrow is navy).
    Cells: 13px ink, 14px × 16px padding, hairline #eef0f4 row dividers, hover #f8faff, numbers right-aligned in Geist.
