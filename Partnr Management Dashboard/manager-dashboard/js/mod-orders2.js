@@ -199,7 +199,7 @@
   // 25 Nov user: only an In / Out of warranty tag; claims split by who raised them (SE or mechanic)
   const warIn = (w) => w.serialOk && w.months <= 24;
   const warBy = (w) => (parseInt(String(w.id).replace(/\D/g, ''), 10) % 3 === 0 ? 'Mechanic' : 'SE');
-  const warTag = (w) => `<span class="or7-wt ${warIn(w) ? 'in' : 'out'}">${warIn(w) ? 'In warranty' : 'Out of warranty'}</span>`;
+  const warTag = (w) => (warIn(w) ? P.badge('In warranty', 'pos', true) : P.badge('Out of warranty', 'crit', true)); // 22 Dec user: design-system status pill (Success / Danger, with dot)
   // 23 Nov review: no severity word (the order already says priority); one action per case; the row opens the details
   const SEVT = { 4: 'Most urgent', 3: 'Most urgent', 2: 'Urgent', 1: 'Watch' };
   const caseRow = (x) => {

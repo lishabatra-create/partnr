@@ -565,8 +565,6 @@ body .app .main .or3 .or3-na3.or3-attn .or3-g:not(#ds) { background: #fff !impor
 .t2-mf .or3-mmp.up { top: auto; bottom: calc(100% + 6px); right: 0; min-width: 220px; }
 .t2-mf .btn.primary svg { margin-left: 4px; }
 .or3-mtb tr.or7-grp td { background: #f5f7fb; font-size: 12px; font-weight: 600; color: #5b6478; padding-top: 8px; padding-bottom: 8px; }
-.or7-wt { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 6px; font-size: 12px; font-weight: 500; white-space: nowrap; }
-.or7-wt.in { background: #e6f4ee; color: #1f7a55; } .or7-wt.out { background: #fdeceb; color: #b8352d; }
 .or3-ra .t2-ib + .t2-ib { margin-left: 4px; }
 /* order value: hover tooltip above the thin bar */
 .or3 .or5-bar { margin-top: 6px; }
