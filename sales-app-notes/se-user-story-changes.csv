@@ -3,30 +3,31 @@ SE-73,3. Start of day,"The selfie checks list has three checks: Keep your face i
 SE-04,3. Start of day,"Leave for a day can be applied, edited or cancelled until 8:50 am that day. After 8:50 am, today is locked in the date picker."
 SE-04,3. Start of day,"Profile has a Leave screen that shows the SE's leave for today and future dates, with its status. The SE can apply for leave on a future date."
 SE-04,3. Start of day,"While today's leave waits for CM approval, Home shows only the leave card with Edit leave and Cancel leave. There is no selfie check-in and no Start my day. The same applies on full-day leave, weekly off, and first-half leave before 1:30 pm. Check-in is available again if the CM rejects the leave."
-SE-03,3. Start of day,"When the CM rejects the selfie, Home shows the message with today's plan blurred below it. The plan cannot be tapped."
+SE-78,3. Start of day,"When the CM rejects a random selfie check, Home shows the message with today's plan blurred below it. The plan cannot be tapped."
 SE-03,3. Start of day,"With no internet, the SE sees a 'No internet' pop-up and checks in once back online. (Pending client confirmation.)"
-SE-10,4. Home,"The Leaderboard shows on Home with two options: My Cluster and India."
-SE-81,4. Home,"The nine-hour clock shows in the targets pop-up."
-SE-09 / SE-05,4. Home,"On a focus day, the focus day shows in the targets pop-up. When the SE closes it, the pop-up shrinks and flies into the targets icon in the Home header."
+SE-10,4. Home,The Leaderboard shows on Home with two options: My Cluster and India.
+SE-81,4. Home,The nine-hour clock shows in the targets pop-up.
+SE-09 / SE-05,4. Home,"On a focus day, the SE sees a Focus day pop-up. When the SE closes it, the pop-up shrinks and flies into the targets icon in the Home header."
 SE-12 / SE-13,6. Visits,"If the saved location is wrong, the SE taps Report wrong location. After the report the visit stops and the plan moves to the next visit or call."
-SE-59,6. Visits,"A short visit asks the SE to pick one of 5 reasons (as in the app)."
+SE-59,6. Visits,A short visit asks the SE to pick one of 5 reasons (as in the app).
 SE-89,6. Visits,"Garage details are part of the Finish visit screen: empty on the first visit and filled in on later visits. Fields: bikes serviced a day, brands, and garage photos."
-SE-22,6. Visits,"The SE picks the follow-up purpose from a dropdown."
-SE-19,6. Visits,"A photo that was used before is flagged."
+SE-22,6. Visits,"The SE picks the follow-up purpose from a dropdown: Close the pending order, Share price and margin, Bring a product sample, Collect payment, Check stock and reorder, Fix a delivery problem, Something else."
+SE-19,6. Visits,A photo that was used before is flagged.
 SE-93,6. Visits,"Each complaint goes to the right team in the back end. The app shows its status: Submitted, In progress, Resolved."
-SE-18,6. Visits,"To finish a visit the SE takes a selfie and workshop photos. A photo is not accepted when: the selfie has no face; the face doesn't match; the shop board is not in the photo; the shop board is too dark; the garage photo has no bikes or workshop; the garage photo shows only floor or wall; the garage photo is blurry."
-SE-11,6. Visits,"Brief types: Standard, New mechanic, Repeat purchase, Service recovery, Transferred, Switch to Partnr, New product line, Reactivation, Focus day. The brief can also show Open complaints and Garage data missing."
-SE-60,6. Visits,"When there is nothing to pitch, PITCH THESE shows 'No products to recommend'."
+SE-18,6. Visits,To finish a visit the SE takes a selfie and workshop photos. A photo is not accepted when: the selfie has no face; the face doesn't match; the shop board is not in the photo; the shop board is too dark; the garage photo has no bikes or workshop; the garage photo shows only floor or wall; the garage photo is blurry.
+SE-11,6. Visits,"Brief types: Standard, New mechanic, Repeat purchase, Service recovery, Transferred, Switch to Partnr, New product line, Reactivation, Focus day."
+SE-11,6. Visits,"The pre-visit brief shows the garage details (bikes serviced a day, brands, garage photos). When they are missing, the brief shows a 'Garage data missing' state and the SE fills them in on the Finish visit screen."
+SE-11,6. Visits,"When the mechanic has open complaints, the brief shows them under OPEN COMPLAINTS so the SE can address them in the visit."
+SE-60,6. Visits,"PITCH THESE shows up to 6 products picked by AI for this mechanic. When there is nothing to pitch, it shows 'No products to recommend'."
 SE-24,7. Calls,"After a call, the AI summary is saved on its own and the SE fills in nothing. The call ended screen shows the AI summary, or a no-summary message."
-SE-23,7. Calls,"The pre-call brief and the call screen show the mechanic's tier and type. The SE makes calls from the plan only."
-SE-108,8. Mechanics,"Mechanic cards have no three-dot menu. Place an order, View profile, Call and Start visit are on the card and in the mechanic profile's quick actions."
+SE-23,7. Calls,The pre-call brief and the call screen show the mechanic's tier and type. The SE makes calls from the plan only.
 SE-43,8. Mechanics,"A new mechanic is added without CM approval. Only a possible duplicate is sent for a check. Statuses: Added: assigned to you, Sent for a check."
 SE-40,8. Mechanics,"Mechanic tags: No orders yet, KYC done, KYC pending, and the tier medal."
-SE-30,9. Placing an order,"Payment is cash on delivery."
-SE-37,10. Orders,"Items can be returned within 3 days of delivery."
+SE-30,9. Placing an order,Payment is cash on delivery.
+SE-37,10. Orders,Delivered orders show a Return items button for 3 days after delivery. After 3 days the button no longer shows.
 SE-46,11. Targets & incentives,"Milestone cards motivate the SE to reach the next milestone: Next milestone reached, Near maximum, Maximum reached."
-SE-61,12. Performance,"Your targets shows Sales by brand and Sales by category."
-SE-53,13. Nudges,"Critical CM alerts ask for a Yes or No answer."
-SE-54,13. Nudges,"Reply on a CM message opens a 'Your reply' box in the same pop-up. The SE taps Send reply and sees 'Reply sent to your CM'."
-SE-57,15. Profile,"Help and support lists the CM, VP Sales and HR."
+SE-61,12. Performance,"Your targets shows Sales by brand and Sales by category for the week or month, so the SE understands what they are selling."
+SE-53,13. Nudges,Critical CM alerts ask for a Yes or No answer.
+SE-54,13. Nudges,"Reply on a CM message opens a 'Your reply' box in the same pop-up, with 3 quick replies (Okay, will do; I will call you after this visit; Noted, thanks). The SE picks one or types a reply, taps Send reply and sees 'Reply sent to your CM'."
+SE-57,15. Profile,"Help and support lists the CM, VP Sales and HR with their phone numbers. Each number has a copy button."
 SE-57,15. Profile,"Profile includes: Leave, Location reports (newest first), Permissions, Requests, App language, Help and support, Sign out."
