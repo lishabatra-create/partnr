@@ -840,7 +840,7 @@
 
   /* =============================== ORDER DETAIL · centred pop-up (23 Nov user: not a full page) =============================== */
   /* 22 Dec user: "few details keep appearing and disappearing based on the row … also, there is duplication of data".
-     One fixed layout for every order: who and where · Status, Issue, Placed by, SE activity (same names and same rules as the Order log) · items · five timeline steps.
+     One fixed layout for every order: who and where · Status, Issue, Placed by, SE activity (same names and same rules as the Order log) · five timeline steps in a row · items (22 Dec user: timeline horizontal, above the items).
      A step or value that does not apply stays in its place as "--" or "None". Each fact is shown once. Only the footer action depends on the order. */
   P.modals.or2Ord = (m) => {
     const o = D.orderById[m.id]; if (!o) return { title: 'Order', body: P.empty('Order not found', 'It may be outside your scope or archived.', 'receipt') };
@@ -856,17 +856,17 @@
     // the same product at the same price is one line
     const lines = []; o.lines.forEach((l) => { const e = lines.find((y) => y.sku === l.sku && y.price === l.price); if (e) e.qty += l.qty; else lines.push({ sku: l.sku, price: l.price, qty: l.qty }); });
     const items = `<div class="or4-s or4-it"><h4>Items <small>${N(lines.length)}</small></h4><div class="or4-il">${lines.map((l) => { const k = D.skuById[l.sku] || { name: l.sku, brand: '' }; return `<div class="r">${k.img ? `<img src="assets/${esc(k.img)}" alt="">` : `<span class="ph">${ic('box', 16)}</span>`}<span class="n"><b>${esc(k.name)}</b><small>${k.partnr ? 'Partnr' : esc(k.brand || '')}</small></span><span class="q num">${l.qty} × ${P.inr(l.price, { full: 1 })}</span><b class="t num">${P.inr(l.qty * l.price, { full: 1 })}</b></div>`; }).join('')}</div>
-      <div class="or5-tot"><div><span>Order total</span><b class="num">${P.inr(o.amount, { full: 1 })}</b></div><div><span>Partnr products</span><b class="num">${P.inr(o.partnr || 0, { full: 1 })}</b></div><div><span>Qualifying order</span><b>${o.qualifying ? 'Yes' : 'No'}</b></div></div></div>`;
+      <div class="or5-tot"><span>Partnr products<b class="num">${P.inr(o.partnr || 0, { full: 1 })}</b></span><span>Qualifying order<b>${o.qualifying ? 'Yes' : 'No'}</b></span><span class="t">Order total<b class="num">${P.inr(o.amount, { full: 1 })}</b></span></div></div>`;
     // always five steps: placed, confirmed, out for delivery, how it ended, follow-up
-    const s = o.status; const ago = X.placedAgoMin(o); const step = (l, t, d, col) => ({ t: t || '--', h: `<b>${l}</b>${d ? `<small>${d}</small>` : ''}`, c: t ? col || 'g' : 'n' });
+    const s = o.status; const ago = X.placedAgoMin(o); const step = (l, t, d, col) => `<li class="${t ? col || 'g' : 'n'}"><i></i><b>${l}</b><small>${t || '--'}</small><small>${d || ''}</small></li>`;
     const conf = !isCan(o) && !(s === 'Placed' && ago < 20); const out = !isCan(o) && s !== 'Placed'; const wait = s === 'Placed' ? `Waiting for ${P.age(ago)}` : '';
     const end = isCan(o) ? step('Cancelled', '+25 min', esc(o.cancelReason || 'Reason not given'), 'r') : s === 'Not delivered' ? step('Not delivered', '+4 h', 'Rider could not complete', 'r') : isDel(o) || isRet(o) ? step('Delivered', '+3 h 10 min') : step('Delivered');
-    const fu = isCan(o) ? (w.stage === 'Not called' ? step('Follow-up', '', 'Win-back call not made') : step('Follow-up', w.at || 'Today', `Win-back call: ${esc(String(w.result).toLowerCase())}`, w.result === 'Reordered' ? 'g' : w.result === 'Lost' ? 'r' : 'o'))
-      : s === 'Returning' ? step('Follow-up', '+1 d', 'Return requested, pickup pending', 'o') : s === 'Returned' ? step('Follow-up', '+2 d', 'Returned', 'o') : step('Follow-up', '', 'None');
-    const time = `<div class="or4-s or5-tl"><h4>Timeline</h4>${P.timeline([step('Placed', X.odate(o)), step('Confirmed', conf && '+20 min'), step('Out for delivery', out && '+1 h 40 min', wait), end, fu])}</div>`;
+    const fu = isCan(o) ? (w.stage === 'Not called' ? step('Follow-up', '', 'No win-back call') : step('Follow-up', w.at || 'Today', `Win-back: ${esc(String(w.result).toLowerCase())}`, w.result === 'Reordered' ? 'g' : w.result === 'Lost' ? 'r' : 'o'))
+      : s === 'Returning' ? step('Follow-up', '+1 d', 'Return pickup pending', 'o') : s === 'Returned' ? step('Follow-up', '+2 d', 'Returned', 'o') : step('Follow-up', '', 'None');
+    const time = `<div class="or4-s or5-tl"><h4>Timeline</h4><ol>${[step('Placed', X.odate(o)), step('Confirmed', conf && '+20 min'), step('Out for delivery', out && '+1 h 40 min', wait), end, fu].join('')}</ol></div>`;
     const has = (k) => fl.some((y) => y[0] === k);
     const foot = has('delay') ? `<button type="button" class="btn primary" data-act="or2EscO" data-id="${o.id}">Escalate to Store Ops</button>` : has('wb') ? `<button type="button" class="btn primary" data-act="orWbCall" data-id="${o.id}">Log win-back call</button>` : '';
-    return { title: `Order ${esc(o.id)}`, wide: true, body: `<div class="or4 or5">${who1}${facts}<div class="or4-2">${items}${time}</div></div>`, foot: foot ? `<div class="t2-mf">${foot}</div>` : '' };
+    return { title: `Order ${esc(o.id)}`, wide: true, body: `<div class="or4 or5">${who1}${facts}${time}${items}</div>`, foot: foot ? `<div class="t2-mf">${foot}</div>` : '' };
   };
   // old links (#/order/<id>) open the Order Log with the order pop-up on top
   P.route('order', {
