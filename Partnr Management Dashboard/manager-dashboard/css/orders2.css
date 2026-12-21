@@ -676,3 +676,13 @@ body .app .main .or3 .or3-na3.or3-attn .or3-g:not(#ds) { background: #fff !impor
 /* 22 Dec user: the pop-up shows every issue, not one plus "+x more"; Partnr products carry the Partnr tag */
 .or5-tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .or5 .or4-il .n .or5-pt { display: flex; margin-top: 3px; }
+
+/* 22 Dec user: timeline second; Status, Placed by, SE activity and Issue stacked on the left, items on the right; a wider pop-up */
+.modal.wide:has(.or5) { width: min(1040px, calc(100vw - 48px)); }
+.or5-row { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 12px; align-items: stretch; }
+.or5-row > .or5-f { display: flex; flex-direction: column; padding: 4px 0; }
+.or5-row > .or5-f > div { padding: 12px 20px; }
+.or5-row > .or5-f > div + div { border-left: 0; border-top: 1px solid #eef1f6; }
+.or5-row > .or5-f .v { min-height: 0; }
+.or5-row > .or4-s { padding: 14px 20px; min-width: 0; border: 1px solid #e8ebf1; border-radius: 8px; background: #fff; } .or5-row > .or4-s h4 { margin-bottom: 12px; }
+@media (max-width: 760px) { .or5-row { grid-template-columns: minmax(0, 1fr); } }

@@ -852,7 +852,7 @@
       <div class="p"><span class="or5-ph">${ic('store', 18)}</span><span><small>Dark store</small><b>${esc(st)}${city && city !== st ? `, ${esc(city)}` : ''}</b></span></div></div>`;
     const c = contact(o); const x = c === 'visit' ? a.v : c === 'call' ? a.c : null;
     const act = c === 'none' ? 'None' : `${c === 'visit' ? 'Visit' : 'Call'}<small>${!x ? 'Not logged' : x.gap == null ? 'Before the order' : x.gap < 1 ? `During the ${c}` : P.age(x.gap) + ' before'}</small>`;
-    const facts = `<div class="or5-f">${[['Status', X.stB(o.status)], ['Issue', fl.length ? `<span class="or5-tags">${fl.map(([, l, t]) => P.badge(l, t)).join('')}</span>` : 'None'], ['Placed by', byOf(o) === 'se' ? 'SE' : 'Customer'], ['SE activity', act]].map(([l, v]) => `<div><span>${l}</span><div class="v">${v}</div></div>`).join('')}</div>`;
+    const facts = `<div class="or5-f">${[['Status', X.stB(o.status)], ['Placed by', byOf(o) === 'se' ? 'SE' : 'Customer'], ['SE activity', act], ['Issue', fl.length ? `<span class="or5-tags">${fl.map(([, l, t]) => P.badge(l, t)).join('')}</span>` : 'None']].map(([l, v]) => `<div><span>${l}</span><div class="v">${v}</div></div>`).join('')}</div>`;
     // the same product at the same price is one line
     const lines = []; o.lines.forEach((l) => { const e = lines.find((y) => y.sku === l.sku && y.price === l.price); if (e) e.qty += l.qty; else lines.push({ sku: l.sku, price: l.price, qty: l.qty }); });
     const items = `<div class="or4-s or4-it"><h4>Items<span class="c5-cnt">${N(lines.length)}</span></h4><div class="or4-il">${lines.map((l) => { const k = D.skuById[l.sku] || { name: l.sku, brand: '' }; return `<div class="r">${k.img ? `<img src="assets/${esc(k.img)}" alt="">` : `<span class="ph">${ic('box', 16)}</span>`}<span class="n"><b>${esc(k.name)}</b>${k.partnr ? `<span class="or5-pt">${P.badge('Partnr', 'gold')}</span>` : `<small>${esc(k.brand || '')}</small>`}</span><span class="q num">${l.qty} × ${P.inr(l.price, { full: 1 })}</span><b class="t num">${P.inr(l.qty * l.price, { full: 1 })}</b></div>`; }).join('')}</div>
@@ -873,7 +873,7 @@
     const time = `<div class="or4-s or5-tl"><h4>Timeline</h4><ol>${[step('Placed', X.odate(o)), step('Confirmed', conf && at(20)), step('Out for delivery', out && at(100), wait), end, fu].join('')}</ol></div>`;
     const has = (k) => fl.some((y) => y[0] === k);
     const foot = has('delay') ? `<button type="button" class="btn primary" data-act="or2EscO" data-id="${o.id}">Escalate to Store Ops</button>` : has('wb') ? `<button type="button" class="btn primary" data-act="orWbCall" data-id="${o.id}">Log win-back call</button>` : '';
-    return { title: `Order ${esc(o.id)}`, wide: true, body: `<div class="or4 or5">${who1}${facts}${time}${items}</div>`, foot: foot ? `<div class="t2-mf">${foot}</div>` : '' };
+    return { title: `Order ${esc(o.id)}`, wide: true, body: `<div class="or4 or5">${who1}${time}<div class="or5-row">${facts}${items}</div></div>`, foot: foot ? `<div class="t2-mf">${foot}</div>` : '' };
   };
   // old links (#/order/<id>) open the Order Log with the order pop-up on top
   P.route('order', {
