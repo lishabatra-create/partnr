@@ -294,8 +294,8 @@
   P.can = (k) => (P.PERM[k] || [])[0] === 'direct';
 
   /* ================= Components ================= */
-  // 22 Dec user: a table cell shows one tag, then "+x more"; hovering (or tabbing to) it opens a tooltip with every tag (tooltip: mod-controls.js). tags = [html, ...], most important first
-  P.tagsMore = (tags) => (tags.length < 2 ? tags.join('') : `<span class="tg-l">${tags[0]}<span class="tg-more" tabindex="0" aria-describedby="tg-tip">+${tags.length - 1} more<span class="tg-all">${tags.join('')}</span></span></span>`);
+  // 22 Dec user: a table cell shows one tag, with "+x more" as a second line; hovering (or tabbing to) it opens a tooltip with the other tags (tooltip: mod-controls.js). tags = [html, ...], most important first
+  P.tagsMore = (tags) => (tags.length < 2 ? tags.join('') : `${tags[0]}<div class="tg-sub"><span class="tg-more" tabindex="0" aria-describedby="tg-tip">+${tags.length - 1} more<span class="tg-all">${tags.slice(1).join('')}</span></span></div>`);
   P.badge = (t, tone = '', dot) => `<span class="badge ${tone}">${dot ? '<span class="d"></span>' : ''}${t}</span>`;
   // 25 Nov user: internal notes ("Illustrative", "awaiting client confirmation") are not shown to the CM
   P.illus = () => '';

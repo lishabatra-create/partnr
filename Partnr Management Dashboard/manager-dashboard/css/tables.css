@@ -145,9 +145,12 @@ table.t thead tr.th-cols th { padding-top: 0; padding-bottom: 0; line-height: 0;
 /* 22 Dec user: column widths stay the same through search, filters, sorts and pages (js/mod-colwidth.js). A value wider than its column wraps. */
 td.cw-wrap:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f), td.cw-wrap:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) *:not(.badge):not(.pt-tag):not(svg) { white-space: normal !important; overflow-wrap: anywhere; }
 
-/* 22 Dec user: one tag, then "+x more"; the tooltip shows every tag (P.tagsMore, mod-controls.js). Tooltip look: design system 6.10, light with a hairline and Elevation 1 */
-.tg-l { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+/* 22 Dec user: one tag, "+x more" on the line below; the tooltip shows the other tags (P.tagsMore, mod-controls.js). Tooltip look: design system 6.10, light with a hairline and Elevation 1 */
 .tg-all { display: none !important; }
-.app .main .tg-more:not(#a):not(#b):not(#c):not(#d):not(#e) { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; box-sizing: border-box; border: 1px solid #e9ecf1; border-radius: 6px; background: #fff; color: #4b5563; font: 500 12px/18px Poppins, Inter, sans-serif !important; white-space: nowrap; cursor: default; }
-.app .main .tg-more:not(#a):not(#b):not(#c):not(#d):not(#e):is(:hover, :focus-visible) { background: #eef3fd; border-color: #c7d6f6; color: #2450a3; outline: none; }
+/* .tg-sub looks like the city line under a dark store; its own class because refresh.css hides .small/.muted text under a tag */
+.app .main td .tg-sub:not(#a):not(#b):not(#c):not(#d):not(#e), .app .main td .tg-sub:not(#a):not(#b):not(#c):not(#d):not(#e) .tg-more:not(:hover, :focus-visible) { font: 400 12px/18px Poppins, Inter, sans-serif !important; color: #4b5563 !important; }
+.app .main td .tg-sub:not(#a):not(#b):not(#c):not(#d):not(#e) .tg-more { font: inherit !important; }
+.tg-sub { margin-top: 2px; }
+.tg-more { cursor: default; white-space: nowrap; }
+.app .main td .tg-sub .tg-more:is(:hover, :focus-visible) { color: #2450a3 !important; outline: none; }
 .tg-tip { position: fixed; z-index: 3000; display: none; flex-direction: column; align-items: flex-start; gap: 6px; padding: 10px; border: 1px solid #e8ebf1; border-radius: 8px; background: #fff; box-shadow: 0 6px 18px rgba(20, 34, 74, .1); pointer-events: none; }
