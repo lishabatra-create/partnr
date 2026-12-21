@@ -686,3 +686,9 @@ body .app .main .or3 .or3-na3.or3-attn .or3-g:not(#ds) { background: #fff !impor
 .or5-row > .or5-f .v { min-height: 0; }
 .or5-row > .or4-s { padding: 14px 20px; min-width: 0; border: 1px solid #e8ebf1; border-radius: 8px; background: #fff; } .or5-row > .or4-s h4 { margin-bottom: 12px; }
 @media (max-width: 760px) { .or5-row { grid-template-columns: minmax(0, 1fr); } }
+/* 22 Dec user: the timeline runs edge to edge: the first step sits on the left edge, Follow-up on the right edge */
+.or5-tl ol { display: flex; }
+.or5-tl li { flex: 1 1 0; }
+.or5-tl li:last-child { flex: 0 0 auto; align-items: flex-end; text-align: right; padding-right: 0; }
+.or5-tl li:last-child::before { display: block; right: 10px; } /* the last stretch runs up to the Follow-up dot */
+.or5-tl li.g + li.g:last-child::before { background: var(--green); } .or5-tl li.g + li.r:last-child::before { background: var(--red); }
