@@ -859,7 +859,7 @@
       <div class="or5-tot"><span>Partnr products<b class="num">${P.inr(o.partnr || 0, { full: 1 })}</b></span><span>Qualifying order<b>${o.qualifying ? 'Yes' : 'No'}</b></span><span class="t">Order total<b class="num">${P.inr(o.amount, { full: 1 })}</b></span></div></div>`;
     // always five steps: placed, confirmed, out for delivery, how it ended, follow-up
     const s = o.status; const ago = X.placedAgoMin(o); const step = (l, t, d, col) => `<li class="${t ? col || 'g' : 'n'}"><i></i><b>${l}</b><small>${t || '--'}</small><small>${d || ''}</small></li>`;
-    const canAt = { 'Out of stock': 45, 'Delivery delay': ago < 180 ? 45 : 180 }[o.cancelReason]; // 22 Dec user: these two are cancelled after the store confirmed, every other reason before it
+    const canAt = { 'Out of stock': 45, 'Delivery delay': ago < 180 ? 45 : 180 }[o.cancelReason]; // 22 Dec user: these two are cancelled after the store confirmed, every other reason before it; the cancellation takes the place of the step where the order stopped
     const conf = isCan(o) ? !!canAt : !(s === 'Placed' && ago < 20); const out = !isCan(o) && s !== 'Placed'; const wait = s === 'Placed' ? `Waiting for ${P.age(ago)}` : '';
     // 22 Dec user: actual times, not "+20 min". Minutes after placing become a clock time, with the date only when the day changes; a step never falls after now
     const pm = +o.time.slice(0, 2) * 60 + +o.time.slice(3); const since = Math.max(0, o.daysAgo * 1440 + D.nowMin - pm);
@@ -870,7 +870,7 @@
     const end = isCan(o) ? step('Cancelled', at(canAt || 10), esc(o.cancelReason || 'Reason not given'), 'r') : s === 'Not delivered' ? step('Not delivered', at(240), 'Rider could not complete', 'r') : isDel(o) || isRet(o) ? step('Delivered', at(190)) : step('Delivered');
     const fu = isCan(o) ? (w.stage === 'Not called' ? step('Follow-up', '', 'No win-back call') : step('Follow-up', wbAt, `Win-back: ${esc(String(w.result).toLowerCase())}`, w.result === 'Reordered' ? 'g' : w.result === 'Lost' ? 'r' : 'o'))
       : s === 'Returning' ? step('Follow-up', at(1440), 'Return pickup pending', 'o') : s === 'Returned' ? step('Follow-up', at(2880), 'Returned', 'o') : step('Follow-up', '', 'None');
-    const time = `<div class="or4-s or5-tl"><h4>Timeline</h4><ol>${[step('Placed', X.odate(o)), step('Confirmed', conf && at(20)), step('Out for delivery', out && at(100), wait), end, fu].join('')}</ol></div>`;
+    const time = `<div class="or4-s or5-tl"><h4>Timeline</h4><ol>${(isCan(o) ? (canAt ? [step('Placed', X.odate(o)), step('Confirmed', at(20)), end, step('Delivered'), fu] : [step('Placed', X.odate(o)), end, step('Out for delivery'), step('Delivered'), fu]) : [step('Placed', X.odate(o)), step('Confirmed', conf && at(20)), step('Out for delivery', out && at(100), wait), end, fu]).join('')}</ol></div>`;
     const has = (k) => fl.some((y) => y[0] === k);
     const foot = has('delay') ? `<button type="button" class="btn primary" data-act="or2EscO" data-id="${o.id}">Escalate to Store Ops</button>` : has('wb') ? `<button type="button" class="btn primary" data-act="orWbCall" data-id="${o.id}">Log win-back call</button>` : '';
     return { title: `Order ${esc(o.id)}`, wide: true, body: `<div class="or4 or5">${who1}${time}<div class="or5-row">${facts}${items}</div></div>`, foot: foot ? `<div class="t2-mf">${foot}</div>` : '' };
