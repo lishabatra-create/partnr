@@ -356,8 +356,8 @@
 
   /* =============================== TAB 2 · ORDER LOG =============================== */
   const VIEWS = [['all', 'All orders'], ['attn', 'Needs attention'], ['risk', 'Delayed or stuck'], ['open', 'Awaiting delivery'], ['can', 'Cancelled'], ['ret', 'Returns'], ['hv', 'High value'], ['repcan', 'Repeat cancellers'], ['repret', 'Repeat returns']].concat(PATHS.map(([k, l]) => ['p-' + k, l]));
-  // 22 Dec user: the Attention column and its filter share this one list, so every tag can be filtered and every filter shows as a tag
-  const FLAGS = [['burst', 'Order burst', 'crit'], ['delay', 'Delayed', 'crit'], ['hv', 'High value', 'crit'], ['repcanse', 'Repeat cancellations (SE)', 'warn'], ['repcan', 'Repeat cancellations (customer)', 'warn'], ['wb', 'No win-back call', 'warn'], ['pickup', 'Pickup overdue', 'warn']];
+  // 22 Dec user: the Issue column and its filter share this one list, so every tag can be filtered and every filter shows as a tag
+  const FLAGS = [['burst', 'Order burst', 'crit'], ['delay', 'Delayed', 'crit'], ['hv', 'High-value delay', 'crit'], ['repcanse', 'Repeat cancellations (SE)', 'warn'], ['repcan', 'Repeat cancellations (customer)', 'warn'], ['wb', 'No win-back call', 'warn'], ['pickup', 'Pickup overdue', 'warn']];
   function flagger() {
     const rcS = repCanSE(); const g = P.groupBy(D.orders.filter((o) => o.daysAgo <= 14 && inScope(o) && isCan(o)), (o) => o.mech); const rcM = new Set(Object.keys(g).filter((m) => g[m].length >= 2));
     const can14 = (o) => isCan(o) && o.daysAgo <= 14;
@@ -391,8 +391,8 @@
     // 23 Nov user: fewer filters (no View, Value, Beat Plan or Reason); SE activity has no "Visit and call"; filters sit right of the title
     const VL = (VIEWS.find((x) => x[0] === v) || [])[1];
     const srch = `<label class="tsearch">${ic('search')}<span class="sr">Search orders</span><input id="or2-lq" data-in="or2Lq" autocomplete="off" value="${esc(S.lq || '')}" placeholder="Search order, mechanic or SE">${S.lq ? `<button type="button" class="or3-qx" data-act="or2LqClr" aria-label="Clear search">${ic('x', 14)}</button>` : ''}</label>`;
-    const tools = `<div class="or3-lf">${srch}${v !== 'all' && VL ? `<a class="or3-chip" href="${tabHref('log')}" title="Show all orders">${esc(VL)}${ic('x', 12)}</a>` : ''}${dd('se', 'SE', scopeSes().slice().sort((a, b) => a.name.localeCompare(b.name)).map((x) => [x.id, x.name, '']), f.se)}${dd('status', 'Status', ['Placed', 'Delivered', 'Not delivered', 'Cancelled', 'Returned'].map((x) => [x, x, '']), f.status)}${dd('src', 'Placed by', [['se', 'SE'], ['cust', 'Customer']].map(([k2, l]) => [k2, l, '']), f.src)}${dd('int', 'SE activity', [['visit', 'Visit', ''], ['call', 'Call', ''], ['none', 'No SE visit or call', '']], f.int)}${dd('flag', 'Attention', FLAGS.map(([k2, l]) => [k2, l, '']), f.flag)}${['status', 'src', 'int', 'flag'].some((k) => f[k]) ? '<button type="button" class="or3-lnk" data-act="or2LfClr">Clear</button>' : ''}</div>`;
-    const flag = flagger();
+    const tools = `<div class="or3-lf">${srch}${v !== 'all' && VL ? `<a class="or3-chip" href="${tabHref('log')}" title="Show all orders">${esc(VL)}${ic('x', 12)}</a>` : ''}${dd('se', 'SE', scopeSes().slice().sort((a, b) => a.name.localeCompare(b.name)).map((x) => [x.id, x.name, '']), f.se)}${dd('status', 'Status', ['Placed', 'Delivered', 'Not delivered', 'Cancelled', 'Returned'].map((x) => [x, x, '']), f.status)}${dd('src', 'Placed by', [['se', 'SE'], ['cust', 'Customer']].map(([k2, l]) => [k2, l, '']), f.src)}${dd('int', 'SE activity', [['visit', 'Visit', ''], ['call', 'Call', ''], ['none', 'No SE visit or call', '']], f.int)}${dd('flag', 'Issue', FLAGS.map(([k2, l]) => [k2, l, '']), f.flag)}${['status', 'src', 'int', 'flag'].some((k) => f[k]) ? '<button type="button" class="or3-lnk" data-act="or2LfClr">Clear</button>' : ''}</div>`;
+    const fl0 = flagger(); const flag = (o) => { const x = fl0(o); return x.some((t) => t[0] === 'hv') ? x.filter((t) => t[0] !== 'delay') : x; }; // High-value delay already says Delayed; the Delayed filter still finds these orders
     const cols = [
       { k: 'id', l: 'Order', lock: 1, r: (o) => `<b class="mono">${o.id}</b>` },
       { k: 'mech', l: 'Mechanic', v: (o) => D.mechById[o.mech].name, r: (o) => `<b class="or3-nm">${esc(D.mechById[o.mech].name)}</b>` },
@@ -404,7 +404,7 @@
       { k: 'status', l: 'Status', v: (o) => o.status, r: (o) => X.stB(o.status) },
       { k: 'source', l: 'Placed by', v: (o) => byOf(o), r: (o) => `<span class="small">${byOf(o) === 'se' ? 'SE' : 'Customer'}</span>` },
       { k: 'int', l: 'SE activity', v: (o) => ACTL(o), r: (o) => `<span class="small">${esc(ACTL(o).replace(' (not logged)', ''))}</span>${o._a.sim ? '<span class="or3-sim" title="Sample data">· sample</span>' : ''}` }, // same rule as the KPIs
-      { k: 'flag', l: 'Attention', v: (o) => flag(o).length, r: (o) => flag(o).map(([, l, t]) => P.badge(l, t)).join(' ') || '<span class="faint">—</span>' },
+      { k: 'flag', l: 'Issue', v: (o) => flag(o).length, r: (o) => flag(o).map(([, l, t]) => P.badge(l, t)).join(' ') || '<span class="faint">—</span>' },
       // 23 Nov user: no Call / Check icons in the rows; the row opens the order
     ];
     const viewsSeg = '';
