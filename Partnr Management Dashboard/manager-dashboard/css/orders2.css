@@ -698,3 +698,9 @@ body .app .main .or3 .or3-na3.or3-attn .or3-g:not(#ds) { background: #fff !impor
 .or3-mtb tr.or8-gh b { font-size: 14px !important; line-height: 20px !important; font-weight: 500 !important; color: #111318 !important; letter-spacing: 0 !important; }
 .or3-mtb tr.or8-gh span { font-size: 14px !important; line-height: 20px !important; font-weight: 400 !important; color: #4b5563 !important; letter-spacing: 0 !important; }
 .or3-mtb tbody tr.or8-gh:hover td, .or3-mtb tbody tr.or8-gh:hover th { background: #fff !important; }
+/* 22 Dec user: Escalate to VP pop-up spacing · label 8 above the field, helper (Caption/M) 8 below with its icon centred on the line */
+.modal:has(.or3-vp) > .db { padding: 16px 20px 20px !important; }
+.or3-vp { gap: 8px !important; }
+.or3-vp textarea { min-height: 96px; resize: vertical; }
+.or3-vph { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 12.5px; line-height: 18px; color: #6b7385; }
+.or3-vph svg { flex: none; width: 14px; height: 14px; color: #8a93a8; }
