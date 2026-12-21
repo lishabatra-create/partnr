@@ -5,7 +5,7 @@
   edit.py swap  <old-file> <new-file>        exact replacement; old text must occur exactly once
 """
 import sys,fcntl,os,re
-P='/Users/unthinkable-mac/.t3/projects/partnr/Partnr Sales (App)/index.html'
+P=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','Partnr Sales (App)','index.html')
 rd=lambda f:open(f,encoding='utf-8',newline='').read()
 a=sys.argv[1:]
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'.lock'),'w') as lk:
