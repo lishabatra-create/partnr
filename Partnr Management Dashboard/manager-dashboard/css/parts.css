@@ -42,6 +42,8 @@
 .pt-on .app .main :is(.tbar, .or3-lf) .tsearch:not(#a):not(#b):not(#c):not(#d):not(#e) input { height: 40px !important; border: 1px solid #e1e3e8 !important; border-radius: 8px !important; font: 400 14px/20px Poppins, Inter, sans-serif !important; color: #111318 !important; }
 .pt-on .app .main :is(.tbar, .or3-lf) .tsearch:not(#a):not(#b):not(#c):not(#d):not(#e) input::placeholder { color: #9ca3af !important; }
 .pt-on .app .main :is(.tbar, .or3-lf) .tsearch:not(#a):not(#b):not(#c):not(#d):not(#e) svg { top: 50% !important; transform: translateY(-50%); }
+/* Order log, 22 Dec user: title on its own row, search and filters on the next row from the left */
+.pt-on .app .main .or3-log2 .or3-lh > .or3-lf:not(#a):not(#b):not(#c):not(#d):not(#e) { flex: 1 0 100%; width: 100%; justify-content: flex-start; }
 /* Order log: search sits before the filter chips; the clear x shows once there is text */
 .pt-on .app .main .or3-lf .tsearch:not(#a):not(#b):not(#c):not(#d):not(#e) { position: relative; flex: none; width: 280px; }
 .pt-on .app .main .or3-lf .tsearch:not(#a):not(#b):not(#c):not(#d):not(#e) input { padding: 0 34px 0 34px !important; outline: none; background: #fff; }
