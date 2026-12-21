@@ -692,3 +692,6 @@ body .app .main .or3 .or3-na3.or3-attn .or3-g:not(#ds) { background: #fff !impor
 .or5-tl li:last-child { flex: 0 0 auto; align-items: flex-end; text-align: right; padding-right: 0; }
 .or5-tl li:last-child::before { display: block; right: 10px; } /* the last stretch runs up to the Follow-up dot */
 .or5-tl li.g + li.g:last-child::before { background: var(--green); } .or5-tl li.g + li.r:last-child::before { background: var(--red); }
+
+/* 22 Dec user: Needs your attention: no warning icon, no arrow; only the button opens an item */
+.or3 .or3-na3.or3-attn .or3-g { cursor: default; } .or3 .or3-na3.or3-attn .or3-g:hover { border-color: #e8ebf1; }

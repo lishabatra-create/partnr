@@ -215,11 +215,11 @@
     // 25 Nov user: one Review button per card, no ⋯ menu; escalations are a menu inside the pop-up
     const RVL = { stuck: 'Review orders', burst: 'Review orders', repcs: 'Review SEs', hiret: 'Review SEs', repc: 'Review customers', war: 'Review claims', pick: 'Review pickups', cmp: 'Review complaints', stock: 'Review orders', repr: 'Review customers', req: 'Review requests' };
     const cta = (x) => `<button type="button" class="btn sm" data-act="modal" data-n="or2Case" data-k="${x.k}">${esc(RVL[x.k] || 'Review')}</button>`;
-    const cardH = (x) => `<div class="or3-g" role="button" tabindex="0" data-act="modal" data-n="or2Case" data-k="${x.k}" aria-label="${esc(x.t)}: see the details">
-        <div class="or3-gt"><span class="or3-dot s${Math.min(3, x.sev)}"></span><b>${esc(x.t)}</b>${ic('right', 14)}</div>
+    const cardH = (x) => `<div class="or3-g">
+        <div class="or3-gt"><span class="or3-dot s${Math.min(3, x.sev)}"></span><b>${esc(x.t)}</b></div>
         <div class="or3-gw">${esc(x.why)}${x.v ? ` <b class="num">${K(x.v)}</b> at stake.` : ''}</div>
         <div class="or3-gf">${faces(x.ses)}<span data-stop="1">${cta(x)}</span></div></div>`;
-    return `<section class="or3-na3 or3-attn"><div class="or3-nah"><h3><span class="or3-ai-ic">${ic('alert', 15)}</span>Needs Your Attention</h3></div>
+    return `<section class="or3-na3 or3-attn"><div class="or3-nah"><h3>Needs Your Attention</h3></div>
       ${L.length ? `<div class="or3-gg">${L.map(cardH).join('')}</div>` : `<div class="cc5">${P.empty('Nothing needs you', 'Every order in scope is flowing normally.', 'check')}</div>`}</section>`;
   }
   const who = (se, sub) => (se ? `<span class="or3-se">${P.av(se.name, se.photo, 'sm')}<span><b class="or3-nm">${esc(se.name)}</b>${sub ? `<small>${sub}</small>` : ''}</span></span>` : `<span class="muted">No SE</span>${sub ? `<small class="or3-sub">${sub}</small>` : ''}`);
