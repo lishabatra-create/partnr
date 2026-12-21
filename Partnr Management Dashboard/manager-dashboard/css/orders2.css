@@ -713,3 +713,16 @@ body .or3-fp > em:not(#a) { margin-left: 8px !important; }
 .or8-drv tr.go { cursor: pointer; }
 .or8-drv tr.go:hover td { background: #f4f8ff; }
 .or8-drv :is(th, td).r { text-align: right; }
+/* 22 Dec user: Order insights follows the AI card of the newer Figma file (SwB1ooWuOqMmuA2KBj6XiK, AI card 24:898, Stacked) but keeps 3 insights.
+   Blue-to-yellow fill only here for now; the rest of the dashboard keeps the old AI fill until the user says so. */
+body .app .or3 section.or9-ai:not(#a):not(#b) { background: linear-gradient(107.85deg, #bfd3fe 10.94%, #dee6ff 42.49%, #f9e8ae 89.06%) !important; border: 1px solid #3769df !important; border-radius: 8px !important; padding: 16px !important; gap: 12px !important; box-shadow: none !important; display: flex !important; flex-direction: column !important; }
+body .app .or3 section.or9-ai:not(#a):not(#b)::before, body .app .or3 section.or9-ai:not(#a):not(#b)::after { display: none !important; }
+body .app .or3 section.or9-ai:not(#a) .or3-nah { margin: 0 !important; padding: 0 !important; }
+body .app .main .or3 section.or9-ai:not(#a):not(#b):not(#c):not(#d) .or3-nah h3:not(#e) { display: flex !important; align-items: center !important; gap: 8px !important; margin: 0 !important; font-family: Poppins, Inter, sans-serif !important; font-size: 16px !important; line-height: 20px !important; font-weight: 600 !important; letter-spacing: -0.01em !important; color: #111318 !important; }
+body .app .or3 section.or9-ai .or9-sp { width: 20px; height: 20px; flex: none; }
+body .app .or3 section.or9-ai:not(#a) .or7-il { display: flex !important; flex-direction: column !important; gap: 12px !important; justify-content: flex-start !important; }
+body .app .or3 section.or9-ai:not(#a) .or7-i { flex: none !important; display: flex !important; flex-direction: column !important; align-items: flex-start !important; gap: 12px !important; padding: 16px !important; border: 0 !important; border-radius: 8px !important; background: #fff !important; box-shadow: none !important; }
+body .app .or3 section.or9-ai:not(#a) .or9-tx { display: flex; flex-direction: column; gap: 4px; width: 100%; }
+body .app .or3 section.or9-ai:not(#a) .or9-tx b { font-family: Poppins, Inter, sans-serif !important; font-size: 16px !important; line-height: 20px !important; font-weight: 600 !important; letter-spacing: -0.01em !important; color: #111318 !important; }
+body .app .or3 section.or9-ai:not(#a) .or9-tx span { font-family: Poppins, Inter, sans-serif !important; font-size: 14px !important; line-height: 22px !important; font-weight: 400 !important; color: #4b5563 !important; }
+body .app .or3 section.or9-ai:not(#a) .or7-i > .btn { margin: 0 !important; height: 40px !important; padding: 0 16px !important; }

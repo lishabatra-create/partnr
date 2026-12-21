@@ -778,8 +778,8 @@
     if (!F.length) return '';
     S.drv = {}; F.forEach((f) => { if (f.os) S.drv[f.k] = f; }); // 22 Dec user: each finding opens a pop-up with exactly the orders behind it
   // 22 Dec user: heading renamed from Order drivers to Order insights (most findings are patterns, not drivers)
-    return `<section class="or3-na3 or3-aic or7-intel s6"><div class="or3-nah"><h3>${ic('sparkle', 16)}Order insights</h3></div>
-      <div class="or7-il">${F.slice(0, 3).map((f) => `<div class="or7-i"><b>${esc(f.t)}</b><span>${esc(f.d)}</span>${f.os ? `<a href="#" data-act="modal" data-n="or2Drv" data-k="${f.k}">${esc(f.l)}${ic('right', 13)}</a>` : `<a href="${f.h}">${esc(f.l)}${ic('right', 13)}</a>`}</div>`).join('')}</div></section>`;
+    return `<section class="or3-na3 or3-aic or7-intel or9-ai s6"><div class="or3-nah"><h3><img class="or9-sp" src="assets/ai-sparkle-figma.svg" width="20" height="20" alt="">Order insights</h3></div>
+      <div class="or7-il">${F.slice(0, 3).map((f) => `<div class="or7-i"><div class="or9-tx"><b>${esc(f.t)}</b><span>${esc(f.d)}</span></div>${f.os ? `<button type="button" class="btn" data-act="modal" data-n="or2Drv" data-k="${f.k}">${esc(f.l)}</button>` : `<button type="button" class="btn" data-act="go" data-href="${f.h}">${esc(f.l)}</button>`}</div>`).join('')}</div></section>`;
   }
 
   /* Order Performance by Geography (23 Nov user): one table, City | SE | Dark Store switch; orders, GMV, cancelled, delayed */
