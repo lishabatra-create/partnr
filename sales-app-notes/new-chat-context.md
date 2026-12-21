@@ -13,7 +13,7 @@ Paste this into a new chat, or say "read sales-app-notes/new-chat-context.md".
   - `python3 sales-app-notes/tools/edit.py swap "<old>" "<new>"`
   - `python3 sales-app-notes/tools/edit.py layer style|script <id> <file>`
   - It takes the lock `sales-app-notes/tools/.lock`. Other chats edit the same file at the same time (Earnings chat uses fix181 and up), so always use the lock.
-- This chat's layers: up to **fix87** used. **Next free: fix90 to fix99.**
+- This chat's layers: up to **fix90** used. **Next free: fix91 to fix99.**
 - fix87 CSS selectors use 94× `#root` (third pass 120× `#root`) to win over older layers.
 - `fix52js` auto-adjusts font sizes but leaves CSS-set 14/500, 12/500 and 16/600 alone.
 
@@ -41,12 +41,11 @@ Paste this into a new chat, or say "read sales-app-notes/new-chat-context.md".
 
 ## Status at hand-over (21 Dec)
 - Live: everything up to commit `5a54e4a`.
-- **Built and checked but not saved or published:** the full 20 Dec round (27 points, fix87). Files changed: `index.html`, `globals.md`, `home.md`, `beat-plan.md` (this chat) and `earnings-profile.md` + fix181 bits in `index.html` (Earnings chat).
+- Published on 21 Dec: the 20 Dec round (fix87), search corners (fix88), title spacing (fix89), card shadow and corners (fix90).
 - Check run: all 279 demo states open with no errors; section gaps measured 40/16 (known exceptions: Campaigns dark panel, Self-placed orders after a carousel, Visit saved heading 20/8 per Figma).
 
 ## Waiting on the designer
-1. Publish? Best after the Earnings chat finishes, since it edits the same file and its changes would go live too.
-2. Should managers still be able to check in offline? (Left as is for now.)
+1. Should managers still be able to check in offline? (Left as is for now.)
 
 ## Older open items
 - Location permission after sign-in
