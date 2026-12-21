@@ -153,8 +153,12 @@
       <div class="pd-mh">${P.av(M.name, M.photo, 'pd-av')}<div class="pd-rl"><b>${esc(K.nameOf())}</b><span>CM · NC1 (North)</span></div></div><div class="pd-ms"></div>
       ${go('My profile', 'user', 'profile')}${it('Help', 'info', 'data-act="pdHelpOpen"')}
       <div class="pd-ms"></div><div class="pd-ml">Switch view</div>${opt('cm', 'CM Dashboard', esc(M.name) + ' · North (NC1)')}${opt('vp', 'VP Dashboard', esc(vpName) + ' · All India')}
-      <div class="pd-ms"></div><button type="button" class="pd-mi out" role="menuitem" data-act="toast" data-msg="Logged out (prototype)">${OUT}<span>Log out</span></button></div>`; };
+      <div class="pd-ms"></div><button type="button" class="pd-mi out" role="menuitem" data-act="pdOutAsk">${OUT}<span>Log out</span></button></div>`; };
   P.A.pdGo = (d) => { P.S.pop = null; P.go(d.href); };
+  // Log out asks first; Cancel or the cross keeps the CM logged in. sys-static keeps this Cancel: mod-controls.js removes it from every other pop-up (user, 22 Dec)
+  P.modals.pdOut = () => ({ title: 'Log out?', body: '<p class="pd-ask">You will need to log in again to use the dashboard.</p>', foot: `<span class="sp"></span><span class="sys-static">${btn('Cancel', 'data-act="close" data-w="modal"')}</span>${btn('Log out', 'data-act="pdOut"', { t: 'dng' })}` });
+  P.A.pdOutAsk = () => { P.S.pop = null; P.S.modal = { n: 'pdOut' }; };
+  P.A.pdOut = () => { P.S.modal = null; P.toast('Logged out (prototype)', { icon: 'check' }); };
   P.A.pdHelpOpen = () => { P.S.pop = null; P.S.modal = { n: 'pdHelp' }; };
 
   // dropdown lists open outside the page, so the page marks the body while one of these pages (or its pop-ups) is showing

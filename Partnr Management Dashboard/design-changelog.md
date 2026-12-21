@@ -17,6 +17,7 @@ Asked by the user unless marked. CM only; VP Settings and the VP profile menu ar
 - Rules & Alerts: each trigger is a sentence with its value in bold.
 - Approvals, While you are away: dates show the year. Quiet hours keeps its height when switched on or off.
 - Sidebar (all pages): the logo stays on top while scrolling, and choosing a page keeps the scroll position.
+- Log out in the CM's profile menu asks first, with Cancel and a red Log out button. This is the only pop-up with a Cancel button; the rest keep just the cross (3 Dec rule).
 - (Claude) No Export on the activity log, to match "no export button on any table" (21 Dec).
 - Mismatches found elsewhere are in `known-mismatches.md`, not fixed.
 
