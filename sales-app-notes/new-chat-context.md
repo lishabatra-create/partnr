@@ -13,7 +13,7 @@ Paste this into a new chat, or say "read sales-app-notes/new-chat-context.md".
   - `python3 sales-app-notes/tools/edit.py swap "<old>" "<new>"`
   - `python3 sales-app-notes/tools/edit.py layer style|script <id> <file>`
   - It takes the lock `sales-app-notes/tools/.lock`. Other chats edit the same file at the same time (Earnings chat uses fix181 and up), so always use the lock.
-- This chat's layers: up to **fix87** used. **Next free: fix89 to fix99.**
+- This chat's layers: up to **fix87** used. **Next free: fix90 to fix99.**
 - fix87 CSS selectors use 94× `#root` (third pass 120× `#root`) to win over older layers.
 - `fix52js` auto-adjusts font sizes but leaves CSS-set 14/500, 12/500 and 16/600 alone.
 
@@ -21,7 +21,7 @@ Paste this into a new chat, or say "read sales-app-notes/new-chat-context.md".
 - `node "Partnr Sales (App)/tools/serve.js" 5174` (run in background) → http://localhost:5174, check at 390×844. Manager app: `#/manager`.
 
 ## Design rules now in force (from the 20 Dec round)
-- Section spacing on every page: **40 above a section title, 16 below**.
+- Section spacing on every page: **40 above a section title, 24 below (fix89)**.
 - Pop-ups: body padding 24/16/16, icon gap 12, text gap 4, buttons 16 above; "Not now" link under the button.
 - One dropdown everywhere: overlaps the page, opens upwards if no room, closes on outside tap; multi-select supports a maximum (top bike models: max 3).
 - Targets pop-up shows only the targets that changed; Focus day uses the same pop-up style and flies into the targets icon (no banner).
