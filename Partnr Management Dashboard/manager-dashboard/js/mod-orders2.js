@@ -366,8 +366,11 @@
     if (/^p-/.test(v)) os = os.filter((o) => pathOf(o) === v.slice(2));
     if (R.q.mech) os = os.filter((o) => o.mech === R.q.mech);
     if (f.status) os = os.filter((o) => (f.status === 'Returned' ? isRet(o) : f.status === 'Placed' ? awaiting(o) && !delayed(o) : o.status === f.status)); if (f.src) os = os.filter((o) => byOf(o) === f.src); if (f.int) os = os.filter((o) => contact(o) === f.int); if (f.se) os = os.filter((o) => o.se === f.se);
+    // 22 Dec user: search beside the filters; every word must match the order ID, mechanic, SE, dark store or city
+    const ws = String(S.lq || '').toLowerCase().split(/\s+/).filter(Boolean);
+    if (ws.length) os = os.filter((o) => { const t = [o.id, (D.mechById[o.mech] || {}).name, seName(o.se), stName(o.store), (D.cityById[o.city] || {}).name].join(' ').toLowerCase(); return ws.every((x) => t.includes(x)); });
     // 25 Nov user: the first page shows the range of cases (statuses and attention flags), not 25 look-alike recent orders
-    if (v === 'all' && !Object.values(f).some(Boolean) && !R.q.mech) { const kind = (o) => (o.burst ? 'burst' : delayed(o) ? 'delay' : isCan(o) ? (X.wb(o).stage === 'Not called' ? 'canwb' : 'can') : isRet(o) ? 'ret' : o.amount >= 5000 ? 'hv' : o.status);
+    if (v === 'all' && !ws.length && !Object.values(f).some(Boolean) && !R.q.mech) { const kind = (o) => (o.burst ? 'burst' : delayed(o) ? 'delay' : isCan(o) ? (X.wb(o).stage === 'Not called' ? 'canwb' : 'can') : isRet(o) ? 'ret' : o.amount >= 5000 ? 'hv' : o.status);
       const srt = os.slice().sort((a, b) => X.placedAgoMin(a) - X.placedAgoMin(b)); const g = P.groupBy(srt, kind); const ks = Object.keys(g); const head = []; let i = 0;
       while (head.length < 25 && ks.some((k) => g[k].length > i)) { ks.forEach((k) => { if (head.length < 25 && g[k][i]) head.push(g[k][i]); }); i++; }
       const hs = new Set(head.map((o) => o.id)); os = head.concat(srt.filter((o) => !hs.has(o.id))); }
@@ -379,7 +382,8 @@
     const dd = (id, l, opts, cur) => P.ddF('or2' + id, l, [['', 'All', null]].concat(opts.map((x) => [x[0], x[1], null])), cur || '', 'or2Lf_' + id, { on: !!cur });
     // 23 Nov user: fewer filters (no View, Value, Beat Plan or Reason); SE activity has no "Visit and call"; filters sit right of the title
     const VL = (VIEWS.find((x) => x[0] === v) || [])[1];
-    const tools = `<div class="or3-lf">${v !== 'all' && VL ? `<a class="or3-chip" href="${tabHref('log')}" title="Show all orders">${esc(VL)}${ic('x', 12)}</a>` : ''}${dd('se', 'SE', scopeSes().slice().sort((a, b) => a.name.localeCompare(b.name)).map((x) => [x.id, x.name, '']), f.se)}${dd('status', 'Status', ['Placed', 'Delivered', 'Not delivered', 'Cancelled', 'Returned'].map((x) => [x, x, '']), f.status)}${dd('src', 'Placed by', [['se', 'SE'], ['cust', 'Customer']].map(([k2, l]) => [k2, l, '']), f.src)}${dd('int', 'SE activity', [['visit', 'Visit', ''], ['call', 'Call', ''], ['none', 'No SE visit or call', '']], f.int)}${dd('flag', 'Attention', [['burst', 'Order bursts', ''], ['repcanse', 'Repeat cancellations (SE)', ''], ['repcan', 'Repeat cancellations (customer)', ''], ['delay', 'Delayed', ''], ['ret', 'Returns', '']], f.flag)}${['status', 'src', 'int', 'flag'].some((k) => f[k]) ? '<button type="button" class="or3-lnk" data-act="or2LfClr">Clear</button>' : ''}</div>`;
+    const srch = `<label class="tsearch">${ic('search')}<span class="sr">Search orders</span><input id="or2-lq" data-in="or2Lq" autocomplete="off" value="${esc(S.lq || '')}" placeholder="Search order, mechanic or SE">${S.lq ? `<button type="button" class="or3-qx" data-act="or2LqClr" aria-label="Clear search">${ic('x', 14)}</button>` : ''}</label>`;
+    const tools = `<div class="or3-lf">${srch}${v !== 'all' && VL ? `<a class="or3-chip" href="${tabHref('log')}" title="Show all orders">${esc(VL)}${ic('x', 12)}</a>` : ''}${dd('se', 'SE', scopeSes().slice().sort((a, b) => a.name.localeCompare(b.name)).map((x) => [x.id, x.name, '']), f.se)}${dd('status', 'Status', ['Placed', 'Delivered', 'Not delivered', 'Cancelled', 'Returned'].map((x) => [x, x, '']), f.status)}${dd('src', 'Placed by', [['se', 'SE'], ['cust', 'Customer']].map(([k2, l]) => [k2, l, '']), f.src)}${dd('int', 'SE activity', [['visit', 'Visit', ''], ['call', 'Call', ''], ['none', 'No SE visit or call', '']], f.int)}${dd('flag', 'Attention', [['burst', 'Order bursts', ''], ['repcanse', 'Repeat cancellations (SE)', ''], ['repcan', 'Repeat cancellations (customer)', ''], ['delay', 'Delayed', ''], ['ret', 'Returns', '']], f.flag)}${['status', 'src', 'int', 'flag'].some((k) => f[k]) ? '<button type="button" class="or3-lnk" data-act="or2LfClr">Clear</button>' : ''}</div>`;
     const flag = (o) => { const x = []; if (o.burst) x.push(['Order burst', 'crit']); if (delayed(o)) x.push(['Delayed', 'crit']); if (isCan(o) && X.wb(o).stage === 'Not called' && o.daysAgo <= 14) x.push(['No win-back call', 'warn']); if (o.status === 'Returning' && o.daysAgo > 2) x.push(['Pickup overdue', 'warn']); if (o.amount >= 5000 && delayed(o)) x.push(['High value', 'crit']); return x; };
     const cols = [
       { k: 'id', l: 'Order', lock: 1, r: (o) => `<b class="mono">${o.id}</b>` },
@@ -397,7 +401,7 @@
     ];
     const viewsSeg = '';
     let tbl = P.table({ id: 'or2-log', rows, cols, noun: 'orders', noCols: true, exportIcon: true, sort: { k: null, d: -1 }, rowAct: { act: 'modal', args: (o) => ({ n: 'or2Ord', id: o.id }) }, pageSize: 25, export: true,
-        empty: { t: 'No orders match', s: 'Change the filters or the period.' } });
+        empty: { t: 'No orders match', s: 'Change the search, the filters or the period.' } });
     // 23 Nov comment: the Export button sits beside the filters; the table's own toolbar row (count + export) goes
     let exp = ''; tbl = tbl.replace(/<button class="btn sm icon" data-act="export"[\s\S]*?<\/button>/, (m0) => { exp = m0; return ''; }).replace(/<div class="tbar">(?:\s|<span class="sp"><\/span>|<span class="muted small">[^<]*<\/span>|<!--[\s\S]*?-->)*<\/div>/, ''); /* 8 Dec comment: Export always leaves the table toolbar for the right end of the filters, whatever else the toolbar holds */
     return `<section class="or3-log2"><div class="or3-lh"><h3>Order Log</h3>${viewsSeg}${tools.replace(/<\/div>$/, exp + '</div>')}</div>
@@ -405,6 +409,9 @@
   }
   const byOf = (o) => (chOf(o) === 'se' ? 'se' : 'cust'); // 25 Nov user: placed by the SE (on their phone) or by the customer (in the app, with or without the SE there)
   ['se', 'status', 'src', 'int', 'flag'].forEach((k) => { P.C['or2Lf_' + k] = (v) => { S.lf = S.lf || {}; S.lf[k] = v || ''; if (P.S.t && P.S.t['or2-log']) P.S.t['or2-log'].p = 0; }; });
+  const lqSet = (v) => { S.lq = v; if (P.S.t && P.S.t['or2-log']) P.S.t['or2-log'].p = 0; };
+  P.I.or2Lq = (v) => lqSet(v);
+  P.A.or2LqClr = () => { lqSet(''); setTimeout(() => { const el = document.getElementById('or2-lq'); if (el) el.focus(); }, 0); };
   P.A.or2LfClr = () => { S.lf = {}; };
   P.C.or2View = (v) => { P.go(tabHref('log', { view: v === 'all' ? null : v })); return false; };
 
