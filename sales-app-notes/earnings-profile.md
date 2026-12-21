@@ -15,3 +15,6 @@ Designer, 21 Dec (passed on from the Home chat). Remove each item when done.
 7. Earnings hero (₹2,300): remove the "Not final yet" tag and the text below it.
 Note: the locked gate now uses the grey "Nudge medal locked" (Figma 590:1025), styled in fix103 by the Home chat.
 Location reports: `SE82Loc` (choose mechanic, then the report sheet), opened by the event `se82-loc`; new reports come first in the list. One demo garage photo is used on every report.
+Cohorts (fix186, 21 Dec): `SECohortGate(k, demo)` holds each cohort's target, progress and wording; the first scheme card, the Incentive gate card, the hero and the gate nudges all read it. `SECohortSort` puts the cohort card first. `SEUseCohort` redraws the page when the cohort changes. Blue and Green rules wait for the client.
+Query notifications: `SE186Q` (With your VP, accepted, rejected); opening one goes to Your queries.
+User story sheet, tab "Sales Executive (Updated)": matched to the app on 21 Dec (SE-10, 45, 46, 49, 63, 80; new SE-111 Cohort scheme, SE-112 First orders, SE-113 Extra schemes). The Earnings tutorial's 3 steps are intentional.
