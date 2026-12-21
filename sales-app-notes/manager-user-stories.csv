@@ -1,0 +1,47 @@
+ID,Module,Feature,Status,User story,What the CM sees,Acceptance criteria,States and edge cases,Notes and open questions
+CM-01,1. Sign in,Sign in with mobile and code,New,"As a Cluster Manager, I want to sign in with my mobile number and a one-time code, so that only I can open the manager app.","Same sign-in screen as the SE app: mobile number, 4-digit code, Resend code. The app always opens at sign in for a new session.","1. Only a registered CM number can sign in.
+2. Code is 4 digits; Resend code after 30 s.
+3. 5 wrong codes lock sign-in for 15 minutes.
+4. After sign in the CM lands on Home.
+5. A CM never signs in as an SE.",Wrong code (tries left); Locked for 15 minutes; Code expired; Number not valid; Account not found.,Client call (42:11–47:17): manager never logs in as an SE.
+CM-02,1. Sign in,Location permission,New,"As a CM, I want the app to ask for my location once, so that my garage check-ins can be verified.",System pop-up after sign in: While using the app / Only this time / Don't allow.,"1. Shown once after the first sign in.
+2. Allowed: Home opens.
+3. Not allowed: Home opens; check-in asks to turn on location.",Location denied; Location turned off later.,"To confirm with client: ask right after sign in, or at the first check-in."
+CM-03,2. Home,Home: all mechanics,New,"As a CM, I want to see all mechanics in my cluster with a reason to visit each one, so that I can pick the garages where my visit helps most.","Blue header (photo opens Profile, bell opens Notifications), greeting, search 'Search mechanics or SEs', quick filter chips (All, Top 50, then the SE app filters: Win back 60+, First order, Repeat purchase, Partnr switch, Special offer, KYC pending), sort (Nearest to me, Highest sales, Longest since an SE visit). Mechanic cards as in Figma Band=Manager: name, tier medal, last SE visit, last order, avg order, AI reason, SE strip at the bottom, Navigate (secondary) and Start visit (primary).","1. Every card shows an AI reason to visit.
+2. The SE who owns the mechanic is shown in the strip.
+3. No three-dot menu on cards.
+4. 'You visited today' never shows on the card, only on the mechanic page.
+5. Nearest to me sorts strictly by distance.
+6. Search finds mechanics by name, owner or phone and SEs by name.","No results: 'Check the spelling, or search by owner or phone.'; filter with no results: 'Try another filter.' + Show all mechanics; Offline (saved data).","Bottom bar: Home, SEs, Visits."
+CM-04,2. Home,Top 50 mechanics,New,"As a CM, I want a Top 50 list, so that I protect the mechanics who bring the most sales.",Chip 'Top 50' on Home; list titled Top 50 mechanics (no line under the title).,"1. Top 50 = best sales in the last 90 days across the cluster.
+2. Same card as All mechanics.
+3. Sort and search work inside Top 50.",Top 50 mechanic who may stop ordering appears in Notifications.,Confirmed 20 Dec.
+CM-05,3. SEs,SEs list,New,"As a CM, I want to see my SEs and whether they have started their day, so that I can follow up quickly.","Tab SEs: search 'Search SEs', chips with counts: Not checked in, On leave, Checked in. Each row: SE photo, name, store, status, 'Checked in at …', visits and orders this week.","1. Order: Not checked in first, then On leave, then Checked in.
+2. SEs always show a photo, never initials.
+3. Counts on chips match the list.","No match: 'Check the spelling, or search by store.'",About 50 SEs per CM.
+CM-06,3. SEs,One SE and their mechanics,New,"As a CM, I want to open an SE and see their mechanics, so that I can choose which of that SE's garages to visit.","SE page: photo, status, Visits this week, Orders this week, 'Their mechanics' list with search, same mechanic card.","1. Only the mechanics assigned to that SE.
+2. Tapping a mechanic opens the mechanic page.
+3. Start visit works from here.","No mechanics match: 'Check the spelling, or search by owner.'",The CM does not reassign mechanics here (reassignment is on the dashboard).
+CM-07,4. Mechanic page,Mechanic page,New,"As a CM, I want a full view of a mechanic before I visit, so that I know what to talk about.","Same order as the SE app's Mechanic profile: header, quick actions Call / Navigate / Start visit, Why visit (AI), Orders (Yesterday, This week, This month), Customer stage, Visits (Last SE visit, Your last visit, Your visits, Your last note), What they buy (up to 4 products), Recent orders, Mechanic details (Owner, Mobile, Address). 'You visited today' tag when relevant.","1. No bottom button; Start visit is in quick actions.
+2. Why visit is written from the mechanic's own orders.
+3. Details rows: label and value both 12.
+4. No lifecycle tags (Active, Lapsing, Churned, Dormant).",No orders yet; Mechanic you visited today; Offline (saved data).,
+CM-08,5. Visit,Check in at the garage,New,"As a CM, I want to check in when I reach a garage, so that my visit is recorded at the right place and time.","Start visit → Location check 'Checking your location… Stay at the mechanic.' → 'You're at the garage', distance from mechanic, Check in and start.","1. Check-in only within the allowed distance of the saved location.
+2. A CM check-in never counts as the SE's visit.
+3. Joint visits are found by the system from both check-ins; the CM never picks 'with an SE'.
+4. Only one open visit at a time: 'Check out first. You are still checked in at …' + Open visit.","Check-in unsuccessful (too far, shows distance); Location is turned off + Turn on location; No internet: check-in saved on the phone.",
+CM-09,5. Visit,Visit in progress,New,"As a CM, I want a simple visit screen with talking points, so that I can run a useful conversation and note what happened.","Visit in progress: mechanic name in header, visit time, Talk about (AI), Your note (optional, 'What did you talk about?'), Sales, What they buy, Recent orders, Check out.","1. No orders, no recording, no photos, no rating.
+2. Note is optional.
+3. Talk about is written from the mechanic's orders.",Offline: 'This visit is saved on your phone. We'll send it when you're back online.',No beat plan for the CM.
+CM-10,5. Visit,Check out and Visit saved,New,"As a CM, I want to check out in one tap, so that the visit is saved without extra steps.","Check out → Visit saved: time spent, With [SE] or On your own, Back to Home, See visits.","1. Saves at once: no 'are you sure', no minimum time.
+2. 'With [SE]' shown when the SE was checked in at the same garage at the same time.",Offline: 'Visit saved on your phone. No internet. We'll send it with the right time when you're back online.',
+CM-11,6. Visits,My visits,New,"As a CM, I want a list of my own visits, so that I can see where I have been.","Tab Visits: list by day (Today, Yesterday, This week), each with mechanic, check-in and check-out time, With [SE] or On your own, 'Not sent yet' when offline.","1. No summary line at the top.
+2. Tapping a visit opens its details.",No visits yet: 'Pick a mechanic and check in. Your visits show here.' + See mechanics; Not sent yet; Back online: visit sent.,Open: should the CM's own visits also show on the dashboard?
+CM-12,7. Offline,Working with no internet,New,"As a CM, I want check-in and check-out to work without internet, so that a bad signal never loses a visit.",Offline bar: 'You're offline. Showing what was saved at 10:05 am. You can still start a visit.' Back online toast.,"1. Home, mechanic pages and SEs show saved data.
+2. Check-in and check-out save on the phone with the real time.
+3. Saved visits send automatically when back online and lose the 'Not sent yet' tag.",Manager offline: Home / check in / visit in progress / checked out / visit not sent yet / back online: visit sent.,"Different from the SE app, where check-in needs internet."
+CM-13,8. Notifications,Notifications,New,"As a CM, I want alerts about my cluster, so that I act on exceptions only.",Bell on Home → Notifications: All / Unread (count). Example: 'Top 50 mechanic may stop ordering' with a Check button.,"1. Only exceptions, not routine activity.
+2. Tapping opens the mechanic or SE.
+3. Unread count on the bell.",All caught up: 'New notifications show here.',List of alert types to confirm with client.
+CM-14,9. Profile,Profile and sign out,New,"As a CM, I want to see my details and sign out, so that I can hand over or switch phones safely.","Profile: photo, name, Cluster Manager, CM ID, Cluster, With Partnr since, Sign out.","1. Sign out asks to confirm: 'You will need your mobile number and a code to sign in again.'
+2. Sign out is blocked while a visit is running: 'Check out before you sign out.'",,"No start of day, beat plan, orders or recording in the manager app."
