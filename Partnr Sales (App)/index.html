@@ -12954,7 +12954,7 @@ html body #root .ndp .evp-b.se22-ndl{display:block;margin:6px 0 14px;white-space
     const back = () => { ok(); dispatch({ type: "CANCEL_VISIT" }); nav("/"); toast("Back to your plan"); };
     const ignore = () => { const n1 = n + 1; if (n1 >= OP_LIMIT22) set({ op22n: n1, op22esc: v.id }); else { set({ op22n: n1 }); ok(); } };
     const send = () => set({ op22sent: v.id, op22r: r });
-    const head = (tag, sev, title) => [h("span", { key: "a", className: "evp-art" }, h("span", { className: `evp-tag cancel evp-edge nd-tag ${sev}` }, tag)), h("h2", { key: "t", className: "evp-h nd-title" }, title)];
+    const head = (tag, sev, title) => [h("span", { key: "a", className: "evp-art" }, h("span", { className: `evp-tag cancel evp-edge nd-tag nd-offplan ${sev}` }, tag)), h("h2", { key: "t", className: "evp-h nd-title" }, title)];
     const el = h("div", { className: `evp-scrim nd-scrim ${esc ? "lock" : ""}`, role: esc ? "alertdialog" : "dialog", "aria-modal": "true" },
       h("div", { className: `evp cancel ndp ${sent && esc ? "p1-white" : "p1-pink"}`, onClick: (ev) => ev.stopPropagation() },
         esc ? (sent ? [h("h2", { key: "t", className: "evp-h nd-title" }, "Sent to your CM"), h("div", { key: "ok", className: "nd-card p1-sent" }, h("span", { className: "p1-tile green", "aria-hidden": true }, ckIc22(24)), h("span", null, h("small", null, "Your reason"), h("b", null, r || st.op22r))), h("button", { key: "b", className: "btn primary block nd-cta", onClick: ok }, "Continue visit")]
@@ -18027,6 +18027,8 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .nd-scrim .evp .p1-radio.on i{border:1.5px solid #163A7F!important;background:radial-gradient(circle,#163A7F 0 5px,#fff 5.5px)!important}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .nd-screen .nd-row.expired{background:#F6F7F9!important;border-color:#E1E3E8!important}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .nd-screen .nd-row.expired .nd-row-i{background:#F6F7F9!important;color:#9CA3AF!important}
+/* red tag in both off-plan nudges = Figma Nudge reason tag Type=Late (405:832) */
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .nd-scrim .evp .nd-tag.nd-offplan{background:#FDECEA!important;color:#D93025!important}
 </style>
 <style id="fix185">
 /* fix185 (21 Dec): Earnings review round */
