@@ -8817,11 +8817,8 @@ html body #root .se-fpop li:before{content:"";flex:none;width:6px;height:6px;mar
     y.useEffect(() => { if (show && ref.current) return peekFly(ref.current, () => setShow(false)); }, [show]);
     if (!key || !show) return null;
     const ended = key === "ended", done = ended ? 9 : FOC.done, p = done / FOC.goal;
-    return h(DevPortal, null, h("div", { className: "se-peek p1-peek fb87", ref, role: "status", "aria-live": "polite", onClick: () => { window.__sePeekHold = false; setShow(false); window.dispatchEvent(new Event("open-targets")); } },
-      h("div", { className: "se-peek-h" }, FIcon({ size: 15 }), h("b", null, ended ? "Focus day ended" : "Focus day"), h("span", { className: "se-peek-t" }, ended ? "Ended today" : "Today only")),
-      h("div", { className: `kxp-msg ${ended ? "done" : "near"}` }, ended ? svg(KXP_IC.done, 16) : FIcon({ size: 16 }), ended ? `You earned ₹${done * FOC.bonus} focus bonus` : `₹${FOC.bonus} extra for every unit you sell`),
-      h("div", { className: "kxp-grid n1" }, h("span", { className: `kxp-c ${ended ? "done" : "ok"}` },
-        kxRing(p, `${Math.round(p * 100)}%`, ended ? "done" : "ok", 42, 3), h("b", { className: "kxp-l" }, FOC.name), h("small", null, `${done} / ${FOC.goal} units`)))));
+    return h(DevPortal, null, h("div", { className: "se-peek p1-peek fb87 fb184", ref, role: "status", "aria-live": "polite", onClick: () => { window.__sePeekHold = false; setShow(false); window.dispatchEvent(new Event("open-targets")); } },
+      h(window.SEFocusCard)));
   }
   function FocusPop() {
     useDemo();
@@ -17996,7 +17993,7 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .se-fcard.se184 .se184-b{display:flex!important;flex-direction:column!important;gap:12px!important;padding:16px!important}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .se-fcard.se184 .se184-tag{align-self:flex-start!important;display:inline-flex!important;align-items:center!important;height:24px!important;padding:4px 8px!important;box-sizing:border-box!important;border-radius:8px!important;background:#FFF7E6!important;color:#7A5A00!important;font-size:12px!important;line-height:16px!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .se-fcard.se184.end .se184-tag{background:#E7F6EE!important;color:#17895C!important}
-html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .se-fcard.se184 .se184-top{display:flex!important;gap:12px!important;align-items:center!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .se-fcard.se184 .se184-top{display:flex!important;gap:12px!important;align-items:flex-start!important}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .se-fcard.se184 .se184-th{width:48px!important;height:48px!important;flex:none!important;border-radius:8px!important;background:#F6F7F9!important;display:flex!important;align-items:center!important;justify-content:center!important}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .se-fcard.se184 .se184-th img{width:40px!important;height:40px!important;object-fit:contain!important}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .se-fcard.se184 .se184-tx{display:flex!important;flex-direction:column!important;gap:4px!important;min-width:0!important}
@@ -18013,6 +18010,8 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .se-fcard.se184.end .se184-tot{background:linear-gradient(90deg,#E7F6EE 0%,#FFFFFF 100%)!important}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .se-fcard.se184 .se184-tot span{font-size:12px!important;line-height:16px!important;color:#111318!important}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .se-fcard.se184 .se184-tot b{font-size:16px!important;line-height:20px!important;font-weight:600!important;color:#111318!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .se-peek.fb184{padding:0!important;border:0!important;background:none!important;border-radius:12px!important;gap:0!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .se-peek.fb184>.se-fcard.se184{width:100%!important;margin:0!important;box-sizing:border-box!important;box-shadow:none!important}
 </style>
 <style id="fix90">
 /* fix90: visit card shadow as in Figma 246:695; leave cards and Log out corner 8 (386:87, 57:98) */
