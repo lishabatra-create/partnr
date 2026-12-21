@@ -526,7 +526,8 @@ body {
 
 /* ---- Scroll lock while a modal / drawer / mobile nav is open ---- */
 html.scroll-lock { overflow: hidden; overscroll-behavior: none; }
-html.scroll-lock body { overflow: hidden; padding-right: var(--sbw, 0px); }
+/* 22 Dec: no overflow on body · it is one screen tall, so clipping it threw the page behind a pop-up back to the top */
+html.scroll-lock body { padding-right: var(--sbw, 0px); }
 .db, .modal, .drawer, .side { overscroll-behavior: contain; }
 
 /* ---- Context strip (read-only info) separated from the filter row ---- */

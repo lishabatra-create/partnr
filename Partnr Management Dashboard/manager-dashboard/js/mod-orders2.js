@@ -875,5 +875,5 @@
       return `<div class="or3">${kpis(w, os, ords(w.pa, w.pb))}${attentionCard()}${P.tabs([{ id: 'log', l: 'Order Log' }, { id: 'analysis', l: 'Analysis' }], 'log', (id) => tabHref(id))}${orderLog({ q: {}, hash: R.hash })}</div>`;
     },
   });
-  P.A.or2EscO = (d) => { P.S.modal = null; logAct('Escalated ' + d.id + ' to Store Ops', 'Store Ops', 'Tomorrow'); P.toast(d.id + ' escalated to Store Ops · tracked under Your Actions'); };
+  P.A.or2EscO = (d) => { P.modalBack(); logAct('Escalated ' + d.id + ' to Store Ops', 'Store Ops', 'Tomorrow'); P.toast(d.id + ' escalated to Store Ops · tracked under Your Actions'); };
 })();

@@ -558,7 +558,11 @@
   // Hash routing on localhost (browser back works); in-memory routing elsewhere (e.g. inside the artifact viewer, which only carries plain #name hashes)
   P.useHash = (() => { try { return /^(localhost|127\.0\.0\.1)$/.test(location.hostname); } catch (e) { return false; } })();
   P.cur = null;
-  P.go = (h) => { if (P.useHash) { if (location.hash === h) P.render(); else location.hash = h; return; } P.cur = h; P.onRoute(); };
+  // 22 Dec user: an order opens in its pop-up on top of the current page, never by leaving it (VP keeps its own order page; an #/order/<id> address typed or shared still opens the Order log with the pop-up)
+  const ordHref = (h) => { const m = /^#\/order\/([^/?]+)$/.exec(h || ''); return m && P.R && !(P.role && P.role() === 'vp') && P.modals.or2Ord && D.orderById[m[1]] ? m[1] : null; };
+  P.openOrder = (id) => { P.A.modal({ n: 'or2Ord', id }); P.render(); };
+  try { document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[href^="#/order/"]'); if (!a || a.dataset.act || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; const id = ordHref(a.getAttribute('href')); if (!id) return; e.preventDefault(); e.stopPropagation(); P.openOrder(id); }, true); } catch (e) { /* no DOM */ }
+  P.go = (h) => { const oid = ordHref(h); if (oid) { P.openOrder(oid); return; } if (P.useHash) { if (location.hash === h) P.render(); else location.hash = h; return; } P.cur = h; P.onRoute(); };
   P.href = (patch) => { const R = P.R; const q = Object.assign({}, R.q, patch); return '#/' + R.name + (R.arg ? '/' + R.arg : '') + P.qs(q); };
 
   /* ================= Navigation ================= */
@@ -785,6 +789,8 @@
   /* ================= Render loop ================= */
   P.render = () => {
     const root = document.getElementById('app'); if (!root) return;
+    // 22 Dec: opening or closing a pop-up or side panel leaves the page behind it exactly where it was
+    const ov = [P.R && P.R.hash, (P.S.modal || {}).n, (P.S.drawer || {}).n]; const was = P._ov; P._ov = ov; const keepY = was && was[0] === ov[0] && (was[1] !== ov[1] || was[2] !== ov[2]) ? window.scrollY : null;
     const ae = document.activeElement; const fid = ae && ae.id; let ss = null, se = null;
     try { if (fid && ae.selectionStart != null) { ss = ae.selectionStart; se = ae.selectionEnd; } } catch (e) { /* not text */ }
     const scrollers = {}; root.querySelectorAll && root.querySelectorAll('.side,.db,.tscroll,.pop .opts,.transcript').forEach((el, i) => { scrollers[i] = el.scrollTop; }); const fsl = root.querySelector && root.querySelector('.fbar-f'); const fsx = fsl ? fsl.scrollLeft : 0;
@@ -795,6 +801,7 @@
     P.stickCheck();
     P.fstrip(fsx);
     P.scrollLock(!!(P.S.modal || P.S.drawer || (P.S.ui && P.S.ui.mnav)));
+    if (keepY != null && Math.abs(window.scrollY - keepY) > 1) window.scrollTo(0, keepY);
     P.persist();
   };
   /* Lock page scroll behind modals, drawers and the mobile nav sheet */
@@ -874,8 +881,11 @@
   P.A.view = (d) => { const v = P.S.views.find((x) => x.id === d.id); if (!v) return; if (v.f) { P.savePageF(); P.S.f = Object.assign(DEF_F(), JSON.parse(JSON.stringify(v.f))); const vn = P.parse(v.href).name; const o = {}; P.PAGE_F_ALL.forEach((k) => { if ((v.f[k] || []).length) o[k] = v.f[k].slice(); }); P.S.pf[vn] = o; P.S.fPage = null; } P.S.pop = null; P.go(v.href); return false; };
   P.A.viewdel = (d) => { P.S.views = P.S.views.filter((v) => v.id !== d.id); P.keepPop = true; P.toast('View deleted'); };
   P.A.drawer = (d) => { P.S.drawer = Object.assign({}, d); P.S.pop = null; };
-  P.A.modal = (d) => { P.S.modal = Object.assign({}, d); P.S.pop = null; };
-  P.A.close = (d) => { if (d.w === 'modal') P.S.modal = null; else P.S.drawer = null; };
+  // an order opened from another pop-up remembers it (back), so closing the order returns there
+  const isOrd = (m) => !!m && (m.n === 'or2Ord' || m.n === 't3ord');
+  P.A.modal = (d) => { const was = P.S.modal; P.S.modal = Object.assign({}, d); P.S.pop = null; if (isOrd(d) && was) { const b = isOrd(was) ? was.back : was; if (b) P.S.modal.back = b; } };
+  P.modalBack = () => { P.S.modal = (P.S.modal && P.S.modal.back) || null; };
+  P.A.close = (d) => { if (d.w === 'modal') P.modalBack(); else P.S.drawer = null; };
   P.A.toast = (d) => P.toast(d.msg);
   P.openDrawer = (n, args) => { P.S.drawer = Object.assign({ n }, args || {}); P.render(); };
   P.openModal = (n, args) => { P.S.modal = Object.assign({ n }, args || {}); P.render(); };
@@ -1388,7 +1398,7 @@
     document.addEventListener('input', (ev) => { const el = ev.target; const n = el.dataset && el.dataset.in; if (n && P.I[n]) { const r = P.I[n](el.value, el); if (r !== false) P.render(); } });
     document.addEventListener('change', (ev) => { const el = ev.target; const n = el.dataset && el.dataset.ch; if (n && P.C[n]) { const r = P.C[n](el.type === 'checkbox' ? el.checked : el.value, el); if (r !== false) P.render(); } });
     document.addEventListener('keydown', (ev) => {
-      if (ev.key === 'Escape') { if (P.S.modal) P.S.modal = null; else if (P.S.pop) P.S.pop = null; else if (P.S.search.open) P.S.search.open = false; else if (P.S.drawer) P.S.drawer = null; P.render(); }
+      if (ev.key === 'Escape') { if (P.S.modal) P.modalBack(); else if (P.S.pop) P.S.pop = null; else if (P.S.search.open) P.S.search.open = false; else if (P.S.drawer) P.S.drawer = null; P.render(); }
       if (ev.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { ev.preventDefault(); const s = document.getElementById('gsearch'); if (s) s.focus(); }
       if (document.activeElement && document.activeElement.id === 'gsearch' && P.S.search.open) {
         const links = [...document.querySelectorAll('.search-pop a')];
