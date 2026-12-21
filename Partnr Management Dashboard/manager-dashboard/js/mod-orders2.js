@@ -250,11 +250,11 @@
       else { head = ['SE', 'Customer and order', 'Dark store', 'Reason', 'Cancelled', '']; rows = os.map((o) => [who(S0(o.se), ''), ...cells(o), cn(o.se, '')]); } }
     else { head = ['SE', 'Customer and order', 'Dark store', x.k === 'stock' ? 'Value' : 'Waiting', '']; rows = x.items.map((o) => [who(S0(o.se), ''), `<b>${mn(o.mech)}</b><small class="or3-sub">${ordBtn(o.id)} · ${K(o.amount)}</small>`, esc(stName(o.store)), x.k === 'stock' ? `<b class="num">${K(o.amount)}</b>` : `<span class="neg">${esc(P.age(X.placedAgoMin(o)))}</span>`, cn(o.se, '')]); }
     const [a, an, args] = x.act;
-    void a; void args; const pid = 'or2mm-' + x.k; const opts = [x.owner !== 'You' || x.k === 'stuck' ? ['Escalate to Store Ops', 'or2Esc'] : null, ['Escalate to VP with a note', 'or2EscVp']].filter(Boolean);
+    void a; void args; const opts = [x.owner !== 'You' || x.k === 'stuck' ? ['Escalate to Store Ops', 'or2Esc'] : null, ['Escalate to VP with a note', 'or2EscVp']].filter(Boolean);
     const nud = an === 'nudge' ? `<button type="button" class="btn" data-act="nudge" data-ses="${esc(args.ses)}" data-text="${esc('Your returns are higher than the team. Check the part number with the mechanic before you place the order.')}">Nudge SEs</button>` : '';
-    // 22 Dec user: with only one way to escalate, the button does it directly (no menu); the menu stays when Store Ops is also an option
-    const one = opts.length === 1 ? `<button type="button" class="btn primary" data-act="${opts[0][1]}" data-key="${x.k}">${opts[0][1] === 'or2EscVp' ? 'Escalate to VP' : esc(opts[0][0])}</button>` : '';
-    const foot = one ? `<div class="t2-mf">${nud}${one}</div>` : `<div class="t2-mf">${nud}<span class="or3-mm" data-stop="1"><button type="button" class="btn primary" data-act="pop" data-id="${P.S.pop === pid ? '' : pid}" aria-haspopup="true">Escalate${ic('down', 14)}</button>${P.S.pop === pid ? `<div class="pop r or3-mmp up" data-stop="1">${opts.map(([l, f]) => `<div class="opt" data-act="${f}" data-key="${x.k}">${esc(l)}</div>`).join('')}</div>` : ''}</span></div>`;
+    // 22 Dec user: escalation is the fallback, so its buttons are secondary; each way to escalate is its own button (no menu)
+    const escB = opts.map(([l, f]) => `<button type="button" class="btn" data-act="${f}" data-key="${x.k}">${f === 'or2EscVp' ? 'Escalate to VP' : esc(l)}</button>`).join('');
+    const foot = `<div class="t2-mf">${nud}${escB}</div>`;
     return { title: esc(x.t), sub: esc(x.why), wide: true,
       body: `${top}<div class="t2-mt"><table class="t2-tbl or3-mtb"><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => { if (r.grp) { shut = !!(S.gShut || {})[r.id]; return grpRow(r, head.length); } return shut ? '' : `<tr>${r.map((c, i) => `<td class="${i === r.length - 1 && head[i] === '' ? 'act' : ''}">${c}</td>`).join('')}</tr>`; }).join('')}</tbody></table></div>`, foot };
   };

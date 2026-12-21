@@ -561,9 +561,6 @@ body .app .main .or3 .or3-na3.or3-attn .or3-g:not(#ds) { background: #fff !impor
 .or3 .or3-gw { flex: 1 1 auto; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .or3 .or3-gf { margin-top: auto; }
 /* Escalate menu inside the case pop-up */
-.t2-mf .or3-mm { position: relative; display: inline-flex; }
-.t2-mf .or3-mmp.up { top: auto; bottom: calc(100% + 6px); right: 0; min-width: 220px; }
-.t2-mf .btn.primary svg { margin-left: 4px; }
 .or3-mtb tr.or7-grp td { background: #f5f7fb; font-size: 12px; font-weight: 600; color: #5b6478; padding-top: 8px; padding-bottom: 8px; }
 .or3-ra .t2-ib + .t2-ib { margin-left: 4px; }
 /* order value: hover tooltip above the thin bar */
