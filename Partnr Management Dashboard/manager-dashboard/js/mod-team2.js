@@ -882,7 +882,7 @@
       orders: [oT ? sc(m('orders') / oT, 0.5, 1) : 1, `${P.num(m('orders'))} orders · ${P.num(Math.round(oT))} expected by now`],
       calls: [sc(m('calls') / cT, 0.3, 0.9), `${P.num(m('calls'))} calls · ${P.num(Math.round(cT))} expected by now`],
       beat: [m('visitsP') ? sc(m('visitsC') / m('visitsP') * 0.97, 0.3, 0.78) : 1, `${P.pct(m('visitsP') ? Math.min(1, m('visitsC') / m('visitsP') * 0.97) : 1)} of planned visits done in plan order`],
-      pay: [sc(pay, 0.7, 0.98), `${P.pct(pay)} of orders within credit and pay rules`],
+      pay: [sc(pay, 0.7, 0.98), `${P.pct(pay)} of orders within pay rules`],
       ai: [sc(ai, 0.3, 0.8), `${P.pct(ai)} of AI suggestions acted on`],
       coach: [fu.length ? sc(kept / fu.length, 0.5, 1) : 1, fu.length ? `${kept} of ${fu.length} promises kept` : 'No promises due yet'],
       att: [work ? sc((onT + late * 0.5) / work, 0.7, 1) : 1, `${onT} on time · ${late} late of ${work} working days (last 4 weeks)`],

@@ -87,8 +87,8 @@
 
   /* ---------- what the mechanic said (illustrative transcript lines, Hinglish as recorded) ---------- */
   const INTENT = ['Price list WhatsApp kar do, kal order kar dunga.', 'Theek hai, agle hafte do pack rakh lena.', 'Offer achha hai, owner se baat karke batata hoon.', 'Stock khatam hone wala hai, shaam tak confirm karta hoon.', 'Sample chhod do, try karke order denge.'];
-  const COMPL = { delivery: 'Pichli baar delivery teen din late aayi, customer wapas chala gaya.', price: 'Market mein yahi cheez 20 rupaye sasti mil rahi hai.', credit: 'Credit limit badhao tabhi bada order dunga.', inventory: 'Brake shoe out of stock tha, do baar order cancel hua.', other: 'App mein order cancel ho gaya, kisi ne bataya bhi nahi.' };
-  const CMPL_L = { delivery: 'Late delivery', price: 'Price', credit: 'Credit', inventory: 'Out of stock', other: 'Order problem' };
+  const COMPL = { delivery: 'Pichli baar delivery teen din late aayi, customer wapas chala gaya.', price: 'Market mein yahi cheez 20 rupaye sasti mil rahi hai.', inventory: 'Brake shoe out of stock tha, do baar order cancel hua.', other: 'App mein order cancel ho gaya, kisi ne bataya bhi nahi.' };
+  const CMPL_L = { delivery: 'Late delivery', price: 'Price', inventory: 'Out of stock', other: 'Order problem' };
   const pickQ = (arr, i, k) => arr[Math.floor(rnd(i, k) * arr.length)];
 
   /* ---------- the flag engine: every interaction reviewed, only exceptions surfaced ---------- */

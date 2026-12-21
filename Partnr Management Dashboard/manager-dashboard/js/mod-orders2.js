@@ -543,7 +543,7 @@
   }
 
   /* 3.6 Service Health: issue trend, cancellation reasons by who fixes them, service problems by dark store */
-  const CAUSE = { 'Delivery delay': 'Fulfilment', 'Credit not approved': 'Fulfilment', 'Price changed': 'Pricing', 'Wrong item added': 'SE', 'Duplicate order': 'Not a loss', 'Ordered elsewhere': 'SE' };
+  const CAUSE = { 'Delivery delay': 'Fulfilment', 'Out of stock': 'Fulfilment', 'Price changed': 'Pricing', 'Wrong item added': 'SE', 'Duplicate order': 'Not a loss', 'Ordered elsewhere': 'SE' };
   function anHealth(w, os) {
     const trend = cols14([{ l: 'Cancelled', c: ST.bad, f: isCan }, { l: 'Not delivered', c: ST.warn, f: (o) => o.status === 'Not delivered' }, { l: 'Returned', c: '#c4ccd9', f: isRet }], 'Problem orders per day');
     const rows = X.cancelRows().filter((o) => !seF() || o.se === seF()); const OWNL = { SE: 'SE', Fulfilment: 'Store Ops', Pricing: 'Pricing', 'Not a loss': 'Not a loss' };
@@ -733,7 +733,7 @@
     // a cancellation reason rising week on week
     const c7 = D.orders.filter((o) => o.daysAgo <= 6 && inScope(o) && !o.kam && isCan(o)), cp = D.orders.filter((o) => o.daysAgo >= 7 && o.daysAgo <= 13 && inScope(o) && !o.kam && isCan(o));
     const rs = P.uniq(c7.map((o) => o.cancelReason).filter(Boolean)).map((r) => ({ r, a: c7.filter((o) => o.cancelReason === r).length, b: cp.filter((o) => o.cancelReason === r).length })).filter((x) => x.a >= 4 && x.a > x.b * 1.3).sort((x, y) => (y.a - y.b) - (x.a - x.b));
-    const RL = { 'Price changed': 'Pricing-related', 'Delivery delay': 'Delivery-delay', 'Credit not approved': 'Credit-related', 'Wrong item added': 'Wrong-item', 'Ordered elsewhere': '“Ordered elsewhere”', 'Duplicate order': 'Duplicate-order' };
+    const RL = { 'Price changed': 'Pricing-related', 'Delivery delay': 'Delivery-delay', 'Out of stock': 'Out-of-stock', 'Wrong item added': 'Wrong-item', 'Ordered elsewhere': '“Ordered elsewhere”', 'Duplicate order': 'Duplicate-order' };
     if (rs[0]) F.push({ t: `${RL[rs[0].r] || rs[0].r} cancellations are rising`, d: `${N(rs[0].a)} this week, ${N(rs[0].b)} last week.`, l: 'View cancellation details', h: tabHref('log', { view: 'can' }) });
     // orders with no SE contact growing
     const nc = (a, b) => { const x = ords(a, b); return x.length ? x.filter((o) => how(o) === 'none').length / x.length : 0; }; const n1 = nc(0, 6), n0 = nc(7, 13);

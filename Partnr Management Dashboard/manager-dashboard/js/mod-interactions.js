@@ -11,7 +11,7 @@
   const outTone = (o) => (o === 'Order placed' ? 'pos' : o === 'Interested' || o === 'Follow-up' ? 'info' : o === 'In progress' ? 'info' : o === 'Not interested' ? 'crit' : '');
 
   /* ---------- Phase 4 · calls: issue tags, consent, next steps (deterministic) ---------- */
-  const ISSUE = { price: ['Price', 'warn'], inventory: ['Inventory', 'info'], delivery: ['Delivery', 'info'], credit: ['Credit', 'gold'], other: ['Other', ''] };
+  const ISSUE = { price: ['Price', 'warn'], inventory: ['Inventory', 'info'], delivery: ['Delivery', 'info'], other: ['Other', ''] };
   const CONSENT = { consented: ['Consent given', 'pos'], declined: ['Recording declined', 'crit'], not_asked: ['Consent not asked', 'warn'] };
   const ISS_ST = { Open: 'warn', 'In progress': 'info', Resolved: 'pos' };
   if (!P.isShortVisit) { P.ixDurSec = (i) => i.dur * 60; P.isShortVisit = (i) => i.type === 'visit' && i.dur * 60 < (P.cfg('short_visit') === 'lt60s' ? 60 : 300); P.shortVisitLabel = () => (P.cfg('short_visit') === 'lt60s' ? 'Short visit (< 60 s)' : 'Short visit (< 5 min)'); P.fmtDur = (s) => Math.round(s / 60) + ' min'; }
@@ -26,13 +26,13 @@
   const mask = (ph) => String(ph).replace(/\s/g, '').replace(/^(\d{2})\d{5}(\d{3})$/, '$1••• ••$2');
   function seedIx() {
     if (D.nextSteps) return; D.nextSteps = []; let n = 1;
-    const NS = { 'Follow-up': ['Call back after stock check', 'Share Partnr 20W40 sample', 'Confirm credit terms with CM'], Interested: ['Send price list on WhatsApp', 'Revisit with win-back offer', 'Bring brake-parts catalogue'], 'Not interested': ['Retry in 2 weeks with offer', 'Ask what would make him switch'], 'Order placed': ['Confirm delivery today', 'Check delivery and ask for repeat order'] };
+    const NS = { 'Follow-up': ['Call back after stock check', 'Share Partnr 20W40 sample', 'Confirm the offer with CM'], Interested: ['Send price list on WhatsApp', 'Revisit with win-back offer', 'Bring brake-parts catalogue'], 'Not interested': ['Retry in 2 weeks with offer', 'Ask what would make him switch'], 'Order placed': ['Confirm delivery today', 'Check delivery and ask for repeat order'] };
     D.interactions.forEach((i) => {
       if (i.issues) return;
       const r = D.seeded('iss' + i.id); const x = r();
-      i.issues = ['No answer', 'Shop closed', 'In progress'].includes(i.outcome) ? [] : x < 0.18 ? ['price'] : x < 0.27 ? ['credit'] : x < 0.35 ? ['delivery'] : x < 0.42 ? ['inventory'] : x < 0.47 ? ['price', 'credit'] : x < 0.5 ? ['inventory', 'delivery'] : x < 0.53 ? ['other'] : [];
+      i.issues = ['No answer', 'Shop closed', 'In progress'].includes(i.outcome) ? [] : x < 0.18 ? ['price'] : x < 0.27 ? ['price'] : x < 0.35 ? ['delivery'] : x < 0.42 ? ['inventory'] : x < 0.47 ? ['price'] : x < 0.5 ? ['inventory', 'delivery'] : x < 0.53 ? ['other'] : [];
       i.consent = i.rec ? (r() < 0.09 ? 'declined' : r() < 0.13 ? 'not_asked' : 'consented') : null;
-      if (i.issues.length) { const owner = i.issues.includes('delivery') || i.issues.includes('inventory') ? 'Support' : i.issues.includes('credit') ? 'CM' : 'SE'; i.iss = { status: i.day >= 2 && r() < 0.6 ? 'Resolved' : r() < 0.3 ? 'In progress' : 'Open', owner, note: '', history: [{ at: dayL(i.day) + ' ' + i.time, by: D.seById[i.se] ? D.seById[i.se].name : 'SE', note: 'Logged by the SE · ' + i.issues.map((t) => ISSUE[t][0]).join(', ') }] }; if (i.iss.status === 'Resolved') i.iss.history.push({ at: dayL(Math.max(0, i.day - 1)), by: owner === 'SE' ? D.seById[i.se].name : owner, note: 'Resolved' }); }
+      if (i.issues.length) { const owner = i.issues.includes('delivery') || i.issues.includes('inventory') ? 'Support' : 'SE'; i.iss = { status: i.day >= 2 && r() < 0.6 ? 'Resolved' : r() < 0.3 ? 'In progress' : 'Open', owner, note: '', history: [{ at: dayL(i.day) + ' ' + i.time, by: D.seById[i.se] ? D.seById[i.se].name : 'SE', note: 'Logged by the SE · ' + i.issues.map((t) => ISSUE[t][0]).join(', ') }] }; if (i.iss.status === 'Resolved') i.iss.history.push({ at: dayL(Math.max(0, i.day - 1)), by: owner === 'SE' ? D.seById[i.se].name : owner, note: 'Resolved' }); }
       const pool = NS[i.outcome];
       if (pool && r() < (i.outcome === 'Follow-up' ? 0.55 : 0.22)) {
         const dueIn = i.day === 0 ? Math.floor(r() * 3) : i.day === 1 ? Math.floor(r() * 3) - 1 : Math.floor(r() * 3) - 2;
@@ -266,7 +266,7 @@
     const xs = xs0.filter((i) => (!tag || i.issues.includes(tag)) && (stf === 'all' ? true : stf === 'unresolved' ? i.iss.status !== 'Resolved' : i.iss.status === stf));
     const open = xs0.filter((i) => i.iss.status !== 'Resolved');
     const stats = `<div class="card tight"><div class="stats">${Object.entries(ISSUE).map(([k, v]) => P.stat({ l: v[0] + ' · open', v: open.filter((i) => i.issues.includes(k)).length, act: 'ixItag', args: { v: k }, tone: tag === k ? 'info' : '' })).join('')}
-      ${P.stat({ l: 'Resolved', v: xs0.length - open.length, act: 'ixIst', args: { v: 'Resolved' }, tone: 'pos' })}</div><div class="note mt8">Tags come only from what the SE logged on the visit or call (call-centre complaints aren’t logged in v1); several can apply to one interaction. Owners: Support for delivery and inventory, CM for credit, SE otherwise ${P.illus()}</div></div>`;
+      ${P.stat({ l: 'Resolved', v: xs0.length - open.length, act: 'ixIst', args: { v: 'Resolved' }, tone: 'pos' })}</div><div class="note mt8">Tags come only from what the SE logged on the visit or call (call-centre complaints aren’t logged in v1); several can apply to one interaction. Owners: Support for delivery and inventory, SE otherwise ${P.illus()}</div></div>`;
     const tools = P.pills([['unresolved', 'Unresolved'], ['Open', 'Open'], ['In progress', 'In progress'], ['Resolved', 'Resolved'], ['all', 'All']], stf, (id) => `data-act="ixIst" data-v="${id}"`) + (tag ? `<span class="chip">${esc(ISSUE[tag][0])}<button data-act="ixItag" data-v="${tag}" aria-label="Clear">${sm('x')}</button></span>` : '');
     return stats + P.table({ id: 'ix-issues', title: 'Issues from calls & visits', rows: xs, noun: 'issues', search: (i) => i.id + ' ' + D.seById[i.se].name + ' ' + D.mechById[i.mech].name, ph: 'Search', tools, rowGo: (i) => P.L.int(i.id), sort: { k: 'age', d: -1 },
       cols: [{ k: 'id', l: 'From', r: (i) => `<b>${i.id}</b><div class="muted xs">${dayL(i.day)} ${i.time}</div>` }, { k: 'tags', l: 'Issue tags', nosort: 1, r: (i) => i.issues.map((t) => P.badge(ISSUE[t][0], ISSUE[t][1])).join(' ') },
@@ -281,7 +281,7 @@
   P.modals.ixTags = (m) => { const i = D.intById[m.id]; return { title: 'Issue tags', sub: i.id + ' · several can apply', body: `<div class="radio-cards">${Object.entries(ISSUE).map(([k, v]) => `<label><input type="checkbox" name="tags" value="${k}" data-multi="1" ${i.issues.includes(k) ? 'checked' : ''}><span><b>${v[0]}</b></span></label>`).join('')}</div>`, foot: `<span class="sp"></span><button class="btn" data-act="close" data-w="modal">Cancel</button><button class="btn primary" data-act="ixTagsSave" data-id="${i.id}">Save tags</button>` }; };
   P.A.ixTagsSave = (d) => {
     const i = D.intById[d.id]; const v = P.vals('.modal'); const tags = Array.isArray(v.tags) ? v.tags : i.issues;
-    i.issues = tags; if (tags.length && !i.iss) i.iss = { status: 'Open', owner: tags.includes('delivery') || tags.includes('inventory') ? 'Support' : tags.includes('credit') ? 'CM' : 'SE', note: '', history: [] };
+    i.issues = tags; if (tags.length && !i.iss) i.iss = { status: 'Open', owner: tags.includes('delivery') || tags.includes('inventory') ? 'Support' : 'SE', note: '', history: [] };
     if (i.iss) i.iss.history.push({ at: 'Today ' + P.clock(), by: D.manager.name, note: tags.length ? 'Tags: ' + tags.map((t) => ISSUE[t][0]).join(', ') : 'Tags cleared' });
     if (!tags.length && i.iss) i.iss.status = 'Resolved';
     P.S.modal = null; P.toast('Issue tags updated');
@@ -361,7 +361,6 @@
 
   const OBJ = [
     ['Price', 'Castrol wala ₹40 sasta milta hai mujhe.', 'Bhai, 2 pack pe 5% off hai — net price same aa jayega, aur margin zyada.'],
-    ['Credit', 'Udhaar 7 din ka chahiye, abhi cash tight hai.', 'Credit terms main Manager se confirm karke bataunga, aaj chhota order le lo.'],
     ['Trust', 'Partnr oil pehle use nahi kiya, customer complain karega toh?', 'Same warranty as OEM. Customer wapas aaye toh hum replace karenge.'],
     ['Stock', 'Pichli baar delivery late thi.', 'Ab same-day delivery hai Sector 14 store se. Main track karke dunga.'],
   ];
@@ -370,7 +369,7 @@
     const r = D.seeded(i.id); const pick = (a) => a[Math.floor(r() * a.length)];
     const m = D.mechById[i.mech]; const s = D.seById[i.se];
     const len = Math.max(60, i.dur * 60);
-    const tagObj = { price: OBJ[0], credit: OBJ[1], other: OBJ[2], delivery: OBJ[3], inventory: OBJ[3] };
+    const tagObj = { price: OBJ[0], other: OBJ[1], delivery: OBJ[2], inventory: OBJ[2] };
     const obj = i.issues && i.issues.length ? tagObj[i.issues[0]] : null; const hasPitch = !i.flags.includes(FLAGS[0]); const hasOffer = !i.flags.includes(FLAGS[1]); const asked = !i.flags.includes(FLAGS[2]);
     const owner = m.owner.split(' ')[0];
     const lines = [
@@ -395,7 +394,7 @@
     const d = {
       len, tr, products, objection: obj ? obj[0] : 'None raised',
       summary: `${owner} ${i.outcome === 'Order placed' ? 'placed an order' : i.outcome === 'Not interested' ? 'declined for now' : 'showed interest'}. ${hasPitch ? 'Partnr 20W40 was pitched.' : 'No Partnr product was pitched.'} ${obj ? 'Main objection: ' + obj[0].toLowerCase() + '.' : 'No objection raised.'} ${hasOffer ? 'Offer explained.' : 'Current offer not mentioned.'}`,
-      spoc: `${i.type === 'visit' ? 'Met' : 'Spoke to'} ${owner}. ${i.outcome === 'Order placed' ? 'Order taken' : i.outcome === 'Not interested' ? 'Not ordering this week' : i.outcome === 'No answer' ? 'No answer, will retry' : 'Interested, will confirm'}.${obj ? ' Said ' + { Price: 'price is higher than Castrol', Credit: 'he needs 7-day credit', Trust: 'he is unsure about Partnr quality', Stock: 'last delivery was late' }[obj[0]] + '.' : ''}${hasOffer ? ' Told him about the offer.' : ''}`,
+      spoc: `${i.type === 'visit' ? 'Met' : 'Spoke to'} ${owner}. ${i.outcome === 'Order placed' ? 'Order taken' : i.outcome === 'Not interested' ? 'Not ordering this week' : i.outcome === 'No answer' ? 'No answer, will retry' : 'Interested, will confirm'}.${obj ? ' Said ' + { Price: 'price is higher than Castrol', Trust: 'he is unsure about Partnr quality', Stock: 'last delivery was late' }[obj[0]] + '.' : ''}${hasOffer ? ' Told him about the offer.' : ''}`,
       reqs: tr.filter((x) => x.tag === 'req').map((x) => x.tx),
       offers: tr.filter((x) => x.tag === 'offer').map((x) => x.tx),
       commits: tr.filter((x) => x.tag === 'commit').map((x) => x.tx),
@@ -424,7 +423,7 @@
     const player = declined ? P.err('The customer declined recording. Audio and transcript are hidden — use the SE’s logged summary.', 'crit') : i.rec ? (i.consent === 'not_asked' ? P.err('Recording consent was not asked on this ' + i.type + '. Check the SE follows the consent script.', '') : '') + `<div class="player"><button class="play" data-act="ixPlay" data-id="${i.id}" aria-label="${st.play === i.id ? 'Pause' : 'Play'}">${P.ic(st.play === i.id ? 'pause' : 'play').replace('<svg ', '<svg style="width:16px;height:16px" ')}</button><div class="wave" title="Click to seek · yellow = highlight">${wave}</div><span class="num small b">${mmss(pos)} / ${mmss(d.len)}</span></div>` : P.err('No recording for this ' + i.type + (i.type === 'call' && i.outcome === 'No answer' ? ' (not answered).' : '. Summary is from SE notes.'), 'info');
     const steps = stepsOf(i.id);
     const stepsCard = P.card({ t: 'Next steps', sub: steps.filter((x) => x.status === 'Open').length + ' open · owner and due date', acts: P.btn('Add', { act: 'modal', args: { n: 'ixStep', id: i.id }, icon: 'plus', cls: 'sm' }), body: steps.length ? `<div class="list">${steps.map((x) => `<div class="li"><span class="sev ${x.status === 'Done' ? 'positive' : isOverdue(x) ? 'critical' : 'warning'}"></span><div class="lm"><div class="lt"><span class="ell">${esc(x.text)}</span></div><div class="ls">${esc(ownerName(x))} · ${x.status === 'Done' ? 'Done' : isOverdue(x) ? '<b class="neg">' + dueL(x.dueIn) + '</b>' : 'due ' + dueL(x.dueIn).toLowerCase()} · ${x.source === 'AI' ? 'from AI' : x.source === 'CM' ? 'added by CM' : 'logged by SE'}</div></div>${x.status === 'Open' ? `<button class="btn xs" data-act="ixStepDone" data-id="${x.id}">${sm('check')}Done</button>` : ''}</div>`).join('')}</div>` : P.empty('No next steps', 'Add one so it doesn’t get lost.', 'check') });
-    const issueCard = P.card({ t: 'Issues raised', sub: i.iss ? 'Owner ' + i.iss.owner + ' · ' + i.iss.status : 'Tag price, inventory, delivery, credit or other', acts: `${P.btn('Tags', { act: 'modal', args: { n: 'ixTags', id: i.id }, icon: 'edit', cls: 'sm' })}${i.iss && i.iss.status !== 'Resolved' ? P.btn('Update', { act: 'modal', args: { n: 'ixResolve', id: i.id }, cls: 'sm primary' }) : ''}`, body: i.issues.length ? `<div class="tag-list">${i.issues.map((t) => P.badge(ISSUE[t][0], ISSUE[t][1])).join('')}${P.badge(i.iss.status, ISS_ST[i.iss.status])}</div>${i.iss.note ? `<div class="note mt8">${esc(i.iss.note)}</div>` : ''}<div class="mt8">${P.timeline(i.iss.history.map((h) => ({ t: h.at.replace('Today ', ''), h: `<b>${esc(h.by)}</b> · ${esc(h.note)}`, c: /Resolved/.test(h.note) ? 'g' : '' })))}</div>` : P.empty('No issues', 'Nothing flagged on this ' + i.type + '.', 'check') });
+    const issueCard = P.card({ t: 'Issues raised', sub: i.iss ? 'Owner ' + i.iss.owner + ' · ' + i.iss.status : 'Tag price, inventory, delivery or other', acts: `${P.btn('Tags', { act: 'modal', args: { n: 'ixTags', id: i.id }, icon: 'edit', cls: 'sm' })}${i.iss && i.iss.status !== 'Resolved' ? P.btn('Update', { act: 'modal', args: { n: 'ixResolve', id: i.id }, cls: 'sm primary' }) : ''}`, body: i.issues.length ? `<div class="tag-list">${i.issues.map((t) => P.badge(ISSUE[t][0], ISSUE[t][1])).join('')}${P.badge(i.iss.status, ISS_ST[i.iss.status])}</div>${i.iss.note ? `<div class="note mt8">${esc(i.iss.note)}</div>` : ''}<div class="mt8">${P.timeline(i.iss.history.map((h) => ({ t: h.at.replace('Today ', ''), h: `<b>${esc(h.by)}</b> · ${esc(h.note)}`, c: /Resolved/.test(h.note) ? 'g' : '' })))}</div>` : P.empty('No issues', 'Nothing flagged on this ' + i.type + '.', 'check') });
     // ---- header: shop name with date · time · duration on the right; status chips on one line; the SE responsible; three actions ----
     const V = i.type === 'visit'; const dir = !V && P.ixDir ? P.ixDir(i) : ''; const na = !V && i.outcome === 'No answer';
     const endT = (() => { const [h, mi] = i.time.split(':').map(Number); const t = h * 60 + mi + (i.dur || 0); return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); })();

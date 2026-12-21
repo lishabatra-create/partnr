@@ -55,11 +55,11 @@
       if (tpl === 0) {
         const call = M({ from: 'm', k: 'call', day: 3, min: toMin('17:40'), call: { dir: 'out', dur: 370 + J * 7, rec: true, sumSt: 'ready', sum: {
           disc: `Discussed ${NW} overdue repeat-order customers in ${area} and how to recover their orders this week.`,
-          take: [`${NW[0].toUpperCase() + NW.slice(1)} regular customers are past their usual reorder date, including ${c[0]} and ${c[1]}.`, `${c[2]} is holding back until a pending credit note is cleared.`, `${f} agreed to visit or call all ${NW} by Friday.`],
-          next: [{ t: `Contact the ${NW} overdue repeat-order customers`, who: 's', due: 'Fri 13 Nov', on: true }, { t: `Check the credit note for ${c[2]} with accounts`, who: 'm', due: 'Wed 11 Nov', on: true }], conf: true,
-          tr: [['Manager', `${f}, ${NW} of your regulars haven’t reordered — ${c[0]}, ${c[1]} and ${NN - 2} more.`], [f, `Haan sir, ${c[2]} ka credit note pending hai, isliye ruke hain.`], ['Manager', `I’ll check the credit note with accounts. Can you cover all ${NW} by Friday?`], [f, 'Yes sir, Friday tak sab cover kar dunga.']] } } });
+          take: [`${NW[0].toUpperCase() + NW.slice(1)} regular customers are past their usual reorder date, including ${c[0]} and ${c[1]}.`, `${c[2]} is holding back until a wrong item is picked up.`, `${f} agreed to visit or call all ${NW} by Friday.`],
+          next: [{ t: `Contact the ${NW} overdue repeat-order customers`, who: 's', due: 'Fri 13 Nov', on: true }, { t: `Get the wrong item picked up from ${c[2]}`, who: 'm', due: 'Wed 11 Nov', on: true }], conf: true,
+          tr: [['Manager', `${f}, ${NW} of your regulars haven’t reordered — ${c[0]}, ${c[1]} and ${NN - 2} more.`], [f, `Haan sir, ${c[2]} ka wrong item abhi pickup nahi hua, isliye ruke hain.`], ['Manager', `I’ll get the pickup done with the store. Can you cover all ${NW} by Friday?`], [f, 'Yes sir, Friday tak sab cover kar dunga.']] } } });
         T({ t: `Contact the ${NW} overdue repeat-order customers`, who: 's', due: 'Fri 13 Nov', prog: [NN - 2, NN], rem: [c[4], c[5]], src: call.id });
-        T({ t: `Check the credit note for ${c[2]} with accounts`, who: 'm', due: 'Wed 11 Nov', st: 'Done', src: call.id });
+        T({ t: `Get the wrong item picked up from ${c[2]}`, who: 'm', due: 'Wed 11 Nov', st: 'Done', src: call.id });
         M({ from: 's', k: 'text', day: 2, min: toMin('12:15'), tx: `Sir, ${c[0]} and ${c[1]} both ordered today.` });
         M({ from: 'm', k: 'text', day: 2, min: toMin('12:20'), tx: 'Great, keep going. Let me know about the rest.' });
         M({ from: 's', k: 'text', day: 1, min: toMin('18:05'), tx: `${NN - 2} done sir. ${c[4]} was closed, ${c[5]} asked me to come on Thursday.` });
@@ -102,7 +102,7 @@
       if (v === 0) R(0, '09:12', 'out', 96 + J * 3, false);
       if (v === 1) R(0, '08:58', 'in', 142 + J * 2, true, { disc: `${f} shared the day’s beat plan for ${area} and asked about stock of Partnr 20W40.`, take: [`Beat starts in ${area} with ${c[1]}.`, 'Dark store is low on 20W40 1L packs.'], next: [{ t: `Check 20W40 stock at ${store}`, who: 'm', due: 'Today', on: true }] });
       if (v === 2) M({ from: 'm', k: 'call', day: 0, min: toMin('10:05'), call: { dir: 'out', miss: true, dur: 0 } });
-      if (v === 3) R(1, '18:22', 'out', 228 + J * 4, true, { disc: `End-of-day review: ${f} closed ${NN - 2} orders and flagged ${c[3]} for a credit issue.`, take: [`${NN - 2} orders placed today, mostly brake parts.`, `${c[3]} wants 15-day credit before reordering.`], next: [{ t: `Raise a credit request for ${c[3]}`, who: 's', due: dueL(1), on: true }] });
+      if (v === 3) R(1, '18:22', 'out', 228 + J * 4, true, { disc: `End-of-day review: ${f} closed ${NN - 2} orders and flagged ${c[3]} for a price issue.`, take: [`${NN - 2} orders placed today, mostly brake parts.`, `${c[3]} wants a better price before reordering.`], next: [{ t: `Share the current offers with ${c[3]}`, who: 's', due: dueL(1), on: true }] });
       if (v === 4) R(1, '12:40', 'in', 64 + J, false);
       if (v === 5) { R(2, '17:05', 'out', 310 + J * 5, true, { disc: `Coached ${f} on pitching Partnr filters alongside oil.`, take: ['Filter attach rate is low this week.', `${f} will bundle filters with every oil order.`], next: [{ t: 'Bundle filters with oil orders this week', who: 's', due: 'Sat 14 Nov', on: true }] }); M({ from: 's', k: 'call', day: 2, min: toMin('11:18'), call: { dir: 'in', miss: true, dur: 0 } }); }
       if (v === 6) R(3, '16:30', 'out', 185 + J * 2, false);

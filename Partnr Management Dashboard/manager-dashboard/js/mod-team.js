@@ -1090,7 +1090,7 @@
     // 6 · high visit activity, low ordering · observed pattern, cause unknown
     const cv = (s, k) => convOf(sv(s, 'orders', k), sv(s, 'visitsC', k), sv(s, 'calls', k));
     const hvlc = ses.filter((s) => !offDuty(s) && sv(s, 'visitsP') >= 3 && sv(s, 'visitsC') / sv(s, 'visitsP') >= 0.85 && cv(s) < cv(s, pr.cmp) * 0.9);
-    if (hvlc.length >= 2) out.push({ k: 'conv', s: 2.2 + Math.min(1, hvlc.length / 10), u: 'warn', n: hvlc.length, t: `${pl(hvlc.length, 'SE has', 'SEs have')} high visit activity but low order conversion`, d: `Most visits done, fewer orders than ${esc(pr.cmpL.replace(/^vs /, ''))}. Observed, not a cause · stock, price, credit or customer issues may contribute.`, a: btn('Investigate', { href: seList(hvlc, 'High visits, low conversion') }) });
+    if (hvlc.length >= 2) out.push({ k: 'conv', s: 2.2 + Math.min(1, hvlc.length / 10), u: 'warn', n: hvlc.length, t: `${pl(hvlc.length, 'SE has', 'SEs have')} high visit activity but low order conversion`, d: `Most visits done, fewer orders than ${esc(pr.cmpL.replace(/^vs /, ''))}. Observed, not a cause · stock, price, delivery or customer issues may contribute.`, a: btn('Investigate', { href: seList(hvlc, 'High visits, low conversion') }) });
     // 7 · sales down despite steady field activity
     const dec = A.iss.filter(([s, i]) => i.includes('slide') && sv(s, 'visitsP') >= 3 && sv(s, 'visitsC') / sv(s, 'visitsP') >= 0.85).map(([s]) => s);
     if (dec.length >= 2) out.push({ k: 'decline', s: 1.9 + Math.min(1, dec.length / 10), u: 'info', n: dec.length, t: `${pl(dec.length, 'SE’s', 'SEs’')} sales are down despite steady field activity`, d: `GMV down 10%+ ${esc(pr.cmpL)} with 85%+ of visits done · check customer mix, stock and pricing before coaching.`, a: btn('Investigate', { href: seList(dec, 'Sales down, activity steady') }) });
@@ -1630,7 +1630,7 @@
         issue: 'High visits, low conversion', title: `${vc.v} visits in 3 days, ${vc.o} orders`, since: 'last 3 days',
         ev: [{ t: `${vc.v} visits → ${vc.o} orders (${P.pct(r3)} vs team ${P.pct(base.vConv)}) · ${P.pct(comp)} of planned visits done`, h: P.L.se(id, 'vc') }],
         impact: `≈ ${lost} orders below the team rate`,
-        hyp: s.quality && s.quality.askOrder < 0.6 ? `Likely a selling gap · order asked in ${P.pct(s.quality.askOrder)} of visits` : 'Cause unclear · stock, price or credit may play a part',
+        hyp: s.quality && s.quality.askOrder < 0.6 ? `Likely a selling gap · order asked in ${P.pct(s.quality.askOrder)} of visits` : 'Cause unclear · stock, price or delivery may play a part',
         msg: `Hi ${nm}, ${vc.v} visits in 3 days but only ${vc.o} orders. Ask for the order on every visit today and lead with the current Partnr offer.` });
     }
     // 5 · high-value regulars past their reorder cycle
@@ -2031,7 +2031,7 @@
   const SUG = [
     ['followup', 'have overdue customer follow-ups', 'Please close your overdue customer follow-ups today and update the app.', 'Close overdue customer follow-ups', (n) => `${P.num(n)} customer follow-ups are overdue across them. Unkept promises can cost repeat orders.`, 'Overdue customer follow-ups'],
     ['missrep', 'have customers past their usual reorder cycle', 'Several regulars are past their usual reorder. Call them first today.', 'Call regulars past their reorder cycle', (n) => `${P.num(n)} regular customers haven’t reordered at twice their usual gap. A call now can recover the order.`, 'Customers past their reorder cycle'],
-    ['hvlo', 'have high visits but low orders', 'Ask for the order on every visit today · lead with the Partnr 20W40 offer.', 'Review visits that didn’t convert', () => 'Most planned visits done, but conversion is below their own earlier rate. Observed only · stock, price or credit may contribute.', 'High visits, low orders'],
+    ['hvlo', 'have high visits but low orders', 'Ask for the order on every visit today · lead with the Partnr 20W40 offer.', 'Review visits that didn’t convert', () => 'Most planned visits done, but conversion is below their own earlier rate. Observed only · stock, price or delivery may contribute.', 'High visits, low orders'],
     ['prio', 'missed priority visits today', 'Please cover your missed priority visits first today.', 'Cover missed priority visits', (n) => `${P.num(n)} high-priority visits were missed or skipped today. These customers were planned for today.`, 'Missed priority visits today'],
     ['lowacq', 'are behind on new customer activation', 'Add two win-back or first-order shops to today’s plan.', 'Add win-back or first-order shops to the plan', () => 'New and reactivated customers are under 60% of what’s expected by now.', 'Behind on new customer activation'],
   ];
@@ -4873,7 +4873,7 @@
   }
 
   /* ---------- Training (10 Dec user, item 5): modules passed, retakes and re-tests due · sample data until the client's training system is connected ---------- */
-  const TRN_MODS = ['Partnr products and brands', 'Engine oils and lubricants', 'Brake and clutch parts', 'Selling to mechanics', 'Sales app and beat plan', 'Credit and returns rules'];
+  const TRN_MODS = ['Partnr products and brands', 'Engine oils and lubricants', 'Brake and clutch parts', 'Selling to mechanics', 'Sales app and beat plan', 'Payment and returns rules'];
   const TRN_PASS = 70;
   P.seTraining = (s) => { D.training = D.training || {}; if (D.training[s.id]) return D.training[s.id];
     const r = D.seeded('trn|' + s.id); const sk = Math.max(0.6, Math.min(1.2, s.skill || 0.9)); const nw = s.band === 'new';

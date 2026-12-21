@@ -39,7 +39,7 @@
     react: { k: 'react', l: 'Reactivation of inactive customers', s: 'Reactivation', m: 'Reactivated customers', mL: 'Lapsed customers who ordered again (₹1,200+)', money: 0, icon: 'refresh', co: 'kpi=inactive', visit: 'reactivation', focus: 'field',
       outcome: 'Lapsed customers place a ₹1,200+ order again', seDo: 'Visit or call your lapsed customers first, ask why they stopped and offer the win-back terms.', rule: 'Ordered before, no order in 60+ days (inactive)', sec: ['gmv', 'orders'] },
     first: { k: 'first', l: 'First-order conversion', s: 'First orders', m: 'First-time customers', mL: 'Onboarded customers placing a first ₹1,200+ order', money: 0, icon: 'userplus', co: 'opp=firstorder', visit: 'first_order', focus: 'field',
-      outcome: 'Onboarded shops place their first ₹1,200+ order', seDo: 'Help onboarded shops place their first order: show the app, explain credit and delivery, and take the order on the visit.', rule: 'Onboarded or registered, no order yet (KYC verified)', sec: ['gmv', 'orders'] },
+      outcome: 'Onboarded shops place their first ₹1,200+ order', seDo: 'Help onboarded shops place their first order: show the app, explain payment and delivery, and take the order on the visit.', rule: 'Onboarded or registered, no order yet (KYC verified)', sec: ['gmv', 'orders'] },
     cross: { k: 'cross', l: 'Category cross-sell', s: 'Cross-sell', m: 'Category GMV', mL: 'GMV from focus products', money: 1, icon: 'cart', co: 'opp=partnr', visit: 'add_line', focus: 'product',
       outcome: 'Regular buyers add the focus category to their orders', seDo: 'Add the focus category to every order from your regular buyers; check what they stock today.', rule: 'Regular buyers (active, new or reactivated)', sec: ['orders', 'buyers'] },
     repeat: { k: 'repeat', l: 'Repeat-purchase growth', s: 'Repeat purchase', m: 'Repeat orders', mL: 'Qualifying repeat orders (₹1,200+)', money: 0, icon: 'swap', co: 'opp=reorder', visit: 'repeat', focus: 'field',
@@ -951,7 +951,7 @@
   const SE_DO = {
     partnr: [OBJ.partnr.seDo, 'Offer Partnr in place of the oil brand the shop buys today, and take a small trial order.', 'Open every visit with the Partnr offer; if the shop says no, note which brand they buy.'],
     react: [OBJ.react.seDo, 'Call lapsed customers before you visit; ask what made them stop and note it in the app.', 'Lead with the win-back offer and take a small first order on the visit.'],
-    first: [OBJ.first.seDo, 'Walk the owner through their first order in the app on the visit; explain delivery times and credit.', 'Offer the first-order discount and confirm the delivery slot before you leave.'],
+    first: [OBJ.first.seDo, 'Walk the owner through their first order in the app on the visit; explain delivery times and cash on delivery.', 'Offer the first-order discount and confirm the delivery slot before you leave.'],
     cross: [OBJ.cross.seDo, 'Check the shelf for the focus category on every visit and add it to the order.', 'Bundle the focus category with their usual order; mention the offer if one is live.'],
     repeat: [OBJ.repeat.seDo, 'Call regulars on the day their reorder is due and confirm the usual order.', 'Remind regulars of their usual order and suggest one add-on.'],
   };

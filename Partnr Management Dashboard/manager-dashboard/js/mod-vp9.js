@@ -154,7 +154,7 @@
   /* hs() is a plain string hash, so keys that differ only in their last letters give related values; hm() mixes it (murmur3 finaliser) */
   const hm = (str) => { let h = hs(str); h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); h ^= h >>> 16; return h >>> 0; };
   const rnm = (k, a, b) => a + (hm(k) % 1000) / 1000 * (b - a); const rn = (k, a, b) => a + (hs(k) % 1000) / 1000 * (b - a); // rn: the plain one, still used by Field health below
-  const RS = { Cancelled: (D.cancelReasons || ['Price changed', 'Ordered elsewhere', 'Delivery delay', 'Wrong item added', 'Credit not approved', 'Duplicate order']).concat(['Out of stock']), Returned: ['Wrong part', 'Damaged in transit', 'Quality issue', 'Not needed'], 'Not delivered': ['Shop closed', 'Address not found', 'Customer not reachable'], Returning: ['Wrong part'] };
+  const RS = { Cancelled: (D.cancelReasons || ['Price changed', 'Ordered elsewhere', 'Delivery delay', 'Wrong item added', 'Duplicate order', 'Out of stock']), Returned: ['Wrong part', 'Damaged in transit', 'Quality issue', 'Not needed'], 'Not delivered': ['Shop closed', 'Address not found', 'Customer not reachable'], Returning: ['Wrong part'] };
   const MECH = () => (S._mech = S._mech || (() => { const m = {}; (D.mechanics || []).forEach((x) => { m[x.id] = x.name; }); return m; })());
   const MNAMES = () => (S._mn = S._mn || (D.mechanics || []).map((x) => x.name).filter(Boolean));
   // one set of order records for the last 30 days, all clusters (memoised per day)

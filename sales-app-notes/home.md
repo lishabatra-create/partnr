@@ -7,3 +7,4 @@ Read `rules.md`, then this page. Layers: fix102–fix119 (yours: fix100, fix101,
 ## To do
 Nothing open from the designer. The 20 Dec list is done (global layer fix82).
 fix87 (designer, 20 Dec, done from the Globals chat): targets pop-up shows three targets only at the start of the day or all at 0; a change shows only the target(s) that changed. Focus day uses the same pop-up and flies into the targets icon, no banner on Home. No check-in without internet: "No internet" pop-up, no "Check-in saved" card. Day cards have no status tags. Selfie rejected shows the plan below, blurred and not tappable. All done, Day complete and No visits or calls fill the first fold (`fill87`); no nudges when there is nothing planned.
+21 Dec, nudges: `mgrplan` says "Your plan was updated" (the AI plan, not the CM). New lock screen alert `idlepush` (no visit for 4 hours); opening it shows the 4-hour pop-up `idle`.

@@ -142,7 +142,7 @@
     { id: 'prioritycov', area: 'cust', l: 'Priority Customer Coverage', nodata: 1, cta: 'Review' },
     { id: 'cancel', area: 'orders', l: 'Cancellation Exceptions', cta: 'Review' },
     { id: 'delivery', area: 'orders', l: 'Delivery & Fulfilment', cta: 'Review' },
-    { id: 'pricing', area: 'orders', l: 'Pricing & Credit', cta: 'Review' },
+    { id: 'pricing', area: 'orders', l: 'Pricing', cta: 'Review' },
     { id: 'returns', area: 'orders', l: 'Returns & Disputes', cta: 'Review' },
     { id: 'attribution', area: 'orders', l: 'Order Attribution', nodata: 1, cta: 'Review' },
     { id: 'perf', area: 'team', hide: 1, l: 'Performance & productivity', cta: 'Open Team', href: '#/team?view=all' },

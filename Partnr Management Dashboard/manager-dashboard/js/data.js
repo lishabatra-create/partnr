@@ -279,7 +279,7 @@
     m.opp = life === 'firstpending' || life === 'neverordered' ? 'first_order' : life === 'inactive' || life === 'atrisk' ? 'reactivation' : m.otherOilBrand && m.partnrShare < 0.15 && chance(0.6) ? 'partnr_switch' : chance(0.4) ? 'add_line' : chance(0.6) ? 'repeat' : null;
     m.oppValue = m.opp ? round(m.potVal * (m.opp === 'reactivation' ? 0.6 : 0.35), 100) : 0;
     m.winback = (life === 'inactive' || life === 'atrisk') && m.gmvLife > 30000;
-    m.followUp = chance(0.22) ? { due: pick(['Today', 'Tomorrow', 'In 3 days', 'Overdue 2 d']), note: pick(['Wants to try a sample first', 'Call back after stock check', 'Interested in Partnr 20W40 offer', 'Asked about credit terms', 'Price comparison with Castrol']) } : null;
+    m.followUp = chance(0.22) ? { due: pick(['Today', 'Tomorrow', 'In 3 days', 'Overdue 2 d']), note: pick(['Wants to try a sample first', 'Call back after stock check', 'Interested in Partnr 20W40 offer', 'Asked about delivery time', 'Price comparison with Castrol']) } : null;
     m.ownership = [];
     if (chance(0.12) && se) m.ownership.push({ from: pick(FN) + ' ' + pick(LN), to: se.name, date: ri(2, 28) + ' Oct', reason: pick(['SE left the company', 'Territory rebalance', 'Long leave', 'Reactivation focus']) });
     D.mechanics.push(m);
@@ -296,7 +296,7 @@
   D.orders = [];
   let oN = 584201;
   const statusPick = (daysAgo) => daysAgo === 0 ? pick(['Placed', 'Placed', 'Out for delivery', 'Delivered', 'Cancelled', 'Not delivered']) : chance(0.06) ? 'Cancelled' : chance(0.025) ? 'Returned' : daysAgo <= 2 && chance(0.03) ? 'Returning' : daysAgo <= 2 && chance(0.02) ? 'Not delivered' : 'Delivered';
-  D.cancelReasons = ['Price changed', 'Ordered elsewhere', 'Delivery delay', 'Wrong item added', 'Credit not approved', 'Duplicate order'];
+  D.cancelReasons = ['Price changed', 'Ordered elsewhere', 'Delivery delay', 'Wrong item added', 'Out of stock', 'Duplicate order'];
   D.mechanics.forEach((m) => {
     if (!m.orders90) return;
     const nRecent = Math.min(m.orders90, ri(1, 4));
@@ -459,7 +459,7 @@
   D.intById = Object.fromEntries(D.interactions.map((x) => [x.id, x]));
 
   /* ---------- Complaints ---------- */
-  const CTYPES = ['Late delivery', 'Wrong item', 'Damaged item', 'Price changed', 'Credit / payment issue', 'Missing item', 'Return not picked'];
+  const CTYPES = ['Late delivery', 'Wrong item', 'Damaged item', 'Price changed', 'Out of stock', 'Missing item', 'Return not picked'];
   D.complaints = [];
   for (let i = 0; i < 26; i++) {
     const o = pick(D.orders.filter((x) => x.daysAgo < 12));

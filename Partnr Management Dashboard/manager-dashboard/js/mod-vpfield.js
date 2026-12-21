@@ -579,7 +579,7 @@
     const big = fl.filter((o) => o.f.g === 'goal' && (o.f.val || 0) >= 4000);
     add('lost', 'big', 'high', 'Orders of ₹4k or more likely lost', big, `${n0(big.length)} orders · ${P.inr(sum(big, (o) => o.f.val))}`, 'Interest shown, no order in 24 hours', 'orders');
     Object.entries(P.groupBy(fl.filter((o) => o.f.g === 'complaint' && !/stock/i.test(o.f.t)), (o) => o.f.t.replace(/ · not logged$/, ''))) /* stock complaints join Orders lost to stock problems */.sort((x, y) => mk(y[1]) - mk(x[1])).forEach(([t, os], ix) => {
-      add('pat', 'cmp|' + t, ix === 0 ? 'high' : 'medium', `${t} complaints`, os, `${n0(mk(os))} customers`, /price|credit/i.test(t) ? 'A pricing or credit call for you' : 'A supply or service fix, beyond one CM', 'complaints'); });
+      add('pat', 'cmp|' + t, ix === 0 ? 'high' : 'medium', `${t} complaints`, os, `${n0(mk(os))} customers`, /price/i.test(t) ? 'A pricing call for you' : 'A supply or service fix, beyond one CM', 'complaints'); });
     const co = fl.filter((o) => o.f.g === 'goal' && why(o) === 'competitor'); add('pat', 'comp', 'medium', 'Orders lost to competitors', co, `${n0(co.length)} visits and calls`, 'A pricing or scheme call for you');
     const sk = fl.filter((o) => (o.f.g === 'goal' && why(o) === 'stock') || (o.f.g === 'complaint' && /stock/i.test(o.f.t))); add('pat', 'stock', 'medium', 'Orders lost to stock problems', sk, `${n0(sk.length)} visits and calls`, 'Dark store stock, beyond one CM');
     const PR = { critical: 0, high: 1, medium: 2 }; return E.sort((x, y) => PR[x.pri] - PR[y.pri] || y.os.length - x.os.length); };
@@ -1059,7 +1059,7 @@
         m('them', 'Focusing on first orders and the regulars who went quiet. I will send the plan tomorrow.', '19:05', 1),
         m('them', a[0], `${10 + (i % 5)}:${String(5 + i * 7).padStart(2, '0')}`) ] }; });
     C.NDH = { id: 'NDH', kind: 'ndh', name: 'Rakesh Sinha', sub: 'National Distribution Head · reports to you', st: 'wait', un: 1, msgs: [m('me', 'Rakesh, please get the stock issue in South sorted with supply today.', '17:30', 1), m('them', 'On it. Two clusters need your call on the extra scheme budget before Friday.', '12:10')] };
-    C['G-CMS'] = { id: 'G-CMS', kind: 'grp', name: 'All CMs', sub: `You, Rakesh and ${n0(N.cl.length)} CMs`, un: 2, msgs: [m('me', 'Team, scheme price update is live from today. Please cascade it to every SE.', '09:10'), m('them', 'Snehal: Done for Maharashtra.', '09:40'), m('them', 'Ravi: Hyderabad SEs are briefed, a few shops asked about credit terms.', '10:15')] };
+    C['G-CMS'] = { id: 'G-CMS', kind: 'grp', name: 'All CMs', sub: `You, Rakesh and ${n0(N.cl.length)} CMs`, un: 2, msgs: [m('me', 'Team, scheme price update is live from today. Please cascade it to every SE.', '09:10'), m('them', 'Snehal: Done for Maharashtra.', '09:40'), m('them', 'Ravi: Hyderabad SEs are briefed, a few shops asked about delivery times.', '10:15')] };
     C['G-ANN'] = { id: 'G-ANN', kind: 'ann', name: 'Partnr Sales · Announcements', sub: 'Every CM and SE · only you post', ack: N.cl.length - 2, un: 0, msgs: [m('me', 'Scheme price update is live across India from today. Every SE please share it on your beat.', '08:55')] };
     S.vc2 = { C, sel: '', kind: 'all', dr: {}, calls: null }; return S.vc2; };
   const vcConv = () => { const V = VC2(); return Object.values(V.C); };
