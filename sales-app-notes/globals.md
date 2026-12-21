@@ -1,5 +1,5 @@
 # Global components (and what the old "Overall Context" chat knew)
-Read `rules.md`, then this page. App layers: fix80 (headings, pop-ups, round close, asterisk), fix81 (buttons, chips, fields, menu text, page colours), fix82 (designer list of 20 Dec, all areas), fix83 (photo field: one size, 96, in every state; waiting for review in Figma 523:773), fix84 (all global components matched to Figma), fix85 (Manager app, see manager.md), fix86 (page titles, AI gradient, no lifecycle tags), fix87 (section spacing, pop-up spacing, day states, dropdowns, targets pop-up), next free fix91–fix99.
+Read `rules.md`, then this page. App layers: fix80 (headings, pop-ups, round close, asterisk), fix81 (buttons, chips, fields, menu text, page colours), fix82 (designer list of 20 Dec, all areas), fix83 (photo field: one size, 96, in every state; waiting for review in Figma 523:773), fix84 (all global components matched to Figma), fix85 (Manager app, see manager.md), fix86 (page titles, AI gradient, no lifecycle tags), fix87 (section spacing, pop-up spacing, day states, dropdowns, targets pop-up), fix91 (pop-up spacing), next free fix92–fix99.
 **Owns:** Figma Components page 22:3, the colour variables and text styles, and the shared look of these in the app. Module cards and screens belong to the five area chats. A change here shows on every screen, so check one screen per area, not all.
 
 ## Globals in Figma (file `zwOlzvbAPeDidw5jR1G0fX`)
@@ -29,7 +29,7 @@ Button 57:98 · Special button 68:19 · Icon button 97:52 · Icon button (outlin
 - Mechanic tags (designer, 21 Dec, replaces the 20 Dec rule): Active (green), Inactive (red, no order 60+ days = Win back), No orders yet (grey), KYC done, KYC pending; same in SE and Manager apps. No Lapsing, Churned or Dormant.
 
 - fix87 (designer, 20 Dec): **section spacing is 40 above a section title, 24 below (fix89), on every page**. A carousel keeps 6 or 20 of its own below, so the title after it gets 34 or 20. New pages follow it.
-- fix87: pop-ups with an icon on top: 24 top, 16 sides; icon 48, 12, title, 4, text, 16, content, 16, button.
+- fix87: pop-ups with an icon on top: 24 top, 16 sides; icon 48, 12, title, 4, text, 16, content, 16, button. Buttons 8 apart. fix91 (designer, 21 Dec): location, short visit, order, voice, Visit saved and Mechanic added pop-ups now follow it too, in the app and Figma. Celebration pop-ups keep their own layout. Every pop-up heading is Heading M 16/20 (designer, 21 Dec).
 - fix87: one dropdown everywhere, `window.SE38Dd` (`multi`, `max`). It opens over the page, never pushes it down. No sheets for picking.
 - fix87: demo menu groups with the same heading are merged (`mrg87`).
 
