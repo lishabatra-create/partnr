@@ -18,3 +18,4 @@ Location reports: `SE82Loc` (choose mechanic, then the report sheet), opened by 
 Cohorts (fix186, 21 Dec): `SECohortGate(k, demo)` holds each cohort's target, progress and wording; the first scheme card, the Incentive gate card, the hero and the gate nudges all read it. `SECohortSort` puts the cohort card first. `SEUseCohort` redraws the page when the cohort changes. Blue and Green rules wait for the client.
 Query notifications: `SE186Q` (With your VP, accepted, rejected); opening one goes to Your queries.
 User story sheet, tab "Sales Executive (Updated)": matched to the app on 21 Dec (SE-10, 45, 46, 49, 63, 80; new SE-111 Cohort scheme, SE-112 First orders, SE-113 Extra schemes). The Earnings tutorial's 3 steps are intentional.
+Figma (21 Dec): the cohort cards are their own component, `Cohort scheme card` 670:703 on the Earnings page (4 cohorts, locked and open). The gate card on Home (246:784) has the same 4 cohorts.

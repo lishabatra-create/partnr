@@ -6,3 +6,4 @@ Read `rules.md`, then this page. Layers: fix161–fix179 (yours: fix78, fix160).
 
 ## To do
 Nothing open from the designer. Not answered yet: is "Your CM checks every return before it is picked up" right? Client to confirm: KYC blocks orders, no credit planned, Bulk rules (100 units, 4%, pack of 5 = 1 or 5), ₹30 fee below ₹1,000.
+21 Dec: sample calls, summaries and talking points never mention credit (cash on delivery only); objections are price, delivery or stock.
