@@ -696,3 +696,10 @@ body .app .main .or3 .or3-na3.or3-attn .or3-g:not(#ds) { background: #fff !impor
 /* 22 Dec user: Needs your attention: no warning icon, no arrow; the whole card still opens the item */
 /* 22 Dec user: repeated cancellations by one SE · the SE is named once above the table, with call and message */
 .or8-one { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 4px 16px; }
+/* 22 Dec user: Figma "Table group row" (45:492, Dot off) in pop-up tables · same look as the coverage pop-ups */
+.or3-mtb tr.or8-gh th { padding: 0 !important; border: 0 !important; border-bottom: 1px solid #e9ecf1 !important; background: #fff !important; text-align: left !important; text-transform: none !important; letter-spacing: 0 !important; position: static !important; }
+.or3-mtb tr.or8-gh button { display: flex !important; align-items: center !important; gap: 12px !important; width: 100% !important; padding: 16px 20px !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; color: #111318 !important; font: inherit; font-size: 14px !important; line-height: 20px !important; text-align: left !important; cursor: pointer; }
+.or3-mtb tr.or8-gh button:hover { background: #f4f8ff !important; }
+.or3-mtb tr.or8-gh b { font-size: 14px !important; line-height: 20px !important; font-weight: 500 !important; color: #111318 !important; letter-spacing: 0 !important; }
+.or3-mtb tr.or8-gh span { font-size: 14px !important; line-height: 20px !important; font-weight: 400 !important; color: #4b5563 !important; letter-spacing: 0 !important; }
+.or3-mtb tbody tr.or8-gh:hover td, .or3-mtb tbody tr.or8-gh:hover th { background: #fff !important; }

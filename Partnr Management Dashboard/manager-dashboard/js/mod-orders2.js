@@ -226,14 +226,17 @@
   const ordBtn = (id) => `<a href="#" class="or3-oid" data-act="modal" data-n="or2Ord" data-id="${id}">${esc(id)}</a>`;
   const callB = (se) => (se ? `<button type="button" class="t2-ib" data-act="call" data-se="${se}" title="Call ${esc(seName(se))}" aria-label="Call ${esc(seName(se))}">${ic('phone', 15)}</button>` : '');
   const nudgeB = (se, txt) => (se ? `<button type="button" class="t2-ib" data-act="nudge" data-ses="${se}" data-text="${esc(txt || '')}" title="Nudge ${esc(seName(se))}" aria-label="Nudge ${esc(seName(se))}">${ic('send', 15)}</button>` : '');
+  // 22 Dec user: groups inside a pop-up table use the Figma "Table group row" (as in the coverage pop-ups): chevron, name, count; click to fold
+  const grpRow = (r, cols) => { const open = !(S.gShut || {})[r.id]; return `<tr class="or8-gh"><th colspan="${cols}" scope="rowgroup"><button type="button" data-act="or2Grp" data-id="${esc(r.id)}" aria-expanded="${open}">${ic(open ? 'down' : 'right', 16)}<b>${esc(r.grp)}</b><span>${r.n}</span></button></th></tr>`; };
+  P.A.or2Grp = (d) => { S.gShut = S.gShut || {}; S.gShut[d.id] = !S.gShut[d.id]; };
   const cn = (se, txt) => `<span class="or3-ra" data-stop="1">${callB(se)}${nudgeB(se, txt)}</span>`;
   P.A.or2Pop = (d) => { P.S.pop = P.S.pop === d.id ? null : d.id; };
   P.modals.or2Case = (m) => {
     const x = cases().find((y) => y.k === m.k); if (!x) return { title: 'Needs Your Attention', body: P.empty('Nothing here any more', 'This case cleared since the page loaded.', 'check') };
     const mn = (id) => esc((D.mechById[id] || {}).name || id); const S0 = (id) => D.seById[id];
-    let head = [], rows = [], top = '';
+    let head = [], rows = [], top = '', shut = false;
     if (x.k === 'war') { head = ['SE', 'Customer and battery', 'Warranty', 'Waiting', '']; const wr = (w) => [who(S0(w.se), esc(stName(w.store))), `<b>${mn(w.mech)}</b><small class="or3-sub">${esc(w.bat)} · ${esc(w.fault)}</small>`, warTag(w), esc(P.age(w.ageMin)), `<span class="or3-ra" data-stop="1"><button type="button" class="btn xs" data-act="orWarSet" data-id="${w.id}" data-v="Rejected">Reject</button><button type="button" class="btn xs primary" data-act="orWarSet" data-id="${w.id}" data-v="Approved">Approve</button></span>`];
-      ['SE', 'Mechanic'].forEach((b) => { const xs = x.items.filter((w) => warBy(w) === b); if (xs.length) { rows.push({ grp: `Raised by ${b === 'SE' ? 'the SE' : 'the mechanic'} · ${N(xs.length)}` }); xs.forEach((w) => rows.push(wr(w))); } }); }
+      ['SE', 'Mechanic'].forEach((b) => { const xs = x.items.filter((w) => warBy(w) === b); if (xs.length) { rows.push({ grp: `Raised by ${b === 'SE' ? 'the SE' : 'the mechanic'}`, n: N(xs.length), id: 'war-' + b }); xs.forEach((w) => rows.push(wr(w))); } }); }
     else if (x.k === 'cmp') { head = ['SE', 'Customer', 'Complaint', 'Open for', '']; rows = x.items.map((c) => [who(S0(c.se), esc(stName(c.store))), `<b>${mn(c.mech)}</b><small class="or3-sub">${ordBtn(c.order)}</small>`, `${esc(c.type)}<small class="or3-sub">With ${esc(c.owner)}</small>`, `<span class="${c.ageH > 48 ? 'neg' : ''}">${c.ageH} h</span>`, cn(c.se, 'A customer complaint is open on your account. Visit the shop and update Support today.')]); }
     else if (x.k === 'repc' || x.k === 'repr') { head = ['SE', 'Customer', x.k === 'repc' ? 'Cancelled' : 'Returned', 'Value', '']; rows = x.items.map((g) => [who(S0(g.se), esc(stName(g.store))), `<b>${mn(g.mech)}</b><small class="or3-sub">${esc(P.uniq(g.os.map((o) => o.cancelReason || o.status)).slice(0, 2).join(' · '))}</small>`, `${N(g.os.length)} orders`, `<b class="num">${K(P.sum(g.os, 'amount'))}</b>`, cn(g.se, 'This customer keeps cancelling or returning. Visit and check why before the next order.')]); }
     else if (x.k === 'req') { head = ['SE', 'Request', 'Status', '']; rows = x.items.map((r) => [who(S0(r.se), ''), esc(r.title || r.part || r.reason || r.type || r.id || 'Request'), esc(r.status || ''), cn(r.se, '')]); }
@@ -251,7 +254,7 @@
     const nud = an === 'nudge' ? `<button type="button" class="btn" data-act="nudge" data-ses="${esc(args.ses)}" data-text="${esc('Your returns are higher than the team. Check the part number with the mechanic before you place the order.')}">Nudge SEs</button>` : '';
     const foot = `<div class="t2-mf">${nud}<span class="or3-mm" data-stop="1"><button type="button" class="btn primary" data-act="pop" data-id="${P.S.pop === pid ? '' : pid}" aria-haspopup="true">Escalate${ic('down', 14)}</button>${P.S.pop === pid ? `<div class="pop r or3-mmp up" data-stop="1">${opts.map(([l, f]) => `<div class="opt" data-act="${f}" data-key="${x.k}">${esc(l)}</div>`).join('')}</div>` : ''}</span></div>`;
     return { title: esc(x.t), sub: esc(x.why), wide: true,
-      body: `${top}<div class="t2-mt"><table class="t2-tbl or3-mtb"><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => (r.grp ? `<tr class="or7-grp"><td colspan="${head.length}">${esc(r.grp)}</td></tr>` : `<tr>${r.map((c, i) => `<td class="${i === r.length - 1 && head[i] === '' ? 'act' : ''}">${c}</td>`).join('')}</tr>`)).join('')}</tbody></table></div>`, foot };
+      body: `${top}<div class="t2-mt"><table class="t2-tbl or3-mtb"><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => { if (r.grp) { shut = !!(S.gShut || {})[r.id]; return grpRow(r, head.length); } return shut ? '' : `<tr>${r.map((c, i) => `<td class="${i === r.length - 1 && head[i] === '' ? 'act' : ''}">${c}</td>`).join('')}</tr>`; }).join('')}</tbody></table></div>`, foot };
   };
   // actions taken from this module, and what happened after (Module 5.6)
   S.acts = S.acts || [
