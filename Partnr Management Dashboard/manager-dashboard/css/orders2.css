@@ -672,3 +672,7 @@ body .app .main .or3 .or3-na3.or3-attn .or3-g:not(#ds) { background: #fff !impor
 .or5-tot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; margin-top: 8px; padding-top: 10px; border-top: 1px solid #e8ebf1; font-size: 13px; line-height: 24px; color: #5b6478; }
 .or5-tot b { margin-left: 8px; font-size: 13.5px; font-weight: 600; color: #14224a; } .or5-tot .t { margin-left: auto; } .or5-tot .t b { margin-left: 12px; font-size: 16px; }
 @media (max-width: 760px) { .or5-tl ol { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 12px; } }
+
+/* 22 Dec user: the pop-up shows every issue, not one plus "+x more"; Partnr products carry the Partnr tag */
+.or5-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.or5 .or4-il .n .or5-pt { display: flex; margin-top: 3px; }
