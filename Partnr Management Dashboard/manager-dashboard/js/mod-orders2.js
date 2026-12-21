@@ -859,12 +859,18 @@
       <div class="or5-tot"><span>Partnr products<b class="num">${P.inr(o.partnr || 0, { full: 1 })}</b></span><span>Qualifying order<b>${o.qualifying ? 'Yes' : 'No'}</b></span><span class="t">Order total<b class="num">${P.inr(o.amount, { full: 1 })}</b></span></div></div>`;
     // always five steps: placed, confirmed, out for delivery, how it ended, follow-up
     const s = o.status; const ago = X.placedAgoMin(o); const step = (l, t, d, col) => `<li class="${t ? col || 'g' : 'n'}"><i></i><b>${l}</b><small>${t || '--'}</small><small>${d || ''}</small></li>`;
-    const canAt = { 'Out of stock': '+45 min', 'Delivery delay': ago < 180 ? '+45 min' : '+3 h' }[o.cancelReason]; // 22 Dec user: these two are cancelled after the store confirmed, every other reason before it
+    const canAt = { 'Out of stock': 45, 'Delivery delay': ago < 180 ? 45 : 180 }[o.cancelReason]; // 22 Dec user: these two are cancelled after the store confirmed, every other reason before it
     const conf = isCan(o) ? !!canAt : !(s === 'Placed' && ago < 20); const out = !isCan(o) && s !== 'Placed'; const wait = s === 'Placed' ? `Waiting for ${P.age(ago)}` : '';
-    const end = isCan(o) ? step('Cancelled', canAt || '+10 min', esc(o.cancelReason || 'Reason not given'), 'r') : s === 'Not delivered' ? step('Not delivered', '+4 h', 'Rider could not complete', 'r') : isDel(o) || isRet(o) ? step('Delivered', '+3 h 10 min') : step('Delivered');
-    const fu = isCan(o) ? (w.stage === 'Not called' ? step('Follow-up', '', 'No win-back call') : step('Follow-up', w.at || 'Today', `Win-back: ${esc(String(w.result).toLowerCase())}`, w.result === 'Reordered' ? 'g' : w.result === 'Lost' ? 'r' : 'o'))
-      : s === 'Returning' ? step('Follow-up', '+1 d', 'Return pickup pending', 'o') : s === 'Returned' ? step('Follow-up', '+2 d', 'Returned', 'o') : step('Follow-up', '', 'None');
-    const time = `<div class="or4-s or5-tl"><h4>Timeline</h4><ol>${[step('Placed', X.odate(o)), step('Confirmed', conf && '+20 min'), step('Out for delivery', out && '+1 h 40 min', wait), end, fu].join('')}</ol></div>`;
+    // 22 Dec user: actual times, not "+20 min". Minutes after placing become a clock time, with the date only when the day changes; a step never falls after now
+    const pm = +o.time.slice(0, 2) * 60 + +o.time.slice(3); const since = Math.max(0, o.daysAgo * 1440 + D.nowMin - pm);
+    const last = isCan(o) ? canAt || 10 : s === 'Not delivered' ? 240 : isDel(o) || isRet(o) ? 190 : out ? 100 : 20; const fit = Math.min(1, since / last);
+    const day = (n) => new Date(D.now.getFullYear(), D.now.getMonth(), D.now.getDate() - n).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+    const at = (min) => { const t = pm + Math.min(since, Math.round(min <= last ? min * fit : min)); const d = Math.floor(t / 1440); const z = (n) => String(n).padStart(2, '0'); return `${d ? day(o.daysAgo - d) + ', ' : ''}${z(Math.floor(t / 60) % 24)}:${z(t % 60)}`; };
+    const wbAt = day(parseInt(w.at, 10) || 0); // win-back calls are logged by day, without a time
+    const end = isCan(o) ? step('Cancelled', at(canAt || 10), esc(o.cancelReason || 'Reason not given'), 'r') : s === 'Not delivered' ? step('Not delivered', at(240), 'Rider could not complete', 'r') : isDel(o) || isRet(o) ? step('Delivered', at(190)) : step('Delivered');
+    const fu = isCan(o) ? (w.stage === 'Not called' ? step('Follow-up', '', 'No win-back call') : step('Follow-up', wbAt, `Win-back: ${esc(String(w.result).toLowerCase())}`, w.result === 'Reordered' ? 'g' : w.result === 'Lost' ? 'r' : 'o'))
+      : s === 'Returning' ? step('Follow-up', at(1440), 'Return pickup pending', 'o') : s === 'Returned' ? step('Follow-up', at(2880), 'Returned', 'o') : step('Follow-up', '', 'None');
+    const time = `<div class="or4-s or5-tl"><h4>Timeline</h4><ol>${[step('Placed', X.odate(o)), step('Confirmed', conf && at(20)), step('Out for delivery', out && at(100), wait), end, fu].join('')}</ol></div>`;
     const has = (k) => fl.some((y) => y[0] === k);
     const foot = has('delay') ? `<button type="button" class="btn primary" data-act="or2EscO" data-id="${o.id}">Escalate to Store Ops</button>` : has('wb') ? `<button type="button" class="btn primary" data-act="orWbCall" data-id="${o.id}">Log win-back call</button>` : '';
     return { title: `Order ${esc(o.id)}`, wide: true, body: `<div class="or4 or5">${who1}${facts}${time}${items}</div>`, foot: foot ? `<div class="t2-mf">${foot}</div>` : '' };
