@@ -706,3 +706,5 @@ body .app .main .or3 .or3-na3.or3-attn .or3-g:not(#ds) { background: #fff !impor
 .or3-vph svg { flex: none; width: 14px; height: 14px; color: #8a93a8; }
 /* 22 Dec user: card descriptions use the user's fuller copy · allow 3 lines so it is never cut */
 body .app .main .or3 .or3-gw:not(#a):not(#b):not(#c) { -webkit-line-clamp: 3; }
+/* 22 Dec user: more room between the avatar stack and the +N count */
+body .or3-fp > em:not(#a) { margin-left: 8px !important; }
