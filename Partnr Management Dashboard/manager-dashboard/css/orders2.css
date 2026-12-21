@@ -662,6 +662,7 @@ body .app .main .or3 .or3-na3.or3-attn .or3-g:not(#ds) { background: #fff !impor
 .or5-tl ol { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr); margin: 0; padding: 0; list-style: none; }
 .or5-tl li { position: relative; display: flex; flex-direction: column; min-width: 0; padding-right: 2px; }
 .or5-tl li::before { content: ""; position: absolute; left: 0; right: 0; top: 4px; height: 2px; background: #e8ebf1; } .or5-tl li:last-child::before { display: none; }
+.or5-tl li.g:has(+ li.g)::before { background: var(--green); } /* 22 Dec user: the line between two green dots is green */
 .or5-tl li > i { position: relative; width: 10px; height: 10px; margin-bottom: 10px; border-radius: 50%; background: #aab2c3; box-shadow: 0 0 0 4px #fff; }
 .or5-tl li.g > i { background: var(--green); } .or5-tl li.r > i { background: var(--red); } .or5-tl li.o > i { background: #e8833a; }
 .or5-tl small { white-space: nowrap; }
