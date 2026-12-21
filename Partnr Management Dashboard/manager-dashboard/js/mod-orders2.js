@@ -859,8 +859,9 @@
       <div class="or5-tot"><span>Partnr products<b class="num">${P.inr(o.partnr || 0, { full: 1 })}</b></span><span>Qualifying order<b>${o.qualifying ? 'Yes' : 'No'}</b></span><span class="t">Order total<b class="num">${P.inr(o.amount, { full: 1 })}</b></span></div></div>`;
     // always five steps: placed, confirmed, out for delivery, how it ended, follow-up
     const s = o.status; const ago = X.placedAgoMin(o); const step = (l, t, d, col) => `<li class="${t ? col || 'g' : 'n'}"><i></i><b>${l}</b><small>${t || '--'}</small><small>${d || ''}</small></li>`;
-    const conf = !isCan(o) && !(s === 'Placed' && ago < 20); const out = !isCan(o) && s !== 'Placed'; const wait = s === 'Placed' ? `Waiting for ${P.age(ago)}` : '';
-    const end = isCan(o) ? step('Cancelled', '+25 min', esc(o.cancelReason || 'Reason not given'), 'r') : s === 'Not delivered' ? step('Not delivered', '+4 h', 'Rider could not complete', 'r') : isDel(o) || isRet(o) ? step('Delivered', '+3 h 10 min') : step('Delivered');
+    const canAt = { 'Out of stock': '+45 min', 'Delivery delay': ago < 180 ? '+45 min' : '+3 h' }[o.cancelReason]; // 22 Dec user: these two are cancelled after the store confirmed, every other reason before it
+    const conf = isCan(o) ? !!canAt : !(s === 'Placed' && ago < 20); const out = !isCan(o) && s !== 'Placed'; const wait = s === 'Placed' ? `Waiting for ${P.age(ago)}` : '';
+    const end = isCan(o) ? step('Cancelled', canAt || '+10 min', esc(o.cancelReason || 'Reason not given'), 'r') : s === 'Not delivered' ? step('Not delivered', '+4 h', 'Rider could not complete', 'r') : isDel(o) || isRet(o) ? step('Delivered', '+3 h 10 min') : step('Delivered');
     const fu = isCan(o) ? (w.stage === 'Not called' ? step('Follow-up', '', 'No win-back call') : step('Follow-up', w.at || 'Today', `Win-back: ${esc(String(w.result).toLowerCase())}`, w.result === 'Reordered' ? 'g' : w.result === 'Lost' ? 'r' : 'o'))
       : s === 'Returning' ? step('Follow-up', '+1 d', 'Return pickup pending', 'o') : s === 'Returned' ? step('Follow-up', '+2 d', 'Returned', 'o') : step('Follow-up', '', 'None');
     const time = `<div class="or4-s or5-tl"><h4>Timeline</h4><ol>${[step('Placed', X.odate(o)), step('Confirmed', conf && '+20 min'), step('Out for delivery', out && '+1 h 40 min', wait), end, fu].join('')}</ol></div>`;
