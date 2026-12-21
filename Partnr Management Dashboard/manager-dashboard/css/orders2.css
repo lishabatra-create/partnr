@@ -704,3 +704,5 @@ body .app .main .or3 .or3-na3.or3-attn .or3-g:not(#ds) { background: #fff !impor
 .or3-vp textarea { min-height: 96px; resize: vertical; }
 .or3-vph { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 12.5px; line-height: 18px; color: #6b7385; }
 .or3-vph svg { flex: none; width: 14px; height: 14px; color: #8a93a8; }
+/* 22 Dec user: card descriptions use the user's fuller copy · allow 3 lines so it is never cut */
+body .app .main .or3 .or3-gw:not(#a):not(#b):not(#c) { -webkit-line-clamp: 3; }
