@@ -2068,7 +2068,7 @@
     const b = (l, attrs, cls) => `<button type="button" class="btn sm ${cls || ''}" ${attrs}>${l}</button>`; const A = [];
     if (!fin(it.out) && it.k !== 'sent') {
       if (it.se && D.seById[it.se]) { A.push(b(ic('phone', 14) + 'Call SE', `data-act="call" data-se="${esc(it.se)}"`)); A.push(b(ic('send', 14) + 'Send Nudge', `data-act="nudge" data-se="${esc(it.se)}"`)); A.push(b(ic('check', 14) + 'Assign Follow-up', `data-act="naTask" data-id="${esc(it.id)}"`)); }
-      if (!it.escTo) A.push(b(ic('up', 14) + 'Escalate', `data-act="naEsc" data-id="${esc(it.id)}"`));
+      if (!it.escTo) A.push(b('Escalate', `data-act="naEsc" data-id="${esc(it.id)}"`));
       if (!it.dec) { A.push(b('Mark Resolved', `data-act="naRes" data-id="${esc(it.id)}" data-v="resolved"`)); A.push(b('Dismiss', `data-act="naRes" data-id="${esc(it.id)}" data-v="noeffect"`, 'ghost')); }
     }
     if (it.k === 'sent' && it.open) A.push(b('Track Request', `data-act="drawer" data-n="${esc(it.open.n)}" data-id="${esc(it.open.id)}"`));
