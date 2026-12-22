@@ -1226,17 +1226,20 @@
     const o = x.order && D.orderById[x.order];
     const done = x.status === 'Resolved' || x.status === 'Rejected';
     const within = x.amount <= LIMIT;
+    // 22 Dec user: an escalated dispute is out of the CM's hands · the panel is read-only and says who has it
+    const esc8 = x.status === 'Escalated'; const escOwner = x.owner && x.owner !== D.manager.name ? x.owner : D.manager.reportsTo.name;
+    const escAt = ((x.notes || []).filter((n) => /^Escalated/.test(n.note || '')).pop() || {}).at;
     const hist = [{ t: x.raised, h: `<b>Raised by ${esc(s.name)}</b><div class="muted small">${esc(x.claim)}</div>`, c: 'o' }].concat((x.notes || []).map((n) => ({ t: n.at, h: `<b>${esc(n.by)}</b> · ${esc(n.note)}`, c: n.c || '' })));
     return {
       title: esc(x.id) + ' · ' + esc(x.type), sub: esc(s.name) + ' · ' + esc(P.storeName(s.store)) + ' · raised ' + esc(x.raised),
-      body: `<div class="row wrap">${P.badge(x.status, DTONE[x.status])}${P.badge('Owner: ' + esc(x.owner), 'out')}${P.badge('Due ' + esc(x.due), x.due === 'Today' ? 'warn' : '')}<span class="sp"></span><b>${P.inr(x.amount)}</b></div>
+      body: `<div class="row wrap">${P.badge(x.status, DTONE[x.status])}${P.badge('Owner: ' + esc(esc8 ? escOwner : x.owner), 'out')}${P.badge('Due ' + esc(x.due), x.due === 'Today' ? 'warn' : '')}<span class="sp"></span><b>${P.inr(x.amount)}</b></div>
         <div><div class="sec-t">SE's claim</div><div class="why">${esc(x.claim)}</div></div>
         <div><div class="sec-t">Evidence</div>${P.kvList([['System record', esc(x.evidence)], o ? ['Order', `<a href="${P.L.order(o.id)}">${esc(o.id)}</a> · ${P.inr(o.amount, { full: 1 })} · ${esc(o.status)} · ${esc(o.qualNote)}`] : null, x.kind === 'VIS' ? ['Visit rule', 'GPS within shop radius and dwell ≥ minimum ' + P.illus()] : null, x.kind === 'GATE' ? ['Gate rule', esc(D.cohorts[s.cohort].gate)] : null, ['Cohort', P.cohort(s.cohort)], ['Week', 'W45 · confirmed 14 Nov']])}
           ${x.kind === 'VIS' ? `<div class="note mt8">${P.ic('info').replace('<svg ', '<svg style="width:13px;height:13px" ')} GPS accuracy alone does not prove or disprove a visit — check photo and dwell time.</div>` : ''}</div>
-        <div><div class="sec-t">Decision</div>${done ? `<div class="why">${esc(x.decision || x.status)}</div>` : `<div class="note">${within ? P.permBadge('discrepancy.decide') + ' Within your ₹' + LIMIT + ' limit ' + P.illus() : P.badge('Above your ₹' + LIMIT + ' limit — escalate to VP', 'gold')}</div>
+        <div><div class="sec-t">Decision</div>${esc8 ? `<div class="why">With ${esc(escOwner)}${escAt ? ` since ${esc(escAt)}` : ''}. They decide this case; you’ll see their decision here.</div>` : done ? `<div class="why">${esc(x.decision || x.status)}</div>` : `<div class="note">${within ? P.permBadge('discrepancy.decide') + ' Within your ₹' + LIMIT + ' limit ' + P.illus() : P.badge('Above your ₹' + LIMIT + ' limit — escalate to VP', 'gold')}</div>
           <div class="fld mt8"><label for="dc-n">Note</label><input class="inp" id="dc-n" name="note" placeholder="Reason for your decision (required to reject)"></div>`}</div>
         <div><div class="sec-t">History</div>${P.timeline(hist)}</div>`,
-      foot: done ? `<button class="btn" data-act="inDecide" data-id="${x.id}" data-d="reopen">${P.ic('undo')}Reopen</button>` : `<button class="btn" data-act="inDecide" data-id="${x.id}" data-d="note">Add note</button><span class="sp"></span><button class="btn" data-act="inDecide" data-id="${x.id}" data-d="escalate">${P.ic('up')}Escalate</button><button class="btn danger" data-act="inDecide" data-id="${x.id}" data-d="reject">Reject</button><button class="btn primary" data-act="inDecide" data-id="${x.id}" data-d="approve" ${within ? '' : 'disabled title="Above Manager limit"'}>${P.ic('check')}Approve</button>`,
+      foot: esc8 ? '' /* read-only: nothing to do here, the cross closes it */ : done ? `<button class="btn" data-act="inDecide" data-id="${x.id}" data-d="reopen">${P.ic('undo')}Reopen</button>` : `<button class="btn" data-act="inDecide" data-id="${x.id}" data-d="note">Add note</button><span class="sp"></span><button class="btn" data-act="inDecide" data-id="${x.id}" data-d="escalate">${P.ic('up')}Escalate</button><button class="btn danger" data-act="inDecide" data-id="${x.id}" data-d="reject">Reject</button><button class="btn primary" data-act="inDecide" data-id="${x.id}" data-d="approve" ${within ? '' : 'disabled title="Above Manager limit"'}>${P.ic('check')}Approve</button>`,
     };
   };
   P.A.inDecide = (d) => {

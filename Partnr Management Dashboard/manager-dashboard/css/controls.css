@@ -3345,3 +3345,6 @@ body .app.r-incentives .main .in2-att2 .in2-g2s > div:not(#a):not(#b) { padding:
 body .app.r-incentives .main .in2-att2 .in2-g2s .ic:not(#a):not(#b) { background: #fdf1ef; color: #b4473f; }
 body .app.r-incentives .main .in2-att2 .in2-g2s b:not(#a):not(#b) { font-size: 20px; }
 body .app.r-incentives .main .in2-att2 .in2-g2s em:not(#a):not(#b) { line-height: 15px; color: #5b6478; }
+
+/* 22 Dec user: an escalated dispute shows an Escalated tag next to its title in Needs your attention */
+body .app.r-incentives .main .in2-att2 .in2-tt:not(#a) { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
