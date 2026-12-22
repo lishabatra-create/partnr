@@ -779,3 +779,22 @@ body .app .main .or3 .or9-nc:not(#a):not(#b):not(#c):not(#d) > span { font: 500 
 body .app .main .or3 .or9-nc:not(#a):not(#b):not(#c):not(#d) > b { font: 600 24px/32px Geist, Inter, sans-serif !important; letter-spacing: -0.02em !important; color: #111318 !important; margin: 0 !important; }
 body .app .main .or3 .or9-nc:not(#a):not(#b):not(#c):not(#d) > b { margin-top: auto !important; } /* a two-line label keeps the numbers in one row */
 body .app .main .or3 .or9-vc .or9-ncs:not(#a):not(#b) { flex: none !important; height: auto !important; align-items: stretch; } body .app .main .or3 .or9-vc .or9-rk:not(#a):not(#b) { flex: none !important; }
+
+/* 22 Dec · Ordering customers: newer Figma Split bar (68:247), Legend with numbers (68:136), Number cards (22:726) */
+.or3 .or9-oc:not(#a) { display: flex; flex-direction: column; }
+.or3 .or9-big { display: flex; align-items: baseline; gap: 6px; }
+.or3 .or9-big b { font: 600 24px/32px Geist, Inter, sans-serif; letter-spacing: -0.02em; color: #111318; }
+.or3 .or9-big small { font: 500 12px/18px Geist, Inter, sans-serif; color: #4b5563; }
+.or3 .or9-big span { margin-left: 2px; font: 400 14px/20px Poppins, sans-serif; color: #4b5563; }
+.or3 .or9-mini { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 4px 0 16px; font: 400 12px/18px Poppins, sans-serif; color: #4b5563; }
+.or3 .or9-mini b { font: 500 12px/18px Geist, Inter, sans-serif; color: #111318; }
+.or3 .or9-sb { display: flex; gap: 2px; height: 16px; border-radius: 2px; overflow: visible; }
+.or3 .or9-sb > .or5-sg { position: relative; height: 16px; min-width: 4px; border-radius: 0; }
+.or3 .or9-sb > .or5-sg:first-child { border-radius: 2px 0 0 2px; } .or3 .or9-sb > .or5-sg:last-child { border-radius: 0 2px 2px 0; } .or3 .or9-sb > .or5-sg:only-child { border-radius: 2px; }
+.or3 .or9-oc .or9-lg { margin-top: 16px; }
+.or3 .or9-ncs.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.or3 .or9-nc .v { display: flex; align-items: baseline; gap: 6px; margin-top: auto; white-space: nowrap; min-width: 0; }
+body .app .main .or3 .or9-nc:not(#a):not(#b):not(#c):not(#d) .v > b { font: 600 24px/32px Geist, Inter, sans-serif !important; letter-spacing: -0.02em !important; color: #111318 !important; }
+body .app .main .or3 .or9-nc:not(#a):not(#b):not(#c):not(#d) .v > small { font: 500 12px/18px Geist, Inter, sans-serif !important; color: #4b5563 !important; overflow: hidden; text-overflow: ellipsis; }
+body .app .main .or3 .or9-nc.neg-n:not(#a):not(#b):not(#c):not(#d) .v > b { color: #b42318 !important; }
+body .app .main .or3 .or9-oc .or9-ncs:not(#a):not(#b) { flex: none !important; height: auto !important; }
