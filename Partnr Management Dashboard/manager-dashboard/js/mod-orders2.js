@@ -596,7 +596,7 @@
     const series = ks.map((k2, i) => ({ l: CHL[k2], c: PART[i], v: B.map((b) => b.os.filter((o) => chOf(o) === k2).length), tot: os.filter((o) => chOf(o) === k2).length }));
     const chart = colChart9({ labels: B.map((b) => b.l), series, fut: B.map((b) => !!b.fut), skip: B.length > 16 ? 5 : B.length > 8 ? 2 : 1 });
     const legend = `<div class="or9-lg">${series.map((x) => `<span><i style="background:${x.c}"></i>${esc(x.l)}<b>${pc(x.tot / n)}</b></span>`).join('')}</div>`;
-    return card('SE-assisted and self-placed orders', '', chart + legend, 's6 or9-colc ds-fig');
+    return card('SE-assisted and self-placed orders', '', chart + legend, 's6 or9-colc or9-src ds-fig');
   }
 
   /* 2 · Visit-to-Order Conversion: is the beat plan working? funnels for planned visits, unplanned visits and calls, then the trend */
