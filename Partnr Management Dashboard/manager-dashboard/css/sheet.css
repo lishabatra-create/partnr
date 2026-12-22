@@ -1,0 +1,2 @@
+/* 22 Dec user: every drawer is a side sheet: flush to the top, bottom and right edges of the window, no rounded corners. */
+body .drawer:not(.sys-static):not(#a):not(#b) { top: 0 !important; right: 0 !important; bottom: 0 !important; height: 100vh !important; height: 100dvh !important; max-height: none !important; margin: 0 !important; border-radius: 0 !important; border-top: 0 !important; border-bottom: 0 !important; border-right: 0 !important; }
