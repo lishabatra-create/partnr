@@ -632,8 +632,15 @@
   P.modals.or2ConvL = (m) => {
     const w = win(); const xs = ords(w.a, w.b).filter((o) => (m.k === 'infl' ? chOf(o) === 'self' && pathOf(o) === 'infl' : contact(o) === m.k && (m.k === 'call' || assoc(o).v))).sort((a, b) => b.amount - a.amount);
     const mn = (id) => esc((D.mechById[id] || {}).name || id);
-    const rows = xs.map((o) => `<tr><td>${who(D.seById[o.se], esc(stName(o.store)))}</td><td><b>${mn(o.mech)}</b><small class="or3-sub">${ordBtn(o.id)}</small></td><td>${m.k === 'infl' ? (assoc(o).v ? 'Visit before' : 'Call before') : m.k === 'visit' ? (assoc(o).v.planned ? 'Planned' : 'Unplanned') : (isIn(o) ? 'Incoming' : 'Outgoing')}</td><td class="num"><b>${K(o.amount)}</b></td></tr>`).join('');
-    return { title: m.k === 'visit' ? 'Visits that led to an order' : m.k === 'infl' ? 'Self-placed after an SE visit or call' : 'Calls that led to an order', sub: `${N(xs.length)} orders · ${esc(w.label)}`, wide: true, body: `<div class="t2-mt"><table class="t2-tbl or3-mtb"><thead><tr><th>SE</th><th>Customer and order</th><th>${m.k === 'visit' ? 'Visit' : m.k === 'infl' ? 'SE contact' : 'Call'}</th><th>Value</th></tr></thead><tbody>${rows}</tbody></table></div>` };
+    // 22 Dec user: the three Field conversion pop-ups use the standard table component (sortable headers, 10 per page, footer)
+    const kind = (o) => (m.k === 'infl' ? (assoc(o).v ? 'Visit before' : 'Call before') : m.k === 'visit' ? (assoc(o).v.planned ? 'Planned' : 'Unplanned') : (isIn(o) ? 'Incoming' : 'Outgoing'));
+    const cols = [
+      { k: 'se', l: 'SE', v: (o) => (D.seById[o.se] || {}).name || '', r: (o) => who(D.seById[o.se], esc(stName(o.store))) },
+      { k: 'mech', l: 'Customer and order', v: (o) => (D.mechById[o.mech] || {}).name || o.mech, r: (o) => `<b>${mn(o.mech)}</b><small class="or3-sub">${ordBtn(o.id)}</small>` },
+      { k: 'kind', l: m.k === 'visit' ? 'Visit' : m.k === 'infl' ? 'SE contact' : 'Call', v: kind, r: (o) => esc(kind(o)) },
+      { k: 'amount', l: 'Value', num: 1, r: (o) => `<b>${K(o.amount)}</b>` },
+    ];
+    return { title: m.k === 'visit' ? 'Visits that led to an order' : m.k === 'infl' ? 'Self-placed after an SE visit or call' : 'Calls that led to an order', sub: `${N(xs.length)} orders · ${esc(w.label)}`, wide: true, body: P.table({ id: 'or2-convl-' + m.k, rows: xs, cols, noun: 'orders', bar: false, noCols: true, pageSize: 10, sort: { k: 'amount', d: -1 } }) };
   };
 
   /* 3 · Dark Stores and SEs: one table, the same columns for both, switched by a segmented control */
