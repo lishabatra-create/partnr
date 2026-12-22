@@ -737,8 +737,13 @@
     const dlt0 = dlt; void dlt0; const tiles = `<div class="or7-ts"><div><span>Average order</span><b class="num">${K(aov)}</b></div><div title="Qualifying orders: ₹1,500 or more and not cancelled, returned or undelivered, out of all orders"><span>Orders of ₹1,500+</span><b class="num">${pc(q)}</b></div><div><span>Partnr share of value</span><b class="num">${pc(sh)}</b></div></div>`;
     const txt = `Average order <b>${K(aov)}</b> · <b>${pc(q)}</b> of orders are ₹1,500 or more and count for incentives · Partnr is <b>${pc(sh)}</b> of order value`;
     // 24 Nov user: one bar per value band (share of orders), the same blue gradient as other bars; fills the card without a legend
-    const mx = Math.max(1, ...band.map((b) => b.n)); const rows = `<div class="or5-rows">${band.map((b) => `<div class="r"><span class="l">${esc(b.l.replace('–', ' to '))}</span><span class="t"><i style="width:${Math.round(b.n / mx * 100)}%"></i></span><b class="num">${pc(b.n / Math.max(1, live.length))}</b></div>`).join('')}</div>`; void bar;
-    void txt; void spark; return card('Orders by value', '', rows + `<div class="or7-gap"></div>` + tiles, 's6');
+    // 22 Dec user ("align 'Orders by value' chart, make sure the KPI cards are present"): Figma Ranked bars (newer file, 68:218) and Number cards (22:726).
+    // The bands keep their value order; the biggest band is the main bar (blue gradient), the rest light blue. The longest bar is full width.
+    const mx = Math.max(1, ...band.map((b) => b.n)); const top = band.reduce((a, b) => (b.n > a.n ? b : a), band[0]);
+    const rows = `<div class="or9-rk">${band.map((b) => `<div class="r${b === top && b.n ? ' rk-top' : ''}"><span class="l">${esc(b.l.replace('–', ' to '))}</span><span class="t"><i style="width:${Math.round(b.n / mx * 100)}%"></i></span><b>${N(b.n)}</b><em>${pc(b.n / Math.max(1, live.length))}</em></div>`).join('')}</div>`; void bar;
+    const nc = (l, v, t) => `<div class="or9-nc"${t ? ` title="${esc(t)}"` : ''}><span data-ts="1">${esc(l)}</span><b data-ts="1">${v}</b></div>`; /* data-ts: Figma sizes, the type-scale pass leaves them */
+    const cards = `<div class="or9-ncs">${nc('Average order', K(aov))}${nc('Orders of ₹1,500+', pc(q), 'Qualifying orders: ₹1,500 or more and not cancelled, returned or undelivered, out of all orders')}${nc('Partnr share of value', pc(sh))}</div>`;
+    void txt; void spark; void tiles; return card('Orders by value', '', rows + cards, 's6 or9-vc ds-fig');
   }
 
   /* 4 · Ordering Customers: assigned customers as one bar (repeat · new · reactivated · didn't order) + orders per customer */
