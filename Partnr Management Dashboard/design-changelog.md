@@ -6,6 +6,22 @@ Every visual or content change to the prototype gets one line here: date, page, 
 
 A Claude line always says why the change was made. Older changes (before 30 Nov) were never logged; the two found on 30 Nov are listed at the end.
 
+## 22 Dec 2026 · Overview module: top bar, briefing, broadcast, AI insights, Action Centre wording
+
+User, from screenshots of the Overview module.
+
+- Top bar: "Updated 15:50" is plain text, not clickable. The Data freshness side panel is removed from the code (and its "Feed freshness" button on the VP data-health panel).
+- Morning and Evening briefing: shorter pop-up. The four numbers sit in one row; rows and sections are tighter.
+- Saved views: "Coaching required" removed.
+- Broadcast to SEs: Cities, Dark stores and SEs are three multi-select menus. Each narrows the next, every SE starts ticked and any can be unticked. When is "Send now" or "Schedule"; Schedule shows a date and a time.
+- AI insights: "See full breakdown" only where the link opens the exact list the insight talks about (Team health, Customer base, Live campaigns, Nudges cards). Removed from the five Overview KPI cards and Top selling products.
+- Action Centre, Unresolved cancellation: rows read "Cancelled order of ₹8,160" (also in the case panel and the morning briefing).
+
+(My calls)
+- Which insights keep the link: kept where it lands on the exact SEs, customers or campaign; removed where it only opened a general page (Targets, all products).
+- Menus use the design-system Menu: search from 8 options, Clear and Done at the bottom, selected rows in light navy.
+- Schedule uses the date and time fields already used in Campaigns; default 17:00, earliest date today.
+
 ## 22 Dec 2026 · CM Settings and My profile
 
 Asked by the user unless marked. CM only; VP Settings and the VP profile menu are unchanged. Code: `js/mod-account.js`, `css/account.css`.

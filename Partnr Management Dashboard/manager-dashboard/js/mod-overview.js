@@ -98,7 +98,7 @@
         bar: '', // 24 Nov user: the target sits beside the number instead of a progress bar
         foot: [`<span class="ov-kw ${r < rExp * 0.95 ? 'neg' : ''}">${r < rExp * 0.95 ? 'Behind pace' : 'On pace'}</span>`, // 2 Dec: words first (my call: pace word, then the figure)
          `<span class="ov-kchg" title="${esc(`${R.cmpL}: ${fmt(m, c)}`)}">${dTxt(v, c)}</span>`], // 24 Nov user: no pace text on the KPI cards
-        ai: kpiWords(m, ses, R, r, tp, proj), aiMore: withGeo('#/targets') }; // 24 Nov user: the insight explains and advises in words; the card already shows the numbers
+        ai: kpiWords(m, ses, R, r, tp, proj), aiMore: false }; // 22 Dec user: no See full breakdown on KPI insights (only where the link goes to the exact list) // 24 Nov user: the insight explains and advises in words; the card already shows the numbers
       return P.kpiCard ? P.kpiCard(o).replace('cc5 c5-kpi s3', 'cc5 c5-kpi ov-k') : '';
     }).join('')}</div>`;
     void PJ; return kp; // 3 Dec user: month-end pace is not shown under the KPIs; it is said in the KPI pop-up note (kpiWords) only, for now
@@ -447,7 +447,7 @@
     const where = (id) => { const m = L[id]; if (!m) return 'No sales yet'; const ct = Object.entries(m.ct).sort((a, b) => b[1] - a[1]); const st = Object.entries(m.st).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([k]) => snm(k)); return `Most in ${esc(cnm(ct[0][0]))} · ${esc(st.join(', '))}`; };
     const pz = X.skus.find((x) => x.s.brand === 'Partnr' || x.s.partnr); const nSE = ses.length; const seBy = {}; X.cur.forEach((o) => (o.lines || []).forEach((l) => { (seBy[l.sku] = seBy[l.sku] || new Set()).add(o.se); }));
     const aiT = !pz ? `No Partnr product sold ${esc(X.lab || '')}.` : `${B(P.num((seBy[pz.s.id] || new Set()).size))} of ${P.num(nSE)} SEs sold ${B(esc(pz.s.name))} ${esc(X.lab || '')}, the best selling Partnr product. Ask the rest to pitch it at every visit.`;
-    const topC = card(6, 'ov-pm ov-pm2', `${head('Top selling products', '', `${askAi(aiT, withGeo('#/products2?tab=all'))}${va(withGeo('#/products2?tab=all'), 'Open all products by sales in Products & Brands')}`)}
+    const topC = card(6, 'ov-pm ov-pm2', `${head('Top selling products', '', `${askAi(aiT)}${va(withGeo('#/products2?tab=all'), 'Open all products by sales in Products & Brands')}`)}
       <div class="ov-prl">${top.map((x) => prodRow(x, X, where(x.s.id))).join('') || '<div class="c5-empty">No sales in this period.</div>'}</div>`);
     // least selling: products that sold in this period or the last, lowest first; where they are weakest
     const prevBy = {}; X.prv.forEach((o) => (o.lines || []).forEach((l) => { prevBy[l.sku] = (prevBy[l.sku] || 0) + l.qty * l.price * X.fp; }));

@@ -68,3 +68,18 @@ body .modal:has(.br):not(#a):not(#b) { width: min(720px, calc(100vw - 32px)) !im
 .br-tpop { min-width: 200px; top: calc(100% + 6px); } .br-tpop .opt { gap: 10px; padding: 10px 12px; } .br-tpop .opt svg { color: #4a5672; flex: none; }
 @media (max-width: 600px) { .modal .br .br-g:not(#a) { grid-template-columns: 1fr 1fr; gap: 8px; } .modal .br .br-st:not(#a):not(#b) { padding: 12px !important; } .modal .br .br-att:not(#a):not(#b), .modal .br .br-ai:not(#a):not(#b):not(#c) { padding: 12px !important; } .modal .br .br-r:not(#a):not(#b):not(#c) { gap: 12px; padding: 12px !important; } }
 .modal .br .br-rx > b:not(#a) > span:not(#b) { font: inherit !important; color: inherit !important; }
+
+/* 22 Dec user: the briefing pop-ups were too tall. KPIs in one row of four, tighter rows and sections */
+.modal .br:not(#a):not(#b) { gap: 16px; }
+.modal .br .br-s:not(#a):not(#b) { gap: 8px; }
+.modal .br .br-g:not(#a):not(#b) { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.modal .br .br-st:not(#a):not(#b):not(#c) { padding: 12px 14px !important; gap: 2px; }
+.modal .br .br-st .l:not(#a):not(#b) { font: 500 12px/18px Inter, sans-serif; }
+.modal .br .br-st > b:not(#a):not(#b) { font: 600 22px/28px Geist, Inter, sans-serif !important; }
+.modal .br .br-st > b small:not(#a):not(#b) { font: 500 14px/20px Geist, Inter, sans-serif !important; }
+.modal .br .br-st .s:not(#a):not(#b) { font: 400 12px/18px Inter, sans-serif; }
+.modal .br .br-att:not(#a):not(#b):not(#c), .modal .br .br-ai:not(#a):not(#b):not(#c):not(#d) { padding: 14px 16px !important; gap: 8px; }
+.modal .br .br-r:not(#a):not(#b):not(#c):not(#d) { padding: 10px 14px !important; gap: 12px; }
+.modal .br .br-h h4:not(#a):not(#b) { font: 600 14px/20px Inter, sans-serif !important; }
+.modal .br .br-cf > div:not(#a):not(#b):not(#c) { padding: 12px 14px !important; }
+@media (max-width: 600px) { .modal .br .br-g:not(#a):not(#b) { grid-template-columns: 1fr 1fr; } }

@@ -489,3 +489,31 @@ body.pt-on .modal[data-pu] > .df > .sys-static:not(#a):not(#b):not(#c):not(#d):n
 body.pt-on .modal[data-pu] > .df > .sp:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { display: block !important; flex: 1 1 auto !important; order: -1 !important; }
 body.pt-on .modal[data-pu] > .df:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { padding: 16px 24px !important; gap: 8px !important; border-top: 1px solid #e9ecf1 !important; justify-content: flex-end !important; align-items: center !important; }
 }
+
+/* 22 Dec user: Broadcast to SEs. Cities, Dark stores and SEs as multi-select menus (design system Menu: floating, 32px options,
+   search from 8 options, Clear + Done); When as a segmented control, Schedule shows Date and Time fields */
+.modal .bc-form .bc-to { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.modal .bc-form .bc-f { position: relative; min-width: 0; }
+.modal .bc-form .bc-dd { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 40px; text-align: left; cursor: pointer; background: #fff; }
+.modal .bc-form .bc-dd > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; color: #14224a; }
+.modal .bc-form .bc-dd svg { width: 16px; height: 16px; flex: none; color: #8a93a8; transition: transform .15s; }
+.modal .bc-form .bc-f.open .bc-dd { border-color: #163a7f; box-shadow: 0 0 0 3px #eef3fd; }
+.modal .bc-form .bc-f.open .bc-dd svg { transform: rotate(180deg); }
+.modal .bc-form .bc-menu { position: absolute; z-index: 30; top: calc(100% + 4px); left: 0; width: max(100%, 280px); background: #fff; border: 1px solid #e1e3e8; border-radius: 8px; box-shadow: 0 6px 18px rgba(17, 26, 51, .1); padding: 4px; }
+.modal .bc-form .bc-f:last-child .bc-menu { left: auto; right: 0; }
+.modal .bc-form .bc-q { display: flex; align-items: center; gap: 8px; height: 32px; margin: 4px 4px 6px; padding: 0 10px; border: 1px solid #e1e3e8; border-radius: 6px; }
+.modal .bc-form .bc-q svg { width: 14px; height: 14px; color: #8a93a8; flex: none; }
+.modal .bc-form .bc-q input { border: 0; outline: 0; flex: 1; min-width: 0; font-size: 14px; background: none; }
+.modal .bc-form .bc-opts { max-height: 240px; overflow-y: auto; }
+.modal .bc-form .bc-opt { display: flex; align-items: center; gap: 10px; min-height: 32px; padding: 4px 8px; border-radius: 6px; cursor: pointer; font-size: 14px; color: #1f2533; }
+.modal .bc-form .bc-opt:hover { background: #f6f7f9; }
+.modal .bc-form .bc-opt.on { background: #eef3fd; }
+.modal .bc-form .bc-opt input { margin: 0; flex: none; }
+.modal .bc-form .bc-opt > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.modal .bc-form .bc-opt small { flex: none; font-size: 12px; color: #687083; }
+.modal .bc-form .bc-opt img.av { width: 20px; height: 20px; flex: none; }
+.modal .bc-form .bc-none { padding: 10px 8px; font-size: 12px; color: #687083; }
+.modal .bc-form .bc-mf { display: flex; align-items: center; gap: 8px; margin-top: 4px; padding: 8px 4px 4px; border-top: 1px solid #eceef3; }
+.modal .bc-form .bc-seg { align-self: flex-start; }
+@media (max-width: 600px) { .modal .bc-form .bc-to { grid-template-columns: 1fr; } .modal .bc-form .bc-menu, .modal .bc-form .bc-f:last-child .bc-menu { left: 0; right: auto; width: 100%; } }
+.modal .bc-form .bc-q input:not(#a):not(#b) { height: 30px !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; background: none !important; border-radius: 0 !important; min-height: 0 !important; }

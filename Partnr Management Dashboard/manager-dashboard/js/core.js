@@ -22,8 +22,7 @@
     views: [
       { id: 'v1', name: 'My Red & Yellow SEs', href: '#/team?view=all&band=red,yellow', sys: true },
       { id: 'v2', name: 'Stores behind target', href: '#/analytics?view=store&behind=1', sys: true },
-      { id: 'v3', name: 'Not checked in today', href: '#/team?view=attendance&att=nci,absent', sys: true },
-      { id: 'v4', name: 'Coaching required', href: '#/team?view=coaching', sys: true },
+      { id: 'v3', name: 'Not checked in today', href: '#/team?view=attendance&att=nci,absent', sys: true }, // 22 Dec user: Coaching required removed
       { id: 'v5', name: 'High-value win-backs', href: '#/mechanics?tab=opportunities&opp=reactivation', sys: true },
     ],
     lastFilters: null,
@@ -130,7 +129,7 @@
   P.kchip = (cur, prev, o = {}) => { const c = P.chg(cur, prev); if (c == null || !isFinite(c)) return ''; const up = o.inv ? c < 0 : c > 0; const flat = Math.abs(c) < 0.005; return `<span class="c5-chip ${flat ? '' : up ? 'up' : 'dn'}" title="${esc(o.t || P.per().cmpL)}">${flat ? '' : c > 0 ? '▲ ' : '▼ '}${o.pp ? (Math.abs(cur - prev) * 100).toFixed(1) + ' pp' : (Math.abs(c) * 100).toFixed(1) + '%'}</span>`; };
   P.ktag = (t, tone) => `<span class="c5-chip ${tone || ''}">${t}</span>`;
   P.kbar = (v, exp, segs) => { const W = (x) => Math.max(0, Math.min(100, x * 100)).toFixed(1) + '%'; if (segs) { const t = segs.reduce((a, x) => a + x.v, 0) || 1; return `<div class="cc-sb">${segs.filter((x) => x.v > 0).map((x) => `<i class="${x.h ? 'cc-hatch' : ''}" style="flex:${x.v / t};${x.h ? '' : 'background:' + x.c}" title="${esc(x.l)}: ${P.num(x.v)}"></i>`).join('')}</div>`; } return `<div class="cc-tb"><i style="width:${W(v)}"></i>${exp != null ? `<b style="left:${W(exp)}" title="Expected by now"></b>` : ''}</div>`; };
-  P.kpiCard = (o) => `${o.ai && P.kaiKey ? `<div role="button" tabindex="0" class="cc5 c5-kpi s3 kpi-ai ${o.on ? 'on' : ''} ${o.tone || ''}" data-act="kaiOpen" data-k="${P.kaiKey(o.ai, o.aiMore || o.href)}" ${o.t ? `title="${esc(o.t)}"` : ''}>` : (o.href ? `<a class="cc5 c5-kpi s3 ${o.on ? 'on' : ''} ${o.tone || ''}" href="${o.href}" ${o.t ? `title="${esc(o.t)}"` : ''}>` : `<div class="cc5 c5-kpi s3 c5-kpi-static ${o.tone || ''}" ${o.t ? `title="${esc(o.t)}"` : ''}>`)}<div class="c5-kh"><span>${o.l}</span><span class="c5-ic">${P.ic(o.icon || 'activity')}</span></div><div class="c5-hero"><b class="num">${o.v}</b>${o.chip || ''}</div>${o.vs ? `<div class="c5-vs">${o.vs}</div>` : ''}${o.bar || ''}${o.cmp ? P.kFoot(o.cmp) : `<div class="c5-pace">${(o.foot || []).map((x) => `<span>${x}</span>`).join('')}</div>`}${o.ai && P.kaiKey ? '</div>' : o.href ? '</a>' : '</div>'}`;
+  P.kpiCard = (o) => `${o.ai && P.kaiKey ? `<div role="button" tabindex="0" class="cc5 c5-kpi s3 kpi-ai ${o.on ? 'on' : ''} ${o.tone || ''}" data-act="kaiOpen" data-k="${P.kaiKey(o.ai, o.aiMore === false ? '' : (o.aiMore || o.href))}" ${o.t ? `title="${esc(o.t)}"` : ''}>` : (o.href ? `<a class="cc5 c5-kpi s3 ${o.on ? 'on' : ''} ${o.tone || ''}" href="${o.href}" ${o.t ? `title="${esc(o.t)}"` : ''}>` : `<div class="cc5 c5-kpi s3 c5-kpi-static ${o.tone || ''}" ${o.t ? `title="${esc(o.t)}"` : ''}>`)}<div class="c5-kh"><span>${o.l}</span><span class="c5-ic">${P.ic(o.icon || 'activity')}</span></div><div class="c5-hero"><b class="num">${o.v}</b>${o.chip || ''}</div>${o.vs ? `<div class="c5-vs">${o.vs}</div>` : ''}${o.bar || ''}${o.cmp ? P.kFoot(o.cmp) : `<div class="c5-pace">${(o.foot || []).map((x) => `<span>${x}</span>`).join('')}</div>`}${o.ai && P.kaiKey ? '</div>' : o.href ? '</a>' : '</div>'}`;
   /* 8 Dec user (reference screenshot): the KPI foot is the change against the last period, "▲ +3.1%" in colour then "vs last week" in grey regular.
      cmp = { c: relative change, d: absolute change (counts shown as ▲ 4), l: label, inv: true when down is good }. Status lines move into the card's tooltip. */
   { const kc0 = P.kpiCard; P.kpiCard = (o) => { if (o.cmp && o.foot && o.foot.length) { const ft = o.foot.map((x) => String(x || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').replace(/ ([,.])/g, '$1').trim()).filter(Boolean).join('. '); if (ft) o = Object.assign({}, o, { t: [o.t, ft].filter(Boolean).join('. ') }); } return kc0(o); }; }
@@ -642,7 +641,7 @@
     }
     return `<div class="ctxbar" role="group" aria-label="Current context">
       <span class="ctx-i ctx-per" data-stop="1"><button type="button" class="ctx-click ${P.S.pop === 'period' ? 'on' : ''}" data-act="pop" data-id="period" aria-haspopup="true" title="Change the time period (applies on every page)">${P.ic('calendar')}<b>${esc(P.dateCtx())}</b>${P.ic('down')}</button>${P.S.pop === 'period' ? periodPop() : ''}</span>
-      <span class="fresh ctx-i" data-act="drawer" data-n="freshness" title="Data freshness by source"><span class="d ${stale ? 'w' : ''}"></span>Updated ${D.nowL}${stale ? ' · <b class="fresh-warn">1 source delayed</b>' : ''}</span>
+      <span class="fresh ctx-i fresh-ro"><span class="d ${stale ? 'w' : ''}"></span>Updated ${D.nowL}${stale ? ' · <b class="fresh-warn">1 source delayed</b>' : ''}</span>
       <button class="ctx-link" data-act="drawer" data-n="kpidefs" title="Every KPI definition in one place">${P.ic('info')}KPI Definitions</button>
     </div>
     <div class="fbar fbar-main" role="group" aria-label="Page filters">
@@ -689,7 +688,7 @@
       <div class="search" data-stop="1"><label>${P.ic('search')}<span class="sr">Global search</span><input id="gsearch" data-in="gsearch" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="gsearch-pop" aria-expanded="${!!(s.open && s.q)}" placeholder="Search SEs, customers, phone, stores, orders…" value="${esc(s.q)}"></label>${s.q ? `<button type="button" class="search-x" data-act="sclear" aria-label="Clear search" title="Clear search">${P.ic('x')}</button>` : '<kbd>/</kbd>'}${s.open && s.q.trim() ? searchResults() : ''}</div>
       <span class="sp"></span>
       <span class="brsw" role="group" aria-label="Open the daily briefing (demo)" title="Demo: open the daily briefing"><button type="button" data-act="modal" data-n="brMorning">Morning</button><button type="button" data-act="modal" data-n="brEvening">Evening</button></span>
-      <span class="fresh2"><button type="button" class="fresh2-t" data-act="drawer" data-n="freshness" title="Data freshness by source">Updated ${D.nowL}</button><button type="button" class="fresh2-r" data-act="dataRefresh" aria-label="Refresh data" title="Refresh data">${P.ic('refresh')}</button></span>
+      <span class="fresh2"><span class="fresh2-t">Updated ${D.nowL}</span><button type="button" class="fresh2-r" data-act="dataRefresh" aria-label="Refresh data" title="Refresh data">${P.ic('refresh')}</button></span>
       ${P.briefBtn ? P.briefBtn() : ''}
       ${rc.noFilters ? '' : `<span style="position:relative"><button class="icon-btn ${P.S.pop === 'views' ? 'on' : ''}" data-act="pop" data-id="views" aria-label="Saved views" title="Saved views">${P.ic('layers')}</button>${P.S.pop === 'views' ? viewsPop() : ''}</span>`}
       <button class="icon-btn" data-act="modal" data-n="broadcast" aria-label="Broadcast" title="Broadcast to SEs">${P.ic('megaphone')}</button>
@@ -954,26 +953,48 @@
   const gateL = (g) => [g.dup.length ? g.dup.length + ' skipped (already nudged)' : '', g.cap.length ? g.cap.length + ' skipped (daily cap of ' + NCAP + ')' : ''].filter(Boolean).join(' · ');
   /* 22 Dec user: Broadcast. Pick who it goes to (all SEs, a city, a dark store, a cohort, behind pace, gate at risk); no phone mockup; one plain note */
   const BC_DEF = 'Win-back offer live: 7% off, up to ₹300, on ₹1,500+. Valid till 30 Nov.';
-  const bcGroups = () => { const ses = P.ses(); const uniq = (f) => [...new Set(ses.map(f).filter((x) => x && x !== 'None'))];
-    return { ses, city: uniq((s) => s.city).map((id) => [id, (D.cityById[id] || {}).name || id]).sort((x, y) => x[1].localeCompare(y[1])), store: uniq((s) => s.store).map((id) => [id, P.storeName ? P.storeName(id) : id]).sort((x, y) => x[1].localeCompare(y[1])), cohort: uniq((s) => s.cohort).map((c) => [c, c]) }; };
-  const bcSes = (m) => { const G = bcGroups(); const a = m.aud || 'all'; const pick = m.pick || ((G[a] || [])[0] || [])[0];
-    return a === 'city' ? G.ses.filter((s) => s.city === pick) : a === 'store' ? G.ses.filter((s) => s.store === pick) : a === 'cohort' ? G.ses.filter((s) => s.cohort === pick) : a === 'behind' ? G.ses.filter((s) => s.band === 'red') : a === 'gate' ? G.ses.filter((s) => s.gate === 'atrisk') : G.ses; };
-  P.C.bcAud = (v) => { if (P.S.modal) { P.S.modal.aud = v; P.S.modal.pick = null; } };
-  P.C.bcPick = (v) => { if (P.S.modal) P.S.modal.pick = v; };
+  /* 22 Dec user: Broadcast. Pick any mix of cities, dark stores and SEs (multi-select menus, each narrowing the next; every SE ticked, untick any).
+     When: Send now, or Schedule with a date and a time. */
+  const bcIso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const bcB = (m) => { m.city = m.city || []; m.store = m.store || []; m.off = m.off || {}; return m; };
+  const bcOpts = (m) => { const all = P.ses(); bcB(m);
+    const inC = all.filter((s) => !m.city.length || m.city.includes(s.city));
+    const city = [...new Set(all.map((s) => s.city).filter(Boolean))].map((id) => [id, (D.cityById[id] || {}).name || id, all.filter((s) => s.city === id).length]).sort((x, y) => x[1].localeCompare(y[1]));
+    const store = [...new Set(inC.map((s) => s.store).filter(Boolean))].map((id) => [id, (P.storeName ? P.storeName(id) : id).replace(/ \(.*\)$/, ''), inC.filter((s) => s.store === id).length]).sort((x, y) => x[1].localeCompare(y[1]));
+    const pool = inC.filter((s) => !m.store.length || m.store.includes(s.store)).sort((x, y) => x.name.localeCompare(y.name));
+    return { all, city, store, pool, list: pool.filter((s) => !m.off[s.id]) }; };
+  const bcSes = (m) => bcOpts(m).list;
+  P.A.bcDd = (d) => { const m = P.S.modal; if (m) m.dd = m.dd === d.k ? null : d.k; };
+  P.C.bcTog = (v, el) => { const m = P.S.modal; if (!m) return; bcB(m); const k = el.dataset.k, id = el.dataset.id;
+    if (k === 'se') { if (v) delete m.off[id]; else m.off[id] = 1; return; }
+    m[k] = v ? [...new Set(m[k].concat(id))] : m[k].filter((x) => x !== id);
+    if (k === 'city') { const ok = new Set(bcOpts(m).store.map((x) => x[0])); m.store = m.store.filter((x) => ok.has(x)); } };
+  P.A.bcClr = (d) => { const m = P.S.modal; if (!m) return; bcB(m); if (d.k === 'se') { const O = bcOpts(m); if (d.v === 'all') m.off = {}; else O.pool.forEach((s) => { m.off[s.id] = 1; }); } else { m[d.k] = []; if (d.k === 'city') m.store = []; } };
+  P.I.bcQ = (v, el) => { const q = String(v || '').toLowerCase().trim(); const box = el.closest('.bc-menu'); if (box) box.querySelectorAll('.bc-opt').forEach((l) => { l.style.display = !q || l.textContent.toLowerCase().includes(q) ? '' : 'none'; }); return false; };
+  P.A.bcWhen = (d) => { const m = P.S.modal; if (m) { m.when = d.v; m.dd = null; } };
+  P.C.bcAt = (v, el) => { const m = P.S.modal; if (m) m[el.dataset.k] = v; return false; };
   P.I.bcText = (v) => { if (P.S.modal) P.S.modal.text = v; return false; };
   P.modals.broadcast = (m) => {
-    const G = bcGroups(); const a = m.aud || 'all'; const list = bcSes(m);
-    const opt = (v, l, cur) => `<option value="${esc(v)}" ${v === cur ? 'selected' : ''}>${esc(l)}</option>`;
-    const AUD = [['all', `All my SEs (${G.ses.length})`], ['city', 'A city'], ['store', 'A dark store'], ['cohort', 'A cohort'], ['behind', `SEs behind pace (${G.ses.filter((s) => s.band === 'red').length})`], ['gate', `Gate at risk (${G.ses.filter((s) => s.gate === 'atrisk').length})`]];
-    const sub = G[a] ? `<div class="fld"><label for="b-pk">${{ city: 'City', store: 'Dark store', cohort: 'Cohort' }[a]}</label><select class="inp" id="b-pk" name="pick" data-ch="bcPick">${G[a].map(([v, l]) => opt(v, `${l} (${G.ses.filter((s) => s[a === 'store' ? 'store' : a] === v).length} SEs)`, m.pick || G[a][0][0])).join('')}</select></div>` : '';
+    bcB(m); const O = bcOpts(m); const dd = m.dd || null; const today = bcIso(D.now || new Date());
+    const val = (k, opts) => { const sel = m[k]; if (!sel.length) return k === 'city' ? 'All cities' : 'All dark stores'; const nm = (opts.find((o) => o[0] === sel[0]) || [0, sel[0]])[1]; return sel.length > 1 ? `${nm} +${sel.length - 1}` : nm; };
+    const seVal = O.list.length === O.pool.length ? `All ${O.pool.length} SEs` : `${O.list.length} of ${O.pool.length} SEs`;
+    const opt = (k, id, label, sub, on, photo) => `<label class="bc-opt${on ? ' on' : ''}"><input type="checkbox" ${on ? 'checked' : ''} data-ch="bcTog" data-k="${k}" data-id="${esc(id)}">${photo != null ? P.av(label, photo, 'xs') : ''}<span>${esc(label)}</span><small>${esc(sub)}</small></label>`;
+    const menu = (k, items, foot) => `<div class="bc-menu" role="listbox" aria-multiselectable="true">${items.length >= 8 ? `<label class="bc-q">${P.ic('search')}<input type="search" placeholder="Search" data-in="bcQ" autocomplete="off" aria-label="Search"></label>` : ''}<div class="bc-opts">${items.join('') || '<div class="bc-none">Nothing to pick in this selection</div>'}</div><div class="bc-mf">${foot}<span class="sp"></span><button type="button" class="btn sm" data-act="bcDd" data-k="${k}">Done</button></div></div>`;
+    const field = (k, label, value, items, foot) => `<div class="fld bc-f${dd === k ? ' open' : ''}"><label>${label}</label><button type="button" class="inp bc-dd" data-act="bcDd" data-k="${k}" aria-haspopup="listbox" aria-expanded="${dd === k}"><span>${esc(value)}</span>${P.ic('down')}</button>${dd === k ? menu(k, items, foot) : ''}</div>`;
+    const cityF = field('city', 'Cities', val('city', O.city), O.city.map(([id, l, n]) => opt('city', id, l, `${n} SE${n === 1 ? '' : 's'}`, m.city.includes(id))), `<button type="button" class="linkbtn" data-act="bcClr" data-k="city">Clear</button>`);
+    const storeF = field('store', 'Dark stores', val('store', O.store), O.store.map(([id, l, n]) => opt('store', id, l, `${n} SE${n === 1 ? '' : 's'}`, m.store.includes(id))), `<button type="button" class="linkbtn" data-act="bcClr" data-k="store">Clear</button>`);
+    const seF = field('se', 'SEs', seVal, O.pool.map((s) => opt('se', s.id, s.name, s.att && s.att.status === 'leave' ? 'On leave' : (P.storeName ? P.storeName(s.store) : s.store).replace(/ \(.*\)$/, ''), !m.off[s.id], s.photo)), O.list.length === O.pool.length ? `<button type="button" class="linkbtn" data-act="bcClr" data-k="se" data-v="none">Clear all</button>` : `<button type="button" class="linkbtn" data-act="bcClr" data-k="se" data-v="all">Select all</button>`);
+    const sch = m.when === 'later';
+    const seg = `<div class="pseg bc-seg" role="tablist" aria-label="When">${[['now', 'Send now'], ['later', 'Schedule']].map(([k, l]) => `<button type="button" role="tab" aria-selected="${(k === 'later') === sch}" class="${(k === 'later') === sch ? 'on' : ''}" data-act="bcWhen" data-v="${k}">${l}</button>`).join('')}</div>`;
+    const at = sch ? `<div class="two bc-at"><div class="fld"><label for="b-d">Date</label><input type="date" class="inp" id="b-d" name="date" data-ch="bcAt" data-k="date" min="${today}" value="${esc(m.date || today)}"></div><div class="fld"><label for="b-h">Time</label><input type="time" class="inp" id="b-h" name="time" data-ch="bcAt" data-k="time" value="${esc(m.time || '17:00')}"></div></div>` : '';
     return {
       title: 'Broadcast to SEs', sub: 'One message to many SEs, sent to their Partnr Sales app.',
-      body: `<div class="form">
-        <div class="${sub ? 'two' : ''}"><div class="fld"><label for="b-aud">Send to</label><select class="inp" id="b-aud" name="aud" data-ch="bcAud">${AUD.map(([v, l]) => opt(v, l, a)).join('')}</select></div>${sub}</div>
-        <div class="fld"><label for="b-t">Message</label><textarea class="inp" id="b-t" name="text" data-in="bcText" maxlength="160">${esc(m.text != null ? m.text : BC_DEF)}</textarea><span class="hint">Goes to ${list.length} SE${list.length === 1 ? '' : 's'}. SEs already nudged on the same topic today are skipped.</span></div>
-        <div class="fld"><label for="b-w">When</label><select class="inp" id="b-w" name="when"><option value="">Send now</option><option>Today 13:00</option><option>Tomorrow 08:30</option></select></div>
+      body: `<div class="form bc-form">
+        <div class="bc-to">${cityF}${storeF}${seF}</div>
+        <div class="fld"><label for="b-t">Message</label><textarea class="inp" id="b-t" name="text" data-in="bcText" maxlength="160">${esc(m.text != null ? m.text : BC_DEF)}</textarea><span class="hint">Goes to ${O.list.length} SE${O.list.length === 1 ? '' : 's'}. SEs already nudged on the same topic today are skipped.</span></div>
+        <div class="fld"><label>When</label>${seg}</div>${at}
       </div>`,
-      foot: `<span class="sp"></span><button class="btn primary" data-act="broadcastSend">${P.ic('megaphone')}Send broadcast</button>`,
+      foot: `<span class="sp"></span><button class="btn primary" data-act="broadcastSend" ${O.list.length ? '' : 'disabled'}>${P.ic('megaphone')}${sch ? 'Schedule broadcast' : 'Send broadcast'}</button>`,
     };
   };
   P.I.nprev = (v) => { const el = typeof document !== 'undefined' && document.getElementById('nprev'); if (el) el.textContent = v || 'Your message appears here'; return false; };
@@ -988,13 +1009,15 @@
     P.S.modal = null; P.toast((v.when ? 'Nudge scheduled · ' + v.when : 'Nudge sent to ' + n.audience) + (sk ? ' · ' + sk : ''), { link: ['View', '#/nudges?tab=history'] });
   };
   P.A.broadcastSend = () => {
-    const m = P.S.modal || {}; const v = P.vals('.modal'); const ses = bcSes(m); const text = v.text || m.text || BC_DEF;
+    const m = bcB(P.S.modal || {}); const v = P.vals('.modal'); const ses = bcSes(m); const text = v.text || m.text || BC_DEF;
+    if (!ses.length) { P.toast('Pick at least one SE', { err: 1 }); return false; }
     const g = P.nudgeGate(ses.map((s) => s.id), text); const sk = gateL(g);
     if (!g.ok.length) { P.toast('Nothing sent · ' + sk, { err: 1 }); return false; }
-    const G = bcGroups(); const a = m.aud || 'all'; const pk = m.pick || ((G[a] || [])[0] || [])[0]; const nm = G[a] ? ((G[a].find((x) => x[0] === pk) || [])[1] || '') : '';
-    const aud = { all: 'All SEs', city: nm, store: nm, cohort: nm + ' cohort', behind: 'Behind pace', gate: 'Gate at risk' }[a] || 'SEs';
-    const n = P.sendNudge({ text, ses: g.ok, source: 'Broadcast', audience: aud + ' (' + g.ok.length + ')', pri: 'Medium', schedule: v.when || null }); n.ses = g.ok; n.ack = false;
-    P.S.modal = null; P.toast((v.when ? 'Broadcast scheduled for ' : 'Broadcast sent to ') + g.ok.length + ' SEs' + (sk ? ' · ' + sk : ''), { link: ['View', '#/nudges?tab=history'] });
+    const O = bcOpts(m); const nm = (k, opts) => m[k].map((id) => (opts.find((o) => o[0] === id) || [0, id])[1]).join(', ');
+    const aud = O.list.length < O.pool.length ? 'Selected SEs' : m.store.length ? nm('store', O.store) : m.city.length ? nm('city', O.city) : 'All SEs';
+    let when = null; if (m.when === 'later') { const d = m.date || bcIso(D.now || new Date()); const t = m.time || '17:00'; const dt = new Date(d + 'T00:00'); when = `${dt.getDate()} ${dt.toLocaleString('en-GB', { month: 'short' })}, ${t}`; }
+    const n = P.sendNudge({ text, ses: g.ok, source: 'Broadcast', audience: aud + ' (' + g.ok.length + ')', pri: 'Medium', schedule: when }); n.ses = g.ok; n.ack = false;
+    P.S.modal = null; P.toast((when ? `Broadcast scheduled for ${when} · ` : 'Broadcast sent to ') + g.ok.length + ' SEs' + (sk ? ' · ' + sk : ''), { link: ['View', '#/nudges?tab=history'] });
   };
   P.modals.task = (m) => {
     const ids = P.list(m.ses || m.ids || m.se);
@@ -1045,8 +1068,7 @@
   P.A.message = (d) => { P.S.modal = Object.assign({ n: 'message' }, d); };
   P.A.call = (d) => { P.S.modal = Object.assign({ n: 'call' }, d); };
 
-  /* ---------- Shared drawers: advanced filters, freshness ---------- */
-  P.drawers.freshness = () => ({ title: 'Data freshness', sub: 'Not all sources update in real time. Values reflect the last successful sync.', body: `<div class="list">${Object.values(D.freshness).map((f) => `<div class="li"><span class="sev ${f.ok ? 'positive' : 'warning'}"></span><div class="lm"><div class="lt">${esc(f.label)}</div><div class="ls">${esc(f.cadence)}</div></div><div class="right"><b>${esc(f.at)}</b><div class="small ${f.ok ? 'muted' : 'warn-t'}">${f.ok ? 'On time' : esc(f.note)}</div></div></div>`).join('')}</div>${P.err('Call recordings are 44 min behind. AI flags for recent calls may be missing.', '')}<a class="btn" href="#/admin?tab=data">${P.ic('settings')}Data-source status</a>` });
+  /* ---------- Shared drawers: advanced filters (22 Dec user: the Data freshness drawer is removed; "Updated 15:50" is plain text) ---------- */
 
   /* ================= Phase 1 · Config registry (every unconfirmed value is a setting) ================= */
   const cfgItem = (id, group, label, value, type, o = {}) => Object.assign({ id, group, label, value, type, owner: 'Sales ops (central)', illustrative: true, effective: 'W46', history: [{ value, week: 'W46', reason: 'Initial value (illustrative)', by: 'System', at: '1 Nov' }] }, o);

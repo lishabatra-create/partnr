@@ -3360,3 +3360,7 @@ table th.chk, table td.chk, table.t th:has(> input[type="checkbox"]), table.t td
 .app .cx-k6 .cx-k6-pc .c5-chip { padding: 0 !important; background: none !important; border: 0 !important; font-size: 13px; }
 .app .cx-k6 .cx-k6-l { display: inline !important; overflow: hidden; text-overflow: ellipsis; min-width: 0; font-size: 13px; }
 .app .cx-k6 .cx-k6-l::before { content: "· "; color: #9aa2b5; }
+/* 22 Dec user: "Updated 15:50" is plain text, not clickable */
+.r-command .fresh2-t, .fresh.fresh-ro, .ctxbar .fresh.fresh-ro { cursor: default; }
+.r-command .fresh2-t:hover { color: var(--muted); }
+.fresh.fresh-ro:hover { background: none; }
