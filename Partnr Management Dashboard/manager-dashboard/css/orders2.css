@@ -833,3 +833,18 @@ body .app .main .or3 .or9-colc .or3-rr:not(#a) b.neg { color: #b42318; }
 body .app .main .or3 .or9-ring .c b:not(#a) { font: 600 24px/32px Geist, Inter, sans-serif; letter-spacing: -0.02em; color: #111318; }
 body .app .main .or3 .or9-ring .c span:not(#a) { font: 400 12px/18px Poppins, sans-serif; letter-spacing: -0.01em; color: #4b5563; }
 .or3 .or9-lg.v { flex-direction: column; flex-wrap: nowrap; gap: 12px; margin-top: 0; }
+
+/* 22 Dec · Order performance by geography: just the table (Figma Table, end to end) with the newer Figma AI strip above it */
+.or3 .or9-geo { margin-top: 16px; display: flex; flex-direction: column; gap: 16px; }
+.or3 .or9-geo #or-sec-geo { scroll-margin-top: 64px; }
+.or3 .or9-strip { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1px solid #3769df; border-radius: 8px; background: linear-gradient(168.09deg, #bfd3fe 10.94%, #dee6ff 42.49%, #f9e8ae 89.06%); }
+.or3 .or9-strip img { flex: none; width: 20px; height: 20px; }
+.or3 .or9-strip p { flex: 1; min-width: 0; margin: 0; font: 400 14px/22px Poppins, sans-serif; color: #111318; }
+.or3 .or9-strip p b { font-weight: 600; }
+/* the card-around-every-table rule (4 Dec) gives way here: the table itself is the one box, title bar inside its border (Figma Table, end to end) */
+body .app .main .or3 section.or9-geo.ds-tcard:not(#a):not(#b):not(#c), body .app .main .or3 section.or9-geo:not(#a):not(#b):not(#c) { background: none !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+body .app .main .or3 .or9-geo .tbl-wrap:not(#a):not(#b):not(#c) { background: #fff !important; border: 1px solid #e9ecf1 !important; border-radius: 8px !important; overflow: hidden !important; }
+body .app .main .or3 .or9-geo .tbl-wrap > .tbar:not(#a):not(#b):not(#c) { margin: 0 !important; padding: 12px 16px !important; min-height: 64px; box-sizing: border-box; align-items: center; }
+body .app .main .or3 .or9-geo .tbl-wrap > .tbar .tt:not(#a) { font: 600 16px/20px Poppins, sans-serif; letter-spacing: -0.01em; color: #111318; }
+body .app .main .or3 .or9-geo .tbl-wrap > .tscroll:not(#a):not(#b):not(#c) { border: 0 !important; border-top: 1px solid #e9ecf1 !important; border-radius: 0 !important; }
+body .app .main .or3 .or9-geo .tbl-wrap > .tfoot:not(#a):not(#b):not(#c) { margin: 0 !important; padding: 12px 16px !important; border-top: 1px solid #e9ecf1 !important; }

@@ -865,8 +865,10 @@
       void oos; void stS; const rest = os.filter((o) => !isCan(o) && delayed(o) && key(o) !== dTop.id);
       const top2 = Object.entries(P.groupBy(dx, dlyWhy)).map(([r, x]) => ({ r, a: x.length / dx.length, b: rest.filter((o) => dlyWhy(o) === r).length / Math.max(1, rest.length) })).sort((x, y) => y.a - x.a)[0];
       why = `<b>${esc(dTop.name)}</b> has the most delays, mostly because orders were <b>${esc({ 'Out-of-stock part': 'waiting on out-of-stock parts', 'Rider shortage': 'short of riders', 'Placed after the last dispatch': 'placed after the last dispatch', 'Shop closed at delivery': 'arriving when the shop was closed' }[top2.r])}</b>${top2.a > top2.b * 1.2 ? ', far more than elsewhere' : ''}. ${DLY_FIX[top2.r]}`; }
-    const ins = why ? `<div class="ds-ai ai-sum or3-ai or7-gai" role="note" title="${esc(String(why).replace(/<[^>]+>/g, ''))}">${P.ic('sparkle')}<span>${why}</span></div>` : '';
-    return `<section class="or3-log2 or7-geo"><div class="or3-lh"><h3 id="or-sec-geo">Order Performance by Geography</h3>${sw}</div>${ins}${P.table({ id: 'or2-geo-' + v, rows, cols, noun: { city: 'cities', se: 'SEs', store: 'stores' }[v], bar: false, noCols: true, export: false, pageSize: 10, sort: { k: 'n', d: -1 }, rowGo: v === 'se' ? (r) => P.L.se(r.id, 'vc') : null })}</section>`; // 23 Nov comment: no footnote under the table
+    // 22 Dec user ("keep 'Order performance by geography' as just a table and also update the ai strip"): the newer Figma AI strip (24:923) above,
+    // then the table on its own (Table, end to end: 55:1474) with its title and the City · Dark store · SE switch in the table's own top bar, no card around it
+    const ins = why ? `<div class="or9-strip" role="note"><img src="assets/ai-sparkle-figma.svg" width="20" height="20" alt=""><p>${why}</p></div>` : '';
+    return `<section class="or9-geo">${ins}${P.table({ id: 'or2-geo-' + v, title: '<span id="or-sec-geo">Order performance by geography</span>', tail: sw, rows, cols, noun: { city: 'cities', se: 'SEs', store: 'stores' }[v], noCols: true, export: false, pageSize: 10, sort: { k: 'n', d: -1 }, rowGo: v === 'se' ? (r) => P.L.se(r.id, 'vc') : null })}</section>`; // 23 Nov comment: no footnote under the table
   }
 
   /* Cancellations and Win-back (23 Nov user: one section): reasons by who fixes them, beside the recovery funnel */
