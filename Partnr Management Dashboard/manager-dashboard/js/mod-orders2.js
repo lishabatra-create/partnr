@@ -626,8 +626,16 @@
   }
   P.modals.or2Wasted = () => {
     const L = wasted(); const bySe = Object.entries(P.groupBy(L, (x) => x.se.id)).sort((a, b) => b[1].length - a[1].length);
-    const rows = bySe.map(([sid, xs]) => `<tr><td>${who(D.seById[sid], esc(stName(D.seById[sid].store)))}</td><td><b class="num">${N(xs.length)}</b> customers<small class="or3-sub">${esc(xs.slice(0, 3).map((x) => x.mc.name).join(', '))}${xs.length > 3 ? '…' : ''}</small></td><td class="num">${N(P.sum(xs, 'n'))}</td><td class="act">${cn(sid, 'You have visited some customers 3 or more times in two weeks without an order. Ask what stops them ordering, or tell me if they should come off your beat.')}</td></tr>`).join('');
-    return { title: 'Visited 3+ times, no order', sub: `${N(L.length)} customers · last 14 days · ask the SE what is blocking the order, or drop them from the beat`, wide: true, body: `<div class="t2-mt"><table class="t2-tbl or3-mtb"><thead><tr><th>SE</th><th>Customers</th><th>Visits</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>` };
+    // 22 Dec user: standard table component (sortable headers, 10 per page, footer), like the other Field conversion pop-ups
+    const msg = 'You have visited some customers 3 or more times in two weeks without an order. Ask what stops them ordering, or tell me if they should come off your beat.';
+    const rows = bySe.map(([sid, xs]) => ({ id: sid, se: D.seById[sid], xs, v: P.sum(xs, 'n') }));
+    const cols = [
+      { k: 'se', l: 'SE', v: (r) => r.se.name, r: (r) => who(r.se, esc(stName(r.se.store))) },
+      { k: 'n', l: 'Customers', v: (r) => r.xs.length, r: (r) => `<b class="num">${N(r.xs.length)}</b> customers<small class="or3-sub">${esc(r.xs.slice(0, 3).map((x) => x.mc.name).join(', '))}${r.xs.length > 3 ? '…' : ''}</small>` },
+      { k: 'v', l: 'Visits', num: 1, r: (r) => N(r.v) },
+      { k: 'act', l: '', nosort: 1, cls: 'act', r: (r) => cn(r.id, msg) },
+    ];
+    return { title: 'Visited 3+ times, no order', sub: `${N(L.length)} customers · last 14 days · ask the SE what is blocking the order, or drop them from the beat`, wide: true, body: P.table({ id: 'or2-wasted', rows, cols, noun: 'SEs', bar: false, noCols: true, pageSize: 10, sort: { k: 'n', d: -1 } }) };
   };
   P.modals.or2ConvL = (m) => {
     const w = win(); const xs = ords(w.a, w.b).filter((o) => (m.k === 'infl' ? chOf(o) === 'self' && pathOf(o) === 'infl' : contact(o) === m.k && (m.k === 'call' || assoc(o).v))).sort((a, b) => b.amount - a.amount);

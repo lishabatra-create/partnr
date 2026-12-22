@@ -850,3 +850,10 @@ body .app .main .or3 .or9-ring .c span:not(#a) { font: 400 12px/18px Poppins, sa
 /* 22 Dec user: Outcomes per day is shorter, so Cancellation reasons beside it has less empty space around its ring */
 .or3 .or9-out .or9-lc { min-height: 200px; }
 .or3 .or9-out .or9-pl { min-height: 152px; }
+
+/* 22 Dec · Visited 3+ times, no order: standard table that fits the pop-up; the customer list shortens with "…" so the call and nudge buttons stay in view */
+#tbl-or2-wasted table.t { table-layout: fixed; width: 100%; }
+#tbl-or2-wasted th:nth-child(1) { width: 200px; }
+#tbl-or2-wasted th:nth-child(3) { width: 96px; }
+#tbl-or2-wasted th:nth-child(4) { width: 112px; }
+#tbl-or2-wasted td:nth-child(2) .or3-sub { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
