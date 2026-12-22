@@ -106,7 +106,9 @@
   });
 
   let busy = false;
-  const run = () => { if (busy || !on()) return; busy = true; requestAnimationFrame(() => { try { document.querySelectorAll('.app, .modal, .drawer').forEach((r) => { words(r); cards(r); cols(r); }); e2e(document); } catch (e) { /* never block a render */ } busy = false; }); };
+  /* 22 Dec user: Cohort tag (Figma Final · Tags and chips): the colour comes from the cohort's name */
+  const coh = (r) => r.querySelectorAll('.tm14-coh, .tmx-coh, .tmg-coh, .t2-coh, .ds-coh').forEach((el) => { const m = (el.textContent || '').match(/\b(yellow|blue|orange|green)\b/i); if (m && el.dataset.coh !== m[1].toLowerCase()) el.dataset.coh = m[1].toLowerCase(); });
+  const run = () => { if (busy || !on()) return; busy = true; requestAnimationFrame(() => { try { document.querySelectorAll('.app, .modal, .drawer').forEach((r) => { words(r); cards(r); cols(r); coh(r); }); e2e(document); } catch (e) { /* never block a render */ } busy = false; }); };
   P.finalsFigma = run; (P.after = P.after || []).push(run);
   try { new MutationObserver((ms) => { if (ms.some((m) => m.addedNodes.length)) run(); }).observe(document.body, { childList: true, subtree: true }); } catch (e) { /* P.after covers renders */ }
   let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { document.querySelectorAll('.fx-e2e').forEach((b) => { b.classList.remove('fx-e2e', 'fx-last'); ['margin-left', 'margin-right', 'margin-bottom', 'width', 'max-width'].forEach((p) => b.style.removeProperty(p)); }); run(); }, 150); });
