@@ -522,3 +522,8 @@ body.pt-on .ng3 .ng-out .ng-ol > button i:not(#a):not(#b):not(#c):not(#d):not(#e
 body.pt-on .ng3 .ng-out .ng-ol > button b:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { display: inline !important; font: 500 12px/18px Geist, Inter, sans-serif !important; color: #111318 !important; }
 body.pt-on .ng3 .ng-out .ng-ol > button:hover .ng-olt:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { text-decoration: underline; }
 body.pt-on .ng3 .ng-out .ng-ol > button:hover:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { text-decoration: none !important; }
+
+/* 22 Dec user: profile menu shadow changed in Figma (Profile menu 72:274 → Shadow/Card, 0 0 8 ink 6%). In layer pu so it out-ranks account.css. */
+@layer pu {
+body.pt-on .pd-menu:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { box-shadow: 0 0 8px rgba(17,19,24,.06) !important; }
+}
