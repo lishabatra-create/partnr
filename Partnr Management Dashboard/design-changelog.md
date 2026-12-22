@@ -6,6 +6,11 @@ Every visual or content change to the prototype gets one line here: date, page, 
 
 A Claude line always says why the change was made. Older changes (before 30 Nov) were never logged; the two found on 30 Nov are listed at the end.
 
+## 22 Dec 2026 · Side nav: the approved Figma side nav (CM)
+
+- **You:** the side nav now follows Figma "Final · Side nav". It is 272 wide, with 36px items, 12px labels, 16px icons and corner 8. Selected items are blue-tinted. Counts are grey pills, and blue on the selected item. Settings sits above a bordered profile card. The collapse button has no border. Collapsed, it is 72 wide with 40px icon buttons, a short line between groups and no counts. The VP view is unchanged.
+- **Claude:** the logo row stays 56 tall, not Figma's 60, so its bottom line still lines up with the top bar (your 19 Nov request).
+
 ## 22 Dec 2026 · Overview module: top bar, briefing, broadcast, AI insights, Action Centre wording
 
 User, from screenshots of the Overview module.
