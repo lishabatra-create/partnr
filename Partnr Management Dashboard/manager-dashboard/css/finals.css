@@ -12,11 +12,11 @@
 
 /* ---------- Words ---------- */
 .pt-on .app .main h1:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { font: 600 30px/36px Poppins, Inter, sans-serif !important; letter-spacing: -.02em !important; color: #111318 !important; }
-.pt-on .app .main :is(h2, h3):not(.kx *):not(.pt-tag):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { font-family: Poppins, Inter, sans-serif !important; font-weight: 600 !important; font-size: 16px !important; line-height: 20px !important; letter-spacing: -.01em !important; color: #111318 !important; }
+.pt-on .app .main :is(h2, h3):not(.kx *):not(.pt-tag):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { font-family: Poppins, Inter, sans-serif !important; font-weight: 500 !important; font-size: 14px !important; line-height: 20px !important; letter-spacing: 0 !important; color: #111318 !important; }
 .pt-on .app .main h4:not(.kx *):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { font: 500 14px/20px Poppins, Inter, sans-serif !important; letter-spacing: 0 !important; color: #111318 !important; }
 .pt-on :is(.modal, .drawer) > .dh h2:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { font: 600 20px/28px Poppins, Inter, sans-serif !important; letter-spacing: -.02em !important; color: #111318 !important; }
 .pt-on :is(.modal, .drawer) :is(h3, h4):not(.kx *):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { font-family: Poppins, Inter, sans-serif !important; color: #111318 !important; }
-.pt-on :is(.modal, .drawer) h3:not(.kx *):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { font-size: 16px !important; line-height: 20px !important; font-weight: 600 !important; }
+.pt-on :is(.modal, .drawer) h3:not(.kx *):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { font-size: 14px !important; line-height: 20px !important; font-weight: 500 !important; }
 
 /* ---------- Cards and sections: white, line #e9ecf1, corners 8, soft card shadow ---------- */
 .pt-on .app .main :is(.cc5, .card, .sp-card, .sp-tile, .pd-card, .cq4-tc, .cx-oi2-c, .or3-g, .mo3-t, .ov-ic, .sa-ac, .cp-card, .bx-c, .ov-psh):not(.kx):not(.c5-na):not(.ds-att):not(.sa-c):not(.b2-iss):not(.attn):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { border-color: #e9ecf1 !important; border-radius: 8px !important; }
@@ -121,3 +121,7 @@
 
 /* 22 Dec user: Overview KPIs, three in the first row and two wider ones below (Figma KPI row) */
 @media (min-width: 1101px) { .pt-on .app .main .ov .ov-kpis:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { display: grid !important; grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 16px !important; } .pt-on .app .main .ov .ov-kpis:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) > * { grid-column: span 2 !important; } .pt-on .app .main .ov .ov-kpis:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) > :nth-child(n+4) { grid-column: span 3 !important; } }
+
+/* 22 Dec user: every card and section heading is Body M strong (500 14/20); words inside a heading follow it */
+.pt-on .app .main :is(.cx-oi-t, .mo3-h, .ds-ai-h, .cx-oi2-h):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { font: 500 14px/20px Poppins, Inter, sans-serif !important; letter-spacing: 0 !important; color: #111318 !important; }
+.pt-on :is(.app, .modal, .drawer) :is(h2, h3, h4):not(.dh h2) :is(span, b, strong, em):not(.pt-tag):not(.pt-tag *):not([class*="cnt"]):not([class*="badge"]):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { font-size: inherit !important; font-weight: inherit !important; line-height: inherit !important; }

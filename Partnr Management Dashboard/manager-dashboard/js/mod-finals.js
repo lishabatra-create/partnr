@@ -27,6 +27,8 @@
   const STATEFUL = 'button, a, [role="tab"], [role="button"], [aria-pressed], [aria-selected], label, .pseg, .pills, .tabs, .fbtn, .cdd, .side, input, select, textarea';
   /* styled fully by css/finals.css or css/parts.css: leave their type alone */
   const OWNED = '.btn, .fbtn, .cdd, nav.tabs, .pseg, .pills, .in2-seg, .b2-seg, .ts13-vw, .cm-chips, .ds-va, .b2-va, .pb3-lnk, .cc-va, .tsearch, .top .search, h1, .dh h2';
+  /* 22 Dec user: the reason text under a card title is Body S (12/18) */
+  const DESC = '.cx-oi2-b, .mo3-q, .ng-vtx, .sa-ac-i, .or3-gw, .cx-aic p, .cq4-tc > b + p';
   const ownText = (el) => { for (const n of el.childNodes) if (n.nodeType === 3 && n.textContent.trim()) return true; return false; };
   const CARD = '.cc5, .card, .sp-card, .pd-card, .cq4-tc, .or3-g, section.ng-log, .ds-tcard';
 
@@ -45,7 +47,8 @@
       if (isSvg) continue;
       if (/^Inter\b|^"Inter"|system-ui/.test(s.fontFamily)) el.style.setProperty('font-family', 'Poppins, Inter, sans-serif', 'important');
       const fs = parseFloat(s.fontSize);
-      if (fs && (fs % 2 || fs !== Math.round(fs))) {
+      if (el.matches(DESC)) { el.style.setProperty('font-size', '12px', 'important'); el.style.setProperty('line-height', '18px', 'important'); el.style.setProperty('font-weight', '400', 'important'); }
+      else if (fs && (fs % 2 || fs !== Math.round(fs))) {
         const n = even(fs); el.style.setProperty('font-size', n + 'px', 'important');
         const lh = s.textTransform === 'uppercase' && n === 12 ? 16 : LH[n] || Math.round(n * 1.4);
         if (s.lineHeight !== 'normal' || el.tagName !== 'BUTTON') el.style.setProperty('line-height', lh + 'px', 'important');
