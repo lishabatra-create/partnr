@@ -504,42 +504,21 @@ body.pt-on .toasts > .toast > button.tx:not(#a):not(#b):not(#c):not(#d):not(#e):
 body.pt-on .toasts > .toast > button.tx:hover:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { background: #f1f3f7 !important; color: #111318 !important; }
 body.pt-on .toasts > .toast > button.tx svg:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { width: 16px; height: 16px; }
 
-/* 22 Dec user: case pop-ups (Figma "Final · Overview" › Case pop-ups) and the Return side sheet.
-   Section title Body S strong grey, then a bordered card. Everything inside a card is 14; only times, captions and sub-lines are 12. */
-body .cp:not(#a):not(#b):not(#c) { display: flex; flex-direction: column; gap: 24px; font-family: Poppins, Inter, sans-serif; letter-spacing: 0; }
-body .cp:not(#a):not(#b):not(#c) .cp-s { display: flex; flex-direction: column; gap: 4px; }
-body .cp:not(#a):not(#b):not(#c) .cp-st { font: 500 12px/18px Poppins, Inter, sans-serif; color: #4b5563; margin: 0; }
-body .cp:not(#a):not(#b):not(#c) .cp-c { border: 1px solid #e9ecf1; border-radius: 8px; padding: 16px; background: #fff; display: flex; flex-direction: column; gap: 8px; }
-body .cp:not(#a):not(#b):not(#c) .cp-r { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 12px; font: 400 14px/20px Poppins, Inter, sans-serif; }
-body .cp:not(#a):not(#b):not(#c) .cp-r > span { color: #4b5563; }
-body .cp:not(#a):not(#b):not(#c) .cp-r > b, body .cp:not(#a):not(#b):not(#c) .cp-t > b { font-weight: 500; color: #111318; }
-body .cp:not(#a):not(#b):not(#c) .cp-q { margin: 0; font: 400 14px/20px Poppins, Inter, sans-serif; color: #111318; }
-body .cp:not(#a):not(#b):not(#c) .cp-n { display: flex; gap: 8px; align-items: flex-start; padding: 12px 16px; border-radius: 8px; background: #eef3fd; font: 400 14px/20px Poppins, Inter, sans-serif; color: #111318; }
-body .cp:not(#a):not(#b):not(#c) .cp-n svg { width: 16px; height: 16px; flex: none; margin-top: 2px; color: #111318; }
-body .cp:not(#a):not(#b):not(#c) .cp-im { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px; }
-body .cp:not(#a):not(#b):not(#c) .cp-ph { height: 108px; border-radius: 8px; background: #f4f7fd; display: grid; place-items: center; font: 400 12px/18px Poppins, Inter, sans-serif; color: #6b7280; }
-body .cp:not(#a):not(#b):not(#c) .cp-ta { min-height: 96px; font: 400 14px/20px Poppins, Inter, sans-serif !important; color: #111318; border-radius: 8px; padding: 12px 16px; resize: vertical; }
-body .cp:not(#a):not(#b):not(#c) .cp-h { font: 400 12px/18px Poppins, Inter, sans-serif; color: #4b5563; margin-top: 4px; }
-body .cp:not(#a):not(#b):not(#c) .cp-hr { border: 0; border-top: 1px solid #e9ecf1; margin: 4px 0; width: 100%; }
-body .cp:not(#a):not(#b):not(#c) .cp-t { display: grid; grid-template-columns: minmax(0, 1fr) 96px 96px; row-gap: 8px; column-gap: 16px; font: 400 14px/20px Poppins, Inter, sans-serif; color: #4b5563; }
-body .cp:not(#a):not(#b):not(#c) .cp-t > :nth-child(3n+2), body .cp:not(#a):not(#b):not(#c) .cp-t > :nth-child(3n) { text-align: right; }
-body .cp:not(#a):not(#b):not(#c) .cp-t > :nth-child(-n+3) { font-size: 12px; line-height: 18px; }
-body .cp:not(#a):not(#b):not(#c) .cp-p { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; align-items: center; font: 400 14px/20px Poppins, Inter, sans-serif; color: #111318; }
-body .cp:not(#a):not(#b):not(#c) .cp-p .av { width: 28px !important; height: 28px !important; }
-body .cp:not(#a):not(#b):not(#c) .cp-p b { color: #c0322a; font-weight: 500; }
-body .cp:not(#a):not(#b):not(#c) .cp-it { display: flex; justify-content: space-between; align-items: center; gap: 16px; font: 500 14px/20px Poppins, Inter, sans-serif; color: #111318; }
-body .cp:not(#a):not(#b):not(#c) .cp-it > span { display: flex; flex-direction: column; min-width: 0; }
-body .cp:not(#a):not(#b):not(#c) :is(.cp-it, .cp-2, .cp-nt) small { font: 400 12px/18px Poppins, Inter, sans-serif; color: #4b5563; }
-body .cp:not(#a):not(#b):not(#c) .cp-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-body .cp:not(#a):not(#b):not(#c) .cp-2 > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-body .cp:not(#a):not(#b):not(#c) .cp-2 b { font: 500 14px/20px Poppins, Inter, sans-serif; color: #111318; }
-body .cp:not(#a):not(#b):not(#c) .cp-nt + .cp-nt { margin-top: 8px; }
-body .cp:not(#a):not(#b):not(#c) .cp-nt > div { display: flex; justify-content: space-between; gap: 12px; }
-body .cp:not(#a):not(#b):not(#c) .cp-nt > div b { font: 500 12px/18px Poppins, Inter, sans-serif; color: #111318; }
-body .cp:not(#a):not(#b):not(#c) .cp-nt p { margin: 2px 0 0; font: 400 14px/20px Poppins, Inter, sans-serif; color: #111318; }
-/* the Return side sheet: 640 wide, same header, body and footer parts as the pop-up */
-body .drawer:has(> .db > .cp):not(#a):not(#b):not(#c) { width: min(640px, calc(100vw - 20px)) !important; }
-body .drawer:has(> .db > .cp) > .db:not(#a):not(#b):not(#c) { padding: 24px !important; }
-body .drawer:has(> .db > .cp) > .df:not(#a):not(#b):not(#c) { padding: 16px 24px !important; gap: 8px !important; justify-content: flex-end !important; }
-body :is(.modal, .drawer) > .df > .sp + .btn:not(.primary):not(.danger):not(#a) { margin-left: 0; }
-body :is(.modal, .drawer) > .df > .cp-left:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) { order: -2 !important; }
+/* 22 Dec user: Nudge outcomes today follows the Figma Split bar (68:247, Type=4 parts) and its key (Mark, 68:88).
+   16 tall, corners 2, 2px white between parts, flat blues #163a7f · #2450a3 · #5b8be0 · #c7d6f6. Key: 8 mark corner 2, label 12 Regular #4b5563, number 12 Geist Medium #111318. */
+body.pt-on .ng3 .ng-out .ng-ob:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { height: 16px !important; gap: 2px !important; border-radius: 2px !important; background: #fff !important; overflow: visible !important; box-shadow: none !important; }
+body.pt-on .ng3 .ng-out .ng-ob > button:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { height: 16px !important; padding: 0 !important; border-radius: 0 !important; box-shadow: none !important; filter: none !important; }
+body.pt-on .ng3 .ng-out .ng-ob > button:first-child:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { border-radius: 2px 0 0 2px !important; }
+body.pt-on .ng3 .ng-out .ng-ob > button:last-child:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { border-radius: 0 2px 2px 0 !important; }
+body.pt-on .ng3 .ng-out .ng-ob > button:only-child:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { border-radius: 2px !important; }
+body.pt-on .ng3 .ng-out .ng-ob > button:hover:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { box-shadow: inset 0 0 0 2px rgba(17,19,24,.18) !important; }
+body.pt-on .ng3 .ng-out :is(.ng-ob > button, .ng-ol i).o-fix:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { background: #163a7f !important; }
+body.pt-on .ng3 .ng-out :is(.ng-ob > button, .ng-ol i).o-read:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { background: #2450a3 !important; }
+body.pt-on .ng3 .ng-out :is(.ng-ob > button, .ng-ol i).o-ign:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { background: #5b8be0 !important; }
+body.pt-on .ng3 .ng-out :is(.ng-ob > button, .ng-ol i).o-info:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { background: #c7d6f6 !important; }
+body.pt-on .ng3 .ng-out .ng-ol:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { gap: 8px 24px !important; margin-top: 12px !important; }
+body.pt-on .ng3 .ng-out .ng-ol > button:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { gap: 8px !important; font: 400 12px/18px Poppins, Inter, sans-serif !important; color: #4b5563 !important; letter-spacing: -.01em; }
+body.pt-on .ng3 .ng-out .ng-ol > button i:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { width: 8px !important; height: 8px !important; border-radius: 2px !important; flex: none; }
+body.pt-on .ng3 .ng-out .ng-ol > button b:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { display: inline !important; font: 500 12px/18px Geist, Inter, sans-serif !important; color: #111318 !important; }
+body.pt-on .ng3 .ng-out .ng-ol > button:hover .ng-olt:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { text-decoration: underline; }
+body.pt-on .ng3 .ng-out .ng-ol > button:hover:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { text-decoration: none !important; }

@@ -324,7 +324,7 @@
     const seg = ['fix', 'read', 'ign', 'info'].filter((x) => c[x]);
     return `<section class="cc5 ng-out"><div class="ng-oh"><h3>Nudge Outcomes Today</h3><span class="sp"></span><span class="ng-on">${P.num(n)} nudges</span></div>
       <div class="ng-ob">${seg.map((x) => `<button type="button" class="o-${x}" style="flex:${c[x]}" data-act="modal" data-n="ng3Out" data-k="${x}" aria-label="${P.num(c[x])} ${OUTL[x][0].toLowerCase()}"><span class="ng-tt" role="tooltip"><b>${P.num(c[x])} ${OUTL[x][0].toLowerCase()}</b><span>${Math.round(c[x] / n * 100)}% of ${P.num(n)} nudges today</span><small>${OUTL[x][1]}</small></span></button>`).join('')}</div>
-      <div class="ng-ol">${seg.map((x) => `<button type="button" data-act="modal" data-n="ng3Out" data-k="${x}"><i class="o-${x}"></i><b>${P.num(c[x])}</b> ${OUTL[x][0].toLowerCase()}</button>`).join('')}</div></section>`;
+      <div class="ng-ol">${seg.map((x) => `<button type="button" data-act="modal" data-n="ng3Out" data-k="${x}"><i class="o-${x}"></i><span class="ng-olt">${OUTL[x][0]}</span><b>${P.num(c[x])}</b></button>`).join('')}</div></section>`;
   }
   P.modals.ng3Out = (m) => {
     const H = detect(), L = sysLog(H); const mine = S.sent.map((x) => ({ id: x.id, at: x.at, se: x.se, code: x.code, by: 'You', resp: x.resp || 'Sent', res: x.res || null }));
