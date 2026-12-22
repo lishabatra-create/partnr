@@ -13,6 +13,7 @@ User, from screenshots of the Overview module.
 - Top bar: "Updated 15:50" is plain text, not clickable. The Data freshness side panel is removed from the code (and its "Feed freshness" button on the VP data-health panel).
 - Morning and Evening briefing: shorter pop-up. The four numbers sit in one row; rows and sections are tighter.
 - Saved views: "Coaching required" removed.
+- Action Centre: grouped issues (several cases under one row) no longer have a Review button. Open the group and Review each case.
 - Broadcast to SEs: Cities, Dark stores and SEs are three multi-select menus. Each narrows the next, every SE starts ticked and any can be unticked. When is "Send now" or "Schedule"; Schedule shows a date and a time.
 - AI insights: "See full breakdown" only where the link opens the exact list the insight talks about (Team health, Customer base, Live campaigns, Nudges cards). Removed from the five Overview KPI cards and Top selling products.
 - Action Centre, Unresolved cancellation: rows read "Cancelled order of ₹8,160" (also in the case panel and the morning briefing).
