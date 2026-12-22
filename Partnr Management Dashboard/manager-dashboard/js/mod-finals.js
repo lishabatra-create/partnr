@@ -58,7 +58,7 @@
   };
 
   const cards = (root) => root.querySelectorAll(CARD).forEach((c) => {
-    if (c.dataset.fxp === '1' || c.closest('.kx') || c.matches('.kx')) return; c.dataset.fxp = '1';
+    if (c.closest('.kx') || c.matches('.kx')) return; /* checked on every run: a card's own spacing can arrive after the first look */
     const s = getComputedStyle(c);
     for (const side of ['top', 'right', 'bottom', 'left']) if (parseFloat(s['padding-' + side] || s.getPropertyValue('padding-' + side)) === 20) c.style.setProperty('padding-' + side, '16px', 'important');
   });
@@ -69,9 +69,14 @@
     const box = t.closest('.tscroll, .cq-tscroll, .ov-tw, .ds-tframe') || t;
     /* the table was stretched before a wrapper appeared: undo it, the wrapper stretches instead */
     if (box !== t && t.classList.contains('fx-e2e')) { t.classList.remove('fx-e2e', 'fx-last'); ['margin-left', 'margin-right', 'margin-bottom', 'width', 'max-width'].forEach((p) => t.style.removeProperty(p)); }
-    if (box.classList.contains('fx-e2e')) return;
     const card = box.parentElement && box.parentElement.closest(CARD + ', .cc5, .card');
     if (!card) return;
+    if (box.classList.contains('fx-e2e')) {
+      /* measured before the card's spacing arrived: if it no longer meets the card's edges, measure again */
+      const c0 = card.getBoundingClientRect(), b0 = box.getBoundingClientRect(), k0 = getComputedStyle(card);
+      if (!b0.width || (Math.abs(b0.left - c0.left - parseFloat(k0.borderLeftWidth)) <= 1 && Math.abs(c0.right - parseFloat(k0.borderRightWidth) - b0.right) <= 1)) return;
+      box.classList.remove('fx-e2e', 'fx-last'); ['margin-left', 'margin-right', 'margin-bottom', 'width', 'max-width'].forEach((p) => box.style.removeProperty(p));
+    }
     const cs = getComputedStyle(card), bs = getComputedStyle(box);
     const cr = card.getBoundingClientRect(), br = box.getBoundingClientRect(); if (!br.width || !cr.width) return;
     const ml0 = parseFloat(bs.marginLeft) || 0, mr0 = parseFloat(bs.marginRight) || 0;
