@@ -1236,14 +1236,13 @@
         <div><div class="sec-t">SE's claim</div><div class="why">${esc(x.claim)}</div></div>
         <div><div class="sec-t">Evidence</div>${P.kvList([['System record', esc(x.evidence)], o ? ['Order', `<a href="${P.L.order(o.id)}">${esc(o.id)}</a> · ${P.inr(o.amount, { full: 1 })} · ${esc(o.status)} · ${esc(o.qualNote)}`] : null, x.kind === 'VIS' ? ['Visit rule', 'GPS within shop radius and dwell ≥ minimum ' + P.illus()] : null, x.kind === 'GATE' ? ['Gate rule', esc(D.cohorts[s.cohort].gate)] : null, ['Cohort', P.cohort(s.cohort)], ['Week', 'W45 · confirmed 14 Nov']])}
           ${x.kind === 'VIS' ? `<div class="note mt8">${P.ic('info').replace('<svg ', '<svg style="width:13px;height:13px" ')} GPS accuracy alone does not prove or disprove a visit — check photo and dwell time.</div>` : ''}</div>
-        <div><div class="sec-t">Decision</div>${esc8 ? `<div class="why">With ${esc(escOwner)}${escAt ? ` since ${esc(escAt)}` : ''}. They decide this case; you’ll see their decision here.</div>` : done ? `<div class="why">${esc(x.decision || x.status)}</div>` : `<div class="note">${within ? P.permBadge('discrepancy.decide') + ' Within your ₹' + LIMIT + ' limit ' + P.illus() : P.badge('Above your ₹' + LIMIT + ' limit — escalate to VP', 'gold')}</div>
-          <div class="fld mt8"><label for="dc-n">Note</label><input class="inp" id="dc-n" name="note" placeholder="Reason for your decision (required to reject)"></div>`}</div>
-        <div><div class="sec-t">History</div>${P.timeline(hist)}</div>`,
-      foot: esc8 ? '' /* read-only: nothing to do here, the cross closes it */ : done ? `<button class="btn" data-act="inDecide" data-id="${x.id}" data-d="reopen">${P.ic('undo')}Reopen</button>` : `<button class="btn" data-act="inDecide" data-id="${x.id}" data-d="note">Add note</button><span class="sp"></span><button class="btn" data-act="inDecide" data-id="${x.id}" data-d="escalate">Escalate</button><button class="btn danger" data-act="inDecide" data-id="${x.id}" data-d="reject">Reject</button><button class="btn primary" data-act="inDecide" data-id="${x.id}" data-d="approve" ${within ? '' : 'disabled title="Above Manager limit"'}>${P.ic('check')}Approve</button>`,
+        ${esc8 ? `<div><div class="sec-t">Decision</div><div class="why">With ${esc(escOwner)}${escAt ? ` since ${esc(escAt)}` : ''}. They decide this case; you’ll see their decision here.</div></div>` : done ? `<div><div class="sec-t">Decision</div><div class="why">${esc(x.decision || x.status)}</div></div>` : `<div class="note">${within ? P.permBadge('discrepancy.decide') + ' Within your ₹' + LIMIT + ' limit ' + P.illus() : P.badge('Above your ₹' + LIMIT + ' limit — escalate to VP', 'gold')}</div>`}
+        <div><div class="sec-t">History</div>${P.timeline(hist)}${esc8 || done ? '' : `<div class="dc-nbox"><input class="inp" id="dc-n" name="note" placeholder="Add a note" aria-label="Add a note"><button type="button" class="btn" data-act="inDecide" data-id="${x.id}" data-d="note">Post</button></div>`}</div>`, /* 22 Dec user: a note is posted inside History, like a comment; the decision buttons stay in the footer */
+      foot: esc8 ? '' /* read-only: nothing to do here, the cross closes it */ : done ? `<button class="btn" data-act="inDecide" data-id="${x.id}" data-d="reopen">${P.ic('undo')}Reopen</button>` : `<span class="sp"></span><button class="btn" data-act="modal" data-n="discReason" data-id="${x.id}" data-d="escalate">Escalate</button><button class="btn danger" data-act="modal" data-n="discReason" data-id="${x.id}" data-d="reject">Reject</button><button class="btn primary" data-act="inDecide" data-id="${x.id}" data-d="approve" ${within ? '' : 'disabled title="Above Manager limit"'}>${P.ic('check')}Approve</button>`,
     };
   };
   P.A.inDecide = (d) => {
-    const x = D.discrepancies.find((y) => y.id === d.id); if (!x) return; const v = P.vals('.drawer'); const note = (v.note || '').trim();
+    const x = D.discrepancies.find((y) => y.id === d.id); if (!x) return; const v = P.vals(d.src === 'modal' ? '.modal' : '.drawer'); const note = (v.note || '').trim();
     x.notes = x.notes || [];
     const add = (txt, c) => x.notes.push({ at: 'Today ' + P.clock(), by: D.manager.name, note: txt + (note ? ' — ' + note : ''), c });
     if (d.d === 'note') { if (!note) { P.toast('Write a note first', { err: 1 }); return; } add('Note'); if (x.status === 'Open') x.status = 'Under review'; P.toast('Note added'); return; }
@@ -1251,9 +1250,17 @@
     if (d.d === 'approve') { if (x.amount > LIMIT) { P.toast('Above your limit — escalate instead', { err: 1 }); return; } x.status = 'Resolved'; x.decision = 'Approved by ' + D.manager.name + ' · ' + P.inr(x.amount) + ' added to next payout'; add('Approved', 'g'); }
     if (d.d === 'reject') { x.status = 'Rejected'; x.decision = 'Rejected by ' + D.manager.name; add('Rejected', 'r'); }
     if (d.d === 'escalate') { x.status = 'Escalated'; x.owner = D.manager.reportsTo.name; add('Escalated to VP', 'o'); }
+    if (d.src === 'modal') P.S.modal = null;
     if (d.d === 'reopen') { x.status = 'Under review'; x.decision = null; x.owner = D.manager.name; add('Reopened'); }
     P.log(d.d[0].toUpperCase() + d.d.slice(1) + ' discrepancy ' + x.id);
     P.toast({ approve: 'Approved — amount added to next payout', reject: 'Rejected — SE will be notified', escalate: 'Escalated to ' + esc(D.manager.reportsTo.name), reopen: 'Case reopened' }[d.d]);
+  };
+  /* 22 Dec user: Reject and Escalate ask for their reason here (required to reject, optional to escalate) */
+  P.modals.discReason = (m) => {
+    const x = D.discrepancies.find((y) => y.id === m.id) || {}; const rj = m.d === 'reject';
+    return { title: rj ? 'Reject this dispute' : `Escalate to ${esc(D.manager.reportsTo.name)}`, sub: `${esc(x.id || '')} · ${esc(x.type || '')} · ${P.inr(x.amount || 0)}`,
+      body: `<div class="fld"><label for="dr-n">${rj ? 'Reason' : 'Note for ' + esc(D.manager.reportsTo.name) + ' (optional)'}</label><textarea class="inp" id="dr-n" name="note" placeholder="${rj ? 'Why the claim is not accepted. The SE sees this.' : 'What they should know'}"></textarea></div>`,
+      foot: `<span class="sp"></span><button class="btn ${rj ? 'danger' : 'primary'}" data-act="inDecide" data-src="modal" data-id="${esc(m.id)}" data-d="${rj ? 'reject' : 'escalate'}">${rj ? 'Reject' : 'Escalate'}</button>` };
   };
   P.modals.discrepancyNew = (m) => {
     const ses = P.ses().slice().sort(P.by('name'));

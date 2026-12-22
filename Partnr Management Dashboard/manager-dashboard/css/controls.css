@@ -3348,3 +3348,7 @@ body .app.r-incentives .main .in2-att2 .in2-g2s em:not(#a):not(#b) { line-height
 
 /* 22 Dec user: an escalated dispute shows an Escalated tag next to its title in Needs your attention */
 body .app.r-incentives .main .in2-att2 .in2-tt:not(#a) { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+/* 22 Dec user: payout dispute side sheet · note box at the end of History */
+body .drawer .dc-nbox:not(#a) { display: flex; gap: 8px; align-items: center; margin-top: 12px; }
+body .drawer .dc-nbox .inp:not(#a) { flex: 1; min-width: 0; }
