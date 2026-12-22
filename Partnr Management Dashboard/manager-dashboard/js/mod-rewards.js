@@ -346,11 +346,13 @@
     const name = kind === 'se' ? (ses[0] || {}).name : kind === 'store' ? (D.storeById[id] || {}).name : kind === 'city' ? (D.cityById[id] || {}).name : (D.clusterById[id] || {}).full;
     const L = MK[TSPAN()]; const m = L.find((x) => x.k === (a.k || P.S.tg.k)) || L[0]; const mM = MK.month.find((x) => x.k === m.k) || MK.month[0];
     const T = kind !== 'se'; const x = agg(ses, m, T); const e = expNow(); const wk = TSPAN() === 'week'; const left = dLeft();
-    const kc = (l, v, foot, extra) => `<div class="tg3-mk2"><span class="l">${l}</span><b class="num">${v}</b>${extra || ''}<span class="f">${foot}</span></div>`;
+    /* 22 Dec user: the drawer's numbers use the Figma KPI component (Final · KPIs), like the page */
+    const tone = (g) => (g >= 0 ? 'good' : g >= -0.15 ? 'warn' : 'bad'); const stL = (g) => (g >= 0 ? 'On pace' : g >= -0.15 ? 'Slightly behind' : 'Behind pace');
+    const kc = (l, v, foot, o) => { o = o || {}; return `<div class="kx kx-s tg3-kx"><span class="kx-h"><span class="kx-l"><span>${l}</span></span></span><span class="kx-b"><span class="kx-v"><b class="kx-num">${v}</b>${o.of ? `<span class="kx-of">${o.of}</span>` : ''}</span>${o.bar != null ? `<span class="kx-bar ${o.bt || ''}" role="img" aria-label="${Math.round(o.bar * 100)}% of target"><i style="width:${Math.max(0, Math.min(100, o.bar * 100)).toFixed(1)}%"></i></span>` : ''}<span class="kx-f">${o.st ? `<span class="kx-st ${o.bt}">${o.st}</span>` : ''}<span class="kx-note">${foot}</span></span></span></div>`; };
     const kpis = `<div class="tg3-dk">
       ${kc('Target', fmtM(m, x.t), !T && ses[0] ? esc(ses[0].wtBasis) : `${{ store: 'Dark-store', city: 'City', cluster: 'Cluster' }[kind] || 'Territory'} target · ${spanL()}`)}
-      ${kc('Achieved', fmtM(m, x.a), `${P.pct(x.ach)} achieved · ${P.pct(e)} expected by now`, cBar(x.ach, x.g, e))}
-      ${kc('Expected finish', `<span style="color:${gCol(x.g)}">${P.pct(1 + x.g)}</span>`, `${fmtM(m, x.proj)} at today’s pace`, `<div class="tg3-st">${stTag(x.g)}</div>`)}
+      ${kc('Achieved', fmtM(m, x.a), `${P.pct(x.ach)} done · ${P.pct(e)} expected by now`, { of: '/ ' + fmtM(m, x.t), bar: x.ach, bt: tone(x.g) })}
+      ${kc('Expected finish', P.pct(1 + x.g), `${fmtM(m, x.proj)} at today’s pace`, { st: stL(x.g), bt: tone(x.g) })}
       ${kc('Needed per day', x.t > x.a ? fmtM(m, x.need) : 'Met', x.t > x.a ? `for the ${P.num(Math.ceil(left))} working day${Math.ceil(left) === 1 ? '' : 's'} left` : 'Target already reached')}
     </div>`;
     // AI read-out from the same numbers
@@ -372,7 +374,7 @@
       if (behind.length) todo.push({ t: `Nudge the ${P.num(behind.length)} SEs behind pace`, w: `Together they need about ${fmtM(m, P.sum(behind, (r) => r.x.need))} a day.`, btn: `<button type="button" class="btn xs" data-act="modal" data-n="nudge" data-ses="${behind.map((r) => r.s.id).join(',')}" data-text="${esc(`You are behind on your ${m.l} target. Check the app for what you need each day and plan today’s visits to close it.`)}">${P.ic('send')}Nudge ${P.num(behind.length)}</button>` });
     }
     if (!todo.length) todo.push({ t: 'Nothing urgent', w: 'On pace. Keep the current beat plans running.' });
-    const ai = `<div class="tg3-ai"><div class="h">${P.ic('sparkle').replace('<svg ', '<svg style="width:15px;height:15px;color:#6d4fe0" ')}AI summary</div>
+    const ai = `<div class="tg3-ai"><div class="h">${P.ic('sparkle')}AI summary</div>
       <div class="sec"><b>What is happening</b><ul>${happ.map((t) => `<li>${t}</li>`).join('')}</ul></div>
       <div class="sec"><b>${x.g < 0 ? 'Ways to close the gap' : 'Keep it on track'}</b><div class="tg3-td">${todo.map((t) => `<div class="it"><div><b>${t.t}</b>${t.w ? `<span>${t.w}</span>` : ''}</div>${t.btn || (t.href ? `<a class="btn xs" href="${t.href}">${esc(t.cta || 'Open')}</a>` : '')}</div>`).join('')}</div></div></div>`;
     const s0 = ses[0];

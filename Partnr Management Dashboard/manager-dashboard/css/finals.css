@@ -169,3 +169,28 @@
 /* 22 Dec user: search wrappers draw no box of their own; the input is the field (Nudge SEs had a box in a box) */
 .pt-on :is(.app, .modal, .drawer) :is(.ng-sq, .cx-rm3-q, .ts13-q, .cq5-sr):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { display: block !important; border: 0 !important; background: none !important; box-shadow: none !important; padding: 0 !important; height: auto !important; }
 .pt-on :is(.app, .modal, .drawer) :is(.ng-sq, .cx-rm3-q, .ts13-q, .cq5-sr):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) input { width: 100% !important; margin: 0 !important; }
+
+/* 22 Dec user: Target detail drawer follows the components. Number cards are the KPI component (js/mod-rewards.js writes .kx markup);
+   the AI summary is the final AI card with white insight rows; headings Body M strong, reasons Body S, buttons Small secondary */
+.pt-on .drawer .tg3-dk:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { gap: 12px !important; margin-bottom: 16px !important; }
+.pt-on .drawer .tg3-dk > .tg3-kx:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { background: #fff !important; border: 1px solid #e9ecf1 !important; box-shadow: none !important; padding: 16px !important; min-width: 0; }
+.pt-on .drawer .tg3-kx .kx-num:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { font-size: 20px !important; line-height: 28px !important; }
+.pt-on .drawer .tg3-kx .kx-of:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { font-size: 12px !important; line-height: 18px !important; }
+.pt-on .drawer .tg3-kx .kx-l:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f), .pt-on .drawer .tg3-kx .kx-l:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) span { white-space: normal !important; text-transform: uppercase !important; }
+.pt-on .drawer .tg3-ai:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { border: 1px solid transparent !important; border-radius: 8px !important; background: linear-gradient(110deg, rgba(191, 211, 254, .8) 0%, rgba(222, 230, 255, .8) 40%, rgba(249, 232, 174, .8) 100%) padding-box, linear-gradient(#fff, #fff) padding-box, linear-gradient(90deg, #3769df, #b99814) border-box !important; box-shadow: none !important; padding: 16px !important; display: flex !important; flex-direction: column !important; gap: 12px !important; }
+.pt-on .drawer .tg3-ai:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f)::before, .pt-on .drawer .tg3-ai:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f)::after { content: none !important; }
+.pt-on .drawer .tg3-ai > .h:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { display: flex !important; align-items: center !important; gap: 8px !important; margin: 0 !important; font: 500 14px/20px Poppins, Inter, sans-serif !important; color: #111318 !important; }
+.pt-on .drawer .tg3-ai > .h:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) svg { width: 16px !important; height: 16px !important; color: #2450a3 !important; flex: none; }
+.pt-on .drawer .tg3-ai .sec:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { margin: 0 !important; padding: 0 !important; display: flex !important; flex-direction: column !important; gap: 8px !important; }
+.pt-on .drawer .tg3-ai .sec > b:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { display: block !important; margin: 0 !important; font: 500 12px/18px Poppins, Inter, sans-serif !important; color: #4b5563 !important; }
+.pt-on .drawer .tg3-ai .sec ul:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { margin: 0 !important; padding: 16px 16px 16px 32px !important; background: #fff !important; border-radius: 8px !important; display: flex !important; flex-direction: column !important; gap: 8px !important; }
+.pt-on .drawer .tg3-ai .sec li:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { margin: 0 !important; font: 400 14px/20px Poppins, Inter, sans-serif !important; color: #111318 !important; }
+.pt-on .drawer .tg3-ai .sec li:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) b { font-weight: 500 !important; }
+.pt-on .drawer .tg3-td:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { display: flex !important; flex-direction: column !important; gap: 8px !important; margin: 0 !important; }
+.pt-on .drawer .tg3-td .it:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 16px !important; padding: 16px !important; background: #fff !important; border: 0 !important; border-radius: 8px !important; box-shadow: none !important; }
+.pt-on .drawer .tg3-td .it > div:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { display: flex !important; flex-direction: column !important; gap: 2px !important; min-width: 0; }
+.pt-on .drawer .tg3-td .it b:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { font: 500 14px/20px Poppins, Inter, sans-serif !important; color: #111318 !important; }
+.pt-on .drawer .tg3-td .it > div > span:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { font: 400 12px/18px Poppins, Inter, sans-serif !important; color: #4b5563 !important; }
+.pt-on .drawer .tg3-td .it .btn:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { flex: none; height: 32px !important; min-height: 32px !important; padding: 0 12px !important; gap: 6px !important; font: 500 14px/20px Poppins, Inter, sans-serif !important; border-radius: 8px !important; }
+.pt-on .drawer .tg3-td .it .btn:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) svg { width: 16px !important; height: 16px !important; }
+.pt-on .drawer .sec-t:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { font: 500 14px/20px Poppins, Inter, sans-serif !important; color: #111318 !important; margin: 0 0 12px !important; }
