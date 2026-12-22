@@ -28,6 +28,8 @@
   /* styled fully by css/finals.css or css/parts.css: leave their type alone */
   const OWNED = '.btn, .fbtn, .cdd, nav.tabs, .pseg, .pills, .in2-seg, .b2-seg, .ts13-vw, .cm-chips, .ds-va, .b2-va, .pb3-lnk, .cc-va, .tsearch, .top .search, h1, .dh h2';
   /* 22 Dec user: the reason text under a card title is Body S (12/18) */
+  /* 22 Dec user: AI insight reasons follow the Figma AI insight (14/22, css/finals.css), so they're no longer forced to Body S here */
+  const AIR = '.cx-aid .cx-aic > p, .cx-oi2 .cx-oi2-b, .cq4-todo .cq4-tc p';
   const DESC = '.cx-oi2-b, .mo3-q, .ng-vtx, .sa-ac-i, .or3-gw, .cx-aic p, .cq4-tc > b + p';
   const ownText = (el) => { for (const n of el.childNodes) if (n.nodeType === 3 && n.textContent.trim()) return true; return false; };
   const CARD = '.cc5, .card, .sp-card, .pd-card, .cq4-tc, .or3-g, section.ng-log, .ds-tcard';
@@ -47,7 +49,7 @@
       if (isSvg) continue;
       if (/^Inter\b|^"Inter"|system-ui/.test(s.fontFamily)) el.style.setProperty('font-family', 'Poppins, Inter, sans-serif', 'important');
       const fs = parseFloat(s.fontSize);
-      if (el.matches(DESC)) { el.style.setProperty('font-size', '12px', 'important'); el.style.setProperty('line-height', '18px', 'important'); el.style.setProperty('font-weight', '400', 'important'); }
+      if (el.matches(DESC) && !el.matches(AIR)) { el.style.setProperty('font-size', '12px', 'important'); el.style.setProperty('line-height', '18px', 'important'); el.style.setProperty('font-weight', '400', 'important'); }
       else if (fs && (fs % 2 || fs !== Math.round(fs))) {
         const n = even(fs); el.style.setProperty('font-size', n + 'px', 'important');
         const lh = s.textTransform === 'uppercase' && n === 12 ? 16 : LH[n] || Math.round(n * 1.4);
