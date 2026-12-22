@@ -3352,3 +3352,16 @@ body .app.r-incentives .main .in2-att2 .in2-tt:not(#a) { display: inline-flex; a
 /* 22 Dec user: payout dispute side sheet · note box at the end of History */
 body .drawer .dc-nbox:not(#a) { display: flex; gap: 8px; align-items: center; margin-top: 12px; }
 body .drawer .dc-nbox .inp:not(#a) { flex: 1; min-width: 0; }
+
+/* 22 Dec user: dispute side sheet uses the Figma Button (Normal, 40) and Input field (40). Figma file SwB1ooWuOqMmuA2KBj6XiK, nodes 18:405 and 18:572 */
+body .btn.fg:not(#a):not(#b) { display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 8px !important; height: 40px !important; min-height: 40px !important; padding: 0 16px !important; border-radius: 8px !important; border: 1px solid #e1e3e8 !important; background: radial-gradient(120% 170% at 50% 50%, #ffffff 0%, #f4f5f7 55%, #e4e6ea 100%) !important; color: #111318 !important; font-family: Poppins, Inter, sans-serif !important; font-size: 14px !important; line-height: 20px !important; font-weight: 500 !important; letter-spacing: -0.01em !important; box-shadow: none !important; white-space: nowrap !important; box-sizing: border-box !important; }
+body .btn.fg:not(#a):not(#b):hover { background: radial-gradient(120% 170% at 50% 50%, #f6f7f9 0%, #e9ecf1 55%, #e1e3e8 100%) !important; }
+body .btn.fg.primary:not(#a):not(#b) { border-color: #4b5563 !important; background: radial-gradient(120% 160% at 50% 50%, #0d0f14 0%, #1c1f27 45%, #2b2f38 72.5%, #3a3e48 100%) !important; color: #fff !important; }
+body .btn.fg.primary:not(#a):not(#b):hover { background: radial-gradient(120% 160% at 50% 50%, #1c1f27 0%, #2a2e38 45%, #3b424e 72.5%, #4b5563 100%) !important; }
+body .btn.fg.danger:not(#a):not(#b) { border-color: #bc271d !important; background: #bc271d !important; color: #fff !important; }
+body .btn.fg.danger:not(#a):not(#b):hover { border-color: #9c2018 !important; background: #9c2018 !important; }
+body .btn.fg:not(#a):not(#b):disabled, body .btn.fg.primary:not(#a):not(#b):disabled, body .btn.fg.danger:not(#a):not(#b):disabled { border-color: #e9ecf1 !important; background: #e9ecf1 !important; color: #9ca3af !important; cursor: not-allowed !important; }
+body .btn.fg:not(#a):not(#b) svg { width: 20px !important; height: 20px !important; margin: 0 !important; }
+body .inp.fg:not(#a):not(#b) { height: 40px !important; min-height: 40px !important; padding: 0 12px !important; border: 1px solid #e1e3e8 !important; border-radius: 8px !important; background: #fff !important; color: #111318 !important; font-family: Poppins, Inter, sans-serif !important; font-size: 14px !important; line-height: 20px !important; font-weight: 400 !important; box-shadow: none !important; box-sizing: border-box !important; }
+body .inp.fg:not(#a):not(#b)::placeholder { color: #9ca3af !important; }
+body .inp.fg:not(#a):not(#b):focus { outline: none !important; border-color: #2450a3 !important; box-shadow: 0 0 0 3px #e3ebfb !important; }
