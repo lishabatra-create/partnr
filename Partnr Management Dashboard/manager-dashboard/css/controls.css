@@ -3336,16 +3336,3 @@ body .app .main .in2-perrow:not(#a) { display: flex; align-items: center; justif
 body .app .main .in2-perl:not(#a) { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 body .app .main .in2-perl > h3:not(#a) { margin: 0; font-family: Inter, system-ui, sans-serif; font-size: 18px; font-weight: 500; line-height: 26px; letter-spacing: -0.012em; color: #14224a; } /* Heading/H3, same as the Order log title */
 body .app .main .in2-perl > span:not(#a) { font-size: 13px; font-weight: 500; line-height: 18px; color: #5b6478; }
-
-/* 22 Dec user: Incentives · Needs your attention table drawn like Overview's (issue + who · where line, one number column, priority, action with no header) */
-body .app.r-incentives .main .in2-nat:not(#a):not(#b) { table-layout: fixed !important; width: 100% !important; min-width: 560px; }
-body .app.r-incentives .main .in2-nat tbody td:not(#a):not(#b):not(#c) { padding-top: 10px !important; padding-bottom: 10px !important; vertical-align: middle; }
-body .app.r-incentives .main .in2-nat td:first-child > b:not(#a) { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-body .app.r-incentives .main .in2-nat :is(th, td).num:not(#a):not(#b):not(#c):not(#d) { text-align: center !important; padding-left: 8px !important; padding-right: 8px !important; }
-body .app.r-incentives .main .in2-who:not(#a) { display: flex; align-items: center; gap: 5px; margin-top: 4px; font-size: 12px; color: #6b7385; white-space: nowrap; overflow: hidden; }
-body .app.r-incentives .main .in2-who svg:not(#a) { flex: none; color: #8a93a8; }
-body .app.r-incentives .main .in2-who > b:not(#a):not(#b) { flex: none; color: #687083; font-weight: 400; font-size: 12.5px; }
-body .app.r-incentives .main .in2-who .nm:not(#a) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-body .app.r-incentives .main .in2-who .pl:not(#a) { display: inline-flex; align-items: center; gap: 3px; margin-left: 8px; color: #4a5672; white-space: nowrap; }
-body .app.r-incentives .main .in2-nat tr.in2-natr:not(#a) { cursor: pointer; }
-body .app.r-incentives .main .in2-nat tr.in2-natr:hover td:not(#a):not(#b) { background: #fffafa; }
