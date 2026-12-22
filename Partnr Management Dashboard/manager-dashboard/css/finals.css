@@ -441,3 +441,6 @@
 .pt-on .app .ov-brr:first-child:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) .bar > i, .pt-on .app :not(.ov-brr) + .ov-brr:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) .bar > i { background: linear-gradient(90deg, #9fb8ee, #2450a3) !important; }
 .pt-on .app .ov-brr:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) .v > b { font: 600 14px/20px Poppins, Inter, sans-serif !important; color: #111318 !important; }
 .pt-on .app .ov-brr:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) .v > small { font: 500 12px/18px Poppins, Inter, sans-serif !important; color: #6b7280 !important; }
+/* 22 Dec user: "the pop-up drop shadow is too harsh" → Figma effect style Shadow/Pop-up: 0 0 12 #111318 8%, 0 10 28 #111318 12% (pop-ups, side sheets, menus) */
+body.pt-on { --shadow-float: 0 0 12px rgba(17, 19, 24, .08), 0 10px 28px rgba(17, 19, 24, .12); }
+body.pt-on :is(.modal, .drawer, .pop):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { box-shadow: 0 0 12px rgba(17, 19, 24, .08), 0 10px 28px rgba(17, 19, 24, .12) !important; }
