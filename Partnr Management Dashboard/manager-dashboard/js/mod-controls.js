@@ -103,7 +103,7 @@
       // text: dashes out, numbers in Geist
       const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n;
       while ((n = tw.nextNode())) { const pe = n.parentElement; if (!pe || SKIP_T.has(pe.tagName) || pe.isContentEditable) continue;
-        const t = n.nodeValue; if (/^\s*[—–-]\s*$/.test(t)) { const td = n.parentElement && n.parentElement.closest('td'); if (td && td.textContent.trim() === t.trim()) { n.nodeValue = '--'; continue; } } /* 21 Dec user: an empty table cell shows -- */ if (/[—–]|\s-\s/.test(t)) { const f = fixDash(t); if (f !== t) n.nodeValue = f; }
+        const t = n.nodeValue; if (/^\s*[—–-]\s*$/.test(t)) { const td = n.parentElement && n.parentElement.closest('td'); if (td && td.textContent.trim() === t.trim()) { n.nodeValue = '--'; continue; } } /* 21 Dec user: an empty table cell shows -- */ if (/[—–]|\s-\s/.test(t) && !pe.closest('[data-dash="keep"]')) { const f = fixDash(t); if (f !== t) n.nodeValue = f; } /* 22 Dec user: a text the designer wrote with a dash keeps it (data-dash="keep") */
         const tt = n.nodeValue.trim(); if (tt && NUM.test(tt) && pe.textContent.trim() === tt) { if (pe instanceof SVGElement) pe.style.fontFamily = 'Geist, Inter, sans-serif'; else pe.classList.add('ds-num'); } }
       root.querySelectorAll('[title]').forEach((e) => { const t = e.getAttribute('title'); if (/[—–]|\s-\s/.test(t)) e.setAttribute('title', fixDash(t)); });
       // View All: one label
