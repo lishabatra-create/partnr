@@ -151,3 +151,17 @@
 .pt-on :is(.modal, .drawer) .df .sp:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { order: 2; flex: 1 1 auto !important; }
 .pt-on :is(.modal, .drawer) .df > :not(.btn):not(.sp):not(div):not(form):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f), .pt-on :is(.modal, .drawer) .df > :is(div, form) > :not(.btn):not(.sp):not(button):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { order: 1; margin-right: auto; }
 .pt-on :is(.modal, .drawer) .df:not(:has(.primary, .danger)) .btn:last-of-type:not(:disabled):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { border-color: #4b5563 !important; background: radial-gradient(120% 140% at 50% 0%, #0d0f14 0%, #1c1f27 45%, #3a3e48 100%) !important; color: #fff !important; }
+
+/* 22 Dec user: campaign checks are informative (info colours) */
+.pt-on .cq5-note.info:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { background: #eef3fd !important; color: #2450a3 !important; }
+/* end-to-end table boxes never pad the sides (the campaign contribution tables had 4px/6px) */
+.pt-on .app .main .fx-e2e:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { padding-left: 0 !important; padding-right: 0 !important; }
+/* campaign contribution tables: the list scrolls instead of cutting the last row; gap names stay on one line */
+.pt-on .app .main .cq-tscroll.fx-e2e:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { overflow-y: auto !important; }
+.pt-on .app .main .cpx-f2t:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) td { white-space: nowrap; }
+
+/* 22 Dec user: a KPI shown with its insight has no blue fill behind it (the copy sat inside a copy of the page background) */
+.pt-on .c5-spot-card :is(.app, .main):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { background: none !important; padding: 0 !important; margin: 0 !important; min-height: 0 !important; }
+/* the insight pop-up uses the final AI card */
+.pt-on .c5-spot-pop.kai-pop:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { border: 1px solid transparent !important; border-radius: 8px !important; background: linear-gradient(110deg, rgba(191, 211, 254, .8) 0%, rgba(222, 230, 255, .8) 40%, rgba(249, 232, 174, .8) 100%) padding-box, linear-gradient(#fff, #fff) padding-box, linear-gradient(90deg, #3769df, #b99814) border-box !important; padding: 16px !important; }
+.pt-on .c5-spot-pop.kai-pop:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f)::before, .pt-on .c5-spot-pop.kai-pop:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f)::after { content: none !important; }

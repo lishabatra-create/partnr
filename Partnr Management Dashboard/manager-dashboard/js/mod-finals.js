@@ -66,7 +66,7 @@
   /* Table, end to end: stretch the table box to the card's inside edges */
   const e2e = (root) => root.querySelectorAll('.app .main table').forEach((t) => {
     if (!t.tHead || t.closest('.modal, .drawer')) return;
-    const box = t.closest('.tscroll, .ov-tw, .ds-tframe') || t;
+    const box = t.closest('.tscroll, .cq-tscroll, .ov-tw, .ds-tframe') || t;
     /* the table was stretched before a wrapper appeared: undo it, the wrapper stretches instead */
     if (box !== t && t.classList.contains('fx-e2e')) { t.classList.remove('fx-e2e', 'fx-last'); ['margin-left', 'margin-right', 'margin-bottom', 'width', 'max-width'].forEach((p) => t.style.removeProperty(p)); }
     if (box.classList.contains('fx-e2e')) return;

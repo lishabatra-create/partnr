@@ -1456,7 +1456,7 @@
   P.C.cq3C = (v, el) => { const w = P.S.rq3; if (!w) return false; const k = el.dataset.k; if (['u', 'tr', 'incAmt'].includes(k)) w[k] = String(v).replace(/[^\d]/g, ''); else w[k] = v; if (k === 'what' && v === 'goal' && w.obj === 'cross') w.obj = 'partnr'; };
   P.C.cq3Arr = (v, el) => { const w = P.S.rq3; if (!w) return false; const a = w[el.dataset.k]; const i = a.indexOf(el.value); if (el.checked && i < 0) a.push(el.value); if (!el.checked && i >= 0) a.splice(i, 1); };
   P.C.cq3Inc = (v, el) => { const w = P.S.rq3; if (w) w.incOn = !!el.checked; };
-  P.A.cq3Send = () => { const w = P.S.rq3; if (!w) return; const c0 = rq3C(w); const M = m3(c0); const ck = rq3Check(w, c0, M); if (ck.blk.length) { P.toast(ck.blk[0][0], { err: 1 }); return; }
+  P.A.cq3Send = () => { const w = P.S.rq3; if (!w) return; const c0 = rq3C(w); const M = m3(c0); const ck = rq3Check(w, c0, M); /* 22 Dec user: informative only, sending is never blocked */
     let c = w.forId && find(w.forId); const isNew = !c;
     if (!c) { c = { id: 'CMP-L' + String(D.campaigns.length + 1).padStart(2, '0'), owner: D.manager.name, created: fmtD(TODAY), hist: [{ at: now(), by: D.manager.name, what: 'Request drafted' }], beat: true, prio: 'Normal' }; D.campaigns.push(c); }
     Object.assign(c, { name: w.name.trim(), objective: w.why, obj: c0.obj, kind: 'local', start: c0.start, end: c0.end, geo: c0.geo, skus: c0.skus, offer: c0.offer, offerTxt: c0.offer ? offerById[c0.offer].name : 'None (no customer discount)', u3: c0.u3, tr3: c0.tr3, rate: 0.3, status: 'Pending Approval', submitted: fmtD(TODAY), ask: '', inc: w.incOn ? { metric: GOAL3[c0.obj], thr: 0, amt: +w.incAmt || 0, slabs: [[0, +w.incAmt || 0]], status: 'Pending', why: '' } : null });
@@ -1609,6 +1609,7 @@
      OVERVIEW (#/campaigns)
      ====================================================================================================== */
   const TABS4 = [['live', 'Live'], ['soon', 'Starting Soon'], ['requested', 'Requested'], ['past', 'Past']];
+  P.C.cq4Status = (v) => { P.S.cq4st = v || ''; };
   const inTab4 = (c, k) => (k === 'live' ? LIVE(c) : k === 'soon' ? c.status === 'Upcoming' : k === 'requested' ? ['Draft', 'Pending Approval', 'Changes requested'].includes(c.status) : ['Completed', 'Cancelled', 'Rejected'].includes(c.status));
   P.A.cq4Tab = (d) => { P.go(P.href({ tab: d.v === 'live' ? null : d.v })); if (d.scroll) setTimeout(() => { const e = document.getElementById('cq4-all'); if (e) e.scrollIntoView({ block: 'start' }); }, 60); return false; };
   function overview4(R) {
@@ -1638,7 +1639,7 @@
       ${P.kpiCard({ l: 'SEs behind on campaigns', icon: 'activity', v: xt4(P.num(seBh.length), P.num(SA.length)), foot: [`<span class="${exN ? 'st-r' : 'st-g'}"><b>${exN}</b> haven't worked their list</span>`], href: '#cq4-se',
         ai: `Nudge the ${exN} who haven't visited their list; call the ${seBh.length - exN} who visit but don't convert.`, aiMore: '#cq4-se' })}
       ${P.kpiCard({ l: 'Your campaign requests', icon: 'send', v: P.num(reqs.length), foot: [chg ? `<span class="st-r">Needs changes · <b>${chg}</b></span>` : reqs.length ? 'waiting for approval' : 'nothing waiting'], href: P.href({ tab: 'requested' }),
-        ai: chg ? `<b>${esc(reqs.find((c) => c.status === 'Changes requested').name)}</b> needs your changes before ${esc(NH().name.split(' ')[0])} can approve it.` : reqs.length ? `All ${reqs.length} are with ${esc(NH().name.split(' ')[0])} for approval.` : 'No local campaign requests are waiting.', aiMore: P.href({ tab: 'requested' }) })}
+        /* 22 Dec user: a status count, not an insight: no AI note, the card opens the requests */ })}
     </div>`;
 
     /* What To Do Now: three cards at most, each = what is happening (a number) · why · one action */
@@ -1662,8 +1663,12 @@
     const sw = `<div class="cq4-seg" role="tablist" aria-label="Campaigns to show">${TABS4.map(([k, l]) => `<button type="button" role="tab" aria-selected="${k === tab}" class="${k === tab ? 'on' : ''}" data-act="cq4Tab" data-v="${k}">${l} <span>${cnt(k)}</span></button>`).join('')}</div>`;
     const ORD4 = ['live', 'soon', 'requested', 'past']; const grpOf = (c) => ORD4.findIndex((k) => inTab4(c, k));
     const list = scoped.filter((c) => grpOf(c) >= 0).sort((a, b) => grpOf(a) - grpOf(b) || (grpOf(a) === 0 ? (m3(a, seOK).pace || 9) - (m3(b, seOK).pace || 9) : grpOf(a) === 1 ? dOf(a.start) - dOf(b.start) : dOf(b.end) - dOf(a.end))); void sw;
-    const all = `<section class="cq4-all" id="cq4-all"><div class="cq4-sh"><h3>All Campaigns</h3><span class="cq4-shn">${P.num(list.length)}</span></div>${seOK ? `<div class="cpx-note">${ic('info', 13)}<span>Showing ${esc(q.se ? D.seById[q.se].name : P.scopeLabel())}: each target is the sum of these SEs' targets.</span></div>` : ''}
-      <div class="cq4-grid">${list.map((c) => card4(c, seOK)).join('') || `<div class="cq4-empty">${tab === 'requested' ? 'No requests waiting.' : tab === 'soon' ? 'Nothing starts soon.' : 'Nothing here.'}</div>`}</div></section>`;
+    /* 22 Dec user: a status filter on the right of All campaigns, only the main states */
+    const fst = ORD4.includes(P.S.cq4st) ? P.S.cq4st : '';
+    const stF = P.ddF('cq4-st', 'Status', [['', 'All', list.length], ['live', 'Live', cnt('live')], ['soon', 'Starting soon', cnt('soon')], ['requested', 'Pending approval', cnt('requested')], ['past', 'Completed', cnt('past')]], fst, 'cq4Status', { on: !!fst });
+    const shown = fst ? list.filter((c) => inTab4(c, fst)) : list;
+    const all = `<section class="cq4-all" id="cq4-all"><div class="cq4-sh"><h3>All Campaigns</h3><span class="cq4-shn">${P.num(shown.length)}</span><span class="sp" style="flex:1"></span>${stF}</div>${seOK ? `<div class="cpx-note">${ic('info', 13)}<span>Showing ${esc(q.se ? D.seById[q.se].name : P.scopeLabel())}: each target is the sum of these SEs' targets.</span></div>` : ''}
+      <div class="cq4-grid">${shown.map((c) => card4(c, seOK)).join('') || `<div class="cq4-empty">${tab === 'requested' ? 'No requests waiting.' : tab === 'soon' ? 'Nothing starts soon.' : 'Nothing here.'}</div>`}</div></section>`;
 
     /* Customers in Live Campaigns (old layout, no table): targeted → contacted → converted */
     const UV = [...U.values()]; const fsg = [['#163a7f', 'Converted', uV], ['#9db7ec', 'Contacted, not converted', UV.filter((e) => e.ct && !e.cv).length], ['#e3e8f1', 'Not contacted', UV.filter((e) => !e.ct && !e.cv).length]];
@@ -1930,7 +1935,7 @@
       { k: 'pace', l: 'Progress', v: (r) => (r.pace == null ? -1 : r.pace), tip: 'Result against where the SE should be by today', r: (r) => `<span class="cqa-pr">${pb(r.tgt ? r.res / r.tgt : 0)}<b class="num">${r.pace == null ? '—' : P.pct(r.pace)}</b></span>` },
       { k: 'gap', l: 'Gap', v: (r) => (rowSt4(r, M) === 'behind' ? r.gap || '' : 'zz'), r: gapP },
     ].concat(LIVE(c) ? [{ k: 'act', l: 'Action', nosort: 1, r: (r) => iconBtns(r.s, rowSt4(r, M) === 'behind' ? msg3(c, r.gap) : okMsg, c.id + '|c5') }] : []);
-    const seF = `<div class="cqa-fs">${P.ddF('cqa-sort', 'Show', [['', 'Mixed'], ['best', 'Working best'], ['low', 'Working lowest']], fv.sort || '', 'cqaSort', { on: !!fv.sort })}</div>`; /* 3 Dec user: the only filter here changes the order; it never changes the other sections */
+    const seF = `<div class="cqa-fs">${P.ddF('cqa-sort', 'Show', [['', 'All'], ['best', 'Working best'], ['low', 'Working lowest']], fv.sort || '', 'cqaSort', { on: !!fv.sort })}</div>`; /* 3 Dec user: the only filter here changes the order; it never changes the other sections */
     const seH = `<section class="cc5 cpx-c s12 cqa-sec" id="cq5-ses">${head3('SEs on This Campaign', seF)}
       ${P.table({ id: 'cqa-se-' + c.id, rows: ord, cols: seCols, pageSize: 10, bar: false, noCols: 1, export: false, noun: 'SEs' })}</section>`;
 
@@ -2046,12 +2051,12 @@
       const reach = `${plural(M.R.ses.length, 'SE')} · ${plural(new Set(M.R.ses.map((s) => s.store)).size, 'dark store')}`;
       const rows = [[1, 'Goal and target', `${esc((GOALS4.find((x) => x[0] === w.obj) || [0, GOAL3[c.obj]])[1])} · ${fmt3(M, M.target)}${esc(unit3(M))}`], [1, 'Who', esc(reach)], [2, 'Products and offer', `${w.skus.length ? plural(w.skus.length, 'product') : 'No specific products'} · ${w.offNew ? `new offer: ${esc(w.onm || 'unnamed')}` : w.offer && offerById[w.offer] ? esc(offerById[w.offer].name) : 'no offer'}`], [3, 'Dates', `${esc(c.start)} to ${esc(c.end)} · ${plural(M.T.total, 'working day')}`], [3, 'Name', esc(w.name || '-')]];
       const note = (arr, cls, t) => (arr.length ? `<div class="cq5-note ${cls}"><b>${t}</b>${arr.map(([hh, e]) => `<span>${esc(hh)}. ${esc(e)}</span>`).join('')}</div>` : '');
-      body += `${note(ck.blk, 'bad', 'Fix before sending')}${note(ck.conf.filter(([hh]) => !/incentive/i.test(hh)), 'warn', 'Check before sending')}
+      body += `${note(ck.blk, 'info', 'Good to fix before sending')}${note(ck.conf.filter(([hh]) => !/incentive/i.test(hh)), 'warn', 'Check before sending')}
         <div class="cq5-rv">${rows.map(([n, t, v]) => `<div class="cq5-rvr"><span>${t}</span><b>${v}</b><button type="button" class="btn sm icon" data-act="cq4Go" data-s="${n}" title="Edit ${esc(t)}" aria-label="Edit ${esc(t)}">${ic('edit', 14)}</button></div>`).join('')}</div>`;
     }
     const stepOf = (t) => (/name|why|date|start|end|day|week/i.test(t) ? 3 : /product|offer|sku|pitch/i.test(t) ? 2 : 1); const bad = new Set(ck.blk.map(([hh, e]) => stepOf(hh + ' ' + e)));
     const stepOk = st === 1 ? !!(T.obj && T.mode && (w.mode === 'all' || (w[w.mode] || []).length) && (T.u || T.tr)) : st === 2 ? ((w.obj !== 'cross' && !M.P3) || w.skus.length > 0) : st === 3 ? !!(T.start && T.end && w.end >= w.start) && !!(w.name || '').trim() : true;
-    const foot = `<div class="cq5-foot">${st > 1 ? `<button type="button" class="btn" data-act="cq4Step" data-d="-1">Previous</button>` : '<span></span>'}<span class="sp"></span>${st < 4 ? `<button type="button" class="btn primary" data-act="cq4Step" data-d="1" ${stepOk ? '' : 'disabled'}>Next</button>` : `<span class="cq5-to">This will be sent to <b>${esc(NH().name)}</b>, VP, for approval.</span><button type="button" class="btn primary" data-act="cq3Send" ${ck.blk.length ? `disabled title="${esc(ck.blk[0][0])}"` : ''}>${w.forId ? 'Resend request' : 'Send request'}</button>`}</div>`;
+    const foot = `<div class="cq5-foot">${st > 1 ? `<button type="button" class="btn" data-act="cq4Step" data-d="-1">Previous</button>` : '<span></span>'}<span class="sp"></span>${st < 4 ? `<button type="button" class="btn primary" data-act="cq4Step" data-d="1" ${stepOk ? '' : 'disabled'}>Next</button>` : `<span class="cq5-to">This will be sent to <b>${esc(NH().name)}</b>, VP, for approval.</span><button type="button" class="btn primary" data-act="cq3Send">${w.forId ? 'Resend request' : 'Send request'}</button>`}</div>`; /* 22 Dec user: the checks inform, they never disable Send */
     request5.last = { body, foot, st, bad }; /* 3 Dec user: the same wizard also draws in a pop-up */
     return `<div class="cq5"><section class="cq5-card">${stepper5(st, bad, true)}<h2 class="cq5-h">${esc(STEPS4[st - 1])}</h2><div class="cq5-body">${body}</div>${foot}</section></div>`;
   }
