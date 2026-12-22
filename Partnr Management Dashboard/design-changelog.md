@@ -14,6 +14,8 @@ User, from screenshots of the Overview module.
 - Morning and Evening briefing: shorter pop-up. The four numbers sit in one row; rows and sections are tighter.
 - Saved views: "Coaching required" removed.
 - Action Centre: grouped issues (several cases under one row) no longer have a Review button. Open the group and Review each case.
+- Nudges, Today: the KPI row shows the main numbers: Fix rate, Sales after a nudge, Time to fix, Waiting for you. The sent / fixed / still-with-SE counts stay in Nudge outcomes today.
+- Nudges, Needs your nudge: "Absent 3+ days" with several SEs no longer shows one SE's name on the button ("Call Vikas"). Each row has its own call button; one SE still gets "Call <name>".
 - Broadcast to SEs: Cities, Dark stores and SEs are three multi-select menus. Each narrows the next, every SE starts ticked and any can be unticked. When is "Send now" or "Schedule"; Schedule shows a date and a time.
 - AI insights: "See full breakdown" only where the link opens the exact list the insight talks about (Team health, Customer base, Live campaigns, Nudges cards). Removed from the five Overview KPI cards and Top selling products.
 - Action Centre, Unresolved cancellation: rows read "Cancelled order of ₹8,160" (also in the case panel and the morning briefing).

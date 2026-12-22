@@ -517,3 +517,8 @@ body.pt-on .modal[data-pu] > .df:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f)
 .modal .bc-form .bc-seg { align-self: flex-start; }
 @media (max-width: 600px) { .modal .bc-form .bc-to { grid-template-columns: 1fr; } .modal .bc-form .bc-menu, .modal .bc-form .bc-f:last-child .bc-menu { left: 0; right: auto; width: 100%; } }
 .modal .bc-form .bc-q input:not(#a):not(#b) { height: 30px !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; background: none !important; border-radius: 0 !important; min-height: 0 !important; }
+/* 22 Dec user: "Absent 3+ days" with several SEs → each row has its own call button; no single-name button in the footer */
+.ng-rli.ng-rli-c{cursor:pointer}
+.ng3 .ng-rli.ng-rli-c{grid-template-columns:28px minmax(0,1.2fr) minmax(0,1fr) auto 32px}
+.ng-rli.ng-rli-c .ng-rcall{flex:none}
+.ng-rcf .ng-rch-n{font-size:12px}
