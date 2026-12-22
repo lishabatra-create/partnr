@@ -95,7 +95,7 @@
 .pt-on .app .main table .pt-tag:not(.pt-n):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { border: 0 !important; border-radius: 8px !important; background: var(--pf) !important; }
 
 /* ---------- AI cards: blue to yellow, gradient line, white insights inside ---------- */
-.pt-on .app :is(.ds-ai, .ds-ai-strip, .ds-ai-side, .ds-ai-card, .ov-aic, .mo3-ai):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { border: 1px solid transparent !important; border-radius: 8px !important; background: linear-gradient(110deg, #bfd3fe 0%, #dee6ff 40%, #f9e8ae 100%) padding-box, linear-gradient(90deg, #3769df, #b99814) border-box !important; box-shadow: none !important; }
+.pt-on .app :is(.ds-ai, .ds-ai-strip, .ds-ai-side, .ds-ai-card, .ov-aic, .mo3-ai):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { border: 1px solid transparent !important; border-radius: 8px !important; background: linear-gradient(110deg, rgba(191, 211, 254, .8) 0%, rgba(222, 230, 255, .8) 40%, rgba(249, 232, 174, .8) 100%) padding-box, linear-gradient(#fff, #fff) padding-box, linear-gradient(90deg, #3769df, #b99814) border-box !important; /* 22 Dec user: fill at 80%, lighter so it takes less attention */ box-shadow: none !important; }
 .pt-on .app :is(.ds-ai, .ds-ai-strip, .ds-ai-side, .ds-ai-card, .ov-aic, .mo3-ai):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f)::before, .pt-on .app :is(.ds-ai, .ds-ai-strip, .ds-ai-side, .ds-ai-card, .ov-aic, .mo3-ai):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f)::after { content: none !important; }
 .pt-on .app :is(.ds-ai-card, .ds-ai-side, .ov-aic):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { padding: 16px !important; }
 .pt-on .app .ds-ai-strip:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { padding: 12px 16px !important; }
