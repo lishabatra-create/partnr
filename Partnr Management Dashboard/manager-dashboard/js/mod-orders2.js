@@ -876,14 +876,20 @@
     // 25 Nov user: bars scaled to the top reason read as "4 = 100%" · a donut shows each reason's real share
     void mxn; const DC = ['#163a7f', '#3d63b8', '#9db7ec', '#9db7ec', '#c9d6f2', '#e3e9f5']; const tot = Math.max(1, rows.length);
     const top = by.slice(0, 5); if (by.length > 5) top.push({ l: 'Other', n: P.sum(by.slice(5), 'n'), own: '' });
-    const ct = by.length ? `<div class="or7-dn c">${P.ch.donut(top.map((r, i) => ({ l: r.l + ' · ' + pc(r.n / tot), v: r.n, c: DC[i] })), { size: 112, center: N(rows.length), sub: 'cancelled' })}<div class="or7-dc">${top.map((r, i) => `<span title="${esc(r.l)}: ${N(r.n)} (${pc(r.n / tot)})${r.own ? ' · ' + esc(r.own === 'Not a loss' ? 'Not a loss' : OWNL[r.own]) : ''}"><i style="background:${DC[i]}"></i>${esc(r.l)} <b class="num">${pc(r.n / tot)}</b></span>`).join('')}</div></div>` : P.empty('No cancellations', '', 'check');
+    // 22 Dec user ("align 'Cancellation reasons' chart, make sure to include legend, also increase the chart size"): newer Figma Ring (69:110, 184 wide, total in
+    // the middle) with the Legend and its numbers beside it (Team by cohort, 70:482). Figma part colours, Others in grey; 2px gaps between parts
+    const RC = ['#163a7f', '#2450a3', '#5b8be0', '#9fb8ee', '#c7d6f6']; const rcol = (r, i) => (r.l === 'Other' && !r.own ? '#9ca3af' : RC[i] || '#9ca3af');
+    const ring = (() => { const R = 82, W = 20, C = 92, n = top.length; let a0 = -Math.PI / 2; const gap = n > 1 ? 2 / R : 0; const pt = (a) => `${(C + R * Math.cos(a)).toFixed(2)} ${(C + R * Math.sin(a)).toFixed(2)}`;
+      const arcs = top.map((r, i) => { const da = (r.n / tot) * Math.PI * 2; const s0 = a0 + gap / 2, s1 = a0 + da - gap / 2; a0 += da; if (n === 1) return `<circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="${rcol(r, i)}" stroke-width="${W}"><title>${esc(r.l)}: ${N(r.n)} (${pc(r.n / tot)})</title></circle>`; if (s1 <= s0) return ''; return `<path d="M ${pt(s0)} A ${R} ${R} 0 ${s1 - s0 > Math.PI ? 1 : 0} 1 ${pt(s1)}" fill="none" stroke="${rcol(r, i)}" stroke-width="${W}"><title>${esc(r.l)}: ${N(r.n)} (${pc(r.n / tot)})</title></path>`; }).join('');
+      return `<div class="or9-ring"><svg viewBox="0 0 184 184" width="184" height="184" aria-hidden="true">${arcs}</svg><div class="c"><b data-ts="1">${N(rows.length)}</b><span data-ts="1">cancelled</span></div></div>`; })();
+    const ct = by.length ? `<div class="or9-rl">${ring}<div class="or9-lg v">${top.map((r, i) => `<span title="${esc(r.l)}: ${N(r.n)} (${pc(r.n / tot)})${r.own ? ' · ' + esc(r.own === 'Not a loss' ? 'Not a loss' : OWNL[r.own]) : ''}"><i style="background:${rcol(r, i)}"></i>${esc(r.l)}<b>${pc(r.n / tot)}</b></span>`).join('')}</div></div>` : P.empty('No cancellations', '', 'check'); void DC;
     const called = rows.filter((o) => wb(o).stage !== 'Not called'); const reached = called.filter((o) => wb(o).result !== 'Open'); const inter = reached.filter((o) => wb(o).result === 'Will order' || wb(o).result === 'Reordered'); const re = rows.filter((o) => wb(o).result === 'Reordered');
     const steps = [['Cancelled', rows.length], ['Called', called.length], ['Reached', reached.length], ['Will reorder', inter.length], ['Reordered', re.length]];
     const mx = Math.max(1, rows.length); const col = ['#e3827a', '#c9d6f2', '#9db7ec', '#9db7ec', '#3d63b8'];
     const fn = `<div class="or6-wf">${steps.map(([l, v], i) => `<div class="s"><div class="bar"><i style="height:${Math.max(4, (v / mx) * 100).toFixed(1)}%;background:${col[i]}"></i></div><b class="num">${N(v)}</b><span>${esc(l)}</span><small>${i ? pc(v / Math.max(1, steps[i - 1][1])) + ' of previous' : K(P.sum(rows, 'amount'))}</small></div>`).join('')}</div>`;
     const due = rows.length - called.length;
     const txt = `<b>${N(rows.length)}</b> cancellations in 14 days · <b>${N(due)}</b> not called yet · <b>${N(re.length)}</b> reordered (${K(P.sum(re, 'amount'))} recovered)`;
-    return card('Cancellation reasons', '', ct, 's6'); // 23 Nov comments: no footer, no CTA // 23 Nov comment: no CTA on this card
+    return card('Cancellation reasons', '', ct, 's6 or9-rc ds-fig'); // 23 Nov comments: no footer, no CTA // 23 Nov comment: no CTA on this card
   }
 
   /* 3.7 Win-back Recovery: one funnel, cancelled → called → reached → will reorder → reordered */
