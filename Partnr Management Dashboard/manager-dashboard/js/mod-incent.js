@@ -183,7 +183,7 @@
 
   /* ================= ROUTE ================= */
   const ALIAS = { programs: ['schemes'], gates: ['schemes'], eligibility: ['earnings'], drives: ['schemes', { cat: 'drive' }], monthly: ['payouts'], discrepancies: ['payouts', { sec: 'disc' }], changes: ['payouts', { sec: 'req' }], history: ['payouts', { sec: 'hist' }] };
-  P.route('incentives', { title: 'Incentives & Payouts', noPeriod: true, filters: ['city', 'store'], fbarEnd: (R) => `${R && R.q && /^schemes$/.test(R.q.tab || '') ? '' : `<div class="pseg" role="tablist" aria-label="Incentive period">${[['week', 'Week'], ['month', 'Month']].map(([k, l]) => `<button type="button" role="tab" aria-selected="${P.S.in2sp === k}" class="${P.S.in2sp === k ? 'on' : ''}" data-act="in2Sp" data-v="${k}">${l}</button>`).join('')}</div>`}`, fbarStart: () => `<button type="button" class="btn sm primary in2-hdp" data-act="in2Propose">${P.ic('plus').replace('<svg ', '<svg style="width:13px;height:13px" ')}Propose a drive</button>` /* 1 Dec user (2nd review): Propose a drive just left of the filters */, render: main });
+  P.route('incentives', { title: 'Incentives & Payouts', noPeriod: true, filters: ['city', 'store'], fbarEnd: () => '' /* 22 Dec user: top bar is the same on all 3 tabs; Week / Month moved onto the tab row of Overview and SE earnings */, fbarStart: () => `<button type="button" class="btn sm primary in2-hdp" data-act="in2Propose">${P.ic('plus').replace('<svg ', '<svg style="width:13px;height:13px" ')}Propose a drive</button>` /* 1 Dec user (2nd review): Propose a drive just left of the filters */, render: main });
   function main(R) {
     P._in2tick++;
     Q = Object.assign({}, R.q); let tab = Q.tab || 'overview';
@@ -195,7 +195,8 @@
     if (tab === 'payouts') { tab = 'overview'; Q.tab = 'overview'; }
     const tabs = [{ id: 'overview', l: 'Overview', c: open + reqs || '', tone: open ? 'crit' : '' }, { id: 'schemes', l: 'Schemes & drives', c: SC().filter((x) => live(x) && inScope(x, ses)).length }, { id: 'earnings', l: 'SE earnings' }];
     const body = { schemes, earnings }[tab] || overview;
-    return `<div class="in2"><div class="in2-tabrow">${P.tabs(tabs, tab, (id) => href(id))}</div>${body(ses)}</div>`;
+    const perSw = tab === 'schemes' ? '' : `<div class="pseg in2-per" role="tablist" aria-label="Incentive period">${[['week', 'Week'], ['month', 'Month']].map(([k, l]) => `<button type="button" role="tab" aria-selected="${P.S.in2sp === k}" class="${P.S.in2sp === k ? 'on' : ''}" data-act="in2Sp" data-v="${k}">${l}</button>`).join('')}</div>`; // 22 Dec user: only the tabs that read weekly / monthly gates get the switch, inside the tab
+    return `<div class="in2"><div class="in2-tabrow">${P.tabs(tabs, tab, (id) => href(id))}${perSw}</div>${body(ses)}</div>`;
   }
 
   /* ================= 1 · OVERVIEW ================= */

@@ -3330,3 +3330,6 @@ body .app .main #tbl-cx-pool .tbar .tsearch:not(#a):not(#b):not(#c):not(#d) { ma
   body .modal .vc-ser:not(#a) { grid-template-columns: minmax(0, 1fr) auto auto; } body .modal .vc-ser > .b:not(#a) { display: none; }
   body .modal .bx-pv:not(#a):not(#b) { flex-direction: column; align-items: flex-start; gap: 12px; } body .modal .bx-pv .lm:not(#a):not(#b) { width: 100%; } body .modal .bx-pv .lt:not(#a):not(#b) { flex-wrap: wrap; white-space: normal; }
 }
+
+/* 22 Dec user: Week / Month sits at the right end of the Incentives tab row (Overview, SE earnings), not in the top bar */
+body .app .main .in2-tabrow > .in2-per:not(#a):not(#b) { flex: none; margin-bottom: 6px; }
