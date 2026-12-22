@@ -1,0 +1,102 @@
+/* 22 Dec user: "apply the final components from Figma … typography, padding, tables, colours … everything that is final in Figma. Wait for infographics."
+   Works with css/finals.css, CM only (body.pt-on from js/mod-parts.js). After every render it reads what each page drew and moves it onto the Figma system:
+     words      Inter → Poppins. Numbers already in Geist stay in Geist.
+     sizes      even sizes only (designer's rule: 12 and 14, never 13 or 15). 12.5 → 12, 13 and 13.5 → 14, 15 → 16 …
+     colours    the old navy text colours → Figma greys (#111318 text, #4b5563 secondary, #6b7280 muted, #9ca3af faint); old violet AI → brand blue #2450a3
+     cards      20 inside a card → 16 (padding/card)
+     tables     the table runs to the card's edges (Table, end to end) and number columns sit on the right
+   Charts, maps and SVG drawings are left as they are (infographics come later). */
+(function () {
+  'use strict';
+  const P = window.P; if (!P || typeof document === 'undefined') return;
+  const on = () => document.body.classList.contains('pt-on');
+  const SKIP = 'svg, canvas, .leaflet-container, .chart, [class*="chart"], [class*="donut"], [class*="ring"], [class*="spark"], [class*="heat"], .kx, .pt-tag, .pt-chg, .pt-cohort';
+  const LH = { 10: 14, 12: 18, 14: 20, 16: 24, 18: 24, 20: 28, 22: 28, 24: 32, 26: 36, 28: 36, 30: 36, 32: 40 };
+  const even = (fs) => { if (fs < 12) return 12; if (fs < 13) return 12; if (fs < 15) return 14; return Math.round(fs / 2) * 2; };
+  const rgb = (s) => { const m = s.match(/[\d.]+/g); return m ? m.map(Number) : null; };
+  const hsl = ([r, g, b]) => { r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2; if (mx === mn) return [0, 0, l]; const d = mx - mn; const s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn); let h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; return [h * 60, s, l]; };
+  /* old navy greys and violet → Figma colours; anything else (status colours, white, brand blue) is kept */
+  const colour = (c) => {
+    const v = rgb(c); if (!v || (v[3] != null && v[3] < 0.5)) return null; const [h, s, l] = hsl(v);
+    if (h >= 245 && h <= 275 && s > 0.45 && l > 0.3 && l < 0.7) return '#2450a3';
+    if (h < 200 || h > 245 || l > 0.7) return null;
+    if (s > 0.55 && l >= 0.2 && l < 0.45) return '#2450a3';
+    if (s > 0.6) return null;
+    if (l < 0.2) return '#111318'; if (l < 0.4) return '#4b5563'; if (l < 0.55) return '#6b7280'; return '#9ca3af';
+  };
+  const STATEFUL = 'button, a, [role="tab"], [role="button"], [aria-pressed], [aria-selected], label, .pseg, .pills, .tabs, .fbtn, .cdd, .side, input, select, textarea';
+  /* styled fully by css/finals.css or css/parts.css: leave their type alone */
+  const OWNED = '.btn, .fbtn, .cdd, nav.tabs, .pseg, .pills, .in2-seg, .b2-seg, .ts13-vw, .cm-chips, .ds-va, .b2-va, .pb3-lnk, .cc-va, .tsearch, .top .search, h1, .dh h2';
+  const ownText = (el) => { for (const n of el.childNodes) if (n.nodeType === 3 && n.textContent.trim()) return true; return false; };
+  const CARD = '.cc5, .card, .sp-card, .pd-card, .cq4-tc, .or3-g, section.ng-log, .ds-tcard';
+
+  const words = (root) => {
+    const all = root.querySelectorAll('*');
+    for (const el of all) {
+      if (el.dataset.fx === '1') continue;
+      const isSvg = el.tagName === 'svg';
+      if (!isSvg && (el.closest(SKIP) || el.closest(OWNED))) continue;
+      if (isSvg && el.closest('.chart, [class*="chart"], .leaflet-container, .kx')) continue;
+      const text = !isSvg && ownText(el);
+      if (!text && !isSvg && !/^(INPUT|SELECT|TEXTAREA|BUTTON)$/.test(el.tagName)) continue;
+      el.dataset.fx = '1';
+      const s = getComputedStyle(el);
+      const nc = el.closest(STATEFUL) ? null : colour(s.color); if (nc) el.style.setProperty('color', nc, 'important');
+      if (isSvg) continue;
+      if (/^Inter\b|^"Inter"|system-ui/.test(s.fontFamily)) el.style.setProperty('font-family', 'Poppins, Inter, sans-serif', 'important');
+      const fs = parseFloat(s.fontSize);
+      if (fs && (fs % 2 || fs !== Math.round(fs))) {
+        const n = even(fs); el.style.setProperty('font-size', n + 'px', 'important');
+        const lh = s.textTransform === 'uppercase' && n === 12 ? 16 : LH[n] || Math.round(n * 1.4);
+        if (s.lineHeight !== 'normal' || el.tagName !== 'BUTTON') el.style.setProperty('line-height', lh + 'px', 'important');
+      }
+      if (/^(600|700|800)$/.test(s.fontWeight) && fs <= 15 && !el.closest('h1, h2, h3, .num, .ds-num, [class*="num"]')) el.style.setProperty('font-weight', '500', 'important');
+    }
+  };
+
+  const cards = (root) => root.querySelectorAll(CARD).forEach((c) => {
+    if (c.dataset.fxp === '1' || c.closest('.kx') || c.matches('.kx')) return; c.dataset.fxp = '1';
+    const s = getComputedStyle(c);
+    for (const side of ['top', 'right', 'bottom', 'left']) if (parseFloat(s['padding-' + side] || s.getPropertyValue('padding-' + side)) === 20) c.style.setProperty('padding-' + side, '16px', 'important');
+  });
+
+  /* Table, end to end: stretch the table box to the card's inside edges */
+  const e2e = (root) => root.querySelectorAll('.app .main table').forEach((t) => {
+    if (!t.tHead || t.closest('.modal, .drawer, .c5-na, .ds-att, .sa-c, .b2-iss, .bx-iss')) return;
+    const box = t.closest('.tscroll, .ov-tw, .ds-tframe') || t; const card = box.parentElement && box.parentElement.closest(CARD + ', .cc5, .card');
+    if (!card) return;
+    const cs = getComputedStyle(card), bs = getComputedStyle(box);
+    const cr = card.getBoundingClientRect(), br = box.getBoundingClientRect(); if (!br.width || !cr.width) return;
+    const ml0 = parseFloat(bs.marginLeft) || 0, mr0 = parseFloat(bs.marginRight) || 0;
+    const left = br.left - ml0 - (cr.left + parseFloat(cs.borderLeftWidth));
+    const right = (cr.right - parseFloat(cs.borderRightWidth)) - (br.right + mr0);
+    if (left < 0 || right < 0 || left > 40 || right > 40) return;
+    box.classList.add('fx-e2e');
+    box.style.setProperty('margin-left', -left + 'px', 'important'); box.style.setProperty('margin-right', -right + 'px', 'important');
+    box.style.setProperty('width', `calc(100% + ${left + right}px)`, 'important'); box.style.setProperty('max-width', 'none', 'important');
+    /* last thing in the card: run to the bottom edge too */
+    let next = box.nextElementSibling; while (next && !next.getBoundingClientRect().height) next = next.nextElementSibling;
+    const bottom = (cr.bottom - parseFloat(cs.borderBottomWidth)) - br.bottom - (parseFloat(bs.marginBottom) || 0);
+    if (!next && box.parentElement === card && bottom >= 0 && bottom <= 40) { box.classList.add('fx-last'); box.style.setProperty('margin-bottom', -bottom + 'px', 'important'); }
+  });
+
+  /* number columns on the right */
+  const NUM = /^[+−\-]?\s?₹?\s?[\d][\d.,]*\s?(L|K|Cr|%|min|hrs?|d)?(\s?\/\s?₹?\s?[\d.,]+\s?(L|K|Cr|%)?)?(\s?(of|·)\s?₹?[\d.,]+\s?(L|K|Cr)?)?$|^[—–-]{1,2}$/;
+  const cols = (root) => root.querySelectorAll('.app .main table').forEach((t) => {
+    if (!t.tHead || !t.tBodies[0] || t.dataset.fxc === String(t.tBodies[0].rows.length)) return; t.dataset.fxc = String(t.tBodies[0].rows.length);
+    const head = t.tHead.rows[t.tHead.rows.length - 1]; if (!head) return; const n = head.cells.length; const rows = [...t.tBodies[0].rows].filter((r) => r.cells.length === n);
+    if (rows.length < 2) return;
+    for (let i = 1; i < n; i++) {
+      let num = 0, filled = 0, dash = 0;
+      for (const r of rows) { const c = r.cells[i]; const x = c.textContent.replace(/\s+/g, ' ').trim(); if (!x) continue; if (/^[—–-]{1,2}$/.test(x)) { dash++; continue; } filled++; if (c.classList.contains('pt-num') || NUM.test(x)) num++; if (c.querySelector('button, .btn, .pt-tag, input, [class*="bar"]')) num -= 2; }
+      const right = filled >= 2 && num / filled >= 0.7;
+      [head.cells[i], ...rows.map((r) => r.cells[i])].forEach((c) => c && c.classList.toggle('fx-r', right));
+    }
+  });
+
+  let busy = false;
+  const run = () => { if (busy || !on()) return; busy = true; requestAnimationFrame(() => { try { document.querySelectorAll('.app, .modal, .drawer').forEach((r) => { words(r); cards(r); cols(r); }); e2e(document); } catch (e) { /* never block a render */ } busy = false; }); };
+  P.finalsFigma = run; (P.after = P.after || []).push(run);
+  try { new MutationObserver((ms) => { if (ms.some((m) => m.addedNodes.length)) run(); }).observe(document.body, { childList: true, subtree: true }); } catch (e) { /* P.after covers renders */ }
+  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { document.querySelectorAll('.fx-e2e').forEach((b) => { b.classList.remove('fx-e2e', 'fx-last'); ['margin-left', 'margin-right', 'margin-bottom', 'width', 'max-width'].forEach((p) => b.style.removeProperty(p)); }); run(); }, 150); });
+})();
