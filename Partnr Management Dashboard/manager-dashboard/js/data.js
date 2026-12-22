@@ -568,6 +568,8 @@
   }
   /* 22 Dec user: only SE > CM > VP. Open, under review and resolved disputes sit with the CM; escalated ones with the VP */
   D.discrepancies.forEach((x) => { x.owner = x.status === 'Escalated' ? D.manager.reportsTo.name : D.manager.name; });
+  /* 22 Dec user: History entries are typed (note · esc · appr · rej) so the side sheet can show the escalation reason and the decision; seeded cases get the entry that explains their status */
+  D.discrepancies.forEach((x) => { if (x.status === 'Escalated') { const r = x.amount > 500 ? 'Above my ₹500 limit' : 'Rule is unclear'; x.notes.push({ at: 'Yesterday, 11:36', by: D.manager.name, kind: 'esc', reason: r, text: '', note: 'Escalated to VP · ' + r }); } else if (x.status === 'Resolved') { x.notes.push({ at: 'Yesterday, 15:18', by: D.manager.name, kind: 'appr', text: '', note: 'Approved' }); x.decision = 'Approved by ' + D.manager.name; } });
   D.changeRequests = [
     { id: 'CR-41', title: 'Lower Orange cohort gate to 85% for Gurgaon and Faridabad in November', reason: 'Partnr stock-outs on P-OIL-SN5 in 3 Gurgaon and Faridabad stores', impact: '+₹38,400 est. weekly payout · 22 SEs', status: 'With VP', by: D.manager.name, at: '7 Nov', history: [{ at: '7 Nov', by: D.manager.name, note: 'Submitted' }, { at: '8 Nov', by: 'Meera Kapoor', note: 'Asked for stock-out evidence' }] },
     { id: 'CR-42', title: 'Add Sonipat first-order bonus ₹200', reason: 'Low penetration; 60 KYC-verified shops', impact: '+₹12,000 cap · 12 SEs', status: 'Draft', by: D.manager.name, at: '9 Nov', history: [{ at: '9 Nov', by: D.manager.name, note: 'Draft saved' }] },

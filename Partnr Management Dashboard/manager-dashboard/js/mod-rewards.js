@@ -1225,46 +1225,82 @@
           { k: 'status', l: 'Status', r: (x) => P.badge(x.status, DTONE[x.status]) }, { k: 'owner', l: 'Owner' }, { k: 'due', l: 'Due', r: (x) => (x.due === 'Today' && x.status !== 'Resolved' ? `<b class="neg">Today</b>` : esc(x.due)) },
         ] })}`;
   }
+  /* 22 Dec user: payout dispute side sheet follows the Figma frames (open · escalated · rejected · approved) on "Final · Incentives & Payouts":
+     header "D-306 | Issue" with "Raised … | Due …"; cards for Issue details, SE's claim, Evidence, Decision (closed only) and History;
+     History entries get a second line only when it adds something (note text, escalation reason); Add Note under History;
+     footer: Escalate to VP · Reject · Approve (open), nothing (escalated), Reopen (closed). */
+  const DC = {
+    vp: () => D.manager.reportsTo.name,
+    pri: (x) => (x.due === 'Today' ? ['Critical', 'red'] : x.amount > LIMIT ? ['High', 'yellow'] : ['Medium', 'grey']),
+    st: (x) => ({ Open: ['Open', 'yellow'], 'Under review': ['Open', 'yellow'], Escalated: ['Escalated', 'blue'], Resolved: ['Approved', 'green'], Rejected: ['Rejected', 'red'] }[x.status] || [x.status, 'grey']),
+    tag: (t, tone, dot) => `<span class="dc-tag ${tone}">${dot ? '<i></i>' : ''}${esc(t)}</span>`,
+    who: (by) => (by === D.manager.name ? 'you' : esc(by) + (by === D.manager.reportsTo.name ? ' (VP)' : '')),
+    REASONS: ['Above my ₹500 limit', 'Rule is unclear', 'Needs a central check', 'Other'],
+  };
   P.drawers.discrepancy = (a) => {
     const x = D.discrepancies.find((y) => y.id === a.id) || D.discrepancies[0]; const s = D.seById[x.se];
     const o = x.order && D.orderById[x.order];
-    const done = x.status === 'Resolved' || x.status === 'Rejected';
+    const done = x.status === 'Resolved' || x.status === 'Rejected'; const esc8 = x.status === 'Escalated';
     const within = x.amount <= LIMIT;
-    // 22 Dec user: an escalated dispute is out of the CM's hands · the panel is read-only and says who has it
-    const esc8 = x.status === 'Escalated'; const escOwner = x.owner && x.owner !== D.manager.name ? x.owner : D.manager.reportsTo.name;
-    const escAt = ((x.notes || []).filter((n) => /^Escalated/.test(n.note || '')).pop() || {}).at;
-    const hist = [{ t: x.raised, h: `<b>Raised by ${esc(s.name)}</b><div class="muted small">${esc(x.claim)}</div>`, c: 'o' }].concat((x.notes || []).map((n) => ({ t: n.at, h: `<b>${esc(n.by)}</b> · ${esc(n.note)}`, c: n.c || '' })));
+    const [pl, pt] = DC.pri(x); const [sl, stn] = DC.st(x);
+    const owner = x.owner && x.owner !== D.manager.name ? esc(x.owner) + ' (VP)' : 'you';
+    const card = (title, inner, cls = '') => `<section class="dc-sec"><div class="dc-st">${title}</div><div class="dc-card ${cls}">${inner}</div></section>`;
+    const row = (l, v) => `<div class="dc-kv"><span>${l}</span><b>${v}</b></div>`;
+    const ev = [row('System record', esc(x.evidence)), o ? row('Order', `<a href="${P.L.order(o.id)}">${esc(o.id)}</a> · ${P.inr(o.amount, { full: 1 })} · ${esc(o.status)}`) : '', x.kind === 'VIS' ? row('Visit rule', 'GPS within shop radius and dwell ≥ minimum') : '', x.kind === 'GATE' ? row('Gate rule', esc(D.cohorts[s.cohort].gate)) : '', row('Week', 'W45 · confirmed 14 Nov')].join('');
+    const HD = { raise: ['o', (n) => `Raised by ${esc(s.name)}`], note: ['n', (n) => `Note by ${DC.who(n.by)}`], esc: ['b', () => `Escalated to ${esc(DC.vp())} (VP)`], rej: ['r', (n) => `Rejected by ${DC.who(n.by)}`], appr: ['g', (n) => `Approved by ${DC.who(n.by)}`], reopen: ['n', (n) => `Reopened by ${DC.who(n.by)}`] };
+    const items = [{ kind: 'raise', at: x.raised }].concat(x.notes || []);
+    const hist = `<ol class="dc-tl">${items.map((n) => { const h = HD[n.kind] || HD.note; const sub = n.kind === 'note' ? n.text : n.kind === 'esc' ? [n.reason, n.text].filter(Boolean).join(' · ') : '';
+      return `<li class="${h[0]}"><i></i><div><p><b>${h[1](n)}</b><time>${esc(n.at || '')}</time></p>${sub ? `<span>${esc(sub)}</span>` : ''}</div></li>`; }).join('')}</ol>`;
+    const decided = (x.notes || []).filter((n) => n.kind === 'rej' || n.kind === 'appr').pop();
+    const decTxt = x.status === 'Rejected' ? (decided && decided.text) || 'The claim does not match the system record.' : (decided && decided.text) || P.inr(x.amount, { full: 1 }) + ' added to the next payout.';
     return {
-      title: esc(x.id) + ' · ' + esc(x.type), sub: esc(s.name) + ' · ' + esc(P.storeName(s.store)) + ' · raised ' + esc(x.raised),
-      body: `<div class="row wrap">${P.badge(x.status, DTONE[x.status])}${P.badge('Owner: ' + esc(esc8 ? escOwner : x.owner), 'out')}${P.badge('Due ' + esc(x.due), x.due === 'Today' ? 'warn' : '')}<span class="sp"></span><b>${P.inr(x.amount)}</b></div>
-        <div><div class="sec-t">SE's claim</div><div class="why">${esc(x.claim)}</div></div>
-        <div><div class="sec-t">Evidence</div>${P.kvList([['System record', esc(x.evidence)], o ? ['Order', `<a href="${P.L.order(o.id)}">${esc(o.id)}</a> · ${P.inr(o.amount, { full: 1 })} · ${esc(o.status)} · ${esc(o.qualNote)}`] : null, x.kind === 'VIS' ? ['Visit rule', 'GPS within shop radius and dwell ≥ minimum ' + P.illus()] : null, x.kind === 'GATE' ? ['Gate rule', esc(D.cohorts[s.cohort].gate)] : null, ['Cohort', P.cohort(s.cohort)], ['Week', 'W45 · confirmed 14 Nov']])}
-          ${x.kind === 'VIS' ? `<div class="note mt8">${P.ic('info').replace('<svg ', '<svg style="width:13px;height:13px" ')} GPS accuracy alone does not prove or disprove a visit — check photo and dwell time.</div>` : ''}</div>
-        ${esc8 ? `<div><div class="sec-t">Decision</div><div class="why">With ${esc(escOwner)}${escAt ? ` since ${esc(escAt)}` : ''}. They decide this case; you’ll see their decision here.</div></div>` : done ? `<div><div class="sec-t">Decision</div><div class="why">${esc(x.decision || x.status)}</div></div>` : `<div class="note">${within ? P.permBadge('discrepancy.decide') + ' Within your ₹' + LIMIT + ' limit ' + P.illus() : P.badge('Above your ₹' + LIMIT + ' limit — escalate to VP', 'gold')}</div>`}
-        <div><div class="sec-t">History</div>${P.timeline(hist)}${esc8 || done ? '' : `<div class="dc-nbox"><input class="inp fg" id="dc-n" name="note" placeholder="Add a note" aria-label="Add a note"><button type="button" class="btn fg" data-act="inDecide" data-id="${x.id}" data-d="note">Post</button></div>`}</div>`, /* 22 Dec user: a note is posted inside History, like a comment; the decision buttons stay in the footer */
-      foot: esc8 ? '' /* read-only: nothing to do here, the cross closes it */ : done ? `<button class="btn fg" data-act="inDecide" data-id="${x.id}" data-d="reopen">${P.ic('undo')}Reopen</button>` : `<span class="sp"></span><button class="btn fg" data-act="modal" data-n="discReason" data-id="${x.id}" data-d="escalate">Escalate</button><button class="btn fg danger" data-act="modal" data-n="discReason" data-id="${x.id}" data-d="reject">Reject</button><button class="btn fg primary" data-act="inDecide" data-id="${x.id}" data-d="approve" ${within ? '' : 'disabled title="Above Manager limit"'}>${P.ic('check')}Approve</button>`,
+      title: `${esc(x.id)}<span class="dc-pipe" aria-hidden="true"></span>${esc(x.type)}`,
+      sub: `<span class="dc-sub">Raised ${esc(x.raised)}<span class="dc-pipe" aria-hidden="true"></span><span class="${x.due === 'Today' ? 'neg' : ''}">Due ${esc(String(x.due).toLowerCase() === 'today' ? 'today' : x.due)}</span></span>`,
+      body: `<div class="dc2">
+        ${card('Issue details', `<b class="dc-amt">${P.inr(x.amount)}</b>${DC.tag(pl, pt, 1)}${DC.tag(sl, stn)}<span class="sp"></span><span class="dc-own">Owned by ${owner}</span>`, 'dc-row')}
+        ${card('SE’s claim', `<div class="dc-se">${P.av(s.name, s.photo, 'coh-' + s.cohort)}<div><b>${esc(s.name)}</b><span>${esc(P.storeName(s.store))}</span></div><span class="sp"></span><span class="dc-coh" style="--c:${(D.cohorts[s.cohort] || {}).color || '#9ca3af'}"><i></i>${esc((D.cohorts[s.cohort] || {}).label || s.cohort)}</span></div><p class="dc-q">“${esc(x.claim)}”</p>`)}
+        ${card('Evidence', ev + (x.kind === 'VIS' ? `<p class="dc-hint">GPS accuracy alone does not prove or disprove a visit. Check the photo and dwell time.</p>` : ''))}
+        ${done ? card('Decision', `<b>${x.status === 'Rejected' ? 'Rejected' : 'Approved'}</b><p>“${esc(decTxt)}”</p>`, 'dc-dec ' + (x.status === 'Rejected' ? 'red' : 'green')) : ''}
+        ${card('History', hist)}
+        ${done ? '' : `<div><button type="button" class="btn fg dc-add" data-act="modal" data-n="discNote" data-id="${x.id}">${P.ic('plus')}Add Note</button></div>`}
+      </div>`,
+      foot: esc8 ? '' : done ? `<span class="sp"></span><button class="btn fg" data-act="inDecide" data-id="${x.id}" data-d="reopen">Reopen</button>`
+        : `<button class="btn fg" data-act="modal" data-n="discReason" data-id="${x.id}" data-d="escalate">Escalate to VP</button><span class="sp"></span><button class="btn fg danger" data-act="modal" data-n="discReason" data-id="${x.id}" data-d="reject">Reject</button><button class="btn fg primary" data-act="inDecide" data-id="${x.id}" data-d="approve" ${within ? '' : `disabled title="Above your ₹${LIMIT} limit. Escalate to the VP."`}>${P.ic('check')}Approve</button>`,
     };
   };
   P.A.inDecide = (d) => {
     const x = D.discrepancies.find((y) => y.id === d.id); if (!x) return; const v = P.vals(d.src === 'modal' ? '.modal' : '.drawer'); const note = (v.note || '').trim();
     x.notes = x.notes || [];
-    const add = (txt, c) => x.notes.push({ at: 'Today ' + P.clock(), by: D.manager.name, note: txt + (note ? ' — ' + note : ''), c });
-    if (d.d === 'note') { if (!note) { P.toast('Write a note first', { err: 1 }); return; } add('Note'); if (x.status === 'Open') x.status = 'Under review'; P.toast('Note added'); return; }
-    if (d.d === 'reject' && !note && typeof document !== 'undefined' && document.querySelector) { P.toast('Add a reason to reject', { err: 1 }); return; }
-    if (d.d === 'approve') { if (x.amount > LIMIT) { P.toast('Above your limit — escalate instead', { err: 1 }); return; } x.status = 'Resolved'; x.decision = 'Approved by ' + D.manager.name + ' · ' + P.inr(x.amount) + ' added to next payout'; add('Approved', 'g'); }
-    if (d.d === 'reject') { x.status = 'Rejected'; x.decision = 'Rejected by ' + D.manager.name; add('Rejected', 'r'); }
-    if (d.d === 'escalate') { x.status = 'Escalated'; x.owner = D.manager.reportsTo.name; add('Escalated to VP', 'o'); }
+    const add = (kind, label, extra = {}) => x.notes.push(Object.assign({ at: 'Today, ' + P.clock(), by: D.manager.name, kind, text: note, note: label + (note ? ' — ' + note : '') }, extra));
+    if (d.d === 'note') { if (!note) { P.toast('Write a note first', { err: 1 }); return; } add('note', 'Note'); P.S.modal = null; P.toast('Note added'); return; }
+    if (d.d === 'reject' && !note) { P.toast('Add a reason to reject', { err: 1 }); return; }
+    if (d.d === 'escalate') { const r = v.reason || ''; if (!r) { P.toast('Pick a reason to escalate', { err: 1 }); return; } if (r === 'Other' && !note) { P.toast('Add a note when the reason is Other', { err: 1 }); return; }
+      x.status = 'Escalated'; x.owner = D.manager.reportsTo.name; add('esc', 'Escalated to VP · ' + r, { reason: r === 'Other' ? '' : r }); }
+    if (d.d === 'approve') { if (x.amount > LIMIT) { P.toast('Above your limit — escalate instead', { err: 1 }); return; } x.status = 'Resolved'; x.owner = D.manager.name; x.decision = 'Approved by ' + D.manager.name; add('appr', 'Approved'); }
+    if (d.d === 'reject') { x.status = 'Rejected'; x.owner = D.manager.name; x.decision = 'Rejected by ' + D.manager.name; add('rej', 'Rejected'); }
+    if (d.d === 'reopen') { x.status = 'Under review'; x.decision = null; x.owner = D.manager.name; x.notes.push({ at: 'Today, ' + P.clock(), by: D.manager.name, kind: 'reopen', note: 'Reopened' }); }
     if (d.src === 'modal') P.S.modal = null;
-    if (d.d === 'reopen') { x.status = 'Under review'; x.decision = null; x.owner = D.manager.name; add('Reopened'); }
     P.log(d.d[0].toUpperCase() + d.d.slice(1) + ' discrepancy ' + x.id);
     P.toast({ approve: 'Approved — amount added to next payout', reject: 'Rejected — SE will be notified', escalate: 'Escalated to ' + esc(D.manager.reportsTo.name), reopen: 'Case reopened' }[d.d]);
   };
-  /* 22 Dec user: Reject and Escalate ask for their reason here (required to reject, optional to escalate) */
+  /* Reject asks for a required reason; Escalate asks for a required reason from a list (Figma "Pop-up content/Escalate reason") and an optional note */
   P.modals.discReason = (m) => {
-    const x = D.discrepancies.find((y) => y.id === m.id) || {}; const rj = m.d === 'reject';
-    return { title: rj ? 'Reject this dispute' : `Escalate to ${esc(D.manager.reportsTo.name)}`, sub: `${esc(x.id || '')} · ${esc(x.type || '')} · ${P.inr(x.amount || 0)}`,
-      body: `<div class="fld"><label for="dr-n">${rj ? 'Reason' : 'Note for ' + esc(D.manager.reportsTo.name) + ' (optional)'}</label><textarea class="inp" id="dr-n" name="note" placeholder="${rj ? 'Why the claim is not accepted. The SE sees this.' : 'What they should know'}"></textarea></div>`,
-      foot: `<span class="sp"></span><button class="btn fg ${rj ? 'danger' : 'primary'}" data-act="inDecide" data-src="modal" data-id="${esc(m.id)}" data-d="${rj ? 'reject' : 'escalate'}">${rj ? 'Reject' : 'Escalate'}</button>` };
+    const x = D.discrepancies.find((y) => y.id === m.id) || {}; const rj = m.d === 'reject'; const vp = esc(D.manager.reportsTo.name); const over = (x.amount || 0) > LIMIT;
+    const sub = `${esc(x.id || '')} · ${esc(x.type || '')} · ${P.inr(x.amount || 0)}`;
+    if (rj) return { title: 'Reject this dispute', sub,
+      body: `<div class="fld"><label for="dr-n">Reason</label><textarea class="inp" id="dr-n" name="note" placeholder="Why the claim is not accepted. The SE sees this."></textarea></div>`,
+      foot: `<span class="sp"></span><button class="btn fg" data-act="close" data-w="modal">Cancel</button><button class="btn fg danger" data-act="inDecide" data-src="modal" data-id="${esc(m.id)}" data-d="reject">Reject</button>` };
+    return { title: `Escalate to ${vp} (VP)`, sub,
+      body: `<div class="dc-why"><div class="dc-wl">Why are you escalating?</div><div class="dc-opts">${DC.REASONS.map((r, i) => { const off = i === 0 && !over; const on = i === 0 ? over : false;
+        return `<label class="dc-opt${off ? ' off' : ''}"><input type="radio" name="reason" value="${esc(r)}" ${on ? 'checked' : ''} ${off ? 'disabled' : ''}><i></i><span>${esc(r)}</span></label>`; }).join('')}</div></div>
+        <div class="fld"><label for="dr-n">Note for ${vp} <span class="muted">Optional</span></label><textarea class="inp" id="dr-n" name="note" placeholder="What should ${vp.split(' ')[0]} know? Required if you pick Other."></textarea></div>`,
+      foot: `<span class="sp"></span><button class="btn fg" data-act="close" data-w="modal">Cancel</button><button class="btn fg primary" data-act="inDecide" data-src="modal" data-id="${esc(m.id)}" data-d="escalate">Escalate</button>` };
+  };
+  P.modals.discNote = (m) => {
+    const x = D.discrepancies.find((y) => y.id === m.id) || {};
+    return { title: 'Add a note', sub: `${esc(x.id || '')} · ${esc(x.type || '')}`,
+      body: `<div class="fld"><label for="dn-n">Note</label><textarea class="inp" id="dn-n" name="note" placeholder="What you checked or found. It shows in History."></textarea></div>`,
+      foot: `<span class="sp"></span><button class="btn fg" data-act="close" data-w="modal">Cancel</button><button class="btn fg primary" data-act="inDecide" data-src="modal" data-id="${esc(m.id)}" data-d="note">Add note</button>` };
   };
   P.modals.discrepancyNew = (m) => {
     const ses = P.ses().slice().sort(P.by('name'));

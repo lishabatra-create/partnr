@@ -3375,3 +3375,70 @@ body .inp.fg:not(#a):not(#b):not(#c):focus, body .drawer input.inp:not(#a):not(#
 body .drawer button.cdd:not(#a):not(#b):not(#c) { height: 40px !important; min-height: 40px !important; padding: 0 12px !important; border: 1px solid #e1e3e8 !important; border-radius: 8px !important; background-color: #fff !important; color: #111318 !important; font-family: Poppins, Inter, sans-serif !important; font-size: 14px !important; line-height: 20px !important; font-weight: 400 !important; box-shadow: none !important; }
 body .drawer button.cdd:not(#a):not(#b):not(#c) svg { width: 16px !important; height: 16px !important; color: #4b5563 !important; }
 body .drawer button.cdd[aria-expanded="true"]:not(#a):not(#b):not(#c), body .drawer button.cdd:not(#a):not(#b):not(#c):focus-visible { outline: none !important; border-color: #2450a3 !important; box-shadow: 0 0 0 3px #e3ebfb !important; }
+
+/* 22 Dec user: payout dispute side sheet = Figma frames on "Final · Incentives & Payouts" (open · escalated · rejected · approved) */
+body .drawer:has(.dc2) .dh:not(#a) { padding: 20px 24px 16px !important; border-bottom: 1px solid #e9ecf1 !important; align-items: center; }
+body .drawer:has(.dc2) .dh h2:not(#a) { font: 500 18px/24px Poppins, sans-serif !important; color: #111318 !important; display: flex; align-items: center; gap: 10px; letter-spacing: 0 !important; }
+body .drawer:has(.dc2) .dh .mt4:not(#a) { margin-top: 4px !important; }
+body .drawer .dc-pipe:not(#a) { display: inline-block; width: 1px; height: 14px; background: #9ca3af; flex: none; }
+body .drawer .dc-sub:not(#a) { display: inline-flex; align-items: center; gap: 8px; font: 400 12px/18px Poppins, sans-serif; color: #6b7280; }
+body .drawer .dc-sub .dc-pipe:not(#a) { height: 10px; }
+body .drawer .dc-sub .neg:not(#a) { color: #bc271d; font-weight: 500; }
+body .drawer:has(.dc2) .db:not(#a) { padding: 24px !important; }
+body .drawer .dc2:not(#a) { display: flex; flex-direction: column; gap: 20px; font-family: Poppins, sans-serif; }
+body .drawer .dc2 .dc-sec:not(#a) { display: flex; flex-direction: column; gap: 4px; }
+body .drawer .dc2 .dc-st:not(#a) { font: 500 12px/18px Poppins, sans-serif; color: #4b5563; text-transform: none; letter-spacing: 0; }
+body .drawer .dc2 .dc-card:not(#a) { background: #fff; border: 1px solid #e1e3e8; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 10px; font: 400 12px/18px Poppins, sans-serif; color: #111318; }
+body .drawer .dc2 .dc-card.dc-row:not(#a) { flex-direction: row; align-items: center; gap: 16px; }
+body .drawer .dc2 .dc-card.dc-row .sp:not(#a) { flex: 1; }
+body .drawer .dc2 .dc-card.dc-row .dc-tag + .dc-tag:not(#a) { margin-left: -8px; }
+body .drawer .dc2 .dc-amt:not(#a) { font: 500 20px/28px Poppins, sans-serif; color: #111318; }
+body .drawer .dc2 .dc-own:not(#a) { color: #6b7280; }
+body .drawer .dc-tag:not(#a) { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 2px 8px; border-radius: 4px; background: #fff; border: 1px solid #e1e3e8; font: 500 12px/18px Poppins, sans-serif; color: #4b5563; white-space: nowrap; box-sizing: border-box; }
+body .drawer .dc-tag i:not(#a) { width: 6px; height: 6px; border-radius: 50%; background: #9ca3af; }
+body .drawer .dc-tag.red:not(#a) { color: #bc271d; border-color: #fad4d0; } body .drawer .dc-tag.red i:not(#a) { background: #d93025; }
+body .drawer .dc-tag.yellow:not(#a) { color: #7a5a00; border-color: #ffebc2; } body .drawer .dc-tag.yellow i:not(#a) { background: #e0a526; }
+body .drawer .dc-tag.blue:not(#a) { color: #2450a3; border-color: #c7d6f6; } body .drawer .dc-tag.blue i:not(#a) { background: #5b8be0; }
+body .drawer .dc-tag.green:not(#a) { color: #126e4a; border-color: #cdeedc; } body .drawer .dc-tag.green i:not(#a) { background: #3daf78; }
+body .drawer .dc2 .dc-card:has(.dc-se):not(#a) { gap: 12px; }
+body .drawer .dc2 .dc-se:not(#a) { display: flex; align-items: center; gap: 12px; }
+body .drawer .dc2 .dc-se img.av:not(#a) { width: 40px !important; height: 40px !important; border-radius: 50%; flex: none; }
+body .drawer .dc2 .dc-se > div:not(#a) { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+body .drawer .dc2 .dc-se > div b:not(#a) { font: 500 14px/20px Poppins, sans-serif; color: #111318; }
+body .drawer .dc2 .dc-se > div span:not(#a) { font: 400 12px/18px Poppins, sans-serif; color: #4b5563; }
+body .drawer .dc2 .dc-se .sp:not(#a) { flex: 1; }
+body .drawer .dc2 .dc-coh:not(#a) { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; background: color-mix(in srgb, var(--c) 14%, #fff); font: 500 12px/18px Poppins, sans-serif; color: #111318; white-space: nowrap; }
+body .drawer .dc2 .dc-coh i:not(#a) { width: 6px; height: 6px; border-radius: 50%; background: var(--c); }
+body .drawer .dc2 .dc-q:not(#a), body .drawer .dc2 .dc-dec p:not(#a) { margin: 0; font: 400 12px/18px Poppins, sans-serif; color: #111318; }
+body .drawer .dc2 .dc-kv:not(#a) { display: grid; grid-template-columns: 88px 1fr; gap: 12px; }
+body .drawer .dc2 .dc-kv span:not(#a) { color: #4b5563; }
+body .drawer .dc2 .dc-kv b:not(#a) { font-weight: 500; color: #111318; }
+body .drawer .dc2 .dc-hint:not(#a) { margin: 0; color: #6b7280; }
+body .drawer .dc2 .dc-dec:not(#a) { border-color: transparent; }
+body .drawer .dc2 .dc-dec > b:not(#a) { font-weight: 500; }
+body .drawer .dc2 .dc-dec.red:not(#a) { background: #fdecea; } body .drawer .dc2 .dc-dec.red > b:not(#a) { color: #bc271d; }
+body .drawer .dc2 .dc-dec.green:not(#a) { background: #e7f6ee; } body .drawer .dc2 .dc-dec.green > b:not(#a) { color: #126e4a; }
+body .drawer .dc2 .dc-tl:not(#a) { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+body .drawer .dc2 .dc-tl li:not(#a) { display: flex; gap: 8px; position: relative; }
+body .drawer .dc2 .dc-tl li > i:not(#a) { flex: none; width: 6px; height: 6px; margin-top: 6px; border-radius: 50%; background: #9ca3af; position: relative; z-index: 1; }
+body .drawer .dc2 .dc-tl li:not(:last-child)::before { content: ''; position: absolute; left: 2.5px; top: 14px; bottom: -8px; width: 1px; background: #e1e3e8; }
+body .drawer .dc2 .dc-tl li.o > i:not(#a) { background: #e0a526; } body .drawer .dc2 .dc-tl li.b > i:not(#a) { background: #5b8be0; }
+body .drawer .dc2 .dc-tl li.r > i:not(#a) { background: #e5554a; } body .drawer .dc2 .dc-tl li.g > i:not(#a) { background: #3daf78; }
+body .drawer .dc2 .dc-tl li > div:not(#a) { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+body .drawer .dc2 .dc-tl p:not(#a) { margin: 0; display: flex; gap: 8px; align-items: center; }
+body .drawer .dc2 .dc-tl p b:not(#a) { flex: 1; font-weight: 500; color: #111318; }
+body .drawer .dc2 .dc-tl time:not(#a), body .drawer .dc2 .dc-tl li > div > span:not(#a) { color: #4b5563 !important; font: 400 12px/18px Poppins, sans-serif !important; }
+body .drawer .dc2 .dc-add:not(#a) { gap: 8px; }
+body .drawer .dc2 .dc-add svg:not(#a) { width: 16px; height: 16px; }
+body .drawer:has(.dc2) .df:not(#a) { padding: 14px 24px !important; border-top: 1px solid #e9ecf1 !important; }
+/* Escalate pop-up: reason list (Figma Radio option) */
+body .modal .dc-why:not(#a) { display: flex; flex-direction: column; gap: 4px; margin-bottom: 16px; }
+body .modal .dc-wl:not(#a) { font: 500 12px/18px Poppins, sans-serif; color: #111318; }
+body .modal .dc-opts:not(#a) { display: flex; flex-direction: column; gap: 8px; }
+body .modal .dc-opt:not(#a) { display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 12px; border: 1px solid #e1e3e8; border-radius: 8px; background: #fff; font: 400 14px/20px Poppins, sans-serif; color: #111318; cursor: pointer; }
+body .modal .dc-opt input:not(#a) { position: absolute; opacity: 0; pointer-events: none; }
+body .modal .dc-opt i:not(#a) { width: 20px; height: 20px; border-radius: 50%; border: 1px solid #c3cad6; background: #fff; flex: none; box-sizing: border-box; }
+body .modal .dc-opt:has(input:checked):not(#a) { background: #eef3fd; border-color: #c7d6f6; color: #2450a3; font-weight: 500; }
+body .modal .dc-opt:has(input:checked) i:not(#a) { border: 2px solid #2450a3; box-shadow: inset 0 0 0 3px #fff; background: #2450a3; }
+body .modal .dc-opt.off:not(#a) { background: #f1f3f7; color: #9ca3af; cursor: not-allowed; }
+body .modal .dc-opt:has(input:focus-visible):not(#a) { box-shadow: 0 0 0 3px #e3ebfb; border-color: #2450a3; }
