@@ -19,7 +19,7 @@
         const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n;
         while ((n = w.nextNode())) {
           if (!n.nodeValue.trim()) continue; const e = n.parentElement; if (!e || SKIP.has(e.tagName.toUpperCase()) || e.closest('svg, .leaflet-container, [data-ts="1"]')) continue;
-          const fs = parseFloat(getComputedStyle(e).fontSize); if (!fs || OK.has(fs)) continue; const to = snap(fs); if (to !== fs) { e.style.setProperty('font-size', to + 'px', 'important'); e.dataset.ts = '1'; }
+          const fs = parseFloat(getComputedStyle(e).fontSize); if (!fs || OK.has(fs)) continue; if (document.body.classList.contains('pt-on') && fs % 2 === 0) continue; /* 22 Dec: CM uses the Figma even-size scale (css/finals.css) */ const to = snap(fs); if (to !== fs) { e.style.setProperty('font-size', to + 'px', 'important'); e.dataset.ts = '1'; }
         }
       });
     } finally { busy = false; }

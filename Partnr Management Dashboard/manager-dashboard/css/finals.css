@@ -11,7 +11,8 @@
 @media (max-width: 600px) { .pt-on .app .main:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { padding-right: 16px !important; padding-left: 16px !important; } }
 
 /* ---------- Words ---------- */
-.pt-on .app .main h1:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { font: 600 30px/36px Poppins, Inter, sans-serif !important; letter-spacing: -.02em !important; color: #111318 !important; }
+/* 22 Dec user: page titles were too big and too bold: 24/32 medium */
+.pt-on .app .main h1:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { font: 500 24px/32px Poppins, Inter, sans-serif !important; letter-spacing: -.01em !important; color: #111318 !important; }
 .pt-on .app .main :is(h2, h3):not(.kx *):not(.pt-tag):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { font-family: Poppins, Inter, sans-serif !important; font-weight: 500 !important; font-size: 14px !important; line-height: 20px !important; letter-spacing: 0 !important; color: #111318 !important; }
 .pt-on .app .main h4:not(.kx *):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { font: 500 14px/20px Poppins, Inter, sans-serif !important; letter-spacing: 0 !important; color: #111318 !important; }
 .pt-on :is(.modal, .drawer) > .dh h2:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { font: 600 20px/28px Poppins, Inter, sans-serif !important; letter-spacing: -.02em !important; color: #111318 !important; }
