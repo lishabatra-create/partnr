@@ -9663,6 +9663,20 @@ html body #root .se-roll p.se-roll-n{margin:4px 0 12px;font-size:13px;line-heigh
           h(ESel2, { value: why[t.id] || "", onChange: (v) => setWhy({ ...why, [t.id]: v }), ph: "Pick a reason", opts: EOD_REASONS }))),
         list.length > 3 && h("button", { className: "se-eod-more", onClick: () => setMore({ ...more, [kind]: !more[kind] }) }, more[kind] ? "Show less" : `Show all ${list.length}`));
     };
+    /* 22 Dec designer: all tasks done -> a pop-up, not a screen. Missed tasks keep the screen with reasons. */
+    if (!tasks.length) return h("div", { className: "sdm-scrim se-eodpop", role: "dialog", "aria-modal": "true", "aria-label": "End your day" },
+      h("div", { className: "sdm" },
+        h("div", { className: "sdm-top" }, h("span", null), h("button", { className: "sdm-x", "aria-label": "Close", onClick: close }, svg("M18 6 6 18M6 6l12 12", 18))),
+        h("div", { className: "sdm-body" },
+          h("h2", { className: "sdm-title" }, "End your day"),
+          h("p", { className: "sdm-sub" }, `Check-out time ${timeL} will be saved. You can't undo this today.`),
+          h("div", { className: "se-eod-sum" },
+            h("span", null, h("b", { className: "tnum" }, sum.vis), h("small", null, "Visits")),
+            h("span", null, h("b", { className: "tnum" }, sum.cal), h("small", null, "Calls")),
+            h("span", null, h("b", { className: "tnum" }, sum.ord), h("small", null, "Orders")),
+            h("span", null, h("b", { className: "tnum" }, kfmt(sum.gmv)), h("small", null, "Sales"))),
+          h("div", { className: "se-eod-none" }, svg("M20 6 9 17l-5-5", 18), "All tasks done today. Nothing is pending."),
+          h("button", { className: "btn primary block se-eodpop-cta", onClick: () => { try { open.done ? open.done() : window.__seDispatch({ type: "CHECK_OUT", at: new Date(s.clock).getTime() }); } catch {} close(); } }, "Check out for today"))));
     return h("div", { className: "se-cmp se-eodpg", role: "dialog", "aria-label": "End your day" },
       h("div", { className: "se-cmp-top" }, h("button", { className: "se-cmp-back", "aria-label": "Back", onClick: close }, window.SEBackIco()), h("b", { className: "grow" }, "End your day")),
       h("div", { className: "se-cmp-body" },
@@ -18113,6 +18127,13 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .kx-card.risk, html[data-cohort] body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .kx-card.risk{background:radial-gradient(130% 100% at 100% 0%,rgba(217,48,37,.12),rgba(217,48,37,0) 60%),#fff!important;border-color:#F4D9D6!important}
 /* Your day: number inside the Time worked ring 14/16 */
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .kx-dayw .kx-ring b:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x), html[data-cohort] body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .kx-dayw .kx-ring b:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x){font-size:14px!important;line-height:16px!important;font-weight:600!important}
+</style>
+<style id="fix105">
+/* fix105 (Home, 22 Dec): End your day with nothing pending is a pop-up (designer). Missed tasks keep the screen. */
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .se-eodpop .sdm-sub{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;display:block!important;-webkit-line-clamp:unset!important;font-size:12px!important;line-height:16px!important;color:#4B5563!important;text-align:center!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .se-eodpop .se-eod-sum{margin:16px 0 12px!important;box-shadow:none!important;border:1px solid #E9ECF1!important;border-radius:8px!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .se-eodpop .se-eod-none{justify-content:flex-start!important;text-align:left!important;margin:0!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .se-eodpop .se-eodpop-cta{margin-top:16px!important}
 </style>
 </body>
 </html>
