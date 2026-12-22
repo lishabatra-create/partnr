@@ -3336,3 +3336,12 @@ body .app .main .in2-perrow:not(#a) { display: flex; align-items: center; justif
 body .app .main .in2-perl:not(#a) { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 body .app .main .in2-perl > h3:not(#a) { margin: 0; font-family: Inter, system-ui, sans-serif; font-size: 18px; font-weight: 500; line-height: 26px; letter-spacing: -0.012em; color: #14224a; } /* Heading/H3, same as the Order log title */
 body .app .main .in2-perl > span:not(#a) { font-size: 13px; font-weight: 500; line-height: 18px; color: #5b6478; }
+
+/* 22 Dec user: Incentives · Needs your attention card matches Overview's outside the table (title, spacing, summary tiles) */
+body .app.r-incentives .main .in2-att2:not(#a):not(#b) { display: flex; flex-direction: column; gap: 16px !important; }
+body .app.r-incentives .main .in2-att2 > :is(.c5-h, .in2-g2s, .tscroll):not(#a):not(#b) { margin-top: 0 !important; margin-bottom: 0 !important; }
+body .app.r-incentives .main .in2-att2 .c5-h h3:not(#a):not(#b):not(#c) { font-family: Inter, system-ui, sans-serif !important; font-weight: 500 !important; line-height: 22.5px !important; }
+body .app.r-incentives .main .in2-att2 .in2-g2s > div:not(#a):not(#b) { padding: 12px 16px; gap: 12px; }
+body .app.r-incentives .main .in2-att2 .in2-g2s .ic:not(#a):not(#b) { background: #fdf1ef; color: #b4473f; }
+body .app.r-incentives .main .in2-att2 .in2-g2s b:not(#a):not(#b) { font-size: 20px; }
+body .app.r-incentives .main .in2-att2 .in2-g2s em:not(#a):not(#b) { line-height: 15px; color: #5b6478; }
