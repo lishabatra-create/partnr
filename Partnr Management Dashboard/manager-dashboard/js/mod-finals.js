@@ -119,7 +119,24 @@
   let busy = false;
   /* 22 Dec user: Cohort tag (Figma Final · Tags and chips): the colour comes from the cohort's name */
   const coh = (r) => r.querySelectorAll('.tm14-coh, .tmx-coh, .tmg-coh, .t2-coh, .ds-coh').forEach((el) => { const m = (el.textContent || '').match(/\b(yellow|blue|orange|green)\b/i); if (m && el.dataset.coh !== m[1].toLowerCase()) el.dataset.coh = m[1].toLowerCase(); });
-  const run = () => { if (busy || !on()) return; busy = true; requestAnimationFrame(() => { try { document.querySelectorAll('.app, .modal, .drawer').forEach((r) => { words(r); cards(r); cols(r); coh(r); }); e2e(document); } catch (e) { /* never block a render */ } busy = false; }); };
+  /* 22 Dec user: one Pop-up template in Figma (Final · Pop-ups) with three types. Every pop-up is sorted into one:
+     table (a table, or a wide reading pop-up) 1040 · confirm (a yes/no or one short field) 400 · form (fields to fill) 560.
+     The type is kept per title so a re-render never flips it. The look of each type lives in finals.css only. */
+  const PU = {};
+  const pu = () => document.querySelectorAll('.modal').forEach((m) => {
+    const db = m.querySelector(':scope > .db'); if (!db) return;
+    const key = ((m.querySelector(':scope > .dh h2') || {}).textContent || '').trim();
+    let t = m.dataset.pu && m.dataset.puk === key ? m.dataset.pu : PU[key];
+    if (!t) {
+      const wide = m.classList.contains('ps-m') || m.classList.contains('ps-l') || m.classList.contains('wide') || m.getBoundingClientRect().width > 700;
+      const table = !!db.querySelector('table, .ds-tframe, [role="table"], .t2-mt');
+      const fields = db.querySelectorAll('input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]), select, textarea').length;
+      t = table || (wide && fields < 2) ? 'table' : (!wide && fields <= 1 && db.scrollHeight < 170 ? 'confirm' : 'form');
+      if (key) PU[key] = t;
+    }
+    if (m.dataset.pu !== t) m.dataset.pu = t; m.dataset.puk = key;
+  });
+  const run = () => { if (busy || !on()) return; busy = true; requestAnimationFrame(() => { try { pu(); document.querySelectorAll('.app, .modal, .drawer').forEach((r) => { words(r); cards(r); cols(r); coh(r); }); e2e(document); } catch (e) { /* never block a render */ } busy = false; }); };
   P.finalsFigma = run; (P.after = P.after || []).push(run);
   try { new MutationObserver((ms) => { if (ms.some((m) => m.addedNodes.length)) run(); }).observe(document.body, { childList: true, subtree: true }); } catch (e) { /* P.after covers renders */ }
   let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { document.querySelectorAll('.fx-e2e').forEach((b) => { b.classList.remove('fx-e2e', 'fx-last'); ['margin-left', 'margin-right', 'margin-bottom', 'width', 'max-width'].forEach((p) => b.style.removeProperty(p)); }); run(); }, 150); });
