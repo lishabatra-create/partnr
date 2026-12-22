@@ -26,7 +26,7 @@
 /* ---------- Buttons: Primary, Secondary, Danger, Link · Normal 40, Small 32 ---------- */
 .pt-on :is(.app, .modal, .drawer) :is(.btn, button.linkbtn.cx-oi2-a):not(.fbtn):not(.cdd):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { align-items: center !important; justify-content: center !important; gap: 8px !important; height: 40px !important; min-height: 0 !important; padding: 0 16px !important; border: 1px solid #e1e3e8 !important; border-radius: 8px !important; background: radial-gradient(120% 140% at 50% 0%, #fff 0%, #f4f5f7 55%, #e4e6ea 100%) !important; box-shadow: none !important; color: #111318 !important; font: 500 14px/20px Poppins, Inter, sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; white-space: nowrap; box-sizing: border-box; }
 .pt-on :is(.app, .modal, .drawer) :is(.btn, button.linkbtn.cx-oi2-a):not(.fbtn):not(.cdd):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) * { font: inherit !important; color: inherit !important; }
-.pt-on :is(.app, .modal, .drawer) :is(.btn.sm, .btn.xs, button.linkbtn.cx-oi2-a, td .btn, .ds-ai .btn, .cx-aic .btn):not(.fbtn):not(.cdd):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { height: 32px !important; padding: 0 12px !important; }
+.pt-on :is(.app, .modal, .drawer) :is(.btn.sm, .btn.xs, button.linkbtn.cx-oi2-a, td .btn, .ds-ai .btn, .cx-aic .btn, .or3-g .btn):not(.fbtn):not(.cdd):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { height: 32px !important; padding: 0 12px !important; }
 .pt-on :is(.app, .modal, .drawer) .btn:not(.fbtn):not(.cdd):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) > svg { width: 18px !important; height: 18px !important; flex: none; }
 .pt-on :is(.app, .modal, .drawer) :is(.btn.sm, .btn.xs):not(.fbtn):not(.cdd):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) > svg { width: 16px !important; height: 16px !important; }
 .pt-on :is(.app, .modal, .drawer) :is(.btn, button.linkbtn.cx-oi2-a):not(.fbtn):not(.cdd):not(:disabled):not(.primary):not(.danger):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):hover { background: radial-gradient(120% 140% at 50% 0%, #f6f7f9 0%, #e9ecf1 55%, #e1e3e8 100%) !important; }
@@ -115,3 +115,6 @@
 .pt-on :is(.modal, .drawer) :is(.fld > .cdd, form .cdd):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) span { font: inherit !important; }
 .pt-on :is(.modal, .drawer) :is(.fld > .cdd, form .cdd):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) > svg { width: 20px !important; height: 20px !important; color: #111318 !important; }
 .pt-on :is(.modal, .drawer) :is(.fld > .cdd, form .cdd)[aria-expanded="true"]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { border-color: #2450a3 !important; box-shadow: 0 0 0 3px #e3ebfb !important; }
+
+/* Orders attention cards: avatars and button wrap when the card is narrow */
+.pt-on .or3 .or3-gf:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { flex-wrap: wrap; row-gap: 8px; }
