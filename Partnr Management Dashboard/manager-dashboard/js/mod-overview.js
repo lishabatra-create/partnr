@@ -50,9 +50,9 @@
 
   /* ---------- 2 · Six business KPIs: value, change, target progress; click for the AI note ---------- */
   const T6 = [
-    { k: 'gmv', l: 'GMV', icon: 'rupee', t: (s) => s.target.gmv, m: 1 },
+    { k: 'gmv', l: 'Retail GMV', icon: 'rupee', t: (s) => s.target.gmv, m: 1 },
     { k: 'partnr', l: 'Partnr GMV', icon: 'box', t: (s) => s.target.partnr, m: 1 },
-    { k: 'orders', l: 'Orders', icon: 'receipt', t: (s) => s.target.orders },
+    { k: 'orders', l: 'Orders', icon: 'cart', t: (s) => s.target.orders },
     { k: 'buyers', l: 'Unique customers', icon: 'users', t: (s) => Math.round(((s.p.lm || {}).buyers || s.target.orders * 0.6) * 1.08), derived: 1 },
     { k: 'newc', l: 'New customers', icon: 'activity', t: (s) => s.target.newc },
     { k: 'react', l: 'Reactivated', icon: 'refresh', t: (s) => s.target.react },
@@ -84,7 +84,7 @@
   }
   function kpis(ses, R) {
     const e = D.elapsedDays / D.monthDays; const left = Math.max(1, D.monthDays - Math.floor(D.elapsedDays)); const PJ = [];
-    const kp = `<div class="ov-kpis">${['gmv', 'partnr', 'qorders', 'newc', 'react'].map((k) => T6.find((x) => x.k === k)) /* 10 Dec user: the five target KPIs *//* 24 Nov user: only the four KPIs the client sets targets on (Retail GMV, Partnr GMV, buying customers, new customers); orders is hygiene and stays in Field activity */.map((m) => {
+    const kp = `<div class="ov-kpis">${['gmv', 'partnr', 'newc', 'buyers', 'orders'].map((k) => T6.find((x) => x.k === k)) /* 22 Dec user: Retail GMV, Partnr GMV, New customers, Unique customers, Orders (Figma KPI row) *//* 10 Dec user: the five target KPIs *//* 24 Nov user: only the four KPIs the client sets targets on (Retail GMV, Partnr GMV, buying customers, new customers); orders is hygiene and stays in Field activity */.map((m) => {
       const v = P.tot(ses, m.k, R.cur), c = P.tot(ses, m.k, R.cmp);
       const tm = P.sum(ses, m.t) / (m.derived ? 1 : buf()); const mtd = P.tot(ses, m.k, 'mtd');
       // Today: what today needs to stay on the month target (same basis as Command Centre); other periods: the month target pro-rata

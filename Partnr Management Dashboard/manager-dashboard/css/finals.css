@@ -118,3 +118,6 @@
 
 /* Orders attention cards: avatars and button wrap when the card is narrow */
 .pt-on .or3 .or3-gf:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { flex-wrap: wrap; row-gap: 8px; }
+
+/* 22 Dec user: Overview KPIs, three in the first row and two wider ones below (Figma KPI row) */
+@media (min-width: 1101px) { .pt-on .app .main .ov .ov-kpis:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { display: grid !important; grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 16px !important; } .pt-on .app .main .ov .ov-kpis:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) > * { grid-column: span 2 !important; } .pt-on .app .main .ov .ov-kpis:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) > :nth-child(n+4) { grid-column: span 3 !important; } }
