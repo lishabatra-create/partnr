@@ -798,3 +798,24 @@ body .app .main .or3 .or9-nc:not(#a):not(#b):not(#c):not(#d) .v > b { font: 600 
 body .app .main .or3 .or9-nc:not(#a):not(#b):not(#c):not(#d) .v > small { font: 500 12px/18px Geist, Inter, sans-serif !important; color: #4b5563 !important; overflow: hidden; text-overflow: ellipsis; }
 body .app .main .or3 .or9-nc.neg-n:not(#a):not(#b):not(#c):not(#d) .v > b { color: #b42318 !important; }
 body .app .main .or3 .or9-oc .or9-ncs:not(#a):not(#b) { flex: none !important; height: auto !important; }
+
+/* 22 Dec · Field conversion: newer Figma Progress row, Plain (68:177) */
+.or3 .or9-fc:not(#a) { display: flex; flex-direction: column; }
+.or3 .or9-pr { display: flex; flex-direction: column; gap: 8px; }
+.or3 .or9-pr .r { display: flex; flex-direction: column; gap: 8px; margin: 0 -8px; padding: 8px; border-radius: 8px; cursor: pointer; }
+.or3 .or9-pr .r:hover, .or3 .or9-pr .r:focus-visible { background: #f5f7fb; outline: none; }
+.or3 .or9-pr .h { display: flex; align-items: center; gap: 16px; }
+.or3 .or9-pr .l { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.or3 .or9-pr .l b { font: 500 14px/20px Poppins, sans-serif; letter-spacing: -0.01em; color: #111318; }
+.or3 .or9-pr .l small { font: 400 12px/18px Poppins, sans-serif; letter-spacing: -0.01em; color: #4b5563; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.or3 .or9-pr .n { flex: none; display: flex; align-items: baseline; gap: 4px; white-space: nowrap; }
+.or3 .or9-pr .n b { font: 600 14px/20px Geist, Inter, sans-serif; color: #111318; }
+.or3 .or9-pr .n small { font: 500 12px/18px Geist, Inter, sans-serif; color: #6b7280; }
+.or3 .or9-pr .p { flex: none; width: 40px; text-align: right; font: 600 14px/20px Geist, Inter, sans-serif; color: #111318; }
+.or3 .or9-pr .h > svg { flex: none; margin-left: -8px; color: #6b7280; }
+.or3 .or9-pr .t { display: block; height: 8px; border-radius: 2px; background: #e9ecf1; overflow: hidden; }
+.or3 .or9-pr .t i { display: block; height: 100%; border-radius: 2px; background: linear-gradient(90deg, #9fb8ee 0%, #2450a3 100%); }
+body .app .main .or3 .or9-fc .or7-wv:not(#ds) { margin-top: auto; border-color: #e9ecf1; font-family: Poppins, sans-serif; }
+body .app .main .or3 .or9-fc .or7-wv:not(#ds) > .t { font-size: 12px; line-height: 18px; color: #4b5563; }
+body .app .main .or3 .or9-fc .or7-wv:not(#ds) > .t b { font: 600 12px/18px Geist, Inter, sans-serif; color: #b42318; }
+body .app .main .or3 .or9-fc .or7-wv:not(#ds) > .t em { color: #6b7280; }

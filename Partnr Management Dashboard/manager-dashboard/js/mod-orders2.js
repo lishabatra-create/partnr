@@ -606,10 +606,13 @@
     const vo = os.filter((o) => contact(o) === 'visit' && assoc(o).v); const vO = visitsWithOrder(vo, null), uvO = visitsWithOrder(vo.filter((o) => !assoc(o).v.planned), null); const cO = callsWithOrder(os.filter((o) => contact(o) === 'call'), null);
     const self = os.filter((o) => chOf(o) === 'self'); const inf = self.filter((o) => pathOf(o) === 'infl').length;
     const R0 = [['visit', 'Visits that led to an order', vO, A.cv + A.uv, 'visits', `${N(uvO)} from unplanned visits`], ['call', 'Calls that led to an order', cO, A.cc + A.inc, 'connected calls', ''], ['infl', 'Self-placed after an SE visit or call', inf, self.length, 'self-placed orders', 'likely influenced by the SE']];
-    const rows = `<div class="or7-pr cv sm">${R0.map(([k, l, a, b, u, x]) => `<div class="r click" role="button" tabindex="0" data-act="modal" data-n="or2ConvL" data-k="${k}"><span class="l">${esc(l)}<small>${N(a)} of ${N(b)} ${u}${x ? ' · ' + x : ''}</small></span><span class="v"><b class="num">${pc(a / Math.max(1, b))}</b>${ic('right', 13)}</span>${P.prog(a / Math.max(1, b))}</div>`).join('')}</div>`;
+    // 22 Dec user ("align 'Field conversion' chart, make sure to retain all UI elements"): newer Figma Progress row, Plain state (68:177): name and detail,
+    // the count against its total, the percent and the blue bar (no target, so no due line). The names are too long for the one-line row at this width,
+    // so the bar sits under the text. Each row still opens its list; the repeat-visit row below stays.
+    const rows = `<div class="or9-pr">${R0.map(([k, l, a, b, u, x]) => { const p = a / Math.max(1, b); return `<div class="r" role="button" tabindex="0" data-act="modal" data-n="or2ConvL" data-k="${k}"><div class="h"><span class="l"><b>${esc(l)}</b><small>${esc(u)}${x ? ' · ' + esc(x) : ''}</small></span><span class="n"><b>${N(a)}</b><small>/ ${N(b)}</small></span><span class="p">${pc(p)}</span>${ic('right', 14)}</div><span class="t"><i style="width:${Math.max(0, Math.min(100, Math.round(p * 100)))}%"></i></span></div>`; }).join('')}</div>`;
     const wv = wasted(); const wSe = P.uniq(wv.map((x) => x.se.id)).length;
     const wRow = wv.length ? `<div class="or7-wv" role="button" tabindex="0" data-act="modal" data-n="or2Wasted"><span class="t"><b class="num">${N(wv.length)}</b> customers visited 3+ times with no order <em>· last 14 days · ${N(wSe)} SEs</em></span>${ic('right', 14)}</div>` : '';
-    return card('Field conversion', '', rows + wRow, 's6');
+    return card('Field conversion', '', rows + wRow, 's6 or9-fc ds-fig');
   }
   // 25 Nov user: customers visited 3+ times in 14 days with no order · real visit records for the last 3 days, sample visits before that (as act())
   function wasted() {
