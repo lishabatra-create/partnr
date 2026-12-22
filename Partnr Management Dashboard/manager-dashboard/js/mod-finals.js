@@ -89,16 +89,20 @@
 
   /* number columns on the right */
   const NUM = /^[+−\-]?\s?₹?\s?[\d][\d.,]*\s?(L|K|Cr|%|min|hrs?|d)?(\s?\/\s?₹?\s?[\d.,]+\s?(L|K|Cr|%)?)?(\s?(of|·)\s?₹?[\d.,]+\s?(L|K|Cr)?)?$|^[—–-]{1,2}$/;
-  const cols = (root) => root.querySelectorAll('.app .main table').forEach((t) => {
-    if (!t.tHead || !t.tBodies[0] || t.dataset.fxc === String(t.tBodies[0].rows.length)) return; t.dataset.fxc = String(t.tBodies[0].rows.length);
-    const head = t.tHead.rows[t.tHead.rows.length - 1]; if (!head) return; const n = head.cells.length; const rows = [...t.tBodies[0].rows].filter((r) => r.cells.length === n);
-    if (rows.length < 2) return;
-    for (let i = 1; i < n; i++) {
-      let num = 0, filled = 0, dash = 0;
-      for (const r of rows) { const c = r.cells[i]; const x = c.textContent.replace(/\s+/g, ' ').trim(); if (!x) continue; if (/^[—–-]{1,2}$/.test(x)) { dash++; continue; } filled++; if (c.classList.contains('pt-num') || NUM.test(x)) num++; if (c.querySelector('button, .btn, .pt-tag, input, [class*="bar"]')) num -= 2; }
-      const right = filled >= 2 && num / filled >= 0.7;
-      [head.cells[i], ...rows.map((r) => r.cells[i])].forEach((c) => c && c.classList.toggle('fx-r', right));
-    }
+  /* 22 Dec user: everything in a table is left aligned: headers, text, numbers, tags and buttons */
+  const LEFTJ = /^(center|flex-end|end|right|safe center)$/;
+  const cols = (root) => root.querySelectorAll('.app .main table th, .app .main table td').forEach((c) => {
+    if (c.dataset.fxl === '1' && !c.querySelector(':scope [data-fxl-new]')) { /* already done; re-check only new content */ }
+    c.dataset.fxl = '1';
+    const fix = (el, d) => {
+      const st = getComputedStyle(el);
+      if (/right|center|end/.test(st.textAlign)) el.style.setProperty('text-align', 'left', 'important');
+      if (/flex|grid/.test(st.display) && LEFTJ.test(st.justifyContent)) el.style.setProperty('justify-content', 'flex-start', 'important');
+      if (/flex|grid/.test(st.display) && /center|end/.test(st.justifyItems)) el.style.setProperty('justify-items', 'start', 'important');
+      if (d > 0 && st.marginLeft !== '0px' && el.parentElement && /flex|grid/.test(getComputedStyle(el.parentElement).display) && el === el.parentElement.firstElementChild) el.style.setProperty('margin-left', '0', 'important');
+      if (d < 2) for (const k of el.children) if (!k.closest('svg, [class*="bar"], [class*="spark"], .pt-tag')) fix(k, d + 1);
+    };
+    fix(c, 0);
   });
 
   let busy = false;
