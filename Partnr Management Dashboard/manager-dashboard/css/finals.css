@@ -58,9 +58,9 @@
 .pt-on :is(.app, .modal, .drawer) :is(input, select, textarea):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):disabled { border-color: #e9ecf1 !important; background-color: #f1f3f7 !important; color: #4b5563 !important; }
 .pt-on :is(.app, .modal, .drawer) :is(input, select, textarea)[aria-invalid="true"]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { border-color: #d93025 !important; }
 /* search with the icon inside */
-.pt-on :is(.app, .modal, .drawer) :is(.tsearch, .top .search label):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { position: relative; }
-.pt-on :is(.app, .modal, .drawer) :is(.tsearch, .top .search label):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) input { padding-left: 40px !important; }
-.pt-on :is(.app, .modal, .drawer) :is(.tsearch, .top .search label):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) > svg { position: absolute !important; left: 12px !important; top: 50% !important; transform: translateY(-50%) !important; width: 20px !important; height: 20px !important; color: #111318 !important; stroke-width: 1.5; pointer-events: none; z-index: 1; }
+.pt-on :is(.app, .modal, .drawer) :is(.tsearch, .top .search label, .ng-sq, .cx-rm3-q, .ts13-q, .cq5-sr):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { position: relative; }
+.pt-on :is(.app, .modal, .drawer) :is(.tsearch, .top .search label, .ng-sq, .cx-rm3-q, .ts13-q, .cq5-sr):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) input { padding-left: 40px !important; }
+.pt-on :is(.app, .modal, .drawer) :is(.tsearch, .top .search label, .ng-sq, .cx-rm3-q, .ts13-q, .cq5-sr):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) > svg { position: absolute !important; left: 12px !important; top: 50% !important; transform: translateY(-50%) !important; width: 20px !important; height: 20px !important; color: #111318 !important; stroke-width: 1.5; pointer-events: none; z-index: 1; }
 .pt-on .app .top .search:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) input { background-color: #fff !important; }
 /* items per page stays small, beside the page buttons */
 .pt-on .app .main .tfoot select:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { height: 32px !important; }
@@ -165,3 +165,7 @@
 /* the insight pop-up uses the final AI card */
 .pt-on .c5-spot-pop.kai-pop:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { border: 1px solid transparent !important; border-radius: 8px !important; background: linear-gradient(110deg, rgba(191, 211, 254, .8) 0%, rgba(222, 230, 255, .8) 40%, rgba(249, 232, 174, .8) 100%) padding-box, linear-gradient(#fff, #fff) padding-box, linear-gradient(90deg, #3769df, #b99814) border-box !important; padding: 16px !important; }
 .pt-on .c5-spot-pop.kai-pop:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f)::before, .pt-on .c5-spot-pop.kai-pop:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f)::after { content: none !important; }
+
+/* 22 Dec user: search wrappers draw no box of their own; the input is the field (Nudge SEs had a box in a box) */
+.pt-on :is(.app, .modal, .drawer) :is(.ng-sq, .cx-rm3-q, .ts13-q, .cq5-sr):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { display: block !important; border: 0 !important; background: none !important; box-shadow: none !important; padding: 0 !important; height: auto !important; }
+.pt-on :is(.app, .modal, .drawer) :is(.ng-sq, .cx-rm3-q, .ts13-q, .cq5-sr):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) input { width: 100% !important; margin: 0 !important; }

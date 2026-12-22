@@ -1303,16 +1303,14 @@
     else if (f.kind === 'bonus') { n = ses.length; impact = n * (+f.amount || 0) * 2; line = `${n} ${esc(f.cohort)} SEs × ₹${+f.amount || 0} × ~2 first orders each`; }
     else { n = ses.length; impact = -(P.sum(ses, 'provisional') - n * Math.min(6000, +f.amount || 6000)) * 0.1; line = `Cap affects SEs above ₹${P.num(+f.amount || 0)} per week`; }
     return {
-      title: 'Request a budget change', sub: 'Goes to the VP; scheme and budget changes may also need the VP of Sales.', wide: true,
-      body: `<div class="grid g-32" style="gap:20px"><div class="form">
+      title: 'Request a budget change', sub: 'Goes to the VP; scheme and budget changes may also need the VP of Sales.',
+      body: `<div class="form">
         <div class="fld"><label for="cr-t">Title</label><input class="inp" id="cr-t" name="title" placeholder="e.g. Lower Orange gate to 85% for NC2"></div>
         <div class="fld"><span class="lb">Change type</span><div class="radio-cards">${[['gate', 'Gate threshold'], ['bonus', 'Add bonus'], ['cap', 'Payout cap']].map(([k, l]) => `<label><input type="radio" name="kind" data-ch="crf" data-k="kind" value="${k}" ${f.kind === k ? 'checked' : ''}><span><b>${l}</b></span></label>`).join('')}</div></div>
         <div class="two"><div class="fld"><label for="cr-c">Cohort</label><select class="inp" id="cr-c" data-ch="crf" data-k="cohort">${Object.keys(D.cohorts).map((k) => `<option ${f.cohort === k ? 'selected' : ''}>${k}</option>`).join('')}</select></div>
           ${f.kind === 'gate' ? `<div class="fld"><label for="cr-p">New threshold (%)</label><input class="inp" id="cr-p" inputmode="numeric" data-ch="crf" data-k="pct" value="${esc(f.pct)}"><span class="hint">Current ${Math.round(oldThr * 100)}%</span></div>` : `<div class="fld"><label for="cr-a">${f.kind === 'bonus' ? 'Bonus per first order (₹)' : 'Weekly cap per SE (₹)'}</label><input class="inp" id="cr-a" inputmode="numeric" data-ch="crf" data-k="amount" value="${esc(f.amount)}"></div>`}</div>
-        <div class="fld"><label for="cr-r">Reason</label><textarea class="inp" id="cr-r" name="reason" placeholder="Why is this needed? Add evidence."></textarea></div></div>
-        <div><div class="sec-t">Financial impact preview</div><div class="card gold tight"><div class="kpi"><div class="kl">Est. weekly change</div><div class="kv">${impact >= 0 ? '+' : '−'}${P.inr(Math.abs(impact))}</div><div class="kf">${line}</div></div></div>
-          <div class="note mt8">An estimate; the incentive team confirms the final number.</div>
-          <div class="steps mt12">${CHAIN.map((l, i) => `<span class="${i === 0 ? 'on' : ''}">${l}</span>`).join('<span class="faint">→</span>')}</div></div></div>`,
+        <div class="fld"><label for="cr-r">Reason</label><textarea class="inp" id="cr-r" name="reason" placeholder="Why is this needed? Add evidence."></textarea></div>
+      </div>`, /* 22 Dec user: no preview on requests to the VP */
       foot: `<span class="sp"></span><button class="btn" data-act="close" data-w="modal">Cancel</button><button class="btn ghost" data-act="inCrSave" data-st="Draft" data-imp="${Math.round(impact)}" data-n="${n}">Save draft</button><button class="btn primary" data-act="inCrSave" data-st="With VP" data-imp="${Math.round(impact)}" data-n="${n}">${P.ic('send')}Submit</button>`,
     };
   };

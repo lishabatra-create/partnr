@@ -2029,7 +2029,7 @@
     return { title: 'Request VP Approval', sub: `Requests go to ${esc(D.manager.vp.name)}, VP of Sales, as the approval rules require.`,
       body: `<div class="na-vp">${opt('changeRequest', 'Incentive scheme change', 'Gate threshold, bonus or payout cap · Incentives', !!P.modals.changeRequest)}${opt('in2Propose', 'Local incentive drive', 'You design it; it needs approval before it goes live · Incentives', !!P.A.in2Propose)}${opt('tgReqOpen', 'Target change', 'Move target between dark stores or change one store · Targets', !!P.A.tgReqOpen)}</div>
         <p class="na-vp-n">${ic('info', 13)}Each request is tracked under Approvals &amp; Requests › Sent by me until it is decided.</p>`,
-      foot: `<a class="btn ghost" href="#/actions?at=appr&dir=sent" data-act="close" data-w="modal">Track Sent Requests</a><span class="sp"></span><button class="btn" data-act="close" data-w="modal">Cancel</button>` }; };
+      foot: `<span class="sp"></span><a class="btn" href="#/actions?at=appr&dir=sent" data-act="close" data-w="modal">Track sent requests</a>` }; }; /* 22 Dec user: the button sits on the right */
   P.A.naVpGo = (d) => { P.S.modal = null; if (P.modals[d.a]) { P.S.crForm = null; P.S.modal = { n: d.a }; } else if (P.A[d.a]) P.A[d.a]({}); reset(); };
 
   /* ---------- Escalate (authority + reason, tracked until resolved) ---------- */

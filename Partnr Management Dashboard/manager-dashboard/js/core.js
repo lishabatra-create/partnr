@@ -952,22 +952,28 @@
       else ok.push(id); });
     return { ok, dup, cap }; };
   const gateL = (g) => [g.dup.length ? g.dup.length + ' skipped (already nudged)' : '', g.cap.length ? g.cap.length + ' skipped (daily cap of ' + NCAP + ')' : ''].filter(Boolean).join(' · ');
+  /* 22 Dec user: Broadcast. Pick who it goes to (all SEs, a city, a dark store, a cohort, behind pace, gate at risk); no phone mockup; one plain note */
+  const BC_DEF = 'Win-back offer live: 7% off, up to ₹300, on ₹1,500+. Valid till 30 Nov.';
+  const bcGroups = () => { const ses = P.ses(); const uniq = (f) => [...new Set(ses.map(f).filter((x) => x && x !== 'None'))];
+    return { ses, city: uniq((s) => s.city).map((id) => [id, (D.cityById[id] || {}).name || id]).sort((x, y) => x[1].localeCompare(y[1])), store: uniq((s) => s.store).map((id) => [id, P.storeName ? P.storeName(id) : id]).sort((x, y) => x[1].localeCompare(y[1])), cohort: uniq((s) => s.cohort).map((c) => [c, c]) }; };
+  const bcSes = (m) => { const G = bcGroups(); const a = m.aud || 'all'; const pick = m.pick || ((G[a] || [])[0] || [])[0];
+    return a === 'city' ? G.ses.filter((s) => s.city === pick) : a === 'store' ? G.ses.filter((s) => s.store === pick) : a === 'cohort' ? G.ses.filter((s) => s.cohort === pick) : a === 'behind' ? G.ses.filter((s) => s.band === 'red') : a === 'gate' ? G.ses.filter((s) => s.gate === 'atrisk') : G.ses; };
+  P.C.bcAud = (v) => { if (P.S.modal) { P.S.modal.aud = v; P.S.modal.pick = null; } };
+  P.C.bcPick = (v) => { if (P.S.modal) P.S.modal.pick = v; };
+  P.I.bcText = (v) => { if (P.S.modal) P.S.modal.text = v; return false; };
   P.modals.broadcast = (m) => {
-    const ses = P.ses();
-    const g0 = P.nudgeGate(ses.map((s) => s.id), m.text || 'Win-back offer live: 7% off, up to ₹300, on ₹1,500+. Valid till 30 Nov.');
+    const G = bcGroups(); const a = m.aud || 'all'; const list = bcSes(m);
+    const opt = (v, l, cur) => `<option value="${esc(v)}" ${v === cur ? 'selected' : ''}>${esc(l)}</option>`;
+    const AUD = [['all', `All my SEs (${G.ses.length})`], ['city', 'A city'], ['store', 'A dark store'], ['cohort', 'A cohort'], ['behind', `SEs behind pace (${G.ses.filter((s) => s.band === 'red').length})`], ['gate', `Gate at risk (${G.ses.filter((s) => s.gate === 'atrisk').length})`]];
+    const sub = G[a] ? `<div class="fld"><label for="b-pk">${{ city: 'City', store: 'Dark store', cohort: 'Cohort' }[a]}</label><select class="inp" id="b-pk" name="pick" data-ch="bcPick">${G[a].map(([v, l]) => opt(v, `${l} (${G.ses.filter((s) => s[a === 'store' ? 'store' : a] === v).length} SEs)`, m.pick || G[a][0][0])).join('')}</select></div>` : '';
     return {
-      title: 'Broadcast to SEs', sub: 'One message to many SEs. Respects your current scope and filters.', wide: true,
-      body: `<div class="grid g-32" style="gap:20px"><div class="form">
-        <div class="fld"><span class="lb">Audience</span><div class="radio-cards">
-          <label><input type="radio" name="aud" value="scope" checked><span><b>Current filters</b><span class="muted small">${ses.length} SEs · ${esc(P.scopeLabel())}</span></span></label>
-          <label><input type="radio" name="aud" value="behind"><span><b>All Reds</b><span class="muted small">${ses.filter((s) => s.band === 'red').length} SEs</span></span></label>
-          <label><input type="radio" name="aud" value="gate"><span><b>Gate at risk</b><span class="muted small">${ses.filter((s) => s.gate === 'atrisk').length} SEs</span></span></label>
-        </div></div>
-        <div class="fld"><label for="b-t">Message</label><textarea class="inp" id="b-t" name="text" data-in="nprev" maxlength="160">${esc(m.text || 'Win-back offer live: 7% off, up to ₹300, on ₹1,500+. Valid till 30 Nov.')}</textarea></div>
-        <div class="two"><div class="fld"><label for="b-p">Priority</label><select class="inp" id="b-p" name="pri"><option>Medium</option><option>High</option><option>Low</option></select></div><div class="fld"><label for="b-w">Schedule</label><select class="inp" id="b-w" name="when"><option value="">Send now</option><option>Today 13:00</option><option>Tomorrow 08:30</option></select></div></div>
-        <div class="errbox info">SEs nudged on the same topic in the last ${NDEDUP_H} h are skipped · max ${NCAP} nudges per SE per day.${gateL(g0) ? ' Current filters: ' + esc(gateL(g0)) + '.' : ''} ${P.permBadge('nudge')}</div>
-      </div><div>${phonePreview(m.text || 'Win-back offer live: 7% off, up to ₹300, on ₹1,500+. Valid till 30 Nov.')}</div></div>`,
-      foot: `<span class="sp"></span><button class="btn" data-act="close" data-w="modal">Cancel</button><button class="btn primary" data-act="broadcastSend">${P.ic('megaphone')}Send broadcast</button>`,
+      title: 'Broadcast to SEs', sub: 'One message to many SEs, sent to their Partnr Sales app.',
+      body: `<div class="form">
+        <div class="${sub ? 'two' : ''}"><div class="fld"><label for="b-aud">Send to</label><select class="inp" id="b-aud" name="aud" data-ch="bcAud">${AUD.map(([v, l]) => opt(v, l, a)).join('')}</select></div>${sub}</div>
+        <div class="fld"><label for="b-t">Message</label><textarea class="inp" id="b-t" name="text" data-in="bcText" maxlength="160">${esc(m.text != null ? m.text : BC_DEF)}</textarea><span class="hint">Goes to ${list.length} SE${list.length === 1 ? '' : 's'}. SEs already nudged on the same topic today are skipped.</span></div>
+        <div class="fld"><label for="b-w">When</label><select class="inp" id="b-w" name="when"><option value="">Send now</option><option>Today 13:00</option><option>Tomorrow 08:30</option></select></div>
+      </div>`,
+      foot: `<span class="sp"></span><button class="btn primary" data-act="broadcastSend">${P.ic('megaphone')}Send broadcast</button>`,
     };
   };
   P.I.nprev = (v) => { const el = typeof document !== 'undefined' && document.getElementById('nprev'); if (el) el.textContent = v || 'Your message appears here'; return false; };
@@ -982,10 +988,12 @@
     P.S.modal = null; P.toast((v.when ? 'Nudge scheduled · ' + v.when : 'Nudge sent to ' + n.audience) + (sk ? ' · ' + sk : ''), { link: ['View', '#/nudges?tab=history'] });
   };
   P.A.broadcastSend = () => {
-    const v = P.vals('.modal'); let ses = P.ses(); if (v.aud === 'behind') ses = ses.filter((s) => s.band === 'red'); if (v.aud === 'gate') ses = ses.filter((s) => s.gate === 'atrisk');
-    const g = P.nudgeGate(ses.map((s) => s.id), v.text || 'Broadcast'); const sk = gateL(g);
+    const m = P.S.modal || {}; const v = P.vals('.modal'); const ses = bcSes(m); const text = v.text || m.text || BC_DEF;
+    const g = P.nudgeGate(ses.map((s) => s.id), text); const sk = gateL(g);
     if (!g.ok.length) { P.toast('Nothing sent · ' + sk, { err: 1 }); return false; }
-    const n = P.sendNudge({ text: v.text || 'Broadcast', ses: g.ok, source: 'Broadcast', audience: (v.aud === 'behind' ? 'All Reds · ' : v.aud === 'gate' ? 'Gate at risk · ' : '') + P.scopeLabel() + ' (' + g.ok.length + ')', pri: v.pri, schedule: v.when || null }); n.ses = g.ok; n.ack = false;
+    const G = bcGroups(); const a = m.aud || 'all'; const pk = m.pick || ((G[a] || [])[0] || [])[0]; const nm = G[a] ? ((G[a].find((x) => x[0] === pk) || [])[1] || '') : '';
+    const aud = { all: 'All SEs', city: nm, store: nm, cohort: nm + ' cohort', behind: 'Behind pace', gate: 'Gate at risk' }[a] || 'SEs';
+    const n = P.sendNudge({ text, ses: g.ok, source: 'Broadcast', audience: aud + ' (' + g.ok.length + ')', pri: 'Medium', schedule: v.when || null }); n.ses = g.ok; n.ack = false;
     P.S.modal = null; P.toast((v.when ? 'Broadcast scheduled for ' : 'Broadcast sent to ') + g.ok.length + ' SEs' + (sk ? ' · ' + sk : ''), { link: ['View', '#/nudges?tab=history'] });
   };
   P.modals.task = (m) => {
