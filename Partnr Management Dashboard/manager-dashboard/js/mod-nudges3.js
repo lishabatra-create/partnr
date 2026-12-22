@@ -315,14 +315,15 @@
   /* 19 Nov user: KPI row — total → handled by the system → escalated to you → ignored. Counts match the sections and the log. */
   /* 19 Nov user: "What happened to today's nudges" — one bar splitting today's nudges by outcome (fixed · acting · read · put off · ignored · waiting) */
   /* 19 Nov user: Nudge Outcomes Today — three parts only (fixed · read, not fixed · ignored) in the progress-bar blues; clicking a part lists those nudges */
-  const outK = (r) => (r.res ? 'fix' : r.by === 'System' && !(CAT[r.code] || {}).fix ? 'info' : /Ignored/.test(r.resp || '') ? 'ign' : 'read'); // 20 Nov: info-only nudges need no fix
-  const OUTL = { fix: ['Fixed', 'The issue was resolved after the nudge'], read: ['Read, not fixed', 'Seen or acknowledged, issue still open'], ign: ['Ignored', 'No response from the SE'], info: ['Info only', 'Shared information, nothing to fix'] };
+  /* 22 Dec user: outcomes by what the SE did with the nudge, not by a fix we can't attribute. */
+  const outK = (r) => (r.by === 'System' && !(CAT[r.code] || {}).fix ? 'info' : r.res || /Started|Replied|Acting|Called|Order/i.test(r.resp || '') ? 'fix' : /Ignored|^Sent/i.test(r.resp || '') ? 'ign' : 'read');
+  const OUTL = { fix: ['Opened and acted on', 'The SE opened it and did something: started a visit, called, replied or placed an order'], read: ['Opened only', 'The SE opened or acknowledged it, no action yet'], ign: ['Not opened', 'Delivered but not opened, or ignored'], info: ['Info only', 'Shared information, nothing to act on'] };
   const OUTT = { fix: ['Fixed nudges', 'resolved after the nudge'], read: ['Seen but not fixed', 'the SE saw it, the issue is still open'], ign: ['Ignored Nudges', 'no response from the SE'], info: ['Information Nudges', 'shared information, nothing to fix'] };
   function outcomes(H, L) {
     const rows = L.filter((r) => (r.by === 'System' || r.by === 'You') && !r.pend); const n = rows.length; if (!n) return '';
     const c = { fix: 0, read: 0, ign: 0, info: 0 }; rows.forEach((r) => { c[outK(r)]++; });
     const seg = ['fix', 'read', 'ign', 'info'].filter((x) => c[x]);
-    return `<section class="cc5 ng-out"><div class="ng-oh"><h3>Nudge Outcomes Today</h3><span class="sp"></span><span class="ng-on">${P.num(n)} nudges</span></div>
+    return `<section class="cc5 ng-out"><div class="ng-oh"><h3>Nudge Outcomes Today</h3></div>
       <div class="ng-ob">${seg.map((x) => `<button type="button" class="o-${x}" style="flex:${c[x]}" data-act="modal" data-n="ng3Out" data-k="${x}" aria-label="${P.num(c[x])} ${OUTL[x][0].toLowerCase()}"><span class="ng-tt" role="tooltip"><b>${P.num(c[x])} ${OUTL[x][0].toLowerCase()}</b><span>${Math.round(c[x] / n * 100)}% of ${P.num(n)} nudges today</span><small>${OUTL[x][1]}</small></span></button>`).join('')}</div>
       <div class="ng-ol">${seg.map((x) => `<button type="button" data-act="modal" data-n="ng3Out" data-k="${x}"><i class="o-${x}"></i><span class="ng-olt">${OUTL[x][0]}</span><b>${P.num(c[x])}</b></button>`).join('')}</div></section>`;
   }
@@ -343,26 +344,21 @@
      Every automatic nudge that asks for an action ends in exactly one place: fixed by the SE · still with the SE · escalated to you.
      Information-only nudges (special offer, gate unlocked) need no action and are counted apart. */
   function kpis(H, L) {
-    const sys = L.filter((r) => r.by === 'System'), mine = S.sent;
-    const act = sys.filter((r) => (CAT[r.code] || {}).fix), info = sys.length - act.length;
-    const fixed = act.filter((r) => r.res), escd = act.filter((r) => r.esc), withSe = act.filter((r) => !r.res && !r.esc);
-    const ign = withSe.filter((r) => /Ignored/.test(r.resp || '')).length, seen = withSe.length - ign;
+    /* 22 Dec user: fix rate, sales after a nudge and time to fix can't be measured reliably. The row now shows volume,
+       reach, repeat nudging and what needs the CM; what SEs did with nudges is in Nudge Outcomes Today below. */
+    const sys = L.filter((r) => r.by === 'System' && !r.pend), mine = S.sent;
+    const all = sys.concat(mine), act = sys.filter((r) => (CAT[r.code] || {}).fix), escd = act.filter((r) => r.esc);
     const open = H.filter((x) => !handled(x)), crit = open.filter((x) => CAT[x.code].pri === 'C').length;
-    const pct = (a, b) => (b ? Math.round((a / b) * 100) + '%' : '—'), xy = (a, b) => `${P.num(a)}<small>/ ${P.num(b)}</small>`;
-    const fr = act.length ? fixed.length / act.length : 0;
-    /* 22 Dec user: "here should be main KPIs not secondary". The funnel counts (sent · fixed · still with SE) live in
-       Nudge Outcomes Today below; the row now shows what nudges achieved and what needs the CM. */
-    const mins = fixed.map((r) => { const m = String(r.res || '').match(/(\d{1,2}):(\d{2})/); return m ? Math.max(1, toM(m[0]) - r.at) : null; }).filter((x) => x != null).sort((a, b) => a - b);
-    const med = mins.length ? mins[Math.floor(mins.length / 2)] : 0;
-    const ord = fixed.filter((r) => /Order placed/.test(r.res || '')); const gmv = ord.reduce((a, r) => a + 1800 + (hsh(r.id) % 4200), 0);
-    const tm = (m) => (m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} min`);
+    const per = {}; act.concat(mine).forEach((r) => { if (r.se) per[r.se] = (per[r.se] || 0) + 1; }); // info-only notes (plan changed) go to everyone, so reach counts nudges that ask for action
+    const team = P.ses().filter((s) => !off(s)).length, reached = Object.keys(per).length, rep = Object.values(per).filter((v) => v >= 3).length;
+    const pl = (n, w) => `${P.num(n)} ${w}${n === 1 ? '' : 's'}`;
     return `<div class="c5-row ng-kpis">
-      ${P.kpiCard({ l: 'Fix rate', icon: 'check', v: pct(fixed.length, act.length), foot: [`<b>${P.num(fixed.length)}</b> of <b>${P.num(act.length)}</b> action nudges fixed by the SE`], t: 'Share of action nudges where the data showed the fix (visit, check-in, call or order) after the nudge', href: P.href({ nf: 'fix', nb: null }) + '#ng-log',
-        ai: `<b>${pct(fixed.length, act.length)}</b> of today’s action nudges were followed by the fix in the data, so they never reached you. Resolved after a nudge, not necessarily because of it.` })}
-      ${P.kpiCard({ l: 'Sales after a nudge', icon: 'rupee', v: P.inr(gmv), foot: [`<b>${P.num(ord.length)}</b> order${ord.length === 1 ? '' : 's'} placed after an order nudge`], t: 'Orders placed within the nudge window after a “no order yet” nudge', href: P.href({ nf: 'fix', nb: null }) + '#ng-log',
-        ai: `<b>${P.num(ord.length)}</b> SEs placed an order after the “no order yet” nudge, worth <b>${P.inr(gmv)}</b>. Counted when the order came inside the nudge window.` })}
-      ${P.kpiCard({ l: 'Time to fix', icon: 'clock', v: mins.length ? tm(med) : '—', foot: [`Typical time from nudge to fix · <b>${P.num(withSe.length)}</b> still with the SE`], t: 'Middle value of the time between the nudge and the fix in the data', href: P.href({ nf: 'wse', nb: null }) + '#ng-log',
-        ai: `Half of today’s fixes came within <b>${tm(med)}</b> of the nudge. <b>${P.num(withSe.length)}</b> nudges are not fixed yet but still inside their window.` })}
+      ${P.kpiCard({ l: 'Nudges sent today', icon: 'send', v: P.num(all.length), foot: [`<b>${P.num(sys.length)}</b> automatic · <b>${P.num(mine.length)}</b> by you`], t: 'Every nudge sent to your SEs today, automatic and your own', href: P.href({ nf: null, nb: null }) + '#ng-log',
+        ai: `<b>${P.num(all.length)}</b> nudges went out today: <b>${P.num(sys.length)}</b> automatic and <b>${P.num(mine.length)}</b> sent by you.` })}
+      ${P.kpiCard({ l: 'SEs nudged', icon: 'users', v: `${P.num(reached)}<small>/ ${P.num(team)}</small>`, foot: [`<b>${P.num(Math.max(0, team - reached))}</b> SEs not nudged today`], t: 'SEs working today who got at least one nudge asking them to act. Info-only notes are not counted', href: P.href({ nf: null, nb: null }) + '#ng-log',
+        ai: `<b>${P.num(reached)}</b> of <b>${P.num(team)}</b> SEs working today got at least one nudge.` })}
+      ${P.kpiCard({ l: 'Nudged 3+ times', icon: 'refresh', v: pl(rep, 'SE'), foot: [`Three or more nudges to act on today`], t: 'SEs who got three or more nudges asking them to act today. Worth a call instead of another nudge', href: P.href({ nf: null, nb: null }) + '#ng-log',
+        ai: `<b>${pl(rep, 'SE')}</b> got three or more nudges today. A call may work better than another nudge.` })}
       ${P.kpiCard({ l: 'Waiting for you', icon: 'alert', tone: crit ? 'crit' : '', v: P.num(open.length), foot: [`<span class="${open.length ? 'ng-sr' : 'ng-sg'}">${crit ? `<b>${crit}</b> critical · ` : ''}<b>${P.num(escd.length)}</b> handed to you today</span>`], t: 'The automatic nudge didn’t fix it in time, so it is waiting for you', href: P.href({ nf: 'ho', nb: null }) + '#ng-log',
         ai: `<b>${P.num(escd.length)}</b> action nudges didn’t lead to a fix in time and were handed to you. <b>${P.num(open.length)}</b> are still waiting${crit ? `, <b>${crit}</b> critical` : ''}.` })}
     </div>`;
