@@ -775,7 +775,10 @@
     // 24 Nov user: every order ends one of three ways · delivered, cancelled or not delivered, returned (no "on the way" for past days)
     const fail = (o) => isCan(o) || delayed(o);
     const dl0 = [], dv = [], dc = [], dr = []; for (const bk of buckets(w)) { const x = bk.os; dl0.push(bk.l); dr.push(x.filter(isRet).length); dc.push(x.filter((o) => !isRet(o) && fail(o)).length); dv.push(x.filter((o) => !isRet(o) && !fail(o)).length); }
-    const out = P.ch.bars({ labels: dl0, h: 230, stack: true, skipLabel: 3, series: [{ l: 'Delivered', c: '#3d63b8', v: dv }, { l: 'Cancelled or not delivered', c: '#e3827a', v: dc }, { l: 'Returned', c: '#c4ccd9', v: dr }] }); /* 4 Dec user: the chart component draws its own key */
+    // 22 Dec user ("align 'Outcomes per day' chart, make sure to include legend and return %"): newer Figma Column chart, Many parts (69:307), with the Legend and its numbers.
+    // Delivered is the dark blue main part; cancelled or not delivered uses the Figma danger red and returned the grey for the rest, so a bad outcome still reads as bad
+    const OUT = [['Delivered', '#163a7f', dv], ['Cancelled or not delivered', '#e5554a', dc], ['Returned', '#9ca3af', dr]].map(([l, c, v0]) => ({ l, c, v: v0, tot: P.sum(v0, (x) => x) }));
+    const bks = buckets(w); const out = colChart9({ labels: dl0, series: OUT, fut: bks.map((b) => !!b.fut), skip: bks.length > 16 ? 5 : bks.length > 8 ? 2 : 1 }) + `<div class="or9-lg">${OUT.map((x) => `<span><i style="background:${x.c}"></i>${esc(x.l)}<b>${N(x.tot)}</b></span>`).join('')}</div>`;
     // delays: the number of delayed orders leads; the share is on hover and is what the bar shows (6% delayed = a 6% bar)
     const v = ['store', 'city', 'se'].includes(S.dlV) ? S.dlV : 'store';
     const key = v === 'store' ? (o) => o.store : v === 'city' ? (o) => o.city : (o) => o.se || '';
@@ -788,7 +791,7 @@
     const rr = (xs) => { const dn = xs.filter((o) => isDel(o) || isRet(o)); return dn.length ? dn.filter(isRet).length / dn.length : 0; }; const r1 = rr(os), r0 = rr(ords(w.pa, w.pb)); const dR = (r1 - r0) * 100;
     const retH = `<span class="or3-rr" title="Returned ÷ delivered or returned orders placed in the period">Returned <b class="num ${r1 >= RET_T ? 'neg' : ''}">${pc(r1, 1)}</b> </span>`;
     void sl; void esc0; void sw; // 25 Nov user: delays are a column in Order performance (same City · Dark store · SE switch), no separate card, no Store Ops CTA
-    let outC = card('Outcomes per day', retH, out, 's6 or7-out');
+    let outC = card('Outcomes per day', retH, out, 's6 or9-colc ds-fig');
     if (w.a === w.b) { // 25 Nov user: daily bars mean nothing for one day · that day's orders by where they are now
       const P0 = [['Delivered', os.filter(isDel).length, '#3d63b8'], ['On the way', os.filter((o) => awaiting(o) && !delayed(o)).length, '#9db7ec'], ['Delayed', os.filter(delayed).length, '#efa266'], ['Cancelled', os.filter(isCan).length, '#e3827a'], ['Returned', os.filter(isRet).length, '#8a93a8']]; const T = Math.max(1, os.length);
       outC = card('Order status', `<span class="or3-note">${N(os.length)} orders ${w.a ? 'yesterday' : 'today'}</span>`, `<div class="or5-rows or5-st">${P0.map(([l, x, c]) => `<div class="r"><span class="l">${l}</span><span class="t"><i style="width:${Math.round(x / Math.max(1, ...P0.map((q) => q[1])) * 100)}%;background:${c}"></i></span><b class="num">${pc(x / T)}</b></div>`).join('')}</div>`, 's6 or7-out'); /* 24 Nov user: one bar per status with its share, instead of a tall legend list */
