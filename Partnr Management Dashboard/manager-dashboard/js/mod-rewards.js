@@ -354,17 +354,17 @@
       ${kc('Needed per day', x.t > x.a ? fmtM(m, x.need) : 'Met', x.t > x.a ? `for the ${P.num(Math.ceil(left))} working day${Math.ceil(left) === 1 ? '' : 's'} left` : 'Target already reached')}
     </div>`;
     // AI read-out from the same numbers
-    const dc = dailyChart(ses, mM, 190, T); const ds = dc.full; const last3 = ds.slice(-3), earlier = ds.slice(0, -3);
+    const dc = dailyChart(ses, m, 190, T); const ds = dc.full; const last3 = ds.slice(-3), earlier = ds.slice(0, -3);
     const avg = (xs) => (xs.length ? P.sum(xs, (d) => d.v) / xs.length : 0); const tr = earlier.length ? avg(last3) / Math.max(1, avg(earlier)) - 1 : 0;
     const happ = [`${esc(name || id)} has <b>${fmtM(m, x.a)}</b> of <b>${fmtM(m, x.t)}</b> (${P.pct(x.ach)}) with ${P.pct(e)} of the ${wk ? 'week' : 'month'} gone, so it is heading to <b style="color:${gCol(x.g)}">${P.pct(1 + x.g)}</b> of target.`];
-    if (earlier.length) happ.push(`Over the last 3 working days ${esc(mM.l)} averaged <b>${fmtM(mM, avg(last3))}</b> a day, ${Math.abs(tr) < 0.03 ? 'about the same as' : `${P.pct(Math.abs(tr))} ${tr > 0 ? 'above' : 'below'}`} the earlier days. ${P.num(dc.met)} of ${P.num(ds.length)} days met the daily target.`);
+    if (earlier.length) happ.push(`Over the last ${P.num(last3.length)} working days ${esc(m.l)} averaged <b>${fmtM(m, avg(last3))}</b> a day, ${Math.abs(tr) < 0.03 ? 'about the same as' : `${P.pct(Math.abs(tr))} ${tr > 0 ? 'above' : 'below'}`} the earlier days. ${P.num(dc.met)} of ${P.num(ds.length)} days met the daily target.`);
     const N = NORM(); const todo = [];
     if (kind === 'se' && ses[0]) {
       const s = ses[0]; const gp = mainGap(s, N);
       if (x.g < 0) { happ.push(`Main gap: <b>${esc(gp.l)}</b> · ${esc(gp.why)}.`); todo.push({ cta: { visits: 'Open beat plan', conv: 'Visits & Calls', partnr: 'Products', days: 'Open SE' }[gp.k] || 'Open SE', t: GAPS[gp.k] ? GAPS[gp.k].act : 'Check in with ' + esc(s.name.split(' ')[0]), w: `${x.t > x.a ? `They need ${fmtM(m, x.need)} a day to finish on target.` : ''}`, href: gp.href }); }
       todo.push({ t: `Nudge ${esc(s.name.split(' ')[0])}`, w: 'Send today’s number and what to focus on.', btn: `<button type="button" class="btn xs" data-act="modal" data-n="nudge" data-ses="${s.id}" data-text="${esc(`Hi ${s.name.split(' ')[0]}, you are heading to ${P.pct(1 + x.g)} of your ${m.l} target. About ${fmtM(m, x.need)} a day gets you there.`)}">${P.ic('send')}Nudge</button>` });
     } else {
-      const per = ses.map((s) => ({ s, x: agg([s], m) })); const behind = per.filter((r) => r.x.g < 0);
+      const per = ses.map((s) => ({ s, x: agg([s], m, T) })); const behind = per.filter((r) => r.x.g < 0);
       const gaps = P.groupBy(behind.map((r) => Object.assign(r, { gp: mainGap(r.s, N) })), (r) => r.gp.k); const top = Object.entries(gaps).sort((p, q) => q[1].length - p[1].length)[0];
       const drag = behind.slice().sort((p, q) => (q.x.t - q.x.proj) - (p.x.t - p.x.proj)).slice(0, 2);
       if (behind.length) happ.push(`<b>${P.num(behind.length)} of ${P.num(ses.length)}</b> SEs are behind pace${drag.length ? `; the biggest shortfalls are ${drag.map((r) => `<b>${esc(r.s.name)}</b> (${fmtM(m, Math.max(0, r.x.t - r.x.proj))})`).join(' and ')}` : ''}.`);
@@ -374,12 +374,12 @@
     if (!todo.length) todo.push({ t: 'Nothing urgent', w: 'On pace. Keep the current beat plans running.' });
     const ai = `<div class="tg3-ai"><div class="h">${P.ic('sparkle').replace('<svg ', '<svg style="width:15px;height:15px;color:#6d4fe0" ')}AI summary</div>
       <div class="sec"><b>What is happening</b><ul>${happ.map((t) => `<li>${t}</li>`).join('')}</ul></div>
-      <div class="sec"><b>Ways to close the gap</b><div class="tg3-td">${todo.map((t) => `<div class="it"><div><b>${t.t}</b>${t.w ? `<span>${t.w}</span>` : ''}</div>${t.btn || (t.href ? `<a class="btn xs" href="${t.href}">${esc(t.cta || 'Open')}</a>` : '')}</div>`).join('')}</div></div></div>`;
+      <div class="sec"><b>${x.g < 0 ? 'Ways to close the gap' : 'Keep it on track'}</b><div class="tg3-td">${todo.map((t) => `<div class="it"><div><b>${t.t}</b>${t.w ? `<span>${t.w}</span>` : ''}</div>${t.btn || (t.href ? `<a class="btn xs" href="${t.href}">${esc(t.cta || 'Open')}</a>` : '')}</div>`).join('')}</div></div></div>`;
     const s0 = ses[0];
     return {
       title: esc(name || id) + ' · ' + esc(m.l), sub: esc(kind === 'se' ? 'Sales Executive' : { store: 'Dark store', city: 'City', cluster: 'Cluster' }[kind] || kind) + ' · ' + ses.length + ' SE' + (ses.length === 1 ? '' : 's') + ' · ' + spanL(),
       body: `${kpis}${ai}
-        <div><div class="sec-t">Daily progression · ${esc(mM.l)}</div>${dailyLine(ses, mM, 190, T)}</div>
+        <div><div class="sec-t">Daily progression · ${esc(m.l)}${wk ? ' · ' + spanL() : ''}</div>${dailyLine(ses, m, 190, T)}</div>
         ${kind === 'se' && s0 ? `<div><div class="sec-t">This week · Week ${D.week.no}</div><div class="tbl-wrap"><table class="t"><thead><tr><th>KPI</th><th class="num">Week target</th><th class="num">Achieved</th><th class="num" title="Remaining week target ÷ days left this week. Incentives stay weekly.">Today</th></tr></thead><tbody>${P.WKPIS.map((k) => `<tr><td>${esc(k.l)}</td><td class="num">${k.fmt(s0.wt[k.k])}</td><td class="num">${k.fmt(P.wkAch(s0, k.k))}</td><td class="num">${(() => { const n = P.wkNeed(s0, k.k); return n > 0 ? `<span class="need">${k.short ? k.short(n) : P.num(Math.ceil(n))}</span>` : '<span class="need ok">Met</span>'; })()}</td></tr>`).join('')}</tbody></table></div></div>` : ''}`,
       foot: kind === 'se' ? `<a class="btn" href="${P.L.se(id, 'performance')}">${P.ic('users')}Open SE</a><span class="sp"></span><a class="btn dark" href="#/targets?tab=allocation" data-act="tgAdjust" data-store="${(s0 || {}).store}">View allocation</a>` : `<span class="sp"></span><a class="btn" href="#/team?view=all&${kind}=${id}">${P.ic('users')}View SEs</a>`,
     };
@@ -615,10 +615,12 @@
   /* 19 Nov user: daily progression as one bar per working day against the daily target, instead of cumulative lines */
   function dailyData(ses, m, terr) {
     const now = new Date(D.now || Date.now()); const today = now.getDate(); const ds = [];
-    for (let d = 1; d <= today; d++) { if (new Date(now.getFullYear(), now.getMonth(), d).getDay() !== 0) ds.push(d); }
+    // 22 Dec user: in the weekly view the drawer's days, target and daily target are this week's, so they match the KPI cards
+    const isWk = MK.week.includes(m); const d0 = isWk && D.week.start ? D.week.start.getDate() : 1;
+    for (let d = d0; d <= today; d++) { if (new Date(now.getFullYear(), now.getMonth(), d).getDay() !== 0) ds.push(d); }
     const a = P.sum(ses, m.a), t = P.sum(ses, m.t) / (terr ? 1 + TBUF() : 1); const last = ds.length - 1;
     const wts = ds.map((d, i) => (i === last ? D.dayProgress : 1) * ((D.dailyTrend[(d * 7) % D.dailyTrend.length] || {}).v || 1)); const wS = wts.reduce((p, q) => p + q, 0) || 1;
-    const per = t / D.monthDays; let cum = 0;
+    const per = t / (isWk ? P.wk().len : D.monthDays); let cum = 0;
     return { t, a, per, days: ds.map((d, i) => { const v = a * wts[i] / wS; cum += v; return { d, l: i === last ? 'Today' : d + ' Nov', v, dt: per * (i === last ? D.dayProgress : 1), cum, today: i === last }; }) };
   }
   function dailyChart(ses, m, h, terr) {
