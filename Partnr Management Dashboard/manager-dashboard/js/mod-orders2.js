@@ -776,8 +776,8 @@
     const fail = (o) => isCan(o) || delayed(o);
     const dl0 = [], dv = [], dc = [], dr = []; for (const bk of buckets(w)) { const x = bk.os; dl0.push(bk.l); dr.push(x.filter(isRet).length); dc.push(x.filter((o) => !isRet(o) && fail(o)).length); dv.push(x.filter((o) => !isRet(o) && !fail(o)).length); }
     // 22 Dec user ("align 'Outcomes per day' chart, make sure to include legend and return %"): newer Figma Column chart, Many parts (69:307), with the Legend and its numbers.
-    // Delivered is the dark blue main part; cancelled or not delivered uses the Figma danger red and returned the grey for the rest, so a bad outcome still reads as bad
-    const OUT = [['Delivered', '#163a7f', dv], ['Cancelled or not delivered', '#e5554a', dc], ['Returned', '#9ca3af', dr]].map(([l, c, v0]) => ({ l, c, v: v0, tot: P.sum(v0, (x) => x) }));
+    // 22 Dec user ("Full status set"): outcomes use the Figma status colours · delivered success green, cancelled or not delivered danger red, returned the grey for the rest
+    const OUT = [['Delivered', '#3daf78', dv], ['Cancelled or not delivered', '#e5554a', dc], ['Returned', '#9ca3af', dr]].map(([l, c, v0]) => ({ l, c, v: v0, tot: P.sum(v0, (x) => x) }));
     const bks = buckets(w); const out = colChart9({ labels: dl0, series: OUT, fut: bks.map((b) => !!b.fut), skip: bks.length > 16 ? 5 : bks.length > 8 ? 2 : 1 }) + `<div class="or9-lg">${OUT.map((x) => `<span><i style="background:${x.c}"></i>${esc(x.l)}<b>${N(x.tot)}</b></span>`).join('')}</div>`;
     // delays: the number of delayed orders leads; the share is on hover and is what the bar shows (6% delayed = a 6% bar)
     const v = ['store', 'city', 'se'].includes(S.dlV) ? S.dlV : 'store';
