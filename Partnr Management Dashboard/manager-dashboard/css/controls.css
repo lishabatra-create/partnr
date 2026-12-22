@@ -3333,4 +3333,6 @@ body .app .main #tbl-cx-pool .tbar .tsearch:not(#a):not(#b):not(#c):not(#d) { ma
 
 /* 22 Dec user: Week / Month sits on its own slim row under the Incentives tabs (Overview, SE earnings), not in the top bar */
 body .app .main .in2-perrow:not(#a) { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: -8px 0 16px; }
-body .app .main .in2-perl:not(#a) { font-size: 13px; font-weight: 500; color: #5b6478; }
+body .app .main .in2-perl:not(#a) { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+body .app .main .in2-perl > h3:not(#a) { margin: 0; font-family: Inter, system-ui, sans-serif; font-size: 18px; font-weight: 500; line-height: 26px; letter-spacing: -0.012em; color: #14224a; } /* Heading/H3, same as the Order log title */
+body .app .main .in2-perl > span:not(#a) { font-size: 13px; font-weight: 500; line-height: 18px; color: #5b6478; }
