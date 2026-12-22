@@ -382,3 +382,62 @@
 .pt-on :is(.app, .modal, .drawer) .sd-ax:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { margin-top: 8px !important; height: 18px !important; }
 .pt-on :is(.app, .modal, .drawer) .sd-ax:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) span { font: 400 12px/18px Poppins, Inter, sans-serif !important; color: #6b7280 !important; letter-spacing: -.01em !important; }
 .pt-on :is(.app, .modal, .drawer) .sd-t:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) > span i { width: 8px !important; height: 8px !important; border-radius: 2px !important; }
+
+/* Map pins (Figma 70:240): on visit #3daf78, calling #2450a3, travelling #9fb8ee, at store #9ca3af, idle #e0a526; white ring 2; legend label 12/18 #4b5563 */
+.pt-on .app .bx-lpt:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) span[style*="--c:#5cb88e"] { --c: #3daf78 !important; }
+.pt-on .app .bx-lmk:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) i[style*="#5cb88e"] { background: #3daf78 !important; }
+.pt-on .app .bx-lpt:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) span[style*="--c:#3d63b8"] { --c: #2450a3 !important; }
+.pt-on .app .bx-lmk:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) i[style*="#3d63b8"] { background: #2450a3 !important; }
+.pt-on .app .bx-lpt:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) span[style*="--c:#9db7ec"] { --c: #9fb8ee !important; }
+.pt-on .app .bx-lmk:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) i[style*="#9db7ec"] { background: #9fb8ee !important; }
+.pt-on .app .bx-lpt:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) span[style*="--c:#8a93a6"] { --c: #9ca3af !important; }
+.pt-on .app .bx-lmk:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) i[style*="#8a93a6"] { background: #9ca3af !important; }
+.pt-on .app .bx-lpt:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) span[style*="--c:#efa266"] { --c: #e0a526 !important; }
+.pt-on .app .bx-lmk:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) i[style*="#efa266"] { background: #e0a526 !important; }
+.pt-on .app .bx-lmk:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) > span { color: #4b5563 !important; }
+.pt-on .app .bx-lmk:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) i { width: 8px !important; height: 8px !important; border-radius: 50% !important; }
+.pt-on .app .bx-lpt:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) em { background: #e5554a !important; }
+.pt-on .app .bx-lgp:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) [style*="--c:#5cb88e"] { --c: #3daf78 !important; }
+.pt-on .app .bx-lgp:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) [style*="--c:#3d63b8"] { --c: #2450a3 !important; }
+.pt-on .app .bx-lgp:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) [style*="--c:#9db7ec"] { --c: #9fb8ee !important; }
+.pt-on .app .bx-lgp:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) [style*="--c:#8a93a6"] { --c: #9ca3af !important; }
+.pt-on .app .bx-lgp:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) [style*="--c:#efa266"] { --c: #e0a526 !important; }
+/* Progress row (Figma 68:189), Overview Field activity: bar 8 with corners 2 on #e9ecf1 in the state gradient, a 1x16 dark mark for due by now;
+   number 14 SemiBold, "/ target" 12 Medium #6b7280, percent 14 SemiBold in the state colour */
+.pt-on .app .ov-bl:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) .trk { height: 8px !important; border-radius: 2px !important; background: #e9ecf1 !important; overflow: visible !important; position: relative !important; box-shadow: none !important; border: 0 !important; }
+.pt-on .app .ov-bl:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) .trk > i { height: 100% !important; border-radius: 2px !important; background: linear-gradient(90deg, #9fb8ee, #2450a3) !important; }
+.pt-on .app .ov-bl:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) .trk > i.g { background: linear-gradient(90deg, #a3dfc0, #3daf78) !important; }
+.pt-on .app .ov-bl:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) .trk > i.a { background: linear-gradient(90deg, #fdd98a, #e0a526) !important; }
+.pt-on .app .ov-bl:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) .trk > i.r { background: linear-gradient(90deg, #f5aba4, #e5554a) !important; }
+.pt-on .app .ov-bl:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) .trk > u { position: absolute !important; top: -4px !important; bottom: auto !important; width: 1px !important; height: 16px !important; background: #111318 !important; border: 0 !important; border-radius: 0 !important; transform: none !important; }
+.pt-on .app .ov-bl:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) .v > b { font: 600 14px/20px Poppins, Inter, sans-serif !important; color: #111318 !important; }
+.pt-on .app .ov-bl:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) .v > small { font: 500 12px/18px Poppins, Inter, sans-serif !important; color: #6b7280 !important; }
+.pt-on .app .ov-bl:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) .v > em { font: 600 14px/20px Poppins, Inter, sans-serif !important; font-style: normal !important; color: #111318 !important; }
+.pt-on .app .ov-bl:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) .v > em.g { color: #126e4a !important; }
+.pt-on .app .ov-bl:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) .v > em.a { color: #7a5a00 !important; }
+.pt-on .app .ov-bl:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) .v > em.r { color: #bc271d !important; }
+/* Split bars on Overview (Figma 68:247): 16 tall, corners 2, 2px white between parts, flat colours.
+   Team health uses the status type (on pace #3daf78, slightly behind #e0a526, behind #e5554a); Customer base: active #2450a3, reactivated #3daf78, inactive #9fb8ee, never ordered #9ca3af */
+.pt-on .app .ov-hb:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { height: 16px !important; border-radius: 2px !important; gap: 2px !important; background: #fff !important; overflow: hidden !important; box-shadow: none !important; }
+.pt-on .app .ov-hb:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) > i { border-radius: 0 !important; margin: 0 !important; height: 100% !important; font: 600 12px/16px Poppins, Inter, sans-serif !important; color: #111318 !important; text-shadow: none !important; }
+.pt-on .app .ov-hb:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) > i[title^="On pace" i], .pt-on .app .ov-hb:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) > i[title^="On track" i] { background: #3daf78 !important; }
+.pt-on .app .ov-hb:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) > i[title^="Slightly" i] { background: #e0a526 !important; }
+.pt-on .app .ov-hb:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) > i:is([title^="Behind" i], [title*="risk" i]) { background: #e5554a !important; }
+.pt-on .app .ov-hb:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) > i[title^="Active" i] { background: #2450a3 !important; color: #fff !important; }
+.pt-on .app .ov-hb:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) > i[title^="Reactivated" i] { background: #3daf78 !important; }
+.pt-on .app .ov-hb:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) > i[title^="Inactive" i] { background: #9fb8ee !important; }
+.pt-on .app .ov-hb:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) > i[title^="Never" i] { background: #9ca3af !important; }
+.pt-on .app .main i[style*="#b8c8f0,#6f8fd6"]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { background: #2450a3 !important; }
+.pt-on .app .main i[style*="#a3dcc0,#5cb88e"]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(.ov-hb > i) { background: #3daf78 !important; }
+.pt-on .app .main i[style*="#e6ecfb,#bccdf3"]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { background: #9fb8ee !important; }
+.pt-on .app .main i[style*="#e3e7ef,#c3cad6"]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { background: #9ca3af !important; }
+.pt-on .app .main i[style*="#a3dcc0,#5cb88e"]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(.ov-hb > i):not(.trk > i) { background: #3daf78 !important; }
+.pt-on .app .main i[style*="#f9cfa6,#efa266"]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(.ov-hb > i):not(.trk > i) { background: #e0a526 !important; }
+.pt-on .app .main i[style*="#f3bcb6,#e3827a"]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(.ov-hb > i):not(.trk > i) { background: #e5554a !important; }
+/* Ranked rows on Overview (What's selling by brand): bar 8 with corners 2 on #e9ecf1, top row in the blue gradient, the rest #9fb8ee;
+   value 14 SemiBold, share 12 Medium #6b7280 */
+.pt-on .app .ov-brr:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) .bar { height: 8px !important; border-radius: 2px !important; background: #e9ecf1 !important; overflow: hidden !important; box-shadow: none !important; border: 0 !important; }
+.pt-on .app .ov-brr:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) .bar > i { height: 100% !important; border-radius: 2px !important; background: #9fb8ee !important; }
+.pt-on .app .ov-brr:first-child:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) .bar > i, .pt-on .app :not(.ov-brr) + .ov-brr:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) .bar > i { background: linear-gradient(90deg, #9fb8ee, #2450a3) !important; }
+.pt-on .app .ov-brr:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) .v > b { font: 600 14px/20px Poppins, Inter, sans-serif !important; color: #111318 !important; }
+.pt-on .app .ov-brr:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) .v > small { font: 500 12px/18px Poppins, Inter, sans-serif !important; color: #6b7280 !important; }
