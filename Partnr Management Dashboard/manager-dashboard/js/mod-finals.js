@@ -136,7 +136,18 @@
     }
     if (m.dataset.pu !== t) m.dataset.pu = t; m.dataset.puk = key;
   });
-  const run = () => { if (busy || !on()) return; busy = true; requestAnimationFrame(() => { try { pu(); document.querySelectorAll('.app, .modal, .drawer').forEach((r) => { words(r); cards(r); cols(r); coh(r); }); e2e(document); } catch (e) { /* never block a render */ } busy = false; }); };
+  /* 22 Dec user: toasts redesigned (Figma "Final · Toasts", Toast: Success / Error). White card, tinted status icon, one line, action link, close. */
+  const TI = { ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 12.5l3.6 3.5L17 9.5"/></svg>', err: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 7.5v5M12 16.4h.01"/></svg>' };
+  const toasts = () => document.querySelectorAll('.toasts > .toast').forEach((el, i) => {
+    if (el.dataset.tf) return; el.dataset.tf = 1;
+    const ti = el.querySelector(':scope > .ti'); if (ti) ti.innerHTML = el.classList.contains('err') ? TI.err : TI.ok;
+    const msg = ti && ti.nextElementSibling; if (msg && msg.tagName === 'SPAN') msg.classList.add('tm');
+    el.querySelectorAll(':scope > button').forEach((b) => b.classList.add('ta'));
+    const t = (P.S.toasts || [])[i]; if (!t) return;
+    el.insertAdjacentHTML('beforeend', (el.querySelector(':scope > .ta') ? '<span class="tsep"></span>' : '') + `<button class="tx" data-act="toastClose" data-tid="${t.id}" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>`);
+  });
+  P.A.toastClose = (d) => { P.S.toasts = (P.S.toasts || []).filter((x) => String(x.id) !== String(d.tid)); };
+  const run = () => { if (busy || !on()) return; busy = true; requestAnimationFrame(() => { try { pu(); toasts(); document.querySelectorAll('.app, .modal, .drawer').forEach((r) => { words(r); cards(r); cols(r); coh(r); }); e2e(document); } catch (e) { /* never block a render */ } busy = false; }); };
   P.finalsFigma = run; (P.after = P.after || []).push(run);
   try { new MutationObserver((ms) => { if (ms.some((m) => m.addedNodes.length)) run(); }).observe(document.body, { childList: true, subtree: true }); } catch (e) { /* P.after covers renders */ }
   let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { document.querySelectorAll('.fx-e2e').forEach((b) => { b.classList.remove('fx-e2e', 'fx-last'); ['margin-left', 'margin-right', 'margin-bottom', 'width', 'max-width'].forEach((p) => b.style.removeProperty(p)); }); run(); }, 150); });
