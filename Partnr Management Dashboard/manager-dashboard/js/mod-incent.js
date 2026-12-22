@@ -195,8 +195,9 @@
     if (tab === 'payouts') { tab = 'overview'; Q.tab = 'overview'; }
     const tabs = [{ id: 'overview', l: 'Overview', c: open + reqs || '', tone: open ? 'crit' : '' }, { id: 'schemes', l: 'Schemes & drives', c: SC().filter((x) => live(x) && inScope(x, ses)).length }, { id: 'earnings', l: 'SE earnings' }];
     const body = { schemes, earnings }[tab] || overview;
-    const perSw = tab === 'schemes' ? '' : `<div class="pseg in2-per" role="tablist" aria-label="Incentive period">${[['week', 'Week'], ['month', 'Month']].map(([k, l]) => `<button type="button" role="tab" aria-selected="${P.S.in2sp === k}" class="${P.S.in2sp === k ? 'on' : ''}" data-act="in2Sp" data-v="${k}">${l}</button>`).join('')}</div>`; // 22 Dec user: only the tabs that read weekly / monthly gates get the switch, inside the tab
-    return `<div class="in2"><div class="in2-tabrow">${P.tabs(tabs, tab, (id) => href(id))}${perSw}</div>${body(ses)}</div>`;
+    const wkNow = (D.weeks || [])[D.weeks.length - 1] || { id: 'W' + D.week.no, label: '' };
+    const perSw = tab === 'schemes' ? '' : `<div class="in2-perrow"><span class="in2-perl">${P.S.in2sp === 'week' ? `${esc(wkNow.id)} · ${esc(wkNow.label)} · week to date` : 'November · month to date'}</span><div class="pseg in2-per" role="tablist" aria-label="Incentive period">${[['week', 'Week'], ['month', 'Month']].map(([k, l]) => `<button type="button" role="tab" aria-selected="${P.S.in2sp === k}" class="${P.S.in2sp === k ? 'on' : ''}" data-act="in2Sp" data-v="${k}">${l}</button>`).join('')}</div></div>`; // 22 Dec user (2nd): own slim row under the tab line, period label left, switch right · only the tabs that read weekly / monthly gates get the switch, inside the tab
+    return `<div class="in2"><div class="in2-tabrow">${P.tabs(tabs, tab, (id) => href(id))}</div>${perSw}${body(ses)}</div>`;
   }
 
   /* ================= 1 · OVERVIEW ================= */

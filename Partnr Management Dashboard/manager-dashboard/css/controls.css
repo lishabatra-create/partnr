@@ -3331,5 +3331,6 @@ body .app .main #tbl-cx-pool .tbar .tsearch:not(#a):not(#b):not(#c):not(#d) { ma
   body .modal .bx-pv:not(#a):not(#b) { flex-direction: column; align-items: flex-start; gap: 12px; } body .modal .bx-pv .lm:not(#a):not(#b) { width: 100%; } body .modal .bx-pv .lt:not(#a):not(#b) { flex-wrap: wrap; white-space: normal; }
 }
 
-/* 22 Dec user: Week / Month sits at the right end of the Incentives tab row (Overview, SE earnings), not in the top bar */
-body .app .main .in2-tabrow > .in2-per:not(#a):not(#b) { flex: none; margin-bottom: 6px; }
+/* 22 Dec user: Week / Month sits on its own slim row under the Incentives tabs (Overview, SE earnings), not in the top bar */
+body .app .main .in2-perrow:not(#a) { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: -8px 0 16px; }
+body .app .main .in2-perl:not(#a) { font-size: 13px; font-weight: 500; color: #5b6478; }
