@@ -43,7 +43,7 @@
     { id: 'MC-9', cl: 'NC2', t: 'Bring Ludhiana drive-by visits under 20%', due: '7 Nov', st: 'Done late' },
     { id: 'MC-10', cl: 'STH2', t: 'Close the October payout dispute with Ops', due: '12 Nov', st: 'Open' },
     { id: 'MC-11', cl: 'STH2', t: 'Recover reactivations in Coimbatore', due: '20 Oct', st: 'Done on time' },
-    { id: 'MC-12', cl: 'WST', t: 'Run the KAM order review with Finance', due: '5 Nov', st: 'Done on time' },
+    { id: 'MC-12', cl: 'WST', t: 'Run the KAM order review', due: '5 Nov', st: 'Done on time' },
     { id: 'MC-13', cl: 'WST', t: 'Onboard 6 new joiners in Pune', due: '7 Nov', st: 'Done on time' },
     { id: 'MC-14', cl: 'CEN', t: 'Share the first-order playbook with Surat', due: '1 Nov', st: 'Done on time' },
     { id: 'MC-15', cl: 'CEN', t: 'Weekly coaching for every watch-band SE', due: '7 Nov', st: 'Done on time' },
@@ -190,7 +190,7 @@
       ${tile('route', 'n', 'Busy, but not converting to sales', `${esc(busy.c.name)}: ${pct0(busy.m.visits)} of planned visits done (${natL} ${pct0(nat.visits)}), yet only ${busy.m.on} of ${busy.m.n} SEs are on target pace (${natL} ${pct0(nat.onP)}).`, `<button type="button" class="btn sm" data-act="go" data-href="#/vpcm/${busy.c.id}?tab=field">View analysis</button>`)}
       ${tile('alert', 'r', 'Unresolved priority issues', issues.length ? issues.slice(0, 3).map((x) => `${first(x.c.cm)}: ${[x.m.over.length ? `${x.m.over.length} past SLA` : '', x.m.odue.length ? `${x.m.odue.length} overdue ${x.m.odue.length === 1 ? 'commitment' : 'commitments'}` : ''].filter(Boolean).join(', ')}`).join('; ') + '.' : 'Nothing is past its SLA or overdue.', issues.length ? `<button type="button" class="btn sm" data-act="vpCommit">View all</button>` : '')}
       ${tile('star', 'n', 'Worth replicating', prac ? `${esc(prac.c.cm)} (${pct0(prac.c.projPct)}): ${pracTxt}` : `No CM ${N.V.filtered ? 'in this selection ' : ''}is on course for target yet, so there is no practice to point to.`, prac ? `<button type="button" class="btn sm" data-act="vpShare" data-cl="${prac.c.id}">Share with CMs</button>` : '')}</div>`;
-    const insSec = `<section class="vp-aib"><div class="vp-aibh"><span class="vp-aiic">${ic('sparkle', 15)}</span><h3>Leadership insights</h3></div>${ins}</section>`;
+    const insSec = `<section class="vp-aib"><div class="vp-aibh"><span class="vp-aiic">${ic('sparkle', 15)}</span><h3>Insights</h3></div>${ins}</section>`;
     return `${kpis}${insSec}${tableSec}`; // 25 Nov comment: briefing strip removed (Leadership insights carries it)
   };
   P.C.vpCmPace = (v) => { S.cmPace = v; }; P.C.vpCmSt = (v) => { S.cmSt = v; };

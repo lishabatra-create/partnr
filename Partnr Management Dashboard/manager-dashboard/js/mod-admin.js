@@ -136,7 +136,7 @@
 
   /* ---- Weekly focus products ---- */
   D.focusSkus = D.focusSkus || ['P-OIL-SN5', 'P-OIL-SL', 'P-BS', 'HERO-CK', 'CH-SPB'];
-  D.focusHistory = D.focusHistory || [{ week: 'W46', by: 'Category team', list: D.focusSkus.slice(), reason: 'Weekly focus list' }];
+  D.focusHistory = D.focusHistory || [{ week: 'W46', by: 'Central', list: D.focusSkus.slice(), reason: 'Weekly focus list' }];
   function focus() {
     const list = D.focusSkus.map((id) => D.skuById[id]).filter(Boolean);
     return sec('Weekly focus products', `Week ${D.week.no} · ${list.length} of 5 SKUs · shown to SEs as “Products to pitch”`, 'rule.edit',
@@ -162,7 +162,7 @@
     ['short_visit', 'Short visit', 'Drives the short-visit badge and coaching flags'],
     ['ft_incentive', 'First-time customer incentive', 'Tracker default replaces ₹150 each'],
     ['partnr_slabs', 'Partnr component', 'Tracker slabs are the default'],
-    ['complaints_edit', 'Complaints', 'Support owns complaints; CM read-only by default'],
+    ['complaints_edit', 'Complaints', 'Handled centrally; CM read-only by default'],
     ['system_nudges', 'System nudges', 'Suggest first, CM reviews before sending'],
     ['asm_edit_templates', 'Templates & nudge rules', 'CM can edit only if allowed'],
   ];
@@ -189,7 +189,7 @@
     return [['Customers without a dark store (unmapped)', unmC, 'warn'], ['Orders from unmapped stores', unmO, 'warn'], ['Orders with a dark store but no POC (MTD)', noPoc, 'warn'], ['Customers in the open pool (no SE)', pool, 'info'], ['Dark stores missing DS type or maturity', noType, noType ? 'crit' : 'pos'], ['SEs without a valid dark store', noStore, noStore ? 'crit' : 'pos']];
   }
   P.A.adSheetSync = (d) => { const x = D.mapSheets.find((y) => y.id === d.id); if (x) { x.status = 'Healthy'; x.last = 'Today ' + P.clock(); P.log('Re-synced mapping sheet · ' + x.name); P.toast(x.name + ' synced'); } };
-  function campRows() { return [['Create campaign draft', 'direct', 'Manager drafts; publishing needs approval'], ['Set discount or budget', 'nh', 'VP (central team owns offers)'], ['Choose participating SEs', 'direct', 'Manager within scope'], ['Set local targets', 'unc', 'Not confirmed'], ['Add local offer', 'nh', 'VP'], ['Publish campaign', 'nh', 'VP']]; }
+  function campRows() { return [['Create campaign draft', 'direct', 'Manager drafts; publishing needs approval'], ['Set discount or budget', 'nh', 'VP (offers are set centrally)'], ['Choose participating SEs', 'direct', 'Manager within scope'], ['Set local targets', 'unc', 'Not confirmed'], ['Add local offer', 'nh', 'VP'], ['Publish campaign', 'nh', 'VP']]; }
   function campaign() {
     const rows = campRows();
     return sec('Campaign permissions', 'Managers cannot authorise discounts or budgets on their own', 'campaign.create',

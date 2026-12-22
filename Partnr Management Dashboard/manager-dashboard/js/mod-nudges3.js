@@ -185,10 +185,10 @@
         <p class="ng-vtx">${esc(v.t)}</p>
         <div class="ng-vft"><span class="sp"></span>${toTeam ? `<button type="button" class="btn sm" data-act="ng3VpRemind">Remind SEs</button>` : ''}<button type="button" class="btn primary sm" data-act="ng3Vp" data-id="${v.id}">${v.kind === 'M' ? 'Confirm seen' : v.kind === 'P' ? 'Mark read' : 'Acknowledge'}</button></div></article>`; };
     /* 19 Nov user: card layout; more than 2 → carousel, 2 cards at a time */
-    if (vs.length <= 2) return `<section class="ng-vp"><div class="ng-lh"><h2>From Leadership</h2><span class="ng-n">${vs.length}</span></div><div class="ng-vg">${vs.map(card).join('')}</div></section>`;
+    if (vs.length <= 2) return `<section class="ng-vp"><div class="ng-lh"><h2>From your VP</h2><span class="ng-n">${vs.length}</span></div><div class="ng-vg">${vs.map(card).join('')}</div></section>`;
     const i = Math.min(Math.max(0, S.vpi || 0), vs.length - 2);
     const nav = `<span class="sp"></span><span class="ng-vpos num">${i + 1}–${i + 2} of ${vs.length}</span><button type="button" class="ng-vnav" data-act="ng3VpNav" data-d="-1" ${i === 0 ? 'disabled' : ''} aria-label="Previous">${ic('left', 16)}</button><button type="button" class="ng-vnav" data-act="ng3VpNav" data-d="1" data-max="${vs.length - 2}" ${i >= vs.length - 2 ? 'disabled' : ''} aria-label="Next">${ic('right', 16)}</button>`;
-    return `<section class="ng-vp"><div class="ng-lh"><h2>From Leadership</h2><span class="ng-n">${vs.length}</span>${nav}</div><div class="ng-vg">${vs.slice(i, i + 2).map(card).join('')}</div><div class="ng-vdots">${vs.slice(0, vs.length - 1).map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div></section>`;
+    return `<section class="ng-vp"><div class="ng-lh"><h2>From your VP</h2><span class="ng-n">${vs.length}</span>${nav}</div><div class="ng-vg">${vs.slice(i, i + 2).map(card).join('')}</div><div class="ng-vdots">${vs.slice(0, vs.length - 1).map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div></section>`;
   }
 
   function aiLine(H, L) { // 19 Nov comment: the AI summary card was removed from the page (kept here unused)

@@ -12,7 +12,7 @@
   const persist = () => { try { sessionStorage.setItem('pmd.cx', JSON.stringify({ area: S.area, spoc: S.spoc, adv: S.adv, map: S.map, poolF: S.poolF })); } catch (e) { /* ignore */ } };
 
   /* ================= Settings (illustrative · awaiting client confirmation) ================= */
-  const addCfg = (id, group, label, value, type, o = {}) => { if (P.CFG[id]) return; P.CFG[id] = Object.assign({ id, group, label, value, type, owner: 'Sales ops (central)', illustrative: true, effective: 'W46', history: [{ value, week: 'W46', reason: 'Initial value', by: 'System', at: '1 Nov' }] }, o); };
+  const addCfg = (id, group, label, value, type, o = {}) => { if (P.CFG[id]) return; P.CFG[id] = Object.assign({ id, group, label, value, type, owner: 'Central', illustrative: true, effective: 'W46', history: [{ value, week: 'W46', reason: 'Initial value', by: 'System', at: '1 Nov' }] }, o); };
   addCfg('transacting_basis', 'Customer rules', 'Transacting customer: counts', 'order', 'select', { unconfirmed: true, options: [['order', 'Any non-cancelled retail order in the period'], ['qualifying', 'Qualifying orders only']], note: 'Client to confirm whether Active and Transacting differ' });
   addCfg('reorder_min_orders', 'Customer rules', 'Reorder cycle: needs at least (orders in 90 days)', 2, 'num', { unit: 'orders' });
   addCfg('reorder_factor', 'Customer rules', 'Reorder due when gap exceeds usual cycle by (×)', 1.2, 'num', { unit: '×' });
@@ -49,7 +49,7 @@
           const local = D.ses.filter((s) => s.store === m.store);
           m.prevOwner = why === 'SE departure' ? FORMER[Math.floor(r() * FORMER.length)] : (local[Math.floor(r() * local.length)] || {}).name || FORMER[0];
           m.poolReason = why;
-          m.ownership.push({ from: m.prevOwner, to: 'Open pool', date: m.unassignedDays < 10 ? (10 - m.unassignedDays) + ' Nov' : (41 - m.unassignedDays) + ' Oct', reason: why, by: why === 'SE departure' ? 'HR sync (system)' : 'Mapping sync (system)', status: 'Completed' });
+          m.ownership.push({ from: m.prevOwner, to: 'Open pool', date: m.unassignedDays < 10 ? (10 - m.unassignedDays) + ' Nov' : (41 - m.unassignedDays) + ' Oct', reason: why, by: why === 'SE departure' ? 'System sync' : 'Mapping sync (system)', status: 'Completed' });
         } else { m.regDaysAgo = Math.min(m.regDaysAgo, m.unassignedDays); m.poolReason = 'Added without an owner'; }
       }
     });
@@ -180,7 +180,7 @@
   const statusB = (f) => P.badge(STATUS[f.status][0], STATUS[f.status][1]);
   const covB = (c) => P.badge(COV[c.k][0], COV[c.k][1]);
   function nextAction(m, f) {
-    if (!m.se) return m.poolOrigin === 'prev' ? { l: 'Reassign SE', tone: 'warn', k: 'assign' } : { l: 'Awaiting owner (Sales ops)', tone: '', k: 'none' };
+    if (!m.se) return m.poolOrigin === 'prev' ? { l: 'Reassign SE', tone: 'warn', k: 'assign' } : { l: 'Awaiting owner (central)', tone: '', k: 'none' };
     if (f.closed) return { l: 'Shop closed — no action', tone: '', k: 'none' };
     if (f.cov.k === 'blocked') return { l: 'Resolve open complaint', tone: 'crit', k: 'issue' };
     if (f.cov.k === 'overdue') return { l: f.cov.d, tone: 'warn', k: 'overdue' };
@@ -441,7 +441,7 @@
     const ins = portfolioInsight(ms, true); const d = needsAttention(true); const open = S.aiOpen !== false; const n = d.rows.length;
     const crit = d.rows.filter((r) => r.sev === 'critical').length;
     const card = (r) => `<div class="cx-aic" title="${esc(String(r.t + ' · ' + r.s).replace(/<[^>]+>/g, ''))}"><div class="h"><b>${r.h || r.t}</b></div><p>${r.b || r.s}</p><div class="f">${r.href ? `<a class="btn xs" href="${r.href}">${esc(r.a)}${sm('right', 12)}</a>` : `<button type="button" class="btn xs" ${r.attrs}>${esc(r.a)}${sm('right', 12)}</button>`}</div></div>`;
-    const foot = [d.routine > 0 ? `${P.num(d.routine)} routine items are with Sales ops and the AI beat plans` : '', d.handled ? `${P.num(d.handled)} being handled` : ''].filter(Boolean).join(' · ');
+    const foot = [d.routine > 0 ? `${P.num(d.routine)} routine items are handled centrally and by the AI beat plans` : '', d.handled ? `${P.num(d.handled)} being handled` : ''].filter(Boolean).join(' · ');
     // one strip: the headline only (client, 16 Nov); every number in it is set in semibold
     const hl = (t) => String(t).replace(/<\/?b>/g, '').replace(/(₹\s?[\d][\d,.]*\s?(?:L|Cr|k)?|[\d][\d,.]*%?)/g, '<b>$1</b>');
     return `<section class="cx-aid cx-aid-strip"><div class="cx-aid-h">${sm('sparkle', 16)}<div class="t">${hl(ins ? ins.t : n ? `${P.num(n)} customer decision${n === 1 ? '' : 's'} need you today.` : 'Nothing in your customer portfolio needs your decision right now.')}</div>${n ? `<a class="linkbtn cx-aid-va" href="#/actions?c=cust">View all ${sm('right', 12)}</a>` : ''}</div></section>`;
@@ -483,10 +483,10 @@
     if (raw) return { rows, routine, handled };
     const rowH = (r) => `<div class="li cx-dec">${P.sevDot(r.sev)}<div class="lm"><div class="lt"><b>${r.t}</b></div><div class="ls">${r.s}</div></div>${r.href ? `<a class="btn sm" href="${r.href}">${r.a}</a>` : `<button type="button" class="btn sm" ${r.attrs}>${r.a}</button>`}</div>`;
     return P.card({ cls: 'cx-na cx-na-c', t: `Needs your decision <span class="cx-cnt ${rows.some((r) => r.sev === 'critical') ? 'crit' : ''}">${rows.length}</span>`,
-      sub: 'Only what the AI, SEs and Sales ops can’t settle without you',
+      sub: 'Only what the AI and SEs can’t settle without you',
       acts: `<a class="btn sm ghost" href="#/actions?c=cust" title="Every customer case in Needs attention › Customers">View all</a>`,
       body: (rows.length ? `<div class="list">${rows.map(rowH).join('')}</div>` : P.empty('Nothing needs your decision right now.', 'Reorders, reactivations and follow-ups are in the AI beat plans.', 'check'))
-        + (routine > 0 || handled ? `<div class="muted small mt8">${[routine > 0 ? `${P.num(routine)} routine items with Sales ops and beat plans` : '', handled ? `${P.num(handled)} being handled` : ''].filter(Boolean).join(' · ')}</div>` : '') });
+        + (routine > 0 || handled ? `<div class="muted small mt8">${[routine > 0 ? `${P.num(routine)} routine items handled centrally and by beat plans` : '', handled ? `${P.num(handled)} being handled` : ''].filter(Boolean).join(' · ')}</div>` : '') });
   }
 
   /* ---------- Section 2 · Customer Portfolio KPIs ---------- */
@@ -1008,7 +1008,7 @@
     if (m._rs) return m._rs;
     const r = D.seeded('cx-rs' + m.id)();
     const exc = m.unmapped ? EXC_WHY[3] : m.unassignedDays > 3 && r < 0.14 ? EXC_WHY[Math.floor(r / 0.14 * 3) % 3] : null;
-    m._rs = exc ? { k: 'exc', l: 'Reassignment exception', tone: 'crit', why: exc } : m.unassignedDays <= 3 ? { k: 'new', l: 'Newly unassigned', tone: 'info', why: 'Queued for automatic assignment' } : { k: 'prog', l: 'Reassignment in progress', tone: '', why: 'Sales ops system is matching an SE automatically' };
+    m._rs = exc ? { k: 'exc', l: 'Reassignment exception', tone: 'crit', why: exc } : m.unassignedDays <= 3 ? { k: 'new', l: 'Newly unassigned', tone: 'info', why: 'Queued for automatic assignment' } : { k: 'prog', l: 'Reassignment in progress', tone: '', why: 'The system is matching an SE automatically' };
     return m._rs;
   };
   // priority = recent buying + historical GMV + time unassigned (shown as a breakdown, so it is explainable)
@@ -1051,7 +1051,7 @@
       ${kcard('all', 'Open pool', 'users', P.num(all.length), '', `${P.num(all.filter((m) => (m.unassignedDays || 0) > 7).length)} waiting over 7 days`, 'Every customer in this scope that has no SE right now')}
       ${kcard('prev', 'To reassign', 'swap', P.num(prevAll.length), '', prevAll.length ? `Oldest waiting ${P.num(Math.max(...prevAll.map((m) => m.unassignedDays || 0)))} days` : 'Nothing waiting', 'Customers whose SE was deactivated · you reassign them')}
       ${kcard('gmv', 'Monthly GMV at stake', 'rupee', P.inr(P.sum(prevAll, amg)), '', `${P.num(prevAll.filter((m) => amg(m) >= 5000).length)} high-value customers`, 'Historical average monthly GMV of the customers waiting for reassignment')}
-      ${kcard('new', 'Waiting for sales ops', 'users', P.num(newAll.length), '', `${P.num(newAll.filter(PKF.tx).length)} already ordering`, 'New or organic customers not yet given to an SE · sales ops assigns them, no action for you')}
+      ${kcard('new', 'Waiting on central', 'users', P.num(newAll.length), '', `${P.num(newAll.filter(PKF.tx).length)} already ordering`, 'New or organic customers not yet given to an SE · assigned centrally, no action for you')}
     </div>`;
     // 25 Nov user: the suggestion matters most · one suggested SE per deactivated SE's group (same rules as the reassign pop-up)
     const sugBy = {}; P.uniq(prevAll.map((m) => m.prevOwner)).forEach((o) => { const g = prevAll.filter((m) => m.prevOwner === o && !m.pendingTransfer); if (!g.length) return; const c = reCands(g); sugBy[o] = { g, s: c.sug[0] || null }; });
@@ -1062,8 +1062,8 @@
       { k: 'name', l: 'Customer', lock: 1, r: (m) => `<div class="cx-mc">${P.av(m.owner, null, 'sm')}<div class="cx-mc-t"><a class="cx-mn" href="${P.L.mech(m.id)}">${esc(m.name)}</a><div class="muted xs">${esc(m.owner)}</div></div></div>`, cls: 'wrap cx-cw' },
       { k: 'store', l: 'Dark store', v: (m) => P.storeName(m.store), r: (m) => `${esc(P.storeName(m.store))}<div class="muted xs">${esc(m.area)}, ${esc((D.cityById[m.city] || {}).name || m.city)}</div>`, cls: 'wrap cx-dw' },
       // 25 Nov user: an Open Pool customer is either waiting for reassignment (yours) or new (sales ops assigns) · not a lifecycle status
-      { k: 'type', l: 'Type', v: (m) => (m.poolOrigin === 'prev' ? 0 : 1000) - prio(m).s, r: (m) => (m.poolOrigin === 'prev' ? P.badge('Needs reassignment', 'warn') : P.badge('New · sales ops assigns', 'info')) },
-      { k: 'sug', l: 'Suggested SE', v: (m) => (m.poolOrigin === 'prev' && sugBy[m.prevOwner] && sugBy[m.prevOwner].s ? sugBy[m.prevOwner].s.s.name : '~'), r: (m) => { const x = m.poolOrigin === 'prev' && sugBy[m.prevOwner]; return x && x.s ? `<span title="${esc(x.s.why)}">${esc(x.s.s.name)}</span>` : '<span class="muted">Sales ops</span>'; } },
+      { k: 'type', l: 'Type', v: (m) => (m.poolOrigin === 'prev' ? 0 : 1000) - prio(m).s, r: (m) => (m.poolOrigin === 'prev' ? P.badge('Needs reassignment', 'warn') : P.badge('New · assigned centrally', 'info')) },
+      { k: 'sug', l: 'Suggested SE', v: (m) => (m.poolOrigin === 'prev' && sugBy[m.prevOwner] && sugBy[m.prevOwner].s ? sugBy[m.prevOwner].s.s.name : '~'), r: (m) => { const x = m.poolOrigin === 'prev' && sugBy[m.prevOwner]; return x && x.s ? `<span title="${esc(x.s.why)}">${esc(x.s.s.name)}</span>` : '<span class="muted">Assigned centrally</span>'; } },
       { k: 'amg', l: 'Avg. monthly GMV', v: amg, r: (m) => (amg(m) ? P.inr(amg(m)) : '<span class="muted">—</span>'), tip: 'Historical average monthly GMV (last 90 days, or lifetime ÷ 12)' },
       { k: 'last', l: 'Last order', hide: 1, v: (m) => (m.lastOrderDays == null ? 99999 : m.lastOrderDays), r: (m) => (m.lastOrderDays == null ? '<span class="muted">Never ordered</span>' : P.daysAgo(m.lastOrderDays)) },
       { k: 'unassignedDays', l: 'Days unassigned', r: (m) => `${m.unassignedDays} d` },
@@ -1111,10 +1111,10 @@
         ${exc ? `<div class="note warn">${sm('alert', 13)} <span><b>Needs you:</b> ${esc(rs.why)}. The automatic reassignment cannot finish without a decision.</span></div>` : `<div class="note">${sm('info', 13)} <span>${esc(rs.why)}. No action needed from you.</span></div>`}
         ${P.kvList([['Avg. monthly GMV', amg(m) ? P.inr(amg(m)) : 'Never ordered'], ['Last order', m.lastOrderDays == null ? 'Never ordered' : P.daysAgo(m.lastOrderDays)], ['Days unassigned', m.unassignedDays + ' days'], ['Previous SE / origin', m.poolOrigin === 'prev' ? `<b>${esc(m.prevOwner)}</b> · ${esc(m.poolReason)}` : `Never assigned · ${esc(m.poolReason || 'Added without an owner')}`], ['Reassignment state', `${esc(rs.l)} · ${esc(rs.why)}`], ['Why this priority', esc(p.why)], m.followUp ? ['Open follow-up', esc(m.followUp.due + ' · ' + m.followUp.note)] : null])}
         ${ow.length ? `<div><div class="sec-t">Ownership history</div>${P.timeline(ow)}</div>` : ''}`,
-      foot: `<a class="btn" href="${P.L.mech(m.id)}">View customer</a><span class="sp"></span>${exc ? `<button class="btn" data-act="cxPoolEsc" data-id="${m.id}">Escalate to Sales ops</button><button class="btn primary" data-act="cxPoolRes" data-id="${m.id}">${sm('check', 13)}Mark reviewed</button>` : '<button class="btn" data-act="close" data-w="drawer">Close</button>'}`,
+      foot: `<a class="btn" href="${P.L.mech(m.id)}">View customer</a><span class="sp"></span>${exc ? `<button class="btn" data-act="cxPoolEsc" data-id="${m.id}">Escalate to VP</button><button class="btn primary" data-act="cxPoolRes" data-id="${m.id}">${sm('check', 13)}Mark reviewed</button>` : '<button class="btn" data-act="close" data-w="drawer">Close</button>'}`,
     };
   };
-  P.A.cxPoolEsc = (d) => { const m = D.mechById[d.id]; m._rs = { k: 'prog', l: 'Reassignment in progress', tone: '', why: 'Escalated to Sales ops — they will assign an SE' }; P.log('Escalated reassignment exception for ' + m.id); P.S.drawer = null; P.toast('Escalated to Sales ops'); };
+  P.A.cxPoolEsc = (d) => { const m = D.mechById[d.id]; m._rs = { k: 'prog', l: 'Reassignment in progress', tone: '', why: 'Escalated to the VP — they will decide the SE' }; P.log('Escalated reassignment exception for ' + m.id); P.S.drawer = null; P.toast('Escalated to ' + D.manager.vp.name + ' (VP)'); };
   P.A.cxPoolRes = (d) => { const m = D.mechById[d.id]; m._rs = { k: 'prog', l: 'Reassignment in progress', tone: '', why: 'Reviewed by you — automatic reassignment resumed' }; P.log('Reviewed reassignment exception for ' + m.id); P.S.drawer = null; P.toast('Marked reviewed · reassignment resumed'); };
   P.C.cxPoolF = (v, el) => { S.poolF[el.dataset.k] = v || ''; P.resetPages(); };
   P.C.cxPoolO = (v) => { const R = P.R; const q = Object.assign({}, R.q, { tab: 'pool', origin: v === 'all' ? null : v }); P.go('#/mechanics' + P.qs(q)); };
@@ -1229,7 +1229,7 @@
       <div class="cx-pst"><span class="sv num">${P.num(all.length)}</span><span class="sl">Customers to reassign</span></div>
       <div class="cx-pst"><span class="sv num">${P.num(P.uniq(all.map((m) => m.prevOwner)).length)}</span><span class="sl">Previous SEs</span></div>
       <div class="cx-pst"><span class="sv num">${P.num(recent)}</span><span class="sl">Ordered in the last 30 days</span></div></div>`;
-    const note = `<div class="note">${sm('info', 12)} These customers lost their SE (departure, restructuring or a removed mapping). You can reassign them one by one or in bulk. Customers who already have an SE cannot be moved at CM level, and never-assigned customers in the Open Pool are assigned by Sales ops.</div>`;
+    const note = `<div class="note">${sm('info', 12)} These customers lost their SE (departure, restructuring or a removed mapping). You can reassign them one by one or in bulk. Customers who already have an SE cannot be moved at CM level, and never-assigned customers in the Open Pool are assigned centrally.</div>`;
     const bar = `<div class="cx-rebar tbar"><label class="tsearch">${P.ic('search')}<span class="sr">Search</span><input id="cx-req" data-in="cxReQ" value="${esc(S.reQ || '')}" placeholder="Search customer, ID, dark store or previous SE"></label><span class="sp"></span>
       ${sel.size ? `<span class="small"><b>${sel.size}</b> selected</span><button class="btn sm" data-act="cxReClr">Clear</button><button class="btn sm primary" data-act="cxReOpen" data-ids="${[...sel].join(',')}">${sm('swap', 13)}Reassign selected</button>` : ''}</div>`;
     const lim = 8;
@@ -1773,7 +1773,7 @@
     const moreBtn = `<span class="cx-rm" data-stop="1"><button class="btn icon" id="b-${pid}" data-act="pop" data-id="${pid}" aria-haspopup="true" aria-expanded="${P.S.pop === pid}" aria-label="More actions" title="More actions">${sm('more', 16)}</button>${P.S.pop === pid ? `<div class="pop r cx-rowpop" data-for="b-${pid}">${more}</div>` : ''}</span>`;
     const call = se ? `<button type="button" class="btn icon" data-act="call" data-se="${se.id}" aria-label="Call ${esc(se.name)}" title="Call ${esc(se.name)} (SE)">${P.ic('phone')}</button>` : `<button type="button" class="btn icon" disabled title="No SE assigned" aria-label="Call SE">${P.ic('phone')}</button>`;
     const nudge = se ? `<button type="button" class="btn" data-act="nudge" data-se="${se.id}" data-text="${msg}">${P.ic('send')}Send nudge</button>` : `<button type="button" class="btn" disabled title="No SE assigned">${P.ic('send')}Send nudge</button>`;
-    const primary = !se ? (needsRe(m) ? P.btn('Reassign SE', { act: 'cxReOpen', args: { ids: m.id }, cls: 'primary', icon: 'swap' }) : `<button type="button" class="btn primary" disabled title="No SE assigned · Sales ops assigns new customers">${P.ic('route')}Add to beat plan</button>`)
+    const primary = !se ? (needsRe(m) ? P.btn('Reassign SE', { act: 'cxReOpen', args: { ids: m.id }, cls: 'primary', icon: 'swap' }) : `<button type="button" class="btn primary" disabled title="No SE assigned · new customers are assigned centrally">${P.ic('route')}Add to beat plan</button>`)
       : P.btn('Add to beat plan', { act: 'cxBeatD', args: { id: m.id }, cls: 'primary', icon: 'route', dis: f.closed });
     const badges = [statusB(f), P.badge('KYC ' + String(m.kyc || '').toLowerCase(), kycT), m.pendingTransfer ? P.badge('Transfer pending', 'warn') : '', m.shopStatus ? P.badge(m.shopStatus.s, /Closed/.test(m.shopStatus.s) ? 'crit' : 'out') : '', m.dupFlag ? P.badge('Possible duplicate', 'warn') : ''].join('');
     return `<section class="card cd-h">${P.av(m.owner, null, 'cd-avp')}
@@ -1827,7 +1827,7 @@
     const ev = []; let o;
     const lo = lastOrd == null ? 'never' : lastOrd === 0 ? 'today' : lastOrd + ' days ago';
     if (f.closed) o = { tag: 'Shop closed', rec: 'No sales action — the shop is reported closed', why: `${m.shopStatus.s} · reported by ${m.shopStatus.by} ${m.shopStatus.at}.`, seA: 'Confirm the closure on the next visit nearby. No pitch needed.', fu: false };
-    else if (!se) o = { tag: 'No owner', rec: needsRe(m) ? 'Reassign this customer to an SE' : 'Waiting for Sales ops to assign an SE', why: `In the Open Pool for ${m.unassignedDays || 0} days${m.prevOwner ? ', previously with ' + m.prevOwner : ''} · lifetime GMV ${P.inr(m.gmvLife)}.`, seA: 'Once assigned, the new SE should visit within 3 days to introduce themselves.', fu: false, btn: needsRe(m) ? P.btn('Reassign SE', { act: 'cxReOpen', args: { ids: m.id }, cls: 'sm primary' }) : '' };
+    else if (!se) o = { tag: 'No owner', rec: needsRe(m) ? 'Reassign this customer to an SE' : 'Waiting for an SE to be assigned centrally', why: `In the Open Pool for ${m.unassignedDays || 0} days${m.prevOwner ? ', previously with ' + m.prevOwner : ''} · lifetime GMV ${P.inr(m.gmvLife)}.`, seA: 'Once assigned, the new SE should visit within 3 days to introduce themselves.', fu: false, btn: needsRe(m) ? P.btn('Reassign SE', { act: 'cxReOpen', args: { ids: m.id }, cls: 'sm primary' }) : '' };
     else if (openC.length) { const c = openC[0]; o = { tag: 'Service issue', rec: `Resolve the open ${c.type.toLowerCase()} complaint before selling`, why: `${c.id} on ${c.order} has been open ${c.ageH} h · owner ${c.owner}. Pitching while it is open risks the relationship.`, seA: `Call ${m.owner} to confirm the fix (${String(c.followUp || 'next step pending').toLowerCase()}); hold new product pitches until it is closed.`, fu: true, btn: P.btn('View complaint', { act: 'drawer', args: { n: 'complaint', id: c.id }, cls: 'sm' }) }; ev.push(`Complaint ${c.id}: ${c.type}, severity ${c.sev}, status ${c.status}`); }
     else if (f.cov.k === 'overdue') o = { tag: 'Missed follow-up', rec: /missed/i.test(f.cov.d) ? 'Recover today’s missed visit' : 'Close the overdue follow-up', why: `${f.cov.d}${m.followUp ? ` · customer asked: “${m.followUp.note}”` : ''}.`, seA: `Call ${m.owner} today and agree a new visit time${top ? `; carry ${short(top.s)}` : ''}.`, fu: !m.followUp };
     else if (never) { const gap = ops.find((x) => x.kind === 'Category gap'); o = { tag: 'First order', rec: 'Win the first order', why: `Registered ${dAgo(m.regDaysAgo)} and has not ordered yet · KYC ${m.kyc === 'KYC pending' ? 'pending' : m.kyc.toLowerCase()}.`, seA: m.kyc === 'Verified' ? `Visit with ${gap ? short(gap.s) : 'a starter pack'}${gap ? ` — ${P.pct(gap.share)} of buying shops at ${store} buy it` : ''}.` : 'Finish KYC on the next visit first; orders cannot be placed until it is verified.', fu: true }; }

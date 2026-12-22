@@ -60,7 +60,7 @@
   /* ================= Tab 2 · Rules & Alerts (Notifications & AI merged into Rules & Thresholds, 23 Nov) ================= */
   // each rule = one or more values in the versioned config registry (P.CFG); defaults are the registry's, unchanged
   // settings this tab needs that the central registry doesn't have yet (same shape as core's cfgItem)
-  const cfgAdd = (id, group, label, value, type, o = {}) => { if (!P.CFG[id]) P.CFG[id] = Object.assign({ id, group, label, value, type, owner: 'Sales ops (central)', illustrative: true, effective: 'W46', history: [{ value, week: 'W46', reason: 'Initial value (illustrative)', by: 'System', at: '1 Nov' }] }, o); };
+  const cfgAdd = (id, group, label, value, type, o = {}) => { if (!P.CFG[id]) P.CFG[id] = Object.assign({ id, group, label, value, type, owner: 'Central', illustrative: true, effective: 'W46', history: [{ value, week: 'W46', reason: 'Initial value (illustrative)', by: 'System', at: '1 Nov' }] }, o); };
   cfgAdd('late_grace_min', 'Field rules', 'Late after reporting time by', 0, 'num', { unit: 'min' }); /* 24 Nov user: one check-in cut-off, 10:30, on every page */
   cfgAdd('nci_after_min', 'Field rules', 'Not checked in after reporting time by', 60, 'num', { unit: 'min' });
   cfgAdd('rand_checks_day', 'Field rules', 'Random selfie checks a day', 3, 'num', { unit: 'checks' }); /* 10 Dec user (item 4): Gopala, 3 Dec: keep it configurable, 2 to 4 */

@@ -362,7 +362,7 @@
     const faces = (xs) => `<span class="cm-fp">${xs.slice(0, 4).map((s) => P.av(s.name, s.photo, 'sm')).join('')}${xs.length > 4 ? `<em>+${xs.length - 4}</em>` : ''}</span>`;
     const tile = (f, title, why, foot, act) => `<div class="cm-nt" role="button" tabindex="0" data-act="modal" data-n="cmNeed" data-f="${f}" aria-label="${esc(title)}: open the list">${foot}<b>${title}</b><span data-stop="1">${act}</span></div>`;
     const tiles = [];
-    if (lead.length) { const r0 = lead[0]; tiles.push(tile('lead', `${lead.length} ${lead.length === 1 ? 'ask' : 'asks'} from leadership and groups`, lead.map((r) => `<span>${esc(cvFirst(r.id))}: ${esc(r.a.ask)}</span>`).join(''),
+    if (lead.length) { const r0 = lead[0]; tiles.push(tile('lead', `${lead.length} ${lead.length === 1 ? 'ask' : 'asks'} from your VP and groups`, lead.map((r) => `<span>${esc(cvFirst(r.id))}: ${esc(r.a.ask)}</span>`).join(''),
       `<span class="cm-fp">${lead.slice(0, 4).map((r) => cvAv(r.id, 'sm')).join('')}</span>`, lead.length > 1 ? `<button type="button" class="btn sm" data-act="modal" data-n="cmNeed" data-f="lead">Review all ${lead.length}</button>` : `<button type="button" class="btn sm" data-act="cmSel" data-se="${r0.id}" data-w="pg">${ci('chat', 14)}Open ${esc(cvFirst(r0.id))}</button>`)); }
     if (wait.length) tiles.push(tile('wait', `${wait.length} SE${wait.length === 1 ? '' : 's'} waiting on your reply`, wait.slice(0, 3).map((r) => `<span>${esc(first(r.s))} · ${agoL(r.e.wait)}</span>`).join(''), faces(wait.map((r) => r.s)),
       wait.length > 1 ? `<button type="button" class="btn sm" data-act="modal" data-n="cmNeed" data-f="wait">Review all ${wait.length}</button>` : `<button type="button" class="btn sm" data-act="cmSel" data-se="${wait[0].s.id}" data-w="pg">${ci('chat', 14)}Reply to ${esc(first(wait[0].s))}</button>`));
@@ -381,7 +381,7 @@
     const ses = P.ses(); const ex = ses.map((s) => ({ s, e: exOf(s.id) })); const f = m.f; let rows = []; let title = '';
     const open = (id) => `<button type="button" class="btn sm" data-act="cmNeedGo" data-se="${id}">${ci('chat', 14)}Open</button>`;
     const call = (id) => `<button type="button" class="btn sm" data-act="call" data-se="${id}">${ci('phone', 14)}Call</button>`;
-    if (f === 'lead') { title = 'Asks from leadership and groups'; rows = ['VP', 'NDH', 'G-TEAM', 'G-CMS'].filter((id) => CT()[id]).map((id) => ({ id, a: askOf(id) })).filter((r) => r.a).map((r) => [cvAv(r.id, 'sm'), esc(cvName(r.id)), esc(r.a.ask), open(r.id)]); }
+    if (f === 'lead') { title = 'Asks from your VP and groups'; rows = ['VP', 'NDH', 'G-TEAM', 'G-CMS'].filter((id) => CT()[id]).map((id) => ({ id, a: askOf(id) })).filter((r) => r.a).map((r) => [cvAv(r.id, 'sm'), esc(cvName(r.id)), esc(r.a.ask), open(r.id)]); }
     if (f === 'wait') { title = 'SEs waiting on your reply'; rows = ex.filter((r) => r.e.wait != null).sort((a, b) => b.e.wait - a.e.wait).map((r) => [P.av(r.s.name, r.s.photo, 'sm'), esc(r.s.name), `Waiting ${agoL(r.e.wait)} · ${esc(preview(lastIn(r.s.id, 'msg') || {}) || '')}`, open(r.s.id)]); }
     if (f === 'missnr') { title = 'Missed calls to return'; rows = ex.filter((r) => r.e.missnr).map((r) => [P.av(r.s.name, r.s.photo, 'sm'), esc(r.s.name), `Called at ${r.e.missX.day ? dayL(r.e.missX.day) : hm(r.e.missX.min)} · not returned`, call(r.s.id)]); }
     if (f === 'odc') { title = 'Promises overdue'; rows = []; ex.filter((r) => r.e.odc).forEach((r) => commitsOf(r.s.id).filter((t) => t.overdue).forEach((t) => rows.push([P.av(r.s.name, r.s.photo, 'sm'), esc(r.s.name), esc(t.t), open(r.s.id)]))); }
@@ -411,7 +411,7 @@
   }
   function inbox(where, sel) {
     const ids = convList(); const k = S.kind || 'all'; const f = S.f || 'all';
-    const FL = { wait: 'Waiting on your reply', missnr: 'Missed calls to return', odc: 'Overdue promises', lead: 'Asks from leadership and groups' };
+    const FL = { wait: 'Waiting on your reply', missnr: 'Missed calls to return', odc: 'Overdue promises', lead: 'Asks from your VP and groups' };
     const cnt = (kk) => P.uniq(D.comms.map((x) => x.se)).filter((id) => (isSE(id) ? P.seOK(D.seById[id]) : !!CT()[id])).filter((id) => (kk === 'unread' ? unIn(id) : cvKind(id) === kk)).length;
     const chips = [['all', 'All'], ['unread', 'Unread'], ['se', 'SEs'], ['group', 'Groups']].map(([v, l]) => { const n = v === 'unread' ? cnt(v) : 0; return `<button type="button" class="${k === v ? 'on' : ''}" data-act="cmKind" data-v="${v}" aria-selected="${k === v}">${l}${n ? ` <em>${n}</em>` : ''}</button>`; }).join('');
     return `<section class="cm-l"><div class="cm-lh"><div class="cm-lt"><b>Conversations</b><span class="cm-lta"><button type="button" class="cm-ib ${S.qOpen || (S.q || '').trim() ? 'on' : ''}" data-act="cmQOpen" title="Search" aria-label="Search conversations" aria-expanded="${!!(S.qOpen || (S.q || '').trim())}">${P.ic('search')}</button><button type="button" class="cm-ib" data-act="modal" data-n="cmNew" title="New message" aria-label="New message">${ci('edit', 16)}</button></span></div>
@@ -428,7 +428,7 @@
     const row = (id) => `<button type="button" class="cm-nr" data-act="cmNewGo" data-se="${id}">${cvAv(id, 'sm')}<span><b>${esc(cvName(id))}</b><small>${cvSub(id)}</small></span></button>`;
     const sec = (t, ids) => (ids.length ? `<div class="cm-nsh">${t}</div>${ids.map(row).join('')}` : '');
     const L = ['VP', 'NDH'].filter((id) => CT()[id] && m(id)), G = ['G-TEAM', 'G-CMS', 'G-LEAD'].filter((id) => CT()[id] && m(id)), E = P.ses().filter((s) => m(s.id)).sort(P.by('name')).map((s) => s.id);
-    return { title: 'New message', sub: 'Your SEs, your leadership and your groups.', body: `<div class="cm-newm"><label class="tsearch">${P.ic('search')}<input data-in="cmNQ" value="${esc(S.nq || '')}" placeholder="Search a name or group" autofocus></label><div class="cm-nl">${sec('Leadership', L)}${sec('Groups', G)}${sec('Your SEs', E)}</div></div>` }; };
+    return { title: 'New message', sub: 'Your SEs, your VP and your groups.', body: `<div class="cm-newm"><label class="tsearch">${P.ic('search')}<input data-in="cmNQ" value="${esc(S.nq || '')}" placeholder="Search a name or group" autofocus></label><div class="cm-nl">${sec('VP', L)}${sec('Groups', G)}${sec('Your SEs', E)}</div></div>` }; };
   P.I.cmNQ = (v) => { S.nq = v; };
   P.A.cmNewGo = (d) => { P.S.modal = null; S.nq = ''; S.cur = d.se; S.f = 'all'; S.kind = 'all'; if (P.S.drawer && P.S.drawer.n === 'cmInbox') { S.dcur = d.se; return; } P.go('#/comms?se=' + d.se); return false; };
   P.A.cmCallL = (d) => { P.toast(`Calling ${cvName(d.se)} (simulated)`); };
@@ -460,7 +460,7 @@
     if (k === 'se') return `<div class="cm-kc">${goalRings(s)}` + `<div class="cm-sx cm-ai"><div class="cm-sxl">${ci('sparkle', 14)}<span class="one" title="${esc(seInsight(s).replace(/<[^>]+>/g, ''))}">${seInsight(s)}</span></div></div></div>`;
     { const a = askOf(id);
       if (k === 'lead') line = a ? `${esc(cvFirst(id))} is waiting on you: <b>${esc(a.ask)}</b> · asked ${agoL(ageOf(a))} ago.` : `Nothing is waiting on you from ${esc(cvFirst(id))}.`;
-      else line = a ? `${esc(sndName(a))} asked a question ${agoL(ageOf(a))} ago and no one has answered: “${esc(a.tx)}”` : CT()[id].ro ? 'Announcements from leadership. Only leadership can post here.' : `No open questions in ${esc(cvName(id))}.`;
+      else line = a ? `${esc(sndName(a))} asked a question ${agoL(ageOf(a))} ago and no one has answered: “${esc(a.tx)}”` : CT()[id].ro ? 'Announcements from your VP. Only your VP can post here.' : `No open questions in ${esc(cvName(id))}.`;
     }
     return `<div class="cm-sx cm-ai ${open ? 'open' : ''}"><div class="cm-sxl">${ci('sparkle', 14)}<span>${line}</span>${btn}</div>${body}</div>`;
   }
@@ -534,7 +534,7 @@
   // composer for leadership and groups: a plain message (the announcements channel is read-only)
   function composerX(s, where) {
     const id = s.id; const c = CT()[id] || {}; const k = where + id;
-    if (c.ro) return `<div class="cm-cmpw"><div class="cm-ro">${ci('megaphone', 14)}Only leadership can post in this channel. Reply to ${esc(cvFirst('VP'))} directly if you have a question.</div></div>`;
+    if (c.ro) return `<div class="cm-cmpw"><div class="cm-ro">${ci('megaphone', 14)}Only your VP can post in this channel. Reply to ${esc(cvFirst('VP'))} directly if you have a question.</div></div>`;
     const ph = c.kind === 'group' ? `Message all ${c.members.length} in ${c.name}…` : `Message ${String(c.name).split(' ')[0]}…`;
     return `<div class="cm-cmpw"><div class="cm-cmp"><textarea class="inp" id="cm-ta-${where}" rows="1" placeholder="${esc(ph)}" data-in="cmDraft" data-k="${k}" data-se="${id}" data-w="${where}">${esc(S.draft[k] || '')}</textarea>
       <button class="cm-ib pri" data-act="cmSend" data-se="${id}" data-w="${where}" title="Send" aria-label="Send message">${ci('send', 16)}</button></div></div>`;

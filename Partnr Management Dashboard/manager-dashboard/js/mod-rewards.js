@@ -10,7 +10,7 @@
 
   /* ================= INCENTIVE ENGINE (Phase 4 · item 15 / Phase 6) =================
      Every amount and rule below reads P.cfg — all ILLUSTRATIVE until the client confirms. */
-  const cfgAdd = (id, group, label, value, type, o = {}) => { if (!P.CFG[id]) P.CFG[id] = Object.assign({ id, group, label, value, type, owner: 'Sales ops (central)', illustrative: true, effective: 'W46', history: [{ value, week: 'W46', reason: 'Initial value (illustrative)', by: 'System', at: '1 Nov' }] }, o); };
+  const cfgAdd = (id, group, label, value, type, o = {}) => { if (!P.CFG[id]) P.CFG[id] = Object.assign({ id, group, label, value, type, owner: 'Central', illustrative: true, effective: 'W46', history: [{ value, week: 'W46', reason: 'Initial value (illustrative)', by: 'System', at: '1 Nov' }] }, o); };
   cfgAdd('gate_blue_pct', 'Gate rules', 'Blue gate: new + reactivated customers', 0.8, 'pct', { note: 'Same rule as Yellow in the SE prototype' });
   cfgAdd('gate_orange_pct', 'Gate rules', 'Orange gate: Partnr sales of target', 0.9, 'pct');
   cfgAdd('drive_budget_week', 'Incentives', 'CM drive budget per week', 25000, 'num', { unit: '₹', owner: 'VP' });
@@ -18,7 +18,7 @@
   cfgAdd('drive_gap_pct', 'Incentives', 'Drive runner: gate gap up to', 0.15, 'pct');
   cfgAdd('one_push_pct', 'Incentives', '“One push away”: gap up to', 0.1, 'pct');
   // Monthly gate (client-confirmed 12 Nov 2026: miss it and the SE loses the whole month's incentives). Values illustrative.
-  cfgAdd('mgate_risk_pace', 'Gate rules', 'Monthly gate: “at risk” below pace of', 0.7, 'pct', { owner: 'Leadership' });
+  cfgAdd('mgate_risk_pace', 'Gate rules', 'Monthly gate: “at risk” below pace of', 0.7, 'pct', { owner: 'Central' });
   // Client 13 Nov 2026: progress is tracked weekly; incentives are paid monthly, a month later.
   const PAY_RULE = 'Progress is weekly; incentives are paid monthly, a month later (November earnings paid in December).';
   D.drives = D.drives || [];
@@ -1321,7 +1321,7 @@
           ${f.kind === 'gate' ? `<div class="fld"><label for="cr-p">New threshold (%)</label><input class="inp" id="cr-p" inputmode="numeric" data-ch="crf" data-k="pct" value="${esc(f.pct)}"><span class="hint">Current ${Math.round(oldThr * 100)}%</span></div>` : `<div class="fld"><label for="cr-a">${f.kind === 'bonus' ? 'Bonus per first order (₹)' : 'Weekly cap per SE (₹)'}</label><input class="inp" id="cr-a" inputmode="numeric" data-ch="crf" data-k="amount" value="${esc(f.amount)}"></div>`}</div>
         <div class="fld"><label for="cr-r">Reason</label><textarea class="inp" id="cr-r" name="reason" placeholder="Why is this needed? Add evidence."></textarea></div></div>
         <div><div class="sec-t">Financial impact preview</div><div class="card gold tight"><div class="kpi"><div class="kl">Est. weekly change</div><div class="kv">${impact >= 0 ? '+' : '−'}${P.inr(Math.abs(impact))}</div><div class="kf">${line}</div></div></div>
-          <div class="note mt8">An estimate; the incentive team confirms the final number.</div>
+          <div class="note mt8">An estimate; the final number is confirmed centrally.</div>
           <div class="steps mt12">${CHAIN.map((l, i) => `<span class="${i === 0 ? 'on' : ''}">${l}</span>`).join('<span class="faint">→</span>')}</div></div></div>`,
       foot: `<span class="sp"></span><button class="btn" data-act="close" data-w="modal">Cancel</button><button class="btn ghost" data-act="inCrSave" data-st="Draft" data-imp="${Math.round(impact)}" data-n="${n}">Save draft</button><button class="btn primary" data-act="inCrSave" data-st="With VP" data-imp="${Math.round(impact)}" data-n="${n}">${P.ic('send')}Submit</button>`,
     };

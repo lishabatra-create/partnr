@@ -244,7 +244,7 @@
     const b = (attrs, icn, l) => `<button type="button" class="btn xs ${cls || ''}" ${attrs}>${ic(icn, 13)}${l}</button>`;
     if (c.type === 'reach') return b(`data-act="nudge" data-ses="${c.ses.map((s) => s.id).join(',')}" data-text="${esc(nudgeTxt(c))}"`, 'send', 'Nudge SEs');
     if (c.type === 'basket') return b(`data-act="pb2Push" data-id="${c.k.id}"`, 'megaphone', 'Push SKUs');
-    if (c.type === 'stock') return b(`data-act="modal" data-n="pb2Ops" data-id="${c.k.id}"`, 'flag', 'Flag to store ops');
+    if (c.type === 'stock') return b(`data-act="modal" data-n="pb2Ops" data-id="${c.k.id}"`, 'flag', 'Flag stock-out');
     return `<a class="btn xs ${cls || ''}" href="#/products2/${c.k.id}">View SKU</a>`;
   }
   function aiLine(ses) {
@@ -403,7 +403,7 @@
     const gain = d > 0 && !supply; const more = Math.max(0, Math.round(a.c1 - a.c0)); const sgw = off ? 'on the ' + off.l : '';
     const why = gain ? `${more ? `<b>${P.num(more)} more customers</b> bought it` : 'same customers, bigger orders'}${sgw ? ` (${esc(sgw)})` : ''}.` : supply ? `out of stock at <b>${oosIn.length} ${oosIn.length === 1 ? 'store' : 'stores'}</b>.` : OFFER_END[k.id] ? 'offer ended.' : c && c.type === 'basket' ? 'same buyers, smaller orders.' : stopTot ? `<b>${P.num(stopTot)} customers</b> stopped buying.` : Math.abs(d) < m.noise ? 'demand is steady.' : a.c1 >= a.c0 ? 'same customers, smaller orders.' : `<b>${P.num(Math.round(a.c0 - a.c1))} fewer customers</b> bought it.`;
     const tip = [oosIn.length ? `Out of stock at ${oosIn.map((x) => P.storeName(x)).join(', ')} since ${OOS[k.id].since}` : '', OFFER_END[k.id] || '', off ? 'On the ' + off.l : 'Not on a live offer', stopSes.length ? `Most lost buyers with ${stopSes.slice(0, 2).map((x) => first(x.s)).join(' and ')}` : ''].filter(Boolean).join(' · ');
-    const act = supply ? `<button type="button" class="btn xs" data-act="modal" data-n="pb2Ops" data-id="${k.id}">${ic('flag', 13)}Flag to store ops</button>`
+    const act = supply ? `<button type="button" class="btn xs" data-act="modal" data-n="pb2Ops" data-id="${k.id}">${ic('flag', 13)}Flag stock-out</button>`
       : off ? `<button type="button" class="btn xs" data-act="pb2Push" data-id="${k.id}">${ic('megaphone', 13)}Push this SKU</button>`
       : nudgeIds.length ? `<button type="button" class="btn xs" data-act="nudge" data-ses="${nudgeIds.join(',')}" data-text="${esc(`Some of your customers stopped buying ${k.name}. Please pitch it on today's visits.`)}">${ic('send', 13)}Nudge SEs</button>` : '';
     const ai = `<div class="ds-ai ai-sum pb2-ai" role="note" title="${esc(tip)}">${P.ic('sparkle')}<span><b>${d < 0 ? '▼' : '▲'} ${K(Math.abs(d))}</b> ${esc(m.vs)}: ${why}</span>${act}</div>`;
@@ -504,7 +504,7 @@
     // 2 · the biggest drops by cause (reach → nudge, basket → push, supply → store ops)
     causes(ses).forEach((c) => { if (used.has(c.k.id)) return; used.add(c.k.id);
       const tag = c.type === 'stock' ? ['Out of stock', 'warn'] : c.type === 'offer' ? ['Offer Ended', 'warn'] : ['Falling', 'crit'];
-      out.push({ tk: [c.type === 'reach' ? 'nudge' : c.type === 'basket' ? 'push' : 'flag', c.k.id, c.type === 'reach' ? `Nudged ${c.ses.length} SEs` : c.type === 'basket' ? 'Pushed to SEs’ pitch list' : 'Flagged the stock-out to store ops'], tag, score: -c.d, title: c.type === 'stock' ? `${sn(c.k)} out of stock` : c.type === 'offer' ? `${sn(c.k)} down after offer ended` : `${sn(c.k)} down <b class="pb2-r">${K(-c.d)}</b>`,
+      out.push({ tk: [c.type === 'reach' ? 'nudge' : c.type === 'basket' ? 'push' : 'flag', c.k.id, c.type === 'reach' ? `Nudged ${c.ses.length} SEs` : c.type === 'basket' ? 'Pushed to SEs’ pitch list' : 'Flagged the stock-out'], tag, score: -c.d, title: c.type === 'stock' ? `${sn(c.k)} out of stock` : c.type === 'offer' ? `${sn(c.k)} down after offer ended` : `${sn(c.k)} down <b class="pb2-r">${K(-c.d)}</b>`,
         why: c.type === 'stock' ? `${plural(c.oos.length, 'store')} · −${K(-c.d)}` : c.type === 'offer' ? `${esc(OFFER_END[c.k.id] || '')}` : c.type === 'basket' ? 'Same buyers, smaller orders' : c.lvl === 'city' ? `Fewer buyers in ${esc(cityN(c.city.c))}` : `${plural(c.ses.length, 'SE')} lost buyers`, act: actBtn(c) }); });
     // 3 · rising over the last 3 days: spread it while it lasts
     const mv = movers3(ses).filter((x) => x.ch >= 0.18 && !used.has(x.k.id)).sort((a, b) => b.d - a.d)[0];
@@ -652,7 +652,7 @@
   D.pbActs = D.pbActs || [
     { id: 'PA1', at: '6 Nov', type: 'push', item: 'ASK-DP', what: 'Pushed to 12 SEs’ pitch list', res: '+9 buyers since · ₹ per order back up 6%', st: ['Improved Since', 'pos'] },
     { id: 'PA2', at: '4 Nov', type: 'nudge', item: 'HERO-CK', what: 'Nudged 5 SEs in Gurgaon', res: '2 fewer buyers since · nudges read, no visits to lost buyers', st: ['No Change Since', 'crit'], next: 'Call them' },
-    { id: 'PA3', at: '6 Nov', type: 'flag', item: 'P-OIL-SL', what: 'Flagged the stock-out at 3 stores to store ops', res: 'Still out of stock at 3 stores', st: ['Waiting', 'warn'] },
+    { id: 'PA3', at: '6 Nov', type: 'flag', item: 'P-OIL-SL', what: 'Flagged the stock-out at 3 stores', res: 'Still out of stock at 3 stores', st: ['Waiting', 'warn'] },
     { id: 'PA4', at: '8 Nov', type: 'camp', item: 'P-BS', what: 'Requested a local campaign for Ballabgarh', res: 'With Meera Kapoor for approval', st: ['Pending', 'info'] },
   ];
   const ACT_IC = { push: 'megaphone', nudge: 'send', flag: 'flag', camp: 'plus', call: 'phone' };
@@ -757,8 +757,8 @@
     const steady = Math.abs(d) < m.noise * 0.3 || Math.abs(d) < a.g0 * 0.02; const net = Math.max(0, Math.round(a.c0 - a.c1)); const LP = lapsed(G, ses); const lTop = rCount(LP).sort((p, q) => q[1] - p[1])[0];
     const lpTxt = d < 0 && LP.length ? ` mostly regular buyers not reordering; the biggest reason: <b>${esc(rLine(LP, 1).replace(/^\d+ /, ''))}</b> (${rCount(LP).sort((p, q) => q[1] - p[1])[0][1]} of ${LP.length}).` : '';
     const why = steady ? 'sales held steady.' : d < 0 && LP.length && (mainCause === 'buyers' || mainCause === 'stock') ? lpTxt.trim() : mainCause === 'stock' ? `out of stock at <b>${ostores.length} ${ostores.length === 1 ? 'store' : 'stores'}</b>.` : mainCause === 'buyers' ? (d < 0 ? `<b>${P.num(net)} fewer buyers</b> than ${esc(m.vs.replace('vs ', ''))}.` : `<b>${P.num(Math.max(0, Math.round(a.c1 - a.c0)))} more buyers</b>${off ? `, mostly because it is on the ${esc(off.l)}` : ''}.`) : mainCause === 'frequency' ? `buyers ${d < 0 ? 'order it less often' : 'order it more often'}.` : `${d < 0 ? 'smaller' : 'bigger'} orders from the same buyers.${lpTxt}`;
-    const act = steady ? '' : mainCause === 'stock' ? `<button type="button" class="btn xs" data-act="modal" data-n="pb2Ops" data-id="${(x.oo[0] || {}).k ? x.oo[0].k.id : ''}" ${trk('flag', (x.oo[0] || { k: {} }).k.id || '', 'Flagged the stock-out to store ops')}>${ic('flag', 13)}Flag to store ops</button>`
-      : d < 0 && lTop && (lTop[0] === 'stock') ? `<button type="button" class="btn xs" data-act="modal" data-n="pb2Ops" data-id="${(x.oo[0] || { k: {} }).k.id || ''}" ${trk('flag', (k || {}).id || '', 'Flagged the stock-out to store ops')}>${ic('flag', 13)}Flag to store ops</button>`
+    const act = steady ? '' : mainCause === 'stock' ? `<button type="button" class="btn xs" data-act="modal" data-n="pb2Ops" data-id="${(x.oo[0] || {}).k ? x.oo[0].k.id : ''}" ${trk('flag', (x.oo[0] || { k: {} }).k.id || '', 'Flagged the stock-out')}>${ic('flag', 13)}Flag stock-out</button>`
+      : d < 0 && lTop && (lTop[0] === 'stock') ? `<button type="button" class="btn xs" data-act="modal" data-n="pb2Ops" data-id="${(x.oo[0] || { k: {} }).k.id || ''}" ${trk('flag', (k || {}).id || '', 'Flagged the stock-out')}>${ic('flag', 13)}Flag stock-out</button>`
       : d < 0 && LP.length ? (() => { const sIds = P.uniq(LP.filter((y) => y.se).map((y) => y.se.id)).slice(0, 10); return `<button type="button" class="btn xs" data-act="nudge" data-ses="${sIds.join(',')}" data-text="${esc(`Some of your customers who used to buy ${G.name} haven't reordered. The list is in your plan; please check with them on your next visits.`)}" ${trk('nudge', (k || {}).id || '', `Nudged ${sIds.length} SEs about lapsed buyers of ${G.name}`)}>${ic('send', 13)}Nudge ${sIds.length} SEs</button>`; })()
       : d < 0 && mainCause === 'buyers' && ids.length ? `<button type="button" class="btn xs" data-act="nudge" data-ses="${ids.join(',')}" data-text="${esc(`Some of your customers stopped buying ${G.name}. Please pitch it on today's visits.`)}" ${trk('nudge', (k || {}).id || '', `Nudged ${ids.length} SEs about ${G.name}`)}>${ic('send', 13)}Nudge ${ids.length} SEs</button>`
         : pushIds.length ? `<button type="button" class="btn xs" data-act="pb2Push" data-ids="${pushIds.slice(0, 15).join(',')}" ${trk('push', (k || {}).id || '', `Pushed ${G.name} to SEs’ pitch list`)}>${ic('megaphone', 13)}Push ${k ? 'this SKU' : 'SKUs'}</button>` : '';
@@ -866,7 +866,7 @@
   }
   function attCard(ses) {
     const xs = attention(ses); const G3 = [['stock', 'Out of stock', 2], ['fall', 'Falling 15% or more', 3], ['offer', 'On an offer, few customers buy it', 2]];
-    const btn = (x) => (x.type === 'stock' ? `<button type="button" class="btn xs" data-act="modal" data-n="pb2Ops" data-id="${x.k.id}" ${trk('flag', x.k.id, 'Flagged the stock-out to store ops')}>${ic('flag', 13)}Flag to store ops</button>`
+    const btn = (x) => (x.type === 'stock' ? `<button type="button" class="btn xs" data-act="modal" data-n="pb2Ops" data-id="${x.k.id}" ${trk('flag', x.k.id, 'Flagged the stock-out')}>${ic('flag', 13)}Flag stock-out</button>`
       : offerOf(x.k) ? `<button type="button" class="btn xs" data-act="pb2Push" data-id="${x.k.id}" ${trk('push', x.k.id, 'Pushed to SEs’ pitch list')}>${ic('megaphone', 13)}Push to SEs</button>`
         : `<a class="btn xs" href="#/products2/${x.k.id}">See why${ic('right', 13)}</a>`);
     const val = (x) => (x.type === 'stock' ? `<b class="num pb2-r">${x.st.length}</b><small>${x.st.length === 1 ? 'store' : 'stores'}</small>` : x.type === 'fall' ? `<b class="num pb2-r">▼ ${Math.round(-x.c * 100)}%</b><small>−${K(x.a.g0 - x.a.g1)}</small>` : `<b class="num pb2-a">${P.pct(x.pen, 1)}</b><small>of customers</small>`);
@@ -1100,7 +1100,7 @@
   P.A.pb2FocusSave = () => { const v = P.vals('.modal'); D.focusDays = D.focusDays || []; D.focusDays.push({ day: v.day || 'Tomorrow', lead: 'Partnr brand', pct: +(v.pct || 70), scope: v.scope || 'All my SEs' }); P.S.modal = null;
     P.log(`Set a Partnr focus day (${v.day || 'Tomorrow'}, ${v.pct || 70}% of visits) for ${v.scope || 'all SEs'}`);
     P.toast(`${v.day === 'Today' ? 'This morning' : 'Tomorrow'}: AI beat plans for ${esc(v.scope || 'all your SEs')} put ${v.pct || 70}% of visits on Partnr`); };
-  P.A.pb2OpsSave = (d) => { const v = P.vals('.modal'); P.S.modal = null; const k = D.skuById[d.id] || {}; P.log(`Flagged ${k.name || 'a SKU'} out of stock to store ops (${v.stores || ''})`); P.toast(`Logged for store ops · ${esc(k.name || '')} · no SE nudge sent`); };
+  P.A.pb2OpsSave = (d) => { const v = P.vals('.modal'); P.S.modal = null; const k = D.skuById[d.id] || {}; P.log(`Flagged ${k.name || 'a SKU'} out of stock, handled centrally (${v.stores || ''})`); P.toast(`Stock-out logged · ${esc(k.name || '')} · no SE nudge sent`); };
 
   /* ---------- modals & drawers ---------- */
   P.modals.pb2Why = () => { const cs = causes(scopeSes());
@@ -1118,11 +1118,11 @@
         <div class="fld"><label for="pb2-sc">For</label><select class="inp" id="pb2-sc" name="scope"><option>All my SEs</option>${st.map((r) => `<option ${worst && r.id === worst.id ? 'selected' : ''}>${esc(P.storeName(r.id))} · ${esc(pace(r.r)[0].toLowerCase())}</option>`).join('')}${['Blue', 'Yellow', 'Orange', 'Green'].map((c) => `<option>${c} cohort SEs</option>`).join('')}</select><span class="hint">Pre-selected: the dark store furthest behind on Partnr.</span></div></div>`,
       foot: `<span class="sp"></span><button class="btn" data-act="close" data-w="modal">Cancel</button><button class="btn primary" data-act="pb2FocusSave">Set focus day</button>` }; };
   P.modals.pb2Ops = (m) => { const k = D.skuById[m.id] || {}; const st = ((OOS[m.id] || {}).stores || []).filter((x) => scopeSes().some((s) => s.store === x));
-    return { title: 'Flag to store ops', sub: 'Stock is run by store ops, so this goes to them as a note. No SE nudge is sent.',
+    return { title: 'Flag stock-out', sub: 'Stock is handled centrally, outside the app. This logs it as a note. No SE nudge is sent.',
       body: `<div class="form"><div class="fld"><span class="lb">SKU</span><b>${esc(k.name || '')}</b></div>
         <div class="fld"><label for="pb2-ost">Dark stores</label><input class="inp" id="pb2-ost" name="stores" value="${esc(st.map((x) => P.storeName(x)).join(', '))}"></div>
         <div class="fld"><label for="pb2-ont">Note</label><textarea class="inp" id="pb2-ont" name="note">${esc(`${k.name || 'This SKU'} has been out of stock since ${(OOS[m.id] || {}).since || 'this week'}; customers are asking for it. Please restock.`)}</textarea></div></div>`,
-      foot: `<span class="sp"></span><button class="btn" data-act="close" data-w="modal">Cancel</button><button class="btn primary" data-act="pb2OpsSave" data-id="${esc(m.id || '')}">Log for Store Ops</button>` }; };
+      foot: `<span class="sp"></span><button class="btn" data-act="close" data-w="modal">Cancel</button><button class="btn primary" data-act="pb2OpsSave" data-id="${esc(m.id || '')}">Log stock-out</button>` }; };
   P.drawers.pb2Stop = (o) => { const s = D.seById[o.se]; const k = D.skuById[o.id]; if (!s || !k) return { title: 'Not available', body: P.empty('Not available', '') };
     const y = model(S.mode)[s.id].K[k.id]; const n = Math.max(0, Math.round(y.b0 - y.b1));
     const book = D.mechanics.filter((m) => m.se === s.id).sort((a, b) => R1('st' + k.id + a.id) - R1('st' + k.id + b.id)).slice(0, n);

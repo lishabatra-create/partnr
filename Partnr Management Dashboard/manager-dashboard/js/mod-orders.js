@@ -126,7 +126,7 @@
       { k: 'status', l: 'Status', r: (c) => cStB(c.status) },
       { k: 'se', l: 'SE', v: (c) => (c.se ? D.seById[c.se].name : ''), r: (c) => (c.se ? P.who(c.se, false) : '—'), hide: 1 },
     ];
-    return `${returnsSection()}<div class="card tight"><div class="row wrap mb8"><b>Complaints</b>${P.cfg('complaints_edit') ? P.badge('CM can edit', 'pos') : P.badge('Read-only · Support owns complaints', 'out')}${P.cfgBadge('complaints_edit')}</div><div class="stats">
+    return `${returnsSection()}<div class="card tight"><div class="row wrap mb8"><b>Complaints</b>${P.cfg('complaints_edit') ? P.badge('CM can edit', 'pos') : P.badge('Read-only · handled centrally', 'out')}${P.cfgBadge('complaints_edit')}</div><div class="stats">
         ${P.stat({ l: 'Open', v: n((c) => c.status !== 'Resolved'), act: 'orCF', args: { v: 'open' }, tone: 'crit' })}
         ${P.stat({ l: 'Open over 48 h', v: n((c) => c.status !== 'Resolved' && c.ageH > 48), act: 'orCF', args: { v: 'aged' }, tone: 'warn' })}
         ${P.stat({ l: 'High severity', v: n((c) => c.status !== 'Resolved' && c.sev === 'High'), act: 'orCF', args: { v: 'open' } })}
@@ -142,22 +142,22 @@
     const c = D.complaints.find((x) => x.id === o.id); if (!c) return { title: 'Complaint not found', body: '' };
     const ord = D.orderById[c.order]; const m = D.mechById[c.mech];
     const ints = D.interactions.filter((i) => i.mech === c.mech).slice(0, 4);
-    const owners = ['Fulfilment desk', 'Store ops — ' + P.storeName(c.store), D.manager.name].concat(c.se ? [D.seById[c.se].name] : []);
+    const owners = ['Central', D.manager.name].concat(c.se ? [D.seById[c.se].name] : []);
     const ro = !P.cfg('complaints_edit');
     const done = c.status === 'Resolved' || ro;
     return {
-      pre: `<div class="row gap4 mb8">${sevB(c.sev)}${cStB(c.status)}<span class="muted small">${c.id} · ${c.ageH} h old</span>${ro ? P.badge('Read-only · Support owns this', 'out') : ''}${P.cfgBadge('complaints_edit')}</div>`,
+      pre: `<div class="row gap4 mb8">${sevB(c.sev)}${cStB(c.status)}<span class="muted small">${c.id} · ${c.ageH} h old</span>${ro ? P.badge('Read-only · handled centrally', 'out') : ''}${P.cfgBadge('complaints_edit')}</div>`,
       title: esc(c.type), sub: `${esc(m.name)} · ${esc(P.geoLine(c))}`,
       body: `${c.ageH > 48 && !done ? P.err('Open over 48 hours — the mechanic may stop ordering.', 'crit') : ''}
         ${P.kvList([['Mechanic', P.mechA(m)], ['Order', ord ? `<a href="${P.L.order(ord.id)}">${ord.id}</a> · ${P.inr(ord.amount, { full: 1 })} · ${esc(ord.status)}` : '—'], ['SE', c.se ? P.who(c.se) : 'Unassigned'], ['Owner', esc(c.owner)], ['Follow-up', esc(c.followUp)]])}
         ${done ? '' : `<div class="form"><div class="two"><div class="fld"><label for="or-ow">Assign owner</label><select class="inp" id="or-ow" name="owner">${owners.map((x) => `<option ${x === c.owner ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></div><div class="fld"><label for="or-fu">Next follow-up</label><select class="inp" id="or-fu" name="follow">${['SE to visit today', 'Call scheduled', 'Replacement dispatched', 'Refund initiated'].map((x) => `<option ${x === c.followUp ? 'selected' : ''}>${x}</option>`).join('')}</select></div></div><div class="row"><button class="btn sm" data-act="orCmpSave" data-id="${c.id}">${P.ic('save')}Save owner & follow-up</button>${c.se ? `<button class="btn sm" data-act="task" data-se="${c.se}" data-mech="${c.mech}" data-title="Visit ${esc(m.name)} about ${esc(c.type.toLowerCase())}">${P.ic('check')}Assign follow-up task</button>` : ''}</div></div>`}
         <div><div class="sec-t">Call / visit evidence</div>${ints.length ? `<div class="list">${ints.map((i) => `<a class="li click" href="${P.L.int(i.id)}" style="color:inherit;text-decoration:none">${P.ic(i.type === 'visit' ? 'pin' : 'phone').replace('<svg ', '<svg style="width:14px;height:14px;color:var(--blue)" ')}<div class="lm"><div class="lt"><span>${i.type === 'visit' ? 'Visit' : 'Call'} · ${esc(i.outcome)}</span></div><div class="ls">${i.day === 0 ? 'Today' : i.day + ' d ago'} ${i.time} · ${esc(D.seById[i.se].name)}</div></div></a>`).join('')}</div>` : '<span class="muted small">No recent interactions</span>'}</div>
         <div><div class="sec-t">History</div>${P.timeline(c.history.slice().reverse().map((h) => ({ t: h.at, h: `<b>${esc(h.by)}</b> · ${esc(h.note)}`, c: /Resolved/.test(h.note) ? 'g' : '' })))}</div>`,
-      foot: ro ? `<span class="muted small">Support owns complaints. You can follow up but not edit.</span><span class="sp"></span>${c.se ? `<button class="btn" data-act="task" data-se="${c.se}" data-mech="${c.mech}" data-title="Visit ${esc(m.name)} about ${esc(c.type.toLowerCase())}">${P.ic('check')}Assign SE follow-up</button>` : ''}<button class="btn primary" data-act="orAskSupport" data-id="${c.id}">${P.ic('msg')}Ask Support for update</button>`
+      foot: ro ? `<span class="muted small">Complaints are handled centrally. You can follow up but not edit.</span><span class="sp"></span>${c.se ? `<button class="btn" data-act="task" data-se="${c.se}" data-mech="${c.mech}" data-title="Visit ${esc(m.name)} about ${esc(c.type.toLowerCase())}">${P.ic('check')}Assign SE follow-up</button>` : ''}<button class="btn primary" data-act="orAskSupport" data-id="${c.id}">${P.ic('msg')}Ask for an update</button>`
         : c.status === 'Resolved' ? `<span class="sp"></span><button class="btn" data-act="orCmpReopen" data-id="${c.id}">${P.ic('undo')}Reopen</button>` : `<span class="sp"></span><button class="btn primary" data-act="modal" data-n="orResolve" data-id="${c.id}">${P.ic('check')}Resolve</button>`,
     };
   };
-  P.A.orAskSupport = (d) => { const c = cmpById(d.id); if (!c) return; c.history.push({ at: 'Today ' + P.clock(), by: D.manager.name, note: 'Asked Support for an update' }); P.log('Asked Support about ' + c.id); P.toast('Support asked for an update on ' + c.id); };
+  P.A.orAskSupport = (d) => { const c = cmpById(d.id); if (!c) return; c.history.push({ at: 'Today ' + P.clock(), by: D.manager.name, note: 'Asked for an update' }); P.log('Asked for an update on ' + c.id); P.toast('Update requested on ' + c.id); };
   const cmpById = (id) => D.complaints.find((x) => x.id === id);
   const syncAlert = (c, status, note) => D.alerts.filter((a) => a.complaint === c.id && a.status !== status).forEach((a) => P.setAlert(a.id, status, note));
   P.A.orCmpSave = (d) => { const c = cmpById(d.id); if (!c) return; const v = P.vals('.drawer'); if (v.owner) c.owner = v.owner; if (v.follow) c.followUp = v.follow; if (c.status === 'Open') c.status = 'In progress'; c.history.push({ at: 'Today ' + P.clock(), by: D.manager.name, note: 'Owner ' + c.owner + ' · ' + c.followUp }); syncAlert(c, 'In progress', 'Complaint assigned'); P.log('Updated complaint ' + c.id); P.toast('Complaint updated'); };

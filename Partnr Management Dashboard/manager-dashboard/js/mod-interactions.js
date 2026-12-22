@@ -22,7 +22,7 @@
   const formOf = (i) => { if (i.form == null) { const r = D.seeded('frm' + i.id); i.form = i.type !== 'visit' || (i.issues || []).length > 0 || r() < 0.28; i.photo = i.type === 'visit' && i.form && r() < 0.3; } return i.form; };
   const hasFlag = (i, f) => (f.startsWith('Short visit') ? P.isShortVisit(i) : i.flags.includes(f));
   const dueL = (n) => (n < 0 ? (n === -1 ? 'Yesterday' : -n + ' d overdue') : n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : 'In ' + n + ' days');
-  const ownerName = (st) => (st.owner === 'SE' ? D.seById[st.se].name : st.owner === 'CM' ? D.manager.name + ' (CM)' : st.owner === 'Support' ? 'Support desk' : st.owner);
+  const ownerName = (st) => (st.owner === 'SE' ? D.seById[st.se].name : st.owner === 'CM' ? D.manager.name + ' (CM)' : st.owner === 'Central' || st.owner === 'Support' ? 'Central' : st.owner);
   const mask = (ph) => String(ph).replace(/\s/g, '').replace(/^(\d{2})\d{5}(\d{3})$/, '$1••• ••$2');
   function seedIx() {
     if (D.nextSteps) return; D.nextSteps = []; let n = 1;
@@ -32,7 +32,7 @@
       const r = D.seeded('iss' + i.id); const x = r();
       i.issues = ['No answer', 'Shop closed', 'In progress'].includes(i.outcome) ? [] : x < 0.18 ? ['price'] : x < 0.27 ? ['price'] : x < 0.35 ? ['delivery'] : x < 0.42 ? ['inventory'] : x < 0.47 ? ['price'] : x < 0.5 ? ['inventory', 'delivery'] : x < 0.53 ? ['other'] : [];
       i.consent = i.rec ? (r() < 0.09 ? 'declined' : r() < 0.13 ? 'not_asked' : 'consented') : null;
-      if (i.issues.length) { const owner = i.issues.includes('delivery') || i.issues.includes('inventory') ? 'Support' : 'SE'; i.iss = { status: i.day >= 2 && r() < 0.6 ? 'Resolved' : r() < 0.3 ? 'In progress' : 'Open', owner, note: '', history: [{ at: dayL(i.day) + ' ' + i.time, by: D.seById[i.se] ? D.seById[i.se].name : 'SE', note: 'Logged by the SE · ' + i.issues.map((t) => ISSUE[t][0]).join(', ') }] }; if (i.iss.status === 'Resolved') i.iss.history.push({ at: dayL(Math.max(0, i.day - 1)), by: owner === 'SE' ? D.seById[i.se].name : owner, note: 'Resolved' }); }
+      if (i.issues.length) { const owner = i.issues.includes('delivery') || i.issues.includes('inventory') ? 'Central' : 'SE'; i.iss = { status: i.day >= 2 && r() < 0.6 ? 'Resolved' : r() < 0.3 ? 'In progress' : 'Open', owner, note: '', history: [{ at: dayL(i.day) + ' ' + i.time, by: D.seById[i.se] ? D.seById[i.se].name : 'SE', note: 'Logged by the SE · ' + i.issues.map((t) => ISSUE[t][0]).join(', ') }] }; if (i.iss.status === 'Resolved') i.iss.history.push({ at: dayL(Math.max(0, i.day - 1)), by: owner === 'SE' ? D.seById[i.se].name : owner, note: 'Resolved' }); }
       const pool = NS[i.outcome];
       if (pool && r() < (i.outcome === 'Follow-up' ? 0.55 : 0.22)) {
         const dueIn = i.day === 0 ? Math.floor(r() * 3) : i.day === 1 ? Math.floor(r() * 3) - 1 : Math.floor(r() * 3) - 2;
@@ -227,11 +227,11 @@
       ${P.stat({ l: 'Done', v: c((x) => x.status === 'Done'), act: 'ixSview', args: { v: 'done' }, tone: 'pos' })}
     </div></div>`;
     xs = xs.filter((x) => (view === 'open' ? x.status === 'Open' : view === 'overdue' ? isOverdue(x) : view === 'today' ? x.status === 'Open' && x.dueIn === 0 : view === 'done' ? x.status === 'Done' : true) && (!ow || x.owner === ow));
-    const tools = P.pills([['open', 'Open'], ['overdue', 'Overdue'], ['today', 'Due today'], ['done', 'Done'], ['all', 'All']], view, (id) => `data-act="ixSview" data-v="${id}"`) + `<select class="inp" style="height:32px;width:auto;border-radius:99px" data-ch="ixSown" aria-label="Owner"><option value="">Owner: all</option>${['SE', 'CM', 'Support'].map((o) => `<option ${ow === o ? 'selected' : ''}>${o}</option>`).join('')}</select>`;
+    const tools = P.pills([['open', 'Open'], ['overdue', 'Overdue'], ['today', 'Due today'], ['done', 'Done'], ['all', 'All']], view, (id) => `data-act="ixSview" data-v="${id}"`) + `<select class="inp" style="height:32px;width:auto;border-radius:99px" data-ch="ixSown" aria-label="Owner"><option value="">Owner: all</option>${['SE', 'CM', 'Central'].map((o) => `<option ${ow === o ? 'selected' : ''}>${o}</option>`).join('')}</select>`;
     return stats + P.table({ id: 'ix-steps', title: 'Next steps', rows: xs, noun: 'steps', select: true, bulk: [{ l: 'Mark done', act: 'ixStepsDone', icon: 'check' }], search: (x) => x.text + ' ' + D.seById[x.se].name + ' ' + D.mechById[x.mech].name, ph: 'Search step, SE or customer', tools, sort: { k: 'dueIn', d: 1 },
       cols: [{ k: 'text', l: 'Next step', cls: 'wrap', r: (x) => `<b>${esc(x.text)}</b><div class="muted xs">${x.source === 'AI' ? 'From AI summary' : 'Logged by SE'} · <a href="${P.L.int(x.int)}">${x.int}</a></div>` },
         { k: 'mech', l: 'Customer', v: (x) => D.mechById[x.mech].name, r: (x) => P.mechA(x.mech, false) }, { k: 'se', l: 'SE', v: (x) => D.seById[x.se].name, r: (x) => P.who(x.se, false) },
-        { k: 'owner', l: 'Owner', r: (x) => `${P.badge(x.owner, x.owner === 'CM' ? 'dark' : x.owner === 'Support' ? 'info' : '')} <span class="muted small">${esc(ownerName(x))}</span>` },
+        { k: 'owner', l: 'Owner', r: (x) => `${P.badge(x.owner, x.owner === 'CM' ? 'dark' : x.owner === 'Central' ? 'info' : '')} <span class="muted small">${esc(ownerName(x))}</span>` },
         { k: 'dueIn', l: 'Due', r: (x) => (isOverdue(x) ? P.badge(dueL(x.dueIn), 'crit') : x.status === 'Done' ? `<span class="muted">${dueL(x.dueIn)}</span>` : dueL(x.dueIn)) },
         { k: 'status', l: 'Status', r: (x) => P.badge(x.status === 'Done' ? 'Done' : isOverdue(x) ? 'Overdue' : 'Open', x.status === 'Done' ? 'pos' : isOverdue(x) ? 'crit' : 'warn') },
         { k: 'a', l: '', nosort: 1, r: (x) => (x.status === 'Open' ? `<button class="btn xs" data-act="ixStepDone" data-id="${x.id}">${sm('check')}Done</button> <button class="btn xs icon" data-act="modal" data-n="ixExotel" data-id="${x.int}" title="Call" aria-label="Call">${sm('phone')}</button>` : '') }],
@@ -247,7 +247,7 @@
   P.modals.ixStep = (m) => {
     const i = D.intById[m.id]; const s = D.seById[i.se];
     return { title: 'Add next step', sub: esc(D.mechById[i.mech].name) + ' · ' + i.id, body: `<div class="form"><div class="fld"><label for="ixs-t">Next step</label><input class="inp" id="ixs-t" name="text" placeholder="e.g. Call back with 20W40 price after stock check"></div>
-      <div class="two"><div class="fld"><label for="ixs-o">Owner</label><select class="inp" id="ixs-o" name="owner"><option value="SE">${esc(s.name)} (SE)</option><option value="CM">${esc(D.manager.name)} (CM)</option><option value="Support">Support desk</option></select></div>
+      <div class="two"><div class="fld"><label for="ixs-o">Owner</label><select class="inp" id="ixs-o" name="owner"><option value="SE">${esc(s.name)} (SE)</option><option value="CM">${esc(D.manager.name)} (CM)</option><option value="Central">Central</option></select></div>
       <div class="fld"><label for="ixs-d">Due</label><select class="inp" id="ixs-d" name="due"><option value="0">Today</option><option value="1" selected>Tomorrow</option><option value="3">In 3 days</option><option value="7">In a week</option></select></div></div>
       <label class="row small"><input type="checkbox" name="nudge" checked> Tell the SE in the app</label></div>`,
       foot: `<span class="sp"></span><button class="btn" data-act="close" data-w="modal">Cancel</button><button class="btn primary" data-act="ixStepSave" data-id="${i.id}">${P.ic('plus')}Add</button>` };
@@ -266,12 +266,12 @@
     const xs = xs0.filter((i) => (!tag || i.issues.includes(tag)) && (stf === 'all' ? true : stf === 'unresolved' ? i.iss.status !== 'Resolved' : i.iss.status === stf));
     const open = xs0.filter((i) => i.iss.status !== 'Resolved');
     const stats = `<div class="card tight"><div class="stats">${Object.entries(ISSUE).map(([k, v]) => P.stat({ l: v[0] + ' · open', v: open.filter((i) => i.issues.includes(k)).length, act: 'ixItag', args: { v: k }, tone: tag === k ? 'info' : '' })).join('')}
-      ${P.stat({ l: 'Resolved', v: xs0.length - open.length, act: 'ixIst', args: { v: 'Resolved' }, tone: 'pos' })}</div><div class="note mt8">Tags come only from what the SE logged on the visit or call (call-centre complaints aren’t logged in v1); several can apply to one interaction. Owners: Support for delivery and inventory, SE otherwise ${P.illus()}</div></div>`;
+      ${P.stat({ l: 'Resolved', v: xs0.length - open.length, act: 'ixIst', args: { v: 'Resolved' }, tone: 'pos' })}</div><div class="note mt8">Tags come only from what the SE logged on the visit or call (call-centre complaints aren’t logged in v1); several can apply to one interaction. Owners: Central for delivery and inventory (handled outside the app), SE otherwise ${P.illus()}</div></div>`;
     const tools = P.pills([['unresolved', 'Unresolved'], ['Open', 'Open'], ['In progress', 'In progress'], ['Resolved', 'Resolved'], ['all', 'All']], stf, (id) => `data-act="ixIst" data-v="${id}"`) + (tag ? `<span class="chip">${esc(ISSUE[tag][0])}<button data-act="ixItag" data-v="${tag}" aria-label="Clear">${sm('x')}</button></span>` : '');
     return stats + P.table({ id: 'ix-issues', title: 'Issues from calls & visits', rows: xs, noun: 'issues', search: (i) => i.id + ' ' + D.seById[i.se].name + ' ' + D.mechById[i.mech].name, ph: 'Search', tools, rowGo: (i) => P.L.int(i.id), sort: { k: 'age', d: -1 },
       cols: [{ k: 'id', l: 'From', r: (i) => `<b>${i.id}</b><div class="muted xs">${dayL(i.day)} ${i.time}</div>` }, { k: 'tags', l: 'Issue tags', nosort: 1, r: (i) => i.issues.map((t) => P.badge(ISSUE[t][0], ISSUE[t][1])).join(' ') },
         { k: 'mech', l: 'Customer', v: (i) => D.mechById[i.mech].name, r: (i) => P.mechA(i.mech, false) }, { k: 'se', l: 'SE', v: (i) => D.seById[i.se].name, r: (i) => P.who(i.se, false) },
-        { k: 'owner', l: 'Owner', v: (i) => i.iss.owner, r: (i) => P.badge(i.iss.owner, i.iss.owner === 'CM' ? 'dark' : i.iss.owner === 'Support' ? 'info' : '') },
+        { k: 'owner', l: 'Owner', v: (i) => i.iss.owner, r: (i) => P.badge(i.iss.owner, i.iss.owner === 'CM' ? 'dark' : i.iss.owner === 'Central' ? 'info' : '') },
         { k: 'status', l: 'Status', v: (i) => i.iss.status, r: (i) => P.badge(i.iss.status, ISS_ST[i.iss.status]) }, { k: 'age', l: 'Age', v: (i) => i.day, r: (i) => (i.iss.status === 'Resolved' ? '<span class="muted">—</span>' : dayL(i.day)) },
         { k: 'a', l: '', nosort: 1, r: (i) => (i.iss.status !== 'Resolved' ? `<button class="btn xs" data-act="modal" data-n="ixResolve" data-id="${i.id}">Update</button>` : '') }],
       empty: { t: 'No issues here', s: 'Try another status or tag.' } });
@@ -281,7 +281,7 @@
   P.modals.ixTags = (m) => { const i = D.intById[m.id]; return { title: 'Issue tags', sub: i.id + ' · several can apply', body: `<div class="radio-cards">${Object.entries(ISSUE).map(([k, v]) => `<label><input type="checkbox" name="tags" value="${k}" data-multi="1" ${i.issues.includes(k) ? 'checked' : ''}><span><b>${v[0]}</b></span></label>`).join('')}</div>`, foot: `<span class="sp"></span><button class="btn" data-act="close" data-w="modal">Cancel</button><button class="btn primary" data-act="ixTagsSave" data-id="${i.id}">Save tags</button>` }; };
   P.A.ixTagsSave = (d) => {
     const i = D.intById[d.id]; const v = P.vals('.modal'); const tags = Array.isArray(v.tags) ? v.tags : i.issues;
-    i.issues = tags; if (tags.length && !i.iss) i.iss = { status: 'Open', owner: tags.includes('delivery') || tags.includes('inventory') ? 'Support' : 'SE', note: '', history: [] };
+    i.issues = tags; if (tags.length && !i.iss) i.iss = { status: 'Open', owner: tags.includes('delivery') || tags.includes('inventory') ? 'Central' : 'SE', note: '', history: [] };
     if (i.iss) i.iss.history.push({ at: 'Today ' + P.clock(), by: D.manager.name, note: tags.length ? 'Tags: ' + tags.map((t) => ISSUE[t][0]).join(', ') : 'Tags cleared' });
     if (!tags.length && i.iss) i.iss.status = 'Resolved';
     P.S.modal = null; P.toast('Issue tags updated');
@@ -290,7 +290,7 @@
     const i = D.intById[m.id]; const st = i.iss || { status: 'Open', owner: 'SE' };
     return { title: 'Update issue', sub: i.issues.map((t) => ISSUE[t][0]).join(' · ') + ' · ' + esc(D.mechById[i.mech].name),
       body: `<div class="form"><div class="fld"><span class="lb">Status</span><div class="radio-cards">${['Open', 'In progress', 'Resolved'].map((x) => `<label><input type="radio" name="status" value="${x}" ${x === (st.status === 'Open' ? 'In progress' : st.status) ? 'checked' : ''}><span><b>${x}</b></span></label>`).join('')}</div></div>
-        <div class="fld"><label for="ixr-o">Owner</label><select class="inp" id="ixr-o" name="owner">${['SE', 'CM', 'Support'].map((o) => `<option ${o === st.owner ? 'selected' : ''}>${o}</option>`).join('')}</select></div>
+        <div class="fld"><label for="ixr-o">Owner</label><select class="inp" id="ixr-o" name="owner">${['SE', 'CM', 'Central'].map((o) => `<option ${o === st.owner ? 'selected' : ''}>${o}</option>`).join('')}</select></div>
         <div class="fld"><label for="ixr-n">Resolution note</label><textarea class="inp" id="ixr-n" name="note" placeholder="Required to resolve — what was done?"></textarea></div>
         <label class="row small"><input type="checkbox" name="step"> Also add a next step for the SE</label>
         ${st.history && st.history.length ? P.timeline(st.history.map((h) => ({ t: h.at.replace('Today ', ''), h: `<b>${esc(h.by)}</b> · ${esc(h.note)}` }))) : ''}</div>`,

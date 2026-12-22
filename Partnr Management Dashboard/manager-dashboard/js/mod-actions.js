@@ -37,7 +37,7 @@
      ===================================================================== */
   const NA = (P.NA = P.NA || {});
   D.naState = D.naState || {}; // manual outcome overrides and worklist-only actions: id → { out, manual, at }
-  const addCfg = (id, group, label, value, type, o = {}) => { if (P.CFG[id]) return; P.CFG[id] = Object.assign({ id, group, label, value, type, owner: 'Sales ops (central)', illustrative: true, effective: 'W46', history: [{ value, week: 'W46', reason: 'Initial value (illustrative)', by: 'System', at: '1 Nov' }] }, o); };
+  const addCfg = (id, group, label, value, type, o = {}) => { if (P.CFG[id]) return; P.CFG[id] = Object.assign({ id, group, label, value, type, owner: 'Central', illustrative: true, effective: 'W46', history: [{ value, week: 'W46', reason: 'Initial value (illustrative)', by: 'System', at: '1 Nov' }] }, o); };
   addCfg('na_complaint_h', 'Needs attention', 'Complaint needs the Manager after open for (hours)', 48, 'num', { unit: 'h' });
   addCfg('na_complaint_crit_h', 'Needs attention', 'Complaint becomes critical (Manager escalates) after (hours)', 96, 'num', { unit: 'h', unconfirmed: true, note: 'Escalation window not confirmed by client' });
   addCfg('na_cancel_high', 'Needs attention', 'Cancellation is high priority from (₹)', 4000, 'num', { unit: '₹', note: 'Same value as the large-cancellation alert rule' });
@@ -196,8 +196,8 @@
       case 'commit': cat = 'nudgetask'; pri = 'medium'; resp = 'other'; owner = seName; role = 'Monitor'; why = 'Task you assigned is overdue with the SE'; due = 'overdue'; wf = 'awaiting'; break;
       case 'followup': cat = 'nudgetask'; resp = 'other'; owner = seName; role = 'Monitor'; why = 'Task with the SE, not yet due'; due = o.due ? 'due ' + o.due.toLowerCase() : ''; wf = 'progress'; break;
       case 'custfu': cat = 'critfu'; resp = 'other'; owner = seName; role = 'Monitor'; why = 'SE’s promised follow-up is overdue; assign a task if it slips further'; break;
-      case 'complaint': { const crit = ag >= P.cfg('na_complaint_crit_h') * 60; cat = 'complaints'; pri = crit && o.csev === 'High' ? 'critical' : crit || o.csev === 'High' ? 'high' : 'medium'; const mineC = crit || o.owner === D.manager.name; resp = mineC ? 'mine' : 'other'; owner = mineC ? 'You' : o.owner || 'Support'; role = mineC ? 'Escalate' : 'Monitor'; why = `Open ${Math.round(ag / 60)} h, past the ${P.cfg(crit ? 'na_complaint_crit_h' : 'na_complaint_h')} h ${crit ? 'escalation' : 'resolution'} window`; wf = o.cstatus === 'In progress' ? 'progress' : null; break; }
-      case 'issue': { const big = o.itype === 'Safety' || o.itype === 'Suspicious'; cat = o.itype === 'Delivery' ? 'orders' : o.itype === 'Pricing' ? 'pricing' : o.itype === 'Quality' ? 'orders' : 'safety'; pri = o.itype === 'Safety' ? 'critical' : big ? 'high' : 'low'; resp = big ? 'mine' : 'other'; owner = big ? 'You' : 'Operations'; role = big ? 'Escalate' : 'Monitor'; why = `${o.itype} issue reported by ${seName}`; if (o.istatus === 'Seen') wf = 'progress'; if (o.istatus === 'Escalated') { wf = 'awaiting'; resp = 'other'; owner = o.escTo || 'VP'; role = 'Monitor'; } break; }
+      case 'complaint': { const crit = ag >= P.cfg('na_complaint_crit_h') * 60; cat = 'complaints'; pri = crit && o.csev === 'High' ? 'critical' : crit || o.csev === 'High' ? 'high' : 'medium'; const mineC = crit || o.owner === D.manager.name; resp = mineC ? 'mine' : 'other'; owner = mineC ? 'You' : 'Central'; role = mineC ? 'Escalate' : 'Monitor'; why = `Open ${Math.round(ag / 60)} h, past the ${P.cfg(crit ? 'na_complaint_crit_h' : 'na_complaint_h')} h ${crit ? 'escalation' : 'resolution'} window`; wf = o.cstatus === 'In progress' ? 'progress' : null; break; }
+      case 'issue': { const big = o.itype === 'Safety' || o.itype === 'Suspicious'; cat = o.itype === 'Delivery' ? 'orders' : o.itype === 'Pricing' ? 'pricing' : o.itype === 'Quality' ? 'orders' : 'safety'; pri = o.itype === 'Safety' ? 'critical' : big ? 'high' : 'low'; resp = big ? 'mine' : 'other'; owner = big ? 'You' : 'Central'; role = big ? 'Escalate' : 'Monitor'; why = `${o.itype} issue reported by ${seName}`; if (o.istatus === 'Seen') wf = 'progress'; if (o.istatus === 'Escalated') { wf = 'awaiting'; resp = 'other'; owner = o.escTo || 'VP'; role = 'Monitor'; } break; }
       case 'cancel': { const big = (o.amount || 0) >= P.cfg('na_cancel_high'); const wwin = P.cfg('na_winback_h') * 60; const wl = wwin - ag; cat = 'orders'; const late = big && wl < 0;
         pri = late ? 'high' : big ? slaBand(wl, wwin) : 'low'; resp = late ? 'mine' : 'other'; owner = late ? 'You' : seName; role = late ? 'Assign' : 'Monitor'; why = `Cancelled ${P.inr(o.amount || 0, { full: 1 })}; ${late ? 'win-back deadline passed without a call' : 'SE to make the win-back call'}`; due = big ? (wl < 0 ? 'win-back overdue ' + P.age(-wl) : 'win-back due in ' + P.age(wl)) : ''; wf = late ? null : 'progress'; break; }
       case 'return': cat = 'orders'; appr = true; dec = true; pri = slaBand(left, win); role = 'Decide'; why = o.detail || 'Return awaiting approval'; due = fmtL(left); break;
@@ -224,7 +224,7 @@
     }
     if (o.decision === 'Unconfirmed' && o.out === 'open') { resp = 'other'; owner = 'Approver not confirmed'; role = 'Monitor'; dec = false; wf = 'awaiting'; why = (why ? why + ' · ' : '') + 'who approves this is not confirmed'; }
     // after the Manager acts, someone else responds next
-    if (o.out === 'acted' && resp === 'mine') { resp = 'other'; owner = k === 'complaint' || k === 'issue' ? 'Operations' : seName; role = 'Monitor'; wf = wf || (asked || dec || k === 'nudgeesc' ? 'awaiting' : 'progress'); }
+    if (o.out === 'acted' && resp === 'mine') { resp = 'other'; owner = k === 'complaint' || k === 'issue' ? 'Central' : seName; role = 'Monitor'; wf = wf || (asked || dec || k === 'nudgeesc' ? 'awaiting' : 'progress'); }
     if (asked && !fin(o.out)) wf = 'awaiting';
     if (k === 'reassign' && /VP/.test(o.sst || '') && !fin(o.out)) { resp = 'other'; owner = 'VP'; role = 'Monitor'; wf = 'awaiting'; } // CM suggested, VP approves
     // v11 issue types: one business category + one issue type per case
@@ -594,8 +594,8 @@
       P.log('Resent escalated nudge ' + n.id + ' to ' + D.seById[n.se].name); P.toast('Nudge resent to ' + esc(D.seById[n.se].name) + ' · acknowledgement required');
     }
     else if (it.k === 'complaint') {
-      const c = D.complaints.find((x) => x.id === it.id); c.escalated = 'Support lead'; D.naState[it.id] = { out: 'acted', at: P.clock() }; hist(it.id, 'Escalated to the Support lead (complaint past ' + P.cfg('na_complaint_crit_h') + ' h)');
-      P.toast('Complaint escalated to the Support lead · tracked here until it closes');
+      const c = D.complaints.find((x) => x.id === it.id); c.escalated = D.manager.vp.name; D.naState[it.id] = { out: 'acted', at: P.clock() }; hist(it.id, 'Escalated to ' + D.manager.vp.name + ' (VP) (complaint past ' + P.cfg('na_complaint_crit_h') + ' h)');
+      P.toast('Complaint escalated to the VP · tracked here until it closes');
     } else if (it.k === 'cancel') {
       const o = D.orderById ? D.orderById[it.id] : D.orders.find((x) => x.id === it.id); const m = D.mechById[o.mech];
       P.addTask({ title: 'Win-back call · ' + (m ? m.name : '') + ' (cancelled ' + o.id + ')', se: o.se, mech: o.mech, due: 'Today' }); D.naState[it.id] = { out: 'acted', at: P.clock() };
@@ -1214,7 +1214,7 @@
   const slaLeft = (ageMin) => P.cfg('approval_sla_h') * 60 - (ageMin || 0);
   const slaB = (ageMin, done) => { if (done) return '<span class="faint">—</span>'; const l = slaLeft(ageMin); return l >= 0 ? `<span class="ac-sla ${l < 60 ? 'warn' : 'ok'}" title="SLA ${P.cfg('approval_sla_h')} h (setting)">${ic('clock', 12)} ${fmtM(l)} left</span>` : `<span class="ac-sla breach" title="SLA ${P.cfg('approval_sla_h')} h breached">${ic('alert', 12)} Breached ${fmtM(-l)}</span>`; };
   const canEditRules = () => !!P.cfg('asm_edit_templates');
-  P.A.acReqChange = (d) => { P.log('Requested change: ' + (d.what || 'nudge rule / template')); P.S.modal = null; P.toast('Change request sent to Admin'); };
+  P.A.acReqChange = (d) => { P.log('Requested change: ' + (d.what || 'nudge rule / template')); P.S.modal = null; P.toast('Change request sent to the VP'); };
   P.css(`.ac-sla{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap}.ac-sla.ok{background:var(--green-50);color:var(--green)}.ac-sla.warn{background:var(--orange-50);color:var(--orange)}.ac-sla.breach{background:var(--red-50);color:var(--red)}
     .ac-fg{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:6px;white-space:nowrap}.ac-fg.field{background:var(--tint-2);color:var(--blue-700)}.ac-fg.sales{background:var(--orange-50);color:var(--orange)}.ac-fg.cust{background:var(--tint-yellow);color:var(--gold-700)}.ac-fg.issues{background:var(--red-50);color:var(--red)}
     .ac-g{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--blue-50);color:var(--blue);font-weight:800;font-size:12px}
@@ -1280,7 +1280,7 @@
   P.A.acQAsk = (d) => { const x = QSRC[d.q]().find((i) => i.id === d.id); if (!x) return; x.status = 'Asked SE'; P.S.modal = { n: 'message', se: x.se, text: d.q === 'cci' ? 'Please share a selfie at the store and your location so I can mark today present.' : 'Please share a clear shop photo and your location for this visit.' }; };
   P.A.acKyc = (d) => { const k = D.kycPipe.find((x) => x.id === d.id); if (!k) return; k.stage = d.v; P.log('KYC ' + k.id + ' → ' + d.v); if (d.v === 'Approved') { const m = D.mechById[k.mech]; if (m.kyc !== 'Verified') m.kyc = 'Verified'; } P.toast(esc(D.mechById[k.mech].name) + ' · ' + d.v + (d.v === 'Needs info' ? ' · SE asked for documents' : '')); };
   P.A.acKycStage = (d) => { S.kycStage = S.kycStage === d.v ? '' : d.v; };
-  P.modals.acFiEsc = (o) => { const x = D.fieldIssues.find((i) => i.id === o.id) || {}; const to = x.type === 'Safety' || x.type === 'Suspicious' ? 'VP' : 'Support / Ops'; return { title: 'Escalate field issue', sub: esc((x.type || '') + ' · ' + (x.note || '')) + ' → ' + to, body: `<div class="fld"><label for="ac-fe">Note</label><textarea class="inp" id="ac-fe" name="note" placeholder="What should they know?"></textarea></div>`, foot: `<span class="sp"></span><button class="btn" data-act="close" data-w="modal">Cancel</button><button class="btn primary" data-act="acFiEscDo" data-id="${esc(o.id)}" data-to="${to}">${P.ic('flag')}Escalate</button>` }; };
+  P.modals.acFiEsc = (o) => { const x = D.fieldIssues.find((i) => i.id === o.id) || {}; const to = 'VP'; return { title: 'Escalate field issue', sub: esc((x.type || '') + ' · ' + (x.note || '')) + ' → ' + to, body: `<div class="fld"><label for="ac-fe">Note</label><textarea class="inp" id="ac-fe" name="note" placeholder="What should they know?"></textarea></div>`, foot: `<span class="sp"></span><button class="btn" data-act="close" data-w="modal">Cancel</button><button class="btn primary" data-act="acFiEscDo" data-id="${esc(o.id)}" data-to="${to}">${P.ic('flag')}Escalate</button>` }; };
   P.A.acFiEscDo = (d) => { const x = D.fieldIssues.find((i) => i.id === d.id); if (!x) return; const v = P.vals('.modal'); x.status = 'Escalated'; x.escalatedTo = d.to; x.escNote = v.note || ''; P.log('Escalated ' + x.id + ' to ' + d.to); P.S.modal = null; P.toast('Escalated to ' + d.to); };
   P.drawers.acCci = (o) => {
     const x = D.cciCases.find((i) => i.id === o.id); if (!x) return { title: 'Not found', body: '' };
@@ -1347,7 +1347,7 @@
     ['Incentive nudge', 'C', '{spoc}, you are {slab_gap} away from your next slab ({slab}). One more push today!'],
     ['Issue follow-up', 'E', '{spoc}, please follow up on the {issue} at {issue_customer} today and update me.'],
     ['Next-step reminder', 'E', '{spoc}, reminder: {next_step} for {next_customer} is due {due}.'],
-  ].map(([flag, grp, body], i) => ({ id: 'WA-' + String(i + 1).padStart(2, '0'), flag, grp, body, ver: 1, history: [{ v: 1, d: '1 Nov', by: 'Sales ops', note: 'Created' }] }));
+  ].map(([flag, grp, body], i) => ({ id: 'WA-' + String(i + 1).padStart(2, '0'), flag, grp, body, ver: 1, history: [{ v: 1, d: '1 Nov', by: 'Central', note: 'Created' }] }));
   const tplByFlag = (f) => D.waTemplates.find((t) => t.flag === f) || D.waTemplates[0];
   const sampleFor = (flag) => {
     const ses = P.ses(); const on = (s) => s.att.status === 'in' || s.att.status === 'late';
@@ -1503,7 +1503,7 @@
     attendance: [['remind', 'Send reminder'], ['assign', 'Assign follow-up'], ['approve', 'Approve eligible leave']], coverage: [['cover', 'Review coverage']], missed: [['assign', 'Request follow-up']],
     inactivity: [['remind', 'Send nudge']], exceptions: [['approve', 'Accept eligible requests']], nudgetask: [['remind', 'Remind eligible SEs']], safety: [['escalate', 'Escalate']],
     complaints: [['escalate', 'Escalate'], ['assign', 'Assign SE follow-up']], ownership: [['approve', 'Approve eligible transfers']], verify: [['assign', 'Assign verification'], ['approve', 'Approve eligible']],
-    critfu: [['assign', 'Assign follow-up']], orders: [['assign', 'Assign recovery follow-up'], ['escalate', 'Escalate to Operations'], ['approve', 'Approve eligible returns']], pricing: [['escalate', 'Escalate to Operations']],
+    critfu: [['assign', 'Assign follow-up']], orders: [['assign', 'Assign recovery follow-up'], ['escalate', 'Escalate to VP'], ['approve', 'Approve eligible returns']], pricing: [['escalate', 'Escalate to VP']],
     approvals: [['approve', 'Approve eligible requests']], _: [['assign', 'Assign follow-up'], ['escalate', 'Escalate']],
   };
   const cols10 = () => [
@@ -1587,7 +1587,7 @@
     const its = P.list(d.ids).map(find).filter(Boolean); const keep = P.S.toasts.slice(); let n = 0;
     if (d.a === 'remind') { const ses = P.uniq(its.map((i) => i.se)); P.sendNudge({ text: 'Reminder from your Manager: please act on the item flagged today.', ses, source: 'Manual', pri: 'Medium' }); its.forEach((i) => { D.naState[i.id] = { out: 'acted', at: P.clock() }; hist(i.id, 'Reminder sent'); n++; }); }
     if (d.a === 'assign') its.forEach((i) => { P.addTask({ title: 'Follow up · ' + (SIMPLE10[i.k] || NA.meta(i).l) + ' · ' + i.title.split(' · ')[0], se: i.se, mech: i.mech, due: 'Today' }); D.naState[i.id] = { out: 'acted', at: P.clock() }; hist(i.id, 'Follow-up assigned to ' + ((D.seById[i.se] || {}).name || 'SE')); n++; });
-    if (d.a === 'escalate') its.forEach((i) => { const to = i.k === 'complaint' ? 'Support lead' : 'Operations'; D.naState[i.id] = { out: 'acted', at: P.clock() }; hist(i.id, 'Escalated to ' + to); n++; });
+    if (d.a === 'escalate') its.forEach((i) => { const to = 'VP'; D.naState[i.id] = { out: 'acted', at: P.clock() }; hist(i.id, 'Escalated to ' + to); n++; });
     if (d.a === 'approve') its.forEach((i) => { P.A[i.btn.act](Object.assign({}, i.btn.args)); hist(i.id, 'Approved in bulk after review'); n++; P.S.modal = null; });
     CACHE = null; P.S.toasts = keep; P.S.modal = null; if (d.t && P.S.t[d.t]) P.S.t[d.t].sel = [];
     P.toast(`${B_L[d.a]} · ${n} cases updated · tracked under Being handled`);
@@ -1916,21 +1916,21 @@
       // part requests the SE raised for products we do not supply or have (lost demand)
       X.preqs().forEach((r) => { const se = D.seById[r.se], m = D.mechById[r.mech]; if (!se) return;
         add({ id: r.id, k: 'preq', sst: r.status, se: r.se, mech: r.mech, g: r, ageMin: r.ageMin, base: r.status === 'New' ? 'open' : r.status === 'In review' ? 'acted' : 'resolved', title: `${se.name} · part request · ${r.item}`, sub: `${r.qty} × ${r.item}${m ? ' for ' + m.name : ''}`, href: '#/orders?queue=requests' },
-          { cat: 'delivery', pri: r.ageMin > 1440 ? 'high' : 'medium', role: 'Review', why: `${r.qty} × ${r.item} asked for${m ? ' by ' + m.name : ''}; not in stock or not in the catalogue`, after: 'Category team' }); });
+          { cat: 'delivery', pri: r.ageMin > 1440 ? 'high' : 'medium', role: 'Review', why: `${r.qty} × ${r.item} asked for${m ? ' by ' + m.name : ''}; not in stock or not in the catalogue`, after: 'Central' }); });
       // orders delayed or stuck in fulfilment, one case per dark store (Store Ops owns delivery; you escalate)
       const late = D.orders.filter((o) => o.daysAgo <= 2 && !o.kam && (o.status === 'Not delivered' || (o.status === 'Placed' && X.placedAgoMin(o) > 240)));
       Object.entries(P.groupBy(late, (o) => o.store)).forEach(([st, os]) => { if (os.length < 2) return; const v = P.sum(os, 'amount'); const old = os.some((o) => o.daysAgo >= 1); const hv = os.filter((o) => o.amount >= 5000).length;
         add({ id: 'STK-' + st, k: 'stuck', g: os[0], ageMin: Math.max(...os.map((o) => X.placedAgoMin(o))), base: 'open', n: os.length, title: `${P.storeName(st)} · ${os.length} orders delayed or stuck`, sub: `${P.inr(v)} waiting${hv ? ` · ${hv} over ${P.inr(5000)}` : ''}`, href: '#/orders?tab=log&view=risk' },
-          { cat: 'delivery', resp: old ? 'mine' : 'other', owner: old ? 'You' : 'Store Ops', role: old ? 'Escalate' : 'Monitor', pri: old && (v >= 20000 || hv) ? 'high' : 'medium', why: `${P.inr(v)} in orders ${old ? 'waiting since yesterday or earlier' : 'not dispatched 4 h after placing'}; fulfilment owns delivery, not the SE`, due: old ? 'overdue' : '', after: 'Store Ops' }); });
+          { cat: 'delivery', resp: old ? 'mine' : 'other', owner: old ? 'You' : 'Central', role: old ? 'Escalate' : 'Monitor', pri: old && (v >= 20000 || hv) ? 'high' : 'medium', why: `${P.inr(v)} in orders ${old ? 'waiting since yesterday or earlier' : 'not dispatched 4 h after placing'}; delivery is handled centrally, not by the SE`, due: old ? 'overdue' : '', after: 'Central' }); });
       // return pickups overdue (requested 2+ days ago), one case per dark store
       Object.entries(P.groupBy(D.orders.filter((o) => o.status === 'Returning' && o.daysAgo > 2 && !o.kam), (o) => o.store)).forEach(([st, os]) => { const many = os.length >= 3;
         add({ id: 'PKU-' + st, k: 'pickup', g: os[0], ageMin: Math.max(...os.map((o) => o.daysAgo)) * 1440, base: 'open', n: os.length, title: `${P.storeName(st)} · ${os.length} return pickups overdue`, sub: `${P.inr(P.sum(os, 'amount'))} to collect`, href: '#/orders?queue=complaints' },
-          { cat: 'returns', resp: many ? 'mine' : 'other', owner: many ? 'You' : 'Store Ops', role: many ? 'Escalate' : 'Monitor', pri: many ? 'medium' : 'low', why: `Return requested over 2 days ago and not collected${many ? '; repeated at this store' : ''}`, after: 'Store Ops' }); });
+          { cat: 'returns', resp: many ? 'mine' : 'other', owner: many ? 'You' : 'Central', role: many ? 'Escalate' : 'Monitor', pri: many ? 'medium' : 'low', why: `Return requested over 2 days ago and not collected${many ? '; repeated at this store' : ''}`, after: 'Central' }); });
       // stock-outs hitting open orders, one case per SKU
       const oos = X.stockSkus(); const open = D.orders.filter((o) => o.daysAgo <= 7 && !o.kam && (o.status === 'Placed' || o.status === 'Out for delivery'));
       oos.forEach((s) => { const os = open.filter((o) => o.lines.some((l) => l.sku === s.id)); if (!os.length) return; const big = os.length >= 5;
         add({ id: 'OOS-' + s.id, k: 'stock', g: os[0], ageMin: 180, base: 'open', n: os.length, title: `${s.name} · out of stock · ${os.length} open orders`, sub: `${P.uniq(os.map((o) => P.storeName(o.store))).slice(0, 3).join(', ')}`, href: '#/orders?queue=stock' },
-          { cat: 'delivery', resp: big ? 'mine' : 'other', owner: big ? 'You' : 'Store Ops', role: big ? 'Escalate' : 'Monitor', pri: big ? 'high' : 'medium', why: `An inventory problem, not a selling one: ${os.length} open orders include this SKU`, after: 'Store Ops' }); });
+          { cat: 'delivery', resp: big ? 'mine' : 'other', owner: big ? 'You' : 'Central', role: big ? 'Escalate' : 'Monitor', pri: big ? 'high' : 'medium', why: `An inventory problem, not a selling one: ${os.length} open orders include this SKU`, after: 'Central' }); });
     }
     // requests the CM sent upward (Incentives change requests · Targets change requests): visible until decided
     (D.changeRequests || []).filter((c) => c.by === D.manager.name && c.status !== 'Draft').forEach((c) => { const to = /VP/.test(c.status) ? D.manager.vp.name : '';
@@ -2033,8 +2033,8 @@
   P.A.naVpGo = (d) => { P.S.modal = null; if (P.modals[d.a]) { P.S.crForm = null; P.S.modal = { n: d.a }; } else if (P.A[d.a]) P.A[d.a]({}); reset(); };
 
   /* ---------- Escalate (authority + reason, tracked until resolved) ---------- */
-  const ESC_TO = () => [[D.manager.vp.name + ' (VP of Sales)', 'vp'], ['Store Ops', 'ops'], ['Support lead', 'sup']];
-  const escDefault = (it) => (!it ? 'nh' : ['stuck', 'pickup', 'stock'].includes(it.k) ? 'ops' : it.k === 'complaint' ? 'sup' : 'nh');
+  const ESC_TO = () => [[D.manager.vp.name + ' (VP of Sales)', 'vp']]; // 22 Dec user: only SE > CM > VP; every escalation goes to the VP
+  const escDefault = () => 'vp';
   P.A.naEsc = (d) => { P.S.pop = null; P.S.modal = { n: 'naEscM', id: d.id || '' }; };
   P.modals.naEscM = (m) => { const it = m.id ? find(m.id) : null;
     const open = it ? [] : NA.items().filter((i) => i.resp !== 'sug' && !fin(i.out) && !i.escTo && i.k !== 'sent').sort((a, b) => PRI[a.pri][1] - PRI[b.pri][1]).slice(0, 80);

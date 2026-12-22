@@ -288,7 +288,7 @@
     'target.adjust': ['nh', 'VP approval'], 'target.total': ['vp', 'VP of Sales'], 'scheme.change': ['nh', 'VP of Sales'],
     'discrepancy.decide': ['direct', 'Manager up to ₹500 (illustrative); above → VP'], 'campaign.create': ['nh', 'Draft by Manager; budget & discount by VP'],
     'campaign.assign': ['direct', 'Manager can choose SEs'], 'order.cancel': ['unc', 'Owner not confirmed'], 'cohort.change': ['unc', 'Automatic vs manual not confirmed'],
-    'rule.edit': ['direct', 'Manager · own territory rules'], 'rule.global': ['nh', 'Central team / VP'], 'admin.users': ['nh', 'Admin / VP'],
+    'rule.edit': ['direct', 'Manager · own territory rules'], 'rule.global': ['nh', 'VP'], 'admin.users': ['nh', 'VP'],
   };
   P.permBadge = (k) => { const p = P.PERM[k] || ['unc', 'Not confirmed']; const lab = { direct: 'You can do this', nh: 'Needs VP', vp: 'Needs VP of Sales', unc: 'Rule not confirmed' }[p[0]]; return `<span class="perm ${p[0]}" title="${esc(p[1])}">${P.ic(p[0] === 'direct' ? 'check' : p[0] === 'unc' ? 'info' : 'lock')}${lab}</span>`.replace('<svg ', '<svg style="width:12px;height:12px" '); };
   P.can = (k) => (P.PERM[k] || [])[0] === 'direct';
@@ -1041,7 +1041,7 @@
   P.drawers.freshness = () => ({ title: 'Data freshness', sub: 'Not all sources update in real time. Values reflect the last successful sync.', body: `<div class="list">${Object.values(D.freshness).map((f) => `<div class="li"><span class="sev ${f.ok ? 'positive' : 'warning'}"></span><div class="lm"><div class="lt">${esc(f.label)}</div><div class="ls">${esc(f.cadence)}</div></div><div class="right"><b>${esc(f.at)}</b><div class="small ${f.ok ? 'muted' : 'warn-t'}">${f.ok ? 'On time' : esc(f.note)}</div></div></div>`).join('')}</div>${P.err('Call recordings are 44 min behind. AI flags for recent calls may be missing.', '')}<a class="btn" href="#/admin?tab=data">${P.ic('settings')}Data-source status</a>` });
 
   /* ================= Phase 1 · Config registry (every unconfirmed value is a setting) ================= */
-  const cfgItem = (id, group, label, value, type, o = {}) => Object.assign({ id, group, label, value, type, owner: 'Sales ops (central)', illustrative: true, effective: 'W46', history: [{ value, week: 'W46', reason: 'Initial value (illustrative)', by: 'System', at: '1 Nov' }] }, o);
+  const cfgItem = (id, group, label, value, type, o = {}) => Object.assign({ id, group, label, value, type, owner: 'Central', illustrative: true, effective: 'W46', history: [{ value, week: 'W46', reason: 'Initial value (illustrative)', by: 'System', at: '1 Nov' }] }, o);
   P.CFG = {};
   [
     cfgItem('bucket_red_below', 'Performance buckets', 'Far behind below (% of pace)', 0.70, 'pct'),
@@ -1062,7 +1062,7 @@
     cfgItem('fair_workday_orders', 'Incentives', 'Fair workday: orders per day', 8, 'num'),
     cfgItem('fair_workday_days_pct', 'Incentives', 'Fair workday: share of days needed', 0.6, 'pct'),
     cfgItem('fair_workday_cut_pct', 'Incentives', 'Fair workday: payout cut if missed', 0.25, 'pct'),
-    cfgItem('complaints_edit', 'Permissions', 'CM can edit complaints', false, 'bool', { unconfirmed: true, note: 'Support owns complaints' }),
+    cfgItem('complaints_edit', 'Permissions', 'CM can edit complaints', false, 'bool', { unconfirmed: true, note: 'Complaints are handled centrally' }),
     cfgItem('system_nudges', 'Nudges', 'System nudges', 'auto', 'select', { note: 'Client, 12 Nov: rule nudges go to the SE automatically; the CM sees a digest', options: [['suggest', 'Suggest — CM reviews before sending'], ['auto', 'Send automatically']] }),
     cfgItem('esc_absent_days', 'Escalations', 'Absent without informing, escalate after (days)', 3, 'num', { unit: 'd', note: 'Client, 12 Nov: 3–4 days' }),
     cfgItem('esc_mid_pct', 'Escalations', 'Expected share of month target by the 15th', 0.5, 'pct', { note: 'Client, 12 Nov: escalate when far below (e.g. 10% vs 50%)' }),

@@ -80,17 +80,17 @@
   /* ================= Campaign records (shape kept compatible with D.campaigns users) ================= */
   const ALL_SE = () => D.ses.map((s) => s.id);
   const SEED = [
-    { id: 'CMP-PS20', name: 'Partnr 20W40 Switch Drive', obj: 'partnr', status: 'Active', start: '1 Nov', end: '30 Nov', geo: { clusters: ['NC1'] }, skus: ['P-OIL-SN5', 'P-OIL-SL'], offer: 'OF-PSW', prog: 'INC-PBM', owner: 'Category team', created: '24 Oct', rate: 920, prio: 'High', beat: true,
+    { id: 'CMP-PS20', name: 'Partnr 20W40 Switch Drive', obj: 'partnr', status: 'Active', start: '1 Nov', end: '30 Nov', geo: { clusters: ['NC1'] }, skus: ['P-OIL-SN5', 'P-OIL-SL'], offer: 'OF-PSW', prog: 'INC-PBM', owner: 'Central', created: '24 Oct', rate: 920, prio: 'High', beat: true,
       desc: 'Switch engine-oil buyers to Partnr Synthetic 20W40' },
-    { id: 'CMP-BRK', name: 'Brake Parts Booster', obj: 'cross', status: 'Active', start: '3 Nov', end: '23 Nov', geo: { cities: ['GGN', 'FBD', 'SNP', 'MNS'] }, skus: ['P-BS', 'ASK-BS', 'ASK-DP'], offer: 'OF-BRK', owner: 'Category team', created: '28 Oct', rate: 730, prio: 'Normal', beat: true,
+    { id: 'CMP-BRK', name: 'Brake Parts Booster', obj: 'cross', status: 'Active', start: '3 Nov', end: '23 Nov', geo: { cities: ['GGN', 'FBD', 'SNP', 'MNS'] }, skus: ['P-BS', 'ASK-BS', 'ASK-DP'], offer: 'OF-BRK', owner: 'Central', created: '28 Oct', rate: 730, prio: 'Normal', beat: true,
       desc: 'Grow brake parts value per mechanic' },
-    { id: 'CMP-WB11', name: 'Win-back November', obj: 'react', status: 'Active', start: '1 Nov', end: '30 Nov', geo: { clusters: ['NC1'] }, skus: [], offer: 'OF-WB7', owner: 'Sales ops', created: '25 Oct', rate: 0.66, prio: 'High', beat: true,
+    { id: 'CMP-WB11', name: 'Win-back November', obj: 'react', status: 'Active', start: '1 Nov', end: '30 Nov', geo: { clusters: ['NC1'] }, skus: [], offer: 'OF-WB7', owner: 'Central', created: '25 Oct', rate: 0.66, prio: 'High', beat: true,
       desc: 'Reactivate high-value inactive mechanics' },
     { id: 'CMP-FOE', name: 'East NCR First Orders', obj: 'first', status: 'Active', start: '2 Nov', end: '14 Nov', geo: { stores: ['GZB-SBD', 'GZB-RJN', 'GNO', 'NOI-63', 'NOI-18'] }, skus: [], offer: 'OF-FO1', owner: 'me', created: '30 Oct', rate: 0.75, prio: 'Normal', beat: true,
       desc: 'Convert onboarded shops in Ghaziabad and Noida to a first order' },
     { id: 'CMP-RPT', name: 'Delhi Regulars Reorder', obj: 'repeat', status: 'Active', start: '4 Nov', end: '24 Nov', geo: { cities: ['DEL'] }, skus: [], offer: 'OF-RPT', owner: 'me', created: '1 Nov', rate: 1.75, prio: 'Normal', beat: true,
       desc: 'Keep Delhi regulars on their usual reorder cycle' },
-    { id: 'CMP-CK', name: 'Chain Kit Season', obj: 'cross', status: 'Upcoming', start: '16 Nov', end: '6 Dec', geo: { clusters: ['NC1'] }, skus: ['HERO-CK', 'ROL-CK', 'TVS-CK', 'P-CK'], offer: 'OF-CK', owner: 'Category team', created: '6 Nov', rate: 450, prio: 'Normal', beat: true,
+    { id: 'CMP-CK', name: 'Chain Kit Season', obj: 'cross', status: 'Upcoming', start: '16 Nov', end: '6 Dec', geo: { clusters: ['NC1'] }, skus: ['HERO-CK', 'ROL-CK', 'TVS-CK', 'P-CK'], offer: 'OF-CK', owner: 'Central', created: '6 Nov', rate: 450, prio: 'Normal', beat: true,
       desc: 'Pre-winter chain kit replacement push', approvedBy: 'nh' },
     { id: 'CMP-SPK', name: 'Spark Plug Cross-sell', obj: 'cross', status: 'Pending Approval', start: '20 Nov', end: '20 Dec', geo: { clusters: ['NC1'] }, skus: ['CH-SPB', 'CH-SPS', 'BSH-SP', 'P-SP'], offer: null, owner: 'me', created: '7 Nov', rate: 160, prio: 'Normal', beat: true,
       desc: 'Add spark plugs to every engine-oil order', inc: { metric: 'Spark plug orders', thr: 12, amt: 400, slabs: [[12, 400], [20, 750]], status: 'Pending', why: 'Spark plugs are on 9% of oil orders; a small per-SE reward should lift attach.' }, submitted: '8 Nov' },
@@ -100,9 +100,9 @@
       desc: 'Convert KYC-verified mechanics in Sonipat to a first order' },
     { id: 'CMP-CLT', name: 'Clutch Cable Push', obj: 'cross', status: 'Cancelled', start: '5 Nov', end: '25 Nov', geo: { cities: ['GGN', 'FBD', 'SNP', 'MNS'] }, skus: ['CAB-ACC', 'CAB-CLT', 'P-CAB'], offer: null, owner: 'me', created: '29 Oct', rate: 300, prio: 'Normal', beat: true,
       desc: 'Add clutch cables to brake orders', cancelled: '4 Nov', cancelWhy: 'Same SEs and shops as Brake Parts Booster in Gurgaon and Faridabad; merged to avoid competing priorities.' },
-    { id: 'CMP-DIW', name: 'Diwali Lubes Push', obj: 'cross', status: 'Completed', start: '10 Oct', end: '31 Oct', geo: { clusters: ['NC1'] }, skus: ['P-OIL-SN5', 'CAS-ACT', 'P-GEAR', 'P-LUBE'], offer: 'OF-FEST', owner: 'Category team', created: '1 Oct', rate: 670, prio: 'High', beat: true,
+    { id: 'CMP-DIW', name: 'Diwali Lubes Push', obj: 'cross', status: 'Completed', start: '10 Oct', end: '31 Oct', geo: { clusters: ['NC1'] }, skus: ['P-OIL-SN5', 'CAS-ACT', 'P-GEAR', 'P-LUBE'], offer: 'OF-FEST', owner: 'Central', created: '1 Oct', rate: 670, prio: 'High', beat: true,
       desc: 'Festive lubricant stocking', spend: 1 },
-    { id: 'CMP-WB10', name: 'Win-back October', obj: 'react', status: 'Completed', start: '1 Oct', end: '31 Oct', geo: { clusters: ['NC1'] }, skus: [], offer: 'OF-WB7', owner: 'Sales ops', created: '24 Sep', rate: 0.42, prio: 'High', beat: true,
+    { id: 'CMP-WB10', name: 'Win-back October', obj: 'react', status: 'Completed', start: '1 Oct', end: '31 Oct', geo: { clusters: ['NC1'] }, skus: [], offer: 'OF-WB7', owner: 'Central', created: '24 Sep', rate: 0.42, prio: 'High', beat: true,
       desc: 'Reactivate lapsed mechanics before the festive season', spend: 1 },
   ];
   // SE groups that seeded campaigns use ("6 SEs behind on reactivation"): picked from the data, not by name
@@ -762,7 +762,7 @@
     const list = xs.slice(0, 12).map((x) => { const s = D.seById[x.se]; return `<div class="c5-li cpx-li"><span class="c5-ic">${ic('wrench', 15)}</span><a class="c5-li-m" href="${P.L.mech(x.m.id)}"><b>${esc(x.m.name)}</b><span>${esc(D.lifeLabels[x.m.life])} · ${esc(x.m.potential)} potential · ${esc(s ? s.name : 'Unassigned')}</span></a><span class="c5-li-r"><b class="num">${x.conv ? fmtMk(c, x.val || 0) : P.inr(x.m.potVal, { k: 1 })}</b><em>${x.conv ? (isMoney(c) ? 'attributed' : 'converted') : x.contact ? `${x.contact.t === 'visit' ? 'visited' : 'called'} ${x.contact.d === 0 ? 'today' : x.contact.d + ' d ago'} · ${esc(x.contact.o || '')}` : 'monthly potential'}</em></span></div>`; }).join('');
     return `<div class="c5-row">${card(12, 'cpx-mtab', `${head('Customer outcomes', `<a class="cc-va" href="${coHref(c)}">Open in Customers & Opportunities</a>`)}${tiles}
       <div class="cpx-lbl">${esc(b[1])} · ${P.num(xs.length)}${xs.length > 12 ? ' · top 12 by potential' : ''}</div><div class="cpx-list">${list || P.empty('No customers here', 'Nothing in this group for this campaign.', 'users')}</div>
-      <div class="cpx-foot muted small">A summary only: work the full lists, follow-ups and reassignment rules in Customers & Opportunities. ${R.excluded.length ? `${P.num(R.excluded.length)} customers excluded (KYC pending or outside the refinements). ` : ''}Unassigned customers stay with Sales ops.</div>`)}</div>`;
+      <div class="cpx-foot muted small">A summary only: work the full lists, follow-ups and reassignment rules in Customers & Opportunities. ${R.excluded.length ? `${P.num(R.excluded.length)} customers excluded (KYC pending or outside the refinements). ` : ''}Unassigned customers stay unassigned until they are assigned centrally.</div>`)}</div>`;
   }
   // 16 Nov user: Offers & incentives = the campaign's product list — the customer offer on each product and the SE incentive earned on each
   function offersTab(c, R) {
@@ -1096,8 +1096,8 @@
       const lives = { react: ['inactive', 'atrisk', 'reactivated'], first: ['firstpending', 'neverordered', 'new'], partnr: ['active', 'atrisk', 'reactivated', 'new'], cross: ['active', 'reactivated', 'new'], repeat: ['active', 'reactivated'] }[w.obj];
       body = `${fld('Which SEs', `<div class="cpw-modes">${[['all', 'Entire team', plural(D.ses.length, 'SE')], ['cluster', 'A cluster', ''], ['city', 'A city', ''], ['stores', 'Dark stores', ''], ['ses', 'Selected SEs', t.ses.length ? `${t.ses.length} chosen` : ''], ['cohort', 'An SE cohort', ''], ['criteria', 'SEs matching criteria', '']].map(([k, l, s]) => radio('mode', k, t.mode, l, s)).join('')}</div>`)}
         ${pick ? `<div class="cpw-pick ${t.mode === 'ses' ? 'ses' : ''}">${pick}</div>` : ''}
-        ${fld('Group membership', `<div class="cpw-seg">${radio('members', 'fixed', w.members, 'Fixed at launch', 'SEs in the group on the start date')}${radio('members', 'dynamic', w.members, 'Dynamic', 'SEs joining or leaving the group update daily · Provisional')}</div>`, `Only your ${plural(D.ses.length, 'SE')} can be chosen; SEs outside your scope can't be added. SE transfers stay with Sales ops.`)}
-        <div class="cpw-sec"><div class="cpx-lbl">Customer audience</div><div class="cpx-ro">${esc(o.rule)} · assigned to the chosen SEs. Unassigned customers stay with Sales ops.</div>
+        ${fld('Group membership', `<div class="cpw-seg">${radio('members', 'fixed', w.members, 'Fixed at launch', 'SEs in the group on the start date')}${radio('members', 'dynamic', w.members, 'Dynamic', 'SEs joining or leaving the group update daily · Provisional')}</div>`, `Only your ${plural(D.ses.length, 'SE')} can be chosen; SEs outside your scope can't be added. SE transfers are handled centrally.`)}
+        <div class="cpw-sec"><div class="cpx-lbl">Customer audience</div><div class="cpx-ro">${esc(o.rule)} · assigned to the chosen SEs. Unassigned customers stay unassigned until they are assigned centrally.</div>
         ${fld('Lifecycle', `<div class="cpw-chips">${lives.map((l) => chk('ref.life', l, w.ref.life.includes(l), esc(D.lifeLabels[l]))).join('')}</div>`, 'Leave all unticked to include every eligible lifecycle.')}
         ${fld('Customer potential', `<div class="cpw-chips">${['High', 'Medium', 'Low'].map((p) => chk('ref.pot', p, w.ref.pot.includes(p), p)).join('')}</div>`)}
         ${w.obj === 'react' ? fld('No order for at least', `<select class="inp" id="cpw-in" data-ch="cpwC" data-k="inact"><option value="">Any lapsed customer</option>${[30, 60, 90].map((dd) => `<option value="${dd}" ${String(w.ref.inact) === String(dd) ? 'selected' : ''}>${dd} days</option>`).join('')}</select>`, '', 'cpw-in') : ''}
@@ -1497,7 +1497,7 @@
   // seed: who set each campaign, and the uplift / share of the target list it asks for
   const SEED3 = { 'CMP-PS20': { u3: 0.25 }, 'CMP-BRK': { u3: 0.2 }, 'CMP-CK': { u3: 0.15 }, 'CMP-SPK': { u3: 0.15 }, 'CMP-DIW': { u3: 0.3 }, 'CMP-CLT': { u3: 0.1 }, 'CMP-WB11': { tr3: 0.5 }, 'CMP-FOE': { tr3: 0.45 }, 'CMP-RPT': { tr3: 0.85 }, 'CMP-WB6': { tr3: 0.6 }, 'CMP-SNP1': { tr3: 0.3 }, 'CMP-WB10': { tr3: 0.3 } };
   D.campaigns.forEach((c) => { Object.assign(c, SEED3[c.id] || {}); c.kind = c.owner === D.manager.name ? 'local' : 'global';
-    if (c.kind === 'global') c.setBy = c.owner === 'Sales ops' ? `${VP().name} (VP of Sales)` : `${NH().name} (VP)`;
+    if (c.kind === 'global') c.setBy = `${VP().name} (VP)`;
     if (c.status === 'Draft') { c.status = 'Pending Approval'; c.submitted = c.submitted || c.created; } });
   /* ---------- keep the shared record in step (Command Centre, My Team and Home read target / achieved) ---------- */
   function sync3(c) { try { const M = m3(c); Object.assign(c, { target: Math.round(M.target), achieved: Math.round(M.result) }); } catch (e) { /* keep the old values */ } }

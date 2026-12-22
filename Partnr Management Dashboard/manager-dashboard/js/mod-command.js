@@ -19,7 +19,7 @@
   P.legacy.push((R) => (R.name === 'evening' ? Object.assign({}, R, { name: 'command', arg: null, q: Object.assign({}, R.q, { brief: 'evening' }) }) : null));
 
   /* ---------- settings (illustrative until confirmed) ---------- */
-  const addCfg = (id, group, label, value, type, o = {}) => { if (P.CFG[id]) return; P.CFG[id] = Object.assign({ id, group, label, value, type, owner: 'Sales ops (central)', illustrative: true, effective: 'W46', history: [{ value, week: 'W46', reason: 'Initial value (illustrative)', by: 'System', at: '1 Nov' }] }, o); };
+  const addCfg = (id, group, label, value, type, o = {}) => { if (P.CFG[id]) return; P.CFG[id] = Object.assign({ id, group, label, value, type, owner: 'Central', illustrative: true, effective: 'W46', history: [{ value, week: 'W46', reason: 'Initial value (illustrative)', by: 'System', at: '1 Nov' }] }, o); };
   addCfg('cc_behind_cut', 'Command Centre', 'Geographic deviation: flag a city or store more than this far from target', 0.05, 'pct', { unconfirmed: true, note: 'Cut-off not confirmed by client' });
   addCfg('cc_midday_from', 'Command Centre', 'Daily briefing: midday view from', '12:00', 'time');
   addCfg('cc_evening_from', 'Command Centre', 'Daily briefing: evening view from', '17:00', 'time');

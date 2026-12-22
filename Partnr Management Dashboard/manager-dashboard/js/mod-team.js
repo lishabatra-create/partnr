@@ -4236,7 +4236,7 @@
     D.tasks.filter((t) => t.se === s.id).forEach((t) => ev.push({ ty: 'task', m: minsAgo(t.created), who: t.from, t: 'Task · ' + t.title + (t.mech && D.mechById[t.mech] ? ' · ' + D.mechById[t.mech].name : ''), out: t.status + (t.status !== 'Done' ? ' · due ' + t.due : ''), tone: t.status === 'Done' ? 'pos' : t.due === 'Overdue' ? 'crit' : '', id: t.id }));
     mechsOf([s]).filter((m) => m.followUp && /^Handed to/.test(m.followUp.due)).forEach((m) => ev.push({ ty: 'task', m: 0, who: D.manager.name, t: 'Follow-up handed over · ' + m.name, out: m.followUp.due, tone: 'info' }));
     (D.beats[s.id].history || []).forEach((h) => ev.push({ ty: 'plan', m: minsAgo(h.at), who: h.by, t: `Plan v${h.v} · ${h.note}`, out: '', tone: '' }));
-    D.mechanics.forEach((m) => (m.ownership || []).forEach((o) => { if (o.to === s.name || o.from === s.name) ev.push({ ty: 'assign', m: minsAgo(o.date), who: o.by || 'Sales ops', t: `${o.to === s.name ? 'Received' : 'Moved out'} · ${m.name}${o.to === s.name ? ' from ' + o.from : ' to ' + o.to}`, out: o.reason, tone: '' }); }));
+    D.mechanics.forEach((m) => (m.ownership || []).forEach((o) => { if (o.to === s.name || o.from === s.name) ev.push({ ty: 'assign', m: minsAgo(o.date), who: o.by || 'System', t: `${o.to === s.name ? 'Received' : 'Moved out'} · ${m.name}${o.to === s.name ? ' from ' + o.from : ' to ' + o.to}`, out: o.reason, tone: '' }); }));
     D.alerts.filter((a) => a.se === s.id).forEach((a) => ev.push({ ty: 'alert', m: a.ageMin, who: 'System', t: 'Alert · ' + a.title, out: a.status + (a.history && a.history.length > 1 ? ' · ' + a.history[a.history.length - 1].note : ''), tone: a.status === 'Resolved' ? 'pos' : a.sev === 'critical' ? 'crit' : 'warn', alert: a.id }));
     return ev.sort((a, b) => a.m - b.m);
   }
@@ -4681,7 +4681,7 @@
     if (gNow >= gT) return `Good going: ${P.inr(gNow)} by ${at}, past today's ${P.inr(gT)}.${nNow < nT ? ` Can you add ${nT - nNow} new customer${nT - nNow === 1 ? '' : 's'} before close?` : ' Keep pushing Partnr.'}`.slice(0, 160);
     return `You're at ${P.inr(gNow)} of today's ${P.inr(gT)} at ${at}. ${P.inr(gT - gNow)} to go${nNow < nT ? ` and ${nT - nNow} new customer${nT - nNow === 1 ? '' : 's'}` : ''}. What's your plan to close it?`.slice(0, 160); };
   P.A.spPip = (d) => { const s = D.seById[d.se]; D.pipFlags = D.pipFlags || {}; D.pipFlags[d.se] = 1; P.S.pop = null; P.toast(`${s.name} flagged for a PIP decision · sent to the VP`); };
-  P.A.spTrain = (d) => { const s = D.seById[d.se]; D.trainFlags = D.trainFlags || {}; D.trainFlags[d.se] = 1; P.S.pop = null; P.toast(`${s.name} flagged for training · Sales ops informed`); };
+  P.A.spTrain = (d) => { const s = D.seById[d.se]; D.trainFlags = D.trainFlags || {}; D.trainFlags[d.se] = 1; P.S.pop = null; P.toast(`${s.name} flagged for training`); };
   // customers lapsing with no SE visit: CM can only suggest a reassignment (VP approves; nothing moves automatically)
   const lapsingNoVisit = (s, m) => (m.life === 'atrisk' || m.life === 'inactive') && !intBySe(s.id).some((i) => i.mech === m.id && i.type === 'visit' && i.day <= 21) && (m.lastVisitDays == null || m.lastVisitDays > 21);
   // 16 Nov: CM actions are Call SE / Send nudge only; customer reassignment is not a CM lever (only a deactivated SE's customers)

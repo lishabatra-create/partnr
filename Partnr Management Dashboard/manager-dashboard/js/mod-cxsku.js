@@ -38,7 +38,7 @@
       const ci = (D.cityById && D.cityById[m.city]) || {};
       o.sub = `${esc(m.id)} · ${esc(P.storeName(m.store))}${ci.name ? ' · ' + esc(ci.name) : ''}`;
       const href = P.L.mech(m.id);
-      if (/cxPoolEsc/.test(o.foot || '')) o.foot = `<span class="sp"></span><a class="btn" href="${href}">View customer</a><button class="btn" data-act="cxPoolEsc" data-id="${m.id}">Escalate to Sales ops</button>`;
+      if (/cxPoolEsc/.test(o.foot || '')) o.foot = `<span class="sp"></span><a class="btn" href="${href}">View customer</a><button class="btn" data-act="cxPoolEsc" data-id="${m.id}">Escalate to VP</button>`;
       else o.foot = `<span class="sp"></span><a class="btn primary" href="${href}">View customer</a>`;
       return o; }; g._ds = 1; P.drawers.cxPoolC = g; };
   wrap();
@@ -53,7 +53,7 @@
   'use strict';
   const P = window.P, D = window.PD || P.D, esc = P.esc;
   if (!P || !D || P._cxAudit) return; P._cxAudit = 1;
-  const NA = (what) => () => { P.S.modal = null; P.toast((what || 'This') + ' is not done by the Cluster Manager · Sales ops / SE app handles it'); };
+  const NA = (what) => () => { P.S.modal = null; P.toast((what || 'This') + ' is not done by the Cluster Manager · it is handled centrally or in the SE app'); };
   const S = () => P.S.cx || {};
 
   /* ---------- 1 · data: only deactivated-SE customers are the CM's to reassign; no SE transfer requests; no mapping cases ---------- */
@@ -195,8 +195,8 @@
     h = cutEnclosing(h, 'auto-assigning — no action needed', '<section class="cx-aid', 'section');
     h = h.replace(/([\d.]+%) have never ordered; ([\d,]+) of them are KYC-verified or registered and can be taken for a first order\./,
       (a, pc, n) => `${pc} have never ordered, and ${n} of them are already KYC-verified or registered, so the blocker is the first visit, not paperwork. <a class="linkbtn" href="#/mechanics?tab=all&opp=firstorder&cov=notplanned&reset=1">Nudge their SEs</a>`);
-    h = h.replace(/Reassignment is automatic\. Only customers flagged as a reassignment exception need you; everyone else just needs watching\./, 'Sales ops assigns these customers automatically. The only reassignment you make is for customers of a deactivated SE, under Reassign.');
-    h = h.replace(/These customers lost their SE \(departure, restructuring or a removed mapping\)\.[^<]*/, 'These customers belonged to SEs who have been deactivated. Reassigning them is the only ownership change you make; transfers between active SEs and new-customer mapping stay with Sales ops.');
+    h = h.replace(/Reassignment is automatic\. Only customers flagged as a reassignment exception need you; everyone else just needs watching\./, 'These customers are assigned centrally and automatically. The only reassignment you make is for customers of a deactivated SE, under Reassign.');
+    h = h.replace(/These customers lost their SE \(departure, restructuring or a removed mapping\)\.[^<]*/, 'These customers belonged to SEs who have been deactivated. Reassigning them is the only ownership change you make; transfers between active SEs and new-customer mapping are handled centrally.');
     return h;
   }
 
@@ -232,7 +232,7 @@
   /* ---------- drawers, modals, actions ---------- */
   Object.keys(P.drawers || {}).filter((k) => /^(cx|cd)/.test(k)).forEach((k) => { const f = P.drawers[k]; if (f._aud) return; const g = function () { return wrapObj(f.apply(this, arguments)); }; g._aud = 1; P.drawers[k] = g; });
   Object.keys(P.modals || {}).filter((k) => /^(cx|cd)/.test(k)).forEach((k) => { const f = P.modals[k]; if (f._aud) return; const g = function () { return wrapObj(f.apply(this, arguments)); }; g._aud = 1; P.modals[k] = g; });
-  ['cxWiz', 'cxEdit', 'cxReport'].forEach((k) => { if (P.modals[k]) P.modals[k] = () => ({ title: 'Not available', body: '<div class="note">Transfers, record edits and data reports are handled by Sales ops and the SE app. You can reassign only a deactivated SE’s customers (Customers › Reassign).</div>', foot: '<span class="sp"></span><button class="btn primary" data-act="close" data-w="modal">OK</button>' }); });
+  ['cxWiz', 'cxEdit', 'cxReport'].forEach((k) => { if (P.modals[k]) P.modals[k] = () => ({ title: 'Not available', body: '<div class="note">Transfers, record edits and data reports are handled centrally and in the SE app. You can reassign only a deactivated SE’s customers (Customers › Reassign).</div>', foot: '<span class="sp"></span><button class="btn primary" data-act="close" data-w="modal">OK</button>' }); });
   [['cxWizOpen', 'Assigning or transferring customers'], ['cxBulkAssign', 'Assigning or transferring customers'], ['cxWizGo', 'Transferring customers'], ['cxTr', 'Approving SE transfer requests'], ['cxDup', 'Flagging duplicates'], ['cxKycCorr', 'KYC review'],
     ['cxBeat', 'Adding visits to beat plans'], ['cxBeatD', 'Adding visits to beat plans'], ['cxBulkBeat', 'Adding visits to beat plans'], ['cxBulkTask', 'Assigning follow-ups'], ['cxCaseTask', 'Assigning follow-ups'], ['cxB', 'Confirming shop closures'], ['cxEditSave', 'Editing customer records'], ['cxReportSave', 'Data correction']]
     .forEach(([k, l]) => { if (P.A[k]) P.A[k] = NA(l); });
