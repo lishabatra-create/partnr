@@ -79,12 +79,12 @@
 
 /* ---------- Tables: Table, end to end ---------- */
 /* the table runs to the card's edges (js/mod-finals.js measures and adds .fx-e2e) */
-.pt-on .app .main .fx-e2e:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { border: 0 !important; border-top: 1px solid #e9ecf1 !important; border-radius: 0 !important; box-shadow: none !important; background: #fff !important; }
-.pt-on .app .main .fx-e2e.fx-last:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { border-radius: 0 0 7px 7px !important; }
-.pt-on .app .main .fx-e2e:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) table { border: 0 !important; border-radius: 0 !important; }
-.pt-on .app .main .fx-e2e:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) table > :is(thead, tbody, tfoot) > tr > :is(th, td):first-child { padding-left: 16px !important; }
-.pt-on .app .main .fx-e2e:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) table > :is(thead, tbody, tfoot) > tr > :is(th, td):last-child { padding-right: 16px !important; }
-.pt-on .app .main .fx-e2e.fx-last:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) table > tbody > tr:last-child > td { border-bottom: 0 !important; }
+.pt-on :is(.app .main, .modal, .drawer) .fx-e2e:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { border: 0 !important; border-top: 1px solid #e9ecf1 !important; border-radius: 0 !important; box-shadow: none !important; background: #fff !important; }
+.pt-on :is(.app .main, .modal, .drawer) .fx-e2e.fx-last:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { border-radius: 0 0 7px 7px !important; }
+.pt-on :is(.app .main, .modal, .drawer) .fx-e2e:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) table { border: 0 !important; border-radius: 0 !important; }
+.pt-on :is(.app .main, .modal, .drawer) .fx-e2e:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) table > :is(thead, tbody, tfoot) > tr > :is(th, td):first-child { padding-left: 16px !important; }
+.pt-on :is(.app .main, .modal, .drawer) .fx-e2e:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) table > :is(thead, tbody, tfoot) > tr > :is(th, td):last-child { padding-right: 16px !important; }
+.pt-on :is(.app .main, .modal, .drawer) .fx-e2e.fx-last:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) table > tbody > tr:last-child > td { border-bottom: 0 !important; }
 /* rows: light blue under the mouse */
 .pt-on .app .main table:has(> thead):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) > tbody > tr:hover > td { background-color: #f4f8ff !important; }
 .pt-on .app .main table:has(> thead):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) > tbody > tr:is(.sel, .on, [aria-selected="true"]) > td { background-color: #eef3fd !important; }
@@ -133,9 +133,9 @@
 @container (max-width: 190px) { .pt-on .app .ov .ov-sl a:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { grid-template-columns: minmax(0, 1fr) !important; row-gap: 4px !important; } .pt-on .app .ov .ov-sl a > b.num:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { justify-self: start; } }
 
 /* 22 Dec user: every table is the Figma "Table, end to end": straight edges, no rounded corners on the header band */
-.pt-on .app .main .fx-e2e:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { border-radius: 0 !important; }
-.pt-on .app .main .fx-e2e.fx-last:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { border-radius: 0 0 7px 7px !important; }
-.pt-on .app .main .fx-e2e:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) :is(table, thead, thead tr, thead th) { border-radius: 0 !important; }
+.pt-on :is(.app .main, .modal, .drawer) .fx-e2e:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { border-radius: 0 !important; }
+.pt-on :is(.app .main, .modal, .drawer) .fx-e2e.fx-last:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { border-radius: 0 0 7px 7px !important; }
+.pt-on :is(.app .main, .modal, .drawer) .fx-e2e:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) :is(table, thead, thead tr, thead th) { border-radius: 0 !important; }
 /* Action Centre is built from rows, not a table: same treatment */
 .pt-on .app .main .ac > .ac-tb:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { margin-left: -16px !important; margin-right: -16px !important; border-left: 0 !important; border-right: 0 !important; border-radius: 0 !important; }
 .pt-on .app .main .ac .ac-hd:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { border-radius: 0 !important; padding-left: 16px !important; padding-right: 16px !important; }
@@ -155,9 +155,9 @@
 /* 22 Dec user: campaign checks are informative (info colours) */
 .pt-on .cq5-note.info:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { background: #eef3fd !important; color: #2450a3 !important; }
 /* end-to-end table boxes never pad the sides (the campaign contribution tables had 4px/6px) */
-.pt-on .app .main .fx-e2e:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { padding-left: 0 !important; padding-right: 0 !important; }
+.pt-on :is(.app .main, .modal, .drawer) .fx-e2e:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { padding-left: 0 !important; padding-right: 0 !important; }
 /* campaign contribution tables: the list scrolls instead of cutting the last row; gap names stay on one line */
-.pt-on .app .main .cq-tscroll.fx-e2e:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { overflow-y: auto !important; }
+.pt-on :is(.app .main, .modal, .drawer) .cq-tscroll.fx-e2e:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { overflow-y: auto !important; }
 .pt-on .app .main .cpx-f2t:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) td { white-space: nowrap; }
 
 /* 22 Dec user: a KPI shown with its insight has no blue fill behind it (the copy sat inside a copy of the page background) */
@@ -307,7 +307,7 @@
 .pt-on :is(.app, .modal, .drawer) table:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) .t4-tags { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: center !important; gap: 4px !important; }
 .pt-on :is(.app, .modal, .drawer) table:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) .t4-tags > * { flex: none !important; white-space: nowrap !important; margin: 0 !important; }
 .pt-on :is(.app, .modal, .drawer) table:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) .t2-acts { display: inline-flex !important; gap: 8px !important; }
-.pt-on .app .main .fx-e2e + .tfoot:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { margin: 0 0 -4px !important; padding: 12px 0 0 !important; border: 0 !important; }
+.pt-on :is(.app .main, .modal, .drawer) .fx-e2e + .tfoot:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { margin: 0 0 -4px !important; padding: 12px 0 0 !important; border: 0 !important; }
 .pt-on :is(.app, .modal, .drawer) .tfoot:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) :is(.tf-sum, .tf-ipp) { font: 400 14px/20px Poppins, Inter, sans-serif !important; color: #4b5563 !important; }
 .pt-on :is(.app, .modal, .drawer) .tfoot:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) .pg .num { font: 500 14px/20px Poppins, Inter, sans-serif !important; }
 .pt-on :is(.app, .modal, .drawer) .t4-pc:has(> small.pt-good):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) .ds-pbar > i { background: linear-gradient(90deg, #a3dfc0, #3daf78) !important; }
@@ -316,7 +316,7 @@
 .pt-on :is(.app, .modal, .drawer) table:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) td:has(> .t4-tags) { overflow: hidden !important; max-width: 160px !important; }
 .pt-on :is(.app, .modal, .drawer) table:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) .t4-tags { overflow: hidden !important; max-width: 100% !important; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent) ; mask-image: linear-gradient(90deg, #000 85%, transparent); }
 .pt-on :is(.app, .modal, .drawer) table:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) .t4-tags:not(:has(> :nth-child(2))) { -webkit-mask-image: none; mask-image: none; }
-.pt-on .app .main .fx-e2e.ds-tframe:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { border-left: 0 !important; border-right: 0 !important; border-bottom: 1px solid #e9ecf1 !important; box-shadow: none !important; }
+.pt-on :is(.app .main, .modal, .drawer) .fx-e2e.ds-tframe:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { border-left: 0 !important; border-right: 0 !important; border-bottom: 1px solid #e9ecf1 !important; box-shadow: none !important; }
 
 /* ===== 22 Dec user: infographics approved (Figma Final · Infographics 68:83). Colours come from js/mod-infographics.js ===== */
 /* Column chart: bars 24 wide (16 when side by side), top corners 4, flat colour; grid lines #e9ecf1, zero line #e1e3e8;
@@ -444,3 +444,5 @@
 /* 22 Dec user: "the pop-up drop shadow is too harsh" → Figma effect style Shadow/Pop-up: 0 0 12 #111318 8%, 0 10 28 #111318 12% (pop-ups, side sheets, menus) */
 body.pt-on { --shadow-float: 0 0 12px rgba(17, 19, 24, .08), 0 10px 28px rgba(17, 19, 24, .12); }
 body.pt-on :is(.modal, .drawer, .pop):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { box-shadow: 0 0 12px rgba(17, 19, 24, .08), 0 10px 28px rgba(17, 19, 24, .12) !important; }
+.pt-on :is(.modal, .drawer) .fx-e2e.fx-last:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { border-radius: 0 !important; }
+.pt-on :is(.modal, .drawer) .db > .fx-e2e:first-child:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { margin-top: -16px !important; border-top: 0 !important; }

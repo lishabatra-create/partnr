@@ -64,12 +64,16 @@
   });
 
   /* Table, end to end: stretch the table box to the card's inside edges */
-  const e2e = (root) => root.querySelectorAll('.app .main table').forEach((t) => {
-    if (!t.tHead || t.closest('.modal, .drawer')) return;
-    const box = t.closest('.tscroll, .cq-tscroll, .ov-tw, .ds-tframe') || t;
+  /* 22 Dec user: pop-up and side sheet tables too (Figma table "In a pop-up" is end to end): they run to the edges of the pop-up's body */
+  const e2e = (root) => root.querySelectorAll('.app .main table, .modal table, .drawer table').forEach((t) => {
+    if (!t.tHead) return;
+    let box = t.closest('.tscroll, .cq-tscroll, .ov-tw, .ds-tframe') || t;
+    /* a table in its own scrolling frame (common in pop-ups, e.g. .t2-mt): the frame stretches, or it would clip the table */
+    const pe = t.parentElement;
+    if (box === t && pe && !pe.matches(CARD + ', .db') && /auto|hidden|scroll/.test(getComputedStyle(pe).overflowX)) box = pe;
     /* the table was stretched before a wrapper appeared: undo it, the wrapper stretches instead */
     if (box !== t && t.classList.contains('fx-e2e')) { t.classList.remove('fx-e2e', 'fx-last'); ['margin-left', 'margin-right', 'margin-bottom', 'width', 'max-width'].forEach((p) => t.style.removeProperty(p)); }
-    const card = box.parentElement && box.parentElement.closest(CARD + ', .cc5, .card');
+    const card = box.parentElement && (box.parentElement.closest(CARD + ', .cc5, .card') || box.parentElement.closest('.modal > .db, .drawer > .db, .modal .db, .drawer .db'));
     if (!card) return;
     if (box.classList.contains('fx-e2e')) {
       /* measured before the card's spacing arrived: if it no longer meets the card's edges, measure again */
