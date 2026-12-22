@@ -147,7 +147,13 @@
     el.insertAdjacentHTML('beforeend', (el.querySelector(':scope > .ta') ? '<span class="tsep"></span>' : '') + `<button class="tx" data-act="toastClose" data-tid="${t.id}" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>`);
   });
   P.A.toastClose = (d) => { P.S.toasts = (P.S.toasts || []).filter((x) => String(x.id) !== String(d.tid)); };
-  const run = () => { if (busy || !on()) return; busy = true; requestAnimationFrame(() => { try { pu(); toasts(); document.querySelectorAll('.app, .modal, .drawer').forEach((r) => { words(r); cards(r); cols(r); coh(r); }); e2e(document); } catch (e) { /* never block a render */ } busy = false; }); };
+  /* 22 Dec user: tag rows in table cells (My Team › Needs attention) scroll sideways instead of being cut; fade shows there is more */
+  const tagScroll = () => document.querySelectorAll('td .t4-tags').forEach((el) => {
+    const o = el.scrollWidth > el.clientWidth + 1; el.classList.toggle('fx-ovf', o);
+    el.classList.toggle('fx-end', o && el.scrollLeft + el.clientWidth >= el.scrollWidth - 1);
+    if (o && !el.dataset.fxs) { el.dataset.fxs = 1; el.addEventListener('scroll', () => el.classList.toggle('fx-end', el.scrollLeft + el.clientWidth >= el.scrollWidth - 1), { passive: true }); }
+  });
+  const run = () => { if (busy || !on()) return; busy = true; requestAnimationFrame(() => { try { pu(); toasts(); tagScroll(); document.querySelectorAll('.app, .modal, .drawer').forEach((r) => { words(r); cards(r); cols(r); coh(r); }); e2e(document); } catch (e) { /* never block a render */ } busy = false; }); };
   P.finalsFigma = run; (P.after = P.after || []).push(run);
   try { new MutationObserver((ms) => { if (ms.some((m) => m.addedNodes.length)) run(); }).observe(document.body, { childList: true, subtree: true }); } catch (e) { /* P.after covers renders */ }
   let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { document.querySelectorAll('.fx-e2e').forEach((b) => { b.classList.remove('fx-e2e', 'fx-last'); ['margin-left', 'margin-right', 'margin-bottom', 'width', 'max-width'].forEach((p) => b.style.removeProperty(p)); }); run(); }, 150); });
