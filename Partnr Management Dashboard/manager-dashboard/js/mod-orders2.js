@@ -792,7 +792,7 @@
     const rr = (xs) => { const dn = xs.filter((o) => isDel(o) || isRet(o)); return dn.length ? dn.filter(isRet).length / dn.length : 0; }; const r1 = rr(os), r0 = rr(ords(w.pa, w.pb)); const dR = (r1 - r0) * 100;
     const retH = `<span class="or3-rr" title="Returned ÷ delivered or returned orders placed in the period">Returned <b class="num ${r1 >= RET_T ? 'neg' : ''}">${pc(r1, 1)}</b> </span>`;
     void sl; void esc0; void sw; // 25 Nov user: delays are a column in Order performance (same City · Dark store · SE switch), no separate card, no Store Ops CTA
-    let outC = card('Outcomes per day', retH, out, 's6 or9-colc ds-fig');
+    let outC = card('Outcomes per day', retH, out, 's6 or9-colc or9-out ds-fig');
     if (w.a === w.b) { // 25 Nov user: daily bars mean nothing for one day · that day's orders by where they are now
       const P0 = [['Delivered', os.filter(isDel).length, '#3d63b8'], ['On the way', os.filter((o) => awaiting(o) && !delayed(o)).length, '#9db7ec'], ['Delayed', os.filter(delayed).length, '#efa266'], ['Cancelled', os.filter(isCan).length, '#e3827a'], ['Returned', os.filter(isRet).length, '#8a93a8']]; const T = Math.max(1, os.length);
       outC = card('Order status', `<span class="or3-note">${N(os.length)} orders ${w.a ? 'yesterday' : 'today'}</span>`, `<div class="or5-rows or5-st">${P0.map(([l, x, c]) => `<div class="r"><span class="l">${l}</span><span class="t"><i style="width:${Math.round(x / Math.max(1, ...P0.map((q) => q[1])) * 100)}%;background:${c}"></i></span><b class="num">${pc(x / T)}</b></div>`).join('')}</div>`, 's6 or7-out'); /* 24 Nov user: one bar per status with its share, instead of a tall legend list */
