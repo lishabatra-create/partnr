@@ -92,11 +92,11 @@
   function dayBlock(d) {
     const now = D.nowMin || 0; const cnt = (k) => d.pl.filter((s) => st(s)[0] === k).length;
     const onN = cnt('On schedule'), behN = cnt('Behind schedule'), doneN = cnt('Completed'), nsN = d.ns.length; const offN = Math.max(0, d.ses.length - d.pl.length);
-    const G = { g: 'linear-gradient(90deg,#a3dcc0,#5cb88e)', b: 'linear-gradient(90deg,#d3defa,#9db7ec)', a: 'linear-gradient(90deg,#f9cfa6,#efa266)', r: 'linear-gradient(90deg,#f3bcb6,#e3827a)', n: 'linear-gradient(90deg,#e3e7ef,#c3cad6)' };
+    const G = { g: '#3daf78', b: '#9db7ec', a: '#e0a526', r: '#e5554a', n: '#9ca3af' }; /* 22 Dec: Figma Split bar, flat colours */
     const parts = [['done', 'finished their plan', doneN, G.g], ['on', 'on schedule', onN, G.b], ['beh', 'behind schedule', behN, G.a], ['ns', 'not started', nsN, G.r], ['off', 'off today', offN, G.n]].filter((x) => x[2] > 0);
     const tot = parts.reduce((a, x) => a + x[2], 0) || 1;
     const bar = `<span class="b2d-bar" role="img" aria-label="${parts.map((x) => `${x[2]} ${x[1]}`).join(', ')}">${parts.map(([, l, n, g]) => `<i style="flex:${n / tot};background:${g}" title="${P.num(n)} ${l}"></i>`).join('')}</span>`;
-    const keys = `<div class="b2d-keys">${parts.map(([, l, n, g]) => `<span class="b2d-k" style="--c:${g}"><b class="num">${P.num(n)}</b> ${l}</span>`).join('')}</div>`;
+    const keys = `<div class="b2d-keys">${parts.map(([, l, n, g]) => `<span class="b2d-k" style="--c:${g}">${l.charAt(0).toUpperCase() + l.slice(1)} <b class="num">${P.num(n)}</b></span>`).join('')}</div>`;
     const vAll = P.sum(d.pl, (s) => vis(s).length), vDone = P.sum(d.pl, (s) => vis(s).filter((v) => v.status === 'done').length), vDue = P.sum(d.pl, (s) => vis(s).filter((v) => v.tMin <= now || v.status === 'done').length);
     const odN = P.sum(d.od, (x) => x.xs.length); const fDone = d.fo.filter((x) => x.v.status === 'done').length;
     const tile = (o) => `<a class="b2d-t" href="#/beat?tab=execution&open=${o.open}" title="${esc(o.tip)}"><span class="b2d-tl">${o.l}</span>
@@ -106,13 +106,13 @@
        No sentence repeating the tiles, no small bars (two of the four tiles had none, which left holes), icons and tick marks gone. */
     return `<section class="card b2d">
       <div class="b2d-h"><h3>Today’s beats so far</h3><span class="b2d-at">At ${esc(D.nowL || '')}</span></div>
-      <a class="b2d-se" href="#/beat?tab=execution&open=b2Sched" title="See where each SE stands">${bar}${keys}</a>
       <div class="b2d-g">
         ${tile({ l: 'Visits done', v: P.num(vDone), of: vAll, open: 'b2Sched', s: `<span class="b2d-p ${pk}">${P.pct(pct)}</span> of visits due by now`, tip: 'Visits done today out of all planned visits. The share compares visits done with the visits due by now.' })}
         ${tile({ l: 'Priority visits done', v: P.num(d.prD.length), of: d.pr.length, open: 'bxPrio', s: odN ? `Overdue by 30+ min: <b class="num">${P.num(odN)}</b>` : 'None overdue', tip: 'High-priority visits: follow-ups, reorders and first orders. Overdue = still not done 30+ minutes after the planned time, or marked missed.' })}
         ${tile({ l: 'First orders won', v: P.num(d.won.length), of: d.fo.length, open: 'b2New', s: `From <b class="num">${P.num(fDone)}</b> shops visited so far`, tip: 'First-order visits planned today that ended in the shop’s first order.' })}
         ${tile({ l: 'Orders from beats', v: P.num(d.ords.length), of: null, open: 'b2Ord', s: `Worth <b class="num">${P.inr(d.val)}</b>`, tip: `Orders the SEs placed on today’s visits and calls (not cancelled). Average ${P.inr(d.ords.length ? d.val / d.ords.length : 0)} an order.` })}
-      </div></section>`;
+      </div>
+      <a class="b2d-se" href="#/beat?tab=execution&open=b2Sched" title="See where each SE stands">${bar}${keys}</a></section>`; /* 22 Dec user: KPIs above, the bar below */
   }
   P.css(`
   body .app.r-beat .b2d{display:flex;flex-direction:column;gap:16px;padding:20px!important}body .app.r-beat .b2d > *{margin:0!important}

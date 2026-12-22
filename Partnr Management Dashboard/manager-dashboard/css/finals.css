@@ -533,3 +533,12 @@ body.pt-on .app td .t4-tags:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(
 body.pt-on .app td .t4-tags:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f)::-webkit-scrollbar { display: none; }
 body.pt-on .app td .t4-tags.fx-ovf:not(.fx-end):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent); }
 body.pt-on .app td .t4-tags > *:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { flex: none !important; }
+
+/* 22 Dec user: Beat plans › Today's beats so far — KPIs above, bar below; the bar follows the Figma Split bar (16 tall, corner 2, 2px gaps, flat), key = 8 mark, label 12 Regular #4b5563, number 12 Geist Medium #111318 */
+body.pt-on .app .b2d .b2d-se:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { display: flex !important; flex-direction: column !important; gap: 12px !important; text-decoration: none !important; }
+body.pt-on .app .b2d .b2d-bar:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { height: 16px !important; border-radius: 2px !important; gap: 2px !important; overflow: hidden !important; background: #fff !important; box-shadow: none !important; }
+body.pt-on .app .b2d .b2d-bar > i:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { border-radius: 0 !important; height: 100% !important; margin: 0 !important; }
+body.pt-on .app .b2d .b2d-keys:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { gap: 8px 24px !important; }
+body.pt-on .app .b2d .b2d-k:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { gap: 8px !important; font: 400 12px/18px Poppins, Inter, sans-serif !important; color: #4b5563 !important; letter-spacing: -.01em; }
+body.pt-on .app .b2d .b2d-k::before:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { width: 8px !important; height: 8px !important; border-radius: 2px !important; background: var(--c) !important; }
+body.pt-on .app .b2d .b2d-k b:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { font: 500 12px/18px Geist, Inter, sans-serif !important; color: #111318 !important; }
