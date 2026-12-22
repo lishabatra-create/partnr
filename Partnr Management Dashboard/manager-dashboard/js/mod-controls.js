@@ -118,7 +118,7 @@
     // keeps the swatch and the name; counts, shares and values beside the name are hidden
     { const NUM = /^[\s(·:+\u2212\-\u2013\u25b2\u25bc\u2191\u2193]*\u20b9?\s*\d[\d.,]*\s*(%|L|K|Cr|pts|x|\u00d7)?\s*\)?$/;
       const isSw = (e) => e && !e.textContent.trim() && !e.children.length && (/background/.test(e.getAttribute('style') || '') || (e.tagName === 'I' && e.offsetWidth > 0 && e.offsetWidth <= 16 && e.offsetHeight <= 16 && getComputedStyle(e).backgroundColor !== 'rgba(0, 0, 0, 0)'));
-      main.querySelectorAll('i, span[style*="background"]').forEach((sw) => { if (!isSw(sw)) return; const item = sw.parentElement; const grp = item && item.parentElement; if (!grp || item.matches('td, th, tr, .c5-pill, .pill, button.pseg') || grp.closest('.cap-tt, .vz-tip, [role="tooltip"], [class*="-tip"], [class*="tt2"], table')) return;
+      main.querySelectorAll('i, span[style*="background"]').forEach((sw) => { if (!isSw(sw)) return; const item = sw.parentElement; const grp = item && item.parentElement; if (!grp || item.matches('td, th, tr, .c5-pill, .pill, button.pseg') || grp.closest('.cap-tt, .vz-tip, [role="tooltip"], [class*="-tip"], [class*="tt2"], table, .ds-fig')) return;
         if ([...grp.children].some((c) => c.children.length > 4 || /(^|\s)(h|hd|head)(\s|$)/.test(c.className))) return; // a list or table built from divs, not a legend
         let n = 0; for (const c of grp.children) if ([...c.children].some(isSw)) n++; if (n < 2) return;
         item.querySelectorAll('b, strong, em, small, span, .num').forEach((x) => { if (x === sw || x.children.length) return; if (NUM.test(x.textContent.trim())) x.classList.add('ds-lgn'); });
@@ -267,7 +267,7 @@
   const isBlue = (v) => v && v[2] > v[0] + 40 && v[2] > v[1] + 15 && v[2] > 120 && v[1] >= v[0] - 5; // blue, not purple
   const snap = (v) => { const l = (0.299 * v[0] + 0.587 * v[1] + 0.114 * v[2]) / 255; return l < 0.38 ? STEP[0] : l < 0.62 ? STEP[1] : STEP[2]; };
   const ALLOWED = new Set(STEP.map((h) => rgb(h).join(',')));
-  const SKIP = 'button, .btn, .pseg, .tabs, .badge, .c5-pill, .pill, .side, .top, [class*="coh"], .cohort, input, select, .av, img, .leaflet-container, .ds-ai, .ai-sum, .ds-ai-card, a.on, [role="tab"], .sys';
+  const SKIP = 'button, .btn, .pseg, .tabs, .badge, .c5-pill, .pill, .side, .top, [class*="coh"], .cohort, input, select, .av, img, .leaflet-container, .ds-ai, .ai-sum, .ds-ai-card, a.on, [role="tab"], .sys, .ds-fig'; // 22 Dec: charts rebuilt from the newer Figma file keep their own colours
   const run = () => {
     document.querySelectorAll('.app .main *, .modal .db *, .drawer .db *').forEach((e) => {
       if (e.namespaceURI === 'http://www.w3.org/2000/svg') {

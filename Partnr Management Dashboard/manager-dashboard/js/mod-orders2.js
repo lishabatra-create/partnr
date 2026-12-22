@@ -591,8 +591,12 @@
   function anSrc2(w, os) {
     // 25 Nov user: SE-assisted and self-placed in one chart that follows the period (hours for one day); the "SE visit or call before the order" card is removed
     const n = Math.max(1, os.length); const B = buckets(w);
-    const chart = P.ch.bars({ labels: B.map((b) => b.l), h: 230, stack: true, skipLabel: B.length > 16 ? 5 : B.length > 8 ? 2 : 1, series: Object.keys(CHL).map((k2) => ({ l: CHL[k2], c: CH_C[k2], v: B.map((b) => b.os.filter((o) => chOf(o) === k2).length) })) }); void n; /* 4 Dec user: the chart component draws its own key */
-    return card('SE-assisted and self-placed orders', '', chart, 's6');
+    // 22 Dec user: newer Figma Column chart (Many parts, 69:307) with its Legend (68:88): parts in the chart-part blues, darkest at the bottom
+    const PART = ['#163a7f', '#2450a3', '#5b8be0']; const ks = Object.keys(CHL);
+    const series = ks.map((k2, i) => ({ l: CHL[k2], c: PART[i], v: B.map((b) => b.os.filter((o) => chOf(o) === k2).length), tot: os.filter((o) => chOf(o) === k2).length }));
+    const chart = colChart9({ labels: B.map((b) => b.l), series, fut: B.map((b) => !!b.fut), skip: B.length > 16 ? 5 : B.length > 8 ? 2 : 1 });
+    const legend = `<div class="or9-lg">${series.map((x) => `<span><i style="background:${x.c}"></i>${esc(x.l)}<b>${pc(x.tot / n)}</b></span>`).join('')}</div>`;
+    return card('SE-assisted and self-placed orders', '', chart + legend, 's6 or9-colc ds-fig');
   }
 
   /* 2 · Visit-to-Order Conversion: is the beat plan working? funnels for planned visits, unplanned visits and calls, then the trend */
@@ -686,9 +690,26 @@
     const grid = [0, 25, 50, 75].map((t) => `<i style="top:${t}%"></i>`).join('') + '<i class="z" style="top:100%"></i>';
     const hits = o.labels.map((l, i) => (o.v[i] == null ? '<span></span>' : `<span class="or9-hit" tabindex="0"><div class="or3-tip"><b>${esc(l)}</b><span>${esc(o.name)}<em class="num">${o.fmt(o.v[i])}</em></span></div></span>`)).join('');
     const dates = o.labels.map((l, i) => `<span class="${i === n - 1 ? 'now' : ''}">${i === n - 1 || (i % o.skip === 0 && n - 1 - i >= o.skip) ? esc(l) : ''}</span>`).join('');
-    return `<div class="or9-lc"><div class="or9-sc"><div>${scale}</div></div><div class="or9-ch"><div class="or9-pl">${grid}
+    return `<div class="or9-lc ds-fig"><div class="or9-sc"><div>${scale}</div></div><div class="or9-ch"><div class="or9-pl">${grid}
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="or9g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2450A3" stop-opacity="0.18"/><stop offset="1" stop-color="#2450A3" stop-opacity="0"/></linearGradient></defs><path d="${area}" fill="url(#or9g)"/><path d="${d}" fill="none" stroke="#2450A3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
       <b class="or9-dot" style="left:${last[0]}%;top:${last[1]}%" title="${esc(o.labels[li])}: ${o.fmt(o.v[li])}"></b><div class="or9-hits" style="grid-template-columns:repeat(${n},1fr)">${hits}</div></div>
+      <div class="or9-dt" style="grid-template-columns:repeat(${n},1fr)">${dates}</div></div></div>`;
+  }
+
+  /* 22 Dec user: column chart from the newer Figma file (Column chart 69:307): stacked parts 2 apart, rounded top on the top part, columns at most
+     24 wide on the zero line, scale and grid as the line chart, the last date in bold. Fills the card height; heights are percentages so nothing stretches. */
+  function colChart9(o) {
+    const n = o.labels.length; const tots = o.labels.map((_, i) => P.sum(o.series, (x) => x.v[i] || 0)); const top = Math.max(1, ...tots);
+    const raw = top / 4; const mag = Math.pow(10, Math.floor(Math.log10(raw))); const step = [1, 2, 2.5, 5, 10].map((k) => k * mag).find((k) => k >= raw); const max = step * 4;
+    const scale = [4, 3, 2, 1, 0].map((k) => `<span style="top:${100 - k * 25}%">${N(step * k)}</span>`).join('');
+    const grid = [0, 25, 50, 75].map((t) => `<i style="top:${t}%"></i>`).join('') + '<i class="z" style="top:100%"></i>';
+    const cols = o.labels.map((l, i) => { if (o.fut && o.fut[i]) return '<span></span>';
+      const parts = o.series.map((x) => [x, x.v[i] || 0]).filter(([, v]) => v > 0);
+      const segs = parts.slice().reverse().map(([x, v]) => `<em style="height:${(v / max) * 100}%;background:${x.c}"></em>`).join('');
+      const tip = `<div class="or3-tip"><b>${esc(l)}</b>${o.series.map((x) => `<span><i style="background:${x.c}"></i>${esc(x.l)}<em class="num">${N(x.v[i] || 0)}</em></span>`).join('')}<span class="t">Total<em class="num">${N(tots[i])}</em></span></div>`;
+      return `<span class="or9-col" tabindex="0"><span class="or9-stk">${segs}</span>${tip}</span>`; }).join('');
+    const dates = o.labels.map((l, i) => `<span class="${i === n - 1 ? 'now' : ''}">${i === n - 1 || (i % o.skip === 0 && n - 1 - i >= o.skip) ? esc(l) : ''}</span>`).join('');
+    return `<div class="or9-lc or9-cc ds-fig"><div class="or9-sc"><div>${scale}</div></div><div class="or9-ch"><div class="or9-pl">${grid}<div class="or9-cols" style="grid-template-columns:repeat(${n},1fr)">${cols}</div></div>
       <div class="or9-dt" style="grid-template-columns:repeat(${n},1fr)">${dates}</div></div></div>`;
   }
 
