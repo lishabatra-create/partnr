@@ -1,0 +1,24 @@
+/* 22 Dec user: page header toolbar, same on every page (CM and VP).
+   - The last control lines up with the right edge of the content (no empty grid column left over).
+   - One 8px gap everywhere: between filters, filters and the period switch, and before the buttons.
+   - Action buttons are set apart from the filters by a subtle pipe. */
+@media (min-width: 1100px) {
+  body .app .main .hero2.ds-hrow:not(#a):not(#b):not(#c) { display: flex !important; align-items: center; gap: 8px !important; flex-wrap: nowrap; }
+  body .app .main .hero2.ds-hrow:not(#a):not(#b):not(#c) > .hero2-t { order: 0; flex: 1 1 auto; min-width: 0; margin-right: 8px !important; }
+  body .app .main .hero2.ds-hrow:not(#a):not(#b):not(#c) > .fbar-main { order: 1; flex: none; }
+  body .app .main .hero2.ds-hrow:not(#a):not(#b):not(#c) > :is(.pseg, .hero2-per) { order: 2; flex: none; }
+  body .app .main .hero2.ds-hrow:not(#a):not(#b):not(#c) > .hero2-acts { order: 3; flex: none; display: flex; align-items: center; gap: 8px; }
+}
+/* an empty button area takes no space (it was leaving a gap at the right) */
+body .app .main .hero2.ds-hrow > .hero2-acts:empty:not(#a):not(#b):not(#c) { display: none !important; }
+/* inside the filter group: no extra margins, no empty slot */
+body .app .main .fbar.fbar-main:not(#a):not(#b) { gap: 8px; align-items: center; }
+body .app .main .fbar.fbar-main > .fbar-end:empty:not(#a):not(#b) { display: none; }
+body .app .main .fbar.fbar-main > .fbar-st:not(#a):not(#b) { margin: 0 !important; gap: 8px; }
+body .app .main .fbar.fbar-main > .fbar-st > .btn:not(#a):not(#b) { margin: 0 !important; }
+/* the pipe before the page's buttons (only when filters or a period switch sit before them) */
+body .app .main .hero2.ds-hrow:has(> .fbar-main .fbtn, > .pseg, > .hero2-per) > .hero2-acts:has(.btn):not(:has(.fbtn))::before,
+body .app .main .fbar.fbar-main:has(.fbtn) > .fbar-st::before { content: ''; flex: none; width: 1px; height: 20px; background: #e3e6ed; }
+@media (max-width: 1099px) {
+  body .app .main .hero2.ds-hrow > .hero2-acts::before, body .app .main .fbar.fbar-main > .fbar-st::before { display: none; }
+}
