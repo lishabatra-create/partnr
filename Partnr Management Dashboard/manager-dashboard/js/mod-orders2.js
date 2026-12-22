@@ -725,7 +725,8 @@
     const vv = v.filter((x) => x != null); const h = Math.floor(vv.length / 2); const p0 = P.sum(vv.slice(0, h), (y) => y) / Math.max(1, h), p1 = P.sum(vv.slice(h), (y) => y) / Math.max(1, vv.length - h); const ch = p0 ? p1 / p0 - 1 : 0;
     const dir = vv.length < 4 || w.a === w.b ? '' : `<span class="or3-d ${ch > 0.03 ? 'up' : ch < -0.03 ? 'dn' : ''}" title="Second half of the period vs the first half">${ch > 0.03 ? '▲ Rising' : ch < -0.03 ? '▼ Falling' : 'Flat'}</span>`;
     const sw = seg('or2TrM', [['orders', 'All orders'], ['aov', 'Average order']], m, 'Measure');
-    return card('Order trend', `<span class="or7-hr">${dir}${sw}</span>`, `<div class="or7-unit">${m === 'orders' ? 'Orders placed' : 'Average order value (₹)'}${w.a === w.b ? ' · per hour' : ' · per day'}</div>` + line, 's6');
+    // 22 Dec user: the Rising / Falling tag sits on the same line as "Orders placed · per day"
+    return card('Order trend', `<span class="or7-hr">${sw}</span>`, `<div class="or7-unit"><span>${m === 'orders' ? 'Orders placed' : 'Average order value (₹)'}${w.a === w.b ? ' · per hour' : ' · per day'}</span>${dir}</div>` + line, 's6');
   }
 
   /* 3 · Order Value: average order trend, orders of ₹1,500+ (count for incentives), Partnr share of order value */
