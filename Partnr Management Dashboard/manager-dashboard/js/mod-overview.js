@@ -343,9 +343,9 @@
     // one scale for all nine bars, so a longer bar is always a bigger share
     const mxR = Math.max(0.01, ...PB.flatMap(([, , f]) => Object.values(by).map((xs) => xs.filter(f).length / Math.max(1, xs.length))));
     const col = ([t, tip, f, opp]) => { const rk = Object.entries(by).map(([id, xs]) => { const n = xs.filter(f).length; return { id, name: LVL[L][1](id), n, of: xs.length, r: n / Math.max(1, xs.length) }; }).filter((x) => x.n).sort((a, b) => b.r - a.r).slice(0, 3); /* 21 Dec user: top 3, with bars */
-      return `<div class="ov-sl"><div class="ov-slh" title="${esc(tip)}">${t}</div>${rk.map((x) => `<a href="${withGeo(`#/mechanics?tab=all&opp=${opp}&${fk}=${x.id}`)}" title="${esc(x.name)}: ${P.num(x.n)} of ${P.num(x.of)} customers"><span class="nm">${esc(x.name)}</span><b class="num">${P.pct(x.r)}</b><span class="b"><i style="width:${(x.r / mxR * 100).toFixed(1)}%"></i></span></a>`).join('') || '<p class="muted small">None right now</p>'}</div>`; };
+      return `<div class="ov-sl"><div class="ov-slh" title="${esc(tip)}">${t}</div>${rk.map((x) => `<a href="${withGeo(`#/mechanics?tab=all&opp=${opp}&${fk}=${x.id}`)}" title="${esc(x.name)}: ${P.num(x.n)} of ${P.num(x.of)} customers"><span class="nm">${esc(x.name)}</span><b class="num">${P.num(x.n)}<small class="of"> / ${P.num(x.of)}</small></b>${''/* 22 Dec user: a count out of the total ("18 / 20") says more than a share */}<span class="b"><i style="width:${(x.r / mxR * 100).toFixed(1)}%"></i></span></a>`).join('') || '<p class="muted small">None right now</p>'}</div>`; };
     const LN = { city: 'city', store: 'dark store', se: 'SE' }[L] || 'place';
-    return card(6, 'ov-cb4', `${hd}${bar}${keys}<div class="ov-slw"><div class="ov-slt"><h4>Where customers are slipping</h4><span>Share of each ${LN}’s customers, worst first</span></div><div class="ov-sls">${PB.map(col).join('')}</div></div>`);
+    return card(6, 'ov-cb4', `${hd}${bar}${keys}<div class="ov-slw"><div class="ov-slt"><h4>Where customers are slipping</h4><span>Customers out of each ${LN}’s total, worst first</span></div><div class="ov-sls">${PB.map(col).join('')}</div></div>`);
   }
   P.css(`
   .ov .ov-slw{display:flex;flex-direction:column;gap:12px;padding-top:16px;border-top:1px solid #e8ebf1;flex:1}

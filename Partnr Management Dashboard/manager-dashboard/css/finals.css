@@ -125,3 +125,9 @@
 /* 22 Dec user: every card and section heading is Body M strong (500 14/20); words inside a heading follow it */
 .pt-on .app .main :is(.cx-oi-t, .mo3-h, .ds-ai-h, .cx-oi2-h):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { font: 500 14px/20px Poppins, Inter, sans-serif !important; letter-spacing: 0 !important; color: #111318 !important; }
 .pt-on :is(.app, .modal, .drawer) :is(h2, h3, h4):not(.dh h2) :is(span, b, strong, em):not(.pt-tag):not(.pt-tag *):not([class*="cnt"]):not([class*="badge"]):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { font-size: inherit !important; font-weight: inherit !important; line-height: inherit !important; }
+
+/* Overview, Where customers are slipping: "18 / 20", the total small and grey like the KPI targets */
+.pt-on .app .ov .ov-sl a > b.num .of:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { font: 400 12px/18px Poppins, Inter, sans-serif !important; color: #4b5563 !important; letter-spacing: 0 !important; }
+/* narrow column: the count goes under the name so names are never cut */
+.pt-on .app .ov .ov-sl:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { container-type: inline-size; }
+@container (max-width: 190px) { .pt-on .app .ov .ov-sl a:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { grid-template-columns: minmax(0, 1fr) !important; row-gap: 4px !important; } .pt-on .app .ov .ov-sl a > b.num:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { justify-self: start; } }
