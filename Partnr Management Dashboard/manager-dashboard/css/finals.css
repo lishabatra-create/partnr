@@ -132,3 +132,12 @@
 /* narrow column: the count goes under the name so names are never cut */
 .pt-on .app .ov .ov-sl:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { container-type: inline-size; }
 @container (max-width: 190px) { .pt-on .app .ov .ov-sl a:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { grid-template-columns: minmax(0, 1fr) !important; row-gap: 4px !important; } .pt-on .app .ov .ov-sl a > b.num:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { justify-self: start; } }
+
+/* 22 Dec user: every table is the Figma "Table, end to end": straight edges, no rounded corners on the header band */
+.pt-on .app .main .fx-e2e:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { border-radius: 0 !important; }
+.pt-on .app .main .fx-e2e.fx-last:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { border-radius: 0 0 7px 7px !important; }
+.pt-on .app .main .fx-e2e:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) :is(table, thead, thead tr, thead th) { border-radius: 0 !important; }
+/* Action Centre is built from rows, not a table: same treatment */
+.pt-on .app .main .ac > .ac-tb:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { margin-left: -16px !important; margin-right: -16px !important; border-left: 0 !important; border-right: 0 !important; border-radius: 0 !important; }
+.pt-on .app .main .ac .ac-hd:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { border-radius: 0 !important; padding-left: 16px !important; padding-right: 16px !important; }
+.pt-on .app .main .ac :is(.ac-r, .ac-sh):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { padding-left: 16px !important; padding-right: 16px !important; }
