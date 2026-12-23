@@ -3496,3 +3496,6 @@ body .app .main .c5-row > .in2-gate:not(#a):not(#b) { grid-column: span 8 !impor
 body .app .main .c5-row > .in2-comp3:not(#a):not(#b) { grid-column: span 4 !important; }
 .in2-comp3 .in2-rl { gap: 40px; } /* 23 Dec user: more space between the ring and the legend */
 @media (max-width: 1100px) { body .app .main .c5-row > :is(.in2-gate, .in2-comp3):not(#a):not(#b) { grid-column: 1 / -1 !important; } }
+/* 23 Dec user: Gate status chart a bit shorter, so Earnings composition beside it has less space under its legend */
+.in2-gate .or9-lc { min-height: 212px; }
+.in2-gate .or9-pl { min-height: 164px; }
