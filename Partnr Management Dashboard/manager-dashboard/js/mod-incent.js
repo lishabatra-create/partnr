@@ -346,10 +346,12 @@
     const ai = w0 ? `<div class="in2-gai">${sm('sparkle', 14)}<span><b>${esc(w0.k)}</b> is the most exposed — ${P.pct(w0.bad)} of its SEs aren’t ${gm === 'm' ? 'on track' : 'open'} (${w0.nb} of ${w0.a.length})${rk.length > 2 ? `, then ${rk.slice(1, -1).map((x) => `${esc(x.k)} ${P.pct(x.bad)}`).join(' and ')}` : ''}.${rk.length > 1 ? ` ${esc(best.k)} is healthiest at ${P.pct(best.bad)}.` : ''}</span><a class="btn xs" href="${href('earnings', { v: gm === 'm' ? 'm-notopen' : 'wk-notopen', co: w0.k })}">Review ${esc(w0.k)} SEs${sm('right', 12)}</a></div>` : '';
     // 1 Dec user: back to the earlier gate card (counts per gate + stacked columns per cohort), which read better than the split bars
     // 23 Dec user: Figma Small KPI (22:724: Good, Warning, Bad bottom lines), Column chart Many parts (69:371) and Legend with numbers (68:136).
-    // Gate status is a status, so the parts use the Figma status colours (on track green, behind pace yellow, at risk red), on track at the bottom.
-    const GS = [['open', '#3daf78'], ['atrisk', '#e0a526'], ['locked', '#e5554a']].map(([g, c]) => ({ l: GL[gm][g], c, v: cols.map((x) => x.c(g)), tot: base.filter((s) => st(s) === g).length }));
+    // 23 Dec user: keep the cohort colours: each column is its cohort's colour, on track full, behind pace lighter, at risk lightest (on track at the bottom).
+    // The Legend shows the three shades in grey, since the colour changes per column.
+    const coc = (k) => (D.cohorts[k] || {}).color || '#9ca3af';
+    const GS = [['open', 100, '#4b5563'], ['atrisk', 55, '#9ca3af'], ['locked', 25, '#d1d5db']].map(([g, pc, lg]) => ({ l: GL[gm][g], lg, c: cols.map((x) => (pc === 100 ? coc(x.k) : `color-mix(in srgb, ${coc(x.k)} ${pc}%, #fff)`)), v: cols.map((x) => x.c(g)), tot: base.filter((s) => st(s) === g).length }));
     const chart = P.colChart9 ? P.colChart9({ labels: cols.map((x) => x.k), series: GS, now: false, acts: cols.map((x) => `data-act="go" data-href="${href('earnings', { v: gm === 'm' ? 'm-notopen' : 'wk-notopen', co: x.k })}" title="${esc(x.k + ' cohort · ' + x.a.length + ' SEs')}"`) })
-      + `<div class="or9-lg">${GS.map((x) => `<span><i style="background:${x.c}"></i>${esc(x.l)}<b>${P.num(x.tot)}</b></span>`).join('')}</div>` : bars;
+      + `<div class="or9-lg">${GS.map((x) => `<span><i style="background:${x.lg}"></i>${esc(x.l)}<b>${P.num(x.tot)}</b></span>`).join('')}</div>` : bars;
     return `<section class="cc5 s7 in2-gate">${head('Gate status by cohort', '')}<div class="in2-gts">${tiles}</div>
       <div class="in2-gch">${chart}</div>
       </section>`;

@@ -723,8 +723,9 @@
     const grid = [0, 25, 50, 75].map((t) => `<i style="top:${t}%"></i>`).join('') + '<i class="z" style="top:100%"></i>';
     const cols = o.labels.map((l, i) => { if (o.fut && o.fut[i]) return '<span></span>';
       const parts = o.series.map((x) => [x, x.v[i] || 0]).filter(([, v]) => v > 0);
-      const segs = parts.slice().reverse().map(([x, v]) => `<em style="height:${(v / max) * 100}%;background:${x.c}"></em>`).join('');
-      const tip = `<div class="or3-tip"><b>${esc(l)}</b>${o.series.map((x) => `<span><i style="background:${x.c}"></i>${esc(x.l)}<em class="num">${N(x.v[i] || 0)}</em></span>`).join('')}<span class="t">Total<em class="num">${N(tots[i])}</em></span></div>`;
+      const cc = (x) => (Array.isArray(x.c) ? x.c[i] : x.c); // a part can have its own colour per column (cohort shades)
+      const segs = parts.slice().reverse().map(([x, v]) => `<em style="height:${(v / max) * 100}%;background:${cc(x)}"></em>`).join('');
+      const tip = `<div class="or3-tip"><b>${esc(l)}</b>${o.series.map((x) => `<span><i style="background:${cc(x)}"></i>${esc(x.l)}<em class="num">${N(x.v[i] || 0)}</em></span>`).join('')}<span class="t">Total<em class="num">${N(tots[i])}</em></span></div>`;
       return `<span class="or9-col${o.acts && o.acts[i] ? ' click' : ''}" tabindex="0" ${(o.acts && o.acts[i]) || ''}><span class="or9-stk">${segs}</span>${tip}</span>`; }).join('');
     const sk = o.skip || 1; const nowI = o.now === false ? -1 : n - 1; // categories (not dates): every label shows, none is bold
     const dates = o.labels.map((l, i) => `<span class="${i === nowI ? 'now' : ''}">${o.now === false || i === n - 1 || (i % sk === 0 && n - 1 - i >= sk) ? esc(l) : ''}</span>`).join('');
