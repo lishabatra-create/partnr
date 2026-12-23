@@ -6,6 +6,11 @@ Every visual or content change to the prototype gets one line here: date, page, 
 
 A Claude line always says why the change was made. Older changes (before 30 Nov) were never logged; the two found on 30 Nov are listed at the end.
 
+## 23 Dec 2026 · Journey & progress side sheet (Beat Plans, also the SE profile Journey)
+
+- **You:** The 7 unlabelled day chips are now one "Day: Today" dropdown (Figma Chip, Dropdown). Figma and dashboard.
+- **You:** The "Last known…" line with the AI icon is gone. It wasn't AI, just the last GPS location. It's now a caption on the map with a pin icon: "Last GPS: Okhla dark store · 4 min ago". Figma and dashboard.
+
 ## 23 Dec 2026 · Sales Analytics card outlines
 
 - **Claude:** Pop-up and side sheet footers with no main button: the last button is dark again (it showed white text on white after the button gradient change), e.g. SE profile in Journey & progress.

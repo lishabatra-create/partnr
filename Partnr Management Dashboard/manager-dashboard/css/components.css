@@ -99,3 +99,8 @@ body:not(.role-vp) .app .main .b2-ts .b2-tai:not(#a):not(#b):not(#c):not(#d):not
 
 /* ---------- Beat plan results › Weekly orders from beats: legend (Figma Legend 68:136) ---------- */
 body:not(.role-vp) .app .main .b6-c .b6-leg { margin: 12px 0 0; }
+
+/* ---------- Journey & progress: last GPS as a caption on the map (pin icon, not the AI icon), 23 Dec user ---------- */
+body:not(.role-vp) .sp2-jm { position: relative; }
+body:not(.role-vp) .sp2-jm > .sp2-gps { position: absolute; top: 28px; left: 28px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 8px; background: #fff; box-shadow: 0 0 8px rgba(17, 19, 24, .06); font: 400 12px/18px Poppins, sans-serif; color: #111318; }
+body:not(.role-vp) .sp2-jm > .sp2-gps svg { width: 16px; height: 16px; color: #4f86ef; flex: none; }
