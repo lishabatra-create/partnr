@@ -2712,6 +2712,7 @@ body .modal .cq5m .cq5-est:not(#a):not(#b) { margin: 0; font: 400 13px Inter, sa
 body .modal .cq5m .cq5-g2:not(#a):not(#b) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 body .modal .cq5m select.inp:required:invalid:not(#a):not(#b) { color: #9aa3b8 !important; font-weight: 400 !important; }
 body .modal .cq5m .cq5-plist:not(#a):not(#b) { max-height: 280px; overflow-y: auto; }
+body .modal .cq5m .cq5-none:not(#a):not(#b) { margin: 0; padding: 12px 16px; border-radius: 8px; background: #f4f8ff; font: 400 14px/20px Poppins, sans-serif; color: #4b5563; }
 body .modal .cq5m .cq5-foot:not(#a):not(#b) { display: flex; align-items: center; gap: 8px; }
 
 /* 3 Dec user: VP Territories · Business / Field health toggle, pinned All-India row */
@@ -3374,3 +3375,7 @@ body .inp.fg:not(#a):not(#b):not(#c):focus, body .drawer input.inp:not(#a):not(#
 body .drawer button.cdd:not(#a):not(#b):not(#c) { height: 40px !important; min-height: 40px !important; padding: 0 12px !important; border: 1px solid #e1e3e8 !important; border-radius: 8px !important; background-color: #fff !important; color: #111318 !important; font-family: Poppins, Inter, sans-serif !important; font-size: 14px !important; line-height: 20px !important; font-weight: 400 !important; box-shadow: none !important; }
 body .drawer button.cdd:not(#a):not(#b):not(#c) svg { width: 16px !important; height: 16px !important; color: #4b5563 !important; }
 body .drawer button.cdd[aria-expanded="true"]:not(#a):not(#b):not(#c), body .drawer button.cdd:not(#a):not(#b):not(#c):focus-visible { outline: none !important; border-color: #2450a3 !important; box-shadow: 0 0 0 3px #e3ebfb !important; }
+
+/* 23 Dec user: a filter chip inside an old labelled wrapper ("Show" box): the wrapper becomes invisible, only the chip shows */
+body .cdd-fw:not(#a):not(#b):not(#c) { display: inline-flex !important; align-items: center !important; height: auto !important; padding: 0 !important; margin: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; gap: 0 !important; }
+body .cdd-fw .cdd-fwl:not(#a):not(#b):not(#c) { display: none !important; }

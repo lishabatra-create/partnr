@@ -5145,7 +5145,7 @@
   function sp2Journey(s, R, x) {
     const day = Math.max(0, Math.min(6, +(P.S.tm.spJd || 0)));
     const its = x.ints.filter((i) => i.day === day).sort((a, c) => toMinS(a.time) - toMinS(c.time));
-    const dayP = P.pills([0, 1, 2, 3, 4, 5, 6].map((d) => [String(d), dayLabel(d)]), String(day), (id) => `data-act="spJd" data-v="${id}"`);
+    /* 23 Dec user: the 7 unlabelled day chips made no sense → one "Day" dropdown (Figma Chip, Type=Dropdown) */ const dayP = P.ddF('sp-jd-' + s.id, 'Day', [0, 1, 2, 3, 4, 5, 6].map((d) => [String(d), dayLabel(d)]), String(day), 'spJdC', { on: false, left: 1 });
     const ah = attHist(s)[day];
     const ev = [];
     if (ah.in) ev.push({ t: ah.in, k: 'att', l: 'Attendance punch-in', d: day === 0 ? (P.ATT[s.att.status] || [''])[0] : 'Recorded in the SE app' });
@@ -5159,11 +5159,13 @@
     const tl = ev.length ? `<ol class="sp2-tl">${ev.map((e) => `<li class="${e.k} ${e.id && P.S.tm.spSel === e.id ? 'on' : ''}" ${e.id ? `data-act="spSel" data-id="${e.id}"` : ''}><span class="t">${e.t}</span><span class="i">${sm(ic[e.k] || 'dot')}</span><div><b>${esc(e.l)}</b><i>${esc(e.d)}</i>${e.href ? ` <a href="${e.href}" data-stop="1">Open</a>` : e.iid ? ` <a href="${P.L.int(e.iid)}" data-stop="1">Record</a>` : ''}</div></li>`).join('')}</ol>` : P.empty('No activity recorded', ah.st === 'off' ? 'Weekly off.' : ah.st === 'leave' ? 'On leave.' : 'Nothing was logged on this day.', 'clock');
     const map = day === 0 ? spRouteSvg(s, { h: 440, ar: 1.75, sel: P.S.tm.spSel }) : `<div class="sp2-nomap">${P.ic('pin')}<b>${dayLabel(day)}: visit check-ins only</b><span>Planned routes are kept for today only, and no GPS trail is stored for earlier days in this prototype · so nothing is drawn rather than inventing movement. The timeline lists the recorded check-ins.</span></div>`;
     const loc = spLoc(s);
-    return `<div class="row wrap gap8 sp2-jh">${dayP}<span class="sp"></span>${day === 0 && on(s) ? `<span class="muted small">Last known: ${esc(loc.l)}${s.act.gpsAgo != null ? ' · GPS updated ' + P.ago(s.act.gpsAgo) : ''}</span>` : ''}</div>
-      <div class="sp2-j"><section class="card sp2-jm">${map}<div class="note">Map positions are schematic (sample data). Solid line joins actual visit check-ins in time order · it is not a GPS trail. Route playback is in Beat Plans when GPS history exists.</div></section>
+    /* 23 Dec user: last GPS is plain location data, not AI → a caption on the map with a pin icon */ const gps = day === 0 && on(s) && s.act.gpsAgo != null ? `<div class="sp2-gps">${P.ic('pin')}<span>Last GPS: ${esc(/^dark store/i.test(String(loc.l)) ? P.storeName(s.store).replace(/ \(.*\)/, '') + ' dark store' : String(loc.l).replace(/ \(.*\)/, ''))} · ${P.ago(s.act.gpsAgo)}</span></div>` : '';
+    return `<div class="row wrap gap8 sp2-jh">${dayP}</div>
+      <div class="sp2-j"><section class="card sp2-jm">${gps}${map}<div class="note">Map positions are schematic (sample data). Solid line joins actual visit check-ins in time order · it is not a GPS trail. Route playback is in Beat Plans when GPS history exists.</div></section>
       <section class="card sp2-jt"><div class="ds-sh"><h3>Timeline</h3><span class="muted small">${dayLabel(day)}</span></div>${tl}</section></div>`;
   }
   P.A.spJd = (d) => { P.S.tm.spJd = +d.v; P.S.tm.spSel = null; };
+  P.C = P.C || {}; P.C.spJdC = (v) => { P.S.tm.spJd = +v; P.S.tm.spSel = null; };
 
   /* ---------- Visits / Calls (history from the same interaction records) ---------- */
   function sp2Visits(s, R, x) {
