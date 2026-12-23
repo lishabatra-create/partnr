@@ -6,6 +6,17 @@ Every visual or content change to the prototype gets one line here: date, page, 
 
 A Claude line always says why the change was made. Older changes (before 30 Nov) were never logged; the two found on 30 Nov are listed at the end.
 
+## 23 Dec 2026 · Filters stay on their page; side nav counts don't follow filters; Action Centre from Figma (CM)
+
+- **You:** picking a City or Dark store on one page no longer carries over to other pages. Links from Overview, Command Centre and Home, and links into the Action Centre, open the next page unfiltered. Each page keeps its own filters.
+- **You:** the side nav counts and the header alert count always show the whole cluster. A page filter doesn't change them.
+- **You:** Action Centre follows the Figma "Action Centre · page":
+  - Filters are in the order Action needed, City, Dark store.
+  - The system line is a white bar with an activity icon and Show log on the right.
+  - The area tabs sit inside "Issues to act on", and every count is a blue pill. The title is 20.
+  - The table sits inside the card padding and Waiting shows a sort mark. Priority rows are 53 tall and issue rows 69. Names are 14 medium with 12 grey second lines, and photos are 32.
+  - Cases inside an open group are light blue and indented.
+
 ## 23 Dec 2026 · My Team: the approved Figma "Final · My Team" (CM)
 
 - **You:** main page: KPI cards have a progress bar and an On pace / Behind pace line; the cohort card has a solid ring and progress rows with a due-by-now mark; Needs your attention is a list (icon, title, one line of why, one button); the All SEs table follows the Figma columns. Territory summary: plain rows (no red rows) and a tinted total row.
