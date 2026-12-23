@@ -11,7 +11,7 @@
   const B = (v) => `<b>${v}</b>`;
   const ARR = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   const geoQ = () => (P.NA ? P.NA.geoQS() : '');
-  const withGeo = (h) => h + (h.includes('?') ? '&' : '?') + geoQ();
+  const withGeo = (h) => (geoQ() ? h + (h.includes('?') ? '&' : '?') + geoQ() : h);
   const hmin = (t) => { const [h, m] = String(t || '0:0').split(':').map(Number); return h * 60 + (m || 0); };
 
   // Sidebar: directly below Command Centre. Same global filters as Command Centre (geography + Performance band, Cohort, Attendance).

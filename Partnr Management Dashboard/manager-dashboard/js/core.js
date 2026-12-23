@@ -565,6 +565,8 @@
   P.href = (patch) => { const R = P.R; const q = Object.assign({}, R.q, patch); return '#/' + R.name + (R.arg ? '/' + R.arg : '') + P.qs(q); };
 
   /* ================= Navigation ================= */
+  /* 23 Dec user: side nav and header counts are for the whole cluster; a page's City / Dark store / other filters don't change them */
+  P.noPageF = (fn) => { const f0 = P.S.f; const f = Object.assign({}, f0); P.PAGE_F_ALL.forEach((k) => { f[k] = []; }); P.S.f = f; try { return fn(); } catch (e) { return 0; } finally { P.S.f = f0; } };
   P.NAV = [
     ['Overview', [['command', 'Command Centre', 'home'], ['actions', 'Action Centre', 'zap', () => (P.naCount ? P.naCount() : 0)], ['nudges', 'Nudges', 'send', () => (P.navNudges ? P.navNudges() : 0)]]],
     ['Field Operations', [['team', 'My Team', 'users'], ['beat', 'Beat Plans & Field', 'route', () => Object.values(D.beats).filter((b) => b.status === 'pending' || b.status === 'changes' || b.status === 'generated').length], ['live', 'Live Tracking', 'pin'], ['mechanics', 'Mechanics & Opportunities', 'wrench'], ['interactions', 'Calls & Visits', 'phone', () => D.interactions.filter((i) => i.review === 'Pending' && i.day === 0 && i.flags.length >= 2).length]]],
@@ -576,14 +578,14 @@
   // Pages kept (reachable from contextual links, breadcrumbs and the header) but no longer listed in the sidebar
   P.NAV_HIDE = new Set(['interactions', 'reports', 'vpreports']); /* 21 Dec user: Reports & MIS hidden for now, both roles; to bring it back remove the two ids here, REPORTS_OFF in mod-vp.js and restore the links noted in the changelog */ // 3 Dec user: Action Centre is back in the side nav // 2 Dec user (CM-29): Live Tracking is back in the side nav
   // header entry to Needs attention (replaces the notification bell): same icon and count as the old sidebar item, opens the same page
-  const naHdr = () => { const it = P.NAV.flatMap(([, items]) => items).find((x) => x[0] === 'actions') || []; let n = 0; try { n = it[3] ? it[3]() : 0; /* 3 Dec: the bell counts the Action Centre cases that need the CM */ } catch (e) { n = 0; } /* 25 Nov: the same count as Nudges and My Team */
+  const naHdr = () => { const it = P.NAV.flatMap(([, items]) => items).find((x) => x[0] === 'actions') || []; let n = 0; try { n = it[3] ? P.noPageF(it[3]) : 0; /* 3 Dec: the bell counts the Action Centre cases that need the CM */ } catch (e) { n = 0; } /* 25 Nov: the same count as Nudges and My Team */
     return `<a class="icon-btn na-hbtn ${P.R && P.R.name === 'actions' ? 'on' : ''}" href="#/actions" aria-label="${esc(it[1] || 'Needs attention')}${n ? ', ' + n : ''}" title="${esc(it[1] || 'Needs attention')}">${P.ic(it[2] || 'alert')}${n ? `<span class="cm-hc">${n > 99 ? '99+' : n}</span>` : ''}</a>`; };
   P.css && P.css('.na-hbtn{position:relative;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:inherit}');
   P.navOwner = { se: 'team', beat: 'beat', mechanic: 'mechanics', interaction: 'interactions', sku: 'products', campaign: 'campaigns', order: 'orders' };
 
   /* ================= Shell rendering ================= */
   function sidebar(active) {
-    const nav = P.NAV.filter(([g]) => g !== 'Administration').map(([g, items]) => `<div class="nav-g">${g}</div><nav class="nav">${items.filter((it) => !P.NAV_HIDE.has(it[0])).map(([id, l, ic, cnt]) => { const c = cnt ? cnt() : 0; return `<a href="#/${id}" class="${active === id ? 'on' : ''}" aria-label="${esc(l)}" data-tip="${esc(l)}" data-tipc="${c || ''}">${P.ic(ic)}<span>${esc(l)}</span>${c ? `<span class="cnt">${c}</span><span class="dot mob-hide"></span>` : ''}</a>`; }).join('')}</nav>`).join('');
+    const nav = P.NAV.filter(([g]) => g !== 'Administration').map(([g, items]) => `<div class="nav-g">${g}</div><nav class="nav">${items.filter((it) => !P.NAV_HIDE.has(it[0])).map(([id, l, ic, cnt]) => { const c = cnt ? P.noPageF(cnt) : 0; return `<a href="#/${id}" class="${active === id ? 'on' : ''}" aria-label="${esc(l)}" data-tip="${esc(l)}" data-tipc="${c || ''}">${P.ic(ic)}<span>${esc(l)}</span>${c ? `<span class="cnt">${c}</span><span class="dot mob-hide"></span>` : ''}</a>`; }).join('')}</nav>`).join('');
     return `<aside class="side" aria-label="Main navigation">
       <div class="brand"><img class="mark" src="assets/partnr-mark.png" alt=""><span class="bt"><b>Partnr Sales</b><span>MANAGER</span></span><span class="brand2"><img class="wordmark" src="assets/partnr-wordmark.png" alt="Partnr"><span>CM DASHBOARD</span></span><button class="collapse-btn" data-act="collapse" title="Collapse sidebar" style="margin-left:auto">${P.ic('sidebar')}</button></div>
       ${nav}

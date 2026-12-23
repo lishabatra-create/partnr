@@ -38,7 +38,7 @@
 
 
   const geoQ = () => (P.NA ? P.NA.geoQS() : '');
-  const withGeo = (h) => h + (h.includes('?') ? '&' : '?') + geoQ();
+  const withGeo = (h) => (geoQ() ? h + (h.includes('?') ? '&' : '?') + geoQ() : h);
   const wl = (q) => P.NA.href(q);
 
 

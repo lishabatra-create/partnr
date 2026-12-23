@@ -573,8 +573,8 @@
   NA.groups = (list) => Object.entries(P.groupBy(list, (i) => i.k)).map(([k, l]) => ({ k, list: l, n: l.length, meta: NA.meta(l[0]), first: l[0], age: Math.max(...l.map((i) => i.ageMin || 0)), crit: l.some((i) => i.crit), overdue: l.some((i) => i.overdue) }))
     .sort((a, b) => (b.crit - a.crit) || (b.overdue - a.overdue) || (a.meta.rank - b.meta.rank) || (b.n - a.n));
   // Worklist link carrying the current geography (explicitly, so the target page uses the same filters)
-  NA.geoQS = () => ['cluster', 'city', 'store'].map((k) => k + '=' + encodeURIComponent((P.S.f[k] || []).join(','))).join('&');
-  NA.href = (q) => '#/actions' + P.qs(q) + (P.qs(q) ? '&' : '?') + NA.geoQS();
+  NA.geoQS = () => ''; /* 23 Dec user: City / Dark store filters belong to their page; links no longer carry them to the next page */
+  NA.href = (q) => '#/actions' + P.qs(q);
   NA.btn = (b, size) => (!b ? '' : b.href ? `<a class="btn ${size || 'xs'} ${b.cls || ''}" href="${b.href}">${esc(b.l)}</a>` : `<button type="button" class="btn ${size || 'xs'} ${b.cls || ''}" ${P.attr(Object.assign({ act: b.act }, b.args))}>${esc(b.l)}</button>`);
 
   // Primary actions on worklist-derived items (all change state; duplicates are skipped)
@@ -1781,7 +1781,7 @@
     const nN = L.filter((x) => /nudge/.test(x.what)).length, nR = L.filter((x) => /reminder/.test(x.what)).length, nB = L.filter((x) => /self-ordered/.test(x.what)).length;
     const parts = [nN ? `<b>${P.num(nN)}</b> nudges sent` : '', nR ? `<b>${P.num(nR)}</b> check-in reminders` : '', nB ? `<b>${P.num(nB)}</b> visits replaced by self-orders` : ''].filter(Boolean).join(' · ');
     const op = !!S.sysOpen; const rows = L.slice(0, 12);
-    return `<section class="na-sysq ${op ? 'on' : ''}"><button type="button" class="na-sysq-h" data-act="naSysTog" aria-expanded="${op}">${ic('check', 14)}<span>Handled by the system today: ${parts}</span><span class="na-sysq-t">${op ? 'Hide log' : 'Show log'}${ic('down', 12)}</span></button>${op ? `<div class="na-sysq-l">${rows.map((x) => `<div class="na-sysq-r"><span class="t">${tm(x.t)}</span><span class="w">${esc(x.se.name)}</span><span class="d">${esc(x.what)}</span><span class="o ${x.esc ? 'esc' : ''}">${esc(x.res)}</span></div>`).join('')}${L.length > rows.length ? `<div class="na-sysq-m">and ${P.num(L.length - rows.length)} more · nothing here needs you</div>` : ''}</div>` : ''}</section>`;
+    return `<section class="na-sysq ${op ? 'on' : ''}"><button type="button" class="na-sysq-h" data-act="naSysTog" aria-expanded="${op}">${ic('activity', 16)}<span>Handled by the system today: ${parts}</span><span class="na-sysq-t">${op ? 'Hide log' : 'Show log'}${ic('down', 12)}</span></button>${op ? `<div class="na-sysq-l">${rows.map((x) => `<div class="na-sysq-r"><span class="t">${tm(x.t)}</span><span class="w">${esc(x.se.name)}</span><span class="d">${esc(x.what)}</span><span class="o ${x.esc ? 'esc' : ''}">${esc(x.res)}</span></div>`).join('')}${L.length > rows.length ? `<div class="na-sysq-m">and ${P.num(L.length - rows.length)} more · nothing here needs you</div>` : ''}</div>` : ''}</section>`;
   }
   P.A.naSysTog = () => { S.sysOpen = !S.sysOpen; };
   /* ---------- 13 Nov case actions: Flag for PIP · Escalate (returns) ---------- */
@@ -1976,7 +1976,8 @@
   const all0 = NA.all; let EX0 = null, EX1 = null;
   NA.all = () => {
     const b = all0(); if (b === EX0 && EX1) return EX1;
-    const seen = new Set(b.map((i) => i.id)); const out = b.concat(extraCases().filter((i) => !seen.has(i.id)));
+    /* 23 Dec user: the case list is the whole cluster's, whatever filter the page had when it was first built */
+    const seen = new Set(b.map((i) => i.id)); const out = b.concat((P.noPageF ? P.noPageF(extraCases) || [] : extraCases()).filter((i) => !seen.has(i.id)));
     out.forEach((i) => { if (i.k === 'reassign') { const tr = (D.transfers || []).find((x) => x.id === i.id); if (tr && tr.raisedBy === 'CM') i.dir = 'sent'; }
       const e = D.naEscs[i.id]; if (e && !fin(i.out)) Object.assign(i, { escTo: e.to, resp: 'other', owner: e.to, role: 'Monitor', wf: 'awaiting' }); });
     out.behind = b.behind; out.evid = b.evid; EX0 = b; EX1 = out; return out;
@@ -2150,7 +2151,7 @@
     const table18 = (rows) => { const by = {}; rows.forEach((i) => { const t = type18(i); (by[t] = by[t] || []).push(i); }); // rows arrive most urgent first
       const G = Object.entries(by).map(([t, L]) => ({ t, L, pri: L[0].pri, u: Math.max(...L.map(urg11)) })).map((g) => Object.assign(g, { top: g.L.slice().sort((a, b) => urg11(b) - urg11(a))[0] }));
       const secs = Object.keys(PRI).map((p) => [p, G.filter((g) => g.pri === p).sort((a, b) => b.u - a.u)]).filter((x) => x[1].length);
-      return `<section class="cc5 ac"><h3>Issues to act on</h3><div class="ac-tb" role="table" aria-label="Issues to act on"><div class="ac-hd" role="row"><span role="columnheader">Issue</span><span role="columnheader">Who</span><span role="columnheader">Waiting</span><span role="columnheader" aria-label="Action"></span></div>${secs.map(([p, gs]) => { const set = (P.S.ac18s || {})[p]; const on = set == null ? p !== 'low' || secs.length === 1 : set;
+      return `<section class="cc5 ac"><h3>Issues to act on</h3><div class="ac-tb" role="table" aria-label="Issues to act on"><div class="ac-hd" role="row"><span role="columnheader">Issue</span><span role="columnheader">Who</span><span role="columnheader" class="ac-sorted" title="Longest waiting first, within each priority">Waiting${ic('down', 14)}</span><span role="columnheader" aria-label="Action"></span></div>${secs.map(([p, gs]) => { const set = (P.S.ac18s || {})[p]; const on = set == null ? p !== 'low' || secs.length === 1 : set;
         return `<div class="ac-s" role="rowgroup"><button type="button" class="ac-sh${on ? ' on' : ''}" data-act="acSec" data-k="${p}" data-v="${on ? 0 : 1}" aria-expanded="${on}"><span class="ac-cv">${ic('right', 16)}</span><i class="p-${p}"></i><b>${PRI[p][0]}</b><span class="num">${P.num(P.sum(gs, (g) => g.L.length))}</span></button>${on ? gs.map((g) => (g.L.length > 1 ? many18(g) : one18(g.L[0]))).join('') : ''}</div>`; }).join('')}</div></section>`; };
     /* 21 Dec: the side-nav and bell count is the number of issues in this table */
     const all17 = () => NA.items().filter((i) => i.resp !== 'sug' && !fin(i.out) && AREAS.some((a) => a[0] === i.area) && CAT_BY[i.cat] && !CAT_BY[i.cat].hide);
@@ -2162,7 +2163,9 @@
       const tabs = P.tabs([{ id: 'all', l: 'All', c: P.num(base.length) }].concat(AREAS.map(([id]) => ({ id, l: AREA17[id] || id, c: P.num(base.filter((i) => i.area === id).length) }))), s.c || 'all', (id) => h17({ c: id === 'all' ? null : id })).replace('class="tabs"', 'class="tabs na17-tabs"');
       const rows = base.filter((i) => !s.c || i.area === s.c).sort((a, b) => PRI[a.pri][1] - PRI[b.pri][1] || urg11(b) - urg11(a));
       const list = rows.length ? table18(rows) : P.empty('Nothing to act on here', s.pri || s.at !== 'all' ? 'Try All priorities or another action type.' : 'Nothing needs you in this area for the selected geography.', 'check');
-      return `<div class="c5 na17">${sysLine()}${tabs}${list}</div>`; };
+      /* 23 Dec user (Figma Action Centre page): the area tabs sit inside the Issues to act on card, under its title */
+      const card = rows.length ? list.replace('<h3>Issues to act on</h3>', '<h3>Issues to act on</h3>' + tabs) : `<section class="cc5 ac"><h3>Issues to act on</h3>${tabs}${list}</section>`;
+      return `<div class="c5 na17">${sysLine()}${card}</div>`; };
     if (P.routes && P.routes.actions) { const rc = P.routes.actions; rc.actions = (R) => (R.q.esc === '1' ? '' : hdr17(R)); const r0 = rc.render; rc.render = (R) => (R.q.esc === '1' ? r0(R) : render17(R)); }
     P.css(`
     .app.r-actions .na17{display:flex;flex-direction:column;gap:24px}.app.r-actions .na17 > *{margin:0!important}
