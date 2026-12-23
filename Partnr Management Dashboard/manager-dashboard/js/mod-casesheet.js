@@ -30,7 +30,7 @@
     const se = it.se && D.seById[it.se]; const m = it.mech && D.mechById[it.mech];
     const pr = PRI[it.pri] || PRI.medium;
     const issue = card(`<div class="cs-is">${it.amount ? `<b class="cs-amt">${P.inr(it.amount, { full: 1 })}</b>` : ''}${P.badge(pr[0], pr[1], true)}${it.sst ? P.badge(esc(it.sst), 'mute', true) : ''}</div><p class="cp-q">${esc(cap(it.why))}</p>`);
-    const rec = it.open ? `<button type="button" class="linkbtn cs-rec" data-act="drawer" data-n="${esc(it.open.n)}" data-id="${esc(it.open.id || '')}">Open full record</button>` : it.href ? `<a class="linkbtn cs-rec" href="${it.href}">Open full record</a>` : '';
+    const rec = it.open ? `<button type="button" class="btn cs-rec" data-act="drawer" data-n="${esc(it.open.n)}" data-id="${esc(it.open.id || '')}">Open full record</button>` : it.href ? `<a class="btn cs-rec" href="${it.href}">Open full record</a>` : '';
     const ev = rows([
       it.sub && it.sub !== it.why ? ['Details', esc(it.sub)] : null,
       m ? ['Customer', `${esc(m.name)} · ${esc(st(m.store || (se && se.store)))}`] : null,
