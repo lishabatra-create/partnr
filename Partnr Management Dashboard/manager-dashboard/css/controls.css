@@ -3494,5 +3494,5 @@ body .app .main .in2-comp3 .in2-lg em:not(#a):not(#b) { display: inline !importa
 /* 23 Dec user: Gate status by cohort wider (8 of 12 columns), Earnings composition narrower (4 of 12), so the ring card has less empty space */
 body .app .main .c5-row > .in2-gate:not(#a):not(#b) { grid-column: span 8 !important; }
 body .app .main .c5-row > .in2-comp3:not(#a):not(#b) { grid-column: span 4 !important; }
-.in2-comp3 .in2-rl { gap: 28px; }
+.in2-comp3 .in2-rl { gap: 40px; } /* 23 Dec user: more space between the ring and the legend */
 @media (max-width: 1100px) { body .app .main .c5-row > :is(.in2-gate, .in2-comp3):not(#a):not(#b) { grid-column: 1 / -1 !important; } }
