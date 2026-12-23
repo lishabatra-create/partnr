@@ -258,9 +258,8 @@
     const seg = `<span class="pseg ov-seg" role="tablist" aria-label="Measure">${FAM.map(([v, l]) => `<button type="button" role="tab" aria-selected="${mi === FAM.findIndex((x) => x[0] === v)}" class="${FAM[mi][0] === v ? 'on' : ''}" data-act="ovFa" data-v="${v}">${l}</button>`).join('')}</span>`;
     const tr = tB ? tA / tB : null; const tk = stK(tr);
     return card(0, 'ov-ex ov-fa5', `${head('Field activity', '', seg /* 21 Dec user: no View All */)}
-      <p class="ov-fas"><b class="num">${P.num(Math.round(tA))}</b><span>/ ${P.num(Math.round(tB))} ${ML.toLowerCase()} ${TL}</span>${tr == null ? '' : `<em class="${tk}">${P.pct(tr)}</em>`}</p>
-      <div class="ov-bll">${rows.map(row).join('') || '<div class="c5-empty">No field activity in this period.</div>'}</div>
-      <div class="ov-blk"><span><i class="bar"></i>Done</span><span><i class="tick"></i>${TL === 'planned' ? 'Planned' : TL === 'last period' ? 'Last period' : 'Target by now'}</span></div>`); /* 21 Dec user: conversion line removed */
+      <p class="ov-fas"><b class="num">${P.num(Math.round(tA))}</b><span>/ ${P.num(Math.round(tB))} ${ML.toLowerCase()} ${TL}</span>${tr == null ? '' : ((f) => `<em class="ov-fring ${tk}" title="${P.pct(tr)} done"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/><circle class="arc" cx="20" cy="20" r="17" pathLength="100" stroke-dasharray="${f} 100"/></svg><span>${P.pct(tr)}</span></em>`)(Math.max(0, Math.min(100, Math.round(tr * 100))))}</p>
+      <div class="ov-bll">${rows.map(row).join('') || '<div class="c5-empty">No field activity in this period.</div>'}</div>`); /* 23 Dec user: Done / Planned key removed · 21 Dec user: conversion line removed */
   }
   P.css(`
   .ov .ov-fa5{display:flex;flex-direction:column;gap:16px}.ov .ov-fa5 > *{margin:0!important}.ov .ov-fa5 .c5-r{display:flex;align-items:center;gap:12px}
@@ -345,7 +344,7 @@
     const col = ([t, tip, f, opp]) => { const rk = Object.entries(by).map(([id, xs]) => { const n = xs.filter(f).length; return { id, name: LVL[L][1](id), n, of: xs.length, r: n / Math.max(1, xs.length) }; }).filter((x) => x.n).sort((a, b) => b.r - a.r).slice(0, 3); /* 21 Dec user: top 3, with bars */
       return `<div class="ov-sl"><div class="ov-slh" title="${esc(tip)}">${t}</div>${rk.map((x) => `<a href="${withGeo(`#/mechanics?tab=all&opp=${opp}&${fk}=${x.id}`)}" title="${esc(x.name)}: ${P.num(x.n)} of ${P.num(x.of)} customers"><span class="nm">${esc(x.name)}</span><b class="num">${P.num(x.n)}<small class="of"> / ${P.num(x.of)}</small></b>${''/* 22 Dec user: a count out of the total ("18 / 20") says more than a share */}<span class="b"><i style="width:${(x.r / mxR * 100).toFixed(1)}%"></i></span></a>`).join('') || '<p class="muted small">None right now</p>'}</div>`; };
     const LN = { city: 'city', store: 'dark store', se: 'SE' }[L] || 'place';
-    return card(6, 'ov-cb4', `${hd}${bar}${keys}<div class="ov-slw"><div class="ov-slt"><h4>Where customers are slipping</h4><span>Customers out of each ${LN}’s total, worst first</span></div><div class="ov-sls">${PB.map(col).join('')}</div></div>`);
+    return card(6, 'ov-cb4', `${hd}${bar}${keys}<div class="ov-slw"><div class="ov-slt"><h4>Where customers are slipping</h4></div><div class="ov-sls">${PB.map(col).join('')}</div></div>`);
   }
   P.css(`
   .ov .ov-slw{display:flex;flex-direction:column;gap:12px;padding-top:16px;border-top:1px solid #e8ebf1;flex:1}

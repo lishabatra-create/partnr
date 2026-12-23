@@ -14,6 +14,12 @@ A Claude line always says why the change was made. Older changes (before 30 Nov)
 - **You:** pop-ups: KPI detail has no highlighted column; "Before you call" and Visit details use the standard blue-to-yellow AI card; in Health score, weak parts show a red bar.
 - **Claude:** kept SE photos in tables and lists where Figma shows empty circles, because the photos are the real demo content. The fourth attention item stays data-driven ("Checked in, nothing logged yet"), where Figma's example says "3 SEs have not checked in". On the SE Activity tab, "View all" stays on Needs your attention when there are more than four items. The period buttons stay next to the section titles on Visits, Calls and Orders (Figma puts them next to the search box).
 
+## 23 Dec 2026 · Overview: shorter KPI comparison, Field activity ring, fewer labels (CM)
+
+- **You:** "vs same time yesterday" was too long. The KPI cards now say "vs yesterday". It is still compared with the same time yesterday.
+- **You:** the lone % on Field activity now sits inside a small 40px progress ring in the status colour.
+- **You:** removed the Done / Planned key from Field activity, and the sub text under "Where customers are slipping".
+
 ## 23 Dec 2026 · Side nav: labels 14px (CM)
 
 - **You:** changed the Figma side nav labels to 14px. The dashboard now matches: item labels and Settings are 14px, and the selected item is medium weight. Items inside a group are 4 apart. Group labels, counts and the profile card stay at 12px. The VP view is unchanged.

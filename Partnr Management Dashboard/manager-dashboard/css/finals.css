@@ -542,3 +542,11 @@ body.pt-on .app .b2d .b2d-keys:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):n
 body.pt-on .app .b2d .b2d-k:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { gap: 8px !important; font: 400 12px/18px Poppins, Inter, sans-serif !important; color: #4b5563 !important; letter-spacing: -.01em; }
 body.pt-on .app .b2d .b2d-k::before:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { width: 8px !important; height: 8px !important; border-radius: 2px !important; background: var(--c) !important; }
 body.pt-on .app .b2d .b2d-k b:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { font: 500 12px/18px Geist, Inter, sans-serif !important; color: #111318 !important; }
+
+/* 23 Dec user: Overview, Field activity: the done % sits in a small 40px ring (12px label inside), not as a lone 20px number */
+body .app .main .ov .ov-fas em.ov-fring:not(#a):not(#b):not(#c):not(#d) { position: relative; flex: none; width: 40px; height: 40px; margin-left: auto; display: inline-flex; align-items: center; justify-content: center; font: 600 12px/16px Poppins, sans-serif; font-style: normal; letter-spacing: 0; }
+body .app .main .ov .ov-fas em.ov-fring:not(#a):not(#b):not(#c):not(#d) svg { position: absolute; inset: 0; width: 40px; height: 40px; transform: rotate(-90deg); }
+body .app .main .ov .ov-fas em.ov-fring:not(#a):not(#b):not(#c):not(#d) circle { fill: none; stroke: #e9ecf1; stroke-width: 4; }
+body .app .main .ov .ov-fas em.ov-fring:not(#a):not(#b):not(#c):not(#d) circle.arc { stroke: currentColor; stroke-linecap: round; }
+body .app .main .ov .ov-fas em.ov-fring:not(#a):not(#b):not(#c):not(#d) span { position: relative; font: inherit; color: inherit; }
+body .app .main .ov .ov-fas:not(#a):not(#b) { align-items: center; }
