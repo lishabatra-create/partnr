@@ -7391,7 +7391,7 @@ button.tsx-c:focus-visible{outline:2px solid #2450a3;outline-offset:2px}
       ["No blink seen", attDemo({ cap: "timeout", att: {} }, false)],
       ["Face doesn't match", attDemo({ cap: "mismatch", att: {} }, false)],
       ["No Partnr T-shirt", attDemo({ cap: "tshirt", att: {} }, false)],
-      ["Late check-in", () => { set({ dayKind: null, att: { late: true } }); dcPatch(dcStarted); location.hash = "#/"; location.reload(); }],
+      ["Late check-in", () => { set({ dayKind: null, att: { late: true } }); dcPatch((o) => { dcStarted(o); const c = new Date(o.clock); c.setHours(10, 42, 0, 0); o.clock = c.toISOString(); o.checkInAt = o.clock; }); location.hash = "#/"; location.reload(); }],
       ["Check-in while offline", attDemo({ cap: "nonet", att: {} }, false)],
       ["Already checked in", () => bus.dispatchEvent(new CustomEvent("ralready"))],
     ],
@@ -8608,7 +8608,7 @@ html body #root .se-lvc.ok svg{color:#2450A3}
       : ph === "manual" ? "Take a normal selfie" : T;
     const now = new Date(s.clock);
     const sub = ph === "done"
-      ? (mode !== "start" ? "Thanks. You can carry on." : scn === "late" ? `Checked in at ${tm(now)}. Marked late (after 9:30 am).` : scn === "offline" ? `Saved on your phone at ${tm(now)}. It syncs when you're online.` : flag ? "Your day has started. Your CM will review your selfie." : `Attendance marked at ${tm(now)}`)
+      ? (mode !== "start" ? "Thanks. You can carry on." : scn === "late" ? `Checked in at ${tm(now)}. Marked late (after 10:30 am).` : scn === "offline" ? `Saved on your phone at ${tm(now)}. It syncs when you're online.` : flag ? "Your day has started. Your CM will review your selfie." : `Attendance marked at ${tm(now)}`)
       : ph === "fail" ? fail[1] : ph === "manual" ? "We couldn't verify your face 3 times. Take a normal selfie and your CM will check it." : null;
     const lensCls = `sdm-lens ${ph === "done" ? "done" : ph === "checking" ? "busy" : ""} ${ph === "fail" ? "pj-fail" : ""} ${["live", "blink", "turn"].includes(ph) ? "at-live" : ""} ${ph === "turn" ? (dir === "left" ? "at-turnL" : "at-turnR") : ""} ${scn === "dark" && tries === 0 && ph !== "done" ? "at-dark" : ""} ${scn === "multi" && tries === 0 && ph !== "done" ? "at-multi" : ""}`;
     const canReview = ph === "fail" && (fail[2] === "face" || fail[2] === "tshirt") && tries >= 1;
@@ -8639,7 +8639,7 @@ html body #root .se-lvc.ok svg{color:#2450A3}
     const ban = (k, tone, ic, b, sm, btn) => out.push(h("div", { key: k, className: `at-ban ${tone}`, role: "status" }, h("span", { className: "at-ban-i" }, svg(ic, 16)), h("span", { className: "grow" }, h("b", null, b), h("small", null, sm), btn)));
     if (!s.dayStarted) return out.length ? h(y.Fragment, null, ...out) : null;
     if (a.flag) ban("rev", "warn", AI.clock, "Started, waiting for review", a.flag === "tshirt" ? "Your T-shirt check was sent to your CM. You're online." : a.flag === "face" ? "Your selfie didn't match your photo. Your CM will review it." : "Your selfie was flagged “Liveness not passed”. Your CM will review it.");
-    if (a.late) ban("late", "warn", AI.clock, `Late check-in at ${tm(new Date(s.checkInAt || s.clock))}`, "Check-in after 9:30 am is marked late. Your CM can see this.");
+    if (a.late) ban("late", "warn", AI.clock, `Late check-in at ${tm(new Date(s.checkInAt || s.clock))}`, "Check-in after 10:30 am is marked late. Your CM can see this.");
     if (a.offline) ban("off", "", AI.cloud, "Check-in saved on your phone", "It syncs with the original time when you're back online.");
     if (a.deferred) ban("def", "", AI.cam, "A selfie check is waiting", "It opens when this visit ends.");
     return out.length ? h(y.Fragment, null, ...out) : null;
@@ -9574,7 +9574,7 @@ html body #root .se-shot.on{border-style:solid;color:#17895C;background:#e3f5ec;
     ],
   }];
   /* ---------- End of day: reasons + day summary (SE-55), rolled over to tomorrow (SE-56), Sparsh 14 Dec ---------- */
-  const EOD_REASONS = ["Ran out of time", "Long visits earlier", "Manager changed my plan", "Traffic or weather", "Owner asked for another day", "Workshop closed"];
+  const EOD_REASONS = ["Ran out of time", "Long visits earlier", "My plan was updated", "Traffic or weather", "Owner asked for another day", "Workshop closed"];
   if (!document.getElementById("se-eod-14dec")) { const sd = document.createElement("style"); sd.id = "se-eod-14dec"; sd.textContent = `
 html body #root .se-eod-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#fff;border-radius:16px;padding:14px 8px;box-shadow:var(--sh-card)}
 html body #root .se-eod-sum span{display:flex;flex-direction:column;align-items:center;gap:2px}
@@ -11491,7 +11491,7 @@ html[data-day="fh-am"] body #root .home-screen .ds-sec:not(.first),html[data-day
     "review": { c: "blue", ic: P1_OK, t: "Selfie sent for review", b: "Your CM will check it soon. You can start your visits.", m: (tm) => `Sent at ${tm}` },
     "review-ok": { c: "green", ic: P1_OK, t: "Selfie approved", b: "Your CM approved your selfie. Carry on with your visits.", m: (tm) => `Sent at ${tm}` },
     "deferred": { c: "blue", ic: P1_CAM, t: "Selfie check waiting", b: "Finish this visit first. The selfie check opens right after." },
-    "late": { c: "yellow", ic: ["M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z", "M12 7v5l3 2"], t: "Late check-in", b: "Check-in after 9:30 am is marked late. Your CM can see this.", m: (tm) => `Checked in at ${tm}` },
+    "late": { c: "yellow", ic: ["M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z", "M12 7v5l3 2"], t: "Late check-in", b: "Check-in after 10:30 am is marked late. Your CM can see this.", m: (tm) => `Checked in at ${tm}` },
   };
   const p1Kind = (s) => {
     if (st.dayKind) return P1_CARDS[st.dayKind] ? st.dayKind : null;
