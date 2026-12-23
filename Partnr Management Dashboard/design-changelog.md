@@ -6,6 +6,12 @@ Every visual or content change to the prototype gets one line here: date, page, 
 
 A Claude line always says why the change was made. Older changes (before 30 Nov) were never logged; the two found on 30 Nov are listed at the end.
 
+## 23 Dec 2026 · Customer page (Figma, Customers & Opportunities)
+
+- **You:** The customer header is rebuilt on the approved SE header: the Breadcrumb component, a blue band with the actions, a 64 avatar with the name and small tags, and a row of fact tiles. All 3 versions are rebuilt: has SE, SE deactivated, no SE.
+- **You:** Category & brand contribution is split into two cards, "Category contribution" and "Brand contribution". They sit side by side under Purchase trend, which is now full width.
+- **Claude:** The header facts are Customer ID, Assigned SE, Dark store and Contact, taken from the dashboard header and profile. "Add to beat plan" is the main button, as on the dashboard. In the contribution cards the split bar was dropped because the dashboard has none and it repeated the rows. The row bars now scale to the top row; before, they were all almost full.
+
 ## 23 Dec 2026 · Changed by the AI today pop-up (Beat Plans)
 
 - **You:** The summary line sits in the AI strip card (Figma 318:8771, no button), not a plain AI line. Figma and dashboard. On the dashboard its text is now 12/18 ink with medium numbers, as in Figma.
