@@ -106,6 +106,8 @@
     if (c.dataset.fxl === '1' && !c.querySelector(':scope [data-fxl-new]')) { /* already done; re-check only new content */ }
     c.dataset.fxl = '1';
     const fix = (el, d) => {
+      /* 23 Dec user: an icon-only button keeps its icon in the middle (Figma Icon button) */
+      if (el.matches('button, a.btn, [role="button"]') && el.querySelector('svg') && !(el.textContent || '').trim()) return;
       const st = getComputedStyle(el);
       if (/right|center|end/.test(st.textAlign)) el.style.setProperty('text-align', 'left', 'important');
       if (/flex|grid/.test(st.display) && LEFTJ.test(st.justifyContent)) el.style.setProperty('justify-content', 'flex-start', 'important');
