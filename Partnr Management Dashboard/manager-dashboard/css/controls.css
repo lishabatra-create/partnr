@@ -3511,3 +3511,8 @@ body .app .main .hero2.ds-hrow .btn:not(.pseg *):not(.fbtn):not(#a):not(#b):not(
 
 /* 23 Dec user: "Clear all" beside a table's own filters looks like the one in the page header */
 body .app .main .ds-tf .ds-clr:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) { align-self: center; margin-left: 4px; height: auto !important; min-height: 0 !important; padding: 0 4px !important; border: 0 !important; background: none !important; box-shadow: none !important; color: #163a7f !important; font-size: 12.5px !important; font-weight: 600 !important; white-space: nowrap; }
+
+/* 23 Dec user: Below the fair-workday gate · Fair days, Share of days and Payout cut equally spaced (SE column 40%, each number column 20%) */
+body .app .main .in2-fw table:not(#a):not(#b) { table-layout: fixed !important; width: 100% !important; }
+body .app .main .in2-fw table :is(th, td):first-child:not([colspan]):not(#a):not(#b) { width: 40% !important; }
+body .app .main .in2-fw table :is(th, td):not(:first-child):not(#a):not(#b) { width: 20% !important; }
