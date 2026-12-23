@@ -11,7 +11,8 @@ A Claude line always says why the change was made. Older changes (before 30 Nov)
 - **You:** Pop-up content was cut off in Figma. Swapped-in content kept the placeholder's 148 px height. Every Pop-up instance now grows with its content, and the global Pop-up no longer clips it.
 - **You:** The Pop-up component has one variant per real pop-up, with its actual sections inside: Action Centre (8), general (5), Nudges (3), My Team (10), Visits & Calls (5), Beat (8), Customers (3). Title, subtitle and buttons are set per variant.
 - **You:** "Final · Side sheets" has a side sheet body for each Action Centre case type (9, plus one general body), each ending in History with Add note. There are 10 finished case side sheet examples built on the Side sheet component.
-- **Claude:** The module pop-ups that had no assembled example got their titles and buttons from the dashboard. The old case pop-up examples on "Final · Overview" are now out of date, since cases are side sheets.
+- **Claude:** The module pop-ups that had no assembled example got their titles and buttons from the dashboard.
+- **You:** The 8 old case pop-up examples on "Final · Overview" are deleted. The case content parts stay because the case side sheets use them, and their section heading now says so.
 
 ## 23 Dec 2026 · Action Centre: every case is one side sheet
 
