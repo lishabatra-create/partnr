@@ -350,8 +350,7 @@
     // The Legend shows the three shades in grey, since the colour changes per column.
     const coc = (k) => (D.cohorts[k] || {}).color || '#9ca3af';
     const GS = [['open', 100, '#4b5563'], ['atrisk', 55, '#9ca3af'], ['locked', 25, '#d1d5db']].map(([g, pc, lg]) => ({ l: GL[gm][g], lg, c: cols.map((x) => (pc === 100 ? coc(x.k) : `color-mix(in srgb, ${coc(x.k)} ${pc}%, #fff)`)), v: cols.map((x) => x.c(g)), tot: base.filter((s) => st(s) === g).length }));
-    const chart = P.colChart9 ? P.colChart9({ labels: cols.map((x) => x.k), series: GS, now: false, acts: cols.map((x) => `data-act="go" data-href="${href('earnings', { v: gm === 'm' ? 'm-notopen' : 'wk-notopen', co: x.k })}" title="${esc(x.k + ' cohort · ' + x.a.length + ' SEs')}"`) })
-      + `<div class="or9-lg">${GS.map((x) => `<span><i style="background:${x.lg}"></i>${esc(x.l)}<b>${P.num(x.tot)}</b></span>`).join('')}</div>` : bars;
+    const chart = P.colChart9 ? P.colChart9({ labels: cols.map((x) => x.k), series: GS, now: false, acts: cols.map((x) => `data-act="go" data-href="${href('earnings', { v: gm === 'm' ? 'm-notopen' : 'wk-notopen', co: x.k })}" title="${esc(x.k + ' cohort · ' + x.a.length + ' SEs')}"`) }) : bars; // 23 Dec user: no legend on this chart; the cards above carry the totals and hovering a column shows its split
     return `<section class="cc5 s7 in2-gate">${head('Gate status by cohort', '')}<div class="in2-gts">${tiles}</div>
       <div class="in2-gch">${chart}</div>
       </section>`;
