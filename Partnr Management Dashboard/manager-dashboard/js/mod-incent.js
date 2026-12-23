@@ -778,7 +778,7 @@
       { l: `W${w.no - 1}`, d: '2 Nov to 8 Nov', v: P.sum(ses, 'lastPayout'), st: 'Confirmed' },
       { l: `W${w.no}`, d: `${w.from} to ${w.to}`, v: P.sum(ses, (s) => earn(s).week.core), st: 'Provisional' },
       { l: `W${w.no + 1} to W${w.no + 3}`, d: '16 Nov to 30 Nov', v: null, st: 'Upcoming' }, // 23 Dec user: every week not started yet sits in one Upcoming row (W49 counts 30 Nov only)
-      { l: 'Monthly schemes', m: 1, d: 'New customer bonus, drives, product campaigns' + (P.sum(rows, 'adj') ? ', approved adjustments' : ''), v: P.sum(ses, (s) => earn(s).mon.prov - earn(s).week.core) + P.sum(rows, 'adj'), st: 'Provisional' },
+      { l: 'Bonuses, drives and campaigns', m: 1, /* 23 Dec user: drives run on their own dates, so not 'Monthly schemes' */ d: 'Settled when each scheme ends' + (P.sum(rows, 'adj') ? ' · includes approved adjustments' : ''), v: P.sum(ses, (s) => earn(s).mon.prov - earn(s).week.core) + P.sum(rows, 'adj'), st: 'Provisional' },
     ];
     const stepper = `<div class="in2-life">${STAGES.map((l, i) => `<div class="${i < cy.stage ? 'done' : i === cy.stage ? 'on' : ''}"><i>${i < cy.stage ? '✓' : i + 1}</i><b>${l}</b><em>${esc(cy.dates[i])}</em></div>`).join('')}</div>`;
     const pst = { Confirmed: 'pos', Provisional: 'warn', Paid: 'pos', Upcoming: 'out' };
