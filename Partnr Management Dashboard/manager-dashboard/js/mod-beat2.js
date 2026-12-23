@@ -286,6 +286,34 @@
   P.A.b6Win = (d) => { S6.win = +d.v === 30 ? 30 : 7; };
   P.A.b6Lv = (d) => { S6.lv = d.v; };
   P.A.b6M = (d) => { S6.m = d.v; };
+  P.A.b6Open = (d) => { const f = P.S.f; if (S6.lv === 'store') { f.store = [d.k]; } else { f.city = [d.k]; f.store = []; } }; /* "Open Delhi": the page filtered to that territory */
+  P.modals.b6Ses = (m) => { const ses = String(m.ses || '').split(',').map((id) => D.seById[id]).filter(Boolean);
+    return { title: 'SEs who followed less than 70% of their plan', sub: `${P.num(ses.length)} SE${ses.length === 1 ? '' : 's'} · call or nudge them`, wide: true,
+      body: `<div class="t2-mt"><table class="t2-tbl"><thead><tr><th>SE</th><th>Dark store</th><th>Action</th></tr></thead><tbody>${ses.map((s) => `<tr><td>${who(s, esc(s.cohort ? s.cohort.charAt(0).toUpperCase() + s.cohort.slice(1) + ' cohort' : ''))}</td><td>${esc(P.storeName(s.store).replace(/ \(.*\)/, ''))}</td><td class="act"><span class="t2-acts"><button type="button" class="t2-ib" data-act="call" data-se="${s.id}" aria-label="Call ${esc(first(s))}">${ic('phone', 15)}</button><button type="button" class="t2-ib" data-act="modal" data-n="nudge" data-ses="${s.id}" aria-label="Nudge ${esc(first(s))}">${ic('send', 15)}</button></span></td></tr>`).join('')}</tbody></table></div>`,
+      foot: ses.length > 1 ? `<button type="button" class="btn primary" data-act="modal" data-n="nudge" data-ses="${ses.map((s) => s.id).join(',')}">Nudge all ${P.num(ses.length)}</button>` : '' }; };
+  P.css(`
+  .r-beat .b6-bul.g i{background:linear-gradient(90deg, rgb(163, 223, 192), rgb(61, 175, 120))}.r-beat .b6-bul.a i{background:linear-gradient(90deg, rgb(253, 217, 138), rgb(224, 165, 38))}.r-beat .b6-bul.r i{background:linear-gradient(90deg, rgb(245, 171, 164), rgb(229, 85, 74))}
+  .r-beat .b6-pc{font:500 12px/18px Poppins,Inter,sans-serif;text-align:right}.r-beat .b6-pc.g{color:#0b7a47}.r-beat .b6-pc.a{color:#7a5a00}.r-beat .b6-pc.r{color:#bc271d}
+  body .app.r-beat .main .b6-row:not(#a){grid-template-columns:minmax(110px,160px) minmax(0,1fr) 150px 48px!important}
+  .r-beat .b6-rk{display:flex;flex-direction:column;gap:24px;padding-top:8px}.r-beat .b6-rkr{display:grid;grid-template-columns:96px minmax(0,1fr) auto;align-items:center;gap:12px}
+  .r-beat .b6-rkl{font:400 12px/18px Poppins,Inter,sans-serif;color:#111318}.r-beat .b6-rkr > b{font:500 12px/18px Poppins,Inter,sans-serif;color:#111318;white-space:nowrap}
+  .r-beat .b6-rkb{height:8px;border-radius:2px;background:#e9ecf1;overflow:hidden}.r-beat .b6-rkb i{display:block;height:100%;border-radius:2px;background:#9fb8ee}.r-beat .b6-rkb i.on{background:linear-gradient(90deg, rgb(159, 184, 238), rgb(36, 80, 163))}
+  body .app.r-beat .main .b6-se2:not(#a):not(#b){grid-template-columns:minmax(0,1fr) auto auto!important;gap:16px!important}
+  body .app.r-beat .main .b6-se2 .b6-why:not(#a):not(#b){font:400 12px/18px Poppins,Inter,sans-serif!important;color:#4b5563!important;text-align:right}
+  body .app.r-beat .main .b6-tr > .b6-ai2:not(#a):not(#b){margin:0!important}
+  body .app.r-beat .main .bp-tools:not(#a){display:flex;justify-content:flex-end;gap:12px;margin:0!important}body .app.r-beat .main .bp-tools .btn:not(#a){height:40px!important;padding:0 16px!important}
+  body .app .main .bp .sp2-id .ds-tags:not(#a){display:flex;flex-wrap:wrap;gap:8px}
+  body .app .main .bp .sp2-id .ds-tags > *:not(#a):not(#b):not(#c){display:inline-flex!important;align-items:center;gap:4px;height:24px!important;padding:2px 8px!important;border-radius:4px!important;background:#fff!important;border:1px solid #cdeedc!important;font:500 12px/18px Poppins,Inter,sans-serif!important;color:#126e4a!important}
+  body .app .main .bp .sp2-id .ds-tags > :is(.warn,.amber):not(#a):not(#b):not(#c){border-color:#ffebc2!important;color:#7a5a00!important}body .app .main .bp .sp2-id .ds-tags > :is(.bad,.red,.crit):not(#a):not(#b):not(#c){border-color:#fad4d0!important;color:#bc271d!important}
+  body .app .main .bp .sp2-id .ds-tags > .ds-tag:not(#a):not(#b):not(#c)::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+  body .app .main .bp .bp-tli .t .bp-hp:not(#a){margin-left:4px}
+  body .app .main .bp .bp-tli > .ic:not(#a):not(#b):not(#c){width:20px!important;height:20px!important;min-width:20px;margin:0 6px!important;border-radius:50%!important;display:inline-flex!important;align-items:center;justify-content:center;position:relative;z-index:1;background:#fff!important;border:1.5px solid #c3cad6!important;color:#fff!important;align-self:start}
+  body .app .main .bp .bp-tli > .ic svg:not(#a){width:12px!important;height:12px!important;stroke-width:2.6!important}
+  body .app .main .bp .bp-tli:is(.missed,.skipped) > .ic:not(#a):not(#b):not(#c){background:#e5554a!important;border-color:#e5554a!important}
+  body .app .main .bp .bp-tli.done > .ic:not(#a):not(#b):not(#c){background:#3daf78!important;border-color:#3daf78!important}
+  body .app .main .bp .bp-tli.inprogress > .ic:not(#a):not(#b):not(#c){border-color:#2450a3!important;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 10px #2450a3}
+  body .app.r-beat .main .b6-terr .b6-rows:not(#a):not(#b){max-height:none!important;overflow:visible!important}
+  `);
   const OFF = { WO: 1, L: 1, LV: 1 };
   const ADH = {};
   const adhOf = (s) => { if (ADH[s.id]) return ADH[s.id]; const r = D.seeded('b6-adh-' + s.id); const a = []; const base = Math.max(0.5, Math.min(0.97, 0.79 + (s.skill - 0.97) * 0.9));
@@ -343,23 +371,28 @@
       return { k, name: nm(k), v, t, a: t ? v / t : 0, adh: pv ? vd / pv : 0, conv: vd ? P.sum(rs, 'ord') / vd : 0, aov: P.sum(rs, 'gmv') / Math.max(1, P.sum(rs, 'ord')), rs }; }).sort((x, y) => y.a - x.a);
     const MX = 1.25; const tick = (1 / MX * 100).toFixed(1);
     const terrC = `<section class="card b6-c b6-terr"><div class="b6-h"><h3>Territories</h3><span class="sp"></span><span class="b2-seg">${[['gmv', 'Sales'], ['ord', 'Orders'], ['newc', 'New customers'], ['pg', 'Partnr GMV']].map(([k, l]) => `<button type="button" class="${M === k ? 'on' : ''}" data-act="b6M" data-v="${k}">${l}</button>`).join('')}</span><span class="b2-seg">${[['city', 'City'], ['store', 'Dark store']].map(([k, l]) => `<button type="button" class="${S6.lv === k ? 'on' : ''}" data-act="b6Lv" data-v="${k}">${l}</button>`).join('')}</span></div>
-      <div class="b6-rows">${terr.map((x) => `<div class="b6-row" title="${esc(x.name)}: ${Math.round(x.a * 100)}% of the ${M === 'pg' ? 'Partnr GMV' : ML[M].toLowerCase()} target"><b class="b6-rn">${esc(x.name)}</b>
-        <div class="b6-bul"><i style="width:${(Math.min(x.a, MX) / MX * 100).toFixed(1)}%"></i><u style="left:${tick}%"></u></div>
-        <span class="b6-rv"><b class="num">${fmt(x.v)}</b><small> / ${fmt(x.t)}</small></span><span class="b6-tg">${x.a < 0.9 ? '<span class="b6-beh">Behind</span>' : ''}</span></div>`).join('')}</div></section>`;
+      <div class="b6-rows">${terr.slice().reverse().map((x) => `<div class="b6-row" title=""${esc(x.name)}: ${Math.round(x.a * 100)}% of the ${M === 'pg' ? 'Partnr GMV' : ML[M].toLowerCase()} target"><b class="b6-rn">${esc(x.name)}</b>
+        <div class="b6-bul ${x.a >= 1 ? 'g' : x.a >= 0.88 ? 'a' : 'r'}"><i style="width:${(Math.min(x.a, MX) / MX * 100).toFixed(1)}%"></i><u style="left:${tick}%"></u></div>
+        <span class="b6-rv"><b class="num">${fmt(x.v)}</b><small> / ${fmt(x.t)}</small></span><span class="b6-pc ${x.a >= 1 ? 'g' : x.a >= 0.88 ? 'a' : 'r'}">${Math.round(x.a * 100)}%</span></div>`).join('')}</div></section>`; /* 23 Dec, Figma: Progress rows in the status colour with the % of target, lowest first */
     // short AI: does following the plan pay, and the weakest territory's reason
     const act = cur.filter((r) => r.days > 0 && r.adh != null);
     const bands = [['Under 70%', (r) => r.adh < 0.7], ['70–90%', (r) => r.adh >= 0.7 && r.adh < 0.9], ['90% and over', (r) => r.adh >= 0.9]].map(([l, f]) => { const xs = act.filter(f); return { l, n: xs.length, v: xs.length ? P.sum(xs, 'gmv') / xs.length : 0, xs }; });
     const lo = bands[0], hi = bands[2]; const ratio = lo.v ? hi.v / lo.v : 0; const w = terr[terr.length - 1]; const cAvg = T.vd ? T.ord / T.vd : 0, cAov = T.ord ? T.gmv / T.ord : 0;
-    let why = '';
-    if (w && w.a >= 0.9) why = `Every ${S6.lv === 'store' ? 'dark store' : 'city'} is at 90%+ of its ${M === 'pg' ? 'Partnr GMV' : ML[M].toLowerCase()} target; <b>${esc(w.name)}</b> is lowest at ${Math.round(w.a * 100)}%.`;
-    else if (w) { const aGap = adh ? (adh - w.adh) / adh : 0, cGap = cAvg ? (cAvg - w.conv) / cAvg : 0;
-      why = `<b>${esc(w.name)}</b> is lowest at ${Math.round(w.a * 100)}% of target: ${Math.max(aGap, cGap) < 0.06 ? (w.aov < cAov * 0.95 ? 'its orders are smaller.' : 'it needs more sold per visit.') : cGap >= aGap ? 'fewer visits turn into orders.' : 'SEs skip planned visits.'}`; }
+    /* 23 Dec user: Figma approved. The AI card "What beat plans are doing": two insights, each a title, one line of why and one button */
     const wSes = w ? w.rs.filter((r) => r.adh != null).sort((a, b) => a.adh - b.adh).slice(0, 6).map((r) => r.s.id) : [];
-    const aiC = `<section class="b6-ai">${ic('sparkle', 16)}<div class="b6-ait">${hi.n && lo.n ? `<p>SEs who follow 90%+ of their plan sell <b>${ratio.toFixed(1)}×</b> more than those under 70%.</p>` : ''}${why ? `<p>${why}</p>` : ''}</div>${wSes.length ? `<button type="button" class="btn sm" data-act="modal" data-n="nudge" data-ses="${wSes.join(',')}">Take action</button>` : ''}</section>`;
+    const lvL = S6.lv === 'store' ? 'dark store' : 'city';
+    let i2 = null;
+    if (w && w.a >= 0.9) i2 = { t: `Every ${lvL} is at 90%+ of its target`, w: `${w.name} is lowest at ${Math.round(w.a * 100)}%.`, b: `<button type="button" class="btn" data-act="b6Open" data-k="${esc(w.k)}">Open ${esc(w.name)}</button>` };
+    else if (w) { const aGap = adh ? (adh - w.adh) / adh : 0, cGap = cAvg ? (cAvg - w.conv) / cAvg : 0;
+      const why = Math.max(aGap, cGap) < 0.06 ? (w.aov < cAov * 0.95 ? `Its orders are smaller: ${P.inr(w.aov)} against ${P.inr(cAov)} for the team.` : 'It needs more sold on each visit.') : cGap >= aGap ? `Fewer visits turn into orders there: ${P.pct(w.conv)} against ${P.pct(cAvg)} for the team.` : `SEs skip planned visits there: ${P.pct(w.adh)} of the plan followed against ${P.pct(adh)} for the team.`;
+      i2 = { t: `${w.name} is lowest at ${Math.round(w.a * 100)}% of target`, w: why, b: `<button type="button" class="btn" data-act="b6Open" data-k="${esc(w.k)}">Open ${esc(w.name)}</button>` }; }
+    const i1 = hi.n && lo.n ? { t: `SEs who follow 90%+ of their plan sell ${ratio.toFixed(1)}× more`, w: `than SEs under 70%. ${P.num(lo.n)} SE${lo.n === 1 ? '' : 's'} followed less than 70% ${W === 7 ? 'this week' : 'in the last 30 days'}.`, b: `<button type="button" class="btn" data-act="modal" data-n="b6Ses" data-ses="${lo.xs.map((r) => r.s.id).join(',')}">See the ${P.num(lo.n)} SE${lo.n === 1 ? '' : 's'}</button>` } : null;
+    void wSes;
+    const aiC = `<section class="cc5 t2-sum t2-sum3 ds-ai-card tf-ai b6-ai2"><div class="t2-s3h"><h3>${ic('sparkle', 20)}What beat plans are doing</h3></div><div class="t2-s3l">${[i1, i2].filter(Boolean).map((x) => `<div class="t2-s3i tf-aii"><span class="tf-ait"><b>${esc(x.t)}</b><span>${esc(x.w)}</span></span>${x.b}</div>`).join('')}</div></section>`;
     // charts
     const kfmt = (v) => (v >= 1000 ? P.inr(v) : '₹' + Math.round(v));
     const c1 = `<section class="card b6-c"><div class="b6-h"><h3>Avg sales per SE by plan followed</h3></div>
-      ${capChart(bands.map((b, i) => ({ l: b.l, v: b.v, on: i === 2, tl: `Plan followed ${b.l.toLowerCase()}`, tt: [['SEs', P.num(b.n)], ['Avg sales from beats', P.inr(b.v)]] })), { fmt: kfmt, label: 'Average sales from beats per SE by plan followed', x: 'Plan followed' })}</section>`;
+      <div class="b6-rk">${bands.slice().reverse().map((b, i) => { const mx = Math.max(1, ...bands.map((x) => x.v)); return `<div class="b6-rkr" title="Plan followed ${esc(b.l.toLowerCase())}: ${P.num(b.n)} SEs, ${P.inr(b.v)} average sales from beats"><span class="b6-rkl">${esc(b.l.replace('70–90%', '70 to 90%'))}</span><span class="b6-rkb"><i class="${i ? '' : 'on'}" style="width:${(b.v / mx * 100).toFixed(1)}%"></i></span><b class="num">${kfmt(b.v)} · ${P.num(b.n)} SEs</b></div>`; }).join('')}</div></section>`; /* 23 Dec, Figma: Ranked rows, not a column chart */
     const wk = []; for (let k = 5; k >= 0; k--) { const a = 1 + k * 7, b = 7 + k * 7; const xs = ses.map((s) => seRes(s, a, b)); const d1 = new Date(D.now); d1.setDate(d1.getDate() - b); const d2 = new Date(D.now); d2.setDate(d2.getDate() - a);
       const f = (d) => `${d.getDate()} ${'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[d.getMonth()]}`; wk.push({ l: f(d1), tl: `${f(d1)} – ${f(d2)}`, v: P.sum(xs, 'ord'), gmv: P.sum(xs, 'gmv'), vd: P.sum(xs, 'vd') }); }
     wk.forEach((x, i) => { x.chg = i ? x.v / Math.max(1, wk[i - 1].v) - 1 : null; x.on = i === wk.length - 1; x.tt = [['Orders', P.num(x.v)], ['Sales', P.inr(x.gmv)], ['Visits that became orders', (x.vd ? Math.round(x.v / x.vd * 100) : 0) + '%']]; });
@@ -369,8 +402,8 @@
     const reason = (r) => { const c = r.vd ? r.ord / r.vd : 0; const aov = r.ord ? r.gmv / r.ord : 0;
       if (r.adh < 0.75) return 'Skips planned visits'; if (c < cAvg * 0.85) return 'Few visits turn into orders'; if (aov < cAov * 0.85) return 'Small orders'; return 'Low sales from beats'; };
     const acts = (s) => `<span class="t2-acts" data-stop="1"><button type="button" class="t2-ib" data-act="call" data-se="${s.id}" title="Call ${esc(first(s))}" aria-label="Call ${esc(first(s))}">${ic('phone', 15)}</button><button type="button" class="t2-ib" data-act="modal" data-n="nudge" data-ses="${s.id}" title="Nudge ${esc(first(s))}" aria-label="Nudge ${esc(first(s))}">${ic('send', 15)}</button></span>`;
-    const c4 = `<div class="c5-row b6-two"><section class="card b6-c"><div class="b6-h"><h3>Top SEs on beats</h3></div><div class="b6-sel">${top.map((r) => `<div class="b6-se">${who(r.s, `<span class="b6-why">Sales from beats · ${P.inr(r.gmv)}</span>`)}<span class="t2-acts" data-stop="1"><button type="button" class="t2-ib" data-act="call" data-se="${r.s.id}" title="Call ${esc(first(r.s))}" aria-label="Call ${esc(first(r.s))}">${ic('phone', 15)}</button><button type="button" class="t2-ib" data-act="tmThanks" data-se="${r.s.id}" title="Send appreciation to ${esc(first(r.s))}" aria-label="Send appreciation">${ic('send', 15)}</button></span></div>`).join('')}</div></section>
-      <section class="card b6-c"><div class="b6-h"><h3>SEs who need a push</h3></div><div class="b6-sel">${low.map((r) => `<div class="b6-se">${who(r.s, `<span class="b6-why">${reason(r)}</span>`)}${acts(r.s)}</div>`).join('')}</div></section></div>`;
+    const c4 = `<div class="c5-row b6-two"><section class="card b6-c"><div class="b6-h"><h3>Top SEs on beats</h3></div><div class="b6-sel">${top.map((r) => `<div class="b6-se b6-se2">${who(r.s, esc(P.storeName(r.s.store).replace(/ \(.*\)/, '')))}<span class="b6-why">Sales from beats · ${P.inr(r.gmv)}</span><span class="t2-acts" data-stop="1"><button type="button" class="t2-ib" data-act="call" data-se="${r.s.id}" title="Call ${esc(first(r.s))}" aria-label="Call ${esc(first(r.s))}">${ic('phone', 15)}</button><button type="button" class="t2-ib" data-act="tmThanks" data-se="${r.s.id}" title="Send appreciation to ${esc(first(r.s))}" aria-label="Send appreciation">${ic('send', 15)}</button></span></div>`).join('')}</div></section>
+      <section class="card b6-c"><div class="b6-h"><h3>SEs who need a push</h3></div><div class="b6-sel">${low.map((r) => `<div class="b6-se b6-se2">${who(r.s, esc(P.storeName(r.s.store).replace(/ \(.*\)/, '')))}<span class="b6-why">${reason(r)}</span>${acts(r.s)}</div>`).join('')}</div></section></div>`;
     const winSw = `<span class="b2-seg b6-win">${[[7, 'Last 7 days'], [30, 'Last 30 days']].map(([k, l]) => `<button type="button" class="${W === k ? 'on' : ''}" data-act="b6Win" data-v="${k}">${l}</button>`).join('')}</span>`;
     return `<div class="b6"><div class="b6-top"><span class="sp"></span>${winSw}</div>
       ${kpis}<div class="b6-tr">${aiC}${terrC}</div><div class="c5-row b6-two">${c1}${c2}</div>${c4}</div>`;

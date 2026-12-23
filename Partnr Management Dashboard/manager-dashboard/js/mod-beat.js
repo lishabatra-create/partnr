@@ -1591,8 +1591,8 @@
     const cohT = s.cohort && s.cohort !== 'None' ? `<span class="ds-tag">${esc(s.cohort)} cohort</span>` : '';
     const xT = { pos: 'ok', info: '', warn: 'warn', crit: 'bad', neg: 'bad' }[xs[1]] || '';
     const head = `<section class="card sp2-h bp-h"><div class="sp2-top">${P.av(s.name, s.photo, 'lg')}
-      <div class="sp2-id"><div class="nm"><h2>${esc(s.name)}</h2></div><div class="ds-tags">${cohT}${P.attB(s)}<span class="ds-tag ${xT}">Beat · ${esc(xs[0])}</span></div></div>
-      <div class="sp2-acts" data-stop="1"><button type="button" class="btn sm" data-act="call" data-se="${s.id}">${P.ic('phone')}Call ${esc(s.name.split(' ')[0])}</button><button type="button" class="btn sm icon" ${nAttr(s)} title="Send nudge" aria-label="Send nudge">${P.ic('send')}</button><a class="btn sm" href="${P.L.se(s.id)}">View SE profile</a></div></div>
+      <div class="sp2-id"><div class="nm"><h2>${esc(s.name)}</h2></div><div class="ds-tags">${cohT}${P.attB(s)}<span class="ds-tag ${xT}">${esc(xs[0])}</span></div></div>
+      <div class="sp2-acts" data-stop="1"><button type="button" class="btn sm icon" data-act="call" data-se="${s.id}" title="Call ${esc(s.name.split(' ')[0])}" aria-label="Call ${esc(s.name.split(' ')[0])}">${P.ic('phone')}</button><button type="button" class="btn sm icon" ${nAttr(s)} title="Send nudge" aria-label="Send nudge">${P.ic('send')}</button><a class="btn sm" href="${P.L.se(s.id)}">View SE profile</a></div></div>
       <div class="sp2-tiles"><div><span>POC ID</span><b>${esc(s.id)}</b></div><div><span>Dark store</span><b><a class="t3-lk" href="#/tstore/${encodeURIComponent(s.store)}">${esc(P.storeName(s.store).replace(/ \(.*\)/, ''))}</a></b></div><div><span>Field status</span><b>${esc(actL || '-')}</b></div><div><span>Planned route</span><b>${trk(s).plannedKm.toFixed(1)} km</b></div></div></section>`;
     /* 8 Dec user (approved): week strip; another day shows that day's visits (past: done, ahead: the AI's plan) */
     const wkS = P.cmStrip ? P.cmStrip(s) : ''; const wOff = P.vtOff ? P.vtOff('cmbp-' + s.id) : 0;
@@ -1602,11 +1602,11 @@
     const view = X.bpv === 'calls' ? 'calls' : 'visits';
     const er = enRoute(s);
     const stopRow = (v) => { const m = D.mechById[v.mech]; const live = b.visits.find((x) => x.id === v.id) || v; const it = live.interaction && D.intById[live.interaction];
-      const st = live.status === 'done' ? ['Completed', 'pos'] : live.status === 'inprogress' ? ['In progress', 'info'] : er && er.id === v.id ? ['En route', 'info'] : live.status === 'skipped' ? ['Skipped by the SE', 'warn'] : live.status === 'missed' ? [D.nowMin >= END ? 'Missed' : 'Overdue', 'crit'] : ['Pending', ''];
+      const st = live.status === 'done' ? ['Completed', 'pos'] : live.status === 'inprogress' ? ['In progress', 'info'] : er && er.id === v.id ? ['En route', 'info'] : live.status === 'skipped' ? ['Skipped by the SE', 'warn'] : live.status === 'missed' ? ['Missed', 'crit'] : ['Upcoming', '']; /* 23 Dec, Figma Plan item: Missed / Upcoming, as on the SE profile */
       const od = live.status === 'planned' && isOD(live); const ic = live.status === 'done' ? P.ic('check') : live.status === 'missed' || live.status === 'skipped' ? P.ic('x') : '';
         return `<div class="bp-st bp-tli ${live.status} ${od ? 'od' : ''}" data-act="bxStop" data-id="${v.id}"><span class="tt num">${esc(v.time)}</span><span class="ic">${ic}</span>
-        <div class="m"><div class="t"><a href="${P.L.mech(m.id)}" data-stop="1"><b>${esc(m.name)}</b></a><span class="sx ${st[1]} ${od ? 'od' : ''}">${od ? 'Overdue' : esc(st[0])}</span></div>
-          <div class="ds">${esc(v.objective)} · ${esc(VTL(v.type))}${v.prio === 'High' ? ' · <em>High priority</em>' : ''}${v.expected ? ` · goal ${P.inr(v.expected)}` : ''}</div>${v.why ? `<div class="ds">${esc(v.why)}</div>` : ''}${it ? `<div class="ds"><a href="${P.L.int(it.id)}" data-stop="1">Visit record</a></div>` : ''}</div></div>`; };
+        <div class="m"><div class="t"><a href="${P.L.mech(m.id)}" data-stop="1"><b>${esc(m.name)}</b></a><span class="sx ${od ? 'crit' : st[1]} ${od ? 'od' : ''}">${od ? 'Overdue' : esc(st[0])}</span>${v.prio === 'High' ? '<span class="sx warn bp-hp">High priority</span>' : ''}</div>
+          <div class="ds">${esc(locM(m))}${(() => { const c = ((D.cityById || {})[(D.storeById[m.store] || {}).city] || {}).name; return c ? ' · ' + esc(c) : ''; })()} · ${esc(v.objective)}</div>${v.why ? `<div class="ds">${esc(v.why)}</div>` : ''}${it ? `<div class="ds"><a href="${P.L.int(it.id)}" data-stop="1">Visit record</a></div>` : ''}</div></div>`; };
     const stops = e.vs.map((v) => stopRow(v)).join('');
     const CS = { Completed: 'pos', Unanswered: 'warn', Rescheduled: '', Pending: '' };
     const callL = calls;
@@ -1614,9 +1614,10 @@
       return `<div class="bp-st ${c.done ? 'done' : 'planned'}"><span class="n">${sm('phone', 13)}</span><div class="m"><div class="t"><a href="${P.L.mech(c.m.id)}"><b>${esc(c.m.name)}</b></a></div><div class="d"><span>${esc(locM(c.m))}</span><span>${c.t}</span><span>${esc(c.m.phone || '')}</span></div><div class="o">${esc(c.obj)}</div></div>
         <div class="r"><span class="bx-pill ${CS[c.st] || ''}">${esc(c.st)}</span>${c.done ? `<a class="small" href="${P.L.int(c.done.id)}">Call record</a>` : ''}</div></div>`; }).join('') : P.empty('No calls planned', 'Calls are added to the plan when customers need a follow-up, reorder or win-back call.', 'phone');
     const note = b.note ? `<div class="sp2-note">${P.ic('msg')}<div><b>Manager instructions</b> · ${esc(b.note.by)} · ${esc(b.note.at)}<p>${esc(b.note.t)}</p></div></div>` : '';
-    const list = `<section class="card bp-list" id="bp-list"><div class="bx-th bp-lh"><div><h3>Today’s visits and calls</h3></div><span class="sp"></span>${P.pills([['visits', `Visits · ${e.planned}`], ['calls', `Calls · ${callL.length}`]], view, (id) => `data-act="bxBpv" data-v="${id}"`)}</div>
+    const list = `<section class="card bp-list" id="bp-list"><div class="bx-th bp-lh"><div><h3>Today’s planned work</h3></div><span class="sp"></span>${P.pills([['visits', `Visits · ${e.planned}`], ['calls', `Calls · ${callL.length}`]], view, (id) => `data-act="bxBpv" data-v="${id}"`)}</div>
       ${note}<div class="bp-stl">${view === 'calls' ? callsH : stops}</div></section>`;
-    return `<div class="r-team bx bp">${head}${wkS}${ov}${list}</div>`;
+    const tools = `<div class="bp-tools"><button type="button" class="btn" data-act="drawer" data-n="bxHist" data-se="${s.id}">Plan history</button><button type="button" class="btn" data-act="drawer" data-n="playback" data-se="${s.id}">Route playback</button></div>`; /* 23 Dec, Figma SE beat plan */
+    return `<div class="r-team bx bp">${head}${wkS}${ov}${tools}${list}</div>`;
   }
   // plan history: original plan, every manager change, publication status · no version labels up front
   P.drawers.bxHist = (m) => { const s = D.seById[m.se]; const b = plan(s.id); const orig = b.orig ? b.orig.vs : (b.snaps && b.snaps[1]) || snapOf(b);
