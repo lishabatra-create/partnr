@@ -8,6 +8,7 @@ A Claude line always says why the change was made. Older changes (before 30 Nov)
 
 ## 23 Dec 2026 · Sales Analytics card outlines
 
+- **Claude:** Pop-up and side sheet footers with no main button: the last button is dark again (it showed white text on white after the button gradient change), e.g. SE profile in Journey & progress.
 - **You:** Sales Analytics cards have the normal grey outline again. A 22 Dec rule meant only for Needs your attention cards also caught every Sales Analytics card and gave it the red outline. Only Needs your attention keeps the red outline now.
 
 ## 23 Dec 2026 · Beat Plans review fixes (Figma and dashboard)
