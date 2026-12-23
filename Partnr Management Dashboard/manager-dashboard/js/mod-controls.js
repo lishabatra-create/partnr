@@ -99,7 +99,7 @@
   const isAIbg = (bg) => /154, 108, 242|240, 169, 59/.test(bg); const isCoral = (bg) => /245, 118, 98/.test(bg);
   const rgba = (c) => { const m = String(c).match(/[\d.]+/g); return m ? m.map(Number) : null; };
   const lightBorder = (c) => { const v = rgba(c); if (!v) return false; const a = v.length > 3 ? v[3] : 1; if (a === 0) return false; if (a < 0.45) return true; return v[0] >= 205 && v[1] >= 205 && v[2] >= 205 && !(v[0] === 232 && v[1] === 235 && v[2] === 241) && !(v[0] === 255 && v[1] === 255 && v[2] === 255); };
-  const CTRL = '.pseg,.pills,.in2-seg,.b2-seg,.ts13-vw,.cm-chips,.fbar,.hero2,.leaflet-container,.cdd-pop,.pop,.cap-tt,.vz-tip,.side,.top';
+  const CTRL = '.in2-pol,.pseg,.pills,.in2-seg,.b2-seg,.ts13-vw,.cm-chips,.fbar,.hero2,.leaflet-container,.cdd-pop,.pop,.cap-tt,.vz-tip,.side,.top';
   function pass() {
     const roots = ROOTS(); if (!roots.length) return;
     roots.forEach((root) => {

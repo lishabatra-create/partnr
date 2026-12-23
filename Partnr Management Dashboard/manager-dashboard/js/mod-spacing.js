@@ -8,7 +8,7 @@
   const P = window.P; if (!P || typeof document === 'undefined') return;
   const px = (v) => parseFloat(v) || 0;
   const vis = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
-  const SKIP = '.modal, .drawer, .pop, .tt, .cap-tt, .nav, .leaflet-container, .dd-pop, .toast';
+  const SKIP = '.in2-pol, .modal, .drawer, .pop, .tt, .cap-tt, .nav, .leaflet-container, .dd-pop, .toast';
   const isCard = (el) => {
     if (el.closest(SKIP) || el.closest('table')) return false;
     const r = el.getBoundingClientRect(); if (r.width < 240 || r.height < 90) return false;

@@ -775,17 +775,20 @@
     const w = W(); const tot = P.sum(rows, 'accr');
     const per = [
       { l: `W${w.no - 2}`, d: '1 Nov', /* 23 Dec user: one copy pattern per row · week in Period, only the November days in Dates (W44 counts 1 Nov only) */ v: P.sum(ses, (s) => r10(s.lastPayout * 0.96 / 7)), st: 'Confirmed' },
-      { l: `W${w.no - 1}`, d: '2–8 Nov', v: P.sum(ses, 'lastPayout'), st: 'Confirmed' },
-      { l: `W${w.no}`, d: `${w.from.replace(/ \w+$/, '')}–${w.to}`, v: P.sum(ses, (s) => earn(s).week.core), st: 'Provisional' },
-      { l: `W${w.no + 1} – W${w.no + 3}`, d: '16–30 Nov', v: null, st: 'Upcoming' }, // 23 Dec user: every week not started yet sits in one Upcoming row (W49 counts 30 Nov only)
-      { l: 'Monthly schemes', d: 'New customer bonus, drives, product campaigns' + (P.sum(rows, 'adj') ? ', approved adjustments' : ''), v: P.sum(ses, (s) => earn(s).mon.prov - earn(s).week.core) + P.sum(rows, 'adj'), st: 'Provisional' },
+      { l: `W${w.no - 1}`, d: '2 Nov to 8 Nov', v: P.sum(ses, 'lastPayout'), st: 'Confirmed' },
+      { l: `W${w.no}`, d: `${w.from} to ${w.to}`, v: P.sum(ses, (s) => earn(s).week.core), st: 'Provisional' },
+      { l: `W${w.no + 1} to W${w.no + 3}`, d: '16 Nov to 30 Nov', v: null, st: 'Upcoming' }, // 23 Dec user: every week not started yet sits in one Upcoming row (W49 counts 30 Nov only)
+      { l: 'Monthly schemes', m: 1, d: 'New customer bonus, drives, product campaigns' + (P.sum(rows, 'adj') ? ', approved adjustments' : ''), v: P.sum(ses, (s) => earn(s).mon.prov - earn(s).week.core) + P.sum(rows, 'adj'), st: 'Provisional' },
     ];
     const stepper = `<div class="in2-life">${STAGES.map((l, i) => `<div class="${i < cy.stage ? 'done' : i === cy.stage ? 'on' : ''}"><i>${i < cy.stage ? '✓' : i + 1}</i><b>${l}</b><em>${esc(cy.dates[i])}</em></div>`).join('')}</div>`;
-    const pst = { Confirmed: 'info', Provisional: 'warn', Paid: 'pos', Upcoming: 'out' };
+    const pst = { Confirmed: 'pos', Provisional: 'warn', Paid: 'pos', Upcoming: 'out' };
+    const kAmt = (v) => P.inr(v); // 25 Nov rule: amounts read ₹13.5 K, so the Figma ₹13.5k follows the app-wide format
     void stepper; // 1 Dec user ("looks so wrong visually"): the weekly payout summary (CM-50) as one plain table · period, dates, amount, status, then the month's total
     P.S.in2per = per;
     return `<section class="cc5 in2-cyc in2-cyc5 tcard" id="in2-cyc">${head(`${esc(cy.l)} payouts`, '')}
-      <table class="t in2-cyt"><thead><tr><th>Period</th><th>Dates</th><th class="num">Amount</th><th>Status</th></tr></thead><tbody>${per.map((x, i) => `<tr class="${x.v == null ? '' : 'click'}" ${x.v == null ? '' : `data-act="modal" data-n="in2Wk" data-i="${i}"`}><td><b>${esc(x.l.replace(/ – /g, ' to '))}</b></td><td>${esc(x.d.replace(/(\d) ?– ?(\d)/g, '$1 to $2').replace(/–/g, ' to '))}</td><td class="num">${x.v == null ? '<span class="muted">-</span>' : `<b class="num">${P.inr(x.v)}</b>`}</td><td>${P.badge(x.st, pst[x.st])}</td></tr>`).join('')}</tbody><tfoot><tr class="in2-cytt"><td><b>Total for November</b></td><td>Paid with December payroll</td><td class="num"><b class="num">${P.inr(per.reduce((a, x) => a + (x.v || 0), 0))}</b></td><td></td></tr></tfoot></table></section>`;
+      <div class="in2-pol">${per.map((x, i) => { const t = x.m ? x.l : x.d; const sub = x.m ? x.d : x.l; /* 23 Dec user (Figma 421:5410): one card per period · dates on top, week below, status tag, amount */
+        return `<div class="in2-po${x.v == null ? '' : ' click'}" ${x.v == null ? '' : `role="button" tabindex="0" data-act="modal" data-n="in2Wk" data-i="${i}"`}><div class="in2-pot"><b>${esc(t)}</b><span>${esc(sub)}</span></div>${P.badge(x.st, pst[x.st], true)}<b class="num in2-poa">${x.v == null ? '<span class="muted">-</span>' : kAmt(x.v)}</b></div>`; }).join('')}
+        <div class="in2-po in2-potot"><div class="in2-pot"><b>Total</b><span>Paid with December payroll</span></div><b class="num in2-poa">${kAmt(per.reduce((a, x) => a + (x.v || 0), 0))}</b></div></div></section>`;
   }
   // C · AI payout intelligence as cards, largest ₹ first
   function payAi(cy, ses, rows) {
