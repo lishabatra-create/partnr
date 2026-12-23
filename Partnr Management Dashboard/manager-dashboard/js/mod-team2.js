@@ -297,14 +297,14 @@
       { k: 'name', l: 'SE', w: '192px', v: (s) => s.name, r: (s) => who(s, esc(P.storeName(s.store).replace(/ \(.*\)/, ''))) /* 11 Dec user: no cohort name, the photo ring shows it */ }, // 24 Nov: dark store sits under the name, to make room for the new columns
       { k: 'sales', l: 'GMV', num: 1, w: '120px', v: (s) => ratio(sv(s, 'gmv'), sv(s, 'tgt')), r: (s) => vt(sv(s, 'gmv'), sv(s, 'tgt'), P.inr), tip: 'GMV / the target expected by now (red when under 90%)' },
       { k: 'pgmv', l: 'Partnr GMV', num: 1, w: '120px', v: (s) => ratio(sv(s, 'partnr'), sv(s, 'ptgt')), r: (s) => vt(sv(s, 'partnr'), sv(s, 'ptgt'), P.inr), tip: 'Partnr GMV / the Partnr target expected by now (red when under 90%)' },
-      { k: 'qord', l: 'Qualifying orders', num: 1, w: '96px', v: (s) => ratio(sv(s, 'qorders'), qT(s)), r: (s) => vt(sv(s, 'qorders'), qT(s), (v) => P.num(v, 0)), tip: 'Orders of ₹1,500 or more, not cancelled or returned / target expected by now' },
+      { k: 'qord', l: 'Qualifying', num: 1, w: '96px', v: (s) => ratio(sv(s, 'qorders'), qT(s)), r: (s) => vt(sv(s, 'qorders'), qT(s), (v) => P.num(v, 0)), tip: 'Orders of ₹1,500 or more, not cancelled or returned / target expected by now' },
       // 24 Nov user: New customers (a target KPI), AOV, visit and call time, returns and projected incentive (feature list CM-70)
-      { k: 'newc', l: 'New customers', num: 1, w: '96px', v: (s) => sv(s, 'newc'), r: (s) => vt(Math.round(sv(s, 'newc')), newT(s), (v) => (v < 10 && v % 1 ? (Math.round(v * 10) / 10).toFixed(1) : P.num(v, 0))), tip: 'First-time customers in the period / target expected by now' },
+      { k: 'newc', l: 'New', num: 1, w: '96px', v: (s) => sv(s, 'newc'), r: (s) => vt(Math.round(sv(s, 'newc')), newT(s), (v) => (v < 10 && v % 1 ? (Math.round(v * 10) / 10).toFixed(1) : P.num(v, 0))), tip: 'First-time customers in the period / target expected by now' },
       // 24 Nov user: reactivation is a target too
       { k: 'react', l: 'Reactivated', num: 1, w: '96px', v: (s) => sv(s, 'react'), r: (s) => vt(Math.round(sv(s, 'react')), reactT(s), (v) => (v < 10 && v % 1 ? (Math.round(v * 10) / 10).toFixed(1) : P.num(v, 0))), tip: 'Lapsed customers who ordered again in the period / target expected by now' },
       { k: 'pace', l: 'Pace', v: (s) => { const p = sePace(s); return p == null ? 9 : p; }, r: (s) => paceCell2(sePace(s)), tip: PACE_TIP, w: '150px' },
       /* 10 Dec user: Needs attention sits last, before Action, and is wide */ { k: 'flag', l: 'Needs attention', v: (s) => -(MIX.get(s.id) ?? 999), r: tagCell, w: '188px', tip: 'Critical first, then needs attention, behind pace, on pace and ahead' },
-      { k: 'menu', l: 'Action', nosort: 1, r: (s) => (away(s) ? '' : actBtns(s, '')) },
+      { k: 'menu', l: '', nosort: 1, r: (s) => (away(s) ? '' : actBtns(s, '')) }, /* 23 Dec Figma: no header over the call and nudge buttons */
     ];
   }
   P.table = function (cfg) {
@@ -489,8 +489,11 @@
     const kpiRow = (ses) => { const k = PK(); const A = perAgg(ses, k); const m = A.multi;
       const of = { cin: A.sch, nci: A.sch, lv: ses.length, beh: A.sch };
       const card = (key) => { const v = KD[key].f(A); const tone = (key === 'nci' || key === 'beh') && v >= 0.5 ? 'crit' : '';
-        return P.kpiCard({ l: KD[key].l, icon: KD[key].icon, v: `${fa(v, m)}<small class="t4-of">/ ${fa(of[key], m)}${m ? ' a day' : ''}</small>`, foot: [], tone, t: `${KD[key].t}. ${m ? 'Average per working day (Mon to Sat), ' + PERL[k].toLowerCase() : PERL[k]}. Click for the breakdown.` })
-          .replace('<div class="c5-pace"></div>', '')
+        /* 23 Dec, Figma "Final · My Team" (Main KPI): value / total, a progress bar and an On pace / Behind pace line. Longer periods
+           still show the daily average (said in the tooltip and the pop-up), without "a day" beside the number. */
+        const sh = of[key] > 0 ? v / of[key] : 0; const ok = key === 'cin' ? sh >= BEH : sh <= 0.1;
+        return P.kpiCard({ l: KD[key].l, icon: KD[key].icon, v: `${fa(v, m)}<small class="t4-of">/ ${fa(of[key], m)}</small>`, foot: [], tone, t: `${KD[key].t}. ${m ? 'Average per working day (Mon to Sat), ' + PERL[k].toLowerCase() : PERL[k]}. Click for the breakdown.` })
+          .replace('<div class="c5-pace"></div>', `<span class="tg2-cb" hidden><i style="width:${(Math.min(1, sh) * 100).toFixed(1)}%"></i></span><span class="ov-kw" hidden>${ok ? 'On pace' : 'Behind pace'}</span>`)
           .replace(/^<div class="cc5 c5-kpi s3 c5-kpi-static/, `<div role="button" tabindex="0" data-act="modal" data-n="t4k" data-k="${key}" class="cc5 c5-kpi s3 c5-kpi-static t4-kc`); };
       return `<div class="c5-row tm-kpis6 tm12-kpis t4-kpis">${['cin', 'nci', 'lv', 'beh'].map(card).join('')}</div>`; };
     P.modals.t4k = (m) => { const key = KD[m.k] ? m.k : 'cin'; const k = PK(); const ses = P.ses(); const A = perAgg(ses, k);
@@ -529,13 +532,18 @@
       const arc = (a1, a2, ro, ri) => { const p = (r, a) => [(C + r * Math.cos(a)).toFixed(2), (C + r * Math.sin(a)).toFixed(2)]; const lg = a2 - a1 > Math.PI ? 1 : 0; const [x1, y1] = p(ro, a1), [x2, y2] = p(ro, a2), [x3, y3] = p(ri, a2), [x4, y4] = p(ri, a1);
         return `M${x1} ${y1}A${ro} ${ro} 0 ${lg} 1 ${x2} ${y2}L${x3} ${y3}A${ri} ${ri} 0 ${lg} 0 ${x4} ${y4}Z`; };
       const defs = rows.map((r, i) => `<linearGradient id="t4g${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${tint(r.col, 0.45)}"/><stop offset="1" stop-color="${r.col}"/></linearGradient>`).join('');
-      const paths = rows.map((r, i) => { const sw = (r.n / Math.max(1, N)) * Math.PI * 2; const a1 = a0 + gap / 2, a2 = a0 + Math.max(sw - gap / 2, gap); a0 += sw; const on = r === sel; const ro = on ? R + 7 : R, ri = on ? R - W - 2 : R - W;
+      const paths = rows.map((r, i) => { const sw = (r.n / Math.max(1, N)) * Math.PI * 2; const a1 = a0 + gap / 2, a2 = a0 + Math.max(sw - gap / 2, gap); a0 += sw; const on = r === sel; const ro = R, ri = R - W; /* 23 Dec Figma: same width; the chosen cohort solid, the rest pale */
         const d = rows.length === 1 ? `M${C} ${C - ro}A${ro} ${ro} 0 1 1 ${C - 0.01} ${C - ro}L${C - 0.01} ${C - ri}A${ri} ${ri} 0 1 0 ${C} ${C - ri}Z` : arc(a1, a2, ro, ri);
-        return `<path d="${d}" fill="url(#t4g${i})" class="t4-sl${on ? ' sel' : ''}" data-act="t4coh" data-c="${esc(r.c)}" data-l="${esc(r.l)}" data-n="${r.n}" data-sh="${Math.round((r.n / Math.max(1, N)) * 100)}%" tabindex="0" role="radio" aria-checked="${on}" aria-label="${esc(r.l)}: ${r.n} SEs"></path>`; }).join('');
-      return `<svg class="t4-dsvg" viewBox="0 0 200 200" width="232" height="232" role="radiogroup" aria-label="Cohorts"><defs>${defs}</defs>${paths}</svg>`; };
-    const cohTiles = (r) => `<div class="t4-cp" data-cp="${esc(r.c)}"><div class="t4-cph"><b>${esc(r.l)}${r.c === 'None' ? '' : ' cohort'}</b><span>${P.num(r.n)} SEs · against what's expected by now</span></div>
-        <div class="t4-tls">${r.ks.map((x, i) => { const w = x.p == null ? 0 : Math.min(1, x.p);
-          return `<div class="t4-tl${i < 2 ? ' w' : ''}" title="${esc(x.l)}: ${esc(x.f(x.a))} of ${esc(x.f(x.e))} expected by now"><span class="t4-tlh"><span class="l">${esc(x.l)}</span></span><span class="t4-tlv"><span class="v"><b>${x.f(x.a)}</b><small>/ ${x.f(x.e)}</small></span><b class="p">${x.p == null ? 'N/A' : P.pct(x.p)}</b></span>${P.dsBar(x.p, `${x.l}: ${P.pct(x.p || 0)} of what's expected by now`)}</div>`; void w; }).join('')}</div></div>`;
+        return `<path d="${d}" fill="${on ? r.col : tint(r.col, 0.62)}" class="t4-sl${on ? ' sel' : ''}" data-act="t4coh" data-c="${esc(r.c)}" data-l="${esc(r.l)}" data-n="${r.n}" data-sh="${Math.round((r.n / Math.max(1, N)) * 100)}%" tabindex="0" role="radio" aria-checked="${on}" aria-label="${esc(r.l)}: ${r.n} SEs"></path>`; }).join('');
+      return `<svg class="t4-dsvg" viewBox="0 0 200 200" width="184" height="184" role="radiogroup" aria-label="Cohorts"><defs>${defs}</defs>${paths}</svg>`; };
+    /* 23 Dec, Figma "Final · My Team" (Progress row): name, bar with the due-by-now line, value / expected by now, percent.
+       The bar is the share of the month's target done; the dark line is where it should be by now. */
+    const cohTiles = (r) => { const fr = Math.max(0.05, Math.min(1, (D.elapsedDays || 1) / (D.monthDays || 25)));
+      const tn = (p) => (p == null ? '' : rp(p) < 0.6 ? 'bad' : rp(p) < BEH ? 'warn' : 'good');
+      return `<div class="t4-cp tf-cp" data-cp="${esc(r.c)}"><div class="t4-cph"><b>${esc(r.l)}${r.c === 'None' ? '' : ' cohort'}</b><span>${P.num(r.n)} SEs · against what’s expected by now</span></div>
+        <div class="tf-prs">${r.ks.map((x) => `<div class="tf-pr" title="${esc(x.l)}: ${esc(x.f(x.a))} of ${esc(x.f(x.e))} expected by now"><span class="tf-prl">${esc(x.l)}</span>
+          <span class="tf-prb"><span class="tf-prt"><i class="${tn(x.p)}" style="width:${x.p == null ? 0 : (Math.min(1, x.p * fr) * 100).toFixed(1)}%"></i></span><span class="tf-prd" style="left:${(fr * 100).toFixed(1)}%"></span></span>
+          <span class="tf-prv"><b>${x.f(x.a)}</b><small>/ ${x.f(x.e)}</small></span><b class="tf-prp ${tn(x.p)}">${x.p == null ? 'N/A' : P.pct(x.p)}</b></div>`).join('')}</div></div>`; };
     const cohCard = (ses) => {
       const rows = ['Yellow', 'Orange', 'Blue', 'Green', 'None'].map((c) => { const xs = ses.filter((s) => s.cohort === c); const ks = cohKs(xs); const ps = ks.map((x) => x.p).filter((x) => x != null);
         return { c, l: c === 'None' ? 'No target' : c, xs, n: xs.length, col: c === 'None' ? '#c3cad6' : (D.cohorts[c] || {}).color || '#9aa3b8', ks, avg: ps.length ? ps.reduce((a, b) => a + b, 0) / ps.length : 9 }; }).filter((r) => r.n);
@@ -544,7 +552,7 @@
       const N = ses.length; const sh = (n) => Math.round((n / Math.max(1, N)) * 100) + '%';
       return `<section class="card t4-coh"><div class="t4-h"><h3>Team by cohort</h3></div>
         <div class="t4-cb"><div class="t4-dn">${donut4(rows, N, sel)}<span class="t4-dc" data-def="${P.num(N)}|SEs"><b>${P.num(N)}</b><small>SEs</small></span></div>
-          <div class="t4-cl" role="radiogroup" aria-label="Cohort">${rows.map((r) => `<button type="button" class="t4-cr${r === sel ? ' on' : ''}" role="radio" aria-checked="${r === sel}" data-act="t4coh" data-c="${esc(r.c)}" style="--c:${r.col}"><i class="t4-sw"></i><span>${esc(r.l)}${r.c === 'None' ? '' : ' cohort'}</span><b class="cn">${P.num(r.n)}</b><small class="cs">${sh(r.n)}</small></button>`).join('')}</div></div>
+          <div class="t4-cl" role="radiogroup" aria-label="Cohort">${rows.map((r) => `<button type="button" class="t4-cr${r === sel ? ' on' : ''}" role="radio" aria-checked="${r === sel}" data-act="t4coh" data-c="${esc(r.c)}" style="--c:${r.col}"><i class="t4-sw"></i><span>${esc(r.l)}${r.c === 'None' ? '' : ' cohort'}</span><span class="tf-sp"></span><b class="cn">${P.num(r.n)}</b><small class="cs">${sh(r.n)}</small></button>`).join('')}</div></div>
         <div class="t4-cps">${cohTiles(sel)}</div></section>`; };
     // 10 Dec user (3rd): a cohort is chosen by clicking its slice; hovering only names it in the centre of the donut
     if (!P._t4hov2) { P._t4hov2 = 1;
@@ -568,11 +576,13 @@
       if (n === 1) return call ? `<button type="button" class="btn sm" data-act="modal" data-n="call" data-se="${esc(g.xs[0].id)}">${ic('phone', 14)}Call ${esc(first(g.xs[0]))}</button>` : nudgeAll(g.xs, g.msg);
       return call ? `<button type="button" class="btn sm" data-act="modal" data-n="t4g" data-k="${esc(g.k)}">${ic('phone', 14)}Call ${P.num(n)} SEs</button>` : nudgeAll(g.xs, g.msg, `Nudge all ${P.num(n)}`); };
     const needsCard = () => { const L = attn(); const ids = new Set(); L.forEach((g) => g.xs.forEach((s) => ids.add(s.id)));
-      const rows = L.map((g) => `<div class="t4-g" role="button" tabindex="0" data-act="modal" data-n="t4g" data-k="${esc(g.k)}" aria-label="${esc(g.t)}: see the SEs">
-          <div class="t4-gt"><b>${esc(g.t)}</b>${g.pri === 'C' ? '<span class="t4-tag crit">Critical</span>' : '<span class="t4-tag act">High</span>'}</div>
-          <div class="t4-gw">${esc(g.why(g.xs))}</div>
-          <div class="t4-gf" data-stop="1"><span class="t4-fc">${g.xs.map((s) => P.av(s.name, s.photo, 'sm')).join('')}</span>${grpCta(g)}</div></div>`).join('');
-      return `<section class="card t4-needs"><div class="t4-h"><h3>Needs your attention</h3>${L.length ? `<a class="cc-va ds-va t4-va" href="#/actions?tab=spocs">View All (${P.num(ids.size)})</a>` : ''}</div>
+      /* 23 Dec, Figma "Needs attention card" + "Needs attention item": alert icon, title, one line of why, one button. No tags,
+         no photos and no View All (Figma). The row still opens the group's SEs. */
+      const rows = L.map((g) => `<div class="t4-g tf-na" role="button" tabindex="0" data-act="modal" data-n="t4g" data-k="${esc(g.k)}" aria-label="${esc(g.t)}: see the SEs">
+          <span class="tf-nai">${ic('alert', 18)}</span><span class="tf-nat"><b>${esc(g.t)}</b><span>${esc(g.why(g.xs))}</span></span>
+          <span class="tf-nab" data-stop="1">${grpCta(g).replace(/<svg[\s\S]*?<\/svg>/, '')}</span></div>`).join('');
+      void ids;
+      return `<section class="card t4-needs tf-needs"><div class="t4-h tf-nah">${ic('alert', 24)}<h3>Needs your attention</h3></div>
         <div class="t4-gl">${rows || P.empty('No one needs you right now', 'Every SE is checked in, active and on pace.', 'check')}</div></section>`; };
     P.modals.t4g = (m) => { const g = attn().find((x) => x.k === m.k); if (!g) return { title: 'Needs your attention', body: P.empty('No one here any more', 'This group cleared since the page loaded.', 'check') };
       return { title: esc(g.t), sub: `${P.num(g.xs.length)} SE${g.xs.length === 1 ? '' : 's'} · ${esc(g.why(g.xs))}`, wide: true,
@@ -610,7 +620,7 @@
       const T = rows.length ? (() => { const A = perAgg(ses, PK()); const o = { A, gmv: sum(rows, (r) => r.gmv), tgt: sum(rows, (r) => r.tgt), pg: sum(rows, (r) => r.pg), pt: sum(rows, (r) => r.pt), q: sum(rows, (r) => r.q), qt: sum(rows, (r) => r.qt), nw: sum(rows, (r) => r.nw), nt: sum(rows, (r) => r.nt), rc: sum(rows, (r) => r.rc), rt: sum(rows, (r) => r.rt) }; o.p = paceOf([[o.gmv, o.tgt], [o.pg, o.pt], [o.q, o.qt], [o.nw, o.nt], [o.rc, o.rt]]); return o; })() : null;
       if (T) { const cells = [`<span class="t4-nm"><b>Total</b><small>${esc(P.scopeLabel())}</small></span>`, cinCell(T.A), vt(T.gmv, T.tgt, P.inr), vt(T.pg, T.pt, P.inr), vt(T.q, T.qt, nf), vt(T.nw, T.nt, nf), vt(T.rc, T.rt, nf), paceCell(T.p)];
         t = t.replace('</tbody></table>', `</tbody><tfoot><tr class="t4-tot">${cells.map((c, i) => `<td class="${cols[i].num ? 'num' : ''}">${c}</td>`).join('')}</tr></tfoot></table>`); }
-      if (ai) t = t.replace('<div class="tscroll"', ai + '<div class="tscroll"');
+      if (ai) t = t.replace('<div class="tscroll"', ai.replace(/<\/?b\b[^>]*>/g, '') + '<div class="tscroll"'); /* 23 Dec Figma: the AI line is plain text */
       return `<section class="card t4-tc">${t}</section>`; };
     P.A.t4tg = (d) => { S4.tg = d.v === 'city' ? 'city' : 'store'; };
 

@@ -57,7 +57,7 @@
     return o;
   };
 
-  const MAIN = '.ov-kpis > *, .tg3-krow > *';
+  const MAIN = '.ov-kpis > *, .tg3-krow > *, .t4-kpis > *'; /* 23 Dec: My Team KPIs are Main KPIs in Figma (bar + pace line) */
   const SMALL = '.c5-kpi, .card.kpi, .b2d-t, .vc-gt, .fw-tiles > .fw-t, .in2-gt';
   const NUM = '.stat, .mini-kpis > .mk, .sd-ts > .sd-t, .sp2-as > *, .sp-vk > .k, .or7-ts > *, .or7-se2 > *, .vco-tt > div';
   const sel = (s) => s.split(',').map((x) => ['.main', '.modal', '.drawer'].map((r) => `.app ${r} ${x.trim()}`).join(',')).join(',');
