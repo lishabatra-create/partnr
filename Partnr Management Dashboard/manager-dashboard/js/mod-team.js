@@ -4927,7 +4927,12 @@
       stx.push(['Visits made', vs.length ? `${vD}<small> / ${vs.length}</small>` : '—', vs.length ? `${vIp ? vIp + ' in progress · ' : ''}${vs.length - vD - vIp} left` : 'No beat today', '']);
       stx.push(['Calls made', calls.length ? `${cD}<small> / ${calls.length}</small>` : '—', calls.length ? `${cU ? cU + ' unanswered · ' : ''}${calls.length - cD} left` : 'No calls planned', '']);
       stx.push(['Orders placed', P.num(x.orders.filter((o) => o.daysAgo === 0 && !o.kam && o.status !== 'Cancelled').length), '', '']); }
-    const status = `<section class="card sp15-st"><div class="ch"><div><h2>Today’s status</h2></div></div><div class="sp15-sts sp-st6 sp-st5">${stx.map(([l, v, sb, c]) => `<div><span>${l}</span><b class="${c}">${v}</b>${sb ? `<i>${sb}</i>` : ''}</div>`).join('')}</div></section>`;
+    /* 23 Dec · Figma 298:2637: five KPI tiles · label + icon, value, one short line under it */
+    { const oN = x.orders.filter((o) => o.daysAgo === 0 && !o.kam && o.status !== 'Cancelled').length;
+      const SUB = [on(s) ? (st === 'late' ? 'Late' : 'On time') : esc(offL || ''), on(s) ? (s.att.out ? 'Day closed' : 'Day in progress') : '', vs.length ? `${vs.length} planned today` : 'No beat today', calls.length ? `${calls.length} planned today` : 'No calls planned', oN ? `${P.num(oN)} today` : 'None yet today'];
+      stx.forEach((r, i) => { r[2] = SUB[i]; }); }
+    const STI = ['clock', 'clock', 'pin', 'phone', 'receipt'];
+    const status = `<section class="card sp15-st tf-stc"><div class="ch"><div><h2>Today’s status</h2></div></div><div class="tf-sts">${stx.map(([l, v, sb, c], i) => `<div class="tf-st"><div class="tf-sth"><span>${l}</span>${P.ic(STI[i])}</div><b class="num ${c}">${v}</b>${sb ? `<i>${sb}</i>` : ''}</div>`).join('')}</div></section>`;
     // B. beat progress
     const vd = vs.filter((v) => v.status === 'done').length; const cd = calls.filter((c) => c.st === 'Completed' || c.st === 'Unanswered').length;
     const pr = vs.filter((v) => v.prio === 'High'); const prd = pr.filter((v) => v.status === 'done').length;
@@ -4985,8 +4990,9 @@
     // one card: the AI-ranked findings first (marked Top priority), then the other attention items · each once, each with its action
     const ALL = TI.concat(AT);
     const allOn = !!(P.S.tm.taiAll || {})[s.id]; const shown = allOn ? ALL : ALL.slice(0, 4);
-    const one = `<section class="card sp-tai"><div class="ch"><div class="sp-taih">${ic5('sparkle', 16)}<h2>Needs your attention</h2>${ALL.length ? `<span class="n">${ALL.length}</span>` : ''}</div>${ALL.length > 4 ? `<button class="linkbtn" data-act="spTaiAll" data-se="${s.id}">${allOn ? 'Show fewer' : `Show all ${ALL.length}`}</button>` : ''}</div>
-      ${ALL.length ? `<div class="sp-taig">${shown.map((x2) => `<div class="sp-taic ${TI.includes(x2) ? 'top' : ''}"><div class="t">${sm('alert')}<b>${esc(x2.t)}</b></div>${TI.includes(x2) ? '<em>Top priority</em>' : ''}<p>${esc(x2.d)}</p><a class="btn xs" ${x2.a[1]}>${esc(x2.a[0])}${ic5('right', 12)}</a></div>`).join('')}</div>`
+    /* 23 Dec · Figma 301:3794: the same Needs your attention card as the My Team page · alert icon, title, reason, one button; a list, not cards */
+    const one = `<section class="card sp-tai tf-needs"><div class="t4-h tf-nah">${P.ic('alert')}<h3>Needs your attention</h3>${ALL.length > 4 ? `<span class="sp"></span><button class="linkbtn" data-act="spTaiAll" data-se="${s.id}">${allOn ? 'Show fewer' : `Show all ${ALL.length}`}</button>` : ''}</div>
+      ${ALL.length ? `<div class="t4-gl">${shown.map((x2) => `<div class="t4-g tf-na"><span class="tf-nai">${P.ic('alert')}</span><div class="tf-nat"><b>${esc(x2.t)}</b><span>${esc(x2.d)}</span></div><div class="tf-nab"><a class="btn sm" ${x2.a[1]}>${esc(x2.a[0])}</a></div></div>`).join('')}</div>`
         : `<div class="sp-tai0">${sm('check')}<div><b>Nothing needs you today</b><span>${on(s) ? 'Beat, priority visits and follow-ups are on track so far.' : esc(offL || 'Not working') + ' today · nothing to act on.'}</span></div><a class="btn xs" href="${P.L.beat(s.id)}">Beat plan calendar</a></div>`}</section>`;
     return `${status}${ALL.length ? one : ''}${work}`; /* 21 Dec user: nothing needs attention = no section */
   }
