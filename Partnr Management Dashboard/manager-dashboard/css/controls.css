@@ -3499,3 +3499,5 @@ body .app .main .c5-row > .in2-comp3:not(#a):not(#b) { grid-column: span 4 !impo
 /* 23 Dec user: Gate status chart a bit shorter, so Earnings composition beside it has less space under its legend */
 .in2-gate .or9-lc { min-height: 212px; }
 .in2-gate .or9-pl { min-height: 164px; }
+/* 23 Dec user: Below the fair-workday gate keeps its table when a filter finds nobody */
+body .app .main .in2-fw tr.in2-fw0 td:not(#a) { padding: 24px 16px !important; text-align: center !important; color: #6b7280 !important; font-size: 13px !important; }

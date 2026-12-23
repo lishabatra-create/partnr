@@ -178,7 +178,8 @@
   const nav = (patch) => { const q = Object.assign({}, Q, patch); Object.keys(q).forEach((k) => { if (q[k] == null || q[k] === '' || q[k] === 'all') delete q[k]; }); P.go('#/incentives' + P.qs(q)); return false; };
   const sel = (key, val, opts, lbl) => `<label class="cx-tsel in2-sel"><span class="sr">${esc(lbl)}</span><select class="inp" data-ch="in2Q" data-k="${key}" aria-label="${esc(lbl)}">${opts.map(([v, l]) => `<option value="${v}" ${String(val || 'all') === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>`;
   P.C.in2Q = (v, el) => nav({ [el.dataset.k]: v, pg: null });
-  const ses0 = () => P.ses();
+  const ses0 = () => (OVR ? D.ses.filter((s) => P.geoOK(s)) : P.ses());
+  let OVR = false; const seIn = (se) => !!se && (OVR ? P.geoOK(se) : P.seOK(se)); // Overview: geography only (see main)
   const agreed = (s) => COH.includes(s.cohort);
 
   /* ================= ROUTE ================= */
@@ -188,8 +189,11 @@
     P._in2tick++;
     Q = Object.assign({}, R.q); let tab = Q.tab || 'overview';
     if (ALIAS[tab]) { const [t, x] = ALIAS[tab]; Object.assign(Q, x || {}); Q.tab = tab = t; }
+    // 23 Dec user: on Overview the SE filters (performance band, cohort, incentive gate) only filter the "Below the fair-workday gate" table;
+    // everything else on the tab, and its count, uses every SE in the chosen city / dark store
+    OVR = (Q.tab || 'overview') === 'overview' || Q.tab === 'payouts';
     const ses = ses0();
-    const open = D.discrepancies.filter((x) => (x.status === 'Open' || x.status === 'Under review') && P.seOK(D.seById[x.se])).length;
+    const open = D.discrepancies.filter((x) => (x.status === 'Open' || x.status === 'Under review') && seIn(D.seById[x.se])).length;
     const reqs = D.changeRequests.filter((c) => /With|Draft/.test(c.status)).length;
     // 1 Dec user: three tabs · Overview (with payouts and what needs you) · Schemes & drives · SE earnings
     if (tab === 'payouts') { tab = 'overview'; Q.tab = 'overview'; }
@@ -324,8 +328,12 @@
   /* 2 Dec user (CM-76): SEs below the fair-workday gate, with the payout cut */
   function fairFail(ses) {
     // 8 Dec user: one fair-workday rule. The list is the SEs whose payout the rule actually cuts (s.payout.fwd, the same result the earnings use)
+    ses = ses.filter((s) => P.seOK(s)); // this table is the only thing the SE filters change on Overview
     const L = ses.filter((s) => s.cohort !== 'None' && s.payout && s.payout.fwd && s.payout.fwd.fails).map((s) => { const f = s.payout.fwd; return { s, fair: f.good, days: f.n, pct: f.share, gate: P.cfg('fair_workday_days_pct'), cut: f.cut }; }).sort((a, b) => a.pct - b.pct).slice(0, 8);
-    const body = L.length ? `<div class="tscroll"><table class="t"><thead><tr><th>SE</th><th class="num">Fair days</th><th class="num">Share of days</th><th class="num">Payout cut</th></tr></thead><tbody>${L.map((x) => `<tr class="click" data-act="go" data-href="${P.L.se(x.s.id)}"><td>${P.who(x.s, '')}</td><td class="num">${x.fair} / ${x.days}</td><td class="num">${P.pct(x.pct)}</td><td class="num">${P.pct(x.cut)}</td></tr>`).join('')}</tbody></table></div>` : P.empty('No SE is below the gate', 'Everyone is at or above the fair-workday gate.', 'check');
+    // 23 Dec user: with no rows the table (and its filters) stays, with a one-line empty message, so a filter can be changed back
+    const filt = ['band', 'cohort', 'gate'].some((k) => (P.S.f[k] || []).length);
+    const none = `<tr class="in2-fw0"><td colspan="4">${filt ? 'No SE below the gate matches these filters.' : 'No SE is below the gate. Everyone is at or above the fair-workday gate.'}</td></tr>`;
+    const body = `<div class="tscroll"><table class="t"><thead><tr><th>SE</th><th class="num">Fair days</th><th class="num">Share of days</th><th class="num">Payout cut</th></tr></thead><tbody>${L.length ? L.map((x) => `<tr class="click" data-act="go" data-href="${P.L.se(x.s.id)}"><td>${P.who(x.s, '')}</td><td class="num">${x.fair} / ${x.days}</td><td class="num">${P.pct(x.pct)}</td><td class="num">${P.pct(x.cut)}</td></tr>`).join('') : none}</tbody></table></div>`;
     return `<section class="card in2-fw"><div class="in2-fwh"><h3>Below the fair-workday gate</h3></div>${body}</section>`;
   }
   function gateCard(ses) {
@@ -744,7 +752,7 @@
     return { s, core: e.mon.core, drive: e.mon.drive, prod: e.mon.prod, ded, adj, accr, risk, pay: accr - risk, conf: e.mon.conf, paid: 0, st: risk ? 'At risk' : 'Accruing' };
   }
   const PST = { Accruing: 'warn', 'At risk': 'crit', Paid: 'pos', Confirmed: 'info' };
-  const openDisc = () => D.discrepancies.filter((x) => !/Resolved|Rejected/.test(x.status) && P.seOK(D.seById[x.se]));
+  const openDisc = () => D.discrepancies.filter((x) => !/Resolved|Rejected/.test(x.status) && seIn(D.seById[x.se]));
   const daysAgo = (t) => { const m = /(\d+)\s*d/.exec(t || ''); return m ? +m[1] : 0; };
   function payouts(ses) {
     const cy = CYC.nov; const rows = ses.map((s) => Object.assign({ id: s.id, name: s.name }, payRow(s, cy.id)));
