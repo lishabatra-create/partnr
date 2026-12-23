@@ -3501,3 +3501,6 @@ body .app .main .c5-row > .in2-comp3:not(#a):not(#b) { grid-column: span 4 !impo
 .in2-gate .or9-pl { min-height: 164px; }
 /* 23 Dec user: Below the fair-workday gate keeps its table when a filter finds nobody */
 body .app .main .in2-fw tr.in2-fw0 td:not(#a) { padding: 24px 16px !important; text-align: center !important; color: #6b7280 !important; font-size: 13px !important; }
+
+/* Page header row: buttons beside the 40px filters and period control are Figma Button L (40 tall, padding 0 16), so the row has one height (23 Dec 2026). */
+body .app .main .hero2.ds-hrow .btn:not(.pseg *):not(.fbtn):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g){ height:40px !important; min-height:40px !important; padding:0 16px !important; }
