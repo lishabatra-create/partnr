@@ -14185,12 +14185,12 @@ function earnings(){if(!/^#\/(targets|earnings)/.test(location.hash||''))return;
      xcard({img:['partnr-oil'],k:'Product day',t:'Partnr engine oil',s:'₹20 extra on every order of ₹1,000 or more with this oil',when:ld(tm),tl:'Starts tomorrow',tv:'₹0'})+
      xcard({img:['discPads'],k:'New product',t:'Partnr disc brake pads',s:'₹10 extra on every box sold this week',when:ld(su),live:1,pg:[6,20,'6 of 20 boxes','14 more boxes unlock ₹200 extra'],tl:'Earned so far',tv:'₹60'})+
      xcard({img:['partnr-oil','oilFilter'],k:'Combo bonus',t:'Engine oil + oil filter',s:'₹40 extra when both are in one order',when:ld(d),live:1,tl:'Earned today',tv:'₹80'})+
-     xcard({ic:'cart',k:'Big order bonus',t:'₹100 extra on orders of ₹5,000+',s:'Any brand counts. One bonus per order.',when:ld(y),tl:'Earned',tv:'₹200'})+'</div>';
+     xcard({ic:'cart',k:'Big order bonus',t:'₹100 extra on orders of ₹5,000+',s:'Any brand counts. One bonus per order.',when:'Ended on '+y.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}),end:1,tl:'Earned',tv:'₹200'})+'</div>';
     sec.after(x)})}
 function xcard(o){var IC={user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>',cart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>'};
   var vis=o.ic?'<span class="se182-ic">'+IC[o.ic]+'</span>':'<span class="se182-th">'+o.img.map(function(i){return '<span><img src="products/'+i+'.webp" alt=""></span>'}).join('')+'</span>';
   var pg=o.pg?'<span class="se182-pg"><b>'+esc(o.pg[2])+'</b><span class="se182-bar"><i style="width:'+Math.round(o.pg[0]/o.pg[1]*100)+'%"></i></span><small>'+esc(o.pg[3])+'</small></span>':'';
-  return '<div class="sc2-item"><div class="se182-x" role="group" aria-label="'+esc(o.k)+'"><span class="se182-b"><span class="se182-top">'+vis+'<span class="se182-tx"><small>'+esc(o.k)+'</small><b>'+esc(o.t)+'</b><span>'+esc(o.s)+'</span><span>'+esc(o.when)+'</span></span></span>'+pg+'</span><span class="sc2-tot"><span>'+esc(o.tl)+'</span><b class="tnum">'+esc(o.tv)+'</b></span></div></div>'}
+  return '<div class="sc2-item"><div class="se182-x'+(o.end?' se188-end':'')+'" role="group" aria-label="'+esc(o.k)+(o.end?', ended':'')+'"><span class="se182-b"><span class="se182-top">'+vis+'<span class="se182-tx"><small>'+esc(o.k)+(o.end?'<em class="se188-tag">Ended</em>':'')+'</small><b>'+esc(o.t)+'</b><span>'+esc(o.s)+'</span><span>'+esc(o.when)+'</span></span></span>'+pg+'</span><span class="sc2-tot"><span>'+esc(o.tl)+'</span><b class="tnum">'+esc(o.tv)+'</b></span></div></div>'}
 function card(k,when,cls,hd,s,tl,tv){return '<div class="sc2-item"><div class="sc2" role="group" aria-label="'+esc(k)+'"><span class="se79-kr"><span class="sc2-k">'+esc(k)+'</span><span class="se79-when '+cls+'">'+esc(when)+'</span></span><span class="sc2-h">'+esc(hd)+'</span><span class="sc2-s">'+esc(s)+'</span><span class="sc2-tot"><span>'+esc(tl)+'</span><b class="tnum">'+esc(tv)+'</b></span></div></div>'}
 
 /* ---------- demo dock ---------- */
@@ -18147,6 +18147,15 @@ html body #root#root#root#root#root#root .loc124-r{display:flex;justify-content:
 html body #root#root#root#root#root#root .loc124-r b{font-weight:500;color:#111318}
 html body #root#root#root#root#root#root .loc124-r span{white-space:nowrap}
 html body #root#root#root#root#root#root .loc124-r b{text-align:right}
+</style>
+<style id="fix188">
+/* SE-113: ended extra scheme (Earnings chat) */
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .se182-tx small:has(.se188-tag){display:flex!important;align-items:center!important;gap:8px!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .se182-tx small .se188-tag{display:inline-flex!important;align-items:center!important;height:24px!important;padding:0 8px!important;border-radius:8px!important;background:#F1F2F4!important;border:1px solid #E1E3E8!important;font:500 12px/16px Poppins,sans-serif!important;font-style:normal!important;color:#4B5563!important;text-transform:none!important;letter-spacing:0!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .se188-end .se182-tx b{color:#4B5563!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .se188-end .se182-ic{background:#F1F2F4!important;color:#6B7280!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .se188-end .se182-th img{filter:grayscale(1)!important;opacity:.7!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .se188-end>.sc2-tot{background:#F6F7F9!important}
 </style>
 </body>
 </html>
