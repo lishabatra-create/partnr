@@ -3453,7 +3453,7 @@ body .drawer > .dh > .x:not(#a):hover{ background:#e9ecf1 !important; color:#111
 
 /* 23 Dec user: Incentives & Payouts AI section = Figma "AI card" (SwB1ooWuOqMmuA2KBj6XiK, 24:922) */
 body .app .main section.fai:not(#a):not(#b) { display: flex !important; flex-direction: column !important; gap: 12px !important; padding: 16px !important; border-radius: 8px !important; box-shadow: none !important;
-  border: 1px solid transparent !important; background: linear-gradient(110deg, rgba(191, 211, 254, .8) 0%, rgba(222, 230, 255, .8) 40%, rgba(249, 232, 174, .8) 100%) padding-box, linear-gradient(90deg, #3769df, #b99814) border-box !important; font-family: Poppins, Inter, sans-serif !important; }
+  border: 1px solid transparent !important; background: linear-gradient(110deg, rgba(191, 211, 254, .8) 0%, rgba(222, 230, 255, .8) 40%, rgba(249, 232, 174, .8) 100%) padding-box, linear-gradient(#fff, #fff) padding-box /* 23 Dec user: white under the 80% fill, as in Figma, so the border gradient does not show through */, linear-gradient(90deg, #3769df, #b99814) border-box !important; font-family: Poppins, Inter, sans-serif !important; }
 body .app .main .fai > .fai-h:not(#a):not(#b) { display: flex; align-items: center; gap: 8px; margin: 0; padding: 0; }
 body .app .main .fai > .fai-h svg:not(#a):not(#b) { width: 20px !important; height: 20px !important; color: #2450a3 !important; flex: none; }
 body .app .main .fai > .fai-h b:not(#a):not(#b) { font: 500 16px/20px Poppins, Inter, sans-serif !important; color: #111318 !important; letter-spacing: 0 !important; }
