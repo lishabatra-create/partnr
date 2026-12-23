@@ -116,6 +116,21 @@
       <a class="b2d-se" href="#/beat?tab=execution&open=b2Sched" title="See where each SE stands"><span class="b2d-h"><span class="b2d-cap">Today’s beat so far</span><span class="b2d-at">At ${esc(D.nowL || '')}</span></span>${bar}${keys}</a></section>`; /* 22 Dec user: KPIs above, the bar below */
   }
   P.css(`
+  /* 23 Dec · calendar month as Figma */
+  body .modal .bx-cal-m.b6-cal .wk:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { background: none !important; border: 0 !important; gap: 8px !important; margin-bottom: 8px !important; }
+  body .modal .bx-cal-m.b6-cal .wk span:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { text-align: left !important; font-size: 12px !important; font-weight: 400 !important; color: #6d7794 !important; padding: 0 !important; background: none !important; }
+  body .modal .bx-cal-m.b6-cal:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { border: 0 !important; background: none !important; }
+  body .modal .bx-cal-m.b6-cal .gr:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { background: none !important; gap: 8px !important; border: 0 !important; }
+  body .modal .bx-cal-m.b6-cal .cd:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { min-height: 84px !important; padding: 12px !important; border: 1px solid #e7e9ef !important; border-radius: 8px !important; background: #fff !important; display: flex !important; flex-direction: column !important; align-items: flex-start !important; justify-content: flex-start !important; gap: 12px !important; opacity: 1 !important; }
+  body .modal .bx-cal-m.b6-cal .cd.pad:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { border: 0 !important; background: none !important; }
+  body .modal .bx-cal-m.b6-cal .cd.pl:hover:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { border-color: #c9d6f2 !important; }
+  body .modal .bx-cal-m.b6-cal .cd.td:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { background: #eef3fd !important; border-color: #2450a3 !important; }
+  body .modal .bx-cal-m.b6-cal .cd .dn:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { align-self: flex-start !important; justify-content: flex-start !important; text-align: left !important; width: auto !important; order: 0 !important; font-size: 14px !important; font-weight: 500 !important; color: #111a33 !important; margin: 0 !important; }
+  body .modal .bx-cal-m.b6-cal .cd.td .dn:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { color: #2450a3 !important; }
+  body .modal .bx-cal-m.b6-cal .cd.fut .dn:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { color: #8a93a8 !important; }
+  body .modal .bx-cal-m.b6-cal .cd .vc-tag:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { margin: 0 !important; align-self: flex-start !important; }
+  body .modal .bx-cal-m.b6-cal .b6-np { font-size: 12px; color: #6d7794; }
+
   body .app.r-beat .b2d{display:flex;flex-direction:column;gap:16px;padding:20px!important}body .app.r-beat .b2d > *{margin:0!important}
   .r-beat .b2d-h{display:flex;align-items:center;justify-content:space-between;gap:16px}.r-beat .b2d-h h3{margin:0;font:500 18px/26px Inter,sans-serif;letter-spacing:-.012em;color:#14224a}
   .r-beat .b2d-at{flex:none;font:400 12.5px/18px Inter,sans-serif;color:#687083}
@@ -563,6 +578,15 @@
             const lab = `<span class="b4-wd"><b>${d.toLocaleDateString('en-GB', { weekday: 'short' })}, ${d.getDate()} ${d.toLocaleDateString('en-GB', { month: 'short' })}</b></span>`;
             if (!cl) return `<div class="b4-wc off">${lab}<span class="b4-ws">Weekly off</span></div>`;
             return `<button type="button" class="b4-wc ${k === 0 ? 'td' : ''}" data-act="bxCalDate" data-k="${k}">${lab}<span class="b4-ws">${esc(k < 0 ? 'Completed plan' : cl.t || 'Planned')}</span><span class="vc-tag ${k < 0 ? 'mute' : 'pos'}">${k < 0 ? 'Done' : 'Planned'}</span>${ic('right', 13)}</button>`; }).join('')}</div>`;
+        }
+        if (cv !== 'week') { // 23 Dec · Figma "Beat · Calendar month": card per day, number then tag, Done green, Planned grey, Today blue, no chevrons or hatching
+          b = b.replace(/<span class="b4-chev">[\s\S]*?<\/span>(<\/button>)/g, '$1')
+            .replace(/<span class="vc-tag mute">Not planned yet<\/span>/g, '<span class="b6-np">Not planned yet</span>')
+            .replace(/<span class="vc-tag mute">Done<\/span>/g, '<span class="vc-tag pos">Done</span>')
+            .replace(/<span class="dn"><em>Today<\/em>(\d+)<\/span><span class="vc-tag pos">Planned<\/span>/, '<span class="dn">$1</span><span class="vc-tag info">Today</span>')
+            .replace(/<span class="vc-tag pos">Planned<\/span>/g, '<span class="vc-tag mute">Planned</span>')
+            .replace('class="bx-cal bx-cal-m"', 'class="bx-cal bx-cal-m b6-cal"');
+          o.sub = 'Done days, today, and the next 14 days the AI has planned. Open a day to see each SE’s plan.';
         }
         o.title = `<span class="b4-ttl">${o.title}${sw(cv)}</span>`; o.body = b;
       }

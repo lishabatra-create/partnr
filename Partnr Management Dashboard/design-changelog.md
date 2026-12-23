@@ -6,6 +6,14 @@ Every visual or content change to the prototype gets one line here: date, page, 
 
 A Claude line always says why the change was made. Older changes (before 30 Nov) were never logged; the two found on 30 Nov are listed at the end.
 
+## 23 Dec 2026 · Beat Plans on the approved Figma (Final · Beat Plans)
+
+- **You:** Today's beats: the KPIs are Main KPIs with coloured progress bars, the split bar sits in a "Today's beat so far" box, and Needs your attention uses the My Team card with "Call {name}" buttons.
+- **You:** Beat plan results: the AI card "What beat plans are doing" with two insights, territory rows lowest first with a coloured bar and %, ranked "Avg sales per SE" rows, and SE rows with the reason on the right.
+- **You:** SE beat plan page: the blue-band SE header, icon buttons, Plan history and Route playback buttons, and the "Today's planned work" timeline with Missed / High priority / Upcoming tags.
+- **You:** Pop-ups and side sheet: SEs on schedule (check-in time with On time / Late below, status tag), Priority visits remaining (Overdue and Due later today groups, "Nudge the N SEs"), Needs your intervention (All / High priority tabs, "Nudge all N"), and the calendar month (a card per day, Done green, Planned grey, Today blue, "Not planned yet" as plain text, the Figma subtitle).
+- **Claude:** Kept a few things Figma doesn't show, because they still work and nothing in Figma replaces them: "View all" on Needs your attention when there are more than 3, the search and map/list switch in the execution toolbar, the "Additional visits" list on the SE page, and the % change labels on the weekly chart. Planned visits that are late still say "Overdue". "See the N SEs" in the AI card opens a short list pop-up with call and nudge buttons. The calendar's prev/next month arrows aren't added yet, since the plan only covers this month and the next 14 days.
+
 ## 23 Dec 2026 · Customer page (Figma, Customers & Opportunities)
 
 - **You:** The customer header is rebuilt on the approved SE header: the Breadcrumb component, a blue band with the actions, a 64 avatar with the name and small tags, and a row of fact tiles. All 3 versions are rebuilt: has SE, SE deactivated, no SE.
