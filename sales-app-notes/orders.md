@@ -8,3 +8,5 @@ Read `rules.md`, then this page. Layers: fix161–fix179 (yours: fix78, fix160).
 Nothing open from the designer. Not answered yet: is "Your CM checks every return before it is picked up" right? Client to confirm: KYC blocks orders, no credit planned, Bulk rules (100 units, 4%, pack of 5 = 1 or 5), ₹30 fee below ₹1,000.
 21 Dec: sample calls, summaries and talking points never mention credit (cash on delivery only); objections are price, delivery or stock.
 21 Dec, Order placed rings (`tb`): New customers = weekly first orders of 12, same as Your targets. A returning mechanic moves Reactivated customers (gate target 8) instead. Seeded orders (below PO-1597) keep the old first-order rule so the demo stays at 8 of 12. Packs of 5 sold as one item also show the price per unit.
+
+23 Dec (designer): SE-30 a swap can be any brand, Partnr or not (cheaper, fits the same bikes). SE-97: the cart's Offers list now has every offer from the order page's 'Offers for' (`mc` offers + store sale, added in `ze`), plus offers on products in the cart; product-card offer tags show only real offers (no more default '5% off on 5 or more').

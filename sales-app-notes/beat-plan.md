@@ -1,5 +1,5 @@
 # Beat plan & Visits
-Read `rules.md`, then this page. Layers: fix124–fix139 (yours: fix120, fix121, fix122, fix123).
+Read `rules.md`, then this page. Layers: fix125–fix139 (yours: fix120, fix121, fix122, fix123, fix124).
 **Owns:** Beat plan `#/beat`, check-in, briefs, visit `#/visit`, calls `#/calls/…`, follow-ups. Figma page Beat plan flow 389:2 (Beat plan parts are in 466:3172).
 **Where in the code:** names ending in `121`; follow-up card `Fu121`; follow-up form `SE122Follow`, route `#/followup/new?m=<id>&k=visit|call`, used by the whole app; garage photos `Photo22`; no-summary line `SE121NoSum`; report sent `LocSent121`.
 **Decided:** calls never locked. After a call the SE fills in nothing. Wrong location reported: that visit stops, the plan goes to the next visit or call. Rating is required. 5 short-visit reasons, no "Other".
@@ -22,3 +22,5 @@ Demo menu, modules 5 to 7 (20 Dec): regrouped in the order an SE works by `set1(
 
 Designer rule (20 Dec): re-organise demo states, do not remove them. Put back: Report wrong location form, Beat plan after the report, No products to recommend. "Today's plan is ready" notification is hidden whenever `SE180.block` is set (leave, weekly off). Call and navigate from a mechanic profile stay allowed on leave (designer's decision).
 fix87 (designer, 20 Dec): Visit saved and Location report sent: Go to next visit full width, then Navigate and Back to beat plan half each; Figma 496:842 updated. Plan changed rows Body S strong, Figma 400:143 updated. Follow-up cards follow Figma 472:472 and 472:538. Opportunities map is 280 high.
+
+fix124 (designer, 23 Dec): Report wrong location form (`vp`) brings back the location check from story SE-13: 'Checking your location…' for about a second, then 'You are N m from the saved location', 'Checked at <time>. This is sent with your report.' and the saved address. Send report waits for the check. Raw coordinates stay hidden (global GPS text rule).
