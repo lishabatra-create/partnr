@@ -6,6 +6,14 @@ Every visual or content change to the prototype gets one line here: date, page, 
 
 A Claude line always says why the change was made. Older changes (before 30 Nov) were never logged; the two found on 30 Nov are listed at the end.
 
+## 23 Dec 2026 · My Team: the approved Figma "Final · My Team" (CM)
+
+- **You:** main page: KPI cards have a progress bar and an On pace / Behind pace line; the cohort card has a solid ring and progress rows with a due-by-now mark; Needs your attention is a list (icon, title, one line of why, one button); the All SEs table follows the Figma columns. Territory summary: plain rows (no red rows) and a tinted total row.
+- **You:** Performance insights: "What the numbers say" is two AI cards; the pace graph shows the number top-right and ends at Today; team attendance is a calendar of coloured day cells (green best, red weakest); city bars are solid with counts and a hover breakdown; the leaderboard AI is two cards.
+- **You:** SE page: the header has the blue band with the call, message and beat plan buttons, a smaller photo, outlined tags and four fact boxes; the status line reads message first, then tag. Activity: five "Today's status" tiles with an icon and a short line under each number; Needs your attention is the same list as on My Team; Orders placed now comes before "How these orders came in". The attendance calendar no longer shows "Fair day" on each day.
+- **You:** pop-ups: KPI detail has no highlighted column; "Before you call" and Visit details use the standard blue-to-yellow AI card; in Health score, weak parts show a red bar.
+- **Claude:** kept SE photos in tables and lists where Figma shows empty circles, because the photos are the real demo content. The fourth attention item stays data-driven ("Checked in, nothing logged yet"), where Figma's example says "3 SEs have not checked in". On the SE Activity tab, "View all" stays on Needs your attention when there are more than four items. The period buttons stay next to the section titles on Visits, Calls and Orders (Figma puts them next to the search box).
+
 ## 22 Dec 2026 · Side nav: the approved Figma side nav (CM)
 
 - **You:** the side nav now follows Figma "Final · Side nav". It is 272 wide, with 36px items, 12px labels, 16px icons and corner 8. Selected items are blue-tinted. Counts are grey pills, and blue on the selected item. Settings sits above a bordered profile card. The collapse button has no border. Collapsed, it is 72 wide with 40px icon buttons, a short line between groups and no counts. The VP view is unchanged.

@@ -188,3 +188,13 @@ body .app .main .t3v .tf-st > b small:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { fo
 body .app .main .t3v .tf-st > b.warn-t:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { color: #7a5a00 !important; }
 body .app .main .t3v .tf-st > b.neg:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { color: #bc271d !important; }
 body .app .main .t3v .tf-st > i:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { display: block !important; font: 400 12px/18px Poppins, Inter, sans-serif !important; font-style: normal !important; color: #6b7280 !important; background: none !important; padding: 0 !important; height: auto !important; }
+
+/* ── My Team pop-ups (frame 308:6085) ── */
+/* KPI detail 305:5487: no highlighted column */
+body .modal td.t4-on:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x), body .modal th.t4-on:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { background: transparent !important; font-weight: 400 !important; }
+/* Before you call 306:5683: suggested talking points use the standard AI card */
+body .modal .cm-byc section.ai:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { background: linear-gradient(145deg, rgba(191,211,254,.8), rgba(222,230,255,.8) 50%, rgba(249,232,174,.8)) !important; border: 1px solid #3769df !important; border-radius: 8px !important; }
+/* Health score 306:5762: weak parts (under half their points) show a red bar */
+body .modal .t3-hpr .b i.bad:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { background: linear-gradient(90deg, #f5aba4, #e5554a) !important; }
+/* Visit details 307:5836: AI summary and the products note use the standard AI card */
+body .modal .vc-aic:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x), body .modal .vc-rpi:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { background: linear-gradient(145deg, rgba(191,211,254,.8), rgba(222,230,255,.8) 50%, rgba(249,232,174,.8)) !important; border: 1px solid #3769df !important; border-radius: 8px !important; }
