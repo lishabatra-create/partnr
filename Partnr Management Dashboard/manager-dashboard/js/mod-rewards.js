@@ -1255,9 +1255,9 @@
     const decTxt = x.status === 'Rejected' ? (decided && decided.text) || 'The claim does not match the system record.' : (decided && decided.text) || P.inr(x.amount, { full: 1 }) + ' added to the next payout.';
     return {
       title: `${esc(x.id)}<span class="dc-pipe" aria-hidden="true"></span>${esc(x.type)}`,
-      sub: `<span class="dc-sub">Raised ${esc(x.raised)}<span class="dc-pipe" aria-hidden="true"></span><span class="${x.due === 'Today' ? 'neg' : ''}">Due ${esc(String(x.due).toLowerCase() === 'today' ? 'today' : x.due)}</span></span>`,
+      sub: `<span class="dc-sub">Raised ${esc(x.raised)}${done ? '' : `<span class="dc-pipe" aria-hidden="true"></span><span class="${x.due === 'Today' ? 'neg' : ''}">Due ${esc(String(x.due).toLowerCase() === 'today' ? 'today' : x.due)}</span>`}</span>`, // decided cases: no Due and no priority (user, 23 Dec)
       body: `<div class="dc2">
-        ${card('Issue details', `<b class="dc-amt">${P.inr(x.amount)}</b>${DC.tag(pl, pt, 1)}${DC.tag(sl, stn)}<span class="sp"></span><span class="dc-own">Owned by ${owner}</span>`, 'dc-row')}
+        ${card('Issue details', `<b class="dc-amt">${P.inr(x.amount)}</b>${done ? '' : DC.tag(pl, pt, 1)}${DC.tag(sl, stn)}<span class="sp"></span><span class="dc-own">Owned by ${owner}</span>`, 'dc-row')}
         ${card('SE’s claim', `<div class="dc-se">${P.av(s.name, s.photo, 'coh-' + s.cohort)}<div><b>${esc(s.name)}</b><span>${esc(P.storeName(s.store))}</span></div><span class="sp"></span><span class="dc-coh" style="--c:${(D.cohorts[s.cohort] || {}).color || '#9ca3af'}"><i></i>${esc((D.cohorts[s.cohort] || {}).label || s.cohort)}</span></div><p class="dc-q">“${esc(x.claim)}”</p>`)}
         ${card('Evidence', ev + (x.kind === 'VIS' ? `<p class="dc-hint">GPS accuracy alone does not prove or disprove a visit. Check the photo and dwell time.</p>` : ''))}
         ${done ? card('Decision', `<b>${x.status === 'Rejected' ? 'Rejected' : 'Approved'}</b><p>“${esc(decTxt)}”</p>`, 'dc-dec ' + (x.status === 'Rejected' ? 'red' : 'green')) : ''}
