@@ -25,11 +25,13 @@
     btn.disabled = sel.disabled;
     /* 3 Dec user: one filter component. A toolbar select whose first option is "All …" reads like every other filter: "Label  All" */
     const isF = !sel.closest('.modal, .drawer, .fld, form, td') && sel.options.length && /^All\b/i.test(sel.options[0].text) && (sel.getAttribute('aria-label') || (sel.closest('label') && sel.closest('label').querySelector('.sr')));
-    const fLab = isF ? (sel.getAttribute('aria-label') || sel.closest('label').querySelector('.sr').textContent).trim().replace(/^Filter( by)?\s*/i, '') : '';
+    const fLab = isF ? (sel.getAttribute('aria-label') || sel.closest('label').querySelector('.sr').textContent).trim().replace(/^(Filter( by)?|Show)\s+/i, '') : '';
     const fVal = () => { const t = label(sel); return /^All\b/i.test(t) ? 'All' : t; };
     if (isF) { btn.className = 'fbtn cdd-f'; btn.style.minWidth = ''; btn.innerHTML = `<span class="k">${esc(fLab.charAt(0).toUpperCase() + fLab.slice(1))}</span><span class="v">${esc(fVal())}</span>${CHEV}`; }
     else btn.innerHTML = `<span>${esc(label(sel))}</span>${CHEV}`;
     sel.classList.add('cdd-src'); sel.after(btn);
+    /* 23 Dec user: a filter chip carries its own label, so an old wrapper ("Show" box around the select) is dropped: no border, no second label */
+    if (isF) { const w = sel.parentElement; if (w && w !== document.body && w.children.length <= 4 && [...w.children].every((c) => c === sel || c === btn || (c.tagName === 'SPAN' && !c.querySelector('select, button'))) && [...w.children].some((c) => c.tagName === 'SPAN' && !c.classList.contains('sr'))) { w.classList.add('cdd-fw'); [...w.children].forEach((c) => { if (c.tagName === 'SPAN' && !c.classList.contains('sr')) c.classList.add('cdd-fwl'); }); } }
     btn.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); if (open && open.sel === sel) { close(); return; } close(); show(sel, btn); });
     sel.addEventListener('change', () => { if (isF) { const v = btn.querySelector('.v'); if (v) v.textContent = fVal(); btn.classList.toggle('on', sel.selectedIndex > 0); return; } const sp = btn.querySelector('span'); if (sp) sp.textContent = label(sel); });
     if (isF && sel.selectedIndex > 0) btn.classList.add('on');

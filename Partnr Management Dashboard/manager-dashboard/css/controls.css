@@ -3331,3 +3331,7 @@ body .app .main #tbl-cx-pool .tbar .tsearch:not(#a):not(#b):not(#c):not(#d) { ma
   body .modal .vc-ser:not(#a) { grid-template-columns: minmax(0, 1fr) auto auto; } body .modal .vc-ser > .b:not(#a) { display: none; }
   body .modal .bx-pv:not(#a):not(#b) { flex-direction: column; align-items: flex-start; gap: 12px; } body .modal .bx-pv .lm:not(#a):not(#b) { width: 100%; } body .modal .bx-pv .lt:not(#a):not(#b) { flex-wrap: wrap; white-space: normal; }
 }
+
+/* 23 Dec user: a filter chip inside an old labelled wrapper ("Show" box): the wrapper becomes invisible, only the chip shows */
+body .cdd-fw:not(#a):not(#b):not(#c) { display: inline-flex !important; align-items: center !important; height: auto !important; padding: 0 !important; margin: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; gap: 0 !important; }
+body .cdd-fw .cdd-fwl:not(#a):not(#b):not(#c) { display: none !important; }

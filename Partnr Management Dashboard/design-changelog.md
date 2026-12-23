@@ -6,6 +6,10 @@ Every visual or content change to the prototype gets one line here: date, page, 
 
 A Claude line always says why the change was made. Older changes (before 30 Nov) were never logged; the two found on 30 Nov are listed at the end.
 
+## 23 Dec 2026 · Filter dropdowns inside an old label box
+
+- **You:** "Promises & follow-ups" (Visits & Calls, both tabs) showed a "Show" box around the "Show promises: All" dropdown. The box is gone and the dropdown reads "Promises: All", like every other filter. The fix is in the shared dropdown, so any filter wrapped like this gets the same treatment.
+
 ## 23 Dec 2026 · Beat Plans on the approved Figma (Final · Beat Plans)
 
 - **You:** Today's beats: the KPIs are Main KPIs with coloured progress bars, the split bar sits in a "Today's beat so far" box, and Needs your attention uses the My Team card with "Call {name}" buttons.
