@@ -93,32 +93,38 @@
     const now = D.nowMin || 0; const cnt = (k) => d.pl.filter((s) => st(s)[0] === k).length;
     const onN = cnt('On schedule'), behN = cnt('Behind schedule'), doneN = cnt('Completed'), nsN = d.ns.length; const offN = Math.max(0, d.ses.length - d.pl.length);
     const G = { g: '#3daf78', b: '#9db7ec', a: '#e0a526', r: '#e5554a', n: '#9ca3af' }; /* 22 Dec: Figma Split bar, flat colours */
-    const parts = [['done', 'finished their plan', doneN, G.g], ['on', 'on schedule', onN, G.b], ['beh', 'behind schedule', behN, G.a], ['ns', 'not started', nsN, G.r], ['off', 'off today', offN, G.n]].filter((x) => x[2] > 0);
+    const parts = [['done', 'finished their plan', doneN, '#0b7a47'], ['on', 'on schedule', onN, G.g], ['beh', 'behind schedule', behN, G.a], ['ns', 'not started', nsN, G.r], ['off', 'off today', offN, G.n]].filter((x) => x[2] > 0);
     const tot = parts.reduce((a, x) => a + x[2], 0) || 1;
     const bar = `<span class="b2d-bar" role="img" aria-label="${parts.map((x) => `${x[2]} ${x[1]}`).join(', ')}">${parts.map(([, l, n, g]) => `<i style="flex:${n / tot};background:${g}" title="${P.num(n)} ${l}"></i>`).join('')}</span>`;
     const keys = `<div class="b2d-keys">${parts.map(([, l, n, g]) => `<span class="b2d-k" style="--c:${g}">${l.charAt(0).toUpperCase() + l.slice(1)} <b class="num">${P.num(n)}</b></span>`).join('')}</div>`;
     const vAll = P.sum(d.pl, (s) => vis(s).length), vDone = P.sum(d.pl, (s) => vis(s).filter((v) => v.status === 'done').length), vDue = P.sum(d.pl, (s) => vis(s).filter((v) => v.tMin <= now || v.status === 'done').length);
     const odN = P.sum(d.od, (x) => x.xs.length); const fDone = d.fo.filter((x) => x.v.status === 'done').length;
     const tile = (o) => `<a class="b2d-t" href="#/beat?tab=execution&open=${o.open}" title="${esc(o.tip)}"><span class="b2d-tl">${o.l}</span>
-      <span class="b2d-tv"><b class="num">${o.v}</b>${o.of != null ? `<small class="num">/ ${P.num(o.of)}</small>` : ''}</span><span class="b2d-ts">${o.s}</span></a>`;
+      <span class="b2d-tv"><b class="num">${o.v}</b>${o.of != null ? `<small class="num">/ ${P.num(o.of)}</small>` : ''}</span><span class="b2d-ts ${o.k || ''}">${o.s}</span></a>`; /* 23 Dec, Figma Beat Plans · Today's beats: Main KPI with a progress bar; bar and note in the status colour */
     const pct = vDue ? vDone / vDue : 1; const pk = pct < 0.6 ? 'r' : pct < 0.9 ? 'a' : 'g';
+    const prk = odN >= 10 ? 'r' : odN ? 'a' : 'g'; const fr = fDone ? d.won.length / fDone : 1; const fk = fr < 0.4 ? 'r' : fr < 0.6 ? 'a' : 'g';
     /* 21 Dec user: "this should be cleaner". Every number is said once: the bar holds the SEs, the four tiles hold the work.
        No sentence repeating the tiles, no small bars (two of the four tiles had none, which left holes), icons and tick marks gone. */
+    /* 23 Dec user: Figma approved. No title on the card; the four KPIs, then a "Today's beat so far" box with the SE split bar */
     return `<section class="card b2d">
-      <div class="b2d-h"><h3>Today’s beats so far</h3><span class="b2d-at">At ${esc(D.nowL || '')}</span></div>
       <div class="b2d-g">
-        ${tile({ l: 'Visits done', v: P.num(vDone), of: vAll, open: 'b2Sched', s: `<span class="b2d-p ${pk}">${P.pct(pct)}</span> of visits due by now`, tip: 'Visits done today out of all planned visits. The share compares visits done with the visits due by now.' })}
-        ${tile({ l: 'Priority visits done', v: P.num(d.prD.length), of: d.pr.length, open: 'bxPrio', s: odN ? `Overdue by 30+ min: <b class="num">${P.num(odN)}</b>` : 'None overdue', tip: 'High-priority visits: follow-ups, reorders and first orders. Overdue = still not done 30+ minutes after the planned time, or marked missed.' })}
-        ${tile({ l: 'First orders won', v: P.num(d.won.length), of: d.fo.length, open: 'b2New', s: `From <b class="num">${P.num(fDone)}</b> shops visited so far`, tip: 'First-order visits planned today that ended in the shop’s first order.' })}
+        ${tile({ l: 'Visits done', v: P.num(vDone), of: vAll, bar: vAll ? vDone / vAll : 0, k: pk, open: 'b2Sched', s: `${P.pct(pct)} of visits due by now`, tip: 'Visits done today out of all planned visits. The share compares visits done with the visits due by now.' })}
+        ${tile({ l: 'Priority visits done', v: P.num(d.prD.length), of: d.pr.length, bar: d.pr.length ? d.prD.length / d.pr.length : 0, k: prk, open: 'bxPrio', s: odN ? `Overdue by 30+ min: <b class="num">${P.num(odN)}</b>` : 'None overdue', tip: 'High-priority visits: follow-ups, reorders and first orders. Overdue = still not done 30+ minutes after the planned time, or marked missed.' })}
+        ${tile({ l: 'First orders won', v: P.num(d.won.length), of: d.fo.length, bar: d.fo.length ? d.won.length / d.fo.length : 0, k: fk, open: 'b2New', s: `From <b class="num">${P.num(fDone)}</b> shops visited so far`, tip: 'First-order visits planned today that ended in the shop’s first order.' })}
         ${tile({ l: 'Orders from beats', v: P.num(d.ords.length), of: null, open: 'b2Ord', s: `Worth <b class="num">${P.inr(d.val)}</b>`, tip: `Orders the SEs placed on today’s visits and calls (not cancelled). Average ${P.inr(d.ords.length ? d.val / d.ords.length : 0)} an order.` })}
       </div>
-      <a class="b2d-se" href="#/beat?tab=execution&open=b2Sched" title="See where each SE stands">${bar}${keys}</a></section>`; /* 22 Dec user: KPIs above, the bar below */
+      <a class="b2d-se" href="#/beat?tab=execution&open=b2Sched" title="See where each SE stands"><span class="b2d-h"><span class="b2d-cap">Today’s beat so far</span><span class="b2d-at">At ${esc(D.nowL || '')}</span></span>${bar}${keys}</a></section>`; /* 22 Dec user: KPIs above, the bar below */
   }
   P.css(`
   body .app.r-beat .b2d{display:flex;flex-direction:column;gap:16px;padding:20px!important}body .app.r-beat .b2d > *{margin:0!important}
   .r-beat .b2d-h{display:flex;align-items:center;justify-content:space-between;gap:16px}.r-beat .b2d-h h3{margin:0;font:500 18px/26px Inter,sans-serif;letter-spacing:-.012em;color:#14224a}
   .r-beat .b2d-at{flex:none;font:400 12.5px/18px Inter,sans-serif;color:#687083}
-  .r-beat .b2d-se{display:flex;flex-direction:column;gap:12px;color:inherit;text-decoration:none}
+  .r-beat .b2d-se{display:flex;flex-direction:column;gap:16px;padding:20px;border:1px solid #e3e7ef;border-radius:8px;background:#fff;color:inherit;text-decoration:none}.r-beat .b2d-se:hover{border-color:#c3cad6}
+  body .app.r-beat .main .b2d-se:not(#a):not(#b):not(#c){padding:16px 16px 20px!important;border:1px solid #e3e7ef!important;border-radius:8px!important}
+  .r-beat .b2d-cap{font:500 12px/18px Poppins,Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#4b5563}
+  .r-beat .b2d-pb{display:block;height:8px;border-radius:999px;background:#e9edf3;overflow:hidden}.r-beat .b2d-pb i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg, rgb(159, 184, 238), rgb(36, 80, 163))}
+  .r-beat .b2d-pb i.g{background:linear-gradient(90deg, rgb(163, 223, 192), rgb(61, 175, 120))}.r-beat .b2d-pb i.a{background:linear-gradient(90deg, rgb(253, 217, 138), rgb(224, 165, 38))}.r-beat .b2d-pb i.r{background:linear-gradient(90deg, rgb(245, 171, 164), rgb(229, 85, 74))}
+  body .app.r-beat .main .b2d-ts.g:not(#a){color:#0b7a47!important}body .app.r-beat .main .b2d-ts.a:not(#a){color:#7a5a00!important}body .app.r-beat .main .b2d-ts.r:not(#a){color:#bc271d!important}body .app.r-beat .main .b2d-ts:is(.g,.a,.r) b{color:inherit!important}
   .r-beat .b2d-bar{display:flex;gap:2px;height:20px;border-radius:6px;overflow:hidden}.r-beat .b2d-bar i{display:block;height:100%}
   .r-beat .b2d-keys{display:flex;flex-wrap:wrap;gap:8px 20px}.r-beat .b2d-k{display:inline-flex;align-items:center;gap:6px;font:400 13px/20px Inter,sans-serif;color:#687083}.r-beat .b2d-k b{font-weight:600;color:#14224a}.r-beat .b2d-k::before{content:'';width:8px;height:8px;border-radius:2px;background:var(--c);flex:none}
   .r-beat .b2d-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
@@ -127,6 +133,9 @@
   .r-beat .b2d-tl{font:500 14px/20px Inter,sans-serif;color:#687083}
   .r-beat .b2d-tv{display:flex;align-items:baseline;gap:4px}.r-beat .b2d-tv b{font:600 30px/36px Geist,Inter,sans-serif;color:#14224a}.r-beat .b2d-tv small{font:500 16px/24px Geist,Inter,sans-serif;color:#687083}
   .r-beat .b2d-ts{font:400 14px/20px Inter,sans-serif;color:#687083}.r-beat .b2d-ts b{font-weight:600;color:#14224a}.r-beat .b2d-p{font-weight:600}.r-beat .b2d-p.g{color:#0b7a47}.r-beat .b2d-p.a{color:#a35a00}.r-beat .b2d-p.r{color:#c0322a}
+  body .app.r-beat .main .b2-iss:not(#a):not(#b){display:flex;flex-direction:column;gap:16px;padding:16px!important;border-radius:12px!important}
+  .r-beat .b2-iss .t4-h{display:flex;align-items:center;gap:8px;margin:0}.r-beat .b2-iss .t4-h h3{margin:0;font:500 16px/20px Poppins,Inter,sans-serif;letter-spacing:-.01em;color:#111318}.r-beat .b2-iss .t4-h .sp{flex:1}
+  .r-beat .b2-iss .b2-va{font:500 12px/18px Poppins,Inter,sans-serif;color:#2450a3;background:none;border:0;cursor:pointer}
   @media (max-width:1100px){.r-beat .b2d-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media (max-width:420px){.r-beat .b2d-g{grid-template-columns:1fr}}
   `);
@@ -147,17 +156,21 @@
       body: `<div class="t2-mt"><table class="t2-tbl"><thead><tr><th>SE</th><th>Orders</th><th>From visits</th><th>From calls</th><th>Value</th><th>Avg order</th></tr></thead><tbody>${by.map((r) => `<tr><td>${who(r.s, esc(P.storeName(r.s.store).replace(/ \(.*\)/, '')))}</td><td><span class="t2-n">${P.num(r.n)}</span></td><td>${P.num(r.vn)}</td><td>${P.num(r.n - r.vn)}</td><td><b>${P.inr(r.v)}</b></td><td>${P.inr(r.v / r.n)}</td></tr>`).join('')}</tbody></table></div>` }; };
 
   // Needs your attention (was Priority Visits Overdue, Needs Your Intervention)
+  /* 23 Dec user: Figma approved (Beat Plans · Today's beats). The Needs attention card used on My Team: alert icon, title, one line of
+     why, one button ("Call Aarti"). No AI sentence and no photos. View all stays when more than three SEs are overdue, for the full list. */
   function overdue(d) {
-    if (!d.od.length) return `<section class="card bx-iss b2-iss"><div class="bx-ih"><h3>${ic('sparkle', 16)}Needs your attention</h3></div><p class="b2-ai">${ic('sparkle', 15)}<span>No priority visit is overdue right now.</span></p></section>`;
-    const odN = P.sum(d.od, (x) => x.xs.length); const nci = d.od.filter((x) => x.s.att.status === 'nci' || x.s.att.status === 'absent').length;
-    const card = (x) => { const s = x.s; const n = x.xs.length; const notIn = s.att.status === 'nci' || s.att.status === 'absent';
+    const head = (more) => `<div class="t4-h tf-nah">${ic('alert', 24)}<h3>Needs your attention</h3>${more ? `<span class="sp"></span><button type="button" class="linkbtn b2-va" data-act="drawer" data-n="bxIss">View all ${P.num(d.od.length)}</button>` : ''}</div>`;
+    if (!d.od.length) return `<section class="card t4-needs tf-needs b2-iss">${head(false)}<div class="t4-gl">${P.empty('No priority visit is overdue', 'Every SE is on their priority stops so far.', 'check')}</div></section>`;
+    const lastDone = (s) => vis(s).filter((v) => v.status === 'done').map((v) => v.time).sort().pop();
+    const item = (x) => { const s = x.s; const n = x.xs.length; const notIn = s.att.status === 'nci' || s.att.status === 'absent';
       const txt = `Hi ${first(s)}, ${n} priority visit${n === 1 ? ' is' : 's are'} overdue, starting with ${(D.mechById[x.xs[0].mech] || {}).name || 'your first stop'} (${x.xs[0].time}). Please go there next.`;
-      const btn = n >= 2 || notIn ? `<button type="button" class="btn sm" data-act="call" data-se="${s.id}">${ic('phone', 14)}Call</button>` : `<button type="button" class="btn sm" data-act="modal" data-n="nudge" data-ses="${s.id}" data-pri="High" data-text="${esc(txt)}">${ic('send', 14)}Send nudge</button>`;
-      return `<div class="b2-ic"><a class="b2-icw" href="#/se/${s.id}">${P.av(s.name, s.photo, 'sm')}<span><b>${esc(s.name)}</b><small>${P.num(n)} priority visit${n === 1 ? '' : 's'} overdue${notIn ? ' · not checked in' : ''}</small></span></a>${btn}</div>`; };
-    return `<section class="card bx-iss b2-iss"><div class="bx-ih"><h3>${ic('sparkle', 16)}Needs your attention</h3><span class="sp"></span>${d.od.length > 3 ? `<button type="button" class="b2-va cc-va" data-act="drawer" data-n="bxIss">View all</button>` : ''}</div>
-      <p class="b2-ai">${ic('sparkle', 15)}<span><b>${P.num(odN)}</b> priority visit${odN === 1 ? ' is' : 's are'} overdue across <b>${P.num(d.od.length)}</b> SE${d.od.length === 1 ? '' : 's'}${nci ? `; <b>${P.num(nci)}</b> of them ${nci === 1 ? 'hasn’t' : 'haven’t'} checked in` : ''}.</span></p>
-      <div class="b2-ig">${d.od.slice(0, 3).map(card).join('')}</div></section>`;
+      const lt = lastDone(s);
+      const why = notIn ? `Not checked in yet. The first priority visit was due at ${esc(x.xs[0].time)}.` : lt ? `Checked in at ${esc(s.att.time || '')}; no visit logged since ${esc(lt)}.` : `Checked in at ${esc(s.att.time || '')}; no visit or call logged yet.`;
+      const btn = n >= 2 || notIn ? `<button type="button" class="btn sm" data-act="call" data-se="${s.id}">Call ${esc(first(s))}</button>` : `<button type="button" class="btn sm" data-act="modal" data-n="nudge" data-ses="${s.id}" data-pri="High" data-text="${esc(txt)}">Send nudge</button>`;
+      return `<div class="t4-g tf-na" role="button" tabindex="0" data-act="go" data-href="#/se/${s.id}"><span class="tf-nai">${ic('alert', 18)}</span><span class="tf-nat"><b>${esc(s.name)} · ${P.num(n)} priority visit${n === 1 ? '' : 's'} overdue</b><span>${why}</span></span><span class="tf-nab" data-stop="1">${btn}</span></div>`; };
+    return `<section class="card t4-needs tf-needs b2-iss">${head(d.od.length > 3)}<div class="t4-gl">${d.od.slice(0, 3).map(item).join('')}</div></section>`;
   }
+
 
   // cut one <section …> or <div …> (with nested ones of the same tag) out of an html string, starting at index a
   const blockEnd = (h, a, tag) => { let depth = 0; const re = new RegExp(`<${tag}\\b|</${tag}>`, 'g'); re.lastIndex = a; let m;
@@ -199,7 +212,7 @@
       { k: 'bk', l: 'Break', v: (s) => { const b = brk(s); return b ? b.min : -1; }, r: (s) => { const b = brk(s); if (!b) return dash; if (b.on) return `<span class="b2-tm">${P.num(b.min)} min</span><small class="b2-onb">On break</small>`; return b.min ? `<span class="b2-tm">${P.num(b.min)} min</span>` : '<span class="b2-dash">None yet</span>'; }, tip: 'Break time taken today' },
       { k: 'vi', l: 'Visits', v: (s) => vis(s).filter((v) => v.status === 'done').length, r: (s) => fr(vis(s).filter((v) => v.status === 'done').length, vis(s).length), tip: 'Done / planned today' },
       { k: 'ca', l: 'Calls', v: callsDone, r: (s) => fr(callsDone(s), plCalls(s)), tip: 'Done / planned today' },
-      { k: 'pr', l: 'Priority visits', v: (s) => vis(s).filter((v) => v.prio === 'High' && v.status === 'done').length, r: (s) => { const pr = vis(s).filter((v) => v.prio === 'High'); return fr(pr.filter((v) => v.status === 'done').length, pr.length); }, tip: 'High-priority visits done / planned today' },
+      { k: 'pr', l: 'Priority', tip: 'Priority visits done / planned', v: (s) => vis(s).filter((v) => v.prio === 'High' && v.status === 'done').length, r: (s) => { const pr = vis(s).filter((v) => v.prio === 'High'); return fr(pr.filter((v) => v.status === 'done').length, pr.length); }, tip: 'High-priority visits done / planned today' },
       { k: 'or', l: 'Orders', v: ordersToday, r: (s) => `<span class="t2-n">${P.num(ordersToday(s))}</span>`, tip: 'Orders taken on today’s visits and calls' },
       { k: 'st', l: 'Status', v: (s) => B2ST(s)[2], r: (s) => { const x = B2ST(s); return `<span class="b2-s ${x[1]}" title="${esc(st(s)[2] || '')}">${x[0]}</span>`; }, tip: 'Not started: visits already due and no check-in · Behind: fewer visits done than due by now · On schedule · Done · Off today: leave, weekly off or no plan' },
       { k: 'menu', l: 'Action', nosort: 1, r: (s) => (away(s) || !vis(s).length ? '' : `<span class="t2-acts" data-stop="1"><button type="button" class="t2-ib" data-act="call" data-se="${s.id}" title="Call ${esc(first(s))}" aria-label="Call ${esc(s.name)}">${ic('phone', 15)}</button><button type="button" class="t2-ib" data-act="modal" data-n="nudge" data-ses="${s.id}" title="Send ${esc(first(s))} a nudge" aria-label="Send ${esc(s.name)} a nudge">${ic('send', 15)}</button></span>`) },
