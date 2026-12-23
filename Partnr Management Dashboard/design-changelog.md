@@ -6,6 +6,18 @@ Every visual or content change to the prototype gets one line here: date, page, 
 
 A Claude line always says why the change was made. Older changes (before 30 Nov) were never logged; the two found on 30 Nov are listed at the end.
 
+## 23 Dec 2026 · My Team fixes from review (CM)
+
+- **You:** Needs your attention now fills the full height beside Team by cohort.
+- **You:** All SEs table:
+  - It scrolls sideways. The SE column stays on the left and the call / nudge buttons stay on the right, both with a solid background so nothing shows through.
+  - The Needs attention column has room for two tags, so "Nothing logged" isn't cut.
+  - The call and nudge icons sit in the middle of their buttons.
+  - The footer is the full Figma Table footer: Items per page on the left, "1 to 10 of 48" in the middle, and "Page 1 of 5" with the arrows on the right.
+- **You:** Territory summary, dark store table: the first column has a solid background, so the numbers no longer show through it while you scroll.
+- **You:** Team by city: the attendance bars are 16 tall, the Figma Split bar height (they were 24). The Figma My Team page was updated to match.
+- **You:** Coaching list: the Performance band filter is gone.
+
 ## 23 Dec 2026 · Filters stay on their page; side nav counts don't follow filters; Action Centre from Figma (CM)
 
 - **You:** picking a City or Dark store on one page no longer carries over to other pages. Links from Overview, Command Centre and Home, and links into the Action Centre, open the next page unfiltered. Each page keeps its own filters.

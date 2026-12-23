@@ -142,7 +142,7 @@
     { const GEO = new Set(['f-city', 'f-store', 'f-cluster']); const SEF = new Set(['f-band', 'f-cohort', 'f-att', 'f-gate']); const row = main.querySelector('.fbar-main .fbar-f');
       const fm = main.querySelector('.fbar-main');
       const unit = (b) => { let x = b; while (x.parentElement && x.parentElement !== row && x.parentElement !== fm && !/fbar-(fw|end|e)\b/.test(x.parentElement.className || '')) x = x.parentElement; return x; };
-      const outside = (x) => !x.closest('.fbar-main, .hero2, .modal, .drawer');
+      const outside = (x) => !x.closest('.fbar-main, .hero2, .modal, .drawer, .t2-co'); /* 23 Dec user: no filter on the Coaching list */
       // a list of SEs: a table whose first column is the SE, or a card listing 3+ SEs as its rows
       // 30 Nov user (Visits & Calls): a table with an SE column anywhere counts too, so the filters go in its toolbar, never inside the table
       const seList = () => { const isSE = (x) => /^(SE|SEs|Sales executive)\b/i.test((x.textContent || '').trim()); const t = [...main.querySelectorAll('table')].find((x) => outside(x) && x.offsetParent !== null && isSE(x.querySelector('th') || {})) || [...main.querySelectorAll('table')].find((x) => outside(x) && x.offsetParent !== null && [...x.querySelectorAll('thead th')].some((th) => /^SE(?![a-z])/i.test((th.textContent || '').trim()))); // a "SEs" count column is not a list of SEs

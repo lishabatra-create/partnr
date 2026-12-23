@@ -198,3 +198,38 @@ body .modal .cm-byc section.ai:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { backgroun
 body .modal .t3-hpr .b i.bad:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { background: linear-gradient(90deg, #f5aba4, #e5554a) !important; }
 /* Visit details 307:5836: AI summary and the products note use the standard AI card */
 body .modal .vc-aic:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x), body .modal .vc-rpi:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { background: linear-gradient(145deg, rgba(191,211,254,.8), rgba(222,230,255,.8) 50%, rgba(249,232,174,.8)) !important; border: 1px solid #3769df !important; border-radius: 8px !important; }
+
+/* ===== 23 Dec user feedback on My Team ===== */
+/* Team by cohort + Needs your attention: the attention card fills the row height */
+.app.r-team .main .t4-two:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { align-items: stretch !important; }
+.app.r-team .main .t4-two > .t4-needs:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { height: auto !important; align-self: stretch !important; }
+/* All SEs: scrolls sideways; Needs attention column wide enough for two tags; no cut tags */
+.app.r-team .main #tbl-tm-roster .tscroll:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { overflow-x: auto !important; }
+.app.r-team .main #tbl-tm-roster table.t:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { min-width: 1360px !important; width: 100% !important; }
+.app.r-team .main #tbl-tm-roster .t4-tags:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { overflow: visible !important; flex-wrap: nowrap !important; -webkit-mask-image: none !important; mask-image: none !important; }
+.app.r-team .main #tbl-tm-roster .t4-tags > *:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { flex: none !important; }
+/* sticky first and last columns: solid white so scrolled cells don't show through */
+body .app.r-team .main :is(#tbl-tm-roster, .t4-tc) table.t tbody tr > td:first-child:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x), body .app.r-team .main #tbl-tm-roster table.t tbody tr > td:last-child:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { background: #fff !important; }
+body .app.r-team .main :is(#tbl-tm-roster, .t4-tc) table.t tbody tr:hover > td:first-child:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x), body .app.r-team .main #tbl-tm-roster table.t tbody tr:hover > td:last-child:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { background: #f9fafb !important; }
+body .app.r-team .main #tbl-tm-roster table.t thead tr > th:last-child:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { background: #f4f8ff !important; }
+/* icon buttons: icon in the middle (Figma Icon button 18:530) */
+.app.r-team .main .t2-ib:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { display: inline-flex !important; align-items: center !important; justify-content: center !important; padding: 0 !important; }
+.app.r-team .main .t2-ib > svg:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { margin: 0 !important; flex: none; }
+/* table footer: the full Figma Table footer (45:467): Items per page left, count in the middle, pages right */
+.app.r-team .main .tm-all .tfoot .tf-ipp:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { display: inline-flex !important; flex: 1 1 0; }
+.app.r-team .main .tm-all .tfoot .pg > .num:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { display: inline !important; }
+.app.r-team .main .tm-all .tfoot .tf-sum:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { flex: 1 1 0; margin: 0 !important; text-align: center !important; font: 400 12px/18px Poppins, Inter, sans-serif !important; color: #4b5563 !important; }
+.app.r-team .main .tm-all .tfoot .pg:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { flex: 1 1 0; justify-content: flex-end !important; }
+/* Team by city: attendance bar uses the Figma Split bar height (16, corner 2) */
+body .app.r-team .main .tf-sb:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x), body .app.r-team .main .tf-sb > i:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { height: 16px !important; }
+body .app.r-team .main .tf-sb > i em:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { font-size: 12px !important; line-height: 16px !important; }
+/* the call / nudge column stays in view while the table scrolls */
+body .app.r-team .main #tbl-tm-roster table.t tr > :is(th, td):last-child:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { position: sticky !important; right: 0 !important; z-index: 3 !important; box-shadow: inset 1px 0 0 #e9ecf1 !important; }
+.app.r-team .main .tm-all .tfoot .tf-ipp:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { font: 400 12px/18px Poppins, Inter, sans-serif !important; color: #4b5563 !important; gap: 8px !important; }
+.app.r-team .main .tm-all .tfoot .pg > .num:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { font: 500 12px/18px Poppins, Inter, sans-serif !important; color: #111318 !important; }
+/* Needs attention column: room for two tags; action column with its own padding */
+body .app.r-team .main #tbl-tm-roster table.t thead th:nth-last-child(2):not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { width: 280px !important; }
+body .app.r-team .main #tbl-tm-roster table.t thead th:last-child:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { width: 112px !important; }
+body .app.r-team .main #tbl-tm-roster table.t tbody td:last-child:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { padding-left: 16px !important; padding-right: 16px !important; }
+body .app.r-team .main #tbl-tm-roster table.t tbody td:nth-last-child(2):not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { overflow: hidden; }
+body .app.r-team .main :is(#tbl-tm-roster, .t4-tc) table.t tr > :is(th, td):first-child:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { box-shadow: inset -1px 0 0 #e9ecf1 !important; }
