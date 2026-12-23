@@ -2151,7 +2151,7 @@
     const table18 = (rows) => { const by = {}; rows.forEach((i) => { const t = type18(i); (by[t] = by[t] || []).push(i); }); // rows arrive most urgent first
       const G = Object.entries(by).map(([t, L]) => ({ t, L, pri: L[0].pri, u: Math.max(...L.map(urg11)) })).map((g) => Object.assign(g, { top: g.L.slice().sort((a, b) => urg11(b) - urg11(a))[0] }));
       const secs = Object.keys(PRI).map((p) => [p, G.filter((g) => g.pri === p).sort((a, b) => b.u - a.u)]).filter((x) => x[1].length);
-      return `<section class="cc5 ac"><h3>Issues to act on</h3><div class="ac-tb" role="table" aria-label="Issues to act on"><div class="ac-hd" role="row"><span role="columnheader">Issue</span><span role="columnheader">Who</span><span role="columnheader" class="ac-sorted" title="Longest waiting first, within each priority">Waiting${ic('down', 14)}</span><span role="columnheader" aria-label="Action"></span></div>${secs.map(([p, gs]) => { const set = (P.S.ac18s || {})[p]; const on = set == null ? p !== 'low' || secs.length === 1 : set;
+      return `<section class="ac">${''/* 23 Dec user: no card and no "Issues to act on" title; the table sits on the page under the tabs */}<div class="ac-tb" role="table" aria-label="Issues to act on"><div class="ac-hd" role="row"><span role="columnheader">Issue</span><span role="columnheader">Who</span><span role="columnheader" class="ac-sorted" title="Longest waiting first, within each priority">Waiting${ic('down', 14)}</span><span role="columnheader" aria-label="Action"></span></div>${secs.map(([p, gs]) => { const set = (P.S.ac18s || {})[p]; const on = set == null ? p !== 'low' || secs.length === 1 : set;
         return `<div class="ac-s" role="rowgroup"><button type="button" class="ac-sh${on ? ' on' : ''}" data-act="acSec" data-k="${p}" data-v="${on ? 0 : 1}" aria-expanded="${on}"><span class="ac-cv">${ic('right', 16)}</span><i class="p-${p}"></i><b>${PRI[p][0]}</b><span class="num">${P.num(P.sum(gs, (g) => g.L.length))}</span></button>${on ? gs.map((g) => (g.L.length > 1 ? many18(g) : one18(g.L[0]))).join('') : ''}</div>`; }).join('')}</div></section>`; };
     /* 21 Dec: the side-nav and bell count is the number of issues in this table */
     const all17 = () => NA.items().filter((i) => i.resp !== 'sug' && !fin(i.out) && AREAS.some((a) => a[0] === i.area) && CAT_BY[i.cat] && !CAT_BY[i.cat].hide);
@@ -2163,9 +2163,8 @@
       const tabs = P.tabs([{ id: 'all', l: 'All', c: P.num(base.length) }].concat(AREAS.map(([id]) => ({ id, l: AREA17[id] || id, c: P.num(base.filter((i) => i.area === id).length) }))), s.c || 'all', (id) => h17({ c: id === 'all' ? null : id })).replace('class="tabs"', 'class="tabs na17-tabs"');
       const rows = base.filter((i) => !s.c || i.area === s.c).sort((a, b) => PRI[a.pri][1] - PRI[b.pri][1] || urg11(b) - urg11(a));
       const list = rows.length ? table18(rows) : P.empty('Nothing to act on here', s.pri || s.at !== 'all' ? 'Try All priorities or another action type.' : 'Nothing needs you in this area for the selected geography.', 'check');
-      /* 23 Dec user (Figma Action Centre page): the area tabs sit inside the Issues to act on card, under its title */
-      const card = rows.length ? list.replace('<h3>Issues to act on</h3>', '<h3>Issues to act on</h3>' + tabs) : `<section class="cc5 ac"><h3>Issues to act on</h3>${tabs}${list}</section>`;
-      return `<div class="c5 na17">${sysLine()}${card}</div>`; };
+      /* 23 Dec user: the area tabs sit on the page above the Issues to act on card, not inside it (as before) */
+      return `<div class="c5 na17">${sysLine()}${tabs}${list}</div>`; };
     if (P.routes && P.routes.actions) { const rc = P.routes.actions; rc.actions = (R) => (R.q.esc === '1' ? '' : hdr17(R)); const r0 = rc.render; rc.render = (R) => (R.q.esc === '1' ? r0(R) : render17(R)); }
     P.css(`
     .app.r-actions .na17{display:flex;flex-direction:column;gap:24px}.app.r-actions .na17 > *{margin:0!important}
