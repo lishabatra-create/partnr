@@ -6,6 +6,11 @@ Every visual or content change to the prototype gets one line here: date, page, 
 
 A Claude line always says why the change was made. Older changes (before 30 Nov) were never logged; the two found on 30 Nov are listed at the end.
 
+## 23 Dec 2026 · Changed by the AI today pop-up (Beat Plans)
+
+- **You:** The summary line sits in the AI strip card (Figma 318:8771, no button), not a plain AI line. Figma and dashboard. On the dashboard its text is now 12/18 ink with medium numbers, as in Figma.
+- **Claude:** The Figma line now has the dashboard's wording, "10 replaced · 6 removed across 16 SEs today." The "no approval needed" part is already in the pop-up subtitle.
+
 ## 23 Dec 2026 · Journey & progress side sheet (Beat Plans, also the SE profile Journey)
 
 - **You:** The 7 unlabelled day chips are now one "Day: Today" dropdown (Figma Chip, Dropdown). Figma and dashboard.
