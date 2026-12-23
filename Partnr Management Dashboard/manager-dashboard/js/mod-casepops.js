@@ -92,7 +92,9 @@
   const KINDS = new Set(Object.keys(B));
   P.modals.cpCase = (m) => { const it = find(m.id); if (!it || !B[it.k]) return { title: 'Case not found', body: P.empty('This case is no longer open', '') }; const o = B[it.k](it); return { title: esc(o.title), sub: esc(o.sub), body: `<div class="cp">${o.body}</div>`, foot: o.foot }; };
   P.drawers.cpCase = (d) => { const it = find(d.id); if (!it) return { title: 'Case not found', body: P.empty('This case is no longer open', '') }; const o = B[it.k](it); return { title: esc(o.title), sub: esc(o.sub), body: o.body, foot: o.foot, wide: false }; };
-  const open = (it) => { P.S.pop = null; if (it.k === 'return') { P.S.modal = null; P.S.drawer = { n: 'cpCase', id: it.id }; } else { P.S.drawer = null; P.S.modal = { n: 'cpCase', id: it.id }; } };
+  // 23 Dec user: every case is a side sheet (Figma "Final · Side sheets"); the sheet itself is built in mod-casesheet.js
+  P.cpB = B;
+  const open = (it) => { P.S.pop = null; P.S.modal = null; P.S.drawer = { n: 'naCase', id: it.id }; };
 
   const naOpen0 = P.A.naOpen; P.A.naOpen = (d) => { const it = find(d.id); if (it && KINDS.has(it.k)) return open(it); return naOpen0(d); };
   // the old record drawers for these cases open the pop-up instead
@@ -100,13 +102,13 @@
   const drawer0 = P.A.drawer; P.A.drawer = (d) => { const f = MAP[d.n]; const it = f && find(f(d.id)); if (it && KINDS.has(it.k)) return open(it); return drawer0(d); };
   const call0 = P.A.acApprove; if (call0) P.A.acApprove = (d) => { const it = find(d.id); if (it && it.k === 'return' && !d.cp) return open(it); return call0(d); };
 
-  P.A.cpDo = (d) => { P.S.modal = null; P.S.drawer = null; P.A.naDecide({ id: d.id, v: d.v }); };
-  P.A.cpNudge = (d) => { const it = find(d.id); const v = P.vals('.modal'); const text = String(v.text || '').trim(); if (!text) { P.toast('Write a message first', { err: 1 }); return false; }
-    P.sendNudge({ text, ses: [it.se], source: 'Manual', pri: 'High' }); D.naState[it.id] = { out: 'acted', at: P.clock() }; P.S.modal = null; P.toast(`Nudge sent to ${esc((D.seById[it.se] || {}).name)}`); };
+  P.A.cpDo = (d) => { P.S.modal = null; P.S.drawer = null; P.S.drawer = null; P.A.naDecide({ id: d.id, v: d.v }); };
+  P.A.cpNudge = (d) => { const it = find(d.id); const v = P.vals('.drawer'); const text = String(v.text || '').trim(); if (!text) { P.toast('Write a message first', { err: 1 }); return false; }
+    P.sendNudge({ text, ses: [it.se], source: 'Manual', pri: 'High' }); D.naState[it.id] = { out: 'acted', at: P.clock() }; P.S.modal = null; P.S.drawer = null; P.toast(`Nudge sent to ${esc((D.seById[it.se] || {}).name)}`); };
   P.A.cpWithdraw = (d) => { const it = find(d.id); const r = it && (D.changeRequests || []).find((x) => x.id === (it.open && it.open.id)); if (r) { r.status = 'Withdrawn'; (r.history = r.history || []).push({ at: 'Today ' + P.clock(), by: D.manager.name, note: 'Withdrawn' }); }
-    D.naState[d.id] = { out: 'resolved', at: P.clock() }; P.S.modal = null; P.toast('Request withdrawn'); };
-  P.A.cpClose = () => { P.S.modal = null; };
-  P.A.cpFocus = (d) => { D.naState[d.id] = { out: 'acted', at: P.clock() }; P.S.modal = null; P.toast('Focus day set for tomorrow · the plan updates tonight'); };
+    D.naState[d.id] = { out: 'resolved', at: P.clock() }; P.S.modal = null; P.S.drawer = null; P.toast('Request withdrawn'); };
+  P.A.cpClose = () => { P.S.modal = null; P.S.drawer = null; };
+  P.A.cpFocus = (d) => { D.naState[d.id] = { out: 'acted', at: P.clock() }; P.S.modal = null; P.S.drawer = null; P.toast('Focus day set for tomorrow · the plan updates tonight'); };
 
   // no case for a visit logged outside the shop radius: the app blocks it, so nothing reaches the CM
   const items0 = P.NA.items; P.NA.items = function () { return items0.apply(this, arguments).filter((i) => i.k !== 'vver'); };

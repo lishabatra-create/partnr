@@ -6,6 +6,13 @@ Every visual or content change to the prototype gets one line here: date, page, 
 
 A Claude line always says why the change was made. Older changes (before 30 Nov) were never logged; the two found on 30 Nov are listed at the end.
 
+## 23 Dec 2026 · Action Centre: every case is one side sheet
+
+- **You:** Every Action Centre case now opens as the same side sheet, built on the Figma "Side sheet" component (Final · Side sheets). This replaces the 22 Dec rule (pop-ups, Return the only sheet). Header: case ID | title, then "Raised … | due" (red when overdue). Body: titled cards. Footer: Escalate to VP on the left, the decision on the right.
+- **You:** The old case sheet is gone: no "ORD-… · High · Needs action" tag row, no icon list, no "What happens next" box, and no second row of 5 action buttons repeating the footer.
+- **Claude:** The case pop-ups had lost their styling in an earlier Nudges change (labels ran into values, the selfie box was missing). It's restored, and those cases show the same sections inside the side sheet.
+- **Claude:** Cases without a dedicated layout get Issue details (amount and priority, then the reason), SE (with cohort), Evidence (details, customer, category, waiting) with "Open full record", and History with "Add note". "Escalate to VP" is left out where it doesn't apply: requests already with the VP, AI suggestions, and requests you forward to the VP.
+
 ## 23 Dec 2026 · Customer page: Category and Brand contribution (dashboard, CM)
 
 - **You:** As in Figma, Category & brand contribution is two cards, "Category contribution" and "Brand contribution", side by side under Purchase trend, which is now full width.
