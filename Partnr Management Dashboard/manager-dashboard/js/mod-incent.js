@@ -774,9 +774,9 @@
   function cycleCard(cy, ses, rows) {
     const w = W(); const tot = P.sum(rows, 'accr');
     const per = [
-      { l: `W${w.no - 2} · 1 Nov`, d: '26 Oct – 1 Nov · November share', v: P.sum(ses, (s) => r10(s.lastPayout * 0.96 / 7)), st: 'Confirmed' },
+      { l: `W${w.no - 2}`, d: '1 Nov', /* 23 Dec user: one copy pattern per row · week in Period, only the November days in Dates (W44 counts 1 Nov only) */ v: P.sum(ses, (s) => r10(s.lastPayout * 0.96 / 7)), st: 'Confirmed' },
       { l: `W${w.no - 1}`, d: '2–8 Nov', v: P.sum(ses, 'lastPayout'), st: 'Confirmed' },
-      { l: `W${w.no}`, d: `${w.from.replace(/ \w+$/, '')}–${w.to} · day ${w.day} of ${w.len}`, v: P.sum(ses, (s) => earn(s).week.core), st: 'Provisional' },
+      { l: `W${w.no}`, d: `${w.from.replace(/ \w+$/, '')}–${w.to}`, v: P.sum(ses, (s) => earn(s).week.core), st: 'Provisional' },
       { l: `W${w.no + 1} – W${w.no + 2}`, d: '16–29 Nov', v: null, st: 'Upcoming' },
       { l: 'Monthly schemes', d: 'New customer bonus, drives, product campaigns' + (P.sum(rows, 'adj') ? ', approved adjustments' : ''), v: P.sum(ses, (s) => earn(s).mon.prov - earn(s).week.core) + P.sum(rows, 'adj'), st: 'Provisional' },
     ];
