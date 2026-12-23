@@ -14,8 +14,8 @@ body:not(.role-vp) .app .side:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):no
 body:not(.role-vp) .app .side:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) .brand .collapse-btn:hover { background: #f4f8ff !important; }
 body:not(.role-vp) .app .side:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) .brand .collapse-btn svg { width: 16px !important; height: 16px !important; stroke-width: 1.5 !important; }
 
-/* ---------- expanded: groups 12 apart, items 2 apart, 12px side padding ---------- */
-body:not(.role-vp) .app:not(.collapsed) .side:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) .nav-g { margin: 0 !important; padding: 12px 24px 4px !important; font: 500 12px/16px Poppins, sans-serif !important; letter-spacing: .05em !important; text-transform: uppercase !important; color: #6b7280 !important; }
+/* ---------- expanded (23 Dec update): groups 16 apart, label 8 above its items, items 2 apart, items 2 apart, 12px side padding ---------- */
+body:not(.role-vp) .app:not(.collapsed) .side:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) .nav-g { margin: 0 !important; padding: 16px 24px 8px !important; font: 500 12px/16px Poppins, sans-serif !important; letter-spacing: .05em !important; text-transform: uppercase !important; color: #6b7280 !important; }
 body:not(.role-vp) .app:not(.collapsed) .side:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) .brand + .nav-g { padding-top: 8px !important; }
 body:not(.role-vp) .app:not(.collapsed) .side:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) .nav { display: flex !important; flex-direction: column !important; gap: 2px !important; padding: 0 12px !important; margin: 0 !important; }
 
@@ -35,9 +35,9 @@ body:not(.role-vp) .app .side:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):no
 body:not(.role-vp) .app .side:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) .nav a .cnt { display: inline-flex !important; align-items: center !important; justify-content: center !important; flex: none !important; position: static !important; width: auto !important; min-width: 20px !important; height: 20px !important; padding: 0 6px !important; margin: 0 !important; border: 0 !important; border-radius: 20px !important; background: #e9ecf1 !important; color: #4b5563 !important; box-shadow: none !important; font: 500 12px/16px Poppins, sans-serif !important; letter-spacing: .05em !important; box-sizing: border-box !important; transform: none !important; }
 body:not(.role-vp) .app .side:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) .nav a.on .cnt { background: linear-gradient(180deg, #2f6fe4 0%, #2450a3 100%) !important; color: #fff !important; }
 
-/* bottom: Settings (14px label in Figma) then the profile card, 12 padding, 8 gap */
+/* bottom: Settings (12px label, like every item, 23 Dec) then the profile card, 12 padding, 8 gap */
 body:not(.role-vp) .app:not(.collapsed) .side:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) .nav-settings { margin-top: auto !important; padding: 12px 12px 0 !important; }
-body:not(.role-vp) .app:not(.collapsed) .side:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) .nav-settings a { font-size: 14px !important; line-height: 20px !important; letter-spacing: 0 !important; }
+body:not(.role-vp) .app:not(.collapsed) .side:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) .nav-settings a { font-size: 12px !important; line-height: 18px !important; }
 body:not(.role-vp) .app .side:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) .side-bottom { margin: 0 !important; padding: 8px 12px 12px !important; bottom: 0 !important; gap: 8px !important; box-shadow: 0 -12px 12px -6px #fff !important; }
 body:not(.role-vp) .app:not(.collapsed) .side:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) .me-card { display: flex !important; align-items: center !important; gap: 12px !important; width: 100% !important; padding: 10px 12px !important; margin: 0 !important; border: 1px solid #e9ecf1 !important; border-radius: 8px !important; background: #fff !important; box-shadow: none !important; box-sizing: border-box !important; }
 body:not(.role-vp) .app:not(.collapsed) .side:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) .me-card:hover, body:not(.role-vp) .app:not(.collapsed) .side:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) .me-card.open { background: #f4f8ff !important; }
