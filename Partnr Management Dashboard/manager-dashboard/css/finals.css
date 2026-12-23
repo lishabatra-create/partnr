@@ -472,22 +472,22 @@ body.pt-on .modal[data-pu] > .db > .fx-e2e:first-child:not(#a):not(#b):not(#c):n
 /* ===== 22 Dec user: Pop-up template (Figma Final · Pop-ups, component "Pop-up"). One frame, three types.
    Change the look here only; mod-finals.js sorts every pop-up into data-pu = confirm | form | table. Side sheets are not part of this. ===== */
 @layer pu {
-body.pt-on .modal[data-pu]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { overflow: hidden !important; border-radius: 8px !important; background: #fff !important; box-shadow: 0 0 12px rgba(17,19,24,.08), 0 10px 28px rgba(17,19,24,.12) !important; }
+body.pt-on .modal[data-pu]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { overflow: hidden !important; border-radius: 20px !important; background: #fff !important; box-shadow: 0 0 12px rgba(17,19,24,.08), 0 10px 28px rgba(17,19,24,.12) !important; }
 body.pt-on .modal[data-pu="confirm"]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { width: min(400px, calc(100vw - 32px)) !important; max-width: none !important; }
 body.pt-on .modal[data-pu="form"]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { width: min(560px, calc(100vw - 32px)) !important; max-width: none !important; }
 body.pt-on .modal[data-pu="table"]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { width: min(1040px, calc(100vw - 32px)) !important; max-width: none !important; }
-/* header: title Heading L, subtitle Body S, round close; no divider under it */
-body.pt-on .modal[data-pu] > .dh:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { padding: 20px 24px 16px !important; gap: 12px !important; border-bottom: 0 !important; align-items: flex-start !important; }
-body.pt-on .modal[data-pu] > .dh h2:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { font: 500 20px/28px Poppins, Inter, sans-serif !important; letter-spacing: -.02em !important; color: #111318 !important; margin: 0 !important; }
+/* header (Figma Pop-up 208:157, 23 Dec): title 16/20 medium, subtitle 12/18, round 32 close, 1px line under it */
+body.pt-on .modal[data-pu] > .dh:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { padding: 20px 24px 16px !important; gap: 12px !important; border-bottom: 1px solid #e9ecf1 !important; align-items: flex-start !important; }
+body.pt-on .modal[data-pu] > .dh h2:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { font: 500 16px/20px Poppins, Inter, sans-serif !important; letter-spacing: 0 !important; color: #111318 !important; margin: 0 !important; }
 body.pt-on .modal[data-pu] > .dh h2 + *:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { margin-top: 4px !important; font: 400 12px/18px Poppins, Inter, sans-serif !important; letter-spacing: -.01em !important; color: #4b5563 !important; }
-body.pt-on .modal[data-pu] > .dh .x:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { width: 32px !important; height: 32px !important; padding: 0 !important; border: 0 !important; border-radius: 999px !important; background: #f1f3f7 !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; flex: none; color: #111318 !important; }
+body.pt-on .modal[data-pu] > .dh .x:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { width: 32px !important; height: 32px !important; padding: 0 !important; border: 0 !important; border-radius: 999px !important; background: #f1f3f7 !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; flex: none; color: #6b7280 !important; }
 body.pt-on .modal[data-pu] > .dh .x:hover:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { background: #e9ecf1 !important; }
 /* middle: the content part */
-body.pt-on .modal[data-pu] > .db:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { padding: 4px 24px 24px !important; gap: 16px !important; }
+body.pt-on .modal[data-pu] > .db:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { padding: 20px !important; gap: 16px !important; }
 /* footer: one divider, buttons on the right, main button last */
 body.pt-on .modal[data-pu] > .df > .sys-static:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { display: contents !important; }
 body.pt-on .modal[data-pu] > .df > .sp:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { display: block !important; flex: 1 1 auto !important; order: -1 !important; }
-body.pt-on .modal[data-pu] > .df:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { padding: 16px 24px !important; gap: 8px !important; border-top: 1px solid #e9ecf1 !important; justify-content: flex-end !important; align-items: center !important; }
+body.pt-on .modal[data-pu] > .df:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { padding: 12px 20px !important; gap: 8px !important; border-top: 1px solid #e9ecf1 !important; justify-content: flex-end !important; align-items: center !important; }
 }
 
 /* 22 Dec user: toasts redesigned. Figma "Final · Toasts" → Toast (Success / Error). Bottom right, white card, Shadow/Floating. */

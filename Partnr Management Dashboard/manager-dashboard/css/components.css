@@ -1,0 +1,84 @@
+/* 23 Dec 2026 · One set of Figma components on every CM module ("Final · Tags and chips", "Final · Infographics").
+   CM view only (body:not(.role-vp)). Tags are marked by js/mod-components.js with data-tg (colour) and data-tv (fill / line). */
+
+/* ---------- Tag (18:1385): 24 tall, 2 8 padding, corner 4, 12/18 medium ---------- */
+body:not(.role-vp) :is(.app .main, .modal, .drawer) [data-tg]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m):not(#n):not(#o):not(#p):not(#q) {
+  display: inline-flex !important; align-items: center !important; gap: 4px !important; height: 24px !important; min-height: 0 !important; max-width: 100%;
+  padding: 2px 8px !important; border-radius: 4px !important; box-sizing: border-box !important; white-space: nowrap !important;
+  font: 500 12px/18px Poppins, sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; box-shadow: none !important; vertical-align: middle; }
+/* Normal colours (filled) */
+body:not(.role-vp) :is(.app .main, .modal, .drawer) [data-tv="fill"][data-tg="green"]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m):not(#n):not(#o):not(#p):not(#q) { background: #e7f6ee !important; color: #126e4a !important; border: 0 !important; }
+body:not(.role-vp) :is(.app .main, .modal, .drawer) [data-tv="fill"][data-tg="yellow"]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m):not(#n):not(#o):not(#p):not(#q) { background: #fff7e6 !important; color: #7a5a00 !important; border: 0 !important; }
+body:not(.role-vp) :is(.app .main, .modal, .drawer) [data-tv="fill"][data-tg="red"]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m):not(#n):not(#o):not(#p):not(#q) { background: #fdecea !important; color: #bc271d !important; border: 0 !important; }
+body:not(.role-vp) :is(.app .main, .modal, .drawer) [data-tv="fill"][data-tg="blue"]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m):not(#n):not(#o):not(#p):not(#q) { background: #eef3fd !important; color: #2450a3 !important; border: 0 !important; }
+body:not(.role-vp) :is(.app .main, .modal, .drawer) [data-tv="fill"][data-tg="grey"]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m):not(#n):not(#o):not(#p):not(#q) { background: #f1f3f7 !important; color: #4b5563 !important; border: 0 !important; }
+/* Small colours (white with an outline) */
+body:not(.role-vp) :is(.app .main, .modal, .drawer) [data-tv="line"][data-tg="green"]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m):not(#n):not(#o):not(#p):not(#q) { background: #fff !important; color: #126e4a !important; border: 1px solid #cdeedc !important; --tg-dot: #17895c; }
+body:not(.role-vp) :is(.app .main, .modal, .drawer) [data-tv="line"][data-tg="yellow"]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m):not(#n):not(#o):not(#p):not(#q) { background: #fff !important; color: #7a5a00 !important; border: 1px solid #ffebc2 !important; --tg-dot: #9a6d05; }
+body:not(.role-vp) :is(.app .main, .modal, .drawer) [data-tv="line"][data-tg="red"]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m):not(#n):not(#o):not(#p):not(#q) { background: #fff !important; color: #bc271d !important; border: 1px solid #fad4d0 !important; --tg-dot: #d93025; }
+body:not(.role-vp) :is(.app .main, .modal, .drawer) [data-tv="line"][data-tg="blue"]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m):not(#n):not(#o):not(#p):not(#q) { background: #fff !important; color: #2450a3 !important; border: 1px solid #c7d6f6 !important; --tg-dot: #2450a3; }
+body:not(.role-vp) :is(.app .main, .modal, .drawer) [data-tv="line"][data-tg="grey"]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m):not(#n):not(#o):not(#p):not(#q) { background: #fff !important; color: #4b5563 !important; border: 1px solid #e9ecf1 !important; --tg-dot: #6b7280; }
+/* a dot inside a tag: 6px, in the tag's dot colour */
+body:not(.role-vp) :is(.app .main, .modal, .drawer) [data-tg] > i:empty:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m):not(#n):not(#o):not(#p):not(#q) { width: 6px !important; height: 6px !important; border-radius: 50% !important; flex: none; }
+
+/* ---------- Segmented control (19:533): 40 tall, 4 padding and gap, #eef3fd, corner 8; segments 32 tall, 0 12, 12/18 medium ---------- */
+body:not(.role-vp) .app .main :is(.pseg, .pills, .in2-seg, .b2-seg, .ts13-vw, .cm-chips):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m):not(#n):not(#o):not(#p):not(#q),
+body:not(.role-vp) :is(.modal, .drawer) :is(.pseg, .pills, .in2-seg, .b2-seg):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m):not(#n):not(#o):not(#p):not(#q) {
+  display: inline-flex !important; align-items: center !important; flex-wrap: nowrap !important; gap: 4px !important; height: 40px !important; min-height: 40px !important; padding: 4px !important;
+  border: 0 !important; border-radius: 8px !important; background: #eef3fd !important; box-shadow: none !important; box-sizing: border-box !important; max-width: 100%; }
+body:not(.role-vp) :is(.app .main, .modal, .drawer) :is(.pseg, .pills, .in2-seg, .b2-seg, .ts13-vw, .cm-chips) > :is(button, a):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m):not(#n):not(#o):not(#p):not(#q) {
+  height: 32px !important; min-height: 0 !important; padding: 0 12px !important; border: 0 !important; border-radius: 8px !important; background: transparent !important; box-shadow: none !important;
+  font: 500 12px/18px Poppins, sans-serif !important; letter-spacing: 0 !important; color: #4b5563 !important; white-space: nowrap !important; }
+body:not(.role-vp) :is(.app .main, .modal, .drawer) :is(.pseg, .pills, .in2-seg, .b2-seg, .ts13-vw, .cm-chips) > :is(.on, [aria-pressed="true"], [aria-selected="true"]):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m):not(#n):not(#o):not(#p):not(#q) {
+  background: #fff !important; color: #111318 !important; box-shadow: 0 1px 2px rgba(16, 24, 40, .08) !important; }
+body:not(.role-vp) :is(.app .main, .modal, .drawer) :is(.pseg, .pills, .in2-seg, .b2-seg, .ts13-vw, .cm-chips) > :is(button, a):not(.on):not([aria-pressed="true"]):not([aria-selected="true"]):hover:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m):not(#n):not(#o):not(#p):not(#q) { background: rgba(255, 255, 255, .6) !important; color: #111318 !important; }
+/* a switch on the tab line sits above the line, never on it */
+body:not(.role-vp) .app .main .tabs .tabs-end:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m):not(#n):not(#o):not(#p):not(#q) { margin-left: auto !important; align-self: flex-start !important; padding-bottom: 6px !important; flex: none !important; }
+
+/* ---------- Count badge (18:1418): 20 tall pill, 12/16 medium ---------- */
+body:not(.role-vp) :is(.app .main, .modal, .drawer) :is(.tabs .tc, .ds-count):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m):not(#n):not(#o):not(#p):not(#q) {
+  display: inline-flex !important; align-items: center !important; justify-content: center !important; min-width: 20px !important; height: 20px !important; padding: 0 6px !important;
+  border-radius: 20px !important; box-sizing: border-box !important; font: 500 12px/16px Poppins, sans-serif !important; letter-spacing: .05em !important; }
+
+/* ---------- Infographics: Split bar (68:247) 16 tall, corner 2 ---------- */
+body:not(.role-vp) .app .main :is(.sbar, .cq3-sbar, .split-bar, .ds-split):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m):not(#n):not(#o):not(#p):not(#q) { height: 16px !important; min-height: 0 !important; border-radius: 2px !important; overflow: hidden; }
+body:not(.role-vp) .app .main :is(.sbar, .cq3-sbar, .split-bar, .ds-split) > *:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m):not(#n):not(#o):not(#p):not(#q) { height: 16px !important; font-size: 12px !important; line-height: 16px !important; }
+
+/* ---------- small type that sits outside the even scale ---------- */
+body:not(.role-vp) .app .top kbd:not(#a):not(#b):not(#c):not(#d) { font-size: 12px !important; line-height: 16px !important; }
+
+/* ---------- Progress bar (19:591): 8 tall, corner 2 ---------- */
+body:not(.role-vp) :is(.app .main, .modal, .drawer) .prog:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m):not(#n):not(#o):not(#p):not(#q) { height: 8px !important; min-height: 0 !important; border-radius: 2px !important; }
+body:not(.role-vp) :is(.app .main, .modal, .drawer) .prog > i:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m):not(#n):not(#o):not(#p):not(#q) { height: 100% !important; border-radius: 2px !important; }
+
+/* ---------- Input field, search (18:572): 40 tall, corner 8, 14/20 text ---------- */
+body:not(.role-vp) :is(.app .main, .modal, .drawer) .tsearch:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m):not(#n):not(#o):not(#p):not(#q) { height: 40px !important; border-radius: 8px !important; box-sizing: border-box !important; }
+body:not(.role-vp) :is(.app .main, .modal, .drawer) .tsearch input:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m):not(#n):not(#o):not(#p):not(#q) { font: 400 14px/20px Poppins, sans-serif !important; letter-spacing: 0 !important; }
+
+/* ---------- Pop-up (208:157) and side sheet header, Figma 23 Dec: title 16/20 medium, subtitle 12/18, 4 apart,
+   20 24 16 padding, a 1px line under the header; pop-up corners 20; close 32 round #f1f3f7 with a 16 grey x ---------- */
+body:not(.role-vp) .modal:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m):not(#n):not(#o):not(#p):not(#q) { border-radius: 20px !important; overflow: hidden; }
+body:not(.role-vp) :is(.modal, .drawer) > .dh:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m):not(#n):not(#o):not(#p):not(#q) {
+  padding: 20px 24px 16px !important; gap: 12px !important; align-items: flex-start !important; border-bottom: 1px solid #e9ecf1 !important; box-shadow: none !important; }
+body:not(.role-vp) :is(.modal, .drawer) > .dh h2:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m):not(#n):not(#o):not(#p):not(#q) {
+  margin: 0 !important; font: 500 16px/20px Poppins, sans-serif !important; letter-spacing: 0 !important; color: #111318 !important; }
+body:not(.role-vp) :is(.modal, .drawer) > .dh :is(.ds-hsub, h2 + .muted, h2 + div, h2 + p, .sub):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m):not(#n):not(#o):not(#p):not(#q) {
+  margin: 4px 0 0 !important; font: 400 12px/18px Poppins, sans-serif !important; letter-spacing: 0 !important; color: #4b5563 !important; }
+body:not(.role-vp) :is(.modal, .drawer) > .dh > .x:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m):not(#n):not(#o):not(#p):not(#q) {
+  flex: none !important; width: 32px !important; height: 32px !important; padding: 0 !important; display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  border: 0 !important; border-radius: 16px !important; background: #f1f3f7 !important; color: #6b7280 !important; box-shadow: none !important; }
+body:not(.role-vp) :is(.modal, .drawer) > .dh > .x svg:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m):not(#n):not(#o):not(#p):not(#q) { width: 16px !important; height: 16px !important; margin: 0 !important; }
+/* ---------- tables inside pop-ups and side sheets drawn as divs: the Figma table header (12/16 medium caps, #f4f8ff, square) ---------- */
+body:not(.role-vp) :is(.modal, .drawer) :is(.bxk-tr.h, [class$="-tr"].h, [class*="-hd"][role="row"], .t4-cyr.hd):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m):not(#n):not(#o):not(#p):not(#q) {
+  background: #f4f8ff !important; border-radius: 0 !important; font: 500 12px/16px Poppins, sans-serif !important; letter-spacing: .05em !important; text-transform: uppercase !important; color: #4b5563 !important; }
+body:not(.role-vp) :is(.modal, .drawer) :is(.bxk-tr.h, [class$="-tr"].h, [class*="-hd"][role="row"], .t4-cyr.hd) > *:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m):not(#n):not(#o):not(#p):not(#q) { font: inherit !important; letter-spacing: inherit !important; text-transform: inherit !important; color: inherit !important; }
+
+/* ---------- Buttons: exact Figma paint styles (Gradient/Button primary, secondary and their hovers), 23 Dec ---------- */
+body:not(.role-vp) :is(.app, .modal, .drawer) :is(.btn, button.linkbtn.cx-oi2-a, a.linkbtn.cx-oi2-a, span.cx-oi2-a, .pd-btn):not(.fbtn):not(.cdd):not(.primary):not(.pri):not(.danger):not(.dng):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m):not(#n):not(#o):not(#p):not(#q):not(#r):not(#s):not(#t) { background: radial-gradient(120% 170% at 50% 50%, #ffffff 0%, #f4f5f7 55%, #e4e6ea 100%) !important; }
+body:not(.role-vp) :is(.app, .modal, .drawer) :is(.btn, button.linkbtn.cx-oi2-a, a.linkbtn.cx-oi2-a, span.cx-oi2-a, .pd-btn):not(.fbtn):not(.cdd):not(.primary):not(.pri):not(.danger):not(.dng):not(:disabled):hover:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m):not(#n):not(#o):not(#p):not(#q):not(#r):not(#s):not(#t) { background: radial-gradient(120% 170% at 50% 50%, #f6f7f9 0%, #e9ecf1 55%, #e1e3e8 100%) !important; }
+body:not(.role-vp) :is(.app, .modal, .drawer) .btn.primary.ds-p2:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m):not(#n):not(#o):not(#p):not(#q):not(#r):not(#s):not(#t) { background: radial-gradient(120% 170% at 50% 50%, #ffffff 0%, #f4f5f7 55%, #e4e6ea 100%) !important; }
+body:not(.role-vp) :is(.app, .modal, .drawer) .btn.primary.ds-p2:not(:disabled):hover:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m):not(#n):not(#o):not(#p):not(#q):not(#r):not(#s):not(#t) { background: radial-gradient(120% 170% at 50% 50%, #f6f7f9 0%, #e9ecf1 55%, #e1e3e8 100%) !important; }
+body:not(.role-vp) :is(.app, .modal, .drawer) :is(.btn.primary, .btn.pri, .pd-btn.pri):not(.ds-p2):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m):not(#n):not(#o):not(#p):not(#q):not(#r):not(#s):not(#t) { background: radial-gradient(120% 160% at 50% 50%, #0d0f14 0%, #1c1f27 45%, #3a3e48 100%) !important; }
+body:not(.role-vp) :is(.app, .modal, .drawer) :is(.btn.primary, .btn.pri, .pd-btn.pri):not(.ds-p2):not(:disabled):hover:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m):not(#n):not(#o):not(#p):not(#q):not(#r):not(#s):not(#t) { background: radial-gradient(120% 160% at 50% 50%, #1c1f27 0%, #2a2e38 45%, #4b5563 100%) !important; }
+/* side sheets: the Figma side sheet has square corners */
+body:not(.role-vp) .drawer:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m):not(#n):not(#o):not(#p):not(#q) { border-radius: 0 !important; }

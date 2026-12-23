@@ -6,6 +6,18 @@ Every visual or content change to the prototype gets one line here: date, page, 
 
 A Claude line always says why the change was made. Older changes (before 30 Nov) were never logged; the two found on 30 Nov are listed at the end.
 
+## 23 Dec 2026 · Figma components on every CM page
+
+- **You:** Tags on every page follow the Figma Tag: 24 tall, corner 4, 12/18 medium, and the Figma green / yellow / red / blue / grey colours. Each page keeps its own filled or outlined choice.
+- **You:** Switches (Last 7 days / Last 30 days and the like) follow the Figma Segmented control: 40 tall, light blue track, white selected segment.
+- **You:** Count badges, progress bars (8 tall) and split bars (16 tall) follow Figma everywhere.
+- **You:** Search boxes in tables are 40 tall, corner 8, 14 text.
+- **You:** Any 13 or 15 text left on a page now shows at 12 or 14.
+- **You:** Pop-ups and side sheets use the new Figma header: title 16/20, subtitle 12/18, a thin line under the header, round grey close button. Pop-up corners 20, content padding 20, footer padding 12 20. This includes every Beat Plans pop-up.
+- **You:** Table headers inside pop-ups use the table header style: light blue, capitals, 12.
+- **You:** Every gradient now uses the exact Figma paint style: AI cards (Gradient/AI card), Needs your attention cards (Gradient/Needs attention on #faf1f1), progress bars (Bar blue / green / yellow / red; the old orange bar now uses Bar yellow), primary and secondary buttons and their hovers.
+- **Claude:** Side sheets have square corners, because the Figma side sheet (308:5930) has corner 0.
+
 ## 23 Dec 2026 · My Team fixes from review (CM)
 
 - **You:** Needs your attention now fills the full height beside Team by cohort.
