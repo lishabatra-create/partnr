@@ -778,6 +778,7 @@
       { l: `W${w.no - 1}`, d: '2–8 Nov', v: P.sum(ses, 'lastPayout'), st: 'Confirmed' },
       { l: `W${w.no}`, d: `${w.from.replace(/ \w+$/, '')}–${w.to}`, v: P.sum(ses, (s) => earn(s).week.core), st: 'Provisional' },
       { l: `W${w.no + 1} – W${w.no + 2}`, d: '16–29 Nov', v: null, st: 'Upcoming' },
+      { l: `W${w.no + 3}`, d: '30 Nov', v: null, st: 'Upcoming' }, // 23 Dec user: W49 gets its own row, only 30 Nov counts for November (like W44 and 1 Nov)
       { l: 'Monthly schemes', d: 'New customer bonus, drives, product campaigns' + (P.sum(rows, 'adj') ? ', approved adjustments' : ''), v: P.sum(ses, (s) => earn(s).mon.prov - earn(s).week.core) + P.sum(rows, 'adj'), st: 'Provisional' },
     ];
     const stepper = `<div class="in2-life">${STAGES.map((l, i) => `<div class="${i < cy.stage ? 'done' : i === cy.stage ? 'on' : ''}"><i>${i < cy.stage ? '✓' : i + 1}</i><b>${l}</b><em>${esc(cy.dates[i])}</em></div>`).join('')}</div>`;
