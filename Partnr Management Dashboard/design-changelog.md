@@ -6,6 +6,18 @@ Every visual or content change to the prototype gets one line here: date, page, 
 
 A Claude line always says why the change was made. Older changes (before 30 Nov) were never logged; the two found on 30 Nov are listed at the end.
 
+## 23 Dec · Action Centre side sheets: copy pass
+
+Checked every case side sheet against the ux-writing and design-ux-copy guides and rewrote the wording (dashboard and Figma "Final · Side sheets" + Action Centre pop-up variants).
+- Title says who and what happened in a short sentence ("Lucky Auto Care cancelled ₹8,160"); the case code moved to the start of the grey line under it.
+- Line under the title: code · Raised 2 days ago · due. "1 days" fixed; due reads "7 h overdue", "Due in 3 h", "Win-back call 1 day overdue". Your own requests and tasks say "You sent this" / "You assigned this".
+- Sections: What happened, Who, Details, History. Rule names, "Evidence-backed suggestion" and internal notes removed from the text.
+- Repeated rows removed (Waiting, Category, Details that repeated the title).
+- History: "Flagged by Partnr" for system cases, "Partnr tried …" without rule codes.
+- Buttons are verb + object: Call Aarti, Message on WhatsApp, Reject return, Count as present, Use new location, Mark shop closed, Start improvement plan. "Mark resolved" became "Already handled" (or Dismiss on AI suggestions, Mark as handled when it is the only action). Its pop-up is now "Mark as handled".
+- Escalate to VP shows only on money decisions (returns, warranty, pay claims), safety and overdue decisions.
+- Demo data fixed: pay claim at stake now matches the claim; GPS claims no longer show a pay reason; return-rate case no longer shows 9% and 14% together.
+
 ## 23 Dec 2026 · Figma: pop-ups with real content, case side sheets
 
 - **You:** Pop-up content was cut off in Figma. Swapped-in content kept the placeholder's 148 px height. Every Pop-up instance now grows with its content, and the global Pop-up no longer clips it.

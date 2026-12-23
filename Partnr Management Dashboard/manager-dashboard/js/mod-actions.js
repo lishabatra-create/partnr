@@ -2054,8 +2054,8 @@
   /* ---------- Resolve / Dismiss with a reason; assign a follow-up from a case ---------- */
   P.A.naRes = (d) => { P.S.modal = { n: 'naResM', id: d.id, v: d.v }; };
   P.modals.naResM = (m) => { const it = find(m.id) || { title: '' }; const dis = m.v === 'noeffect';
-    return { title: dis ? 'Dismiss case' : 'Mark resolved', sub: esc(it.title), body: `<div class="fld"><label for="na-rr">${dis ? 'Why no action is needed (required)' : 'What resolved it (optional)'}</label><textarea class="inp" id="na-rr" name="note" placeholder="${dis ? 'e.g. Duplicate of an open case' : 'e.g. SE visited and the order was placed'}"></textarea></div>`,
-      foot: `<span class="sp"></span><button class="btn" data-act="close" data-w="modal">Cancel</button><button class="btn primary" data-act="naResDo" data-id="${esc(m.id)}" data-v="${m.v}">${dis ? 'Dismiss' : 'Mark resolved'}</button>` }; };
+    return { title: dis ? 'Dismiss case' : 'Mark as handled', sub: esc(it.title), body: `<div class="fld"><label for="na-rr">${dis ? 'Why no action is needed (required)' : 'What did you do? (optional)'}</label><textarea class="inp" id="na-rr" name="note" placeholder="${dis ? 'e.g. Duplicate of an open case' : 'e.g. SE visited and the order was placed'}"></textarea></div>`,
+      foot: `<span class="sp"></span><button class="btn" data-act="close" data-w="modal">Cancel</button><button class="btn primary" data-act="naResDo" data-id="${esc(m.id)}" data-v="${m.v}">${dis ? 'Dismiss' : 'Mark as handled'}</button>` }; };
   P.A.naResDo = (d) => { const v = P.vals('.modal'); const note = String(v.note || '').trim(); if (d.v === 'noeffect' && !note) { P.toast('Add a reason to dismiss', { err: 1 }); return false; }
     D.naState[d.id] = { out: d.v, manual: true, at: P.clock() }; if (D.naEscs[d.id]) delete D.naEscs[d.id];
     const t = D.tasks.find((x) => x.id === d.id); if (t && t.status !== 'Done') { t.status = 'Done'; t.outcome = d.v === 'resolved' ? 'Issue resolved' : 'No effect'; }

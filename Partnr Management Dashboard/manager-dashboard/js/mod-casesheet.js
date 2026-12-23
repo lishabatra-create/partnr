@@ -55,6 +55,7 @@
     reassign: (it) => `Move ${num(it.sub, /(\d+) mechanics/, '6')} customers to ${num(it.sub, /→ (.+?) \(/, 'another store')}`,
     return: (it) => { const ap = (D.approvals || []).find((x) => x.id === it.id) || {}; return `${String(ap.detail || it.sub || '').split(' · ')[0] || 'Customer'} wants to return 2 items`; },
     cci: (it, c) => `${c.nm} can’t check in`,
+    leave: (it, c) => { const lv = (D.leaveReqs || []).find((x) => x.id === it.id) || {}; return `${c.nm} wants leave on ${lv.date || 'the requested day'}`; },
     achk: (it, c) => (/t-shirt/i.test(it.title) ? `${c.nm}’s selfie shows no T-shirt` : /liveness/i.test(it.title) ? `${c.nm}’s selfie failed the liveness check` : `${c.nm} missed a selfie check`),
     loc: (it, c) => { const f = (D.locFixes || []).find((x) => x.id === it.id) || {}; return `${c.m ? c.m.name : 'Shop'} moved ${f.distM || num(it.sub, /(\d+) m from/, '?')} m`; },
     kyc: (it, c) => `${c.m ? c.m.name : String(it.title).split(' · ')[0]}’s KYC is waiting`,
