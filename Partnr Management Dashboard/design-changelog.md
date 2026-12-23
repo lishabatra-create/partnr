@@ -6,6 +6,10 @@ Every visual or content change to the prototype gets one line here: date, page, 
 
 A Claude line always says why the change was made. Older changes (before 30 Nov) were never logged; the two found on 30 Nov are listed at the end.
 
+## 23 Dec 2026 · Sales Analytics card outlines
+
+- **You:** Sales Analytics cards have the normal grey outline again. A 22 Dec rule meant only for Needs your attention cards also caught every Sales Analytics card and gave it the red outline. Only Needs your attention keeps the red outline now.
+
 ## 23 Dec 2026 · Beat Plans review fixes (Figma and dashboard)
 
 - **You:** Beat plan results › Avg sales per SE by plan followed (Figma): each value such as "₹96.4 K · 14 SEs" sits on one line. The Ranked row value now always fits its text.
