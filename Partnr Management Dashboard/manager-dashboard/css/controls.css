@@ -3478,7 +3478,7 @@ body .app .main .in2-gate .or9-lg b.ds-lgn:not(#a):not(#b) { display: inline !im
 
 /* 23 Dec user: Earnings composition = Figma Ring (69:128) with the Legend and its numbers (68:136) under it */
 .in2-comp3 .in2-rl { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; margin-top: 16px; }
-.in2-comp3 .in2-ring { position: relative; width: 184px; height: 184px; flex: none; }
+.in2-comp3 .in2-ring { position: relative; width: 232px; height: 232px; flex: none; }
 .in2-comp3 .in2-ring svg { display: block; overflow: visible; }
 .in2-comp3 .in2-ring svg a path:hover, .in2-comp3 .in2-ring svg a circle:hover { opacity: .85; }
 .in2-comp3 .in2-ring .c { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
@@ -3491,3 +3491,8 @@ body .app .main .in2-comp3 .in2-lg > a:not(#a):not(#b) { display: flex; align-it
 body .app .main .in2-comp3 .in2-lg b:not(#a):not(#b) { display: inline !important; font: 500 12px/18px Geist, Inter, sans-serif !important; color: #111318 !important; }
 body .app .main .in2-comp3 .in2-lg em:not(#a):not(#b) { display: inline !important; width: 36px; text-align: right; font: 400 12px/18px Geist, Inter, sans-serif !important; font-style: normal !important; color: #6b7280 !important; }
 .in2-comp3 .in2-lg > a:hover span { color: #111318; }
+/* 23 Dec user: Gate status by cohort wider (8 of 12 columns), Earnings composition narrower (4 of 12), so the ring card has less empty space */
+body .app .main .c5-row > .in2-gate:not(#a):not(#b) { grid-column: span 8 !important; }
+body .app .main .c5-row > .in2-comp3:not(#a):not(#b) { grid-column: span 4 !important; }
+.in2-comp3 .in2-rl { gap: 28px; }
+@media (max-width: 1100px) { body .app .main .c5-row > :is(.in2-gate, .in2-comp3):not(#a):not(#b) { grid-column: 1 / -1 !important; } }
