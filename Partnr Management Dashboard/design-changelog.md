@@ -6,6 +6,15 @@ Every visual or content change to the prototype gets one line here: date, page, 
 
 A Claude line always says why the change was made. Older changes (before 30 Nov) were never logged; the two found on 30 Nov are listed at the end.
 
+## 23 Dec 2026 · Beat Plans review fixes (Figma and dashboard)
+
+- **You:** Beat plan results › Avg sales per SE by plan followed (Figma): each value such as "₹96.4 K · 14 SEs" sits on one line. The Ranked row value now always fits its text.
+- **You:** Weekly orders from beats has a legend: Latest week (dark blue) and Earlier weeks (light blue), in Figma and on the dashboard.
+- **Claude:** The Figma weekly orders chart now shows the dashboard's content: 6 weeks of orders (29 Sep to 3 Nov, scale 0 to 2,000) instead of ₹ values for Week 1–4 against last period. Figma copies the live dashboard.
+- **You:** Today by territory: the AI insight sits in the AI strip card with its Take action button, in Figma and on the dashboard.
+- **You:** Today by territory is now a variant of the Figma Table component (Used for = Today by territory), with the light blue header strip and row lines.
+- **You:** New Figma components: Breadcrumb item (Link, Link hover, Current) and Breadcrumb (2 or 3 levels). The SE beat plan page uses it, and dashboard breadcrumbs follow it: 12/18 links in grey, a "/" between steps, the current page in blue medium, 8 apart.
+
 ## 23 Dec 2026 · Figma components on every CM page
 
 - **You:** Tags on every page follow the Figma Tag: 24 tall, corner 4, 12/18 medium, and the Figma green / yellow / red / blue / grey colours. Each page keeps its own filled or outlined choice.

@@ -82,3 +82,17 @@ body:not(.role-vp) :is(.app, .modal, .drawer) :is(.btn.primary, .btn.pri, .pd-bt
 body:not(.role-vp) :is(.app, .modal, .drawer) :is(.btn.primary, .btn.pri, .pd-btn.pri):not(.ds-p2):not(:disabled):hover:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m):not(#n):not(#o):not(#p):not(#q):not(#r):not(#s):not(#t) { background: radial-gradient(120% 160% at 50% 50%, #1c1f27 0%, #2a2e38 45%, #4b5563 100%) !important; }
 /* side sheets: the Figma side sheet has square corners */
 body:not(.role-vp) .drawer:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m):not(#n):not(#o):not(#p):not(#q) { border-radius: 0 !important; }
+body:not(.role-vp) .app .crumbs a.ds-bc-link:hover { text-decoration: underline !important; color: #111318 !important; }
+
+/* ---------- Beat Plans › Today by territory: the AI insight sits in the Figma AI strip card (318:8771), 23 Dec user ---------- */
+body:not(.role-vp) .app .main .b2-ts .b2-tai:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m):not(#n):not(#o):not(#p):not(#q) {
+  display: flex !important; align-items: center !important; gap: 12px !important; margin: 0 0 16px !important; padding: 12px 16px !important; border-radius: 8px !important;
+  border: 1px solid transparent !important;
+  background: linear-gradient(107.85deg, rgba(191, 211, 254, .8) 10.94%, rgba(222, 230, 255, .8) 42.49%, rgba(249, 232, 174, .8) 89.06%) padding-box, linear-gradient(#fff, #fff) padding-box, linear-gradient(90deg, #3769df, #b99814) border-box !important; }
+body:not(.role-vp) .app .main .b2-ts .b2-tai:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m):not(#n):not(#o):not(#p):not(#q) > svg { width: 20px !important; height: 20px !important; color: #2450a3 !important; flex: none !important; margin: 0 !important; }
+body:not(.role-vp) .app .main .b2-ts .b2-tai:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m):not(#n):not(#o):not(#p):not(#q) > span { flex: 1 1 auto !important; font: 400 12px/18px Poppins, sans-serif !important; color: #111318 !important; letter-spacing: 0 !important; }
+body:not(.role-vp) .app .main .b2-ts .b2-tai:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m):not(#n):not(#o):not(#p):not(#q) > span b { font-weight: 500 !important; color: #111318 !important; }
+body:not(.role-vp) .app .main .b2-ts .b2-tai:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m):not(#n):not(#o):not(#p):not(#q) > .btn { flex: none !important; margin: 0 !important; }
+
+/* ---------- Beat plan results › Weekly orders from beats: legend (Figma Legend 68:136) ---------- */
+body:not(.role-vp) .app .main .b6-c .b6-leg { margin: 12px 0 0; }

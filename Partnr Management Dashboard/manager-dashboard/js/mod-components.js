@@ -67,9 +67,22 @@
     if (hit) { e.dataset.fg = '1'; e.style.setProperty('background-image', out, 'important'); }
   });
 
+  /* 23 Dec user: "Need breadcrumbs components as well". Figma Breadcrumb (Final · Components): earlier pages are links,
+     Body S 12/18 #4b5563 (underlined on hover), a "/" between steps in #6b7280, gap 8, the current page last in Body S strong #2450a3. */
+  const crumbs = () => document.querySelectorAll('.app .crumbs').forEach((k) => {
+    const set = (e, css) => Object.entries(css).forEach(([a, v]) => e.style.setProperty(a, v, 'important'));
+    set(k, { display: 'flex', 'align-items': 'center', gap: '8px', 'flex-wrap': 'wrap', font: '400 12px/18px Poppins, sans-serif', 'letter-spacing': '0' });
+    const kids = [...k.children]; const last = kids.filter((e) => !e.classList.contains('sep')).pop();
+    kids.forEach((e) => {
+      if (e.classList.contains('sep')) return set(e, { color: '#6b7280', font: '400 12px/18px Poppins, sans-serif', margin: '0' });
+      if (e === last && kids.length > 1) return set(e, { color: '#2450a3', font: '500 12px/18px Poppins, sans-serif', 'text-decoration': 'none' });
+      set(e, { color: '#4b5563', font: '400 12px/18px Poppins, sans-serif' }); e.classList.add('ds-bc-link');
+    });
+  });
+
   let busy = false;
   const run = () => { if (busy || !on()) return; busy = true;
-    requestAnimationFrame(() => { try { document.querySelectorAll('.app .main, .modal, .drawer, .toast-wrap').forEach((r) => { tags(r); even(r); grad(r); }); } catch (e) { /* never break a page */ } busy = false; }); };
+    requestAnimationFrame(() => { try { document.querySelectorAll('.app .main, .modal, .drawer, .toast-wrap').forEach((r) => { tags(r); even(r); grad(r); }); crumbs(); } catch (e) { /* never break a page */ } busy = false; }); };
   (P.after = P.after || []).push(run);
   try { new MutationObserver((ms) => { if (ms.some((m) => m.addedNodes.length)) run(); }).observe(document.body, { childList: true, subtree: true }); } catch (e) { /* P.after covers renders */ }
   P.componentsPass = run;

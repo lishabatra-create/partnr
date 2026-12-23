@@ -350,7 +350,7 @@
     const wk = []; for (let k = 5; k >= 0; k--) { const a = 1 + k * 7, b = 7 + k * 7; const xs = ses.map((s) => seRes(s, a, b)); const d1 = new Date(D.now); d1.setDate(d1.getDate() - b); const d2 = new Date(D.now); d2.setDate(d2.getDate() - a);
       const f = (d) => `${d.getDate()} ${'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[d.getMonth()]}`; wk.push({ l: f(d1), tl: `${f(d1)} – ${f(d2)}`, v: P.sum(xs, 'ord'), gmv: P.sum(xs, 'gmv'), vd: P.sum(xs, 'vd') }); }
     wk.forEach((x, i) => { x.chg = i ? x.v / Math.max(1, wk[i - 1].v) - 1 : null; x.on = i === wk.length - 1; x.tt = [['Orders', P.num(x.v)], ['Sales', P.inr(x.gmv)], ['Visits that became orders', (x.vd ? Math.round(x.v / x.vd * 100) : 0) + '%']]; });
-    const c2 = `<section class="card b6-c"><div class="b6-h"><h3>Weekly orders from beats</h3></div>${capChart(wk, { fmt: (v) => P.num(Math.round(v)), label: 'Orders from beats per week, last 6 weeks', x: 'Week starting' })}</section>`;
+    const c2 = `<section class="card b6-c"><div class="b6-h"><h3>Weekly orders from beats</h3></div>${document.body.classList.contains('role-vp') ? '' : `<div class="legend b6-leg"><span><i style="background:#2450a3"></i>Latest week</span><span><i style="background:#9fb8ee"></i>Earlier weeks</span></div>`/* 23 Dec user: need a legend here */}${capChart(wk, { fmt: (v) => P.num(Math.round(v)), label: 'Orders from beats per week, last 6 weeks', x: 'Week starting' })}</section>`;
     // SEs: names only; a reason for the push list
     const ranked = act.slice().sort((a, b) => b.gmv - a.gmv); const top = ranked.slice(0, 5); const low = ranked.slice(-5).reverse();
     const reason = (r) => { const c = r.vd ? r.ord / r.vd : 0; const aov = r.ord ? r.gmv / r.ord : 0;
