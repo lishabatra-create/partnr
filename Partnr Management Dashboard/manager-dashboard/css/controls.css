@@ -3504,3 +3504,6 @@ body .app .main .in2-fw tr.in2-fw0 td:not(#a) { padding: 24px 16px !important; t
 
 /* Page header row: buttons beside the 40px filters and period control are Figma Button L (40 tall, padding 0 16), so the row has one height (23 Dec 2026). */
 body .app .main .hero2.ds-hrow .btn:not(.pseg *):not(.fbtn):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g){ height:40px !important; min-height:40px !important; padding:0 16px !important; }
+
+/* 23 Dec user: "Clear all" beside a table's own filters looks like the one in the page header */
+body .app .main .ds-tf .ds-clr:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) { align-self: center; margin-left: 4px; height: auto !important; min-height: 0 !important; padding: 0 4px !important; border: 0 !important; background: none !important; box-shadow: none !important; color: #163a7f !important; font-size: 12.5px !important; font-weight: 600 !important; white-space: nowrap; }
