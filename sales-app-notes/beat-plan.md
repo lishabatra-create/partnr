@@ -24,3 +24,5 @@ Designer rule (20 Dec): re-organise demo states, do not remove them. Put back: R
 fix87 (designer, 20 Dec): Visit saved and Location report sent: Go to next visit full width, then Navigate and Back to beat plan half each; Figma 496:842 updated. Plan changed rows Body S strong, Figma 400:143 updated. Follow-up cards follow Figma 472:472 and 472:538. Opportunities map is 280 high.
 
 fix124 (designer, 23 Dec): Report wrong location form (`vp`) brings back the location check from story SE-13: 'Checking your location…' for about a second, then 'You are N m from the saved location', 'Checked at <time>. This is sent with your report.' and the saved address. Send report waits for the check. Raw coordinates stay hidden (global GPS text rule).
+
+- 23 Dec (SE-100 demo data): plan types now match order history. Visit m12 Khodiyar first_order → reactivation (last order 69d); calls m16 Vishwakarma and m39 Guru Kripa first_order → repeat (4d / 40d). Stops "FIRST ORDER" + Gold on mechanics who already order.
