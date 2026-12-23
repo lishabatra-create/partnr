@@ -3475,3 +3475,19 @@ body .app .main .in2-gate .kx-note.bad:not(#a), body .app .main .in2-gate .in2-g
 .in2-gate .or3-tip > span.t { margin-top: 4px; padding-top: 6px; border-top: 1px solid #eef1f6; }
 .in2-gate .or9-col:hover .or3-tip, .in2-gate .or9-col:focus .or3-tip { display: block; }
 body .app .main .in2-gate .or9-lg b.ds-lgn:not(#a):not(#b) { display: inline !important; } /* Figma Legend keeps its numbers here */
+
+/* 23 Dec user: Earnings composition = Figma Ring (69:128) with the Legend and its numbers (68:136) under it */
+.in2-comp3 .in2-rl { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; margin-top: 16px; }
+.in2-comp3 .in2-ring { position: relative; width: 184px; height: 184px; flex: none; }
+.in2-comp3 .in2-ring svg { display: block; overflow: visible; }
+.in2-comp3 .in2-ring svg a path:hover, .in2-comp3 .in2-ring svg a circle:hover { opacity: .85; }
+.in2-comp3 .in2-ring .c { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
+body .app .main .in2-comp3 .in2-ring .c b:not(#a):not(#b) { font: 600 24px/32px Geist, Inter, sans-serif !important; letter-spacing: -0.02em !important; color: #111318 !important; }
+body .app .main .in2-comp3 .in2-ring .c span:not(#a):not(#b) { font: 400 12px/18px Poppins, Inter, sans-serif !important; letter-spacing: -0.01em !important; color: #4b5563 !important; }
+.in2-comp3 .in2-lg { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 320px; }
+body .app .main .in2-comp3 .in2-lg > a:not(#a):not(#b) { display: flex; align-items: center; gap: 8px; padding: 0 !important; border: 0 !important; background: none !important; text-decoration: none !important; font: 400 12px/18px Poppins, Inter, sans-serif !important; letter-spacing: -0.01em; color: #4b5563 !important; white-space: nowrap; }
+.in2-comp3 .in2-lg i { width: 8px; height: 8px; border-radius: 2px; flex: none; }
+.in2-comp3 .in2-lg span { flex: 1; min-width: 0; }
+body .app .main .in2-comp3 .in2-lg b:not(#a):not(#b) { display: inline !important; font: 500 12px/18px Geist, Inter, sans-serif !important; color: #111318 !important; }
+body .app .main .in2-comp3 .in2-lg em:not(#a):not(#b) { display: inline !important; width: 36px; text-align: right; font: 400 12px/18px Geist, Inter, sans-serif !important; font-style: normal !important; color: #6b7280 !important; }
+.in2-comp3 .in2-lg > a:hover span { color: #111318; }

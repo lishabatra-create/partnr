@@ -371,10 +371,17 @@
       : { h: `Drives add ${P.pct(v.drive / t)} of earnings`, b: `${P.inr(free)} of drive budget left this month — review which drive to extend.`, a: 'Review drives', attrs: `data-act="go" data-href="${href('schemes', { cat: 'drive' })}"` });
     // 1 Dec user: a donut, not a bar with empty space · the total in the middle, names beside it (numbers on hover, legend rule)
     const keys = ['core', 'drive', 'prod'].filter((c) => v[c] > 0);
-    const PAL = { core: P.PAL.ramp[0], drive: P.PAL.ramp[2], prod: P.PAL.ramp[4] }; /* 4 Dec user: the donut component (C4), blue ramp */
-    return `<section class="cc5 s5 in2-comp in2-comp2">${head('Earnings composition', '')}
-      <div class="in2-dn">${P.donut({ size: 184, label: 'Earnings by scheme type', parts: keys.map((c) => ({ l: CAT[c] + 's', v: v[c], c: PAL[c], href: href('schemes', { cat: c }) })), fmt: (x) => P.inr(x), center: P.inr(v.core + v.drive + v.prod), sub: p === 'mo' ? 'earned in November' : 'earned this week' })}
-      <div class="in2-dnl">${keys.map((c) => `<a href="${href('schemes', { cat: c })}" title="${esc(CAT[c])}s: ${P.inr(v[c])} (${P.pct(v[c] / t)})"><i style="background:${PAL[c]}"></i><span>${CAT[c]}s</span><b class="num">${P.inr(v[c])}</b><em>${P.pct(v[c] / t)}</em></a>`).join('')}</div></div>
+    // 23 Dec user: Figma Ring (69:128, 184 wide, 20 thick, 2px gaps, total in the middle) and Legend with numbers (68:136) under it, in the Figma part blues.
+    // Every number stays: each type's amount and its share; a part and its legend row open that scheme type.
+    const RC = { core: '#163a7f', drive: '#2450a3', prod: '#9fb8ee' }; // Ring, 3 parts: Part 1, 2, 3
+    const tip = (c) => `${CAT[c]}s: ${P.inr(v[c])} (${P.pct(v[c] / t)})`;
+    const ring = (() => { const R = 82, W = 20, C = 92, n = keys.length; let a0 = -Math.PI / 2; const gap = n > 1 ? 2 / R : 0; const pt = (a) => `${(C + R * Math.cos(a)).toFixed(2)} ${(C + R * Math.sin(a)).toFixed(2)}`;
+      const arcs = keys.map((c) => { const da = (v[c] / t) * Math.PI * 2; const s0 = a0 + gap / 2, s1 = a0 + da - gap / 2; a0 += da;
+        const shape = n === 1 ? `<circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="${RC[c]}" stroke-width="${W}"></circle>` : s1 <= s0 ? '' : `<path d="M ${pt(s0)} A ${R} ${R} 0 ${s1 - s0 > Math.PI ? 1 : 0} 1 ${pt(s1)}" fill="none" stroke="${RC[c]}" stroke-width="${W}"></path>`;
+        return shape ? `<a href="${href('schemes', { cat: c })}"><title>${esc(tip(c))}</title>${shape}</a>` : ''; }).join('');
+      return `<div class="in2-ring"><svg viewBox="0 0 184 184" width="184" height="184" role="img" aria-label="Earnings by scheme type">${arcs}</svg><div class="c"><b data-ts="1">${P.inr(v.core + v.drive + v.prod)}</b><span data-ts="1">${p === 'mo' ? 'earned in November' : 'earned this week'}</span></div></div>`; })();
+    return `<section class="cc5 s5 in2-comp in2-comp2 in2-comp3">${head('Earnings composition', '')}
+      <div class="in2-rl">${ring}<div class="in2-lg">${keys.map((c) => `<a href="${href('schemes', { cat: c })}" title="${esc(tip(c))}"><i style="background:${RC[c]}"></i><span>${CAT[c]}s</span><b data-ts="1">${P.inr(v[c])}</b><em>${P.pct(v[c] / t)}</em></a>`).join('')}</div></div>
     </section>`;
   }
 
