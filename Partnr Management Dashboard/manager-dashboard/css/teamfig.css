@@ -79,3 +79,63 @@ body .app.r-team .main .t4-tc .t4-nm.beh b:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x)
 body .app.r-team .main .t4-tc tr.t4-tot > td:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { border-top: 1px solid #e9ecf1 !important; background: #f4f8ff !important; }
 /* the tab count shows on the open tab only */
 body .app.r-team .main .tm-stick nav.tabs a:not(.on) .tc:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { display: none !important; }
+
+/* ---------- Performance insights (frame 282:932) ---------- */
+/* AI card: blue-to-yellow, blue border, white insights 12 apart (title 14, reason 12, one 40-tall secondary button) */
+body .app.r-team .main :is(.tf-ai, .tf-lbai):not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { border: 1px solid #3769df !important; border-radius: 8px !important; padding: 16px !important; display: flex !important; flex-direction: column !important; gap: 24px !important; box-shadow: none !important; background: linear-gradient(145deg, rgba(191, 211, 254, .8) 11%, rgba(222, 230, 255, .8) 42%, rgba(249, 232, 174, .8) 89%) !important; }
+body .app.r-team .main .tf-ai .t2-s3h h3:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x), body .app.r-team .main .tf-lbai .pi3-lbh:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { display: flex !important; align-items: center !important; gap: 8px !important; margin: 0 !important; font: 500 16px/20px Poppins, Inter, sans-serif !important; letter-spacing: -.01em !important; color: #111318 !important; }
+body .app.r-team .main .tf-lbai .pi3-lbh b:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { font: inherit !important; color: inherit !important; }
+body .app.r-team .main :is(.tf-ai, .tf-lbai) :is(h3, .pi3-lbh) > svg:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { width: 20px !important; height: 20px !important; color: #2450a3 !important; flex: none; }
+body .app.r-team .main .tf-ai .t2-s3l:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { display: flex !important; flex-direction: column !important; gap: 12px !important; margin: 0 !important; }
+body .app.r-team .main .tf-lbai .pi3-lbg:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 12px !important; margin: 0 !important; }
+body .app.r-team .main .tf-aii:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { display: flex !important; flex-direction: column !important; align-items: flex-start !important; gap: 12px !important; padding: 16px !important; border: 0 !important; border-radius: 8px !important; background: #fff !important; box-shadow: none !important; }
+body .app.r-team .main .tf-ait:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { display: flex; flex-direction: column; gap: 6px; }
+body .app.r-team .main .tf-ait b:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { font: 500 14px/20px Poppins, Inter, sans-serif !important; letter-spacing: -.02em !important; color: #111318 !important; white-space: normal !important; }
+body .app.r-team .main .tf-ait span:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { font: 400 12px/18px Poppins, Inter, sans-serif !important; letter-spacing: -.02em !important; color: #4b5563 !important; }
+body .app.r-team .main .tf-aii .btn:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { height: 40px !important; padding: 0 16px !important; margin: 0 !important; }
+/* the AI card is 492 of 1376 beside the pace graph */
+body .app.r-team .main .pi2-duo:has(> .tf-ai):not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { display: grid !important; grid-template-columns: minmax(0, 492fr) minmax(0, 868fr) !important; gap: 16px !important; align-items: stretch !important; }
+body .app.r-team .main .pi2-duo:has(> .tf-ai) > *:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { grid-column: auto !important; width: auto !important; margin: 0 !important; }
+
+/* Pace over time: the number and change sit at the right of the title row */
+body .app.r-team .main .tf-trend .pi2-ch:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { display: flex !important; align-items: flex-start !important; justify-content: space-between !important; margin-bottom: 24px !important; }
+body .app.r-team .main .tf-trend .pi2-chr .pi2-hero2:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { display: flex !important; align-items: center !important; gap: 8px !important; margin: 0 !important; }
+body .app.r-team .main .tf-trend .pi2-hero2 b.num:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { font: 600 26px/36px Geist, Inter, sans-serif !important; letter-spacing: -.02em !important; color: #111318 !important; }
+body .app.r-team .main .tf-trend .pi2-mk.dot.tf-last i:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { width: 8px !important; height: 8px !important; background: #2450a3 !important; border: 0 !important; }
+
+/* Team attendance: Heat cells, 64 tall, 8 apart; green / red / plain */
+body .app.r-team .main .tf-cal:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { padding: 16px !important; gap: 24px !important; }
+body .app.r-team .main .tf-calh:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { justify-content: space-between !important; align-items: center !important; }
+body .app.r-team .main .tf-cals:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { display: inline-flex; align-items: center; gap: 8px; }
+body .app.r-team .main .tf-cals b:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { font: 600 26px/36px Geist, Inter, sans-serif !important; letter-spacing: -.02em !important; color: #111318 !important; }
+body .app.r-team .main .tf-cals span:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { font: 400 12px/18px Poppins, Inter, sans-serif !important; color: #4b5563 !important; }
+body .app.r-team .main .tf-calg:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { display: flex; flex-direction: column; gap: 8px; }
+body .app.r-team .main :is(.tf-calw, .tf-calr):not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+body .app.r-team .main .tf-calw span:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { text-align: center; font: 500 12px/16px Poppins, Inter, sans-serif !important; letter-spacing: .05em !important; color: #4b5563 !important; }
+body .app.r-team .main .tf-hc:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { height: 64px; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 0 12px; background: transparent; }
+body .app.r-team .main .tf-hc[role="button"]:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { cursor: pointer; }
+body .app.r-team .main .tf-hc[role="button"]:hover:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { box-shadow: inset 0 0 0 1px #c7d6f6; }
+body .app.r-team .main .tf-hc.up:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { background: #e7f6ee; }
+body .app.r-team .main .tf-hc.dn:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { background: #fdecea; }
+body .app.r-team .main .tf-hc b:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { font: 600 14px/20px Geist, Inter, sans-serif !important; color: #111318 !important; }
+body .app.r-team .main .tf-hc small:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { display: inline-flex; align-items: center; gap: 2px; font: 500 12px/18px Poppins, Inter, sans-serif !important; color: #4b5563 !important; }
+body .app.r-team .main .tf-hc.up small:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { font-family: Geist, Inter, sans-serif !important; color: #126e4a !important; }
+body .app.r-team .main .tf-hc.dn small:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { font-family: Geist, Inter, sans-serif !important; color: #bc271d !important; }
+body .app.r-team .main .tf-hc small svg:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+body .app.r-team .main .tf-hc.off b:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { color: #9ca3af !important; }
+
+/* Team by city: solid attendance parts with counts, hover split, tags with a dot */
+body .app.r-team .main .tf-sb:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { position: relative; display: flex !important; gap: 2px !important; height: 24px !important; border-radius: 0 !important; overflow: visible !important; background: none !important; }
+body .app.r-team .main .tf-sb > i:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { display: flex !important; align-items: center; justify-content: center; height: 24px !important; min-width: 2px; border-radius: 2px !important; font-style: normal; }
+body .app.r-team .main .tf-sb > i em:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { font: 500 12px/16px Geist, Inter, sans-serif !important; font-style: normal !important; color: #fff !important; }
+body .app.r-team .main .tf-tip:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { display: none; position: absolute; z-index: 5; top: calc(100% + 8px); left: 50%; width: 220px; padding: 12px; flex-direction: column; gap: 8px; background: #fff; border: 1px solid #e9ecf1; border-radius: 8px; box-shadow: 0 0 8px rgba(17, 19, 24, .06); pointer-events: none; }
+body .app.r-team .main .tf-sb:hover .tf-tip:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { display: flex; }
+body .app.r-team .main .tf-tip > b:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { font: 500 12px/18px Poppins, Inter, sans-serif !important; color: #111318 !important; }
+body .app.r-team .main .tf-tip > span:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { display: flex; align-items: center; gap: 8px; font: 400 12px/18px Poppins, Inter, sans-serif !important; color: #4b5563 !important; }
+body .app.r-team .main .tf-tip > span i:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { width: 8px; height: 8px; border-radius: 2px; flex: none; }
+body .app.r-team .main .tf-tip > span em:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { margin-left: auto; font: 500 12px/18px Geist, Inter, sans-serif !important; font-style: normal !important; color: #111318 !important; }
+body .app.r-team .main .t4-city .t4-lg i:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { border-radius: 2px !important; width: 8px !important; height: 8px !important; }
+body .app.r-team .main .tf-ait b .pl-w:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x), body .app.r-team .main .tf-ait b .pl-s:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { font: inherit !important; color: inherit !important; }
+body .app.r-team .main .tf-trend .pi2-ax text:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x), body .app.r-team .main .tf-trend [class*="xl"]:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { text-transform: none !important; }
+body .app.r-team .main .t4-tag.tf-dot:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x)::before { content: '' !important; display: inline-block !important; position: static !important; width: 6px !important; height: 6px !important; margin: 0 4px 0 0 !important; border-radius: 50% !important; background: currentColor !important; vertical-align: 1px; }
+body .app.r-team .main .tf-trend .vz-l.ax:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { text-transform: none !important; }
