@@ -1,6 +1,7 @@
 /* 23 Dec 2026 · Action Centre (CM) from Figma "Final · Overview" › "Action Centre · page" (229:929).
    Filters: Action needed, City, Dark store. System line: white bar, activity icon, Show log on the right.
-   Issues to act on: card 20 24 8 24, title 20/28, the area tabs inside it (every count a blue pill),
+   Area tabs on the page above the card (every count a blue pill; 23 Dec user: not inside the card).
+   Issues to act on: card 20 24 8 24, title 20/28,
    table 45px header, 53px priority rows, 69px issue rows, cases of a group tinted and indented. */
 body:not(.role-vp) .app.r-actions .main:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m) { --ac-ink: #111318; --ac-mut: #4b5563; --ac-line: #e9ecf1; --ac-tint: #f4f8ff; --ac-red: #bc271d; }
 
@@ -18,10 +19,10 @@ body:not(.role-vp) .app.r-actions .main .na17 .na-sysq-t:not(#a):not(#b):not(#c)
 /* the card */
 body:not(.role-vp) .app.r-actions .main .na17 .ac:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m) { padding: 20px 24px 8px !important; gap: 24px !important; border-radius: 8px !important; }
 body:not(.role-vp) .app.r-actions .main .na17 .ac > h3:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m) { font: 500 20px/28px Poppins, sans-serif !important; letter-spacing: 0 !important; color: var(--ac-ink) !important; }
-body:not(.role-vp) .app.r-actions .main .na17 .ac > .tabs:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m) { gap: 4px !important; margin: 0 !important; border-bottom: 0 !important; box-shadow: none !important; }
-body:not(.role-vp) .app.r-actions .main .na17 .ac > .tabs a:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m) { height: 40px; padding: 0 8px !important; gap: 6px !important; font: 500 14px/20px Poppins, sans-serif !important; color: var(--ac-mut) !important; }
-body:not(.role-vp) .app.r-actions .main .na17 .ac > .tabs a.on:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m) { color: #2450a3 !important; box-shadow: inset 0 -2px 0 #2450a3 !important; }
-body:not(.role-vp) .app.r-actions .main .na17 .ac > .tabs a .tc:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m) { min-width: 20px; height: 20px; padding: 0 6px !important; border-radius: 20px !important; border: 0 !important; background: linear-gradient(180deg, #2f6fe4, #2450a3) !important; color: #fff !important; font: 500 12px/16px Poppins, sans-serif !important; letter-spacing: .05em !important; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; }
+body:not(.role-vp) .app.r-actions .main .na17 > .tabs:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m) { gap: 4px !important; margin: 0 !important; border-bottom: 1px solid var(--ac-line) !important; box-shadow: none !important; }
+body:not(.role-vp) .app.r-actions .main .na17 > .tabs a:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m) { height: 40px; padding: 0 8px !important; gap: 6px !important; font: 500 14px/20px Poppins, sans-serif !important; color: var(--ac-mut) !important; }
+body:not(.role-vp) .app.r-actions .main .na17 > .tabs a.on:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m) { color: #2450a3 !important; box-shadow: inset 0 -2px 0 #2450a3 !important; }
+body:not(.role-vp) .app.r-actions .main .na17 > .tabs a .tc:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m) { min-width: 20px; height: 20px; padding: 0 6px !important; border-radius: 20px !important; border: 0 !important; background: linear-gradient(180deg, #2f6fe4, #2450a3) !important; color: #fff !important; font: 500 12px/16px Poppins, sans-serif !important; letter-spacing: .05em !important; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; }
 
 /* table: inside the card padding (Figma), Issue · Who 260 · Waiting 170 · action 130 */
 body:not(.role-vp) .app.r-actions .main .na17 .ac .ac-tb:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l):not(#m) { margin: 0 !important; width: auto !important; }

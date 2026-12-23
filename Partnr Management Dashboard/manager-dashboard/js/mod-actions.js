@@ -2163,9 +2163,8 @@
       const tabs = P.tabs([{ id: 'all', l: 'All', c: P.num(base.length) }].concat(AREAS.map(([id]) => ({ id, l: AREA17[id] || id, c: P.num(base.filter((i) => i.area === id).length) }))), s.c || 'all', (id) => h17({ c: id === 'all' ? null : id })).replace('class="tabs"', 'class="tabs na17-tabs"');
       const rows = base.filter((i) => !s.c || i.area === s.c).sort((a, b) => PRI[a.pri][1] - PRI[b.pri][1] || urg11(b) - urg11(a));
       const list = rows.length ? table18(rows) : P.empty('Nothing to act on here', s.pri || s.at !== 'all' ? 'Try All priorities or another action type.' : 'Nothing needs you in this area for the selected geography.', 'check');
-      /* 23 Dec user (Figma Action Centre page): the area tabs sit inside the Issues to act on card, under its title */
-      const card = rows.length ? list.replace('<h3>Issues to act on</h3>', '<h3>Issues to act on</h3>' + tabs) : `<section class="cc5 ac"><h3>Issues to act on</h3>${tabs}${list}</section>`;
-      return `<div class="c5 na17">${sysLine()}${card}</div>`; };
+      /* 23 Dec user: the area tabs sit on the page above the Issues to act on card, not inside it (as before) */
+      return `<div class="c5 na17">${sysLine()}${tabs}${list}</div>`; };
     if (P.routes && P.routes.actions) { const rc = P.routes.actions; rc.actions = (R) => (R.q.esc === '1' ? '' : hdr17(R)); const r0 = rc.render; rc.render = (R) => (R.q.esc === '1' ? r0(R) : render17(R)); }
     P.css(`
     .app.r-actions .na17{display:flex;flex-direction:column;gap:24px}.app.r-actions .na17 > *{margin:0!important}
