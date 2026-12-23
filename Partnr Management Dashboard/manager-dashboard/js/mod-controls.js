@@ -67,6 +67,7 @@
   let q = 0; const run = () => { q = 0; document.querySelectorAll('select:not([data-cdd])').forEach(enhance); };
   const sched = () => { if (q) return; q = requestAnimationFrame(run); setTimeout(() => { if (q) { cancelAnimationFrame(q); run(); } }, 60); }; // timer covers hidden tabs, where frames pause
   if (P.after) P.after.push(() => { close(); sched(); });
+  if (P.late) P.late.push({ o: 10, f: () => { if (q) { cancelAnimationFrame(q); } run(); } }); // 23 Dec: same frame as the redraw
   try { new MutationObserver(sched).observe(document.body, { childList: true, subtree: true }); } catch (e) { /* old browsers: P.after covers renders */ }
 })();
 
@@ -374,6 +375,7 @@
   const origFix = fix; fix = (root) => { origFix(root); cardify(root); };
   let q = 0; const run = () => { if (q) return; q = setTimeout(() => { q = 0; fix(document.body); }, 60); };
   const start = () => { fix(document.body); try { new MutationObserver(run).observe(document.body, { childList: true, subtree: true }); } catch (e) {} };
+  if (window.P && window.P.late) window.P.late.push({ o: 10, f: () => fix(document.body) }); // 23 Dec: table cards are drawn in the same frame as the redraw, not 60 ms later
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
 

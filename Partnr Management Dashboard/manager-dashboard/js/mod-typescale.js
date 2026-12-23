@@ -25,6 +25,7 @@
     } finally { busy = false; }
   }
   const later = () => { clearTimeout(timer); timer = setTimeout(pass, 140); };
+  if (P.late) P.late.push({ o: 20, f: pass }); // 23 Dec: sizes are snapped before the first paint of a redraw
   new MutationObserver(later).observe(document.documentElement, { childList: true, subtree: true });
   window.addEventListener('hashchange', later); setTimeout(pass, 400);
   P.typeScale = SCALE;

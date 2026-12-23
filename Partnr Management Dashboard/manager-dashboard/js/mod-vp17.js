@@ -574,6 +574,7 @@
     if (nav && R.name === 'vpanalytics') { const h = gctl(); let el = nav.querySelector('.vs-gctl'); if (!el) { el = document.createElement('div'); el.className = 'vs-gctl'; const fm = nav.querySelector('.fbar-main'); nav.insertBefore(el, fm || null); } if (el.getAttribute('data-h') !== h) { el.innerHTML = h; el.setAttribute('data-h', h); } } };
   const mvAll = () => { mvF(); try { pvDock(); } catch (e) { /* ignore */ } };
   let qm = 0; try { new MutationObserver(() => { if (qm) return; qm = setTimeout(() => { qm = 0; mvAll(); }, 40); }).observe(document.body, { childList: true, subtree: true }); } catch (e) { /* ignore */ }
+  if (P.late) P.late.push({ o: 5, f: () => { clearTimeout(qm); qm = 0; mvAll(); } }); // 23 Dec user (glitches): the filters move into the page header in the same frame as the redraw, not 40 ms later
 
   P.css && P.css(`
   .vs-row{display:grid;gap:16px;margin-top:16px}.vs-r2{grid-template-columns:repeat(2,minmax(0,1fr))}@media (max-width:1100px){.vs-r2{grid-template-columns:1fr}}

@@ -5,7 +5,7 @@
   'use strict';
   const D = window.PD;
   const P = (window.P = { D });
-  P.A = {}; P.I = {}; P.C = {}; P.drawers = {}; P.modals = {}; P.routes = {}; P.after = [];
+  P.A = {}; P.I = {}; P.C = {}; P.drawers = {}; P.modals = {}; P.routes = {}; P.after = []; P.late = []; // 23 Dec: passes that used to run a moment after a redraw; run in the same frame so the page never jumps (see P.render)
   // 25 Nov user ("spr" showed as a category name): engine-part SKUs use category 'spr', which the category list did not name
   P.catFix = () => { try { if (D && D.categories && !D.categories.some((c) => c.id === 'spr') && (D.skus || []).some((x) => x.cat === 'spr')) D.categories.push({ id: 'spr', name: 'Engine parts', sub: [...new Set(D.skus.filter((x) => x.cat === 'spr').map((x) => x.sub))] }); } catch (e) { /* data not ready */ } };
   // module-scoped CSS: P.css(`...`) — injected once into <head> (no-op headless)
@@ -799,6 +799,9 @@
     root.querySelectorAll && root.querySelectorAll('.side,.db,.tscroll,.pop .opts,.transcript').forEach((el, i) => { if (scrollers[i]) el.scrollTop = scrollers[i]; });
     if (fid) { const el = document.getElementById(fid); if (el) { el.focus(); try { if (ss != null) el.setSelectionRange(ss, se); } catch (e) { /* ignore */ } } }
     P.after.forEach((f) => { try { f(); } catch (e) { console.error(e); } });
+    // 23 Dec user ("why are these glitches happening? fix it everywhere"): the table card, select menus, type sizes and spacing used to be fixed 60–150 ms after each redraw,
+    // so every click showed the page for a moment with other paddings and column widths. They now run here, before the browser paints.
+    P.late.slice().sort((a, b) => a.o - b.o).forEach((x) => { try { x.f(); } catch (e) { console.error(e); } });
     P.stickCheck();
     P.fstrip(fsx);
     P.scrollLock(!!(P.S.modal || P.S.drawer || (P.S.ui && P.S.ui.mnav)));

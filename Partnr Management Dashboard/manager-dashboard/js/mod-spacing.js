@@ -52,6 +52,7 @@
   }
   let t = 0; const sched = () => { try { run(); } catch (e) { /* never block a render */ } /* 3 Dec user: spacing is applied in the same frame as the render (it used to run 120ms later and the page visibly jumped) */ clearTimeout(t); t = setTimeout(() => { try { run(); } catch (e) { /* never block a render */ } }, 150); };
   (P.after = P.after || []).push(sched);
+  if (P.late) P.late.push({ o: 50, f: () => { try { run(); } catch (e) { /* never block a render */ } } }); // 23 Dec: once more after the table cards and type sizes are in place
   try { new MutationObserver((ms) => { if (ms.some((m) => [...m.addedNodes, ...m.removedNodes].some((n) => n.nodeType === 1 && !(n.closest && n.closest(SKIP))))) sched(); }).observe(document.body, { childList: true, subtree: true }); } catch (e) { /* P.after covers renders */ }
   if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('resize', sched);
 })();
