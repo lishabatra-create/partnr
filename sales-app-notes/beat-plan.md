@@ -1,5 +1,5 @@
 # Beat plan & Visits
-Read `rules.md`, then this page. Layers: fix125–fix139 (yours: fix120, fix121, fix122, fix123, fix124).
+Read `rules.md`, then this page. Layers: fix126–fix139 (yours: fix120, fix121, fix122, fix123, fix124, fix125js).
 **Owns:** Beat plan `#/beat`, check-in, briefs, visit `#/visit`, calls `#/calls/…`, follow-ups. Figma page Beat plan flow 389:2 (Beat plan parts are in 466:3172).
 **Where in the code:** names ending in `121`; follow-up card `Fu121`; follow-up form `SE122Follow`, route `#/followup/new?m=<id>&k=visit|call`, used by the whole app; garage photos `Photo22`; no-summary line `SE121NoSum`; report sent `LocSent121`.
 **Decided:** calls never locked. After a call the SE fills in nothing. Wrong location reported: that visit stops, the plan goes to the next visit or call. Rating is required. 5 short-visit reasons, no "Other".
@@ -26,3 +26,4 @@ fix87 (designer, 20 Dec): Visit saved and Location report sent: Go to next visit
 fix124 (designer, 23 Dec): Report wrong location form (`vp`) brings back the location check from story SE-13: 'Checking your location…' for about a second, then 'You are N m from the saved location', 'Checked at <time>. This is sent with your report.' and the saved address. Send report waits for the check. Raw coordinates stay hidden (global GPS text rule).
 
 - 23 Dec (SE-100 demo data): plan types now match order history. Visit m12 Khodiyar first_order → reactivation (last order 69d); calls m16 Vishwakarma and m39 Guru Kripa first_order → repeat (4d / 40d). Stops "FIRST ORDER" + Gold on mechanics who already order.
+- 23 Dec (fix125js, BAD76.reused, SE-19): AI reused-photo check on Finish visit: "Photo used before. AI found this photo in an earlier visit. Take a new one now." Demo: flow 6E "Garage: reused photo" (Finish visit › Photo not accepted: reused photo).
