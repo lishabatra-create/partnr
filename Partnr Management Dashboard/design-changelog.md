@@ -6,6 +6,10 @@ Every visual or content change to the prototype gets one line here: date, page, 
 
 A Claude line always says why the change was made. Older changes (before 30 Nov) were never logged; the two found on 30 Nov are listed at the end.
 
+## 23 Dec 2026 · Calling an SE who is off today (SE page)
+
+- **You:** The call button in the SE page header is no longer greyed out with "Not working today". The CM can call any SE, working or not. It opens the usual "Before you call" pop-up.
+
 ## 23 Dec 2026 · Filter dropdowns inside an old label box
 
 - **You:** "Promises & follow-ups" (Visits & Calls, both tabs) showed a "Show" box around the "Show promises: All" dropdown. The box is gone and the dropdown reads "Promises: All", like every other filter. The fix is in the shared dropdown, so any filter wrapped like this gets the same treatment.
