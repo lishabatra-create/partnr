@@ -6,6 +6,11 @@ Every visual or content change to the prototype gets one line here: date, page, 
 
 A Claude line always says why the change was made. Older changes (before 30 Nov) were never logged; the two found on 30 Nov are listed at the end.
 
+## 23 Dec 2026 · Customer page: Category and Brand contribution (dashboard, CM)
+
+- **You:** As in Figma, Category & brand contribution is two cards, "Category contribution" and "Brand contribution", side by side under Purchase trend, which is now full width.
+- **Claude:** Each bar is sized against the top row, as in Figma. The percentage stays the share of the 45-day total.
+
 ## 23 Dec 2026 · Calling an SE who is off today (SE page)
 
 - **You:** The call button in the SE page header is no longer greyed out with "Not working today". The CM can call any SE, working or not. It opens the usual "Before you call" pop-up.
