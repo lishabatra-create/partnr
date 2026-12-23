@@ -141,11 +141,14 @@
   `);
   // KPI 1: who started, when they checked in (On time / Late), and where they stand
   P.modals.b2Sched = () => { const d = data();
-    const tag = (s) => (s.att.status === 'in' ? '<span class="t2-tag ok">On time</span>' : s.att.status === 'late' ? '<span class="t2-tg act">Late</span>' : s.att.status === 'absent' ? '<span class="t2-tg crit">Absent</span>' : '<span class="t2-tg crit">Not checked in</span>');
+    /* 23 Dec, Figma pop-up "SEs on schedule": check-in time with a small grey line under it, the status as a tag, Right now as plain text */
+    const tag = (s) => (s.att.status === 'in' ? 'On time' : s.att.status === 'late' ? 'Late' : s.att.status === 'absent' ? 'Absent' : 'Not checked in');
+    const stT = (s) => { const l = st(s)[0]; const t = /^(On schedule|Completed)/.test(l) ? 'pos' : /^Behind/.test(l) ? 'crit' : ''; return P.badge(esc(l), t, true); };
+    const now = (s) => (s.act.status === 'offline' || !P.ACT[s.act.status] ? '--' : esc(P.ACT[s.act.status][0] + (s.act.since ? ' · ' + P.age(s.act.since) : '')));
     const ord = { 'Not started': 0, 'Behind schedule': 1, 'On schedule': 2, Completed: 3 };
     const rows = d.pl.slice().sort((a, b) => (ord[st(a)[0]] ?? 4) - (ord[st(b)[0]] ?? 4) || a.name.localeCompare(b.name));
     return { title: 'SEs on schedule', sub: `${P.num(d.onS.length)} of ${P.num(d.pl.length)} SEs with a plan are on schedule · off-schedule SEs first, with what they are doing now`, wide: true,
-      body: `<div class="t2-mt"><table class="t2-tbl"><thead><tr><th>SE</th><th>Check-in</th><th>Status</th><th>Right now</th><th>Visits</th><th>Calls</th></tr></thead><tbody>${rows.map((s) => { const vs = vis(s); return `<tr><td>${who(s, esc(P.storeName(s.store).replace(/ \(.*\)/, '')))}</td><td><span class="b2-ci"><b class="num">${esc(s.att.time || '—')}</b>${tag(s)}</span></td><td>${esc(st(s)[0])}</td><td>${P.actB(s)}</td><td><span class="t2-vt"><b>${P.num(vs.filter((v) => v.status === 'done').length)}</b><small>/ ${P.num(vs.length)}</small></span></td><td><span class="t2-n">${P.num(intsToday(s).filter((i) => i.type === 'call').length)}</span></td></tr>`; }).join('')}</tbody></table></div>` }; };
+      body: `<div class="t2-mt"><table class="t2-tbl"><thead><tr><th>SE</th><th>Check-in</th><th>Status</th><th>Right now</th><th>Visits</th><th>Calls</th></tr></thead><tbody>${rows.map((s) => { const vs = vis(s); return `<tr><td>${who(s, esc(P.storeName(s.store).replace(/ \(.*\)/, '')))}</td><td><span class="b2-ci2"><b class="num">${esc(s.att.time || '--')}</b><small>${tag(s)}</small></span></td><td>${stT(s)}</td><td>${now(s)}</td><td><span class="t2-vt"><b>${P.num(vs.filter((v) => v.status === 'done').length)}</b><small>/ ${P.num(vs.length)}</small></span></td><td><span class="t2-n">${P.num(intsToday(s).filter((i) => i.type === 'call').length)}</span></td></tr>`; }).join('')}</tbody></table></div>` }; };
   // KPI 3: the new customers won today
   P.modals.b2New = () => { const d = data();
     return { title: 'New customers won', sub: `${P.num(d.won.length)} of ${P.num(d.fo.length)} first-order visits planned today ended in an order`, wide: true,
@@ -301,6 +304,25 @@
   body .app.r-beat .main .b6-se2:not(#a):not(#b){grid-template-columns:minmax(0,1fr) auto auto!important;gap:16px!important}
   body .app.r-beat .main .b6-se2 .b6-why:not(#a):not(#b){font:400 12px/18px Poppins,Inter,sans-serif!important;color:#4b5563!important;text-align:right}
   body .app.r-beat .main .b6-tr > .b6-ai2:not(#a):not(#b){margin:0!important}
+.modal .bx-pvg{display:flex;flex-direction:column;gap:8px;margin:0 0 20px}.modal .bx-pvg:last-child{margin:0}
+  body .modal .bx-pvgh:not(#a):not(#b){font:500 12px/18px Poppins,Inter,sans-serif!important;letter-spacing:.06em!important;text-transform:uppercase!important;color:#4b5563!important}
+  .modal .bx-pvgh{display:flex;align-items:center;gap:6px;margin:0 0 4px;font:500 12px/18px Poppins,Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#4b5563}
+  .modal .bx-pvn{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:18px;padding:0 6px;border-radius:999px;background:#eef1f6;font:500 12px/18px Poppins,Inter,sans-serif;letter-spacing:0;color:#4b5563}
+  .modal .bx-pv2{display:flex;flex-direction:column;gap:8px;padding:16px;border:1px solid #e3e7ef;border-radius:8px;background:#fff}
+  .modal .bx-pvh{display:flex;align-items:flex-start;gap:12px}.modal .bx-pvt{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .modal .bx-pvt a{color:#111318;text-decoration:none}.modal .bx-pvt b{font:500 14px/20px Poppins,Inter,sans-serif;color:#111318}.modal .bx-pvt small{font:400 12px/18px Poppins,Inter,sans-serif;color:#6b7280}
+  .modal .bx-pvr{margin:0;font:400 14px/20px Poppins,Inter,sans-serif;color:#111318}.modal .bx-pva2{display:flex;gap:8px;flex-wrap:wrap}
+  .drawer .bx-irtabs{display:flex;gap:0;border-bottom:1px solid #e3e7ef;margin:0 0 8px}.drawer .bx-irtabs button{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;font:500 14px/20px Poppins,Inter,sans-serif;color:#4b5563;cursor:pointer}
+  .drawer .bx-irtabs button.on{color:#2450a3;border-bottom-color:#2450a3}.drawer .bx-irtabs button span{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:18px;padding:0 6px;border-radius:999px;background:#eef1f6;font:500 12px/18px Poppins,Inter,sans-serif;color:#4b5563}.drawer .bx-irtabs button.on span{background:#2450a3;color:#fff}
+  body .drawer .bx-irl .bx-irow.bx-irow2:not(#a):not(#b):not(#c){display:grid!important;grid-template-columns:minmax(0,1fr) auto auto!important;align-items:center;gap:16px;padding:12px 0!important}
+  .drawer .bx-irow2 .bx-irn{display:flex;align-items:center;gap:12px;min-width:0;color:inherit;text-decoration:none}.drawer .bx-irow2 .bx-irn > span{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .drawer .bx-irt{display:flex;align-items:baseline;gap:6px;min-width:0}.drawer .bx-irt b{font:500 14px/20px Poppins,Inter,sans-serif;color:#111318;white-space:nowrap}.drawer .bx-irt i{font:400 12px/18px Poppins,Inter,sans-serif;font-style:normal;color:#6b7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .drawer .bx-irow2 em{font:400 14px/20px Poppins,Inter,sans-serif;font-style:normal;color:#111318}.drawer .bx-irow2 .bx-ira{display:flex;gap:8px}
+  body .drawer .bx-irow2 .bx-irn:not(#a):not(#b){width:auto!important;max-width:none!important;flex:1 1 auto!important;display:flex!important;align-items:center!important}
+  body .drawer .bx-irow2 .bx-irn > span:not(#a):not(#b){display:flex!important;flex-direction:column!important;align-items:flex-start!important;width:auto!important;max-width:none!important;flex:1;min-width:0}
+  body .drawer .bx-irow2 .bx-irt:not(#a):not(#b){display:flex!important;flex-direction:row!important;width:auto!important}body .drawer .bx-irow2 .bx-irt b:not(#a){overflow:visible!important;text-overflow:clip!important;max-width:none!important}
+  body .drawer .bx-irow2 em:not(#a):not(#b){display:block!important;white-space:normal!important}
+    .b2-ci2{display:flex;flex-direction:column;gap:2px}.b2-ci2 b{font:500 14px/20px Poppins,Inter,sans-serif;color:#111318}.b2-ci2 small{font:400 12px/18px Poppins,Inter,sans-serif;color:#6b7280}
   body .app.r-beat .main .bp-tools:not(#a){display:flex;justify-content:flex-end;gap:12px;margin:0!important}body .app.r-beat .main .bp-tools .btn:not(#a){height:40px!important;padding:0 16px!important}
   body .app .main .bp .sp2-id .ds-tags:not(#a){display:flex;flex-wrap:wrap;gap:8px}
   body .app .main .bp .sp2-id .ds-tags > *:not(#a):not(#b):not(#c){display:inline-flex!important;align-items:center;gap:4px;height:24px!important;padding:2px 8px!important;border-radius:4px!important;background:#fff!important;border:1px solid #cdeedc!important;font:500 12px/18px Poppins,Inter,sans-serif!important;color:#126e4a!important}
