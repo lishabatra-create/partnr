@@ -3460,3 +3460,18 @@ body .app .main .fai .fai-tx b:not(#a):not(#b) { font: 500 14px/20px Poppins, In
 body .app .main .fai .fai-tx p:not(#a):not(#b) { margin: 0 !important; font: 400 12px/18px Poppins, Inter, sans-serif !important; color: #4b5563 !important; letter-spacing: 0 !important; }
 body .app .main .fai .fai-i > .btn.fg:not(#a):not(#b):not(#c) { margin: 0 !important; align-self: flex-start !important; }
 @media (max-width: 900px) { body .app .main .fai > .fai-g:not(#a):not(#b) { grid-template-columns: 1fr !important; } }
+
+/* 23 Dec user: Gate status by cohort = Figma Small KPI (bottom line Good / Warning / Bad), Column chart Many parts and Legend with numbers */
+body .app .main .in2-gate .kx-note.good:not(#a), body .app .main .in2-gate .in2-gt .m.pos:not(#a) { color: #126e4a !important; }
+body .app .main .in2-gate .kx-note.warn:not(#a), body .app .main .in2-gate .in2-gt .m.warn:not(#a) { color: #7a5a00 !important; }
+body .app .main .in2-gate .kx-note.bad:not(#a), body .app .main .in2-gate .in2-gt .m.neg:not(#a) { color: #bc271d !important; }
+.in2-gate .in2-gch { margin-top: 20px; }
+.in2-gate .or9-col.click { cursor: pointer; }
+.in2-gate .or3-tip { display: none; position: absolute; z-index: 20; top: 8px; left: 50%; transform: translateX(-50%); min-width: 180px; padding: 10px 12px; background: #fff; border: 1px solid #e8ebf1; border-radius: 8px; box-shadow: 0 8px 24px -12px rgba(20, 34, 74, .35); font-size: 12px; color: #4b5563; pointer-events: none; }
+.in2-gate .or3-tip > b { display: block; margin-bottom: 6px; font-size: 12.5px; font-weight: 600; color: #111318; }
+.in2-gate .or3-tip > span { display: flex; align-items: center; gap: 8px; padding: 2px 0; }
+.in2-gate .or3-tip > span i { width: 8px; height: 8px; border-radius: 2px; flex: none; }
+.in2-gate .or3-tip > span em { margin-left: auto; padding-left: 16px; font-style: normal; font-weight: 600; color: #111318; }
+.in2-gate .or3-tip > span.t { margin-top: 4px; padding-top: 6px; border-top: 1px solid #eef1f6; }
+.in2-gate .or9-col:hover .or3-tip, .in2-gate .or9-col:focus .or3-tip { display: block; }
+body .app .main .in2-gate .or9-lg b.ds-lgn:not(#a):not(#b) { display: inline !important; } /* Figma Legend keeps its numbers here */

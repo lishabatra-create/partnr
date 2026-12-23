@@ -333,7 +333,7 @@
     const gm = per() === 'mo' ? 'm' : 'w'; const st = (s) => (gm === 'm' ? mState(s) : s.cohort === 'None' ? null : s.gate);
     const base = ses.filter((s) => st(s));
     const vk = (g) => (gm === 'm' ? { open: 'm-open', atrisk: 'm-behind', locked: 'm-risk' } : { open: 'wk-open', atrisk: 'wk-atrisk', locked: 'wk-locked' })[g];
-    const tiles = ['open', 'atrisk', 'locked'].map((g) => { const n = base.filter((s) => st(s) === g).length; const tn = { open: ['pos', 'check'], atrisk: ['warn', 'alert'], locked: ['crit', 'alert'] }[g]; return `<a class="in2-gt t-${tn[0]}" href="${href('earnings', { v: vk(g) })}" title="${esc(`${n} of ${base.length} eligible SEs · click to see them`)}"><span class="l">${GL[gm][g]}</span><span class="ch">${P.ic(tn[1])}</span><span class="v"><b class="num">${n}</b><em>/ ${base.length}</em></span><span class="m">${base.length ? P.pct(n / base.length) + ' of eligible SEs' : 'No eligible SEs'}</span></a>`; }).join(''); // 1 Dec user: stat tile from the system (label, tinted chip, value / total, one meta line)
+    const tiles = ['open', 'atrisk', 'locked'].map((g) => { const n = base.filter((s) => st(s) === g).length; const tn = { open: ['pos', 'check'], atrisk: ['warn', 'alert'], locked: ['crit', 'alert'] }[g]; return `<a class="in2-gt t-${tn[0]}" href="${href('earnings', { v: vk(g) })}" title="${esc(`${n} of ${base.length} eligible SEs · click to see them`)}"><span class="l">${GL[gm][g]}</span><span class="ch">${P.ic(tn[1])}</span><span class="v"><b class="num">${n}</b><em>/ ${base.length}</em></span><span class="m ${{ open: 'pos', atrisk: 'warn', locked: 'neg' }[g]}">${base.length ? P.pct(n / base.length) + ' of eligible SEs' : 'No eligible SEs'}</span></a>`; }).join(''); // 1 Dec user: stat tile from the system (label, tinted chip, value / total, one meta line)
     const cohs = Object.keys(D.cohorts).filter((k) => k !== 'None' && base.some((s) => s.cohort === k));
     const cols = cohs.map((k) => { const a = base.filter((s) => s.cohort === k); const c = (g) => a.filter((s) => st(s) === g).length; return { k, a, c, bad: a.length ? (c('atrisk') + c('locked')) / a.length : 0, nb: c('atrisk') + c('locked') }; });
     const mx = Math.max(1, ...cols.map((x) => x.a.length)); const step = mx <= 10 ? 2 : mx <= 25 ? 5 : 10; const top = Math.ceil(mx / step) * step;
@@ -345,8 +345,13 @@
     const rk = cols.slice().sort((a, b) => b.bad - a.bad); const w0 = rk[0]; const best = rk[rk.length - 1];
     const ai = w0 ? `<div class="in2-gai">${sm('sparkle', 14)}<span><b>${esc(w0.k)}</b> is the most exposed — ${P.pct(w0.bad)} of its SEs aren’t ${gm === 'm' ? 'on track' : 'open'} (${w0.nb} of ${w0.a.length})${rk.length > 2 ? `, then ${rk.slice(1, -1).map((x) => `${esc(x.k)} ${P.pct(x.bad)}`).join(' and ')}` : ''}.${rk.length > 1 ? ` ${esc(best.k)} is healthiest at ${P.pct(best.bad)}.` : ''}</span><a class="btn xs" href="${href('earnings', { v: gm === 'm' ? 'm-notopen' : 'wk-notopen', co: w0.k })}">Review ${esc(w0.k)} SEs${sm('right', 12)}</a></div>` : '';
     // 1 Dec user: back to the earlier gate card (counts per gate + stacked columns per cohort), which read better than the split bars
+    // 23 Dec user: Figma Small KPI (22:724: Good, Warning, Bad bottom lines), Column chart Many parts (69:371) and Legend with numbers (68:136).
+    // Gate status is a status, so the parts use the Figma status colours (on track green, behind pace yellow, at risk red), on track at the bottom.
+    const GS = [['open', '#3daf78'], ['atrisk', '#e0a526'], ['locked', '#e5554a']].map(([g, c]) => ({ l: GL[gm][g], c, v: cols.map((x) => x.c(g)), tot: base.filter((s) => st(s) === g).length }));
+    const chart = P.colChart9 ? P.colChart9({ labels: cols.map((x) => x.k), series: GS, now: false, acts: cols.map((x) => `data-act="go" data-href="${href('earnings', { v: gm === 'm' ? 'm-notopen' : 'wk-notopen', co: x.k })}" title="${esc(x.k + ' cohort · ' + x.a.length + ' SEs')}"`) })
+      + `<div class="or9-lg">${GS.map((x) => `<span><i style="background:${x.c}"></i>${esc(x.l)}<b>${P.num(x.tot)}</b></span>`).join('')}</div>` : bars;
     return `<section class="cc5 s7 in2-gate">${head('Gate status by cohort', '')}<div class="in2-gts">${tiles}</div>
-      ${bars}
+      <div class="in2-gch">${chart}</div>
       </section>`;
   }
 
