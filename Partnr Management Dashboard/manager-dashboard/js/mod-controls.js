@@ -269,6 +269,8 @@
   const ALLOWED = new Set(STEP.map((h) => rgb(h).join(',')));
   const SKIP = 'button, .btn, .pseg, .tabs, .badge, .c5-pill, .pill, .side, .top, [class*="coh"], .cohort, input, select, .av, img, .leaflet-container, .ds-ai, .ai-sum, .ds-ai-card, a.on, [role="tab"], .sys, .ds-fig'; // 22 Dec: charts rebuilt from the newer Figma file keep their own colours
   const run = () => {
+    /* 22 Dec user: the CM view follows the approved Figma infographics (js/mod-infographics.js), which use their own five blues */
+    if (!(document.body.classList.contains('role-vp') || (P.role && P.role() === 'vp'))) return;
     document.querySelectorAll('.app .main *, .modal .db *, .drawer .db *').forEach((e) => {
       if (e.namespaceURI === 'http://www.w3.org/2000/svg') {
         if (!/^(rect|path|circle|line|polyline|polygon)$/i.test(e.tagName) || e.closest(SKIP)) return;

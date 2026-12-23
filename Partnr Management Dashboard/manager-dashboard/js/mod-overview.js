@@ -50,9 +50,9 @@
 
   /* ---------- 2 · Six business KPIs: value, change, target progress; click for the AI note ---------- */
   const T6 = [
-    { k: 'gmv', l: 'GMV', icon: 'rupee', t: (s) => s.target.gmv, m: 1 },
+    { k: 'gmv', l: 'Retail GMV', icon: 'rupee', t: (s) => s.target.gmv, m: 1 },
     { k: 'partnr', l: 'Partnr GMV', icon: 'box', t: (s) => s.target.partnr, m: 1 },
-    { k: 'orders', l: 'Orders', icon: 'receipt', t: (s) => s.target.orders },
+    { k: 'orders', l: 'Orders', icon: 'cart', t: (s) => s.target.orders },
     { k: 'buyers', l: 'Unique customers', icon: 'users', t: (s) => Math.round(((s.p.lm || {}).buyers || s.target.orders * 0.6) * 1.08), derived: 1 },
     { k: 'newc', l: 'New customers', icon: 'activity', t: (s) => s.target.newc },
     { k: 'react', l: 'Reactivated', icon: 'refresh', t: (s) => s.target.react },
@@ -84,7 +84,7 @@
   }
   function kpis(ses, R) {
     const e = D.elapsedDays / D.monthDays; const left = Math.max(1, D.monthDays - Math.floor(D.elapsedDays)); const PJ = [];
-    const kp = `<div class="ov-kpis">${['gmv', 'partnr', 'qorders', 'newc', 'react'].map((k) => T6.find((x) => x.k === k)) /* 10 Dec user: the five target KPIs *//* 24 Nov user: only the four KPIs the client sets targets on (Retail GMV, Partnr GMV, buying customers, new customers); orders is hygiene and stays in Field activity */.map((m) => {
+    const kp = `<div class="ov-kpis">${['gmv', 'partnr', 'newc', 'buyers', 'orders'].map((k) => T6.find((x) => x.k === k)) /* 22 Dec user: Retail GMV, Partnr GMV, New customers, Unique customers, Orders (Figma KPI row) *//* 10 Dec user: the five target KPIs *//* 24 Nov user: only the four KPIs the client sets targets on (Retail GMV, Partnr GMV, buying customers, new customers); orders is hygiene and stays in Field activity */.map((m) => {
       const v = P.tot(ses, m.k, R.cur), c = P.tot(ses, m.k, R.cmp);
       const tm = P.sum(ses, m.t) / (m.derived ? 1 : buf()); const mtd = P.tot(ses, m.k, 'mtd');
       // Today: what today needs to stay on the month target (same basis as Command Centre); other periods: the month target pro-rata
@@ -98,7 +98,7 @@
         bar: '', // 24 Nov user: the target sits beside the number instead of a progress bar
         foot: [`<span class="ov-kw ${r < rExp * 0.95 ? 'neg' : ''}">${r < rExp * 0.95 ? 'Behind pace' : 'On pace'}</span>`, // 2 Dec: words first (my call: pace word, then the figure)
          `<span class="ov-kchg" title="${esc(`${R.cmpL}: ${fmt(m, c)}`)}">${dTxt(v, c)}</span>`], // 24 Nov user: no pace text on the KPI cards
-        ai: kpiWords(m, ses, R, r, tp, proj), aiMore: withGeo('#/targets') }; // 24 Nov user: the insight explains and advises in words; the card already shows the numbers
+        ai: kpiWords(m, ses, R, r, tp, proj), aiMore: false }; // 22 Dec user: no See full breakdown on KPI insights (only where the link goes to the exact list) // 24 Nov user: the insight explains and advises in words; the card already shows the numbers
       return P.kpiCard ? P.kpiCard(o).replace('cc5 c5-kpi s3', 'cc5 c5-kpi ov-k') : '';
     }).join('')}</div>`;
     void PJ; return kp; // 3 Dec user: month-end pace is not shown under the KPIs; it is said in the KPI pop-up note (kpiWords) only, for now
@@ -258,9 +258,8 @@
     const seg = `<span class="pseg ov-seg" role="tablist" aria-label="Measure">${FAM.map(([v, l]) => `<button type="button" role="tab" aria-selected="${mi === FAM.findIndex((x) => x[0] === v)}" class="${FAM[mi][0] === v ? 'on' : ''}" data-act="ovFa" data-v="${v}">${l}</button>`).join('')}</span>`;
     const tr = tB ? tA / tB : null; const tk = stK(tr);
     return card(0, 'ov-ex ov-fa5', `${head('Field activity', '', seg /* 21 Dec user: no View All */)}
-      <p class="ov-fas"><b class="num">${P.num(Math.round(tA))}</b><span>/ ${P.num(Math.round(tB))} ${ML.toLowerCase()} ${TL}</span>${tr == null ? '' : `<em class="${tk}">${P.pct(tr)}</em>`}</p>
-      <div class="ov-bll">${rows.map(row).join('') || '<div class="c5-empty">No field activity in this period.</div>'}</div>
-      <div class="ov-blk"><span><i class="bar"></i>Done</span><span><i class="tick"></i>${TL === 'planned' ? 'Planned' : TL === 'last period' ? 'Last period' : 'Target by now'}</span></div>`); /* 21 Dec user: conversion line removed */
+      <p class="ov-fas"><b class="num">${P.num(Math.round(tA))}</b><span>/ ${P.num(Math.round(tB))} ${ML.toLowerCase()} ${TL}</span>${tr == null ? '' : ((f) => `<em class="ov-fring ${tk}" title="${P.pct(tr)} done"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/><circle class="arc" cx="20" cy="20" r="17" pathLength="100" stroke-dasharray="${f} 100"/></svg><span>${P.pct(tr)}</span></em>`)(Math.max(0, Math.min(100, Math.round(tr * 100))))}</p>
+      <div class="ov-bll">${rows.map(row).join('') || '<div class="c5-empty">No field activity in this period.</div>'}</div>`); /* 23 Dec user: Done / Planned key removed · 21 Dec user: conversion line removed */
   }
   P.css(`
   .ov .ov-fa5{display:flex;flex-direction:column;gap:16px}.ov .ov-fa5 > *{margin:0!important}.ov .ov-fa5 .c5-r{display:flex;align-items:center;gap:12px}
@@ -343,9 +342,9 @@
     // one scale for all nine bars, so a longer bar is always a bigger share
     const mxR = Math.max(0.01, ...PB.flatMap(([, , f]) => Object.values(by).map((xs) => xs.filter(f).length / Math.max(1, xs.length))));
     const col = ([t, tip, f, opp]) => { const rk = Object.entries(by).map(([id, xs]) => { const n = xs.filter(f).length; return { id, name: LVL[L][1](id), n, of: xs.length, r: n / Math.max(1, xs.length) }; }).filter((x) => x.n).sort((a, b) => b.r - a.r).slice(0, 3); /* 21 Dec user: top 3, with bars */
-      return `<div class="ov-sl"><div class="ov-slh" title="${esc(tip)}">${t}</div>${rk.map((x) => `<a href="${withGeo(`#/mechanics?tab=all&opp=${opp}&${fk}=${x.id}`)}" title="${esc(x.name)}: ${P.num(x.n)} of ${P.num(x.of)} customers"><span class="nm">${esc(x.name)}</span><b class="num">${P.pct(x.r)}</b><span class="b"><i style="width:${(x.r / mxR * 100).toFixed(1)}%"></i></span></a>`).join('') || '<p class="muted small">None right now</p>'}</div>`; };
+      return `<div class="ov-sl"><div class="ov-slh" title="${esc(tip)}">${t}</div>${rk.map((x) => `<a href="${withGeo(`#/mechanics?tab=all&opp=${opp}&${fk}=${x.id}`)}" title="${esc(x.name)}: ${P.num(x.n)} of ${P.num(x.of)} customers"><span class="nm">${esc(x.name)}</span><b class="num">${P.num(x.n)}<small class="of"> / ${P.num(x.of)}</small></b>${''/* 22 Dec user: a count out of the total ("18 / 20") says more than a share */}<span class="b"><i style="width:${(x.r / mxR * 100).toFixed(1)}%"></i></span></a>`).join('') || '<p class="muted small">None right now</p>'}</div>`; };
     const LN = { city: 'city', store: 'dark store', se: 'SE' }[L] || 'place';
-    return card(6, 'ov-cb4', `${hd}${bar}${keys}<div class="ov-slw"><div class="ov-slt"><h4>Where customers are slipping</h4><span>Share of each ${LN}’s customers, worst first</span></div><div class="ov-sls">${PB.map(col).join('')}</div></div>`);
+    return card(6, 'ov-cb4', `${hd}${bar}${keys}<div class="ov-slw"><div class="ov-slt"><h4>Where customers are slipping</h4></div><div class="ov-sls">${PB.map(col).join('')}</div></div>`);
   }
   P.css(`
   .ov .ov-slw{display:flex;flex-direction:column;gap:12px;padding-top:16px;border-top:1px solid #e8ebf1;flex:1}
@@ -447,7 +446,7 @@
     const where = (id) => { const m = L[id]; if (!m) return 'No sales yet'; const ct = Object.entries(m.ct).sort((a, b) => b[1] - a[1]); const st = Object.entries(m.st).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([k]) => snm(k)); return `Most in ${esc(cnm(ct[0][0]))} · ${esc(st.join(', '))}`; };
     const pz = X.skus.find((x) => x.s.brand === 'Partnr' || x.s.partnr); const nSE = ses.length; const seBy = {}; X.cur.forEach((o) => (o.lines || []).forEach((l) => { (seBy[l.sku] = seBy[l.sku] || new Set()).add(o.se); }));
     const aiT = !pz ? `No Partnr product sold ${esc(X.lab || '')}.` : `${B(P.num((seBy[pz.s.id] || new Set()).size))} of ${P.num(nSE)} SEs sold ${B(esc(pz.s.name))} ${esc(X.lab || '')}, the best selling Partnr product. Ask the rest to pitch it at every visit.`;
-    const topC = card(6, 'ov-pm ov-pm2', `${head('Top selling products', '', `${askAi(aiT, withGeo('#/products2?tab=all'))}${va(withGeo('#/products2?tab=all'), 'Open all products by sales in Products & Brands')}`)}
+    const topC = card(6, 'ov-pm ov-pm2', `${head('Top selling products', '', `${askAi(aiT)}${va(withGeo('#/products2?tab=all'), 'Open all products by sales in Products & Brands')}`)}
       <div class="ov-prl">${top.map((x) => prodRow(x, X, where(x.s.id))).join('') || '<div class="c5-empty">No sales in this period.</div>'}</div>`);
     // least selling: products that sold in this period or the last, lowest first; where they are weakest
     const prevBy = {}; X.prv.forEach((o) => (o.lines || []).forEach((l) => { prevBy[l.sku] = (prevBy[l.sku] || 0) + l.qty * l.price * X.fp; }));

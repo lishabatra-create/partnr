@@ -101,7 +101,23 @@
   }
   P.cxAlign = alignCustomers;
   // 25 Nov user: the customer's number stays masked; the call goes through the masked line
-  P.A.cxMsgMech = (d) => { const m = D.mechById[d.mech]; if (m && P.toast) P.toast(`WhatsApp message to ${m.owner} at ${m.name} opened`); };
+  /* 22 Dec user: a message to the customer goes straight to their WhatsApp (customers are never nudged) */
+  P.A.cxMsgMech = (d) => { P.S.modal = { n: 'cxMsg', mech: d.mech }; };
+  P.modals.cxMsg = (md) => {
+    const m = D.mechById[md.mech]; if (!m) return { title: 'Send message', body: '', foot: '' };
+    const first = String(m.owner || '').split(' ')[0] || 'there';
+    const tpl = [`Namaste ${first} ji, your Partnr order is due. Shall we place it today?`, 'Win-back offer live: 7% off up to ₹300 on ₹1,500+. Valid till 30 Nov.', 'Your SE will visit tomorrow. Reply with anything you need.'];
+    return {
+      title: `Send message to ${esc(m.owner || m.name)}`, sub: `Goes straight to their WhatsApp · ${esc(m.name)}`,
+      body: `<div class="form">
+        <div class="fld"><label for="cxm-t">Message</label><textarea class="inp" id="cxm-t" name="text" maxlength="500" placeholder="Write your message">${esc(tpl[0])}</textarea><span class="hint">Sent from the Partnr WhatsApp number. Replies come back to you here.</span></div>
+        <div class="fld"><span class="lb">Quick messages</span><div class="tag-list">${tpl.map((t) => `<button type="button" class="btn xs" data-act="cxMsgTpl" data-v="${esc(t)}">${esc(t)}</button>`).join('')}</div></div>
+      </div>`,
+      foot: `<span class="sp"></span><button class="btn" data-act="close" data-w="modal">Cancel</button><button class="btn primary" data-act="cxMsgSend" data-mech="${m.id}">${P.ic('send')}Send on WhatsApp</button>`,
+    };
+  };
+  P.A.cxMsgTpl = (d) => { const t = document.getElementById('cxm-t'); if (t) { t.value = d.v; t.focus(); } return false; };
+  P.A.cxMsgSend = (d) => { const m = D.mechById[d.mech]; const t = document.getElementById('cxm-t'); if (!t || !t.value.trim()) { if (t) t.focus(); return false; } P.S.modal = null; if (m && P.toast) P.toast(`Message sent on WhatsApp to ${m.owner || m.name}`); };
   P.A.cxCallMech = (d) => { const m = D.mechById[d.mech]; if (m && P.toast) P.toast(`Calling ${m.owner} at ${m.name} through the masked line`); };
   { const init1 = P.init; P.init = function () { try { alignCustomers(); } catch (e) { console.error(e); } return init1.apply(this, arguments); }; }
 
@@ -1729,7 +1745,7 @@
     const lastVisit = minN([m.lastVisitDays, (ints.find((i) => i.type === 'visit') || {}).day, bv && bv.v.status === 'done' ? 0 : null]);
     const openC = comps.filter((c) => c.status !== 'Resolved'); const pendT = tasks.filter((t) => t.status !== 'Done');
     // 25 Nov user: a single customer's page reads the last 45 days (the order history on record), whatever the page period elsewhere
-    const w = { a: 0, b: 44, pa: 45, pb: 89, hasPrev: false, fixed: true }; const inW = (d, a, b) => d != null && d >= a && d <= b;
+    const w = { a: 0, b: 29, pa: 30, pb: 59, hasPrev: false, fixed: true }; /* 22 Dec user: the KPI cards read the last 30 days */ const inW = (d, a, b) => d != null && d >= a && d <= b;
     const pO = live.filter((o) => inW(o.daysAgo, w.a, w.b)), prO = live.filter((o) => inW(o.daysAgo, w.pa, w.pb));
     // recent rhythm from the 45-day order list (3+ orders); otherwise the 12-month history says how often they used to buy
     const minF = Math.max(3, +P.cfg('reorder_min_orders') || 0); const oDays = [...new Set(live.map((o) => o.daysAgo))];
@@ -1772,7 +1788,8 @@
     const pid = 'cdmore-' + m.id;
     const moreBtn = `<span class="cx-rm" data-stop="1"><button class="btn icon" id="b-${pid}" data-act="pop" data-id="${pid}" aria-haspopup="true" aria-expanded="${P.S.pop === pid}" aria-label="More actions" title="More actions">${sm('more', 16)}</button>${P.S.pop === pid ? `<div class="pop r cx-rowpop" data-for="b-${pid}">${more}</div>` : ''}</span>`;
     const call = se ? `<button type="button" class="btn icon" data-act="call" data-se="${se.id}" aria-label="Call ${esc(se.name)}" title="Call ${esc(se.name)} (SE)">${P.ic('phone')}</button>` : `<button type="button" class="btn icon" disabled title="No SE assigned" aria-label="Call SE">${P.ic('phone')}</button>`;
-    const nudge = se ? `<button type="button" class="btn" data-act="nudge" data-se="${se.id}" data-text="${msg}">${P.ic('send')}Send nudge</button>` : `<button type="button" class="btn" disabled title="No SE assigned">${P.ic('send')}Send nudge</button>`;
+    /* 22 Dec user: customers are not nudged. Send message writes to the customer on WhatsApp */ void msg;
+    const nudge = `<button type="button" class="btn" data-act="modal" data-n="cxMsg" data-mech="${m.id}">${P.ic('send')}Send message</button>`;
     const primary = !se ? (needsRe(m) ? P.btn('Reassign SE', { act: 'cxReOpen', args: { ids: m.id }, cls: 'primary', icon: 'swap' }) : `<button type="button" class="btn primary" disabled title="No SE assigned · new customers are assigned centrally">${P.ic('route')}Add to beat plan</button>`)
       : P.btn('Add to beat plan', { act: 'cxBeatD', args: { id: m.id }, cls: 'primary', icon: 'route', dis: f.closed });
     const badges = [statusB(f), P.badge('KYC ' + String(m.kyc || '').toLowerCase(), kycT), m.pendingTransfer ? P.badge('Transfer pending', 'warn') : '', m.shopStatus ? P.badge(m.shopStatus.s, /Closed/.test(m.shopStatus.s) ? 'crit' : 'out') : '', m.dupFlag ? P.badge('Possible duplicate', 'warn') : ''].join('');
@@ -1807,8 +1824,8 @@
     const late = freq && lastOrd != null ? lastOrd - freq.v : null;
     const freqChip = !freq || lastOrd == null ? null : react ? { h: '<span class="c5-chip up">Reactivated</span>', good: true } : inactive ? { h: `<span class="c5-chip dn">Lapsed · ${lastOrd} d since last order</span>`, good: false } : late > 0 ? { h: `<span class="c5-chip dn">▼ ${late} d past cycle</span>`, good: false } : { h: '<span class="c5-chip up">On cycle</span>', good: true };
     return `<div class="cx-kpis cx-kpis4 cx-k6s cd-k">
-      ${card('GMV · last 45 days', 'rupee', P.inr(g(pO), { full: 1 }), chip(g(pO), w.hasPrev ? g(prO) : null), `${pO.length} order${pO.length === 1 ? '' : 's'} · ${lastTxt}`, 'Delivered and open orders in the selected period (cancelled, not delivered and KAM orders excluded)')}
-      ${card('Avg order value', 'receipt', aov == null ? '—' : P.inr(aov, { full: 1 }), aov == null && aovP == null ? null : chip(aov, aovP), aov == null ? 'No qualifying orders in 45 days' : `Across ${qO.length} qualifying order${qO.length === 1 ? '' : 's'}`, 'Average value of qualifying orders in the selected period')}
+      ${card('GMV · last 30 days', 'rupee', P.inr(g(pO), { full: 1 }), chip(g(pO), w.hasPrev ? g(prO) : null), `${pO.length} order${pO.length === 1 ? '' : 's'} · ${lastTxt}`, 'Delivered and open orders in the selected period (cancelled, not delivered and KAM orders excluded)')}
+      ${card('Avg order value', 'receipt', aov == null ? '—' : P.inr(aov, { full: 1 }), aov == null && aovP == null ? null : chip(aov, aovP), aov == null ? 'No qualifying orders in 30 days' : `Across ${qO.length} qualifying order${qO.length === 1 ? '' : 's'}`, 'Average value of qualifying orders in the selected period')}
       ${card('Purchase frequency', 'clock', freq ? `~${freq.v} days` : '—', freqChip, freq ? `Typical gap · ${freq.src}` : lastOrd == null ? 'Never ordered' : `Not enough history · ${nOrd} order${nOrd === 1 ? '' : 's'} on record (needs ${minF}+)`, 'Typical days between orders. Uses the last 45 days when there are ' + minF + '+ orders, otherwise the 12-month history; not shown without enough orders.', 1)}
       ${card('Partnr share', 'shield', ps == null ? '—' : P.pct(ps), ps == null && psP == null ? null : chip(ps, psP, 1), ps == null ? 'No purchases in 45 days' : `${P.inr(pv(pO))} of ${P.inr(g(pO))}`, 'Share of this customer’s GMV from Partnr-branded products in the selected period')}
     </div>`;

@@ -232,12 +232,14 @@
     const tr = h.match(/pi2-trend[\s\S]*?<div class="pi2-hero2"><b class="num">(\d+)%<\/b>[\s\S]*?<span class="pi2-dl ([a-z]*)">([^<]*)<\/span>/);
     const W = LASTWHY && LASTWHY.worst; const PH = { vis: 'finishing their planned visits', conv: 'turning visits into orders', keep: 'keeping their regular customers ordering', win: 'winning back lapsed customers' };
     const why = W ? `, mostly because <b>${P.num(W.n - W.good)} of ${P.num(W.n)}</b> SEs are not ${PH[W.k]}` : ''; // 2 Dec user: the AI says why, briefly (verdict + cause in one sentence)
-    const s1 = gp == null ? '' : gp >= 1 ? 'Sales are <b>on or ahead of</b> where they should be by now.' : gp >= 0.9 ? `Sales are <b>a little behind</b> where they should be by now${why}.` : `Sales are <b>well behind</b> where they should be by now${why}.`;
-    const s2 = pp != null && gp != null && pp < gp - 0.03 ? `Partnr products are the main drag, because Partnr sales are at <b>${P.pct(pp)}</b> of where they should be, against <b>${P.pct(gp)}</b> for all sales.` : '';
-    const s4 = tr ? (/up|pos/.test(tr[2]) ? 'More SEs are on pace than last period, so the trend is improving.' : /dn|neg/.test(tr[2]) ? 'Fewer SEs are on pace than last period, so the gap is growing.' : '') : '';
-    const s3 = '';
-    const btn = W && W.bad.length ? `<button type="button" class="btn sm" data-act="modal" data-n="nudge" data-ses="${W.bad.map((x) => x.id).join(',')}" data-text="${esc(W.msg)}">${ic('send', 14)}Nudge the ${P.num(W.bad.length)} SEs</button>` : '';
-    return `<section class="cc5 s6 t2-sum t2-sum3 ds-ai-card"><div class="t2-s3h"><h3>${ic('sparkle', 15)}What the numbers say</h3></div><div class="t2-s3l">${[s1, s2, s3, s4].map((x) => x.trim()).filter(Boolean).map((x) => `<div class="t2-s3i">${x}</div>`).join('')}</div>${btn ? `<div class="t2-s3f">${btn}</div>` : ''}</section>`;
+    /* 23 Dec, Figma "AI card" (at most two AI insights): each insight has a title that says the finding, one line of reason and
+       one button. The trend line is not repeated here; the graph beside it shows it. */
+    const why2 = W ? `Mostly because ${P.num(W.n - W.good)} of ${P.num(W.n)} SEs are not ${PH[W.k]}.` : 'Every driver of GMV is on track.';
+    const i1 = gp == null ? null : { t: gp >= 1 ? 'Sales are on or ahead of where they should be' : gp >= 0.9 ? 'Sales are a little behind where they should be' : 'Sales are well behind where they should be', w: why2,
+      b: W && W.bad.length ? `<button type="button" class="btn" data-act="modal" data-n="nudge" data-ses="${W.bad.map((x) => x.id).join(',')}" data-text="${esc(W.msg)}">Nudge the ${P.num(W.bad.length)} SEs</button>` : '' };
+    const i2 = pp != null && gp != null && pp < gp - 0.03 ? { t: 'Partnr products are the main drag', w: `Partnr sales are at ${P.pct(pp)} of where they should be, against ${P.pct(gp)} for all sales.`, b: '<a class="btn" href="#/products2">See Partnr sales</a>' }
+      : tr ? { t: /up|pos/.test(tr[2]) ? 'The trend is improving' : 'The gap is growing', w: /up|pos/.test(tr[2]) ? 'More SEs are on pace than last period.' : 'Fewer SEs are on pace than last period.', b: '' } : null;
+    return `<section class="cc5 s6 t2-sum t2-sum3 ds-ai-card tf-ai"><div class="t2-s3h"><h3>${ic('sparkle', 20)}What the numbers say</h3></div><div class="t2-s3l">${[i1, i2].filter(Boolean).map((x) => `<div class="t2-s3i tf-aii"><span class="tf-ait"><b>${esc(x.t)}</b><span>${esc(x.w)}</span></span>${x.b}</div>`).join('')}</div></section>`;
   }
   // Cohort pop-up on the new page: a plain list of the cohort's SEs, "Behind" tag where it applies, AI names the 3 who need help
   const cohOrig = P.modals.tmCohM;
@@ -297,14 +299,14 @@
       { k: 'name', l: 'SE', w: '192px', v: (s) => s.name, r: (s) => who(s, esc(P.storeName(s.store).replace(/ \(.*\)/, ''))) /* 11 Dec user: no cohort name, the photo ring shows it */ }, // 24 Nov: dark store sits under the name, to make room for the new columns
       { k: 'sales', l: 'GMV', num: 1, w: '120px', v: (s) => ratio(sv(s, 'gmv'), sv(s, 'tgt')), r: (s) => vt(sv(s, 'gmv'), sv(s, 'tgt'), P.inr), tip: 'GMV / the target expected by now (red when under 90%)' },
       { k: 'pgmv', l: 'Partnr GMV', num: 1, w: '120px', v: (s) => ratio(sv(s, 'partnr'), sv(s, 'ptgt')), r: (s) => vt(sv(s, 'partnr'), sv(s, 'ptgt'), P.inr), tip: 'Partnr GMV / the Partnr target expected by now (red when under 90%)' },
-      { k: 'qord', l: 'Qualifying orders', num: 1, w: '96px', v: (s) => ratio(sv(s, 'qorders'), qT(s)), r: (s) => vt(sv(s, 'qorders'), qT(s), (v) => P.num(v, 0)), tip: 'Orders of ₹1,500 or more, not cancelled or returned / target expected by now' },
+      { k: 'qord', l: 'Qualifying', num: 1, w: '96px', v: (s) => ratio(sv(s, 'qorders'), qT(s)), r: (s) => vt(sv(s, 'qorders'), qT(s), (v) => P.num(v, 0)), tip: 'Orders of ₹1,500 or more, not cancelled or returned / target expected by now' },
       // 24 Nov user: New customers (a target KPI), AOV, visit and call time, returns and projected incentive (feature list CM-70)
-      { k: 'newc', l: 'New customers', num: 1, w: '96px', v: (s) => sv(s, 'newc'), r: (s) => vt(Math.round(sv(s, 'newc')), newT(s), (v) => (v < 10 && v % 1 ? (Math.round(v * 10) / 10).toFixed(1) : P.num(v, 0))), tip: 'First-time customers in the period / target expected by now' },
+      { k: 'newc', l: 'New', num: 1, w: '96px', v: (s) => sv(s, 'newc'), r: (s) => vt(Math.round(sv(s, 'newc')), newT(s), (v) => (v < 10 && v % 1 ? (Math.round(v * 10) / 10).toFixed(1) : P.num(v, 0))), tip: 'First-time customers in the period / target expected by now' },
       // 24 Nov user: reactivation is a target too
       { k: 'react', l: 'Reactivated', num: 1, w: '96px', v: (s) => sv(s, 'react'), r: (s) => vt(Math.round(sv(s, 'react')), reactT(s), (v) => (v < 10 && v % 1 ? (Math.round(v * 10) / 10).toFixed(1) : P.num(v, 0))), tip: 'Lapsed customers who ordered again in the period / target expected by now' },
       { k: 'pace', l: 'Pace', v: (s) => { const p = sePace(s); return p == null ? 9 : p; }, r: (s) => paceCell2(sePace(s)), tip: PACE_TIP, w: '150px' },
       /* 10 Dec user: Needs attention sits last, before Action, and is wide */ { k: 'flag', l: 'Needs attention', v: (s) => -(MIX.get(s.id) ?? 999), r: tagCell, w: '188px', tip: 'Critical first, then needs attention, behind pace, on pace and ahead' },
-      { k: 'menu', l: 'Action', nosort: 1, r: (s) => (away(s) ? '' : actBtns(s, '')) },
+      { k: 'menu', l: '', nosort: 1, r: (s) => (away(s) ? '' : actBtns(s, '')) }, /* 23 Dec Figma: no header over the call and nudge buttons */
     ];
   }
   P.table = function (cfg) {
@@ -336,7 +338,7 @@
     return P.ses().filter((x) => !away(x)).filter((x) => { const lw = x.p.lweek || {}, tw = x.p.week || {}; const a = lw.tgt ? lw.gmv / lw.tgt : 1, b = tw.tgt ? tw.gmv / tw.tgt : 1; return wk <= 2 ? a < pct && b < pct && (x.pace || 1) < pct : a < pct && b < pct; })
       .map((x) => { const H = P.seHealth ? P.seHealth(x) : { PAR: [] }; const weak = H.PAR.slice().sort((p1, p2) => p1.v - p2.v).slice(0, 2); return { s: x, weak, st: CO[x.id] || 'flagged', pace: x.pace || 0 }; }).sort((p1, p2) => p1.pace - p2.pace); };
   const coachSection = () => { const xs = coachRows(); const L = { flagged: 'Flagged', planned: 'Coaching planned', improved: 'Improved' };
-    return `<section class="card t2-co"><div class="t2-hph"><h3>Coaching list</h3><span class="muted">Under ${P.pct(+(P.cfg ? P.cfg('pip_pct') : 0.8) || 0.8)} of target ${+(P.cfg ? P.cfg('pip_flag_wk') : 2) || 2} weeks in a row · ${xs.length} SE${xs.length === 1 ? '' : 's'}</span></div>
+    return `<section class="card t2-co"><div class="t2-hph"><h3 title="Under ${P.pct(+(P.cfg ? P.cfg('pip_pct') : 0.8) || 0.8)} of target ${+(P.cfg ? P.cfg('pip_flag_wk') : 2) || 2} weeks in a row · ${xs.length} SE${xs.length === 1 ? '' : 's'}">Coaching list</h3></div>
       ${xs.length ? `<div class="t2-mt"><table class="t2-tbl"><thead><tr><th>SE</th><th>Month pace</th><th>Pattern</th><th>Status</th><th>Action</th></tr></thead><tbody>${xs.map((r) => `<tr><td>${who(r.s, esc(P.storeName(r.s.store)))}</td><td class="num"><b class="${r.pace < 0.7 ? 'neg' : ''}">${P.pct(r.pace)}</b></td><td>${r.weak.length ? 'Weakest on ' + r.weak.map((w) => esc(w.l.toLowerCase())).join(' and ') : '—'}</td><td><span class="t2-cst ${r.st}">${L[r.st]}</span></td><td class="act">${r.st === 'flagged' ? `<button type="button" class="btn sm" data-act="t2coach" data-se="${r.s.id}" data-v="planned">Plan coaching</button>` : r.st === 'planned' ? `<button type="button" class="btn sm" data-act="t2coach" data-se="${r.s.id}" data-v="improved">Mark improved</button>` : `<button type="button" class="btn sm" data-act="t2coach" data-se="${r.s.id}" data-v="flagged">Reopen</button>`}</td></tr>`).join('')}</tbody></table></div>` : P.empty('No one to coach right now', 'No SE has been behind target two weeks in a row.', 'check')}</section>`; };
   P.A.t2coach = (d) => { CO[d.se] = d.v; P.toast(d.v === 'planned' ? 'Coaching planned · it shows on the SE profile' : d.v === 'improved' ? 'Marked improved' : 'Back on the coaching list'); };
   // 24 Nov user: reassign a deactivated SE's customers (CM-39) · the one reassignment the client lets the CM make.
@@ -489,8 +491,11 @@
     const kpiRow = (ses) => { const k = PK(); const A = perAgg(ses, k); const m = A.multi;
       const of = { cin: A.sch, nci: A.sch, lv: ses.length, beh: A.sch };
       const card = (key) => { const v = KD[key].f(A); const tone = (key === 'nci' || key === 'beh') && v >= 0.5 ? 'crit' : '';
-        return P.kpiCard({ l: KD[key].l, icon: KD[key].icon, v: `${fa(v, m)}<small class="t4-of">/ ${fa(of[key], m)}${m ? ' a day' : ''}</small>`, foot: [], tone, t: `${KD[key].t}. ${m ? 'Average per working day (Mon to Sat), ' + PERL[k].toLowerCase() : PERL[k]}. Click for the breakdown.` })
-          .replace('<div class="c5-pace"></div>', '')
+        /* 23 Dec, Figma "Final · My Team" (Main KPI): value / total, a progress bar and an On pace / Behind pace line. Longer periods
+           still show the daily average (said in the tooltip and the pop-up), without "a day" beside the number. */
+        const sh = of[key] > 0 ? v / of[key] : 0; const ok = key === 'cin' ? sh >= BEH : sh <= 0.1;
+        return P.kpiCard({ l: KD[key].l, icon: KD[key].icon, v: `${fa(v, m)}<small class="t4-of">/ ${fa(of[key], m)}</small>`, foot: [], tone, t: `${KD[key].t}. ${m ? 'Average per working day (Mon to Sat), ' + PERL[k].toLowerCase() : PERL[k]}. Click for the breakdown.` })
+          .replace('<div class="c5-pace"></div>', `<span class="tg2-cb" hidden><i style="width:${(Math.min(1, sh) * 100).toFixed(1)}%"></i></span><span class="ov-kw" hidden>${ok ? 'On pace' : 'Behind pace'}</span>`)
           .replace(/^<div class="cc5 c5-kpi s3 c5-kpi-static/, `<div role="button" tabindex="0" data-act="modal" data-n="t4k" data-k="${key}" class="cc5 c5-kpi s3 c5-kpi-static t4-kc`); };
       return `<div class="c5-row tm-kpis6 tm12-kpis t4-kpis">${['cin', 'nci', 'lv', 'beh'].map(card).join('')}</div>`; };
     P.modals.t4k = (m) => { const key = KD[m.k] ? m.k : 'cin'; const k = PK(); const ses = P.ses(); const A = perAgg(ses, k);
@@ -529,13 +534,18 @@
       const arc = (a1, a2, ro, ri) => { const p = (r, a) => [(C + r * Math.cos(a)).toFixed(2), (C + r * Math.sin(a)).toFixed(2)]; const lg = a2 - a1 > Math.PI ? 1 : 0; const [x1, y1] = p(ro, a1), [x2, y2] = p(ro, a2), [x3, y3] = p(ri, a2), [x4, y4] = p(ri, a1);
         return `M${x1} ${y1}A${ro} ${ro} 0 ${lg} 1 ${x2} ${y2}L${x3} ${y3}A${ri} ${ri} 0 ${lg} 0 ${x4} ${y4}Z`; };
       const defs = rows.map((r, i) => `<linearGradient id="t4g${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${tint(r.col, 0.45)}"/><stop offset="1" stop-color="${r.col}"/></linearGradient>`).join('');
-      const paths = rows.map((r, i) => { const sw = (r.n / Math.max(1, N)) * Math.PI * 2; const a1 = a0 + gap / 2, a2 = a0 + Math.max(sw - gap / 2, gap); a0 += sw; const on = r === sel; const ro = on ? R + 7 : R, ri = on ? R - W - 2 : R - W;
+      const paths = rows.map((r, i) => { const sw = (r.n / Math.max(1, N)) * Math.PI * 2; const a1 = a0 + gap / 2, a2 = a0 + Math.max(sw - gap / 2, gap); a0 += sw; const on = r === sel; const ro = R, ri = R - W; /* 23 Dec Figma: same width; the chosen cohort solid, the rest pale */
         const d = rows.length === 1 ? `M${C} ${C - ro}A${ro} ${ro} 0 1 1 ${C - 0.01} ${C - ro}L${C - 0.01} ${C - ri}A${ri} ${ri} 0 1 0 ${C} ${C - ri}Z` : arc(a1, a2, ro, ri);
-        return `<path d="${d}" fill="url(#t4g${i})" class="t4-sl${on ? ' sel' : ''}" data-act="t4coh" data-c="${esc(r.c)}" data-l="${esc(r.l)}" data-n="${r.n}" data-sh="${Math.round((r.n / Math.max(1, N)) * 100)}%" tabindex="0" role="radio" aria-checked="${on}" aria-label="${esc(r.l)}: ${r.n} SEs"></path>`; }).join('');
-      return `<svg class="t4-dsvg" viewBox="0 0 200 200" width="232" height="232" role="radiogroup" aria-label="Cohorts"><defs>${defs}</defs>${paths}</svg>`; };
-    const cohTiles = (r) => `<div class="t4-cp" data-cp="${esc(r.c)}"><div class="t4-cph"><b>${esc(r.l)}${r.c === 'None' ? '' : ' cohort'}</b><span>${P.num(r.n)} SEs · against what's expected by now</span></div>
-        <div class="t4-tls">${r.ks.map((x, i) => { const w = x.p == null ? 0 : Math.min(1, x.p);
-          return `<div class="t4-tl${i < 2 ? ' w' : ''}" title="${esc(x.l)}: ${esc(x.f(x.a))} of ${esc(x.f(x.e))} expected by now"><span class="t4-tlh"><span class="l">${esc(x.l)}</span></span><span class="t4-tlv"><span class="v"><b>${x.f(x.a)}</b><small>/ ${x.f(x.e)}</small></span><b class="p">${x.p == null ? 'N/A' : P.pct(x.p)}</b></span>${P.dsBar(x.p, `${x.l}: ${P.pct(x.p || 0)} of what's expected by now`)}</div>`; void w; }).join('')}</div></div>`;
+        return `<path d="${d}" fill="${on ? r.col : tint(r.col, 0.62)}" class="t4-sl${on ? ' sel' : ''}" data-act="t4coh" data-c="${esc(r.c)}" data-l="${esc(r.l)}" data-n="${r.n}" data-sh="${Math.round((r.n / Math.max(1, N)) * 100)}%" tabindex="0" role="radio" aria-checked="${on}" aria-label="${esc(r.l)}: ${r.n} SEs"></path>`; }).join('');
+      return `<svg class="t4-dsvg" viewBox="0 0 200 200" width="184" height="184" role="radiogroup" aria-label="Cohorts"><defs>${defs}</defs>${paths}</svg>`; };
+    /* 23 Dec, Figma "Final · My Team" (Progress row): name, bar with the due-by-now line, value / expected by now, percent.
+       The bar is the share of the month's target done; the dark line is where it should be by now. */
+    const cohTiles = (r) => { const fr = Math.max(0.05, Math.min(1, (D.elapsedDays || 1) / (D.monthDays || 25)));
+      const tn = (p) => (p == null ? '' : rp(p) < 0.6 ? 'bad' : rp(p) < BEH ? 'warn' : 'good');
+      return `<div class="t4-cp tf-cp" data-cp="${esc(r.c)}"><div class="t4-cph"><b>${esc(r.l)}${r.c === 'None' ? '' : ' cohort'}</b><span>${P.num(r.n)} SEs · against what’s expected by now</span></div>
+        <div class="tf-prs">${r.ks.map((x) => `<div class="tf-pr" title="${esc(x.l)}: ${esc(x.f(x.a))} of ${esc(x.f(x.e))} expected by now"><span class="tf-prl">${esc(x.l)}</span>
+          <span class="tf-prb"><span class="tf-prt"><i class="${tn(x.p)}" style="width:${x.p == null ? 0 : (Math.min(1, x.p * fr) * 100).toFixed(1)}%"></i></span><span class="tf-prd" style="left:${(fr * 100).toFixed(1)}%"></span></span>
+          <span class="tf-prv"><b>${x.f(x.a)}</b><small>/ ${x.f(x.e)}</small></span><b class="tf-prp ${tn(x.p)}">${x.p == null ? 'N/A' : P.pct(x.p)}</b></div>`).join('')}</div></div>`; };
     const cohCard = (ses) => {
       const rows = ['Yellow', 'Orange', 'Blue', 'Green', 'None'].map((c) => { const xs = ses.filter((s) => s.cohort === c); const ks = cohKs(xs); const ps = ks.map((x) => x.p).filter((x) => x != null);
         return { c, l: c === 'None' ? 'No target' : c, xs, n: xs.length, col: c === 'None' ? '#c3cad6' : (D.cohorts[c] || {}).color || '#9aa3b8', ks, avg: ps.length ? ps.reduce((a, b) => a + b, 0) / ps.length : 9 }; }).filter((r) => r.n);
@@ -544,7 +554,7 @@
       const N = ses.length; const sh = (n) => Math.round((n / Math.max(1, N)) * 100) + '%';
       return `<section class="card t4-coh"><div class="t4-h"><h3>Team by cohort</h3></div>
         <div class="t4-cb"><div class="t4-dn">${donut4(rows, N, sel)}<span class="t4-dc" data-def="${P.num(N)}|SEs"><b>${P.num(N)}</b><small>SEs</small></span></div>
-          <div class="t4-cl" role="radiogroup" aria-label="Cohort">${rows.map((r) => `<button type="button" class="t4-cr${r === sel ? ' on' : ''}" role="radio" aria-checked="${r === sel}" data-act="t4coh" data-c="${esc(r.c)}" style="--c:${r.col}"><i class="t4-sw"></i><span>${esc(r.l)}${r.c === 'None' ? '' : ' cohort'}</span><b class="cn">${P.num(r.n)}</b><small class="cs">${sh(r.n)}</small></button>`).join('')}</div></div>
+          <div class="t4-cl" role="radiogroup" aria-label="Cohort">${rows.map((r) => `<button type="button" class="t4-cr${r === sel ? ' on' : ''}" role="radio" aria-checked="${r === sel}" data-act="t4coh" data-c="${esc(r.c)}" style="--c:${r.col}"><i class="t4-sw"></i><span>${esc(r.l)}${r.c === 'None' ? '' : ' cohort'}</span><span class="tf-sp"></span><b class="cn">${P.num(r.n)}</b><small class="cs">${sh(r.n)}</small></button>`).join('')}</div></div>
         <div class="t4-cps">${cohTiles(sel)}</div></section>`; };
     // 10 Dec user (3rd): a cohort is chosen by clicking its slice; hovering only names it in the centre of the donut
     if (!P._t4hov2) { P._t4hov2 = 1;
@@ -568,11 +578,13 @@
       if (n === 1) return call ? `<button type="button" class="btn sm" data-act="modal" data-n="call" data-se="${esc(g.xs[0].id)}">${ic('phone', 14)}Call ${esc(first(g.xs[0]))}</button>` : nudgeAll(g.xs, g.msg);
       return call ? `<button type="button" class="btn sm" data-act="modal" data-n="t4g" data-k="${esc(g.k)}">${ic('phone', 14)}Call ${P.num(n)} SEs</button>` : nudgeAll(g.xs, g.msg, `Nudge all ${P.num(n)}`); };
     const needsCard = () => { const L = attn(); const ids = new Set(); L.forEach((g) => g.xs.forEach((s) => ids.add(s.id)));
-      const rows = L.map((g) => `<div class="t4-g" role="button" tabindex="0" data-act="modal" data-n="t4g" data-k="${esc(g.k)}" aria-label="${esc(g.t)}: see the SEs">
-          <div class="t4-gt"><b>${esc(g.t)}</b>${g.pri === 'C' ? '<span class="t4-tag crit">Critical</span>' : '<span class="t4-tag act">High</span>'}</div>
-          <div class="t4-gw">${esc(g.why(g.xs))}</div>
-          <div class="t4-gf" data-stop="1"><span class="t4-fc">${g.xs.map((s) => P.av(s.name, s.photo, 'sm')).join('')}</span>${grpCta(g)}</div></div>`).join('');
-      return `<section class="card t4-needs"><div class="t4-h"><h3>Needs your attention</h3>${L.length ? `<a class="cc-va ds-va t4-va" href="#/actions?tab=spocs">View All (${P.num(ids.size)})</a>` : ''}</div>
+      /* 23 Dec, Figma "Needs attention card" + "Needs attention item": alert icon, title, one line of why, one button. No tags,
+         no photos and no View All (Figma). The row still opens the group's SEs. */
+      const rows = L.map((g) => `<div class="t4-g tf-na" role="button" tabindex="0" data-act="modal" data-n="t4g" data-k="${esc(g.k)}" aria-label="${esc(g.t)}: see the SEs">
+          <span class="tf-nai">${ic('alert', 18)}</span><span class="tf-nat"><b>${esc(g.t)}</b><span>${esc(g.why(g.xs))}</span></span>
+          <span class="tf-nab" data-stop="1">${grpCta(g).replace(/<svg[\s\S]*?<\/svg>/, '')}</span></div>`).join('');
+      void ids;
+      return `<section class="card t4-needs tf-needs"><div class="t4-h tf-nah">${ic('alert', 24)}<h3>Needs your attention</h3></div>
         <div class="t4-gl">${rows || P.empty('No one needs you right now', 'Every SE is checked in, active and on pace.', 'check')}</div></section>`; };
     P.modals.t4g = (m) => { const g = attn().find((x) => x.k === m.k); if (!g) return { title: 'Needs your attention', body: P.empty('No one here any more', 'This group cleared since the page loaded.', 'check') };
       return { title: esc(g.t), sub: `${P.num(g.xs.length)} SE${g.xs.length === 1 ? '' : 's'} · ${esc(g.why(g.xs))}`, wide: true,
@@ -610,7 +622,7 @@
       const T = rows.length ? (() => { const A = perAgg(ses, PK()); const o = { A, gmv: sum(rows, (r) => r.gmv), tgt: sum(rows, (r) => r.tgt), pg: sum(rows, (r) => r.pg), pt: sum(rows, (r) => r.pt), q: sum(rows, (r) => r.q), qt: sum(rows, (r) => r.qt), nw: sum(rows, (r) => r.nw), nt: sum(rows, (r) => r.nt), rc: sum(rows, (r) => r.rc), rt: sum(rows, (r) => r.rt) }; o.p = paceOf([[o.gmv, o.tgt], [o.pg, o.pt], [o.q, o.qt], [o.nw, o.nt], [o.rc, o.rt]]); return o; })() : null;
       if (T) { const cells = [`<span class="t4-nm"><b>Total</b><small>${esc(P.scopeLabel())}</small></span>`, cinCell(T.A), vt(T.gmv, T.tgt, P.inr), vt(T.pg, T.pt, P.inr), vt(T.q, T.qt, nf), vt(T.nw, T.nt, nf), vt(T.rc, T.rt, nf), paceCell(T.p)];
         t = t.replace('</tbody></table>', `</tbody><tfoot><tr class="t4-tot">${cells.map((c, i) => `<td class="${cols[i].num ? 'num' : ''}">${c}</td>`).join('')}</tr></tfoot></table>`); }
-      if (ai) t = t.replace('<div class="tscroll"', ai + '<div class="tscroll"');
+      if (ai) t = t.replace('<div class="tscroll"', ai.replace(/<\/?b\b[^>]*>/g, '') + '<div class="tscroll"'); /* 23 Dec Figma: the AI line is plain text */
       return `<section class="card t4-tc">${t}</section>`; };
     P.A.t4tg = (d) => { S4.tg = d.v === 'city' ? 'city' : 'store'; };
 
@@ -627,14 +639,17 @@
         const gap = rate < tRate - 0.05 ? ['crit', 'Attendance'] : ws.length && beh.length / ws.length > Math.max(0.4, tBehP + 0.1) ? ['warn', 'Sales'] : ['pos', 'On track'];
         return { id, xs, name: (D.cityById[id] || {}).name || id, stores: new Set(xs.map((s) => s.store)).size, days, rate, beh, ws, gap, score: (tRate - rate) * 2 + (ws.length ? beh.length / ws.length : 0) }; })
         .sort((a, b) => b.score - a.score);
-      const bar = (r) => { const t = SEGC.reduce((a, [c]) => a + r.days[c], 0) || 1; return `<span class="t4-sb" title="${SEGC.map(([c, l]) => `${l}: ${P.num(r.days[c])} SE-days`).join(' · ')}">${SEGC.map(([c, , col]) => (r.days[c] ? `<i style="flex:${r.days[c] / t};background:${col}"></i>` : '')).join('')}</span>`; };
+      /* 23 Dec, Figma "Attendance bar": solid parts 24 tall, 2 apart, the count inside each part that has room; hover shows the split */
+      const SOL = { P: '#3daf78', L: '#e0a526', A: '#e5554a', LV: '#9ca3af' };
+      const bar = (r) => { const t = SEGC.reduce((a, [c]) => a + r.days[c], 0) || 1;
+        return `<span class="t4-sb tf-sb">${SEGC.map(([c]) => (r.days[c] ? `<i style="flex:${r.days[c] / t};background:${SOL[c]}">${r.days[c] / t >= 0.04 ? `<em data-fx="1">${P.num(r.days[c])}</em>` : ''}</i>` : '')).join('')}<span class="tf-tip" role="tooltip"><b>${esc(r.name)} · ${P.num(t)} SE-days</b>${SEGC.map(([c, l]) => `<span><i style="background:${SOL[c]}"></i>${l}<em>${P.num(r.days[c])} · ${P.pct(r.days[c] / t)}</em></span>`).join('')}</span></span>`; };
       const head = `<div class="t4-cyr hd" role="row"><span role="columnheader">City</span><span role="columnheader">Attendance · ${esc(PERL[k].toLowerCase())}</span><span role="columnheader">Check-in rate</span><span role="columnheader">Behind pace</span><span role="columnheader">Main gap</span></div>`;
       const body = rows.map((r) => { const dv = Math.round((r.rate - tRate) * 100);
         return `<div class="t4-cyr" role="row" tabindex="0" data-act="modal" data-n="t4city" data-c="${esc(r.id)}" aria-label="${esc(r.name)}: see the SEs"><span role="cell" class="t4-nm"><b>${esc(r.name)}</b><small>${P.num(r.stores)} dark store${r.stores === 1 ? '' : 's'} · ${P.num(r.xs.length)} SEs</small></span><span role="cell">${bar(r)}</span>
-          <span role="cell" class="num"><b class="${r.rate < tRate - 0.05 ? 'neg' : ''}">${P.pct(r.rate)}</b><small class="t4-dv">${dv === 0 ? 'Team average' : `${dv > 0 ? '+' : '−'}${Math.abs(dv)} pts vs team`}</small></span>
+          <span role="cell" class="num"><b class="${r.rate < tRate - 0.05 ? 'neg' : ''}">${P.pct(r.rate)}</b><small class="t4-dv">${dv === 0 ? 'Team average' : `${dv > 0 ? '+' : '−'}${Math.abs(dv)}% vs team`}</small></span>
           <span role="cell" class="num"><b class="${r.ws.length && r.beh.length / r.ws.length > 0.4 ? 'neg' : ''}">${P.num(r.beh.length)}</b><small>/ ${P.num(r.ws.length)}</small></span>
-          <span role="cell"><span class="t4-tag ${r.gap[0]}">${r.gap[1]}</span></span></div>`; }).join('');
-      return `<section class="card t4-city"><div class="t4-h"><h3>Team by city</h3><span class="t4-lg">${SEGC.map(([, l, c]) => `<span><i style="background:${c}"></i>${l}</span>`).join('')}</span></div>
+          <span role="cell"><span class="t4-tag tf-dot ${r.gap[0]}">${r.gap[1]}</span></span></div>`; }).join('');
+      return `<section class="card t4-city"><div class="t4-h"><h3>Team by city</h3><span class="t4-lg">${SEGC.map(([c0, l]) => `<span><i style="background:${SOL[c0]}"></i>${l}</span>`).join('')}</span></div>
         <div class="t4-cyt" role="table" aria-label="Team by city">${head}${body || ''}</div>${rows.length ? '' : P.empty('No SEs match these filters', 'Clear a page filter to see the cities.', 'users')}</section>`; };
     P.modals.t4city = (m) => { const xs = P.ses().filter((s) => s.city === m.c); const k = PK(); const ds = daysOf(k).filter((d) => k === 'today' || k === 'yday' || !isSun(d));
       const rows = xs.map((s) => { let w = 0, c = 0; ds.forEach((d) => { const st = dSt(s, d); if (st === 'WO' || st === 'LV') return; w++; if (st === 'P' || st === 'L') c++; }); return { s, w, c, p: sv(s, 'tgt') > 0 ? sv(s, 'gmv') / sv(s, 'tgt') : null }; }).sort((a, b) => (a.w ? a.c / a.w : 1) - (b.w ? b.c / b.w : 1) || (a.p || 0) - (b.p || 0));
@@ -664,10 +679,17 @@
       const WD = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']; const scope = one ? days.filter((x) => x.d === pick) : days; const all = scope.filter((x) => x.r != null); const tot = all.length ? all.reduce((a, x) => a + x.r, 0) / all.length : null;
       const avg = [0, 1, 2, 3, 4, 5, 6].map((q) => { const xs = days.filter((x) => wd(x) === q && x.r != null); return xs.length ? xs.reduce((a, x) => a + x.r, 0) / xs.length : null; });
       const lo = avg.map((v, q) => [v, q]).filter(([v]) => v != null).sort((a, b) => a[0] - b[0])[0]; const showWd = days.length >= 10;
-      return `<section class="card t4-cal"><div class="t4-h"><h3>Team attendance · ${esc(one ? 'last 7 days' : PERL[k].toLowerCase())}</h3></div>
-        <div class="t4-cst"><b>${tot == null ? '—' : P.pct(tot)}</b><span>${one ? `check-in rate ${esc(dLbl(pick).toLowerCase())} (outlined)` : 'average check-in rate'}${showWd && lo ? ` · weakest day: <strong>${WD[lo[1]]}</strong> (${P.pct(lo[0])})` : ''}</span></div>
-        <div class="t4-cg"><div class="t4-cw">${WD.map((x) => `<span>${x}</span>`).join('')}</div><div class="t4-cc">${cells.map(cell).join('')}</div>
-        ${showWd ? `<div class="t4-cw t4-ca">${avg.map((v, q) => `<span class="${lo && lo[1] === q ? 'lo' : ''}">${v == null ? '—' : P.pct(v)}</span>`).join('')}</div>` : ''}</div></section>`; };
+      /* 23 Dec, Figma "Team attendance" (Heat cell): title left, the average and weakest day right; each day shows its rate and its
+         date, green with an up arrow when above the team average, red with a down arrow when 3 points or more below; no weekday averages. */
+      const AR = void 0 && { up: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4.2 3H9v4.8"/></svg>', dn: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 4.2V9H4.2"/></svg>' };
+      const hcell = (x) => { if (!x) return '<span class="tf-hc e"></span>'; const dl = `${DOW[x.dt.getDay()]} ${x.dt.getDate()}`; if (x.r == null) return `<span class="tf-hc off" title="${esc(dl)}: nobody scheduled"><b>Off</b><small>${esc(dl)}</small></span>`;
+        const t = tot == null ? '' : x.r >= tot + 0.005 ? 'up' : x.r <= tot - 0.03 ? 'dn' : '';
+        return `<span class="tf-hc ${t}" role="button" tabindex="0" data-act="modal" data-n="t4day" data-d="${x.d}" title="${esc(dl)}: ${x.cin} of ${x.sch} checked in · ${x.late} late · ${x.nci} not checked in · ${x.lv} on leave"><b data-fx="1">${P.pct(x.r)}</b><small data-fx="1">${esc(dl)}</small></span>`; };
+      const wk = []; for (let i = 0; i < cells.length; i += 7) wk.push(cells.slice(i, i + 7));
+      const PS = { l7: 'Last 7 days', week: 'This week', mtd: 'MTD' };
+      void showWd; void avg; void cell;
+      return `<section class="card t4-cal tf-cal"><div class="t4-h tf-calh"><h3>Team attendance · ${esc(PS[k] || PERL[k])}</h3><span class="tf-cals"><b data-fx="1">${tot == null ? '—' : P.pct(tot)}</b><span>Average check-in rate${lo ? ` · Weakest day: ${WD[lo[1]]} (${P.pct(lo[0])})` : ''}</span></span></div>
+        <div class="tf-calg"><div class="tf-calw">${WD.map((x) => `<span>${x.toUpperCase()}</span>`).join('')}</div>${wk.map((w) => `<div class="tf-calr">${w.map(hcell).join('')}</div>`).join('')}</div></section>`; };
     P.modals.t4day = (m) => { const d = +m.d || 0; const ses = P.ses(); const c = dayAgg(ses, d); const miss = ses.filter((s) => dSt(s, d) === 'A'), late = ses.filter((s) => dSt(s, d) === 'L'), lv = ses.filter((s) => dSt(s, d) === 'LV');
       const sec = (t, xs, note) => (xs.length ? `<h4 class="t4-mh">${t} · ${xs.length}</h4><div class="t2-mt"><table class="t2-tbl"><tbody>${xs.map((s) => `<tr><td>${who(s, esc(P.storeName(s.store).replace(/ \(.*\)/, '')))}</td><td>${note}</td><td class="act">${away(s) ? '' : actBtns(s, '')}</td></tr>`).join('')}</tbody></table></div>` : '');
       return { title: `Attendance · ${esc(dLbl(d))}`, sub: `${c.cin} of ${c.sch} checked in (${P.pct(c.sch ? c.cin / c.sch : 0)})`, wide: true,
@@ -903,7 +925,7 @@
   P.seHealth = (s) => health(s);
   P.modals.t3hs = (m) => { const s = D.seById[m.se]; const H = health(s);
     return { title: `Health score · ${esc(s.name)}`, sub: `${H.score} of 100 · month to date · the client's 13 parameters · weights are a proposal`,
-      body: `<div class="t3-hpx"><div><span>Persona</span><b>${esc(H.persona[0])}</b><small>${esc(H.persona[1])}</small></div><div><span>Strengths</span>${H.strengths.length ? H.strengths.map((x) => `<b class="ok">${esc(x.l)}</b>`).join('') : '<small>None stand out yet</small>'}</div><div><span>Risks</span>${H.risks.length ? H.risks.map((x) => `<b class="rk">${esc(x.l)}</b>`).join('') : '<small>No weak spots</small>'}</div></div><div class="t3-hp">${H.PAR.map((x) => `<div class="t3-hpr"><span class="l">${esc(x.l)}<small>${esc(x.d)}</small></span><span class="b"><i style="width:${(x.v * 100).toFixed(0)}%"></i></span><span class="p num">${x.pts}<small> / ${x.w}</small></span></div>`).join('')}</div>` }; };
+      body: `<div class="t3-hpx"><div><span>Persona</span><b>${esc(H.persona[0])}</b><small>${esc(H.persona[1])}</small></div><div><span>Strengths</span>${H.strengths.length ? H.strengths.map((x) => `<b class="ok">${esc(x.l)}</b>`).join('') : '<small>None stand out yet</small>'}</div><div><span>Risks</span>${H.risks.length ? H.risks.map((x) => `<b class="rk">${esc(x.l)}</b>`).join('') : '<small>No weak spots</small>'}</div></div><div class="t3-hp">${H.PAR.map((x) => `<div class="t3-hpr"><span class="l">${esc(x.l)}<small>${esc(x.d)}</small></span><span class="b"><i class="${x.v < 0.5 ? 'bad' : ''}" style="width:${(x.v * 100).toFixed(0)}%"></i></span><span class="p num">${x.pts}<small> / ${x.w}</small></span></div>`).join('')}</div>` }; };
 
   // one AI line for the page: a verdict, the main reason, one action
   function verdict(s, k, M) {
@@ -1159,7 +1181,9 @@
         const at = (sec, fn) => { const f = P.S.f, o = f.period, w = P.S.tm.spDw, m = P.S.tm.vcm; f.period = secP(sec); P.S.tm.spDw = dwFor(secP(sec)); try { return fn(); } finally { f.period = o; P.S.tm.spDw = w; P.S.tm.vcm = m; } };
         const list = (sec, mode, title) => at(sec, () => { P.S.tm.vcm = mode; const x = sub('vc'); return bodyOf(vcTab(x, s)).replace(/<div class="sp-vch"><h3>Visits &amp; calls<\/h3><\/div>/, `<div class="sp-vch"><h3>${title}</h3></div>${pick(sec)}`).replace('<section class="card"', `<section id="sp-${mode}s" class="card"`); });
         const ords = at('o', () => bodyOf(ordersTab(sub('orders'), s)).replace(/<h3>Orders<\/h3><div class="sub">([^·]*·[^·]*?) ·[\s\S]*?<\/div><\/div><span class="sp"><\/span>/, `<h3>Orders placed</h3><div class="sub">$1</div></div><span class="sp"></span>${pick('o')}`).replace('<section class="card"><div class="ds-sh">', '<section id="sp-orders" class="card"><div class="ds-sh">'));
-        const i = h.indexOf('<div class="sp2-body">'); const r = i >= 0 ? takeEl(h, i, 'div') : null; if (r) h = h.slice(0, r[1] - 6) + list('v', 'visit', 'Visits') + list('c', 'call', 'Calls') + ords + (P.bpWhy ? P.bpWhy(s) : '') + h.slice(r[1] - 6);
+        /* 23 Dec · Figma 301:3794: Orders placed first, then How these orders came in */
+        const srcLast = (o) => { const j = o.indexOf('<section class="card t3-c t3-src"'); const q = j >= 0 ? takeEl(o, j, 'section') : null; return q ? o.slice(0, q[0]) + o.slice(q[1]) + o.slice(q[0], q[1]) : o; };
+        const i = h.indexOf('<div class="sp2-body">'); const r = i >= 0 ? takeEl(h, i, 'div') : null; if (r) h = h.slice(0, r[1] - 6) + list('v', 'visit', 'Visits') + list('c', 'call', 'Calls') + srcLast(ords) + (P.bpWhy ? P.bpWhy(s) : '') + h.slice(r[1] - 6);
         const go = { visits: 'sp-visits', vc: 'sp-visits', calls: 'sp-calls', orders: 'sp-orders' }[t0]; if (go && P.S.tm.spGo !== R.hash && typeof document !== 'undefined') { P.S.tm.spGo = R.hash; setTimeout(() => { const e = document.getElementById(go); if (e) window.scrollTo({ top: e.getBoundingClientRect().top + window.scrollY - 80 }); }, 60); } } if (tab === 'book') h = bookTab(h);
       if (tab === 'overview') { const att = bodyOf(sub('attendance')).replace(/\s*<b>Suggested:[^<]*<\/b>/, '').replace('<div class="sp2-as">', '<div class="sp2-as t3-as">').replace(/<div class="sp2-fr">[\s\S]*?<\/span><\/div>/, ''); const b = h.indexOf('<div class="sp2-body">'); const e = h.lastIndexOf('</div>'); if (b > 0 && e > b) h = h.slice(0, b) + overview(s).replace(/<\/div>$/, att + '</div>') + h.slice(e); }
       // the page period sits on the tab row for the period-based tabs (Today's activity is today; the Customer Book is current)

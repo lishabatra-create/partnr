@@ -2859,8 +2859,9 @@
     const lines = series.map((s, si) => { const pts = s.v.map((v, i) => (v == null || !isFinite(v) ? null : [X(i), Y(v), i])).filter(Boolean); if (!pts.length) return '';
       const d = pts.length === 1 ? `M${(pts[0][0] - 3).toFixed(1)} ${pts[0][1].toFixed(1)} L${(pts[0][0] + 3).toFixed(1)} ${pts[0][1].toFixed(1)}` : P.ch.smooth(pts.map((p) => [p[0], p[1]]));
       // markers are HTML so they stay round while the SVG stretches to the card width
-      if (s.mk) pts.forEach((p) => { const tone = (o.tones || {})[p[2]]; if (s.mk === 'ring' || tone) L.push({ x: p[0], y: p[1], t: `<i style="--c:${tone ? PIC[tone] : s.c}"></i>`, k: 'pi2-mk ' + (s.mk === 'ring' || tone ? 'ring' : 'dot') + (tone ? ' big' : '') }); else L.push({ x: p[0], y: p[1], t: `<i style="--c:${s.c}"></i>`, k: 'pi2-mk dot' }); });
-      return `${s.area && pts.length > 1 ? `<defs><linearGradient id="${id}${si}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${s.c}" stop-opacity=".1"/><stop offset=".85" stop-color="${s.c}" stop-opacity=".1"/><stop offset="1" stop-color="${s.c}" stop-opacity=".1"/></linearGradient></defs><path d="${d} L${pts[pts.length - 1][0].toFixed(1)} ${Y(0).toFixed(1)} L${pts[0][0].toFixed(1)} ${Y(0).toFixed(1)} Z" fill="url(#${id}${si})"/>` : ''}<path d="${d}" fill="none" stroke="${s.c}" stroke-width="${s.w || (s.dash ? 1.5 : 2)}" ${s.dash ? 'stroke-dasharray="5 5"' : ''} stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`; }).join('');
+      if (s.mk === 'last') { const p = pts[pts.length - 1]; if (p) L.push({ x: p[0], y: p[1], t: `<i style="--c:${s.c}"></i>`, k: 'pi2-mk dot tf-last' }); } /* 23 Dec Figma: only today's point is marked */
+      else if (s.mk) pts.forEach((p) => { const tone = (o.tones || {})[p[2]]; if (s.mk === 'ring' || tone) L.push({ x: p[0], y: p[1], t: `<i style="--c:${tone ? PIC[tone] : s.c}"></i>`, k: 'pi2-mk ' + (s.mk === 'ring' || tone ? 'ring' : 'dot') + (tone ? ' big' : '') }); else L.push({ x: p[0], y: p[1], t: `<i style="--c:${s.c}"></i>`, k: 'pi2-mk dot' }); });
+      return `${s.area && pts.length > 1 ? `<defs><linearGradient id="${id}${si}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${s.c}" stop-opacity=".2"/><stop offset="1" stop-color="${s.c}" stop-opacity="0"/></linearGradient></defs><path d="${d} L${pts[pts.length - 1][0].toFixed(1)} ${Y(0).toFixed(1)} L${pts[0][0].toFixed(1)} ${Y(0).toFixed(1)} Z" fill="url(#${id}${si})"/>` : ''}<path d="${d}" fill="none" stroke="${s.c}" stroke-width="${s.w || (s.dash ? 1.5 : 2)}" ${s.dash ? 'stroke-dasharray="5 5"' : ''} stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`; }).join('');
     let nx = ''; if (o.now != null && o.now < n - 1) { nx = `<line x1="${X(o.now).toFixed(1)}" x2="${X(o.now).toFixed(1)}" y1="${pt}" y2="${h - pb}" stroke="#163a7f" stroke-width="1" stroke-dasharray="2 3" opacity=".45" vector-effect="non-scaling-stroke"/>`; L.push({ x: X(o.now), y: pt - 4, t: 'NOW', k: 'now pi2-now' }); }
     const step = n > 1 ? (w - pl - pr) / (n - 1) : w - pl - pr;
     const cols = labels.map((l, i) => ({ x0: Math.max(pl, X(i) - step / 2), w: Math.min(step, w - pr - Math.max(pl, X(i) - step / 2)), cx: X(i), tip: o.tip(i) }));
@@ -2914,8 +2915,10 @@
     const cntAt = (i) => E.msr.filter((r) => E.on(r, i)).length;
     const behindAt = (i) => E.msr.filter((r) => !E.on(r, i)).sort((a, b) => a.g[i] / Math.max(1, a.x[i]) - b.g[i] / Math.max(1, b.x[i]));
     const tones = {}; for (let i = f0 + 1; i < n; i++) { const d = S[i] - S[i - 1]; if (S[i - 1] != null && Math.abs(d) >= 0.1) tones[i] = d > 0 ? 'up' : 'dn'; }
-    const chart = piLine(E.act.map((b) => b.le), [C ? { v: C.map((x) => (x == null ? null : x * 100)), c: PIC.cmp, dash: 1, l: cmpS } : null, { v: S.map((x) => (x == null ? null : x * 100)), c: PIC.main, area: 1, mk: 'ring', l: 'On pace' }].filter(Boolean),
-      { max: 100, fy: (v) => v + '%', h: 240, tones, aria: 'Share of SEs meeting expected pace over the period',
+    /* 23 Dec, Figma "Pace over time": blue line with a fading area, dashed comparison, only the last point marked, the last day says Today, no legend */
+    const lbs = E.act.map((b) => b.le); if (lbs.length && /^(mtd|week|l7)$/.test(pr.cur || '')) lbs[lbs.length - 1] = 'Today'; void tones;
+    const chart = piLine(lbs, [C ? { v: C.map((x) => (x == null ? null : x * 100)), c: '#6f8fd6', dash: 1, l: cmpS } : null, { v: S.map((x) => (x == null ? null : x * 100)), c: '#2450a3', area: 1, mk: 'last', l: 'On pace' }].filter(Boolean),
+      { max: 100, fy: (v) => v + '%', h: 240, aria: 'Share of SEs meeting expected pace over the period',
         tip: (i) => (S[i] == null ? `<b class="vt-h">${esc(E.act[i].tl)}</b>${piTn('No sales expected yet (non-working day)')}` : `<b class="vt-h">${esc(E.act[i].tl)}</b>${piTr(PIC.main, 'On pace', `${P.pct(S[i])} · ${cntAt(i)} of ${E.msr.length}`)}${C && C[i] != null ? piTr(PIC.cmp, cmpS, P.pct(C[i])) : ''}${i > f0 ? piTr('#9aa7c2', 'Change', piPts(S[i] - S[i - 1])) : ''}${behindAt(i).length ? piTn(`Click to review ${behindAt(i).length} SEs behind`) : ''}`),
         click: (i) => (S[i] != null && behindAt(i).length ? piDr(behindAt(i), `Behind expected pace · ${E.act[i].tl} · ${pr.label}`) : '') });
     let ai = '';
@@ -2928,7 +2931,7 @@
       if (xs.length && (wh || why)) ai = piAI(`On pace <b>${P.pct(last)}</b> vs ${P.pct(lastC)} ${esc(pr.cmpL)} · <b>${xs.length}</b> on pace then are behind now${wh ? ` (${wh})` : ''}${why ? ` · ${why}` : ''}`, xs, `On pace ${pr.cmpL}, behind now`);
     }
     const dl = piTag(last >= 0.6 ? ['On track', 'ok'] : last >= 0.4 ? ['Below half the team', 'high'] : ['Behind', 'crit']) + (C ? piDl(last - lastC, piPts(last - lastC), esc(pr.cmpL)) : `<span class="pi2-dlt">${cntAt(n - 1)} / ${E.msr.length} SEs</span>`);
-    return `<section class="cc5 s6 pi2-trend">${piHead2(T, '', '', P.pct(last), dl)}${chart}${piLg([[PIC.main, 'This period', 'line'], C ? [PIC.cmp, cmpS, 'dash'] : null])}${ai}</section>`; // 16 Nov user: legends below the graph
+    return `<section class="cc5 s6 pi2-trend tf-trend">${piHead2(T, '', `<div class="pi2-hero2"><b class="num">${P.pct(last)}</b>${dl}</div>`)}${chart}${ai}</section>`; // 16 Nov user: legends below the graph
   }
 
   /* 3 · Team GMV trend: GMV per hour (day periods) or per day, with the comparison period in teal; Total / Partnr toggle */
@@ -4924,7 +4927,12 @@
       stx.push(['Visits made', vs.length ? `${vD}<small> / ${vs.length}</small>` : '—', vs.length ? `${vIp ? vIp + ' in progress · ' : ''}${vs.length - vD - vIp} left` : 'No beat today', '']);
       stx.push(['Calls made', calls.length ? `${cD}<small> / ${calls.length}</small>` : '—', calls.length ? `${cU ? cU + ' unanswered · ' : ''}${calls.length - cD} left` : 'No calls planned', '']);
       stx.push(['Orders placed', P.num(x.orders.filter((o) => o.daysAgo === 0 && !o.kam && o.status !== 'Cancelled').length), '', '']); }
-    const status = `<section class="card sp15-st"><div class="ch"><div><h2>Today’s status</h2></div></div><div class="sp15-sts sp-st6 sp-st5">${stx.map(([l, v, sb, c]) => `<div><span>${l}</span><b class="${c}">${v}</b>${sb ? `<i>${sb}</i>` : ''}</div>`).join('')}</div></section>`;
+    /* 23 Dec · Figma 298:2637: five KPI tiles · label + icon, value, one short line under it */
+    { const oN = x.orders.filter((o) => o.daysAgo === 0 && !o.kam && o.status !== 'Cancelled').length;
+      const SUB = [on(s) ? (st === 'late' ? 'Late' : 'On time') : esc(offL || ''), on(s) ? (s.att.out ? 'Day closed' : 'Day in progress') : '', vs.length ? `${vs.length} planned today` : 'No beat today', calls.length ? `${calls.length} planned today` : 'No calls planned', oN ? `${P.num(oN)} today` : 'None yet today'];
+      stx.forEach((r, i) => { r[2] = SUB[i]; }); }
+    const STI = ['clock', 'clock', 'pin', 'phone', 'receipt'];
+    const status = `<section class="card sp15-st tf-stc"><div class="ch"><div><h2>Today’s status</h2></div></div><div class="tf-sts">${stx.map(([l, v, sb, c], i) => `<div class="tf-st"><div class="tf-sth"><span>${l}</span>${P.ic(STI[i])}</div><b class="num ${c}">${v}</b>${sb ? `<i>${sb}</i>` : ''}</div>`).join('')}</div></section>`;
     // B. beat progress
     const vd = vs.filter((v) => v.status === 'done').length; const cd = calls.filter((c) => c.st === 'Completed' || c.st === 'Unanswered').length;
     const pr = vs.filter((v) => v.prio === 'High'); const prd = pr.filter((v) => v.status === 'done').length;
@@ -4982,8 +4990,9 @@
     // one card: the AI-ranked findings first (marked Top priority), then the other attention items · each once, each with its action
     const ALL = TI.concat(AT);
     const allOn = !!(P.S.tm.taiAll || {})[s.id]; const shown = allOn ? ALL : ALL.slice(0, 4);
-    const one = `<section class="card sp-tai"><div class="ch"><div class="sp-taih">${ic5('sparkle', 16)}<h2>Needs your attention</h2>${ALL.length ? `<span class="n">${ALL.length}</span>` : ''}</div>${ALL.length > 4 ? `<button class="linkbtn" data-act="spTaiAll" data-se="${s.id}">${allOn ? 'Show fewer' : `Show all ${ALL.length}`}</button>` : ''}</div>
-      ${ALL.length ? `<div class="sp-taig">${shown.map((x2) => `<div class="sp-taic ${TI.includes(x2) ? 'top' : ''}"><div class="t">${sm('alert')}<b>${esc(x2.t)}</b></div>${TI.includes(x2) ? '<em>Top priority</em>' : ''}<p>${esc(x2.d)}</p><a class="btn xs" ${x2.a[1]}>${esc(x2.a[0])}${ic5('right', 12)}</a></div>`).join('')}</div>`
+    /* 23 Dec · Figma 301:3794: the same Needs your attention card as the My Team page · alert icon, title, reason, one button; a list, not cards */
+    const one = `<section class="card sp-tai tf-needs"><div class="t4-h tf-nah">${P.ic('alert')}<h3>Needs your attention</h3>${ALL.length > 4 ? `<span class="sp"></span><button class="linkbtn" data-act="spTaiAll" data-se="${s.id}">${allOn ? 'Show fewer' : `Show all ${ALL.length}`}</button>` : ''}</div>
+      ${ALL.length ? `<div class="t4-gl">${shown.map((x2) => `<div class="t4-g tf-na"><span class="tf-nai">${P.ic('alert')}</span><div class="tf-nat"><b>${esc(x2.t)}</b><span>${esc(x2.d)}</span></div><div class="tf-nab"><a class="btn sm" ${x2.a[1]}>${esc(x2.a[0])}</a></div></div>`).join('')}</div>`
         : `<div class="sp-tai0">${sm('check')}<div><b>Nothing needs you today</b><span>${on(s) ? 'Beat, priority visits and follow-ups are on track so far.' : esc(offL || 'Not working') + ' today · nothing to act on.'}</span></div><a class="btn xs" href="${P.L.beat(s.id)}">Beat plan calendar</a></div>`}</section>`;
     return `${status}${ALL.length ? one : ''}${work}`; /* 21 Dec user: nothing needs attention = no section */
   }
@@ -5937,13 +5946,13 @@
     const cut = v(sorted[9]); const near = sorted.slice(10, 20).filter((s) => cut - v(s) <= (pct ? 0.05 : Math.abs(cut) * 0.05)).slice(0, 3);
     const gap = (s) => { if (!pct) return P.inr(Math.max(0, cut - v(s))); const g = Math.max(1, Math.round((cut - v(s)) * 100)); return `${g} pt${g === 1 ? '' : 's'}`; };
     const bot = sorted.slice(-5); const lowConv = bot.filter((s) => M(s).conv < model().base.medConv * 0.8).length; const lowVis = bot.filter((s) => sv(s, 'visitsP') && sv(s, 'visitsC') / sv(s, 'visitsP') < 0.7).length;
-    /* 10 Dec user: three tiles of one height, a one-line headline with no bold, the SE named (no "them"), one button style */
+    /* 23 Dec, Figma "AI card" (at most two insights): title says the finding, one line says why, one button. No photos. */
+    const far = near.length ? near.reduce((a, s) => Math.max(a, cut - v(s)), 0) : 0;
     const items = [
-      near.length ? { t: `${P.num(near.length)} SE${near.length === 1 ? '' : 's'} could enter the top 10`, h: `${near.map((s) => `${s.name} (#${rank.get(s.id)}, ${String(gap(s)).replace(/<[^>]+>/g, '')} away)`).join(', ')}`, xs: near, l: near.length === 1 ? 'See the SE' : `See the ${near.length}` } : null,
-      { t: lowConv >= lowVis ? `${P.num(lowConv)} of the bottom 5 rarely turn visits into orders` : `${P.num(lowVis)} of the bottom 5 finish too few visits`, h: lowConv >= lowVis ? 'Convert under the team median: coach on asking for the order' : 'Finish under 70% of planned visits: review their beat plans', xs: bot, l: 'See the 5' },
-      (() => { const t0 = sorted[0]; return t0 ? { t: `Learn from ${t0.name.split(' ')[0]}, #1 on ${String(m.l || 'this').toLowerCase()}`, h: `${t0.name}: ${P.num(sv(t0, 'visitsC'))} visits, ${P.num(sv(t0, 'orders'))} orders. ask ${t0.name.split(' ')[0]} to share what works at the stand-up`, xs: sorted.slice(0, 3), l: 'See top 3' } : null; })(),
+      near.length ? { t: `${P.num(near.length)} SE${near.length === 1 ? '' : 's'} could enter the top 10`, h: `${near.length === 1 ? 'They are' : 'They are'} within ${pct ? `${Math.max(1, Math.round(far * 100))} pts` : P.inr(far)} of 10th place this month.`, xs: near, l: near.length === 1 ? 'See the SE' : `See the ${near.length}` } : null,
+      { t: lowConv >= lowVis ? `${P.num(lowConv)} of the bottom 5 rarely turn visits into orders` : `${P.num(lowVis)} of the bottom 5 finish too few visits`, h: lowConv >= lowVis ? 'They convert under the team median.' : 'They complete under 70% of planned visits.', xs: bot, l: 'See the 5' },
     ].filter(Boolean);
-    return `<div class="pi3-lb"><div class="pi3-lbh">${ic5('sparkle', 14)}<b>What the leaderboard says</b></div><div class="pi3-lbg t4-lbg">${items.map((x) => `<div class="pi3-lbc t4-lbc"><span class="t4-lbt" title="${esc(x.t + ' · ' + x.h)}">${esc(x.t)}</span><span class="pi3-r"><span class="pi3-fp">${x.xs.slice(0, 3).map((s) => P.av(s.name, s.photo, 'sm')).join('')}</span><button type="button" class="btn sm pi3-cta" ${piDr(x.xs, x.l)}>${esc(x.l)}</button></span></div>`).join('')}</div></div>`;
+    return `<div class="pi3-lb tf-lbai"><div class="pi3-lbh">${ic5('sparkle', 20)}<b>What the leaderboard says</b></div><div class="pi3-lbg t4-lbg">${items.map((x) => `<div class="pi3-lbc t4-lbc tf-aii"><span class="tf-ait"><b>${esc(x.t)}</b><span>${esc(x.h)}</span></span><button type="button" class="btn pi3-cta" ${piDr(x.xs, x.l)}>${esc(x.l)}</button></div>`).join('')}</div></div>`;
   }
   P.css(`
   .app.r-team section:has(> .pi2-lg2) > .pi2-hero2{padding-right:0!important}
