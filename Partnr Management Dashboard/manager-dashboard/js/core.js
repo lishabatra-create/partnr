@@ -874,6 +874,7 @@
   P.A.fremove = (d) => { P.S.f[d.k] = P.S.f[d.k].filter((x) => x !== d.v); P.cascade(); P.resetPages(); };
   P.A.fclear = (d) => { P.S.f[d.k] = []; P.cascade(); P.resetPages(); P.keepPop = true; };
   P.A.fclearall = () => { P.S.lastFilters = JSON.parse(JSON.stringify(P.S.f)); const p = P.S.f.period, c = P.S.f.cmp; P.S.f = Object.assign(DEF_F(), { period: p, cmp: c }); P.S.pf[P.S.fPage] = {}; P.resetPages(); };
+  P.A.pclearK = (d) => { const ks = String(d.k || '').split(',').filter(Boolean); ks.forEach((k) => { P.S.f[k] = []; const o = P.S.pf[P.S.fPage]; if (o) delete o[k]; }); P.cascade && P.cascade(); P.resetPages(); }; // 23 Dec user: Clear all clears only the filters next to it
   P.A.pclear = () => { P.rowF().forEach((k) => { P.S.f[k] = []; }); P.S.pf[P.S.fPage] = {}; P.resetPages(); };
   P.A.gclear = () => { P.S.f.period = 'mtd'; P.S.f.cmp = 'prev'; P.cascade(); P.resetPages(); };
   P.gCount = () => (P.S.f.period !== 'mtd' ? 1 : 0);

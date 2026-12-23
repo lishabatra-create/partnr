@@ -3379,3 +3379,135 @@ body .drawer button.cdd[aria-expanded="true"]:not(#a):not(#b):not(#c), body .dra
 /* 23 Dec user: a filter chip inside an old labelled wrapper ("Show" box): the wrapper becomes invisible, only the chip shows */
 body .cdd-fw:not(#a):not(#b):not(#c) { display: inline-flex !important; align-items: center !important; height: auto !important; padding: 0 !important; margin: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; gap: 0 !important; }
 body .cdd-fw .cdd-fwl:not(#a):not(#b):not(#c) { display: none !important; }
+
+/* 22 Dec user: payout dispute side sheet = Figma frames on "Final · Incentives & Payouts" (open · escalated · rejected · approved) */
+body .drawer:has(.dc2) .dh:not(#a) { padding: 20px 24px 16px !important; border-bottom: 1px solid #e9ecf1 !important; align-items: center; }
+body .drawer:has(.dc2) .dh h2:not(#a) { font: 500 18px/24px Poppins, sans-serif !important; color: #111318 !important; display: flex; align-items: center; gap: 10px; letter-spacing: 0 !important; }
+body .drawer:has(.dc2) .dh .mt4:not(#a) { margin-top: 4px !important; }
+body .drawer .dc-pipe:not(#a) { display: inline-block; width: 1px; height: 14px; background: #9ca3af; flex: none; }
+body .drawer .dc-sub:not(#a) { display: inline-flex; align-items: center; gap: 8px; font: 400 12px/18px Poppins, sans-serif; color: #6b7280; }
+body .drawer .dc-sub .dc-pipe:not(#a) { height: 10px; }
+body .drawer .dc-sub .neg:not(#a) { color: #bc271d; font-weight: 500; }
+body .drawer:has(.dc2) .db:not(#a) { padding: 24px !important; }
+body .drawer .dc2:not(#a) { display: flex; flex-direction: column; gap: 20px; font-family: Poppins, sans-serif; }
+body .drawer .dc2 .dc-sec:not(#a) { display: flex; flex-direction: column; gap: 4px; }
+body .drawer .dc2 .dc-st:not(#a) { font: 500 12px/18px Poppins, sans-serif; color: #4b5563; text-transform: none; letter-spacing: 0; }
+body .drawer .dc2 .dc-card:not(#a) { background: #fff; border: 1px solid #e1e3e8; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 10px; font: 400 12px/18px Poppins, sans-serif; color: #111318; }
+body .drawer .dc2 .dc-card.dc-row:not(#a) { flex-direction: row; align-items: center; gap: 16px; }
+body .drawer .dc2 .dc-card.dc-row .sp:not(#a) { flex: 1; }
+body .drawer .dc2 .dc-card.dc-row .dc-tag + .dc-tag:not(#a) { margin-left: -8px; }
+body .drawer .dc2 .dc-amt:not(#a) { font: 500 20px/28px Poppins, sans-serif; color: #111318; }
+body .drawer .dc2 .dc-own:not(#a) { color: #6b7280; }
+body .drawer .dc-tag:not(#a) { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 2px 8px; border-radius: 4px; background: #fff; border: 1px solid #e1e3e8; font: 500 12px/18px Poppins, sans-serif; color: #4b5563; white-space: nowrap; box-sizing: border-box; }
+body .drawer .dc-tag i:not(#a) { width: 6px; height: 6px; border-radius: 50%; background: #9ca3af; }
+body .drawer .dc-tag.red:not(#a) { color: #bc271d; border-color: #fad4d0; } body .drawer .dc-tag.red i:not(#a) { background: #d93025; }
+body .drawer .dc-tag.yellow:not(#a) { color: #7a5a00; border-color: #ffebc2; } body .drawer .dc-tag.yellow i:not(#a) { background: #e0a526; }
+body .drawer .dc-tag.blue:not(#a) { color: #2450a3; border-color: #c7d6f6; } body .drawer .dc-tag.blue i:not(#a) { background: #5b8be0; }
+body .drawer .dc-tag.green:not(#a) { color: #126e4a; border-color: #cdeedc; } body .drawer .dc-tag.green i:not(#a) { background: #3daf78; }
+body .drawer .dc2 .dc-card:has(.dc-se):not(#a) { gap: 12px; }
+body .drawer .dc2 .dc-se:not(#a) { display: flex; align-items: center; gap: 12px; }
+body .drawer .dc2 .dc-se img.av:not(#a) { width: 40px !important; height: 40px !important; border-radius: 50%; flex: none; }
+body .drawer .dc2 .dc-se > div:not(#a) { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+body .drawer .dc2 .dc-se > div b:not(#a) { font: 500 14px/20px Poppins, sans-serif; color: #111318; }
+body .drawer .dc2 .dc-se > div span:not(#a) { font: 400 12px/18px Poppins, sans-serif; color: #4b5563; }
+body .drawer .dc2 .dc-se .sp:not(#a) { flex: 1; }
+body .drawer .dc2 .dc-coh:not(#a) { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; background: color-mix(in srgb, var(--c) 14%, #fff); font: 500 12px/18px Poppins, sans-serif; color: #111318; white-space: nowrap; }
+body .drawer .dc2 .dc-coh i:not(#a) { width: 6px; height: 6px; border-radius: 50%; background: var(--c); }
+body .drawer .dc2 .dc-q:not(#a), body .drawer .dc2 .dc-dec p:not(#a) { margin: 0; font: 400 12px/18px Poppins, sans-serif; color: #111318; }
+body .drawer .dc2 .dc-kv:not(#a) { display: grid; grid-template-columns: 88px 1fr; gap: 12px; }
+body .drawer .dc2 .dc-kv span:not(#a) { color: #4b5563; }
+body .drawer .dc2 .dc-kv b:not(#a) { font-weight: 500; color: #111318; }
+body .drawer .dc2 .dc-hint:not(#a) { margin: 0; color: #6b7280; }
+body .drawer .dc2 .dc-dec:not(#a) { border-color: transparent; }
+body .drawer .dc2 .dc-dec > b:not(#a) { font-weight: 500; }
+body .drawer .dc2 .dc-dec.red:not(#a) { background: #fdecea; } body .drawer .dc2 .dc-dec.red > b:not(#a) { color: #bc271d; }
+body .drawer .dc2 .dc-dec.green:not(#a) { background: #e7f6ee; } body .drawer .dc2 .dc-dec.green > b:not(#a) { color: #126e4a; }
+body .drawer .dc2 .dc-tl:not(#a) { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+body .drawer .dc2 .dc-tl li:not(#a) { display: flex; gap: 8px; position: relative; }
+body .drawer .dc2 .dc-tl li > i:not(#a) { flex: none; width: 6px; height: 6px; margin-top: 6px; border-radius: 50%; background: #9ca3af; position: relative; z-index: 1; }
+body .drawer .dc2 .dc-tl li:not(:last-child)::before { content: ''; position: absolute; left: 2.5px; top: 14px; bottom: -8px; width: 1px; background: #e1e3e8; }
+body .drawer .dc2 .dc-tl li.o > i:not(#a) { background: #e0a526; } body .drawer .dc2 .dc-tl li.b > i:not(#a) { background: #5b8be0; }
+body .drawer .dc2 .dc-tl li.r > i:not(#a) { background: #e5554a; } body .drawer .dc2 .dc-tl li.g > i:not(#a) { background: #3daf78; }
+body .drawer .dc2 .dc-tl li > div:not(#a) { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+body .drawer .dc2 .dc-tl p:not(#a) { margin: 0; display: flex; gap: 8px; align-items: center; }
+body .drawer .dc2 .dc-tl p b:not(#a) { flex: 1; font-weight: 500; color: #111318; }
+body .drawer .dc2 .dc-tl time:not(#a), body .drawer .dc2 .dc-tl li > div > span:not(#a) { color: #4b5563 !important; font: 400 12px/18px Poppins, sans-serif !important; }
+body .drawer .dc2 .dc-add:not(#a) { gap: 8px; }
+body .drawer .dc2 .dc-add svg:not(#a) { width: 16px; height: 16px; }
+body .drawer:has(.dc2) .df:not(#a) { padding: 14px 24px !important; border-top: 1px solid #e9ecf1 !important; }
+/* Escalate pop-up: reason list (Figma Radio option) */
+body .modal .dc-why:not(#a) { display: flex; flex-direction: column; gap: 4px; margin-bottom: 16px; }
+body .modal .dc-wl:not(#a) { font: 500 12px/18px Poppins, sans-serif; color: #111318; }
+body .modal .dc-opts:not(#a) { display: flex; flex-direction: column; gap: 8px; }
+body .modal .dc-opt:not(#a) { display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 12px; border: 1px solid #e1e3e8; border-radius: 8px; background: #fff; font: 400 14px/20px Poppins, sans-serif; color: #111318; cursor: pointer; }
+body .modal .dc-opt input:not(#a) { position: absolute; opacity: 0; pointer-events: none; }
+body .modal .dc-opt i:not(#a) { width: 20px; height: 20px; border-radius: 50%; border: 1px solid #c3cad6; background: #fff; flex: none; box-sizing: border-box; }
+body .modal .dc-opt:has(input:checked):not(#a) { background: #eef3fd; border-color: #c7d6f6; color: #2450a3; font-weight: 500; }
+body .modal .dc-opt:has(input:checked) i:not(#a) { border: 2px solid #2450a3; box-shadow: inset 0 0 0 3px #fff; background: #2450a3; }
+body .modal .dc-opt.off:not(#a) { background: #f1f3f7; color: #9ca3af; cursor: not-allowed; }
+body .modal .dc-opt:has(input:focus-visible):not(#a) { box-shadow: 0 0 0 3px #e3ebfb; border-color: #2450a3; }
+
+/* 23 Dec user: every side sheet uses the pop-up close button (32px grey circle) */
+body .drawer > .dh > .x:not(#a){ width:32px !important; height:32px !important; border-radius:50% !important; border:0 !important; background:#f6f7fa !important; color:#6b7385 !important; }
+body .drawer > .dh > .x:not(#a):hover{ background:#e9ecf1 !important; color:#111318 !important; }
+
+/* 23 Dec user: Incentives & Payouts AI section = Figma "AI card" (SwB1ooWuOqMmuA2KBj6XiK, 24:922) */
+body .app .main section.fai:not(#a):not(#b) { display: flex !important; flex-direction: column !important; gap: 12px !important; padding: 16px !important; border-radius: 8px !important; box-shadow: none !important;
+  border: 1px solid transparent !important; background: linear-gradient(110deg, rgba(191, 211, 254, .8) 0%, rgba(222, 230, 255, .8) 40%, rgba(249, 232, 174, .8) 100%) padding-box, linear-gradient(90deg, #3769df, #b99814) border-box !important; font-family: Poppins, Inter, sans-serif !important; }
+body .app .main .fai > .fai-h:not(#a):not(#b) { display: flex; align-items: center; gap: 8px; margin: 0; padding: 0; }
+body .app .main .fai > .fai-h svg:not(#a):not(#b) { width: 20px !important; height: 20px !important; color: #2450a3 !important; flex: none; }
+body .app .main .fai > .fai-h b:not(#a):not(#b) { font: 500 16px/20px Poppins, Inter, sans-serif !important; color: #111318 !important; letter-spacing: 0 !important; }
+body .app .main .fai > .fai-g:not(#a):not(#b) { display: grid !important; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)) !important; gap: 12px !important; }
+body .app .main .fai .fai-i:not(#a):not(#b) { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px; border-radius: 8px; background: #fff !important; border: 0 !important; box-shadow: none !important; min-width: 0; }
+body .app .main .fai .fai-tx:not(#a):not(#b) { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+body .app .main .fai .fai-tx b:not(#a):not(#b) { font: 500 14px/20px Poppins, Inter, sans-serif !important; color: #111318 !important; letter-spacing: 0 !important; }
+body .app .main .fai .fai-tx p:not(#a):not(#b) { margin: 0 !important; font: 400 12px/18px Poppins, Inter, sans-serif !important; color: #4b5563 !important; letter-spacing: 0 !important; }
+body .app .main .fai .fai-i > .btn.fg:not(#a):not(#b):not(#c) { margin: 0 !important; align-self: flex-start !important; }
+@media (max-width: 900px) { body .app .main .fai > .fai-g:not(#a):not(#b) { grid-template-columns: 1fr !important; } }
+
+/* 23 Dec user: Gate status by cohort = Figma Small KPI (bottom line Good / Warning / Bad), Column chart Many parts and Legend with numbers */
+body .app .main .in2-gate .kx-note.good:not(#a), body .app .main .in2-gate .in2-gt .m.pos:not(#a) { color: #126e4a !important; }
+body .app .main .in2-gate .kx-note.warn:not(#a), body .app .main .in2-gate .in2-gt .m.warn:not(#a) { color: #7a5a00 !important; }
+body .app .main .in2-gate .kx-note.bad:not(#a), body .app .main .in2-gate .in2-gt .m.neg:not(#a) { color: #bc271d !important; }
+.in2-gate .in2-gch { margin-top: 20px; }
+.in2-gate .or9-col.click { cursor: pointer; }
+.in2-gate .or3-tip { display: none; position: absolute; z-index: 20; top: 8px; left: 50%; transform: translateX(-50%); min-width: 180px; padding: 10px 12px; background: #fff; border: 1px solid #e8ebf1; border-radius: 8px; box-shadow: 0 8px 24px -12px rgba(20, 34, 74, .35); font-size: 12px; color: #4b5563; pointer-events: none; }
+.in2-gate .or3-tip > b { display: block; margin-bottom: 6px; font-size: 12.5px; font-weight: 600; color: #111318; }
+.in2-gate .or3-tip > span { display: flex; align-items: center; gap: 8px; padding: 2px 0; }
+.in2-gate .or3-tip > span i { width: 8px; height: 8px; border-radius: 2px; flex: none; }
+.in2-gate .or3-tip > span em { margin-left: auto; padding-left: 16px; font-style: normal; font-weight: 600; color: #111318; }
+.in2-gate .or3-tip > span.t { margin-top: 4px; padding-top: 6px; border-top: 1px solid #eef1f6; }
+.in2-gate .or9-col:hover .or3-tip, .in2-gate .or9-col:focus .or3-tip { display: block; }
+body .app .main .in2-gate .or9-lg b.ds-lgn:not(#a):not(#b) { display: inline !important; } /* Figma Legend keeps its numbers here */
+
+/* 23 Dec user: Earnings composition = Figma Ring (69:128) with the Legend and its numbers (68:136) under it */
+.in2-comp3 .in2-rl { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; margin-top: 16px; }
+.in2-comp3 .in2-ring { position: relative; width: 232px; height: 232px; flex: none; }
+.in2-comp3 .in2-ring svg { display: block; overflow: visible; }
+.in2-comp3 .in2-ring svg a path:hover, .in2-comp3 .in2-ring svg a circle:hover { opacity: .85; }
+.in2-comp3 .in2-ring .c { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
+body .app .main .in2-comp3 .in2-ring .c b:not(#a):not(#b) { font: 600 24px/32px Geist, Inter, sans-serif !important; letter-spacing: -0.02em !important; color: #111318 !important; }
+body .app .main .in2-comp3 .in2-ring .c span:not(#a):not(#b) { font: 400 12px/18px Poppins, Inter, sans-serif !important; letter-spacing: -0.01em !important; color: #4b5563 !important; }
+.in2-comp3 .in2-lg { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 320px; }
+body .app .main .in2-comp3 .in2-lg > a:not(#a):not(#b) { display: flex; align-items: center; gap: 8px; padding: 0 !important; border: 0 !important; background: none !important; text-decoration: none !important; font: 400 12px/18px Poppins, Inter, sans-serif !important; letter-spacing: -0.01em; color: #4b5563 !important; white-space: nowrap; }
+.in2-comp3 .in2-lg i { width: 8px; height: 8px; border-radius: 2px; flex: none; }
+.in2-comp3 .in2-lg span { flex: 1; min-width: 0; }
+body .app .main .in2-comp3 .in2-lg b:not(#a):not(#b) { display: inline !important; font: 500 12px/18px Geist, Inter, sans-serif !important; color: #111318 !important; }
+body .app .main .in2-comp3 .in2-lg em:not(#a):not(#b) { display: inline !important; width: 36px; text-align: right; font: 400 12px/18px Geist, Inter, sans-serif !important; font-style: normal !important; color: #6b7280 !important; }
+.in2-comp3 .in2-lg > a:hover span { color: #111318; }
+/* 23 Dec user: Gate status by cohort wider (8 of 12 columns), Earnings composition narrower (4 of 12), so the ring card has less empty space */
+body .app .main .c5-row > .in2-gate:not(#a):not(#b) { grid-column: span 8 !important; }
+body .app .main .c5-row > .in2-comp3:not(#a):not(#b) { grid-column: span 4 !important; }
+.in2-comp3 .in2-rl { gap: 40px; } /* 23 Dec user: more space between the ring and the legend */
+@media (max-width: 1100px) { body .app .main .c5-row > :is(.in2-gate, .in2-comp3):not(#a):not(#b) { grid-column: 1 / -1 !important; } }
+/* 23 Dec user: Gate status chart a bit shorter, so Earnings composition beside it has less space under its legend */
+.in2-gate .or9-lc { min-height: 212px; }
+.in2-gate .or9-pl { min-height: 164px; }
+/* 23 Dec user: Below the fair-workday gate keeps its table when a filter finds nobody */
+body .app .main .in2-fw tr.in2-fw0 td:not(#a) { padding: 24px 16px !important; text-align: center !important; color: #6b7280 !important; font-size: 13px !important; }
+
+/* Page header row: buttons beside the 40px filters and period control are Figma Button L (40 tall, padding 0 16), so the row has one height (23 Dec 2026). */
+body .app .main .hero2.ds-hrow .btn:not(.pseg *):not(.fbtn):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g){ height:40px !important; min-height:40px !important; padding:0 16px !important; }
+
+/* 23 Dec user: "Clear all" beside a table's own filters looks like the one in the page header */
+body .app .main .ds-tf .ds-clr:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) { align-self: center; margin-left: 4px; height: auto !important; min-height: 0 !important; padding: 0 4px !important; border: 0 !important; background: none !important; box-shadow: none !important; color: #163a7f !important; font-size: 12.5px !important; font-weight: 600 !important; white-space: nowrap; }

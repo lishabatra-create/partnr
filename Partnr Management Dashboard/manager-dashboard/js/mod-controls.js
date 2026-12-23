@@ -173,6 +173,13 @@
       main.querySelectorAll('.ds-tf .fbtn').forEach((b) => { if (!SEF.has(b.dataset.id || '')) return; const host = b.closest('.ds-tf'); const L = seList(); const ok = L && ((L.card && L.card.contains(host)) || (L.before && (L.before.previousElementSibling === host || L.before.contains(host)))); unit(b).classList.toggle('ds-fnone', !ok); });
       if (otU.length) { const t = [...main.querySelectorAll('table')].find((x) => outside(x) && x.offsetParent !== null); const lst = !t && [...main.querySelectorAll('.card, .cc5, section')].find((c) => outside(c) && c.querySelector('input[placeholder*="earch"], [data-act="pop"][data-id^="dd-"], .pseg + * input'));
         const card = t ? t.closest('.card, .cc5, section') : lst; if (card) place(otU, { t, card }); } }
+    // 23 Dec user: "Clear all" sits with the filters that are set · the page header one clears City and Dark store only;
+    // a table that carries its own filters gets its own "Clear all" that clears just those
+    { const fm2 = main.querySelector('.fbar-main'); const key = (b) => (b.dataset.id || '').replace(/^f-/, ''); const on = (k) => ((P.S.f[k] || []).length > 0);
+      const clr = (keys) => `<button type="button" class="linkbtn fbar-clr ds-clr" data-act="pclearK" data-k="${keys.join(',')}">Clear all</button>`;
+      const groups = []; if (fm2) groups.push(fm2.querySelector('.fbar-f') || fm2); main.querySelectorAll('.ds-tf').forEach((h) => groups.push(h));
+      groups.forEach((g) => { g.querySelectorAll(':scope > .fbar-clr').forEach((x) => x.remove()); const keys = [...new Set([...g.querySelectorAll('.fbtn')].filter((b) => !b.closest('.pop')).map(key).filter(Boolean))];
+        if (keys.some(on)) g.insertAdjacentHTML('beforeend', clr(keys)); }); }
     // 24 Nov user (global KPI rule): label, number, and at most ONE short line under it · no change deltas, no bars
     // (Overview keeps its "% of target + change" line; its heading says what the change compares with)
     main.querySelectorAll('.c5-kpi').forEach((k) => { if (k.closest('.ov')) return; const hero = k.querySelector('.c5-hero'); if (!hero) return; let kept = false;

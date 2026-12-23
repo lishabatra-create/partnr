@@ -178,7 +178,8 @@
   const nav = (patch) => { const q = Object.assign({}, Q, patch); Object.keys(q).forEach((k) => { if (q[k] == null || q[k] === '' || q[k] === 'all') delete q[k]; }); P.go('#/incentives' + P.qs(q)); return false; };
   const sel = (key, val, opts, lbl) => `<label class="cx-tsel in2-sel"><span class="sr">${esc(lbl)}</span><select class="inp" data-ch="in2Q" data-k="${key}" aria-label="${esc(lbl)}">${opts.map(([v, l]) => `<option value="${v}" ${String(val || 'all') === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>`;
   P.C.in2Q = (v, el) => nav({ [el.dataset.k]: v, pg: null });
-  const ses0 = () => P.ses();
+  const ses0 = () => (OVR ? D.ses.filter((s) => P.geoOK(s)) : P.ses());
+  let OVR = false; const seIn = (se) => !!se && (OVR ? P.geoOK(se) : P.seOK(se)); // Overview: geography only (see main)
   const agreed = (s) => COH.includes(s.cohort);
 
   /* ================= ROUTE ================= */
@@ -188,8 +189,11 @@
     P._in2tick++;
     Q = Object.assign({}, R.q); let tab = Q.tab || 'overview';
     if (ALIAS[tab]) { const [t, x] = ALIAS[tab]; Object.assign(Q, x || {}); Q.tab = tab = t; }
+    // 23 Dec user: on Overview the SE filters (performance band, cohort, incentive gate) only filter the "Below the fair-workday gate" table;
+    // everything else on the tab, and its count, uses every SE in the chosen city / dark store
+    OVR = (Q.tab || 'overview') === 'overview' || Q.tab === 'payouts';
     const ses = ses0();
-    const open = D.discrepancies.filter((x) => (x.status === 'Open' || x.status === 'Under review') && P.seOK(D.seById[x.se])).length;
+    const open = D.discrepancies.filter((x) => (x.status === 'Open' || x.status === 'Under review') && seIn(D.seById[x.se])).length;
     const reqs = D.changeRequests.filter((c) => /With|Draft/.test(c.status)).length;
     // 1 Dec user: three tabs · Overview (with payouts and what needs you) · Schemes & drives · SE earnings
     if (tab === 'payouts') { tab = 'overview'; Q.tab = 'overview'; }
@@ -258,8 +262,9 @@
   }
   function aiStrip(ses) {
     const recs = aiRecs(ses);
-    const card = (r) => `<div class="cx-aic"><div class="h"><b>${r.h}</b></div><p>${r.b}</p><div class="f">${r.go ? `<a class="btn xs" href="${r.go}">${esc(r.a)}</a>` : r.attrs ? `<button type="button" class="btn xs" ${r.attrs}>${esc(r.a)}</button>` : `<button type="button" class="btn xs" data-act="drawer" data-n="in2Ai" data-k="${r.k}">${esc(r.a)}</button>`}</div></div>`;
-    return `<section class="cx-aid in2-ai"><div class="cx-aid-h">${sm('sparkle', 16)}<div class="t"><b>Earnings at risk</b></div></div><div class="cx-aid-g">${recs.map(card).join('')}</div></section>`;
+    // 23 Dec user: Figma "AI card" (SwB1ooWuOqMmuA2KBj6XiK, 24:922): gradient card, white insight tiles, Button (Normal, 40) under the text
+    const card = (r) => `<div class="fai-i"><div class="fai-tx"><b>${r.h}</b><p>${r.b}</p></div>${r.go ? `<a class="btn fg" href="${r.go}">${esc(r.a)}</a>` : r.attrs ? `<button type="button" class="btn fg" ${r.attrs}>${esc(r.a)}</button>` : `<button type="button" class="btn fg" data-act="drawer" data-n="in2Ai" data-k="${r.k}">${esc(r.a)}</button>`}</div>`;
+    return `<section class="fai in2-ai"><div class="fai-h">${sm('sparkle', 20)}<b>Earnings at risk</b></div><div class="fai-g" style="--n:${recs.length}">${recs.map(card).join('')}</div></section>`;
   }
   P.drawers.in2Ai = (a) => {
     const ses = ses0(); let rows = [], title = '', sub = '', text = '', ev = '', foot = '';
@@ -323,8 +328,12 @@
   /* 2 Dec user (CM-76): SEs below the fair-workday gate, with the payout cut */
   function fairFail(ses) {
     // 8 Dec user: one fair-workday rule. The list is the SEs whose payout the rule actually cuts (s.payout.fwd, the same result the earnings use)
+    ses = ses.filter((s) => P.seOK(s)); // this table is the only thing the SE filters change on Overview
     const L = ses.filter((s) => s.cohort !== 'None' && s.payout && s.payout.fwd && s.payout.fwd.fails).map((s) => { const f = s.payout.fwd; return { s, fair: f.good, days: f.n, pct: f.share, gate: P.cfg('fair_workday_days_pct'), cut: f.cut }; }).sort((a, b) => a.pct - b.pct).slice(0, 8);
-    const body = L.length ? `<div class="tscroll"><table class="t"><thead><tr><th>SE</th><th class="num">Fair days</th><th class="num">Share of days</th><th class="num">Payout cut</th></tr></thead><tbody>${L.map((x) => `<tr class="click" data-act="go" data-href="${P.L.se(x.s.id)}"><td>${P.who(x.s, '')}</td><td class="num">${x.fair} / ${x.days}</td><td class="num">${P.pct(x.pct)}</td><td class="num">${P.pct(x.cut)}</td></tr>`).join('')}</tbody></table></div>` : P.empty('No SE is below the gate', 'Everyone is at or above the fair-workday gate.', 'check');
+    // 23 Dec user: with no rows the table (and its filters) stays, with a one-line empty message, so a filter can be changed back
+    const filt = ['band', 'cohort', 'gate'].some((k) => (P.S.f[k] || []).length);
+    const none = `<tr class="in2-fw0"><td colspan="4">${filt ? 'No SE below the gate matches these filters.' : 'No SE is below the gate. Everyone is at or above the fair-workday gate.'}</td></tr>`;
+    const body = `<div class="tscroll"><table class="t"><thead><tr><th>SE</th><th class="num">Fair days</th><th class="num">Share of days</th><th class="num">Payout cut</th></tr></thead><tbody>${L.length ? L.map((x) => `<tr class="click" data-act="go" data-href="${P.L.se(x.s.id)}"><td>${P.who(x.s, '')}</td><td class="num">${x.fair} / ${x.days}</td><td class="num">${P.pct(x.pct)}</td><td class="num">${P.pct(x.cut)}</td></tr>`).join('') : none}</tbody></table></div>`;
     return `<section class="card in2-fw"><div class="in2-fwh"><h3>Below the fair-workday gate</h3></div>${body}</section>`;
   }
   function gateCard(ses) {
@@ -332,7 +341,7 @@
     const gm = per() === 'mo' ? 'm' : 'w'; const st = (s) => (gm === 'm' ? mState(s) : s.cohort === 'None' ? null : s.gate);
     const base = ses.filter((s) => st(s));
     const vk = (g) => (gm === 'm' ? { open: 'm-open', atrisk: 'm-behind', locked: 'm-risk' } : { open: 'wk-open', atrisk: 'wk-atrisk', locked: 'wk-locked' })[g];
-    const tiles = ['open', 'atrisk', 'locked'].map((g) => { const n = base.filter((s) => st(s) === g).length; const tn = { open: ['pos', 'check'], atrisk: ['warn', 'alert'], locked: ['crit', 'alert'] }[g]; return `<a class="in2-gt t-${tn[0]}" href="${href('earnings', { v: vk(g) })}" title="${esc(`${n} of ${base.length} eligible SEs · click to see them`)}"><span class="l">${GL[gm][g]}</span><span class="ch">${P.ic(tn[1])}</span><span class="v"><b class="num">${n}</b><em>/ ${base.length}</em></span><span class="m">${base.length ? P.pct(n / base.length) + ' of eligible SEs' : 'No eligible SEs'}</span></a>`; }).join(''); // 1 Dec user: stat tile from the system (label, tinted chip, value / total, one meta line)
+    const tiles = ['open', 'atrisk', 'locked'].map((g) => { const n = base.filter((s) => st(s) === g).length; const tn = { open: ['pos', 'check'], atrisk: ['warn', 'alert'], locked: ['crit', 'alert'] }[g]; return `<a class="in2-gt t-${tn[0]}" href="${href('earnings', { v: vk(g) })}" title="${esc(`${n} of ${base.length} eligible SEs · click to see them`)}"><span class="l">${GL[gm][g]}</span><span class="ch">${P.ic(tn[1])}</span><span class="v"><b class="num">${n}</b><em>/ ${base.length}</em></span><span class="m ${{ open: 'pos', atrisk: 'warn', locked: 'neg' }[g]}">${base.length ? P.pct(n / base.length) + ' of eligible SEs' : 'No eligible SEs'}</span></a>`; }).join(''); // 1 Dec user: stat tile from the system (label, tinted chip, value / total, one meta line)
     const cohs = Object.keys(D.cohorts).filter((k) => k !== 'None' && base.some((s) => s.cohort === k));
     const cols = cohs.map((k) => { const a = base.filter((s) => s.cohort === k); const c = (g) => a.filter((s) => st(s) === g).length; return { k, a, c, bad: a.length ? (c('atrisk') + c('locked')) / a.length : 0, nb: c('atrisk') + c('locked') }; });
     const mx = Math.max(1, ...cols.map((x) => x.a.length)); const step = mx <= 10 ? 2 : mx <= 25 ? 5 : 10; const top = Math.ceil(mx / step) * step;
@@ -344,8 +353,14 @@
     const rk = cols.slice().sort((a, b) => b.bad - a.bad); const w0 = rk[0]; const best = rk[rk.length - 1];
     const ai = w0 ? `<div class="in2-gai">${sm('sparkle', 14)}<span><b>${esc(w0.k)}</b> is the most exposed — ${P.pct(w0.bad)} of its SEs aren’t ${gm === 'm' ? 'on track' : 'open'} (${w0.nb} of ${w0.a.length})${rk.length > 2 ? `, then ${rk.slice(1, -1).map((x) => `${esc(x.k)} ${P.pct(x.bad)}`).join(' and ')}` : ''}.${rk.length > 1 ? ` ${esc(best.k)} is healthiest at ${P.pct(best.bad)}.` : ''}</span><a class="btn xs" href="${href('earnings', { v: gm === 'm' ? 'm-notopen' : 'wk-notopen', co: w0.k })}">Review ${esc(w0.k)} SEs${sm('right', 12)}</a></div>` : '';
     // 1 Dec user: back to the earlier gate card (counts per gate + stacked columns per cohort), which read better than the split bars
+    // 23 Dec user: Figma Small KPI (22:724: Good, Warning, Bad bottom lines), Column chart Many parts (69:371) and Legend with numbers (68:136).
+    // 23 Dec user: keep the cohort colours: each column is its cohort's colour, on track full, behind pace lighter, at risk lightest (on track at the bottom).
+    // The Legend shows the three shades in grey, since the colour changes per column.
+    const coc = (k) => (D.cohorts[k] || {}).color || '#9ca3af';
+    const GS = [['open', 100, '#4b5563'], ['atrisk', 55, '#9ca3af'], ['locked', 25, '#d1d5db']].map(([g, pc, lg]) => ({ l: GL[gm][g], lg, c: cols.map((x) => (pc === 100 ? coc(x.k) : `color-mix(in srgb, ${coc(x.k)} ${pc}%, #fff)`)), v: cols.map((x) => x.c(g)), tot: base.filter((s) => st(s) === g).length }));
+    const chart = P.colChart9 ? P.colChart9({ labels: cols.map((x) => x.k), series: GS, now: false, acts: cols.map((x) => `data-act="go" data-href="${href('earnings', { v: gm === 'm' ? 'm-notopen' : 'wk-notopen', co: x.k })}" title="${esc(x.k + ' cohort · ' + x.a.length + ' SEs')}"`) }) : bars; // 23 Dec user: no legend on this chart; the cards above carry the totals and hovering a column shows its split
     return `<section class="cc5 s7 in2-gate">${head('Gate status by cohort', '')}<div class="in2-gts">${tiles}</div>
-      ${bars}
+      <div class="in2-gch">${chart}</div>
       </section>`;
   }
 
@@ -364,10 +379,17 @@
       : { h: `Drives add ${P.pct(v.drive / t)} of earnings`, b: `${P.inr(free)} of drive budget left this month — review which drive to extend.`, a: 'Review drives', attrs: `data-act="go" data-href="${href('schemes', { cat: 'drive' })}"` });
     // 1 Dec user: a donut, not a bar with empty space · the total in the middle, names beside it (numbers on hover, legend rule)
     const keys = ['core', 'drive', 'prod'].filter((c) => v[c] > 0);
-    const PAL = { core: P.PAL.ramp[0], drive: P.PAL.ramp[2], prod: P.PAL.ramp[4] }; /* 4 Dec user: the donut component (C4), blue ramp */
-    return `<section class="cc5 s5 in2-comp in2-comp2">${head('Earnings composition', '')}
-      <div class="in2-dn">${P.donut({ size: 184, label: 'Earnings by scheme type', parts: keys.map((c) => ({ l: CAT[c] + 's', v: v[c], c: PAL[c], href: href('schemes', { cat: c }) })), fmt: (x) => P.inr(x), center: P.inr(v.core + v.drive + v.prod), sub: p === 'mo' ? 'earned in November' : 'earned this week' })}
-      <div class="in2-dnl">${keys.map((c) => `<a href="${href('schemes', { cat: c })}" title="${esc(CAT[c])}s: ${P.inr(v[c])} (${P.pct(v[c] / t)})"><i style="background:${PAL[c]}"></i><span>${CAT[c]}s</span><b class="num">${P.inr(v[c])}</b><em>${P.pct(v[c] / t)}</em></a>`).join('')}</div></div>
+    // 23 Dec user: Figma Ring (69:128, 184 wide, 20 thick, 2px gaps, total in the middle) and Legend with numbers (68:136) under it, in the Figma part blues.
+    // Every number stays: each type's amount and its share; a part and its legend row open that scheme type.
+    const RC = { core: '#163a7f', drive: '#5b8be0', prod: '#9fb8ee' }; // Ring, 3 parts: chart/part-1, part-3, part-4 (23 Dec user: lighter blue for drives)
+    const tip = (c) => `${CAT[c]}s: ${P.inr(v[c])} (${P.pct(v[c] / t)})`;
+    const ring = (() => { const R = 104, W = 24, C = 116, n = keys.length; /* 23 Dec user: a bit bigger (232) so the card has less empty space */ let a0 = -Math.PI / 2; const gap = n > 1 ? 2 / R : 0; const pt = (a) => `${(C + R * Math.cos(a)).toFixed(2)} ${(C + R * Math.sin(a)).toFixed(2)}`;
+      const arcs = keys.map((c) => { const da = (v[c] / t) * Math.PI * 2; const s0 = a0 + gap / 2, s1 = a0 + da - gap / 2; a0 += da;
+        const shape = n === 1 ? `<circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="${RC[c]}" stroke-width="${W}"></circle>` : s1 <= s0 ? '' : `<path d="M ${pt(s0)} A ${R} ${R} 0 ${s1 - s0 > Math.PI ? 1 : 0} 1 ${pt(s1)}" fill="none" stroke="${RC[c]}" stroke-width="${W}"></path>`;
+        return shape ? `<a href="${href('schemes', { cat: c })}"><title>${esc(tip(c))}</title>${shape}</a>` : ''; }).join('');
+      return `<div class="in2-ring"><svg viewBox="0 0 232 232" width="232" height="232" role="img" aria-label="Earnings by scheme type">${arcs}</svg><div class="c"><b data-ts="1">${P.inr(v.core + v.drive + v.prod)}</b><span data-ts="1">${p === 'mo' ? 'earned in November' : 'earned this week'}</span></div></div>`; })();
+    return `<section class="cc5 s5 in2-comp in2-comp2 in2-comp3 ds-fig">${head('Earnings composition', '')}
+      <div class="in2-rl">${ring}<div class="in2-lg">${keys.map((c) => `<a href="${href('schemes', { cat: c })}" title="${esc(tip(c))}"><i style="background:${RC[c]}"></i><span>${CAT[c]}s</span><b data-ts="1">${P.inr(v[c])}</b><em>${P.pct(v[c] / t)}</em></a>`).join('')}</div></div>
     </section>`;
   }
 
@@ -730,7 +752,7 @@
     return { s, core: e.mon.core, drive: e.mon.drive, prod: e.mon.prod, ded, adj, accr, risk, pay: accr - risk, conf: e.mon.conf, paid: 0, st: risk ? 'At risk' : 'Accruing' };
   }
   const PST = { Accruing: 'warn', 'At risk': 'crit', Paid: 'pos', Confirmed: 'info' };
-  const openDisc = () => D.discrepancies.filter((x) => !/Resolved|Rejected/.test(x.status) && P.seOK(D.seById[x.se]));
+  const openDisc = () => D.discrepancies.filter((x) => !/Resolved|Rejected/.test(x.status) && seIn(D.seById[x.se]));
   const daysAgo = (t) => { const m = /(\d+)\s*d/.exec(t || ''); return m ? +m[1] : 0; };
   function payouts(ses) {
     const cy = CYC.nov; const rows = ses.map((s) => Object.assign({ id: s.id, name: s.name }, payRow(s, cy.id)));
@@ -752,10 +774,11 @@
   function cycleCard(cy, ses, rows) {
     const w = W(); const tot = P.sum(rows, 'accr');
     const per = [
-      { l: `W${w.no - 2} · 1 Nov`, d: '26 Oct – 1 Nov · November share', v: P.sum(ses, (s) => r10(s.lastPayout * 0.96 / 7)), st: 'Confirmed' },
+      { l: `W${w.no - 2}`, d: '1 Nov', /* 23 Dec user: one copy pattern per row · week in Period, only the November days in Dates (W44 counts 1 Nov only) */ v: P.sum(ses, (s) => r10(s.lastPayout * 0.96 / 7)), st: 'Confirmed' },
       { l: `W${w.no - 1}`, d: '2–8 Nov', v: P.sum(ses, 'lastPayout'), st: 'Confirmed' },
-      { l: `W${w.no}`, d: `${w.from.replace(/ \w+$/, '')}–${w.to} · day ${w.day} of ${w.len}`, v: P.sum(ses, (s) => earn(s).week.core), st: 'Provisional' },
+      { l: `W${w.no}`, d: `${w.from.replace(/ \w+$/, '')}–${w.to}`, v: P.sum(ses, (s) => earn(s).week.core), st: 'Provisional' },
       { l: `W${w.no + 1} – W${w.no + 2}`, d: '16–29 Nov', v: null, st: 'Upcoming' },
+      { l: `W${w.no + 3}`, d: '30 Nov', v: null, st: 'Upcoming' }, // 23 Dec user: W49 gets its own row, only 30 Nov counts for November (like W44 and 1 Nov)
       { l: 'Monthly schemes', d: 'New customer bonus, drives, product campaigns' + (P.sum(rows, 'adj') ? ', approved adjustments' : ''), v: P.sum(ses, (s) => earn(s).mon.prov - earn(s).week.core) + P.sum(rows, 'adj'), st: 'Provisional' },
     ];
     const stepper = `<div class="in2-life">${STAGES.map((l, i) => `<div class="${i < cy.stage ? 'done' : i === cy.stage ? 'on' : ''}"><i>${i < cy.stage ? '✓' : i + 1}</i><b>${l}</b><em>${esc(cy.dates[i])}</em></div>`).join('')}</div>`;
@@ -1243,9 +1266,9 @@
     const rows = [];
     disc.forEach((x) => { const s = D.seById[x.se] || {}; rows.push({ t: `${x.type}`, tag: x.status === 'Escalated' ? P.badge('Escalated', 'gold') : '', by: s.name || '', amt: P.inr(x.amount), due: x.due === 'Today' ? 'Today' : (x.raised || ''), pri: x.due === 'Today' ? ['Critical', 'crit'] : x.amount > 500 ? ['High', 'warn'] : ['Medium', 'mute'], a: x.status === 'Escalated' ? 'View' : 'Decide', attrs: `data-act="drawer" data-n="discrepancy" data-id="${x.id}"` }); });
     reqs.concat(drafts).forEach((c) => rows.push({ t: c.title, w: c.status === 'Draft' ? 'Draft · not submitted' : `With ${approver(c)}`, by: 'You', amt: '—', due: c.at || '', pri: c.status === 'Draft' ? ['Low', 'mute'] : ['Medium', 'mute'], a: c.status === 'Draft' ? 'Submit' : 'Track', attrs: `data-act="drawer" data-n="in2Req" data-id="${c.id}"` }));
-    const shown = rows.slice(0, 8);
+    const shown = rows; // 23 Dec user: no View All, so every open item is listed
     const tbl = shown.length ? `<div class="tscroll"><table class="t in2-g2t"><thead><tr><th>Issue</th><th>Raised by</th><th class="num">Amount</th><th>Priority</th><th>Action</th></tr></thead><tbody>${shown.map((r) => `<tr><td><span class="in2-tt"><b>${esc(r.t)}</b>${r.tag || ''}</span>${r.w ? `<span class="in2-l2">${esc(r.w)}</span>` : ''}</td><td>${esc(r.by)}</td><td class="num">${r.amt}</td><td><span class="ng-pri ${{ crit: 'crit', warn: 'high', mute: r.pri[0] === 'Low' ? 'low' : 'norm' }[r.pri[1]] || 'norm'}">${esc(r.pri[0])}</span></td><td><button type="button" class="btn sm" ${r.attrs}>${esc(r.a)}</button></td></tr>`).join('')}</tbody></table></div>` : P.empty('Nothing needs you', 'No open disputes or requests.', 'check');
-    return `<section class="cc5 ds-att in2-att2" id="in2-att">${head('Needs your attention', '', rows.length > shown.length ? `<a class="in2-va" href="${href('overview', { all: 1 })}">View All${sm('right', 12)}</a>` : '')}${strip}${tbl}</section>`;
+    return `<section class="cc5 ds-att in2-att2" id="in2-att">${head('Needs your attention', '', '')}${strip}${tbl}</section>`;
   }
   P._in2att2 = attention2;
   /* 1 Dec user: SE drawer in the system layout · fact tiles, then gates, schemes and settlement history in sub-cards */

@@ -723,14 +723,17 @@
     const grid = [0, 25, 50, 75].map((t) => `<i style="top:${t}%"></i>`).join('') + '<i class="z" style="top:100%"></i>';
     const cols = o.labels.map((l, i) => { if (o.fut && o.fut[i]) return '<span></span>';
       const parts = o.series.map((x) => [x, x.v[i] || 0]).filter(([, v]) => v > 0);
-      const segs = parts.slice().reverse().map(([x, v]) => `<em style="height:${(v / max) * 100}%;background:${x.c}"></em>`).join('');
-      const tip = `<div class="or3-tip"><b>${esc(l)}</b>${o.series.map((x) => `<span><i style="background:${x.c}"></i>${esc(x.l)}<em class="num">${N(x.v[i] || 0)}</em></span>`).join('')}<span class="t">Total<em class="num">${N(tots[i])}</em></span></div>`;
-      return `<span class="or9-col" tabindex="0"><span class="or9-stk">${segs}</span>${tip}</span>`; }).join('');
-    const dates = o.labels.map((l, i) => `<span class="${i === n - 1 ? 'now' : ''}">${i === n - 1 || (i % o.skip === 0 && n - 1 - i >= o.skip) ? esc(l) : ''}</span>`).join('');
+      const cc = (x) => (Array.isArray(x.c) ? x.c[i] : x.c); // a part can have its own colour per column (cohort shades)
+      const segs = parts.slice().reverse().map(([x, v]) => `<em style="height:${(v / max) * 100}%;background:${cc(x)}"></em>`).join('');
+      const tip = `<div class="or3-tip"><b>${esc(l)}</b>${o.series.map((x) => `<span><i style="background:${cc(x)}"></i>${esc(x.l)}<em class="num">${N(x.v[i] || 0)}</em></span>`).join('')}<span class="t">Total<em class="num">${N(tots[i])}</em></span></div>`;
+      return `<span class="or9-col${o.acts && o.acts[i] ? ' click' : ''}" tabindex="0" ${(o.acts && o.acts[i]) || ''}><span class="or9-stk">${segs}</span>${tip}</span>`; }).join('');
+    const sk = o.skip || 1; const nowI = o.now === false ? -1 : n - 1; // categories (not dates): every label shows, none is bold
+    const dates = o.labels.map((l, i) => `<span class="${i === nowI ? 'now' : ''}">${o.now === false || i === n - 1 || (i % sk === 0 && n - 1 - i >= sk) ? esc(l) : ''}</span>`).join('');
     return `<div class="or9-lc or9-cc ds-fig"><div class="or9-sc"><div>${scale}</div></div><div class="or9-ch"><div class="or9-pl">${grid}<div class="or9-cols" style="grid-template-columns:repeat(${n},1fr)">${cols}</div></div>
       <div class="or9-dt" style="grid-template-columns:repeat(${n},1fr)">${dates}</div></div></div>`;
   }
 
+  P.colChart9 = colChart9; // shared: Incentives & Payouts Gate status by cohort uses the same Figma Column chart
   function anTrend3(w, os) {
     // 25 Nov user: one line, no 7-day average, no "Last 30 days"; follows the global period; average order per day is the second tab
     void os; const m = S.trM === 'aov' ? 'aov' : 'orders'; const B = buckets(w);
