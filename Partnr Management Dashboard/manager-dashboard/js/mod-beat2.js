@@ -93,32 +93,53 @@
     const now = D.nowMin || 0; const cnt = (k) => d.pl.filter((s) => st(s)[0] === k).length;
     const onN = cnt('On schedule'), behN = cnt('Behind schedule'), doneN = cnt('Completed'), nsN = d.ns.length; const offN = Math.max(0, d.ses.length - d.pl.length);
     const G = { g: '#3daf78', b: '#9db7ec', a: '#e0a526', r: '#e5554a', n: '#9ca3af' }; /* 22 Dec: Figma Split bar, flat colours */
-    const parts = [['done', 'finished their plan', doneN, G.g], ['on', 'on schedule', onN, G.b], ['beh', 'behind schedule', behN, G.a], ['ns', 'not started', nsN, G.r], ['off', 'off today', offN, G.n]].filter((x) => x[2] > 0);
+    const parts = [['done', 'finished their plan', doneN, '#0b7a47'], ['on', 'on schedule', onN, G.g], ['beh', 'behind schedule', behN, G.a], ['ns', 'not started', nsN, G.r], ['off', 'off today', offN, G.n]].filter((x) => x[2] > 0);
     const tot = parts.reduce((a, x) => a + x[2], 0) || 1;
     const bar = `<span class="b2d-bar" role="img" aria-label="${parts.map((x) => `${x[2]} ${x[1]}`).join(', ')}">${parts.map(([, l, n, g]) => `<i style="flex:${n / tot};background:${g}" title="${P.num(n)} ${l}"></i>`).join('')}</span>`;
     const keys = `<div class="b2d-keys">${parts.map(([, l, n, g]) => `<span class="b2d-k" style="--c:${g}">${l.charAt(0).toUpperCase() + l.slice(1)} <b class="num">${P.num(n)}</b></span>`).join('')}</div>`;
     const vAll = P.sum(d.pl, (s) => vis(s).length), vDone = P.sum(d.pl, (s) => vis(s).filter((v) => v.status === 'done').length), vDue = P.sum(d.pl, (s) => vis(s).filter((v) => v.tMin <= now || v.status === 'done').length);
     const odN = P.sum(d.od, (x) => x.xs.length); const fDone = d.fo.filter((x) => x.v.status === 'done').length;
     const tile = (o) => `<a class="b2d-t" href="#/beat?tab=execution&open=${o.open}" title="${esc(o.tip)}"><span class="b2d-tl">${o.l}</span>
-      <span class="b2d-tv"><b class="num">${o.v}</b>${o.of != null ? `<small class="num">/ ${P.num(o.of)}</small>` : ''}</span><span class="b2d-ts">${o.s}</span></a>`;
+      <span class="b2d-tv"><b class="num">${o.v}</b>${o.of != null ? `<small class="num">/ ${P.num(o.of)}</small>` : ''}</span><span class="b2d-ts ${o.k || ''}">${o.s}</span></a>`; /* 23 Dec, Figma Beat Plans · Today's beats: Main KPI with a progress bar; bar and note in the status colour */
     const pct = vDue ? vDone / vDue : 1; const pk = pct < 0.6 ? 'r' : pct < 0.9 ? 'a' : 'g';
+    const prk = odN >= 10 ? 'r' : odN ? 'a' : 'g'; const fr = fDone ? d.won.length / fDone : 1; const fk = fr < 0.4 ? 'r' : fr < 0.6 ? 'a' : 'g';
     /* 21 Dec user: "this should be cleaner". Every number is said once: the bar holds the SEs, the four tiles hold the work.
        No sentence repeating the tiles, no small bars (two of the four tiles had none, which left holes), icons and tick marks gone. */
+    /* 23 Dec user: Figma approved. No title on the card; the four KPIs, then a "Today's beat so far" box with the SE split bar */
     return `<section class="card b2d">
-      <div class="b2d-h"><h3>Today’s beats so far</h3><span class="b2d-at">At ${esc(D.nowL || '')}</span></div>
       <div class="b2d-g">
-        ${tile({ l: 'Visits done', v: P.num(vDone), of: vAll, open: 'b2Sched', s: `<span class="b2d-p ${pk}">${P.pct(pct)}</span> of visits due by now`, tip: 'Visits done today out of all planned visits. The share compares visits done with the visits due by now.' })}
-        ${tile({ l: 'Priority visits done', v: P.num(d.prD.length), of: d.pr.length, open: 'bxPrio', s: odN ? `Overdue by 30+ min: <b class="num">${P.num(odN)}</b>` : 'None overdue', tip: 'High-priority visits: follow-ups, reorders and first orders. Overdue = still not done 30+ minutes after the planned time, or marked missed.' })}
-        ${tile({ l: 'First orders won', v: P.num(d.won.length), of: d.fo.length, open: 'b2New', s: `From <b class="num">${P.num(fDone)}</b> shops visited so far`, tip: 'First-order visits planned today that ended in the shop’s first order.' })}
+        ${tile({ l: 'Visits done', v: P.num(vDone), of: vAll, bar: vAll ? vDone / vAll : 0, k: pk, open: 'b2Sched', s: `${P.pct(pct)} of visits due by now`, tip: 'Visits done today out of all planned visits. The share compares visits done with the visits due by now.' })}
+        ${tile({ l: 'Priority visits done', v: P.num(d.prD.length), of: d.pr.length, bar: d.pr.length ? d.prD.length / d.pr.length : 0, k: prk, open: 'bxPrio', s: odN ? `Overdue by 30+ min: <b class="num">${P.num(odN)}</b>` : 'None overdue', tip: 'High-priority visits: follow-ups, reorders and first orders. Overdue = still not done 30+ minutes after the planned time, or marked missed.' })}
+        ${tile({ l: 'First orders won', v: P.num(d.won.length), of: d.fo.length, bar: d.fo.length ? d.won.length / d.fo.length : 0, k: fk, open: 'b2New', s: `From <b class="num">${P.num(fDone)}</b> shops visited so far`, tip: 'First-order visits planned today that ended in the shop’s first order.' })}
         ${tile({ l: 'Orders from beats', v: P.num(d.ords.length), of: null, open: 'b2Ord', s: `Worth <b class="num">${P.inr(d.val)}</b>`, tip: `Orders the SEs placed on today’s visits and calls (not cancelled). Average ${P.inr(d.ords.length ? d.val / d.ords.length : 0)} an order.` })}
       </div>
-      <a class="b2d-se" href="#/beat?tab=execution&open=b2Sched" title="See where each SE stands">${bar}${keys}</a></section>`; /* 22 Dec user: KPIs above, the bar below */
+      <a class="b2d-se" href="#/beat?tab=execution&open=b2Sched" title="See where each SE stands"><span class="b2d-h"><span class="b2d-cap">Today’s beat so far</span><span class="b2d-at">At ${esc(D.nowL || '')}</span></span>${bar}${keys}</a></section>`; /* 22 Dec user: KPIs above, the bar below */
   }
   P.css(`
+  /* 23 Dec · calendar month as Figma */
+  body .modal .bx-cal-m.b6-cal .wk:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { background: none !important; border: 0 !important; gap: 8px !important; margin-bottom: 8px !important; }
+  body .modal .bx-cal-m.b6-cal .wk span:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { text-align: left !important; font-size: 12px !important; font-weight: 400 !important; color: #6d7794 !important; padding: 0 !important; background: none !important; }
+  body .modal .bx-cal-m.b6-cal:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { border: 0 !important; background: none !important; }
+  body .modal .bx-cal-m.b6-cal .gr:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { background: none !important; gap: 8px !important; border: 0 !important; }
+  body .modal .bx-cal-m.b6-cal .cd:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { min-height: 84px !important; padding: 12px !important; border: 1px solid #e7e9ef !important; border-radius: 8px !important; background: #fff !important; display: flex !important; flex-direction: column !important; align-items: flex-start !important; justify-content: flex-start !important; gap: 12px !important; opacity: 1 !important; }
+  body .modal .bx-cal-m.b6-cal .cd.pad:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { border: 0 !important; background: none !important; }
+  body .modal .bx-cal-m.b6-cal .cd.pl:hover:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { border-color: #c9d6f2 !important; }
+  body .modal .bx-cal-m.b6-cal .cd.td:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { background: #eef3fd !important; border-color: #2450a3 !important; }
+  body .modal .bx-cal-m.b6-cal .cd .dn:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { align-self: flex-start !important; justify-content: flex-start !important; text-align: left !important; width: auto !important; order: 0 !important; font-size: 14px !important; font-weight: 500 !important; color: #111a33 !important; margin: 0 !important; }
+  body .modal .bx-cal-m.b6-cal .cd.td .dn:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { color: #2450a3 !important; }
+  body .modal .bx-cal-m.b6-cal .cd.fut .dn:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { color: #8a93a8 !important; }
+  body .modal .bx-cal-m.b6-cal .cd .vc-tag:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { margin: 0 !important; align-self: flex-start !important; }
+  body .modal .bx-cal-m.b6-cal .b6-np { font-size: 12px; color: #6d7794; }
+
   body .app.r-beat .b2d{display:flex;flex-direction:column;gap:16px;padding:20px!important}body .app.r-beat .b2d > *{margin:0!important}
   .r-beat .b2d-h{display:flex;align-items:center;justify-content:space-between;gap:16px}.r-beat .b2d-h h3{margin:0;font:500 18px/26px Inter,sans-serif;letter-spacing:-.012em;color:#14224a}
   .r-beat .b2d-at{flex:none;font:400 12.5px/18px Inter,sans-serif;color:#687083}
-  .r-beat .b2d-se{display:flex;flex-direction:column;gap:12px;color:inherit;text-decoration:none}
+  .r-beat .b2d-se{display:flex;flex-direction:column;gap:16px;padding:20px;border:1px solid #e3e7ef;border-radius:8px;background:#fff;color:inherit;text-decoration:none}.r-beat .b2d-se:hover{border-color:#c3cad6}
+  body .app.r-beat .main .b2d-se:not(#a):not(#b):not(#c){padding:16px 16px 20px!important;border:1px solid #e3e7ef!important;border-radius:8px!important}
+  .r-beat .b2d-cap{font:500 12px/18px Poppins,Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#4b5563}
+  .r-beat .b2d-pb{display:block;height:8px;border-radius:999px;background:#e9edf3;overflow:hidden}.r-beat .b2d-pb i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg, rgb(159, 184, 238), rgb(36, 80, 163))}
+  .r-beat .b2d-pb i.g{background:linear-gradient(90deg, rgb(163, 223, 192), rgb(61, 175, 120))}.r-beat .b2d-pb i.a{background:linear-gradient(90deg, rgb(253, 217, 138), rgb(224, 165, 38))}.r-beat .b2d-pb i.r{background:linear-gradient(90deg, rgb(245, 171, 164), rgb(229, 85, 74))}
+  body .app.r-beat .main .b2d-ts.g:not(#a){color:#0b7a47!important}body .app.r-beat .main .b2d-ts.a:not(#a){color:#7a5a00!important}body .app.r-beat .main .b2d-ts.r:not(#a){color:#bc271d!important}body .app.r-beat .main .b2d-ts:is(.g,.a,.r) b{color:inherit!important}
   .r-beat .b2d-bar{display:flex;gap:2px;height:20px;border-radius:6px;overflow:hidden}.r-beat .b2d-bar i{display:block;height:100%}
   .r-beat .b2d-keys{display:flex;flex-wrap:wrap;gap:8px 20px}.r-beat .b2d-k{display:inline-flex;align-items:center;gap:6px;font:400 13px/20px Inter,sans-serif;color:#687083}.r-beat .b2d-k b{font-weight:600;color:#14224a}.r-beat .b2d-k::before{content:'';width:8px;height:8px;border-radius:2px;background:var(--c);flex:none}
   .r-beat .b2d-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
@@ -127,16 +148,22 @@
   .r-beat .b2d-tl{font:500 14px/20px Inter,sans-serif;color:#687083}
   .r-beat .b2d-tv{display:flex;align-items:baseline;gap:4px}.r-beat .b2d-tv b{font:600 30px/36px Geist,Inter,sans-serif;color:#14224a}.r-beat .b2d-tv small{font:500 16px/24px Geist,Inter,sans-serif;color:#687083}
   .r-beat .b2d-ts{font:400 14px/20px Inter,sans-serif;color:#687083}.r-beat .b2d-ts b{font-weight:600;color:#14224a}.r-beat .b2d-p{font-weight:600}.r-beat .b2d-p.g{color:#0b7a47}.r-beat .b2d-p.a{color:#a35a00}.r-beat .b2d-p.r{color:#c0322a}
+  body .app.r-beat .main .b2-iss:not(#a):not(#b){display:flex;flex-direction:column;gap:16px;padding:16px!important;border-radius:12px!important}
+  .r-beat .b2-iss .t4-h{display:flex;align-items:center;gap:8px;margin:0}.r-beat .b2-iss .t4-h h3{margin:0;font:500 16px/20px Poppins,Inter,sans-serif;letter-spacing:-.01em;color:#111318}.r-beat .b2-iss .t4-h .sp{flex:1}
+  .r-beat .b2-iss .b2-va{font:500 12px/18px Poppins,Inter,sans-serif;color:#2450a3;background:none;border:0;cursor:pointer}
   @media (max-width:1100px){.r-beat .b2d-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media (max-width:420px){.r-beat .b2d-g{grid-template-columns:1fr}}
   `);
   // KPI 1: who started, when they checked in (On time / Late), and where they stand
   P.modals.b2Sched = () => { const d = data();
-    const tag = (s) => (s.att.status === 'in' ? '<span class="t2-tag ok">On time</span>' : s.att.status === 'late' ? '<span class="t2-tg act">Late</span>' : s.att.status === 'absent' ? '<span class="t2-tg crit">Absent</span>' : '<span class="t2-tg crit">Not checked in</span>');
+    /* 23 Dec, Figma pop-up "SEs on schedule": check-in time with a small grey line under it, the status as a tag, Right now as plain text */
+    const tag = (s) => (s.att.status === 'in' ? 'On time' : s.att.status === 'late' ? 'Late' : s.att.status === 'absent' ? 'Absent' : 'Not checked in');
+    const stT = (s) => { const l = st(s)[0]; const t = /^(On schedule|Completed)/.test(l) ? 'pos' : /^Behind/.test(l) ? 'crit' : ''; return P.badge(esc(l), t, true); };
+    const now = (s) => (s.act.status === 'offline' || !P.ACT[s.act.status] ? '--' : esc(P.ACT[s.act.status][0] + (s.act.since ? ' · ' + P.age(s.act.since) : '')));
     const ord = { 'Not started': 0, 'Behind schedule': 1, 'On schedule': 2, Completed: 3 };
     const rows = d.pl.slice().sort((a, b) => (ord[st(a)[0]] ?? 4) - (ord[st(b)[0]] ?? 4) || a.name.localeCompare(b.name));
     return { title: 'SEs on schedule', sub: `${P.num(d.onS.length)} of ${P.num(d.pl.length)} SEs with a plan are on schedule · off-schedule SEs first, with what they are doing now`, wide: true,
-      body: `<div class="t2-mt"><table class="t2-tbl"><thead><tr><th>SE</th><th>Check-in</th><th>Status</th><th>Right now</th><th>Visits</th><th>Calls</th></tr></thead><tbody>${rows.map((s) => { const vs = vis(s); return `<tr><td>${who(s, esc(P.storeName(s.store).replace(/ \(.*\)/, '')))}</td><td><span class="b2-ci"><b class="num">${esc(s.att.time || '—')}</b>${tag(s)}</span></td><td>${esc(st(s)[0])}</td><td>${P.actB(s)}</td><td><span class="t2-vt"><b>${P.num(vs.filter((v) => v.status === 'done').length)}</b><small>/ ${P.num(vs.length)}</small></span></td><td><span class="t2-n">${P.num(intsToday(s).filter((i) => i.type === 'call').length)}</span></td></tr>`; }).join('')}</tbody></table></div>` }; };
+      body: `<div class="t2-mt"><table class="t2-tbl"><thead><tr><th>SE</th><th>Check-in</th><th>Status</th><th>Right now</th><th>Visits</th><th>Calls</th></tr></thead><tbody>${rows.map((s) => { const vs = vis(s); return `<tr><td>${who(s, esc(P.storeName(s.store).replace(/ \(.*\)/, '')))}</td><td><span class="b2-ci2"><b class="num">${esc(s.att.time || '--')}</b><small>${tag(s)}</small></span></td><td>${stT(s)}</td><td>${now(s)}</td><td><span class="t2-vt"><b>${P.num(vs.filter((v) => v.status === 'done').length)}</b><small>/ ${P.num(vs.length)}</small></span></td><td><span class="t2-n">${P.num(intsToday(s).filter((i) => i.type === 'call').length)}</span></td></tr>`; }).join('')}</tbody></table></div>` }; };
   // KPI 3: the new customers won today
   P.modals.b2New = () => { const d = data();
     return { title: 'New customers won', sub: `${P.num(d.won.length)} of ${P.num(d.fo.length)} first-order visits planned today ended in an order`, wide: true,
@@ -147,17 +174,21 @@
       body: `<div class="t2-mt"><table class="t2-tbl"><thead><tr><th>SE</th><th>Orders</th><th>From visits</th><th>From calls</th><th>Value</th><th>Avg order</th></tr></thead><tbody>${by.map((r) => `<tr><td>${who(r.s, esc(P.storeName(r.s.store).replace(/ \(.*\)/, '')))}</td><td><span class="t2-n">${P.num(r.n)}</span></td><td>${P.num(r.vn)}</td><td>${P.num(r.n - r.vn)}</td><td><b>${P.inr(r.v)}</b></td><td>${P.inr(r.v / r.n)}</td></tr>`).join('')}</tbody></table></div>` }; };
 
   // Needs your attention (was Priority Visits Overdue, Needs Your Intervention)
+  /* 23 Dec user: Figma approved (Beat Plans · Today's beats). The Needs attention card used on My Team: alert icon, title, one line of
+     why, one button ("Call Aarti"). No AI sentence and no photos. View all stays when more than three SEs are overdue, for the full list. */
   function overdue(d) {
-    if (!d.od.length) return `<section class="card bx-iss b2-iss"><div class="bx-ih"><h3>${ic('sparkle', 16)}Needs your attention</h3></div><p class="b2-ai">${ic('sparkle', 15)}<span>No priority visit is overdue right now.</span></p></section>`;
-    const odN = P.sum(d.od, (x) => x.xs.length); const nci = d.od.filter((x) => x.s.att.status === 'nci' || x.s.att.status === 'absent').length;
-    const card = (x) => { const s = x.s; const n = x.xs.length; const notIn = s.att.status === 'nci' || s.att.status === 'absent';
+    const head = (more) => `<div class="t4-h tf-nah">${ic('alert', 24)}<h3>Needs your attention</h3>${more ? `<span class="sp"></span><button type="button" class="linkbtn b2-va" data-act="drawer" data-n="bxIss">View all ${P.num(d.od.length)}</button>` : ''}</div>`;
+    if (!d.od.length) return `<section class="card t4-needs tf-needs b2-iss">${head(false)}<div class="t4-gl">${P.empty('No priority visit is overdue', 'Every SE is on their priority stops so far.', 'check')}</div></section>`;
+    const lastDone = (s) => vis(s).filter((v) => v.status === 'done').map((v) => v.time).sort().pop();
+    const item = (x) => { const s = x.s; const n = x.xs.length; const notIn = s.att.status === 'nci' || s.att.status === 'absent';
       const txt = `Hi ${first(s)}, ${n} priority visit${n === 1 ? ' is' : 's are'} overdue, starting with ${(D.mechById[x.xs[0].mech] || {}).name || 'your first stop'} (${x.xs[0].time}). Please go there next.`;
-      const btn = n >= 2 || notIn ? `<button type="button" class="btn sm" data-act="call" data-se="${s.id}">${ic('phone', 14)}Call</button>` : `<button type="button" class="btn sm" data-act="modal" data-n="nudge" data-ses="${s.id}" data-pri="High" data-text="${esc(txt)}">${ic('send', 14)}Send nudge</button>`;
-      return `<div class="b2-ic"><a class="b2-icw" href="#/se/${s.id}">${P.av(s.name, s.photo, 'sm')}<span><b>${esc(s.name)}</b><small>${P.num(n)} priority visit${n === 1 ? '' : 's'} overdue${notIn ? ' · not checked in' : ''}</small></span></a>${btn}</div>`; };
-    return `<section class="card bx-iss b2-iss"><div class="bx-ih"><h3>${ic('sparkle', 16)}Needs your attention</h3><span class="sp"></span>${d.od.length > 3 ? `<button type="button" class="b2-va cc-va" data-act="drawer" data-n="bxIss">View all</button>` : ''}</div>
-      <p class="b2-ai">${ic('sparkle', 15)}<span><b>${P.num(odN)}</b> priority visit${odN === 1 ? ' is' : 's are'} overdue across <b>${P.num(d.od.length)}</b> SE${d.od.length === 1 ? '' : 's'}${nci ? `; <b>${P.num(nci)}</b> of them ${nci === 1 ? 'hasn’t' : 'haven’t'} checked in` : ''}.</span></p>
-      <div class="b2-ig">${d.od.slice(0, 3).map(card).join('')}</div></section>`;
+      const lt = lastDone(s);
+      const why = notIn ? `Not checked in yet. The first priority visit was due at ${esc(x.xs[0].time)}.` : lt ? `Checked in at ${esc(s.att.time || '')}; no visit logged since ${esc(lt)}.` : `Checked in at ${esc(s.att.time || '')}; no visit or call logged yet.`;
+      const btn = n >= 2 || notIn ? `<button type="button" class="btn sm" data-act="call" data-se="${s.id}">Call ${esc(first(s))}</button>` : `<button type="button" class="btn sm" data-act="modal" data-n="nudge" data-ses="${s.id}" data-pri="High" data-text="${esc(txt)}">Send nudge</button>`;
+      return `<div class="t4-g tf-na" role="button" tabindex="0" data-act="go" data-href="#/se/${s.id}"><span class="tf-nai">${ic('alert', 18)}</span><span class="tf-nat"><b>${esc(s.name)} · ${P.num(n)} priority visit${n === 1 ? '' : 's'} overdue</b><span>${why}</span></span><span class="tf-nab" data-stop="1">${btn}</span></div>`; };
+    return `<section class="card t4-needs tf-needs b2-iss">${head(d.od.length > 3)}<div class="t4-gl">${d.od.slice(0, 3).map(item).join('')}</div></section>`;
   }
+
 
   // cut one <section …> or <div …> (with nested ones of the same tag) out of an html string, starting at index a
   const blockEnd = (h, a, tag) => { let depth = 0; const re = new RegExp(`<${tag}\\b|</${tag}>`, 'g'); re.lastIndex = a; let m;
@@ -199,7 +230,7 @@
       { k: 'bk', l: 'Break', v: (s) => { const b = brk(s); return b ? b.min : -1; }, r: (s) => { const b = brk(s); if (!b) return dash; if (b.on) return `<span class="b2-tm">${P.num(b.min)} min</span><small class="b2-onb">On break</small>`; return b.min ? `<span class="b2-tm">${P.num(b.min)} min</span>` : '<span class="b2-dash">None yet</span>'; }, tip: 'Break time taken today' },
       { k: 'vi', l: 'Visits', v: (s) => vis(s).filter((v) => v.status === 'done').length, r: (s) => fr(vis(s).filter((v) => v.status === 'done').length, vis(s).length), tip: 'Done / planned today' },
       { k: 'ca', l: 'Calls', v: callsDone, r: (s) => fr(callsDone(s), plCalls(s)), tip: 'Done / planned today' },
-      { k: 'pr', l: 'Priority visits', v: (s) => vis(s).filter((v) => v.prio === 'High' && v.status === 'done').length, r: (s) => { const pr = vis(s).filter((v) => v.prio === 'High'); return fr(pr.filter((v) => v.status === 'done').length, pr.length); }, tip: 'High-priority visits done / planned today' },
+      { k: 'pr', l: 'Priority', tip: 'Priority visits done / planned', v: (s) => vis(s).filter((v) => v.prio === 'High' && v.status === 'done').length, r: (s) => { const pr = vis(s).filter((v) => v.prio === 'High'); return fr(pr.filter((v) => v.status === 'done').length, pr.length); }, tip: 'High-priority visits done / planned today' },
       { k: 'or', l: 'Orders', v: ordersToday, r: (s) => `<span class="t2-n">${P.num(ordersToday(s))}</span>`, tip: 'Orders taken on today’s visits and calls' },
       { k: 'st', l: 'Status', v: (s) => B2ST(s)[2], r: (s) => { const x = B2ST(s); return `<span class="b2-s ${x[1]}" title="${esc(st(s)[2] || '')}">${x[0]}</span>`; }, tip: 'Not started: visits already due and no check-in · Behind: fewer visits done than due by now · On schedule · Done · Off today: leave, weekly off or no plan' },
       { k: 'menu', l: 'Action', nosort: 1, r: (s) => (away(s) || !vis(s).length ? '' : `<span class="t2-acts" data-stop="1"><button type="button" class="t2-ib" data-act="call" data-se="${s.id}" title="Call ${esc(first(s))}" aria-label="Call ${esc(s.name)}">${ic('phone', 15)}</button><button type="button" class="t2-ib" data-act="modal" data-n="nudge" data-ses="${s.id}" title="Send ${esc(first(s))} a nudge" aria-label="Send ${esc(s.name)} a nudge">${ic('send', 15)}</button></span>`) },
@@ -273,6 +304,53 @@
   P.A.b6Win = (d) => { S6.win = +d.v === 30 ? 30 : 7; };
   P.A.b6Lv = (d) => { S6.lv = d.v; };
   P.A.b6M = (d) => { S6.m = d.v; };
+  P.A.b6Open = (d) => { const f = P.S.f; if (S6.lv === 'store') { f.store = [d.k]; } else { f.city = [d.k]; f.store = []; } }; /* "Open Delhi": the page filtered to that territory */
+  P.modals.b6Ses = (m) => { const ses = String(m.ses || '').split(',').map((id) => D.seById[id]).filter(Boolean);
+    return { title: 'SEs who followed less than 70% of their plan', sub: `${P.num(ses.length)} SE${ses.length === 1 ? '' : 's'} · call or nudge them`, wide: true,
+      body: `<div class="t2-mt"><table class="t2-tbl"><thead><tr><th>SE</th><th>Dark store</th><th>Action</th></tr></thead><tbody>${ses.map((s) => `<tr><td>${who(s, esc(s.cohort ? s.cohort.charAt(0).toUpperCase() + s.cohort.slice(1) + ' cohort' : ''))}</td><td>${esc(P.storeName(s.store).replace(/ \(.*\)/, ''))}</td><td class="act"><span class="t2-acts"><button type="button" class="t2-ib" data-act="call" data-se="${s.id}" aria-label="Call ${esc(first(s))}">${ic('phone', 15)}</button><button type="button" class="t2-ib" data-act="modal" data-n="nudge" data-ses="${s.id}" aria-label="Nudge ${esc(first(s))}">${ic('send', 15)}</button></span></td></tr>`).join('')}</tbody></table></div>`,
+      foot: ses.length > 1 ? `<button type="button" class="btn primary" data-act="modal" data-n="nudge" data-ses="${ses.map((s) => s.id).join(',')}">Nudge all ${P.num(ses.length)}</button>` : '' }; };
+  P.css(`
+  .r-beat .b6-bul.g i{background:linear-gradient(90deg, rgb(163, 223, 192), rgb(61, 175, 120))}.r-beat .b6-bul.a i{background:linear-gradient(90deg, rgb(253, 217, 138), rgb(224, 165, 38))}.r-beat .b6-bul.r i{background:linear-gradient(90deg, rgb(245, 171, 164), rgb(229, 85, 74))}
+  .r-beat .b6-pc{font:500 12px/18px Poppins,Inter,sans-serif;text-align:right}.r-beat .b6-pc.g{color:#0b7a47}.r-beat .b6-pc.a{color:#7a5a00}.r-beat .b6-pc.r{color:#bc271d}
+  body .app.r-beat .main .b6-row:not(#a){grid-template-columns:minmax(110px,160px) minmax(0,1fr) 150px 48px!important}
+  .r-beat .b6-rk{display:flex;flex-direction:column;gap:24px;padding-top:8px}.r-beat .b6-rkr{display:grid;grid-template-columns:96px minmax(0,1fr) auto;align-items:center;gap:12px}
+  .r-beat .b6-rkl{font:400 12px/18px Poppins,Inter,sans-serif;color:#111318}.r-beat .b6-rkr > b{font:500 12px/18px Poppins,Inter,sans-serif;color:#111318;white-space:nowrap}
+  .r-beat .b6-rkb{height:8px;border-radius:2px;background:#e9ecf1;overflow:hidden}.r-beat .b6-rkb i{display:block;height:100%;border-radius:2px;background:#9fb8ee}.r-beat .b6-rkb i.on{background:linear-gradient(90deg, rgb(159, 184, 238), rgb(36, 80, 163))}
+  body .app.r-beat .main .b6-se2:not(#a):not(#b){grid-template-columns:minmax(0,1fr) auto auto!important;gap:16px!important}
+  body .app.r-beat .main .b6-se2 .b6-why:not(#a):not(#b){font:400 12px/18px Poppins,Inter,sans-serif!important;color:#4b5563!important;text-align:right}
+  body .app.r-beat .main .b6-tr > .b6-ai2:not(#a):not(#b){margin:0!important}
+.modal .bx-pvg{display:flex;flex-direction:column;gap:8px;margin:0 0 20px}.modal .bx-pvg:last-child{margin:0}
+  body .modal .bx-pvgh:not(#a):not(#b){font:500 12px/18px Poppins,Inter,sans-serif!important;letter-spacing:.06em!important;text-transform:uppercase!important;color:#4b5563!important}
+  .modal .bx-pvgh{display:flex;align-items:center;gap:6px;margin:0 0 4px;font:500 12px/18px Poppins,Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#4b5563}
+  .modal .bx-pvn{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:18px;padding:0 6px;border-radius:999px;background:#eef1f6;font:500 12px/18px Poppins,Inter,sans-serif;letter-spacing:0;color:#4b5563}
+  .modal .bx-pv2{display:flex;flex-direction:column;gap:8px;padding:16px;border:1px solid #e3e7ef;border-radius:8px;background:#fff}
+  .modal .bx-pvh{display:flex;align-items:flex-start;gap:12px}.modal .bx-pvt{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .modal .bx-pvt a{color:#111318;text-decoration:none}.modal .bx-pvt b{font:500 14px/20px Poppins,Inter,sans-serif;color:#111318}.modal .bx-pvt small{font:400 12px/18px Poppins,Inter,sans-serif;color:#6b7280}
+  .modal .bx-pvr{margin:0;font:400 14px/20px Poppins,Inter,sans-serif;color:#111318}.modal .bx-pva2{display:flex;gap:8px;flex-wrap:wrap}
+  .drawer .bx-irtabs{display:flex;gap:0;border-bottom:1px solid #e3e7ef;margin:0 0 8px}.drawer .bx-irtabs button{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;font:500 14px/20px Poppins,Inter,sans-serif;color:#4b5563;cursor:pointer}
+  .drawer .bx-irtabs button.on{color:#2450a3;border-bottom-color:#2450a3}.drawer .bx-irtabs button span{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:18px;padding:0 6px;border-radius:999px;background:#eef1f6;font:500 12px/18px Poppins,Inter,sans-serif;color:#4b5563}.drawer .bx-irtabs button.on span{background:#2450a3;color:#fff}
+  body .drawer .bx-irl .bx-irow.bx-irow2:not(#a):not(#b):not(#c){display:grid!important;grid-template-columns:minmax(0,1fr) auto auto!important;align-items:center;gap:16px;padding:12px 0!important}
+  .drawer .bx-irow2 .bx-irn{display:flex;align-items:center;gap:12px;min-width:0;color:inherit;text-decoration:none}.drawer .bx-irow2 .bx-irn > span{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .drawer .bx-irt{display:flex;align-items:baseline;gap:6px;min-width:0}.drawer .bx-irt b{font:500 14px/20px Poppins,Inter,sans-serif;color:#111318;white-space:nowrap}.drawer .bx-irt i{font:400 12px/18px Poppins,Inter,sans-serif;font-style:normal;color:#6b7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .drawer .bx-irow2 em{font:400 14px/20px Poppins,Inter,sans-serif;font-style:normal;color:#111318}.drawer .bx-irow2 .bx-ira{display:flex;gap:8px}
+  body .drawer .bx-irow2 .bx-irn:not(#a):not(#b){width:auto!important;max-width:none!important;flex:1 1 auto!important;display:flex!important;align-items:center!important}
+  body .drawer .bx-irow2 .bx-irn > span:not(#a):not(#b){display:flex!important;flex-direction:column!important;align-items:flex-start!important;width:auto!important;max-width:none!important;flex:1;min-width:0}
+  body .drawer .bx-irow2 .bx-irt:not(#a):not(#b){display:flex!important;flex-direction:row!important;width:auto!important}body .drawer .bx-irow2 .bx-irt b:not(#a){overflow:visible!important;text-overflow:clip!important;max-width:none!important}
+  body .drawer .bx-irow2 em:not(#a):not(#b){display:block!important;white-space:normal!important}
+    .b2-ci2{display:flex;flex-direction:column;gap:2px}.b2-ci2 b{font:500 14px/20px Poppins,Inter,sans-serif;color:#111318}.b2-ci2 small{font:400 12px/18px Poppins,Inter,sans-serif;color:#6b7280}
+  body .app.r-beat .main .bp-tools:not(#a){display:flex;justify-content:flex-end;gap:12px;margin:0!important}body .app.r-beat .main .bp-tools .btn:not(#a){height:40px!important;padding:0 16px!important}
+  body .app .main .bp .sp2-id .ds-tags:not(#a){display:flex;flex-wrap:wrap;gap:8px}
+  body .app .main .bp .sp2-id .ds-tags > *:not(#a):not(#b):not(#c){display:inline-flex!important;align-items:center;gap:4px;height:24px!important;padding:2px 8px!important;border-radius:4px!important;background:#fff!important;border:1px solid #cdeedc!important;font:500 12px/18px Poppins,Inter,sans-serif!important;color:#126e4a!important}
+  body .app .main .bp .sp2-id .ds-tags > :is(.warn,.amber):not(#a):not(#b):not(#c){border-color:#ffebc2!important;color:#7a5a00!important}body .app .main .bp .sp2-id .ds-tags > :is(.bad,.red,.crit):not(#a):not(#b):not(#c){border-color:#fad4d0!important;color:#bc271d!important}
+  body .app .main .bp .sp2-id .ds-tags > .ds-tag:not(#a):not(#b):not(#c)::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+  body .app .main .bp .bp-tli .t .bp-hp:not(#a){margin-left:4px}
+  body .app .main .bp .bp-tli > .ic:not(#a):not(#b):not(#c){width:20px!important;height:20px!important;min-width:20px;margin:0 6px!important;border-radius:50%!important;display:inline-flex!important;align-items:center;justify-content:center;position:relative;z-index:1;background:#fff!important;border:1.5px solid #c3cad6!important;color:#fff!important;align-self:start}
+  body .app .main .bp .bp-tli > .ic svg:not(#a){width:12px!important;height:12px!important;stroke-width:2.6!important}
+  body .app .main .bp .bp-tli:is(.missed,.skipped) > .ic:not(#a):not(#b):not(#c){background:#e5554a!important;border-color:#e5554a!important}
+  body .app .main .bp .bp-tli.done > .ic:not(#a):not(#b):not(#c){background:#3daf78!important;border-color:#3daf78!important}
+  body .app .main .bp .bp-tli.inprogress > .ic:not(#a):not(#b):not(#c){border-color:#2450a3!important;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 10px #2450a3}
+  body .app.r-beat .main .b6-terr .b6-rows:not(#a):not(#b){max-height:none!important;overflow:visible!important}
+  `);
   const OFF = { WO: 1, L: 1, LV: 1 };
   const ADH = {};
   const adhOf = (s) => { if (ADH[s.id]) return ADH[s.id]; const r = D.seeded('b6-adh-' + s.id); const a = []; const base = Math.max(0.5, Math.min(0.97, 0.79 + (s.skill - 0.97) * 0.9));
@@ -330,34 +408,39 @@
       return { k, name: nm(k), v, t, a: t ? v / t : 0, adh: pv ? vd / pv : 0, conv: vd ? P.sum(rs, 'ord') / vd : 0, aov: P.sum(rs, 'gmv') / Math.max(1, P.sum(rs, 'ord')), rs }; }).sort((x, y) => y.a - x.a);
     const MX = 1.25; const tick = (1 / MX * 100).toFixed(1);
     const terrC = `<section class="card b6-c b6-terr"><div class="b6-h"><h3>Territories</h3><span class="sp"></span><span class="b2-seg">${[['gmv', 'Sales'], ['ord', 'Orders'], ['newc', 'New customers'], ['pg', 'Partnr GMV']].map(([k, l]) => `<button type="button" class="${M === k ? 'on' : ''}" data-act="b6M" data-v="${k}">${l}</button>`).join('')}</span><span class="b2-seg">${[['city', 'City'], ['store', 'Dark store']].map(([k, l]) => `<button type="button" class="${S6.lv === k ? 'on' : ''}" data-act="b6Lv" data-v="${k}">${l}</button>`).join('')}</span></div>
-      <div class="b6-rows">${terr.map((x) => `<div class="b6-row" title="${esc(x.name)}: ${Math.round(x.a * 100)}% of the ${M === 'pg' ? 'Partnr GMV' : ML[M].toLowerCase()} target"><b class="b6-rn">${esc(x.name)}</b>
-        <div class="b6-bul"><i style="width:${(Math.min(x.a, MX) / MX * 100).toFixed(1)}%"></i><u style="left:${tick}%"></u></div>
-        <span class="b6-rv"><b class="num">${fmt(x.v)}</b><small> / ${fmt(x.t)}</small></span><span class="b6-tg">${x.a < 0.9 ? '<span class="b6-beh">Behind</span>' : ''}</span></div>`).join('')}</div></section>`;
+      <div class="b6-rows">${terr.slice().reverse().map((x) => `<div class="b6-row" title=""${esc(x.name)}: ${Math.round(x.a * 100)}% of the ${M === 'pg' ? 'Partnr GMV' : ML[M].toLowerCase()} target"><b class="b6-rn">${esc(x.name)}</b>
+        <div class="b6-bul ${x.a >= 1 ? 'g' : x.a >= 0.88 ? 'a' : 'r'}"><i style="width:${(Math.min(x.a, MX) / MX * 100).toFixed(1)}%"></i><u style="left:${tick}%"></u></div>
+        <span class="b6-rv"><b class="num">${fmt(x.v)}</b><small> / ${fmt(x.t)}</small></span><span class="b6-pc ${x.a >= 1 ? 'g' : x.a >= 0.88 ? 'a' : 'r'}">${Math.round(x.a * 100)}%</span></div>`).join('')}</div></section>`; /* 23 Dec, Figma: Progress rows in the status colour with the % of target, lowest first */
     // short AI: does following the plan pay, and the weakest territory's reason
     const act = cur.filter((r) => r.days > 0 && r.adh != null);
     const bands = [['Under 70%', (r) => r.adh < 0.7], ['70–90%', (r) => r.adh >= 0.7 && r.adh < 0.9], ['90% and over', (r) => r.adh >= 0.9]].map(([l, f]) => { const xs = act.filter(f); return { l, n: xs.length, v: xs.length ? P.sum(xs, 'gmv') / xs.length : 0, xs }; });
     const lo = bands[0], hi = bands[2]; const ratio = lo.v ? hi.v / lo.v : 0; const w = terr[terr.length - 1]; const cAvg = T.vd ? T.ord / T.vd : 0, cAov = T.ord ? T.gmv / T.ord : 0;
-    let why = '';
-    if (w && w.a >= 0.9) why = `Every ${S6.lv === 'store' ? 'dark store' : 'city'} is at 90%+ of its ${M === 'pg' ? 'Partnr GMV' : ML[M].toLowerCase()} target; <b>${esc(w.name)}</b> is lowest at ${Math.round(w.a * 100)}%.`;
-    else if (w) { const aGap = adh ? (adh - w.adh) / adh : 0, cGap = cAvg ? (cAvg - w.conv) / cAvg : 0;
-      why = `<b>${esc(w.name)}</b> is lowest at ${Math.round(w.a * 100)}% of target: ${Math.max(aGap, cGap) < 0.06 ? (w.aov < cAov * 0.95 ? 'its orders are smaller.' : 'it needs more sold per visit.') : cGap >= aGap ? 'fewer visits turn into orders.' : 'SEs skip planned visits.'}`; }
+    /* 23 Dec user: Figma approved. The AI card "What beat plans are doing": two insights, each a title, one line of why and one button */
     const wSes = w ? w.rs.filter((r) => r.adh != null).sort((a, b) => a.adh - b.adh).slice(0, 6).map((r) => r.s.id) : [];
-    const aiC = `<section class="b6-ai">${ic('sparkle', 16)}<div class="b6-ait">${hi.n && lo.n ? `<p>SEs who follow 90%+ of their plan sell <b>${ratio.toFixed(1)}×</b> more than those under 70%.</p>` : ''}${why ? `<p>${why}</p>` : ''}</div>${wSes.length ? `<button type="button" class="btn sm" data-act="modal" data-n="nudge" data-ses="${wSes.join(',')}">Take action</button>` : ''}</section>`;
+    const lvL = S6.lv === 'store' ? 'dark store' : 'city';
+    let i2 = null;
+    if (w && w.a >= 0.9) i2 = { t: `Every ${lvL} is at 90%+ of its target`, w: `${w.name} is lowest at ${Math.round(w.a * 100)}%.`, b: `<button type="button" class="btn" data-act="b6Open" data-k="${esc(w.k)}">Open ${esc(w.name)}</button>` };
+    else if (w) { const aGap = adh ? (adh - w.adh) / adh : 0, cGap = cAvg ? (cAvg - w.conv) / cAvg : 0;
+      const why = Math.max(aGap, cGap) < 0.06 ? (w.aov < cAov * 0.95 ? `Its orders are smaller: ${P.inr(w.aov)} against ${P.inr(cAov)} for the team.` : 'It needs more sold on each visit.') : cGap >= aGap ? `Fewer visits turn into orders there: ${P.pct(w.conv)} against ${P.pct(cAvg)} for the team.` : `SEs skip planned visits there: ${P.pct(w.adh)} of the plan followed against ${P.pct(adh)} for the team.`;
+      i2 = { t: `${w.name} is lowest at ${Math.round(w.a * 100)}% of target`, w: why, b: `<button type="button" class="btn" data-act="b6Open" data-k="${esc(w.k)}">Open ${esc(w.name)}</button>` }; }
+    const i1 = hi.n && lo.n ? { t: `SEs who follow 90%+ of their plan sell ${ratio.toFixed(1)}× more`, w: `than SEs under 70%. ${P.num(lo.n)} SE${lo.n === 1 ? '' : 's'} followed less than 70% ${W === 7 ? 'this week' : 'in the last 30 days'}.`, b: `<button type="button" class="btn" data-act="modal" data-n="b6Ses" data-ses="${lo.xs.map((r) => r.s.id).join(',')}">See the ${P.num(lo.n)} SE${lo.n === 1 ? '' : 's'}</button>` } : null;
+    void wSes;
+    const aiC = `<section class="cc5 t2-sum t2-sum3 ds-ai-card tf-ai b6-ai2"><div class="t2-s3h"><h3>${ic('sparkle', 20)}What beat plans are doing</h3></div><div class="t2-s3l">${[i1, i2].filter(Boolean).map((x) => `<div class="t2-s3i tf-aii"><span class="tf-ait"><b>${esc(x.t)}</b><span>${esc(x.w)}</span></span>${x.b}</div>`).join('')}</div></section>`;
     // charts
     const kfmt = (v) => (v >= 1000 ? P.inr(v) : '₹' + Math.round(v));
     const c1 = `<section class="card b6-c"><div class="b6-h"><h3>Avg sales per SE by plan followed</h3></div>
-      ${capChart(bands.map((b, i) => ({ l: b.l, v: b.v, on: i === 2, tl: `Plan followed ${b.l.toLowerCase()}`, tt: [['SEs', P.num(b.n)], ['Avg sales from beats', P.inr(b.v)]] })), { fmt: kfmt, label: 'Average sales from beats per SE by plan followed', x: 'Plan followed' })}</section>`;
+      <div class="b6-rk">${bands.slice().reverse().map((b, i) => { const mx = Math.max(1, ...bands.map((x) => x.v)); return `<div class="b6-rkr" title="Plan followed ${esc(b.l.toLowerCase())}: ${P.num(b.n)} SEs, ${P.inr(b.v)} average sales from beats"><span class="b6-rkl">${esc(b.l.replace('70–90%', '70 to 90%'))}</span><span class="b6-rkb"><i class="${i ? '' : 'on'}" style="width:${(b.v / mx * 100).toFixed(1)}%"></i></span><b class="num">${kfmt(b.v)} · ${P.num(b.n)} SEs</b></div>`; }).join('')}</div></section>`; /* 23 Dec, Figma: Ranked rows, not a column chart */
     const wk = []; for (let k = 5; k >= 0; k--) { const a = 1 + k * 7, b = 7 + k * 7; const xs = ses.map((s) => seRes(s, a, b)); const d1 = new Date(D.now); d1.setDate(d1.getDate() - b); const d2 = new Date(D.now); d2.setDate(d2.getDate() - a);
       const f = (d) => `${d.getDate()} ${'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[d.getMonth()]}`; wk.push({ l: f(d1), tl: `${f(d1)} – ${f(d2)}`, v: P.sum(xs, 'ord'), gmv: P.sum(xs, 'gmv'), vd: P.sum(xs, 'vd') }); }
     wk.forEach((x, i) => { x.chg = i ? x.v / Math.max(1, wk[i - 1].v) - 1 : null; x.on = i === wk.length - 1; x.tt = [['Orders', P.num(x.v)], ['Sales', P.inr(x.gmv)], ['Visits that became orders', (x.vd ? Math.round(x.v / x.vd * 100) : 0) + '%']]; });
-    const c2 = `<section class="card b6-c"><div class="b6-h"><h3>Weekly orders from beats</h3></div>${capChart(wk, { fmt: (v) => P.num(Math.round(v)), label: 'Orders from beats per week, last 6 weeks', x: 'Week starting' })}</section>`;
+    const c2 = `<section class="card b6-c"><div class="b6-h"><h3>Weekly orders from beats</h3></div>${document.body.classList.contains('role-vp') ? '' : `<div class="legend b6-leg"><span><i style="background:#2450a3"></i>Latest week</span><span><i style="background:#9fb8ee"></i>Earlier weeks</span></div>`/* 23 Dec user: need a legend here */}${capChart(wk, { fmt: (v) => P.num(Math.round(v)), label: 'Orders from beats per week, last 6 weeks', x: 'Week starting' })}</section>`;
     // SEs: names only; a reason for the push list
     const ranked = act.slice().sort((a, b) => b.gmv - a.gmv); const top = ranked.slice(0, 5); const low = ranked.slice(-5).reverse();
     const reason = (r) => { const c = r.vd ? r.ord / r.vd : 0; const aov = r.ord ? r.gmv / r.ord : 0;
       if (r.adh < 0.75) return 'Skips planned visits'; if (c < cAvg * 0.85) return 'Few visits turn into orders'; if (aov < cAov * 0.85) return 'Small orders'; return 'Low sales from beats'; };
     const acts = (s) => `<span class="t2-acts" data-stop="1"><button type="button" class="t2-ib" data-act="call" data-se="${s.id}" title="Call ${esc(first(s))}" aria-label="Call ${esc(first(s))}">${ic('phone', 15)}</button><button type="button" class="t2-ib" data-act="modal" data-n="nudge" data-ses="${s.id}" title="Nudge ${esc(first(s))}" aria-label="Nudge ${esc(first(s))}">${ic('send', 15)}</button></span>`;
-    const c4 = `<div class="c5-row b6-two"><section class="card b6-c"><div class="b6-h"><h3>Top SEs on beats</h3></div><div class="b6-sel">${top.map((r) => `<div class="b6-se">${who(r.s, `<span class="b6-why">Sales from beats · ${P.inr(r.gmv)}</span>`)}<span class="t2-acts" data-stop="1"><button type="button" class="t2-ib" data-act="call" data-se="${r.s.id}" title="Call ${esc(first(r.s))}" aria-label="Call ${esc(first(r.s))}">${ic('phone', 15)}</button><button type="button" class="t2-ib" data-act="tmThanks" data-se="${r.s.id}" title="Send appreciation to ${esc(first(r.s))}" aria-label="Send appreciation">${ic('send', 15)}</button></span></div>`).join('')}</div></section>
-      <section class="card b6-c"><div class="b6-h"><h3>SEs who need a push</h3></div><div class="b6-sel">${low.map((r) => `<div class="b6-se">${who(r.s, `<span class="b6-why">${reason(r)}</span>`)}${acts(r.s)}</div>`).join('')}</div></section></div>`;
+    const c4 = `<div class="c5-row b6-two"><section class="card b6-c"><div class="b6-h"><h3>Top SEs on beats</h3></div><div class="b6-sel">${top.map((r) => `<div class="b6-se b6-se2">${who(r.s, esc(P.storeName(r.s.store).replace(/ \(.*\)/, '')))}<span class="b6-why">Sales from beats · ${P.inr(r.gmv)}</span><span class="t2-acts" data-stop="1"><button type="button" class="t2-ib" data-act="call" data-se="${r.s.id}" title="Call ${esc(first(r.s))}" aria-label="Call ${esc(first(r.s))}">${ic('phone', 15)}</button><button type="button" class="t2-ib" data-act="tmThanks" data-se="${r.s.id}" title="Send appreciation to ${esc(first(r.s))}" aria-label="Send appreciation">${ic('send', 15)}</button></span></div>`).join('')}</div></section>
+      <section class="card b6-c"><div class="b6-h"><h3>SEs who need a push</h3></div><div class="b6-sel">${low.map((r) => `<div class="b6-se b6-se2">${who(r.s, esc(P.storeName(r.s.store).replace(/ \(.*\)/, '')))}<span class="b6-why">${reason(r)}</span>${acts(r.s)}</div>`).join('')}</div></section></div>`;
     const winSw = `<span class="b2-seg b6-win">${[[7, 'Last 7 days'], [30, 'Last 30 days']].map(([k, l]) => `<button type="button" class="${W === k ? 'on' : ''}" data-act="b6Win" data-v="${k}">${l}</button>`).join('')}</span>`;
     return `<div class="b6"><div class="b6-top"><span class="sp"></span>${winSw}</div>
       ${kpis}<div class="b6-tr">${aiC}${terrC}</div><div class="c5-row b6-two">${c1}${c2}</div>${c4}</div>`;
@@ -495,6 +578,15 @@
             const lab = `<span class="b4-wd"><b>${d.toLocaleDateString('en-GB', { weekday: 'short' })}, ${d.getDate()} ${d.toLocaleDateString('en-GB', { month: 'short' })}</b></span>`;
             if (!cl) return `<div class="b4-wc off">${lab}<span class="b4-ws">Weekly off</span></div>`;
             return `<button type="button" class="b4-wc ${k === 0 ? 'td' : ''}" data-act="bxCalDate" data-k="${k}">${lab}<span class="b4-ws">${esc(k < 0 ? 'Completed plan' : cl.t || 'Planned')}</span><span class="vc-tag ${k < 0 ? 'mute' : 'pos'}">${k < 0 ? 'Done' : 'Planned'}</span>${ic('right', 13)}</button>`; }).join('')}</div>`;
+        }
+        if (cv !== 'week') { // 23 Dec · Figma "Beat · Calendar month": card per day, number then tag, Done green, Planned grey, Today blue, no chevrons or hatching
+          b = b.replace(/<span class="b4-chev">[\s\S]*?<\/span>(<\/button>)/g, '$1')
+            .replace(/<span class="vc-tag mute">Not planned yet<\/span>/g, '<span class="b6-np">Not planned yet</span>')
+            .replace(/<span class="vc-tag mute">Done<\/span>/g, '<span class="vc-tag pos">Done</span>')
+            .replace(/<span class="dn"><em>Today<\/em>(\d+)<\/span><span class="vc-tag pos">Planned<\/span>/, '<span class="dn">$1</span><span class="vc-tag info">Today</span>')
+            .replace(/<span class="vc-tag pos">Planned<\/span>/g, '<span class="vc-tag mute">Planned</span>')
+            .replace('class="bx-cal bx-cal-m"', 'class="bx-cal bx-cal-m b6-cal"');
+          o.sub = 'Done days, today, and the next 14 days the AI has planned. Open a day to see each SE’s plan.';
         }
         o.title = `<span class="b4-ttl">${o.title}${sw(cv)}</span>`; o.body = b;
       }

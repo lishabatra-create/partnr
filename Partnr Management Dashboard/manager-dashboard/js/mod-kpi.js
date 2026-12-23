@@ -14,7 +14,7 @@
   const ICON = { 'visits done': 'route', 'priority visits done': 'alert', 'first orders won': 'users', 'orders from beats': 'cart' };
   /* the same metric has the same icon on every page */
   const SAME = { 'new customers': 'userplus', 'partnr gmv': 'box', 'orders': 'cart', 'gmv': 'rupee', 'retail gmv': 'rupee' };
-  const TONE = [['bad', '.neg, .st-r, .ng-sr, [style*="c0322a"]'], ['warn', '.warn, .st-a, .b2d-p.a'], ['good', '.pos, .st-g, .ng-sg']];
+  const TONE = [['bad', '.neg, .st-r, .ng-sr, [style*="c0322a"], .b2d-ts.r'], ['warn', '.warn, .st-a, .b2d-p.a, .b2d-ts.a'], ['good', '.pos, .st-g, .ng-sg, .b2d-ts.g']];
   const toneOf = (e) => { const t = TONE.find(([, s]) => e.matches(s) || e.querySelector(s)); return t ? t[0] : ''; };
   /* "vs Oct, same days: ₹68.5 L" → "vs Oct" */
   const cmpOf = (t) => { t = String(t || '').trim(); if (/^against where/i.test(t)) return 'vs expected'; const m = t.match(/(?:^|[\s(·])(vs [^,:(·]+)/i); if (!m) return ''; const l = m[1].trim().replace(/^vs the (\d)/, 'vs $1'); return !document.body.classList.contains('role-vp') && /^vs (the )?same time yesterday$/i.test(l) ? 'vs yesterday' : l; }; /* 23 Dec user (CM): "vs same time yesterday" was too long; the card says "vs yesterday", the hover still says same time */
@@ -57,7 +57,7 @@
     return o;
   };
 
-  const MAIN = '.ov-kpis > *, .tg3-krow > *, .t4-kpis > *'; /* 23 Dec: My Team KPIs are Main KPIs in Figma (bar + pace line) */
+  const MAIN = '.ov-kpis > *, .tg3-krow > *, .t4-kpis > *, .b2d-g > .b2d-t'; /* 23 Dec: Beat Plans · Today's beats KPIs are Main KPIs in Figma (bar + coloured note) */ /* 23 Dec: My Team KPIs are Main KPIs in Figma (bar + pace line) */
   const SMALL = '.c5-kpi, .card.kpi, .b2d-t, .vc-gt, .fw-tiles > .fw-t, .in2-gt';
   const NUM = '.stat, .mini-kpis > .mk, .sd-ts > .sd-t, .sp2-as > *, .sp-vk > .k, .or7-ts > *, .or7-se2 > *, .vco-tt > div';
   const sel = (s) => s.split(',').map((x) => ['.main', '.modal', '.drawer'].map((r) => `.app ${r} ${x.trim()}`).join(',')).join(',');
@@ -69,7 +69,7 @@
     const lab = `<span class="kx-l">${o.dot ? `<i class="kx-dot" style="background:${o.dot}"></i>` : ''}<span>${o.l}</span></span>`;
     const note = o.note ? `<span class="kx-note ${o.nt || ''}">${esc(o.note)}</span>` : '';
     const line = [o.st ? `<span class="kx-st ${o.stt}">${esc(o.st)}</span>` : '', o.ch || '', note].join('');
-    const bar = kind === 'm' && o.done != null ? `<span class="kx-bar ${o.st ? o.stt : ''}" role="img" aria-label="${Math.round(o.done)}% of target"><i style="width:${Math.max(0, Math.min(100, o.done)).toFixed(1)}%"></i></span>` : '';
+    const bar = kind === 'm' && o.done != null ? `<span class="kx-bar ${o.st ? o.stt : el.matches('.b2d-t') ? o.nt || '' : ''}" role="img" aria-label="${Math.round(o.done)}% of target"><i style="width:${Math.max(0, Math.min(100, o.done)).toFixed(1)}%"></i></span>` : '';
     el.innerHTML = kind === 'n' ? `${lab}<span class="kx-b">${num}${note ? `<span class="kx-f">${note}</span>` : ''}</span>`
       : `<span class="kx-h">${lab}${o.icon ? `<span class="kx-ic">${o.icon}</span>` : ''}</span><span class="kx-b">${num}${bar}${line ? `<span class="kx-f">${line}</span>` : ''}</span>`;
     if (o.more) el.title = [el.title, o.more].filter(Boolean).join('. ');

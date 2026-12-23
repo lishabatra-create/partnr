@@ -887,15 +887,18 @@
   // one card per SE: name + dark store · one issue heading · one evidence line · the contextual Call / Nudge (the drawer adds the other contact action)
   const issCard = (x, full) => `<div class="bx-ic2 ${x.sev ? 'warn' : 'crit'}"><div class="w"><a href="${P.L.se(x.s.id)}"><b>${esc(x.s.name)}</b></a><span>${esc(x.where)}</span></div><b class="hd">${esc(x.head)}</b><p>${esc(x.ev)}</p><div class="ia"><button class="btn xs" ${x.a[1]}>${sm(x.a[2], 12)}${esc(x.a[0])}</button>${full ? `<button class="btn xs" ${x.b[1]}>${sm(x.b[2], 12)}${esc(x.b[0])}</button><a class="btn xs" href="${P.L.beat(x.s.id)}">Beat plan calendar</a>` : ''}</div></div>`;
   // 16 Nov user: the View-all drawer is a plain white list, ONE line per SE, icon-only Call / Nudge / Beat plan, and a filter for SEs with the most priority visits not done
+  /* 23 Dec user: Figma approved (side sheet "Needs your intervention"): name + dark store, what is wrong on one line, one tag, Call and Nudge */
   const issRow = (x) => { const e = ex(x.s); const pl = Math.max(0, (e.pr || 0) - (e.prDone || 0)); const acts = [x.a, x.b].filter(Boolean);
     const callA = acts.find((t) => t[2] === 'phone'), nudA = acts.find((t) => t[2] === 'send') || acts.find((t) => t !== callA);
-    return `<div class="bx-irow"><a class="bx-irn" href="${P.L.se(x.s.id)}">${P.av(x.s.name, x.s.photo, 'sm')}<span><b>${esc(x.s.name)}</b><i>${esc(x.where)}</i></span></a><span class="bx-iri"><b class="${x.sev ? 'wn' : 'neg'}">${esc(x.head)}</b><i>${esc(x.ev)}</i></span><span class="bx-irp ${pl ? 'neg' : ''}" title="Priority visits not done yet">${pl ? `<b class="num">${pl}</b> priority pending` : 'No priority pending'}</span><span class="bx-ira" data-stop="1">${callA ? `<button class="btn xs icon" ${callA[1]} title="${esc(callA[0])}" aria-label="${esc(callA[0])}">${sm('phone', 14)}</button>` : ''}${nudA ? `<button class="btn xs icon" ${nudA[1]} title="${esc(nudA[0])}" aria-label="${esc(nudA[0])}">${sm('send', 14)}</button>` : ''}<a class="btn xs icon" href="${P.L.beat(x.s.id)}" title="Beat plan calendar" aria-label="Beat plan calendar">${sm('route', 14)}</a></span></div>`; };
+    const tg = pl ? P.badge(`${P.num(pl)} priority pending`, 'crit', true) : P.badge(esc(xSt(x.s)[0] || 'Behind schedule'), 'warn', true);
+    return `<div class="bx-irow bx-irow2"><a class="bx-irn" href="${P.L.se(x.s.id)}">${P.av(x.s.name, x.s.photo, 'sm')}<span><span class="bx-irt"><b>${esc(x.s.name)}</b><i>${esc(x.where)}</i></span><em title="${esc(x.ev)}">${esc(x.head)}</em></span></a><span class="bx-irtg">${tg}</span><span class="bx-ira" data-stop="1">${callA ? `<button class="btn xs icon" ${callA[1]} title="${esc(callA[0])}" aria-label="${esc(callA[0])}">${sm('phone', 14)}</button>` : ''}${nudA ? `<button class="btn xs icon" ${nudA[1]} title="${esc(nudA[0])}" aria-label="${esc(nudA[0])}">${sm('send', 14)}</button>` : ''}</span></div>`; };
   P.A.bxIssF = (d) => { X.issF = d.v; };
   P.drawers.bxIss = () => { const all = bxIssues(teamSes()); const f = X.issF === 'prio' ? 'prio' : 'all';
     const pl = (x) => Math.max(0, (ex(x.s).pr || 0) - (ex(x.s).prDone || 0)); const nP = all.filter((x) => pl(x) > 0).length;
     const xs = f === 'prio' ? all.filter((x) => pl(x) > 0).sort((a, b) => pl(b) - pl(a)) : all;
     return { title: 'Needs your intervention', sub: `${all.length} SEs · ${f === 'prio' ? 'most priority visits not done first' : 'ordered by urgency'}`, wide: true,
-      body: `<div class="bx-irf">${P.pills([['all', `All · ${all.length}`], ['prio', `High priority · ${nP}`]], f, (id) => `data-act="bxIssF" data-v="${id}"`)}</div><div class="bx-irl">${xs.map(issRow).join('') || P.empty('No SE has priority visits pending', '', 'check')}</div>` }; };
+      body: `<div class="bx-irf bx-irtabs" role="tablist">${[['all', 'All', all.length], ['prio', 'High priority', nP]].map(([k, l, n]) => `<button type="button" role="tab" aria-selected="${f === k}" class="${f === k ? 'on' : ''}" data-act="bxIssF" data-v="${k}">${l}<span>${P.num(n)}</span></button>`).join('')}</div><div class="bx-irl">${xs.map(issRow).join('') || P.empty('No SE has priority visits pending', '', 'check')}</div>`,
+      foot: xs.length ? `<button type="button" class="btn primary" data-act="modal" data-n="nudge" data-ses="${xs.map((x) => x.s.id).join(',')}">Nudge all ${P.num(xs.length)}</button>` : '' }; };
   const actBadge = (s) => (isUnav(s) || s.att.status === 'nci' ? '<span class="faint">—</span>' : P.actB(s));
   // three distinct concepts: attendance · current activity · beat execution
   const ATTX = { nci: 'Not checked in', absent: 'Absent', leave: 'On leave', off: 'Weekly off' };
@@ -1018,9 +1021,17 @@
       const call = `<button class="btn xs" data-act="call" data-se="${s.id}">${sm('phone', 12)}Call SE</button>`, ndg = `<button class="btn xs" data-act="modal" data-n="nudge" data-ses="${s.id}" data-pri="High" data-text="${esc(txt.slice(0, 160))}">${sm('send', 12)}Send nudge</button>`, vp = `<a class="btn xs" href="${P.L.beat(s.id)}">View plan</a>`;
       const callFirst = r.g === 0 && (s.att.status === 'nci' || s.att.status === 'absent' || prLate(ex(s)).length >= 2);
       return r.g === 2 ? vp + ndg : callFirst ? call + ndg + vp : ndg + call + vp; };
-    return { title: 'Priority visits remaining · today', sub: `${rows.length} high-priority visits not completed · overdue isn’t missed until the field day ends at ${hm(END)}`, wide: true,
-      body: G.map((g, gi) => { const xs = rows.filter((r) => r.g === gi).sort((a, b) => a.v.tMin - b.v.tMin); return `<div class="sec-t">${g} · ${xs.length}</div>${xs.length ? `<div class="list">${xs.slice(0, 40).map((r) => { const m = D.mechById[r.v.mech]; const st = stOf(r); const w = whyV(r.v);
-        return `<div class="li bx-pv"><div class="lm"><div class="lt"><a href="${P.L.mech(m.id)}">${esc(m.name)}</a> ${P.badge(st[0], st[1], true)}</div><div class="ls">${r.v.time} · ${esc(r.s.name)} · ${esc(r.v.objective || VTL(r.v.type))}</div><div class="ls">Reason: <b>${esc(w.k)}</b> · ${esc(w.t)}</div></div><span class="row gap4 bx-pva" data-stop="1">${acts(r)}</span></div>`; }).join('')}${xs.length > 40 ? `<div class="note">+${xs.length - 40} more</div>` : ''}</div>` : '<div class="note">None.</div>'}`; }).join('') };
+    /* 23 Dec user: Figma approved (pop-up "Priority visits remaining"). Two groups, Overdue and Due later today, each visit a small card:
+       name + tag, time · SE · objective, the reason, then Call SE / Send nudge. "Nudge the N SEs" in the footer for the overdue SEs. */
+    const card = (r) => { const m = D.mechById[r.v.mech]; const st = r.g === 0 ? stOf(r) : r.v.status === 'inprogress' ? ['Underway', 'info'] : [`Due at ${r.v.time}`, 'warn']; const w = whyV(r.v); const s = r.s;
+      const txt = 'Hi ' + fst(s) + ', ' + m.name + ' (priority) ' + (r.g === 0 ? 'was due at ' + r.v.time + ' and isn’t visited yet. Please go there next.' : 'is due at ' + r.v.time + '. Please make sure you cover it.');
+      return `<div class="bx-pv2"><div class="bx-pvh"><span class="bx-pvt"><a href="${P.L.mech(m.id)}"><b>${esc(m.name)}</b></a><small>${r.v.time} · ${esc(s.name)} · ${esc(r.v.objective || VTL(r.v.type))}</small></span>${P.badge(st[0], st[1], true)}</div>
+        <p class="bx-pvr">${esc(w.k)} · ${esc(w.t)}</p><span class="bx-pva2" data-stop="1"><button class="btn sm" data-act="call" data-se="${s.id}">${sm('phone', 14)}Call SE</button><button class="btn sm" data-act="modal" data-n="nudge" data-ses="${s.id}" data-pri="High" data-text="${esc(txt.slice(0, 160))}">${sm('send', 14)}Send nudge</button></span></div>`; };
+    const GG = [['Overdue', rows.filter((r) => r.g === 0)], ['Due later today', rows.filter((r) => r.g !== 0)]];
+    const odSes = [...new Set(GG[0][1].map((r) => r.s.id))];
+    return { title: 'Priority visits remaining · today', sub: `${rows.length} not done yet · overdue isn’t missed until the field day ends at ${hm(END)}`, wide: true,
+      body: GG.map(([g, xs]) => { xs = xs.slice().sort((a, b) => a.v.tMin - b.v.tMin); return `<div class="bx-pvg"><div class="bx-pvgh">${g}<span class="bx-pvn">${xs.length}</span></div>${xs.length ? xs.slice(0, 40).map(card).join('') + (xs.length > 40 ? `<div class="note">+${xs.length - 40} more</div>` : '') : '<div class="note">None.</div>'}</div>`; }).join(''),
+      foot: odSes.length ? `<button type="button" class="btn primary" data-act="modal" data-n="nudge" data-ses="${odSes.join(',')}" data-pri="High">Nudge the ${P.num(odSes.length)} SE${odSes.length === 1 ? '' : 's'}</button>` : '' };
   };
 
   /* ================= Beat plans ================= */
@@ -1591,8 +1602,8 @@
     const cohT = s.cohort && s.cohort !== 'None' ? `<span class="ds-tag">${esc(s.cohort)} cohort</span>` : '';
     const xT = { pos: 'ok', info: '', warn: 'warn', crit: 'bad', neg: 'bad' }[xs[1]] || '';
     const head = `<section class="card sp2-h bp-h"><div class="sp2-top">${P.av(s.name, s.photo, 'lg')}
-      <div class="sp2-id"><div class="nm"><h2>${esc(s.name)}</h2></div><div class="ds-tags">${cohT}${P.attB(s)}<span class="ds-tag ${xT}">Beat · ${esc(xs[0])}</span></div></div>
-      <div class="sp2-acts" data-stop="1"><button type="button" class="btn sm" data-act="call" data-se="${s.id}">${P.ic('phone')}Call ${esc(s.name.split(' ')[0])}</button><button type="button" class="btn sm icon" ${nAttr(s)} title="Send nudge" aria-label="Send nudge">${P.ic('send')}</button><a class="btn sm" href="${P.L.se(s.id)}">View SE profile</a></div></div>
+      <div class="sp2-id"><div class="nm"><h2>${esc(s.name)}</h2></div><div class="ds-tags">${cohT}${P.attB(s)}<span class="ds-tag ${xT}">${esc(xs[0])}</span></div></div>
+      <div class="sp2-acts" data-stop="1"><button type="button" class="btn sm icon" data-act="call" data-se="${s.id}" title="Call ${esc(s.name.split(' ')[0])}" aria-label="Call ${esc(s.name.split(' ')[0])}">${P.ic('phone')}</button><button type="button" class="btn sm icon" ${nAttr(s)} title="Send nudge" aria-label="Send nudge">${P.ic('send')}</button><a class="btn sm" href="${P.L.se(s.id)}">View SE profile</a></div></div>
       <div class="sp2-tiles"><div><span>POC ID</span><b>${esc(s.id)}</b></div><div><span>Dark store</span><b><a class="t3-lk" href="#/tstore/${encodeURIComponent(s.store)}">${esc(P.storeName(s.store).replace(/ \(.*\)/, ''))}</a></b></div><div><span>Field status</span><b>${esc(actL || '-')}</b></div><div><span>Planned route</span><b>${trk(s).plannedKm.toFixed(1)} km</b></div></div></section>`;
     /* 8 Dec user (approved): week strip; another day shows that day's visits (past: done, ahead: the AI's plan) */
     const wkS = P.cmStrip ? P.cmStrip(s) : ''; const wOff = P.vtOff ? P.vtOff('cmbp-' + s.id) : 0;
@@ -1602,11 +1613,11 @@
     const view = X.bpv === 'calls' ? 'calls' : 'visits';
     const er = enRoute(s);
     const stopRow = (v) => { const m = D.mechById[v.mech]; const live = b.visits.find((x) => x.id === v.id) || v; const it = live.interaction && D.intById[live.interaction];
-      const st = live.status === 'done' ? ['Completed', 'pos'] : live.status === 'inprogress' ? ['In progress', 'info'] : er && er.id === v.id ? ['En route', 'info'] : live.status === 'skipped' ? ['Skipped by the SE', 'warn'] : live.status === 'missed' ? [D.nowMin >= END ? 'Missed' : 'Overdue', 'crit'] : ['Pending', ''];
+      const st = live.status === 'done' ? ['Completed', 'pos'] : live.status === 'inprogress' ? ['In progress', 'info'] : er && er.id === v.id ? ['En route', 'info'] : live.status === 'skipped' ? ['Skipped by the SE', 'warn'] : live.status === 'missed' ? ['Missed', 'crit'] : ['Upcoming', '']; /* 23 Dec, Figma Plan item: Missed / Upcoming, as on the SE profile */
       const od = live.status === 'planned' && isOD(live); const ic = live.status === 'done' ? P.ic('check') : live.status === 'missed' || live.status === 'skipped' ? P.ic('x') : '';
         return `<div class="bp-st bp-tli ${live.status} ${od ? 'od' : ''}" data-act="bxStop" data-id="${v.id}"><span class="tt num">${esc(v.time)}</span><span class="ic">${ic}</span>
-        <div class="m"><div class="t"><a href="${P.L.mech(m.id)}" data-stop="1"><b>${esc(m.name)}</b></a><span class="sx ${st[1]} ${od ? 'od' : ''}">${od ? 'Overdue' : esc(st[0])}</span></div>
-          <div class="ds">${esc(v.objective)} · ${esc(VTL(v.type))}${v.prio === 'High' ? ' · <em>High priority</em>' : ''}${v.expected ? ` · goal ${P.inr(v.expected)}` : ''}</div>${v.why ? `<div class="ds">${esc(v.why)}</div>` : ''}${it ? `<div class="ds"><a href="${P.L.int(it.id)}" data-stop="1">Visit record</a></div>` : ''}</div></div>`; };
+        <div class="m"><div class="t"><a href="${P.L.mech(m.id)}" data-stop="1"><b>${esc(m.name)}</b></a><span class="sx ${od ? 'crit' : st[1]} ${od ? 'od' : ''}">${od ? 'Overdue' : esc(st[0])}</span>${v.prio === 'High' ? '<span class="sx warn bp-hp">High priority</span>' : ''}</div>
+          <div class="ds">${esc(locM(m))}${(() => { const c = ((D.cityById || {})[(D.storeById[m.store] || {}).city] || {}).name; return c ? ' · ' + esc(c) : ''; })()} · ${esc(v.objective)}</div>${v.why ? `<div class="ds">${esc(v.why)}</div>` : ''}${it ? `<div class="ds"><a href="${P.L.int(it.id)}" data-stop="1">Visit record</a></div>` : ''}</div></div>`; };
     const stops = e.vs.map((v) => stopRow(v)).join('');
     const CS = { Completed: 'pos', Unanswered: 'warn', Rescheduled: '', Pending: '' };
     const callL = calls;
@@ -1614,9 +1625,10 @@
       return `<div class="bp-st ${c.done ? 'done' : 'planned'}"><span class="n">${sm('phone', 13)}</span><div class="m"><div class="t"><a href="${P.L.mech(c.m.id)}"><b>${esc(c.m.name)}</b></a></div><div class="d"><span>${esc(locM(c.m))}</span><span>${c.t}</span><span>${esc(c.m.phone || '')}</span></div><div class="o">${esc(c.obj)}</div></div>
         <div class="r"><span class="bx-pill ${CS[c.st] || ''}">${esc(c.st)}</span>${c.done ? `<a class="small" href="${P.L.int(c.done.id)}">Call record</a>` : ''}</div></div>`; }).join('') : P.empty('No calls planned', 'Calls are added to the plan when customers need a follow-up, reorder or win-back call.', 'phone');
     const note = b.note ? `<div class="sp2-note">${P.ic('msg')}<div><b>Manager instructions</b> · ${esc(b.note.by)} · ${esc(b.note.at)}<p>${esc(b.note.t)}</p></div></div>` : '';
-    const list = `<section class="card bp-list" id="bp-list"><div class="bx-th bp-lh"><div><h3>Today’s visits and calls</h3></div><span class="sp"></span>${P.pills([['visits', `Visits · ${e.planned}`], ['calls', `Calls · ${callL.length}`]], view, (id) => `data-act="bxBpv" data-v="${id}"`)}</div>
+    const list = `<section class="card bp-list" id="bp-list"><div class="bx-th bp-lh"><div><h3>Today’s planned work</h3></div><span class="sp"></span>${P.pills([['visits', `Visits · ${e.planned}`], ['calls', `Calls · ${callL.length}`]], view, (id) => `data-act="bxBpv" data-v="${id}"`)}</div>
       ${note}<div class="bp-stl">${view === 'calls' ? callsH : stops}</div></section>`;
-    return `<div class="r-team bx bp">${head}${wkS}${ov}${list}</div>`;
+    const tools = `<div class="bp-tools"><button type="button" class="btn" data-act="drawer" data-n="bxHist" data-se="${s.id}">Plan history</button><button type="button" class="btn" data-act="drawer" data-n="playback" data-se="${s.id}">Route playback</button></div>`; /* 23 Dec, Figma SE beat plan */
+    return `<div class="r-team bx bp">${head}${wkS}${ov}${tools}${list}</div>`;
   }
   // plan history: original plan, every manager change, publication status · no version labels up front
   P.drawers.bxHist = (m) => { const s = D.seById[m.se]; const b = plan(s.id); const orig = b.orig ? b.orig.vs : (b.snaps && b.snaps[1]) || snapOf(b);

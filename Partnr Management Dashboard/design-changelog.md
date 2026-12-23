@@ -6,6 +6,56 @@ Every visual or content change to the prototype gets one line here: date, page, 
 
 A Claude line always says why the change was made. Older changes (before 30 Nov) were never logged; the two found on 30 Nov are listed at the end.
 
+## 23 Dec 2026 · Beat Plans on the approved Figma (Final · Beat Plans)
+
+- **You:** Today's beats: the KPIs are Main KPIs with coloured progress bars, the split bar sits in a "Today's beat so far" box, and Needs your attention uses the My Team card with "Call {name}" buttons.
+- **You:** Beat plan results: the AI card "What beat plans are doing" with two insights, territory rows lowest first with a coloured bar and %, ranked "Avg sales per SE" rows, and SE rows with the reason on the right.
+- **You:** SE beat plan page: the blue-band SE header, icon buttons, Plan history and Route playback buttons, and the "Today's planned work" timeline with Missed / High priority / Upcoming tags.
+- **You:** Pop-ups and side sheet: SEs on schedule (check-in time with On time / Late below, status tag), Priority visits remaining (Overdue and Due later today groups, "Nudge the N SEs"), Needs your intervention (All / High priority tabs, "Nudge all N"), and the calendar month (a card per day, Done green, Planned grey, Today blue, "Not planned yet" as plain text, the Figma subtitle).
+- **Claude:** Kept a few things Figma doesn't show, because they still work and nothing in Figma replaces them: "View all" on Needs your attention when there are more than 3, the search and map/list switch in the execution toolbar, the "Additional visits" list on the SE page, and the % change labels on the weekly chart. Planned visits that are late still say "Overdue". "See the N SEs" in the AI card opens a short list pop-up with call and nudge buttons. The calendar's prev/next month arrows aren't added yet, since the plan only covers this month and the next 14 days.
+
+## 23 Dec 2026 · Customer page (Figma, Customers & Opportunities)
+
+- **You:** The customer header is rebuilt on the approved SE header: the Breadcrumb component, a blue band with the actions, a 64 avatar with the name and small tags, and a row of fact tiles. All 3 versions are rebuilt: has SE, SE deactivated, no SE.
+- **You:** Category & brand contribution is split into two cards, "Category contribution" and "Brand contribution". They sit side by side under Purchase trend, which is now full width.
+- **Claude:** The header facts are Customer ID, Assigned SE, Dark store and Contact, taken from the dashboard header and profile. "Add to beat plan" is the main button, as on the dashboard. In the contribution cards the split bar was dropped because the dashboard has none and it repeated the rows. The row bars now scale to the top row; before, they were all almost full.
+
+## 23 Dec 2026 · Changed by the AI today pop-up (Beat Plans)
+
+- **You:** The summary line sits in the AI strip card (Figma 318:8771, no button), not a plain AI line. Figma and dashboard. On the dashboard its text is now 12/18 ink with medium numbers, as in Figma.
+- **Claude:** The Figma line now has the dashboard's wording, "10 replaced · 6 removed across 16 SEs today." The "no approval needed" part is already in the pop-up subtitle.
+
+## 23 Dec 2026 · Journey & progress side sheet (Beat Plans, also the SE profile Journey)
+
+- **You:** The 7 unlabelled day chips are now one "Day: Today" dropdown (Figma Chip, Dropdown). Figma and dashboard.
+- **You:** The "Last known…" line with the AI icon is gone. It wasn't AI, just the last GPS location. It's now a caption on the map with a pin icon: "Last GPS: Okhla dark store · 4 min ago". Figma and dashboard.
+
+## 23 Dec 2026 · Sales Analytics card outlines
+
+- **Claude:** Pop-up and side sheet footers with no main button: the last button is dark again (it showed white text on white after the button gradient change), e.g. SE profile in Journey & progress.
+- **You:** Sales Analytics cards have the normal grey outline again. A 22 Dec rule meant only for Needs your attention cards also caught every Sales Analytics card and gave it the red outline. Only Needs your attention keeps the red outline now.
+
+## 23 Dec 2026 · Beat Plans review fixes (Figma and dashboard)
+
+- **You:** Beat plan results › Avg sales per SE by plan followed (Figma): each value such as "₹96.4 K · 14 SEs" sits on one line. The Ranked row value now always fits its text.
+- **You:** Weekly orders from beats has a legend: Latest week (dark blue) and Earlier weeks (light blue), in Figma and on the dashboard.
+- **Claude:** The Figma weekly orders chart now shows the dashboard's content: 6 weeks of orders (29 Sep to 3 Nov, scale 0 to 2,000) instead of ₹ values for Week 1–4 against last period. Figma copies the live dashboard.
+- **You:** Today by territory: the AI insight sits in the AI strip card with its Take action button, in Figma and on the dashboard.
+- **You:** Today by territory is now a variant of the Figma Table component (Used for = Today by territory), with the light blue header strip and row lines.
+- **You:** New Figma components: Breadcrumb item (Link, Link hover, Current) and Breadcrumb (2 or 3 levels). The SE beat plan page uses it, and dashboard breadcrumbs follow it: 12/18 links in grey, a "/" between steps, the current page in blue medium, 8 apart.
+
+## 23 Dec 2026 · Figma components on every CM page
+
+- **You:** Tags on every page follow the Figma Tag: 24 tall, corner 4, 12/18 medium, and the Figma green / yellow / red / blue / grey colours. Each page keeps its own filled or outlined choice.
+- **You:** Switches (Last 7 days / Last 30 days and the like) follow the Figma Segmented control: 40 tall, light blue track, white selected segment.
+- **You:** Count badges, progress bars (8 tall) and split bars (16 tall) follow Figma everywhere.
+- **You:** Search boxes in tables are 40 tall, corner 8, 14 text.
+- **You:** Any 13 or 15 text left on a page now shows at 12 or 14.
+- **You:** Pop-ups and side sheets use the new Figma header: title 16/20, subtitle 12/18, a thin line under the header, round grey close button. Pop-up corners 20, content padding 20, footer padding 12 20. This includes every Beat Plans pop-up.
+- **You:** Table headers inside pop-ups use the table header style: light blue, capitals, 12.
+- **You:** Every gradient now uses the exact Figma paint style: AI cards (Gradient/AI card), Needs your attention cards (Gradient/Needs attention on #faf1f1), progress bars (Bar blue / green / yellow / red; the old orange bar now uses Bar yellow), primary and secondary buttons and their hovers.
+- **Claude:** Side sheets have square corners, because the Figma side sheet (308:5930) has corner 0.
+
 ## 23 Dec 2026 · My Team fixes from review (CM)
 
 - **You:** Needs your attention now fills the full height beside Team by cohort.
