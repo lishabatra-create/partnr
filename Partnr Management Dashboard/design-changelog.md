@@ -14,6 +14,10 @@ A Claude line always says why the change was made. Older changes (before 30 Nov)
 - **You:** pop-ups: KPI detail has no highlighted column; "Before you call" and Visit details use the standard blue-to-yellow AI card; in Health score, weak parts show a red bar.
 - **Claude:** kept SE photos in tables and lists where Figma shows empty circles, because the photos are the real demo content. The fourth attention item stays data-driven ("Checked in, nothing logged yet"), where Figma's example says "3 SEs have not checked in". On the SE Activity tab, "View all" stays on Needs your attention when there are more than four items. The period buttons stay next to the section titles on Visits, Calls and Orders (Figma puts them next to the search box).
 
+## 23 Dec 2026 · Side nav: labels 14px (CM)
+
+- **You:** changed the Figma side nav labels to 14px. The dashboard now matches: item labels and Settings are 14px, and the selected item is medium weight. Items inside a group are 4 apart. Group labels, counts and the profile card stay at 12px. The VP view is unchanged.
+
 ## 22 Dec 2026 · Side nav: the approved Figma side nav (CM)
 
 - **You:** the side nav now follows Figma "Final · Side nav". It is 272 wide, with 36px items, 12px labels, 16px icons and corner 8. Selected items are blue-tinted. Counts are grey pills, and blue on the selected item. Settings sits above a bordered profile card. The collapse button has no border. Collapsed, it is 72 wide with 40px icon buttons, a short line between groups and no counts. The VP view is unchanged.
