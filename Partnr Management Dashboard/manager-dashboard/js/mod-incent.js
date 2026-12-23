@@ -258,8 +258,9 @@
   }
   function aiStrip(ses) {
     const recs = aiRecs(ses);
-    const card = (r) => `<div class="cx-aic"><div class="h"><b>${r.h}</b></div><p>${r.b}</p><div class="f">${r.go ? `<a class="btn xs" href="${r.go}">${esc(r.a)}</a>` : r.attrs ? `<button type="button" class="btn xs" ${r.attrs}>${esc(r.a)}</button>` : `<button type="button" class="btn xs" data-act="drawer" data-n="in2Ai" data-k="${r.k}">${esc(r.a)}</button>`}</div></div>`;
-    return `<section class="cx-aid in2-ai"><div class="cx-aid-h">${sm('sparkle', 16)}<div class="t"><b>Earnings at risk</b></div></div><div class="cx-aid-g">${recs.map(card).join('')}</div></section>`;
+    // 23 Dec user: Figma "AI card" (SwB1ooWuOqMmuA2KBj6XiK, 24:922): gradient card, white insight tiles, Button (Normal, 40) under the text
+    const card = (r) => `<div class="fai-i"><div class="fai-tx"><b>${r.h}</b><p>${r.b}</p></div>${r.go ? `<a class="btn fg" href="${r.go}">${esc(r.a)}</a>` : r.attrs ? `<button type="button" class="btn fg" ${r.attrs}>${esc(r.a)}</button>` : `<button type="button" class="btn fg" data-act="drawer" data-n="in2Ai" data-k="${r.k}">${esc(r.a)}</button>`}</div>`;
+    return `<section class="fai in2-ai"><div class="fai-h">${sm('sparkle', 20)}<b>Earnings at risk</b></div><div class="fai-g" style="--n:${recs.length}">${recs.map(card).join('')}</div></section>`;
   }
   P.drawers.in2Ai = (a) => {
     const ses = ses0(); let rows = [], title = '', sub = '', text = '', ev = '', foot = '';
@@ -1243,9 +1244,9 @@
     const rows = [];
     disc.forEach((x) => { const s = D.seById[x.se] || {}; rows.push({ t: `${x.type}`, tag: x.status === 'Escalated' ? P.badge('Escalated', 'gold') : '', by: s.name || '', amt: P.inr(x.amount), due: x.due === 'Today' ? 'Today' : (x.raised || ''), pri: x.due === 'Today' ? ['Critical', 'crit'] : x.amount > 500 ? ['High', 'warn'] : ['Medium', 'mute'], a: x.status === 'Escalated' ? 'View' : 'Decide', attrs: `data-act="drawer" data-n="discrepancy" data-id="${x.id}"` }); });
     reqs.concat(drafts).forEach((c) => rows.push({ t: c.title, w: c.status === 'Draft' ? 'Draft · not submitted' : `With ${approver(c)}`, by: 'You', amt: '—', due: c.at || '', pri: c.status === 'Draft' ? ['Low', 'mute'] : ['Medium', 'mute'], a: c.status === 'Draft' ? 'Submit' : 'Track', attrs: `data-act="drawer" data-n="in2Req" data-id="${c.id}"` }));
-    const shown = rows.slice(0, 8);
+    const shown = rows; // 23 Dec user: no View All, so every open item is listed
     const tbl = shown.length ? `<div class="tscroll"><table class="t in2-g2t"><thead><tr><th>Issue</th><th>Raised by</th><th class="num">Amount</th><th>Priority</th><th>Action</th></tr></thead><tbody>${shown.map((r) => `<tr><td><span class="in2-tt"><b>${esc(r.t)}</b>${r.tag || ''}</span>${r.w ? `<span class="in2-l2">${esc(r.w)}</span>` : ''}</td><td>${esc(r.by)}</td><td class="num">${r.amt}</td><td><span class="ng-pri ${{ crit: 'crit', warn: 'high', mute: r.pri[0] === 'Low' ? 'low' : 'norm' }[r.pri[1]] || 'norm'}">${esc(r.pri[0])}</span></td><td><button type="button" class="btn sm" ${r.attrs}>${esc(r.a)}</button></td></tr>`).join('')}</tbody></table></div>` : P.empty('Nothing needs you', 'No open disputes or requests.', 'check');
-    return `<section class="cc5 ds-att in2-att2" id="in2-att">${head('Needs your attention', '', rows.length > shown.length ? `<a class="in2-va" href="${href('overview', { all: 1 })}">View All${sm('right', 12)}</a>` : '')}${strip}${tbl}</section>`;
+    return `<section class="cc5 ds-att in2-att2" id="in2-att">${head('Needs your attention', '', '')}${strip}${tbl}</section>`;
   }
   P._in2att2 = attention2;
   /* 1 Dec user: SE drawer in the system layout · fact tiles, then gates, schemes and settlement history in sub-cards */

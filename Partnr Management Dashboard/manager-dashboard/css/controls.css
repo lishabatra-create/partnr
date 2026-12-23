@@ -3446,3 +3446,17 @@ body .modal .dc-opt:has(input:focus-visible):not(#a) { box-shadow: 0 0 0 3px #e3
 /* 23 Dec user: every side sheet uses the pop-up close button (32px grey circle) */
 body .drawer > .dh > .x:not(#a){ width:32px !important; height:32px !important; border-radius:50% !important; border:0 !important; background:#f6f7fa !important; color:#6b7385 !important; }
 body .drawer > .dh > .x:not(#a):hover{ background:#e9ecf1 !important; color:#111318 !important; }
+
+/* 23 Dec user: Incentives & Payouts AI section = Figma "AI card" (SwB1ooWuOqMmuA2KBj6XiK, 24:922) */
+body .app .main section.fai:not(#a):not(#b) { display: flex !important; flex-direction: column !important; gap: 12px !important; padding: 16px !important; border-radius: 8px !important; box-shadow: none !important;
+  border: 1px solid transparent !important; background: linear-gradient(110deg, rgba(191, 211, 254, .8) 0%, rgba(222, 230, 255, .8) 40%, rgba(249, 232, 174, .8) 100%) padding-box, linear-gradient(90deg, #3769df, #b99814) border-box !important; font-family: Poppins, Inter, sans-serif !important; }
+body .app .main .fai > .fai-h:not(#a):not(#b) { display: flex; align-items: center; gap: 8px; margin: 0; padding: 0; }
+body .app .main .fai > .fai-h svg:not(#a):not(#b) { width: 20px !important; height: 20px !important; color: #2450a3 !important; flex: none; }
+body .app .main .fai > .fai-h b:not(#a):not(#b) { font: 500 16px/20px Poppins, Inter, sans-serif !important; color: #111318 !important; letter-spacing: 0 !important; }
+body .app .main .fai > .fai-g:not(#a):not(#b) { display: grid !important; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)) !important; gap: 12px !important; }
+body .app .main .fai .fai-i:not(#a):not(#b) { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px; border-radius: 8px; background: #fff !important; border: 0 !important; box-shadow: none !important; min-width: 0; }
+body .app .main .fai .fai-tx:not(#a):not(#b) { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+body .app .main .fai .fai-tx b:not(#a):not(#b) { font: 500 14px/20px Poppins, Inter, sans-serif !important; color: #111318 !important; letter-spacing: 0 !important; }
+body .app .main .fai .fai-tx p:not(#a):not(#b) { margin: 0 !important; font: 400 12px/18px Poppins, Inter, sans-serif !important; color: #4b5563 !important; letter-spacing: 0 !important; }
+body .app .main .fai .fai-i > .btn.fg:not(#a):not(#b):not(#c) { margin: 0 !important; align-self: flex-start !important; }
+@media (max-width: 900px) { body .app .main .fai > .fai-g:not(#a):not(#b) { grid-template-columns: 1fr !important; } }
