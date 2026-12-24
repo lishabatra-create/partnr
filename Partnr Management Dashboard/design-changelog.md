@@ -6,6 +6,15 @@ Every visual or content change to the prototype gets one line here: date, page, 
 
 A Claude line always says why the change was made. Older changes (before 30 Nov) were never logged; the two found on 30 Nov are listed at the end.
 
+## 24 Dec 2026 · Incentives & Payouts: Propose a drive form (CM)
+
+- **You:** "Fix the UI for this form". Fields now fill the pop-up in two equal columns, labels stay on one line, nothing is cut, prompts are grey until something is picked, and the title is level with the close button. Same layout as Nudges · Set a new parameter.
+- **Claude:** Mandatory fields have the red asterisk and Name is marked Optional. Reward and Cap are now needed before sending, so nobody submits an amount they never saw.
+- **Claude:** "Selected SEs" was a squashed list and the form could be sent with 0 SEs. It now uses the SE picker from Send a nudge and needs at least one SE.
+- **Claude:** The typed name was lost when another field was filled in. It is now kept.
+- **Claude:** In every CM pop-up: dropdown prompts are grey where a choice is required, and a title without a second line is level with the close button.
+- **Figma:** new "Pop-up content/Propose a drive" (Incentives & Payouts page) and a new type in the Pop-up set.
+
 ## 24 Dec 2026 · Beat Plans: Today's beat execution table (CM)
 
 - **You:** More informational and understandable. New columns: Beat status, Visits done, Calls done, Priority visits, Orders placed, First orders, GMV, Partnr GMV, Target pace, Check-in. Every number reads done / planned, or so far / today's target. Every header is one line and explains itself on hover.

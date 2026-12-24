@@ -629,3 +629,13 @@ body.pt-on .app .main [id^="tbl-vc-"] table:not(#a):not(#b):not(#c):not(#d):not(
 /* the table card never grows past the page; on narrow screens the table scrolls inside it */
 body.pt-on .app .main .vc-card.vc-rev:not(#a):not(#b):not(#c):not(#d) { min-width: 0 !important; max-width: 100% !important; box-sizing: border-box !important; }
 body.pt-on .app .main .vc-card.vc-rev #tbl-vc-rev:not(#a):not(#b):not(#c), body.pt-on .app .main .vc-card.vc-rev #tbl-vc-rev > .tscroll:not(#a):not(#b):not(#c) { min-width: 0 !important; max-width: 100% !important; width: 100% !important; overflow-x: auto !important; }
+/* 24 Dec · Order sources: two split bars under the donut */
+body .app .main .sa .sa-os:not(#a):not(#b) { margin-top: 20px; padding-top: 16px; border-top: 1px solid #e8ebf1; display: grid; gap: 8px; }
+body .app .main .sa .sa-os-h:not(#a):not(#b) { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+body .app .main .sa .sa-os-h b:not(#a):not(#b) { font: 500 14px/20px Poppins, Inter, sans-serif; color: #111318; }
+body .app .main .sa .sa-os-h span:not(#a):not(#b) { font: 400 12px/18px Poppins, Inter, sans-serif; color: #6b7280; }
+body .app .main .sa .sa-os .dsc-sb:not(#a):not(#b) { height: 12px; border-radius: 6px; overflow: hidden; display: flex; gap: 2px; }
+body .app .main .sa .sa-os-k:not(#a):not(#b) { display: flex; flex-wrap: wrap; gap: 8px 20px; font: 400 12px/18px Poppins, Inter, sans-serif; color: #4b5563; }
+body .app .main .sa .sa-os-k span:not(#a):not(#b) { display: inline-flex; align-items: center; gap: 6px; }
+body .app .main .sa .sa-os-k i:not(#a):not(#b) { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+body .app .main .sa .sa-os-k .sa-os-p:not(#a):not(#b) { font-style: normal; font-weight: 500; color: #111318; display: inline !important; }

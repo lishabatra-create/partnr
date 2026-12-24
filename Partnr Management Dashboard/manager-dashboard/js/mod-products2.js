@@ -276,15 +276,18 @@
     const cP = Math.round(pa.c1), cP0 = Math.round(pa.c0), cA = Math.max(1, Math.round(all.c1));
     const arrow = (c) => P.dl(c);
     const kc = (o) => P.kpiCard(Object.assign({ bar: '' }, o));
+    /* 24 Dec user: only these KPIs, in this order · Total SKUs, Top-selling SKUs, Out of stock, Partnr share of SKUs */
+    const sold = sk.filter((x) => x.a.g1 > 0); const rk = sk.slice().sort((a, b) => b.a.g1 - a.a.g1); const top = rk.slice(0, 10); const topG = P.sum(top, (x) => x.a.g1); const topSh = topG / Math.max(1, all.g1);
+    const pSh = pk.length / Math.max(1, sk.length);
     return `<div class="c5-row pb2-kpis">
-      ${kc({ l: 'Partnr share of sales', icon: 'star', href: '#/products2?tab=all', t: `${P.pct(sh, 1)} of retail GMV is Partnr · target ${tsh != null ? P.pct(tsh, 1) : '—'} · ${P.pct(sh0, 1)} ${m.vs}`, v: `${P.pct(sh, 1)}<span class="c5-pkc">/ ${tsh != null ? P.pct(tsh, 1) : '—'}</span>`,
-        bar: P.tickStrip && tsh ? P.tickStrip({ v: Math.min(1, sh / tsh), short: true, n: 36 }) : '', foot: [`<span class="ov-kw ${rS < 0.97 ? 'neg' : ''}" title="${P.pct(rS)} of target">${rS < 0.97 ? 'Behind pace' : 'On pace'}</span> ${arrow(sh0 ? sh / sh0 - 1 : null)}`] })}
-      ${kc({ l: 'SKUs selling', icon: 'box', href: '#/products2?tab=all', t: `${sell.length} of ${sk.length} SKUs were bought by at least 2% of your customers · ${sell0} ${m.vs}`, v: `${P.num(sell.length)}<span class="c5-pkc">/ ${P.num(sk.length)}</span>`,
-        bar: P.tickStrip ? P.tickStrip({ v: sell.length / Math.max(1, sk.length), short: true, n: 36 }) : '', foot: [`<span class="ds-vs">${P.esc(P.per().cmpL || 'vs previous period')}</span> ${arrow(sell0 ? sell.length / sell0 - 1 : null) || '<span class="muted">No change</span>'}`] })}
+      ${kc({ l: 'Total SKUs', icon: 'box', href: '#/products2?tab=all', t: `${P.num(sk.length)} SKUs in the range · ${P.num(sold.length)} sold in this period`, v: `${P.num(sk.length)}`,
+        foot: [`<b class="num">${P.num(sold.length)}</b> sold in this period`] })}
+      ${kc({ l: 'Top-selling SKUs', icon: 'star', href: '#/products2?tab=all', t: `The 10 best-selling SKUs bring ${P.pct(topSh)} of sales · ${top.slice(0, 3).map((x) => x.k.name).join(', ')}`, v: `${P.pct(topSh)}<span class="c5-pkc">of sales</span>`,
+        foot: [`From the top 10 · #1 <b>${P.esc(rk[0] ? rk[0].k.name : '—')}</b>`] })}
       ${kc({ l: 'Out of stock', icon: 'flag', href: oos.length === 1 ? '#/products2/' + oos[0].k.id : '#/products2?tab=all', t: oos.length ? oos.map((x) => `${x.k.name}: ${x.st.map((y) => P.storeName(y)).join(', ')} since ${OOS[x.k.id].since}`).join(' · ') : 'Every SKU in stock at the dark stores in view', v: `${P.num(oos.length)}<span class="c5-pkc">${oos.length === 1 ? 'SKU' : 'SKUs'}</span>`,
         foot: [oos.length ? `Lost · <b class="num neg">${K(lost)}</b>` : 'All in stock'] })}
-      ${kc({ l: 'Customers buying Partnr', icon: 'users', href: '#/mechanics?tab=all', t: `${P.num(cP)} of ${P.num(cA)} customers bought a Partnr product · ${P.num(cP0)} ${m.vs}`, v: `${P.num(cP)}`,
-        foot: [`<span class="ds-vs">${P.esc(P.per().cmpL || 'vs previous period')}</span> ${arrow(cP0 ? cP / cP0 - 1 : null) || '<span class="muted">No change</span>'}`] })}
+      ${kc({ l: 'Partnr share of SKUs', icon: 'partnr', href: '#/products2?tab=all', t: `${P.num(pk.length)} of ${P.num(sk.length)} SKUs are Partnr brand · ${P.num(pSell.length)} of them selling`, v: `${P.num(pk.length)}<span class="c5-pkc">/ ${P.num(sk.length)}</span>`,
+        foot: [`<b class="num">${P.pct(pSh)}</b> of all SKUs are Partnr`] })}
     </div>`;
   }
 

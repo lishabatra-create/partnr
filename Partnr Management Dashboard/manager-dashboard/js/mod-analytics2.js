@@ -649,7 +649,20 @@
     const donut = (segs, ctr, sub) => P.donut({ parts: segs.map(([v, c]) => ({ l: '', v, c })), center: ctr, sub, label: 'Share' });
     const lgr = (col, l, v, sub) => `<div class="r"><span><i style="background:${col}"></i>${l}</span><span class="num">${v}</span><span class="num">${sub || ''}</span></div>`;
     const fmtV = (x) => (mode === 'g' ? P.inr(x.g) : P.num(x.n));
-    const src = `<div class="sa-dw">${donut([[vW(inW[0]) / tW, '#3d63b8'], [vW(inW[1]) / tW, '#9db7ec'], [vW(inW[2]) / tW, '#c9d6f2']], P.pct(seW), 'with an SE')}<div class="sa-ftb sa-srt"><div class="r hd"><span>Source</span><span class="num">Share</span><span class="num">${mode === 'g' ? 'GMV' : 'Orders'}</span></div>${lgr('#3d63b8', 'SE placed it', P.pct(vW(inW[0]) / tW), fmtV(inW[0]))}${lgr('#9db7ec', 'Customer ordered after an SE visit or call', P.pct(vW(inW[1]) / tW), fmtV(inW[1]))}${lgr('#c9d6f2', 'Customer ordered on their own', P.pct(vW(inW[2]) / tW), fmtV(inW[2]))}</div></div>`;
+    /* 24 Dec user: order sources were mixing dimensions. Per the client spec (1.6), three separate views that never double count:
+       who placed it (SE app or the mechanic) · SE contact before it (visit, call, none) · whether that contact was on the beat plan */
+    const RW = O.A.rows.filter((r) => r.cls !== 'nodata'); const ov = (xs) => (mode === 'g' ? P.sum(xs, (r) => r.o.amount) : xs.length); const oT = Math.max(1, ov(RW));
+    const bySE = RW.filter((r) => r.cls === 'assist'), byMe = RW.filter((r) => r.cls !== 'assist');
+    const cV = RW.filter((r) => r.primary === 'visit'), cC = RW.filter((r) => r.primary === 'call'), cN = RW.filter((r) => !r.primary);
+    const wC = cV.concat(cC), pl = wC.filter((r) => r.tp[0].i.beat), up = wC.filter((r) => !r.tp[0].i.beat);
+    const C1 = '#3d63b8', C2 = '#9db7ec', C3 = '#c9d6f2';
+    const sub = (t, n) => `<div class="sa-os-h"><b>${t}</b>${n ? `<span>${n}</span>` : ''}</div>`;
+    const sbar = (lab, ps) => P.shareBar({ label: lab, parts: ps.map(([l, xs, c]) => ({ l, v: ov(xs), c })), fmt: (v) => (mode === 'g' ? P.inr(v) : P.num(v) + ' orders') });
+    const kl = (ps, tot) => `<div class="sa-os-k">${ps.map(([l, xs, c]) => `<span><i style="background:${c}"></i>${l}<em class="sa-os-p">${P.pct(ov(xs) / Math.max(1, tot))}</em></span>`).join('')}</div>`;
+    const P2 = [['After a visit', cV, C1], ['After a call', cC, C2], ['No visit or call logged', cN, C3]], P3 = [['Planned on the beat plan', pl, C1], ['Unplanned', up, C2]];
+    const src = `<div class="sa-dw">${donut([[ov(bySE) / oT, C1], [ov(byMe) / oT, C2]], P.pct(ov(bySE) / oT), 'by an SE')}<div class="sa-ftb sa-srt"><div class="r hd"><span>Placed by</span><span class="num">Share</span><span class="num">${mode === 'g' ? 'GMV' : 'Orders'}</span></div>${lgr(C1, 'SE, in the SE app', P.pct(ov(bySE) / oT), mode === 'g' ? P.inr(ov(bySE)) : P.num(bySE.length))}${lgr(C2, 'Mechanic, in the Partnr app', P.pct(ov(byMe) / oT), mode === 'g' ? P.inr(ov(byMe)) : P.num(byMe.length))}</div></div>
+      <div class="sa-os">${sub('Visit or call before the order', `within ${ATTR.visitHours} h of a visit or ${ATTR.callHours} h of a call`)}${sbar('Visit or call before the order', P2)}${kl(P2, oT)}</div>
+      <div class="sa-os">${sub('Was that visit or call planned?', `${P.num(wC.length)} orders after a visit or call`)}${sbar('Beat plan', P3)}${kl(P3, ov(wC))}</div>`;
     const conv = `<div class="sa-cv3">${O.E.slice(0, 2).map((e) => `<div class="sa-cv3-i">${donut([[e.cv, '#3d63b8']], P.pct(e.cv), 'bought')}<b>${e.t === 'visit' ? 'Visits' : 'Connected calls'}</b><span>${P.num(e.b)} of ${P.num(e.r)} customers bought</span><span class="num">${P.inr(e.g)} GMV</span></div>`).join('')}</div>`;
     // Beat plan effectiveness: compact list, one coverage bar, conversion and a status dot (today's plans)
     const bl = all.map((x) => { const g = grp(x); return `<div class="r"><span class="nm"><b>${esc(x.name)}</b><small>${esc(x.city || '')}</small></span><span class="sa-cvc"><span class="trk"><i style="width:${Math.min(100, x.cov * 100).toFixed(1)}%"></i></span><small class="num">${P.num(x.reach)}/${P.num(x.plan)}</small></span><span class="num cn">${P.pct(x.conv)}</span><span class="sa-sd ${g[1]}" title="${g[2]}"><i></i>${g[0]}</span></div>`; }).join('');
@@ -736,7 +749,7 @@
         const chipS = st ? `<div class="sa-ctx">${ic('pin', 13)}<span>Showing <b>${esc(storeName(st))}</b> · from the location diagnosis</span><button type="button" class="sa-x" data-act="saStore" data-v="" aria-label="Show all dark stores">×</button></div>` : '';
         const prd = productsCard(sesD, R); const net = MD.curTot - MD.prevTot; const dnP = PRD_LAST && PRD_LAST.dn;
         const aiD = `<div class="ds-ai sa-gai">${ic('sparkle', 14)}<span>Unique customers ${net < 0 ? `fell by <b>${P.num(-net)}</b>` : `rose by <b>${P.num(net)}</b>`}: ${P.num(MD.abs)} stopped buying and ${P.num(MD.first + MD.back)} were new or came back.${dnP ? ` <b>${esc(dnP.name)}</b> is the biggest product drop (${fmtD('gmv', dnP.g - dnP.gp)}).` : ''} Nudge SEs to win back lapsed buyers first.</span></div>`;
-        body = `${chipS}${aiD}${buyers(sesD, R, MD)}${sources(sesD, R)}${prd}`;
+        body = `${chipS}${aiD}${buyers(sesD, R, MD)}${sources(sesD, R)}`; void prd; /* 24 Dec user: Products & brands card removed from Sales drivers (still computed for the AI line) */
       } else body = `${attention(F)}${monthOutlook(ses, R)}${gmCard(ses)}${geography(R, L)}${cmpTab(L)}`; void scorecard; void trajDrv; void recommendations;
       return `<div class="c5 c5-v2 sa">${snapshot(ses, R, OL, L)}${tabs}<div class="sa-tab" role="tabpanel">${body}</div>
 </div>`;

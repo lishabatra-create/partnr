@@ -584,10 +584,10 @@
   P.A.in2Propose = (d) => {
     P.S.in2f = null; const f = fF(); f.t = {}; if (d && d.obj) { f.obj = d.obj; f.t.obj = 1; } if (d && d.gt) { f.gt = d.gt; f.gv = d.gv; }
     if (!(d && d.gt)) { const rc = reactCity(ses0()); if (rc) f.gv = rc.city; else f.gv = (ses0()[0] || {}).city || 'DEL'; }
-    if (d && d.from) { const sc = scById(d.from); if (sc) { f.edit = sc.id; f.name = sc.name; f.obj = sc.metric || 'prod'; f.gt = sc.elig.t; f.gv = sc.elig.v; f.rate = sc.rate || null; f.cap = sc.cap || null; f.target = sc.target || null; f.budget = sc.budget || null; f.start = sc.startDay > 0 ? sc.startDay : 17; } }
+    if (d && d.from) { const sc = scById(d.from); if (sc) { f.edit = sc.id; f.name = sc.name; f.obj = sc.metric || 'prod'; f.gt = sc.elig.t; f.gv = sc.elig.v; if (f.gt === 'SEs') f.ids = [].concat(sc.elig.v || []); f.rate = sc.rate || null; f.cap = sc.cap || null; f.target = sc.target || null; f.budget = sc.budget || null; f.start = sc.startDay > 0 ? sc.startDay : 17; } }
     P.S.modal = { n: 'in2Prop' }; P.S.drawer = null; // 1 Dec user: one form in a pop-up, not five steps
   };
-  P.C.in2f = (v, el) => { const f = fF(); const k = el.dataset.k; (f.t = f.t || {})[k] = 1; f[k] = el.type === 'number' || /rate|cap|target|budget|start/.test(k) ? (v === '' ? null : +String(v).replace(/[^\d]/g, '')) : v; if (k === 'gt') { f.gv = f.gt === 'City' ? (ses0()[0] || {}).city : f.gt === 'Cluster' ? 'NC1' : f.gt === 'Store' ? (ses0()[0] || {}).store : null; if (f.gt === 'SEs') f.ids = []; } if (k === 'obj' || k === 'ai') { f.rate = f.cap = f.target = f.budget = null; } };
+  P.C.in2f = (v, el) => { const f = fF(); const k = el.dataset.k; (f.t = f.t || {})[k] = 1; f[k] = el.type === 'number' || /rate|cap|target|budget|start/.test(k) ? (v === '' ? null : +String(v).replace(/[^\d]/g, '')) : v; if (k === 'gt') { f.t.gv = 0; f.gv = f.gt === 'City' ? (ses0()[0] || {}).city : f.gt === 'Cluster' ? 'NC1' : f.gt === 'Store' ? (ses0()[0] || {}).store : null; if (f.gt === 'SEs') f.ids = []; } if (k === 'obj' || k === 'ai') { f.rate = f.cap = f.target = f.budget = null; } };
   P.A.in2fSe = (d) => { const f = fF(); f.ids = f.ids || []; f.ids = f.ids.includes(d.id) ? f.ids.filter((x) => x !== d.id) : f.ids.concat(d.id); };
   P.A.in2fStep = (d) => { const f = fF(); const v = P.vals('.drawer'); if (v.dname != null) f.name = v.dname; const to = +d.to; if (to > f.step && f.step === 2 && !fSes(f).length) { P.toast('Choose at least one eligible SE', { err: 1 }); return false; } f.step = to; };
   P.A.in2fAi = (d) => { const f = fF(); const c = fCalc(f); f.ai = d.v; const o = c.o; if (d.v === 'per') { f.rate = o.rate; f.cap = o.cap; } if (d.v === 'ms') { f.rate = Math.round(o.rate * 0.8 / 10) * 10; f.cap = Math.round(o.cap * 0.8 / 100) * 100; } if (d.v === 'hy') { f.rate = Math.round(o.rate * 0.6 / 10) * 10; f.cap = o.cap; } f.target = null; f.budget = null; };
@@ -1231,7 +1231,8 @@
     return { title: `${esc(per.l.replace(/ – /g, ' to '))} payout`, sub: esc(per.d.replace(/–/g, ' to ')), wide: 1, body: tiles + list, foot: '<span class="sp"></span><button class="btn" data-act="close" data-w="modal">Close</button>' };
   };
   /* 1 Dec user: Propose a drive as one form · Save draft secondary, Submit for approval primary, no Cancel or Back */
-  P.modals.in2Prop = () => {
+  /* VP view: the form as it was; only the CM's form changed on 24 Dec */
+  const in2PropVp = () => {
     const f = fF(); const c = fCalc(f); const o = c.o;
     if (f.done) { const rq = D.changeRequests.find((x) => x.id === f.done); P.S.in2f = null; return { title: rq && rq.status === 'Draft' ? 'Draft saved' : 'Sent for approval', body: `<div class="in2-ok">${sm('check', 22)}<b>${rq && rq.status === 'Draft' ? 'Draft saved' : 'Sent to ' + esc(D.manager.reportsTo.name)}</b><span>${rq && rq.status === 'Draft' ? 'Find it under Schemes & drives, Drafts.' : 'It goes live once approved.'}</span></div>`, foot: '<span class="sp"></span><button class="btn primary" data-act="close" data-w="modal">Done</button>' }; }
     /* 3 Dec user: nothing is pre-filled; every field starts as a grey placeholder, only Team target and Budget keep a hint, the estimate is one grey line below the questions */
@@ -1253,7 +1254,44 @@
     </div></div>`;
     return { title: f.edit ? 'Edit drive' : 'Propose a drive', wide: 1, body, foot: `<span class="sp"></span><button class="btn" data-act="in2fSave" data-st="Draft">Save draft</button><button class="btn primary" data-act="in2fSave" data-st="With VP" ${ready ? '' : 'disabled'}>Submit for approval</button>` };
   };
+  P.modals.in2Prop = () => {
+    if (document.body.classList.contains('role-vp')) return in2PropVp();
+    const f = fF(); const c = fCalc(f); const o = c.o;
+    if (f.done) { const rq = D.changeRequests.find((x) => x.id === f.done); P.S.in2f = null; return { title: rq && rq.status === 'Draft' ? 'Draft saved' : 'Sent for approval', body: `<div class="in2-ok">${sm('check', 22)}<b>${rq && rq.status === 'Draft' ? 'Draft saved' : 'Sent to ' + esc(D.manager.reportsTo.name)}</b><span>${rq && rq.status === 'Draft' ? 'Find it under Schemes & drives, Drafts.' : 'It goes live once approved.'}</span></div>`, foot: '<span class="sp"></span><button class="btn primary" data-act="close" data-w="modal">Done</button>' }; }
+    /* 3 Dec user: nothing is pre-filled; every field starts as a grey placeholder, only Team target and Budget keep a hint, the estimate is one grey line below the questions */
+    const T = f.t || {}; const tt = (k) => f.edit || T[k];
+    const opt = (k, list, cur, ph) => `<select class="inp" data-ch="in2f" data-k="${k}" required>${tt(k) ? '' : `<option value="" disabled selected hidden>${ph}</option>`}${list.map(([v, l]) => `<option value="${v}" ${tt(k) && String(cur) === String(v) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
+    const gopts = f.gt === 'City' ? P.uniq(ses0().map((s) => s.city)).map((v) => [v, CITY[v] || v]) : f.gt === 'Store' ? P.uniq(ses0().map((s) => s.store)).map((v) => [v, P.storeName(v)]) : [];
+    /* 24 Dec user: "fix the UI for this form": laid out like Nudges · Set a new parameter (Figma): two equal columns across the pop-up, one-line labels,
+       red asterisk on mandatory fields; the reward and target name the goal only once a goal is picked */
+    const req = '<span class="ng-req" aria-hidden="true">*</span>'; const goal = tt('obj');
+    const fld = (l, ctrl, help, opt2) => `<div class="fld"><label class="lb">${l}${opt2 ? '<span class="in2-opt">Optional</span>' : req}</label>${ctrl}${help ? `<span class="hint">${help}</span>` : ''}</div>`;
+    const num = (k, val, ph) => `<input class="inp num" inputmode="numeric" data-ch="in2f" data-k="${k}" value="${tt(k) ? val : ''}" placeholder="${ph || 'Enter an amount'}">`;
+    /* Selected SEs: the same SE picker as Nudges · Send a nudge (Figma Nudges/SE picker), across the pop-up under "Who is it for" */
+    const ses = tt('gt') && f.gt === 'SEs' ? ses0() : null; const ids = f.ids || []; const nOn = ses ? ses.filter((s) => ids.includes(s.id)).length : 0;
+    const who = fld(f.gt === 'Store' ? 'Dark store' : 'City', opt('gv', gopts, f.gv, f.gt === 'Store' ? 'Select a dark store' : 'Select a city'));
+    const pick = ses ? `<div class="fld in2-pick"><div class="lb ng-lbr"><span>SEs${req}</span><span class="muted">${nOn} of ${ses.length} selected</span><button type="button" class="linkbtn ng-sa2" data-act="in2fAll" data-on="${nOn === ses.length ? '' : '1'}">${nOn === ses.length ? 'Clear all' : 'Select all'}</button></div>
+          <label class="ng-sq">${P.ic('search')}<input type="search" placeholder="Search SEs" aria-label="Search SEs" data-in="ng3SeQ" autocomplete="off"></label><div class="ng-sel">${ses.map((s) => `<label><input type="checkbox" ${ids.includes(s.id) ? 'checked' : ''} data-ch="in2fPick" data-id="${s.id}">${P.av(s.name, s.photo, 'xs')}<span>${esc(s.name)}</span><small>${esc(P.storeName(s.store).replace(/ \(.*\)$/, ''))}</small></label>`).join('')}</div></div>` : '';
+    const ready = !!(tt('obj') && tt('gt') && (f.gt === 'SEs' ? fSes(f).length : tt('gv')) && tt('start') && tt('len') && tt('rate') && tt('cap') && tt('target') && tt('budget'));
+    const body = `<div class="in2-pf"><div class="form ng-form">
+      ${fld('Goal', opt('obj', Object.entries(OBJ).map(([k, x]) => [k, x.l]), f.obj, 'Select a goal'))}
+      ${ses ? `${fld('Who is it for', opt('gt', [['City', 'A city'], ['Store', 'A dark store'], ['SEs', 'Selected SEs']], f.gt, 'Select who'))}${pick}` : `<div class="two">${fld('Who is it for', opt('gt', [['City', 'A city'], ['Store', 'A dark store'], ['SEs', 'Selected SEs']], f.gt, 'Select who'))}${who}</div>`}
+      <div class="two">${fld('Starts', opt('start', START, f.start, 'Select a start day'))}${fld('Length', opt('len', Object.entries(LEN).map(([k, x]) => [k, x[0]]), f.len, 'Select a length'))}</div>
+      ${fld('Name', `<input class="inp" name="dname" value="${T.name ? esc(f.name || '') : f.edit ? esc(f.name || `${geoName(f)} ${o.l} drive`) : ''}" placeholder="For example: Noida reactivation drive">`, '', 1)}
+      <div class="two">${fld(goal ? `Reward per ${esc(o.unit.replace(/s$/, ''))} (₹)` : 'Reward per result (₹)', num('rate', c.rate))}${fld('Cap per SE (₹)', num('cap', c.cap))}</div>
+      <div class="two">${fld(goal ? `Team target (${esc(o.unit)})` : 'Team target', num('target', c.target, 'Enter a number'), goal ? `Usual for these days: about ${P.num(c.base)}` : '')}${fld('Budget (₹)', num('budget', c.budget), `${P.inr(c.avail)} left this month`)}</div>
+      ${ready ? `<p class="in2-est">Estimate: about ${P.num(c.inc)} extra ${esc(o.unit)} for ${P.inr(c.cost)}, across ${P.num(c.ses.length)} SEs. It goes to ${esc(D.manager.reportsTo.name)} for approval and goes live once approved.</p>` : ''}
+    </div></div>`;
+    return { title: f.edit ? 'Edit drive' : 'Propose a drive', wide: 1, body, foot: `<span class="sp"></span><button class="btn" data-act="in2fSave" data-st="Draft">Save draft</button><button class="btn primary" data-act="in2fSave" data-st="With VP" ${ready ? '' : 'disabled'}>Submit for approval</button>` };
+  };
+  /* the typed name is kept when another field redraws the form */
+  document.addEventListener('input', (e) => { const el = e.target; if (!el || el.name !== 'dname' || !el.closest('.in2-pf')) return; const f = fF(); f.name = el.value; (f.t = f.t || {}).name = 1; });
   P.C.in2fM = (v, el) => { const f = fF(); f.ids = Array.from((el && el.selectedOptions) || []).map((o) => o.value); };
+  P.C.in2fPick = (v, el) => { const f = fF(); const id = el.dataset.id; const box = el.closest('.in2-pick'); const y = box.querySelector('.ng-sel').scrollTop; const q = box.querySelector('.ng-sq input').value;
+    f.ids = (f.ids || []).filter((x) => x !== id).concat(v ? [id] : []); P.render();
+    /* the list keeps its place and its search after each tick */
+    const b2 = document.querySelector('.in2-pick'); if (b2) { const i = b2.querySelector('.ng-sq input'); if (q) { i.value = q; P.I.ng3SeQ(q, i); } b2.querySelector('.ng-sel').scrollTop = y; const c = b2.querySelector(`[data-id="${id}"]`); if (c) c.focus({ preventScroll: true }); } return false; };
+  P.A.in2fAll = (d) => { fF().ids = d.on ? ses0().map((s) => s.id) : []; };
   P.A.in2fDone = () => { P.S.modal = { n: 'in2Prop' }; };
 
   /* 1 Dec user: Needs your attention as the system summary + table (G2) · disputes and requests, most urgent first */
