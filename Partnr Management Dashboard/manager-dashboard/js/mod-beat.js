@@ -952,7 +952,7 @@
     const srch = sOpen ? `<label class="ts13-q bx-sq">${P.ic('search')}<span class="sr">Search SEs</span><input id="tq-${tid}${full ? '-f' : ''}" data-in="tq" data-t="${tid}" value="${esc(qv)}" placeholder="Search SE or ID"></label>` : `<button class="btn sm icon" data-act="bxTsq" title="Search SEs" aria-label="Search SEs">${P.ic('search')}</button>`;
     const ctl = `<div class="bx-ctl">${srch}${dd}
       ${full ? `<button class="btn sm icon" data-act="bxFull" title="Collapse" aria-label="Collapse table">${MINI}</button>` : ''}${sw && !full ? sw : ''}</div>`;
-    const head = `<div class="bx-th"><div><h3>${live ? 'Today’s beat execution' : 'Beat execution history'}</h3></div><span class="sp"></span>${ctl}</div>`;
+    const head = `<div class="bx-th"><div><h3>${live ? 'Today’s beat execution' : 'Beat execution history'}</h3>${live && P.R && P.R.name === 'beat' && !(P.role && P.role() === 'vp') ? '<p class="bx-sub">Done so far / planned or target</p>' : ''}</div><span class="sp"></span>${ctl}</div>`;
     const tbl = P.table({ id: tid, rows, cols, bar: false, noCols: true, select: false, rowGo: (s) => P.L.beat(s.id), search: (s) => s.name + ' ' + s.id + ' ' + P.storeName(s.store), noun: 'SEs', sort: { k: 'st', d: 1 }, pageSize: 25,
       empty: { t: 'No SEs match', s: 'Change the Status or Activity filter, or the search.' } });
     BXV = rows;

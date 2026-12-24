@@ -6,6 +6,14 @@ Every visual or content change to the prototype gets one line here: date, page, 
 
 A Claude line always says why the change was made. Older changes (before 30 Nov) were never logged; the two found on 30 Nov are listed at the end.
 
+## 24 Dec 2026 · Beat Plans: Today's beat execution table (CM)
+
+- **You:** More informational and understandable. New columns: Beat status, Visits done, Calls done, Priority visits, Orders placed, First orders, GMV, Partnr GMV, Target pace, Check-in. Every number reads done / planned, or so far / today's target. Every header is one line and explains itself on hover.
+- **Claude:** A line under the title says how to read the numbers: "Done so far / planned or target".
+- **Claude:** To make room, the dark store sits under the SE's name (the cohort is still the ring around the photo), and break time or check-out sits under the check-in time. The SE and the call / nudge buttons stay in place while the table scrolls, as in My Team.
+- **Claude:** Orders placed is compared with a daily order target, worked out from the SE's month target in the same way as My Team. Target pace is the same number as Pace in My Team.
+- **Figma:** Table "Beat execution" updated; it also changes on the Today's beats page.
+
 ## 24 Dec 2026 · Beat Plans & Field: always opens on Today, with progress bars (CM)
 
 - **You:** "Beat plan KPIs should show progress bars". On the live site, Beat Plans opened an old month-history page (Visit progress, SEs below plan…) after any page was set to MTD or another longer period. That page is not the approved design and has no bars. Beat Plans now always opens on Today's beats, with the approved KPI cards: Visits done, Priority visits done and First orders won have a bar in their status colour. Orders from beats has no target, so no bar.
