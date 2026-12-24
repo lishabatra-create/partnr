@@ -617,3 +617,6 @@ body.pt-on .app .main .ng-rtb td.ng-msgc:not(#a):not(#b):not(#c):not(#d):not(#e)
 body.pt-on .app .main .ng-rtb td .ng-pn:not(#a):not(#b):not(#c):not(#d):not(#e), body.pt-on .app .main .ng-rtb td .ng-pn:not(#a):not(#b):not(#c):not(#d):not(#e) b { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; display: block !important; max-width: none !important; }
 /* 24 Dec user: mandatory fields carry a red asterisk */
 .modal .lb .ng-req { margin-left: 2px; color: #bc271d; font-weight: 500; }
+body .app .main .ng-rtb .ng-del:disabled:not(#a):not(#b) { opacity: .4; cursor: not-allowed; }
+body .app .main .ng-rtb td.ng-edc:not(#a):not(#b):not(#c) { white-space: nowrap !important; }
+body .app .main .ng-rtb .ng-edc .ng-ed + .ng-ed:not(#a):not(#b) { margin-left: 8px; }

@@ -422,13 +422,13 @@
         <td>${R.central ? `<span class="ng-cen" title="Set by Partnr for every cluster">${ic('lock', 12)}Central</span>` : '<span class="ng-you">You</span>'}</td>
         <td><span class="ng-ost ${on ? 'on' : ''}">${on ? 'On' : 'Off'}</span></td>
         <td>${R.esc ? '<span class="ng-esc2">Only to you, not the SE</span>' : `<span class="ng-md">${ruleMode(id) === 'approve' ? 'After your approval' : 'Automatically'}</span>`}</td>
-        <td class="ng-edc"><button type="button" class="ng-ed" data-act="modal" data-n="ng3Edit" data-c="${id}" title="Edit ${esc(R.name)}" aria-label="Edit ${esc(R.name)}">${ic('edit', 15)}</button>${R.custom ? `<button type="button" class="ng-ed ng-del" data-act="ng3Del" data-c="${id}" title="Delete ${esc(R.name)}" aria-label="Delete ${esc(R.name)}">${ic('trash', 15)}</button>` : ''}</td></tr>`; };
-    const table = (ids) => `<div class="ng-rtw"><table class="ng-rtb"><colgroup><col style="width:16%"><col style="width:15%"><col style="width:20%"><col style="width:9%"><col style="width:11%"><col style="width:8%"><col style="width:7%"><col style="width:14%"><col style="width:72px"></colgroup>
+        <td class="ng-edc"><button type="button" class="ng-ed" data-act="modal" data-n="ng3Edit" data-c="${id}" title="Edit ${esc(R.name)}" aria-label="Edit ${esc(R.name)}">${ic('edit', 15)}</button>${R.central ? `<button type="button" class="ng-ed ng-del" disabled title="Set by Partnr for every cluster, so it can’t be deleted. You can switch it off." aria-label="${esc(R.name)} can’t be deleted">${ic('trash', 15)}</button>` : `<button type="button" class="ng-ed ng-del" data-act="ng3DelAsk" data-c="${id}" title="Delete ${esc(R.name)}" aria-label="Delete ${esc(R.name)}">${ic('trash', 15)}</button>`}</td></tr>`; };
+    const table = (ids) => `<div class="ng-rtw"><table class="ng-rtb"><colgroup><col style="width:16%"><col style="width:15%"><col style="width:20%"><col style="width:9%"><col style="width:11%"><col style="width:8%"><col style="width:7%"><col style="width:13%"><col style="width:96px"></colgroup>
       <thead><tr><th>Parameter</th><th>When it fires</th><th>Message</th><th>Priority</th><th>If not fixed</th><th>Set by</th><th>Status</th><th>How it’s sent</th><th class="ng-edc"><span class="sr">Edit</span></th></tr></thead><tbody>${ids.map(row).join('')}</tbody></table></div>`;
     const nAppr = Object.keys(S.rules).filter((c) => S.rules[c].mode === 'approve').length; const nOff = Object.keys(S.rules).filter((c) => S.rules[c].on === false).length;
     return `<div class="ng-rules">
       ${nAppr || nOff ? `<div class="ng-rtop"><p><b>${nAppr}</b> need your approval · <b>${nOff}</b> switched off</p></div>` : ''}
-      ${grps.map((g) => `<div class="ng-rgw"><section class="cc5 ng-rgp"><h3 class="ng-rgh">${esc(g)}</h3>${table(Object.keys(RT2).filter((c) => CAT[c].grp === g))}</section></div>`).join('')}
+      ${grps.filter((g) => Object.keys(RT2).some((c) => CAT[c].grp === g && !(S.gone || {})[c])).map((g) => `<div class="ng-rgw"><section class="cc5 ng-rgp"><h3 class="ng-rgh">${esc(g)}</h3>${table(Object.keys(RT2).filter((c) => CAT[c].grp === g && !(S.gone || {})[c]))}</section></div>`).join('')}
       ${S.custom.length ? `<div class="ng-rgw"><section class="cc5 ng-rgp"><h3 class="ng-rgh">Your parameters</h3>${table(S.custom.map((c) => 'c:' + c.id))}</section></div>` : ''}
     </div>`;
   }
@@ -474,7 +474,8 @@
     const id = 'p' + (S.custom.length + 1); S.custom.push({ id, t: v.t.trim(), metric: v.metric, op: v.op, val: v.val, at: v.at, ho: v.ho, pri: v.pri, msg: v.msg || '{name}, please act on this today.', grp: 'Your parameters' });
     S.rules['c:' + id] = { mode: v.mode, on: true }; P.S.modal = null; P.toast('Parameter added · the system checks it ' + ckL(v.at)); };
   P.C.ng3AddCk = (v, el) => { const m = el.closest('.modal') || document; const h = m.querySelector('.ng-ckh'), t = m.querySelector('.ng-ckt'); if (h) h.style.display = v === 'hours' ? '' : 'none'; if (t) t.style.display = v === 'time' ? '' : 'none'; return false; };
-  P.A.ng3Del = (d) => { const id = String(d.c).replace(/^c:/, ''); S.custom = S.custom.filter((x) => x.id !== id); delete S.rules['c:' + id]; P.toast('Parameter deleted · the system stops checking it'); };
+  P.A.ng3DelAsk = (d) => { const R = ruleOf(d.c); P.S.modal = { n: 'confirm', title: 'Delete ' + R.name + '?', msg: 'The system stops checking it and no SE gets this nudge again. You can’t undo this.', ok: 'ng3Del', okl: 'Delete parameter', danger: 1, okargs: JSON.stringify({ c: d.c }) }; };
+  P.A.ng3Del = (d) => { P.S.modal = null; if (!/^c:/.test(d.c)) { (S.gone = S.gone || {})[d.c] = true; (S.rules[d.c] = S.rules[d.c] || {}).on = false; P.toast('Parameter deleted · the system stops checking it'); return; } const id = String(d.c).replace(/^c:/, ''); S.custom = S.custom.filter((x) => x.id !== id); delete S.rules['c:' + id]; P.toast('Parameter deleted · the system stops checking it'); };
   /* nudges held for approval (parameters set to "After my approval") */
   function approvals(L) {
     const pend = L.filter((r) => r.pend && r.se); if (!pend.length) return '';
