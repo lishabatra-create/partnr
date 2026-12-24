@@ -171,7 +171,7 @@
     const tot = { on: 0, slight: 0, behind: 0 }; S.forEach((s) => { tot[bOf(s)]++; });
     const low = S.slice().sort((a, b) => paceOf([a]) - paceOf([b])).slice(0, 3);
     const ai = `${B(P.num(tot.behind))} ${tot.behind === 1 ? 'SE is' : 'SEs are'} behind ${esc(R.lab)}. Furthest behind: ${low.map((s) => `${esc(s.name)} (${esc(cOf(s))}, ${P.pct(paceOf([s]))})`).join(', ')}.`;
-    const hd = head('Team health', '', `${L0 === 'city' ? `<span class="pseg ov-seg" role="tablist" aria-label="Show by">${[['city', 'Cities'], ['store', 'Dark stores']].map(([v, l]) => `<button type="button" role="tab" aria-selected="${L === v}" class="${L === v ? 'on' : ''}" data-act="ovThl" data-v="${v}">${l}</button>`).join('')}</span>` : ''}${askAi(ai, withGeo('#/team?nv=1'))}${va(withGeo('#/team?nv=1'), 'Open My Team')}`);
+    const hd = head('Team health', '', `${L0 === 'city' ? `<span class="pseg ov-seg" role="tablist" aria-label="Show by">${[['city', 'Cities'], ['store', 'Dark stores']].map(([v, l]) => `<button type="button" role="tab" aria-selected="${L === v}" class="${L === v ? 'on' : ''}" data-act="ovThl" data-v="${v}">${l}</button>`).join('')}</span>` : ''}${askAi(ai, withGeo('#/team?nv=1'))}`); /* 24 Dec user: no View all on Team health */
     const href = (x) => (L === 'se' ? `#/se/${x.id}?nv=1` : withGeo('#/team?nv=1&' + (L === 'store' ? 'store' : 'city') + '=' + x.id));
     const bar = (c, n) => `<span class="ov-hb">${BAND3.map(([k, l, col]) => (c[k] ? `<i style="flex:${c[k] / n};background:${col}" title="${esc(l)}: ${c[k]} SE${c[k] === 1 ? '' : 's'}">${c[k]}</i>` : '')).join('')}</span>`;
     return card(6, 'ov-th3', `${hd}
