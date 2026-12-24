@@ -6,6 +6,14 @@ Every visual or content change to the prototype gets one line here: date, page, 
 
 A Claude line always says why the change was made. Older changes (before 30 Nov) were never logged; the two found on 30 Nov are listed at the end.
 
+## 24 Dec 2026 · My Team: KPI cards count whole people and open the list of SEs (CM)
+
+- **You:** "Why is it 1.8 not checked in". For periods longer than a day the cards showed a daily average with decimals. People are now always whole numbers, and Checked in + Not checked in always add up to the number scheduled.
+- **You:** Each KPI card opens the list of SEs behind it, in every period. Longer periods show how many days, which days, and where the SE is today, with call and nudge on each row. This replaces the day-by-day table and the "Fewest days" list.
+- **Claude:** Cards for longer periods say "Daily average" beside the status, because the list is longer than the card's number (2 a day on average, 11 different SEs over the month).
+- **Claude:** Decimals also removed from New, Reactivated and Qualifying orders in All SEs, Territory summary and the SE page targets, for the same reason.
+- **Figma:** Pop-up content/My Team · KPI detail now shows the list of SEs.
+
 ## 24 Dec 2026 · My Team: table pop-ups match Figma (CM)
 
 - **You:** "My team table has a lot of problems" (Checked in · Month to date). The header row is one full band with no white gap at Checked in; the table starts right under the pop-up header; headers, cells and section titles share one left edge; numbers are SemiBold; rows are 56 tall. The "Fewest days checked in" list follows the Figma SE row: 75 tall, black names, "4 of 8 days" in the same place in every row, call and nudge on every row. The pop-up has one scroll, and the header row stays on top.

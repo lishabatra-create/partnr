@@ -35,6 +35,8 @@
   const BEH = 0.9, FAR = 0.7; // behind = under 90% of pace (KPI); far behind = under 70% (needs you today, client's 'far behind' escalation)
   const pc = (a, b) => (b > 0 ? a / b : null);
   // value against its target: main number red when behind, the total grey and smaller (18 Nov review, every table)
+  /* a count against its target, both whole: the target rounds up when rounding would hide that the SE is behind */
+  const vn = (a, b) => { const x = Math.round(a); let t = Math.round(b); if (b > 0 && a / b < BEH && x >= t) t = x + 1; return `<span class="t2-vt${b > 0 && a / b < BEH ? ' neg' : ''}"><b>${P.num(x)}</b><small>/ ${P.num(t)}</small></span>`; };
   const vt = (a, b, f) => `<span class="t2-vt${b > 0 && a / b < BEH ? ' neg' : ''}"><b>${f(a)}</b><small>/ ${f(b)}</small></span>`;
   const newExp = (s) => ((s.target && s.target.newc) || 0) * ((D.elapsedDays || 1) / (D.monthDays || 25));
   const cancels = () => { const m = {}, t = {}; (D.orders || []).forEach((o) => { if (!o.se || o.daysAgo >= 7) return; t[o.se] = (t[o.se] || 0) + 1; if (o.status === 'Cancelled') m[o.se] = (m[o.se] || 0) + 1; }); m._t = t; return m; }; // 'repeated' = 3+ cancellations AND 15%+ of the SE's orders this week
@@ -301,9 +303,9 @@
       { k: 'pgmv', l: 'Partnr GMV', num: 1, w: '120px', v: (s) => ratio(sv(s, 'partnr'), sv(s, 'ptgt')), r: (s) => vt(sv(s, 'partnr'), sv(s, 'ptgt'), P.inr), tip: 'Partnr GMV / the Partnr target expected by now (red when under 90%)' },
       { k: 'qord', l: 'Qualifying', num: 1, w: '96px', v: (s) => ratio(sv(s, 'qorders'), qT(s)), r: (s) => vt(sv(s, 'qorders'), qT(s), (v) => P.num(v, 0)), tip: 'Orders of ₹1,500 or more, not cancelled or returned / target expected by now' },
       // 24 Nov user: New customers (a target KPI), AOV, visit and call time, returns and projected incentive (feature list CM-70)
-      { k: 'newc', l: 'New', num: 1, w: '96px', v: (s) => sv(s, 'newc'), r: (s) => vt(Math.round(sv(s, 'newc')), newT(s), (v) => (v < 10 && v % 1 ? (Math.round(v * 10) / 10).toFixed(1) : P.num(v, 0))), tip: 'First-time customers in the period / target expected by now' },
+      { k: 'newc', l: 'New', num: 1, w: '96px', v: (s) => sv(s, 'newc'), r: (s) => vn(sv(s, 'newc'), newT(s)), tip: 'First-time customers in the period / target expected by now' },
       // 24 Nov user: reactivation is a target too
-      { k: 'react', l: 'Reactivated', num: 1, w: '96px', v: (s) => sv(s, 'react'), r: (s) => vt(Math.round(sv(s, 'react')), reactT(s), (v) => (v < 10 && v % 1 ? (Math.round(v * 10) / 10).toFixed(1) : P.num(v, 0))), tip: 'Lapsed customers who ordered again in the period / target expected by now' },
+      { k: 'react', l: 'Reactivated', num: 1, w: '96px', v: (s) => sv(s, 'react'), r: (s) => vn(sv(s, 'react'), reactT(s)), tip: 'Lapsed customers who ordered again in the period / target expected by now' },
       { k: 'pace', l: 'Pace', v: (s) => { const p = sePace(s); return p == null ? 9 : p; }, r: (s) => paceCell2(sePace(s)), tip: PACE_TIP, w: '150px' },
       /* 10 Dec user: Needs attention sits last, before Action, and is wide */ { k: 'flag', l: 'Needs attention', v: (s) => -(MIX.get(s.id) ?? 999), r: tagCell, w: '188px', tip: 'Critical first, then needs attention, behind pace, on pace and ahead' },
       { k: 'menu', l: '', nosort: 1, r: (s) => (away(s) ? '' : actBtns(s, '')) }, /* 23 Dec Figma: no header over the call and nudge buttons */
@@ -475,7 +477,10 @@
       return c; };
     const perAgg = (ses, k) => { const all = daysOf(k).map((d) => dayAgg(ses, d)); const multi = all.length > 1; const ds = multi ? all.filter((x) => !x.sun) : all; const avg = (f) => (ds.length ? ds.reduce((a, x) => a + f(x), 0) / ds.length : 0);
       return { k, ds, multi, sch: avg((x) => x.sch), cin: avg((x) => x.cin), late: avg((x) => x.late), nci: avg((x) => x.nci), lv: avg((x) => x.lv), wo: avg((x) => x.wo), beh: avg((x) => x.beh), behN: avg((x) => x.behN) }; };
-    const fa = (v, multi) => (!multi ? P.num(Math.round(v)) : v >= 10 ? P.num(Math.round(v)) : String(Math.round(v * 10) / 10));
+    /* 24 Dec user: "why is it 1.8 not checked in, how is it even possible": people are whole numbers everywhere, also as a daily average */
+    const fa = (v) => P.num(Math.round(v));
+    /* checked in / scheduled as whole people: red never sits next to a full count (2.5 of 2.8 reads 2 / 3) */
+    const inOf = (A) => { const t = Math.round(A.sch); let c = Math.min(t, Math.round(A.cin)); if (t && c === t && A.cin / A.sch < BEH) c = t - 1; return [c, t]; };
     const PERL = { today: 'Today', yday: 'Yesterday', l7: 'Last 7 days', week: 'This week', mtd: 'Month to date' };
 
     /* ---- KPI row ---- */
@@ -489,13 +494,15 @@
        out of the SEs scheduled to work (leave and weekly off not counted); On leave is out of the whole team. Longer periods show the
        daily average, said in the label. */
     const kpiRow = (ses) => { const k = PK(); const A = perAgg(ses, k); const m = A.multi;
+      /* checked in + not checked in always add up to the scheduled SEs */
+      const [ci, sc] = [Math.round(A.cin), Math.round(A.sch)]; const show = { cin: ci, nci: Math.max(0, sc - ci), lv: Math.round(A.lv), beh: Math.round(A.beh) };
       const of = { cin: A.sch, nci: A.sch, lv: ses.length, beh: A.sch };
       const card = (key) => { const v = KD[key].f(A); const tone = (key === 'nci' || key === 'beh') && v >= 0.5 ? 'crit' : '';
         /* 23 Dec, Figma "Final · My Team" (Main KPI): value / total, a progress bar and an On pace / Behind pace line. Longer periods
            still show the daily average (said in the tooltip and the pop-up), without "a day" beside the number. */
         const sh = of[key] > 0 ? v / of[key] : 0; const ok = key === 'cin' ? sh >= BEH : sh <= 0.1;
-        return P.kpiCard({ l: KD[key].l, icon: KD[key].icon, v: `${fa(v, m)}<small class="t4-of">/ ${fa(of[key], m)}</small>`, foot: [], tone, t: `${KD[key].t}. ${m ? 'Average per working day (Mon to Sat), ' + PERL[k].toLowerCase() : PERL[k]}. Click for the breakdown.` })
-          .replace('<div class="c5-pace"></div>', `<span class="tg2-cb" hidden><i style="width:${(Math.min(1, sh) * 100).toFixed(1)}%"></i></span><span class="ov-kw" hidden>${ok ? 'On pace' : 'Behind pace'}</span>`)
+        return P.kpiCard({ l: KD[key].l, icon: KD[key].icon, v: `${P.num(show[key])}<small class="t4-of">/ ${fa(of[key])}</small>`, foot: [], tone, t: `${KD[key].t}. ${m ? 'Average per working day (Mon to Sat), ' + PERL[k].toLowerCase() : PERL[k]}. Click to see the SEs.` })
+          .replace('<div class="c5-pace"></div>', `<span class="tg2-cb" hidden><i style="width:${(Math.min(1, sh) * 100).toFixed(1)}%"></i></span><span class="ov-kw" hidden>${ok ? 'On pace' : 'Behind pace'}</span>${m ? '<span class="t4-avg" hidden>Daily average</span>' : ''}`)
           .replace(/^<div class="cc5 c5-kpi s3 c5-kpi-static/, `<div role="button" tabindex="0" data-act="modal" data-n="t4k" data-k="${key}" class="cc5 c5-kpi s3 c5-kpi-static t4-kc`); };
       return `<div class="c5-row tm-kpis6 tm12-kpis t4-kpis">${['cin', 'nci', 'lv', 'beh'].map(card).join('')}</div>`; };
     /* 24 Dec, Figma "Pop-up content/My Team": every row keeps its call and nudge buttons, also when the SE is on leave or off today */
@@ -506,13 +513,19 @@
           if (key === 'cin') return x === 'L' ? '<span class="t4-tag act">Late</span>' : 'On time'; if (key === 'lv') return 'On leave'; return d ? 'No check-in' : 'Not checked in yet'; };
         return { title: `${KD[key].l} · ${esc(dLbl(d))}`, sub: `${P.num(xs.length)} SE${xs.length === 1 ? '' : 's'}`, wide: true,
           body: xs.length ? `<div class="t2-mt"><table class="t2-tbl"><thead><tr><th>SE</th><th>Detail</th><th>Action</th></tr></thead><tbody>${xs.map((s) => `<tr><td>${who(s, esc(P.storeName(s.store).replace(/ \(.*\)/, '')))}</td><td>${det(s)}</td><td class="act">${actBtns(s, '')}</td></tr>`).join('')}</tbody></table></div>` : P.empty('No one here', 'No SE matches this on that day.', 'check') }; }
-      const f = KD[key].f; const cnt = {}; A.ds.forEach((x) => ses.forEach((s) => { const st = dSt(s, x.d); const hit = key === 'cin' ? st === 'P' || st === 'L' : key === 'nci' ? st === 'A' : key === 'lv' ? st === 'LV' : st !== 'WO' && st !== 'LV' && hasT(s) && !x.sun && behindOn(s, x.d); if (hit) cnt[s.id] = (cnt[s.id] || 0) + 1; }));
-      const most = Object.entries(cnt).sort((a, b) => (key === 'cin' ? a[1] - b[1] : b[1] - a[1])).slice(0, 6).map(([id, n]) => [D.seById[id], n]).filter((x) => x[0]);
-      const col = (h, on) => `<th class="num${on ? ' t4-on' : ''}">${h}</th>`;
-      const rows = A.ds.map((x) => `<tr><td>${esc(dLbl(x.d))}</td>${[['sch', x.sch], ['cin', x.cin], ['nci', x.nci], ['lv', x.lv], ['beh', x.sun ? '—' : x.beh]].map(([c, v]) => `<td class="num${c === key ? ' t4-on' : ''}">${typeof v === 'number' ? P.num(v) : v}</td>`).join('')}</tr>`).join('');
-      return { title: `${KD[key].l} · ${esc(PERL[k])}`, sub: `${fa(f(A), true)} a day on average · ${A.ds.length} working days`, wide: true,
-        body: `<div class="t2-mt"><table class="t2-tbl t4-dtbl"><thead><tr><th>Day</th>${col('Scheduled')}${col('Checked in', key === 'cin')}${col('Not checked in', key === 'nci')}${col('On leave', key === 'lv')}${col('Behind pace', key === 'beh')}</tr></thead><tbody>${rows}</tbody></table></div>
-          ${most.length ? `<h4 class="t4-mh">${key === 'cin' ? 'Fewest days checked in' : 'Most days'}</h4><div class="t2-mt t4-ls"><table class="t2-tbl"><tbody>${most.map(([s, n]) => `<tr><td>${who(s, esc(P.storeName(s.store).replace(/ \(.*\)/, '')))}</td><td>${P.num(n)} of ${P.num(A.ds.length)} days</td><td class="act">${actBtns(s, '')}</td></tr>`).join('')}</tbody></table></div>` : ''}` }; };
+      /* 24 Dec user: "clicking on each should open a list of people checked in / not checked in etc, based on the KPI": longer periods list
+         every SE it happened to, with how many of their working days and which days. (It was a day-by-day table; Team attendance has the days.) */
+      const hitOn = (s, x) => { const st = dSt(s, x.d); return key === 'cin' ? st === 'P' || st === 'L' : key === 'nci' ? st === 'A' : key === 'lv' ? st === 'LV' : st !== 'WO' && st !== 'LV' && hasT(s) && !x.sun && behindOn(s, x.d); };
+      const rows = ses.map((s) => { const hit = A.ds.filter((x) => hitOn(s, x)).map((x) => x.d); const w = A.ds.filter((x) => { const st = dSt(s, x.d); return st !== 'WO' && st !== 'LV'; }).length; return { s, hit, w, late: A.ds.filter((x) => dSt(s, x.d) === 'L').length }; }).filter((x) => x.hit.length)
+        .sort((a, b) => (key === 'cin' ? a.hit.length / a.w - b.hit.length / b.w : b.hit.length - a.hit.length) || a.s.name.localeCompare(b.s.name));
+      const days = (xs) => { const l = xs.slice(0, 4).map(dLbl).join(', '); return `<span title="${esc(xs.map(dLbl).join(', '))}">${esc(l)}${xs.length > 4 ? ` +${xs.length - 4} more` : ''}</span>`; };
+      const now = (s) => ({ P: 'Checked in', L: 'Checked in late', A: 'Not checked in', LV: 'On leave', WO: 'Week off' })[dSt(s, 0)];
+      const COL = { cin: ['Days checked in', 'Late days', (r) => (r.late ? P.num(r.late) : 'None')], nci: ['Days not checked in', 'Which days', (r) => days(r.hit)], lv: ['Days on leave', 'Which days', (r) => days(r.hit)], beh: ['Days behind pace', 'GMV so far', (r) => vt(sv(r.s, 'gmv'), sv(r.s, 'tgt'), P.inr)] }[key];
+      const n = (r) => (key === 'lv' ? `<span class="t2-vt"><b>${P.num(r.hit.length)}</b></span>` : `<span class="t2-vt"><b>${P.num(r.hit.length)}</b><small>/ ${P.num(r.w)}</small></span>`);
+      const avg = key === 'nci' ? Math.max(0, Math.round(A.sch) - Math.round(A.cin)) : Math.round(KD[key].f(A));
+      const did = { cin: 'checked in', nci: 'missed check-in', lv: 'were on leave', beh: 'were behind pace' }[key];
+      return { title: `${KD[key].l} · ${esc(PERL[k])}`, sub: `${P.num(rows.length)} SE${rows.length === 1 ? '' : 's'} ${did} on at least one of ${A.ds.length} working days · daily average ${P.num(avg)}`, wide: true,
+        body: rows.length ? `<div class="t2-mt"><table class="t2-tbl t4-pl"><thead><tr><th>SE</th><th>${COL[0]}</th><th>${COL[1]}</th><th>Today</th><th>Action</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${who(r.s, esc(P.storeName(r.s.store).replace(/ \(.*\)/, '')))}</td><td>${n(r)}</td><td>${COL[2](r)}</td><td>${now(r.s)}</td><td class="act">${actBtns(r.s, '')}</td></tr>`).join('')}</tbody></table></div>` : P.empty('No one here', 'No SE matches this in the period.', 'check') }; };
 
     /* ---- Team by cohort ---- */
     const cohKs = (xs) => [
@@ -600,7 +613,7 @@
       return { id, xs, n: xs.length, name: g === 'city' ? (D.cityById[id] || {}).name || id : P.storeName(id).replace(/ \(.*\)/, ''), sub: g === 'city' ? `${new Set(xs.map((s) => s.store)).size} dark stores · ${xs.length} SE${xs.length === 1 ? '' : 's'}` : `${(D.cityById[xs[0].city] || {}).name || ''} · ${xs.length} SE${xs.length === 1 ? '' : 's'}`,
         A, gmv: sm((s) => sv(s, 'gmv')), tgt: sm((s) => sv(s, 'tgt')), pg: sm((s) => sv(s, 'partnr')), pt: sm((s) => sv(s, 'ptgt')), q: sm((s) => sv(s, 'qorders')), qt: sm(qT), nw: sm((s) => sv(s, 'newc')), nt: sm(newT), rc: sm((s) => sv(s, 'react')), rt: sm(reactT) }; })
       .map((r) => Object.assign(r, { p: paceOf([[r.gmv, r.tgt], [r.pg, r.pt], [r.q, r.qt], [r.nw, r.nt], [r.rc, r.rt]]) }));
-    const cinCell = (A) => `<span class="t2-vt${A.sch && A.cin / A.sch < BEH ? ' neg' : ''}" title="${A.multi ? 'Average per working day' : 'That day'}: checked in / scheduled"><b>${fa(A.cin, A.multi)}</b><small>/ ${fa(A.sch, A.multi)}</small></span>`;
+    const cinCell = (A) => `<span class="t2-vt${A.sch && A.cin / A.sch < BEH ? ' neg' : ''}" title="${A.multi ? 'Average per working day' : 'That day'}: checked in / scheduled"><b>${P.num(inOf(A)[0])}</b><small>/ ${P.num(inOf(A)[1])}</small></span>`;
     const achCell = (p) => `<span class="t4-ach"><span class="t4-bar"><i style="width:${p == null ? 0 : (Math.min(1, p) * 100).toFixed(1)}%"></i></span><b class="num${p != null && rp(p) < BEH ? ' neg' : ''}">${p == null ? 'N/A' : P.pct(p)}</b></span>`;
     const stCell = (p) => { const [t, l] = band(p); return `<span class="t4-tag ${t}">${l}</span>`; };
     const nf = (v) => P.num(Math.round(v));
@@ -612,16 +625,16 @@
         { k: 'cin', l: 'SEs checked in', num: 1, v: (r) => (r.A.sch ? r.A.cin / r.A.sch : 0), r: (r) => cinCell(r.A), tip: 'Checked in / scheduled to work (an average per working day for longer periods)' },
         { k: 'gmv', l: 'GMV', num: 1, v: (r) => r.gmv, r: (r) => vt(r.gmv, r.tgt, P.inr), tip: 'GMV / the target expected by now' },
         { k: 'pg', l: 'Partnr GMV', num: 1, v: (r) => r.pg, r: (r) => vt(r.pg, r.pt, P.inr), tip: 'Partnr GMV / the Partnr target expected by now' },
-        { k: 'q', l: 'Qualifying orders', num: 1, v: (r) => r.q, r: (r) => vt(r.q, r.qt, nf), tip: 'Orders of ₹1,500 or more, not cancelled or returned / target expected by now' },
-        { k: 'nw', l: 'New customers', num: 1, v: (r) => r.nw, r: (r) => vt(r.nw, r.nt, nf), tip: 'First-time customers / target expected by now' },
-        { k: 'rc', l: 'Reactivated', num: 1, v: (r) => r.rc, r: (r) => vt(r.rc, r.rt, nf), tip: 'Customers who ordered again after a long gap / target expected by now' },
+        { k: 'q', l: 'Qualifying orders', num: 1, v: (r) => r.q, r: (r) => vn(r.q, r.qt), tip: 'Orders of ₹1,500 or more, not cancelled or returned / target expected by now' },
+        { k: 'nw', l: 'New customers', num: 1, v: (r) => r.nw, r: (r) => vn(r.nw, r.nt), tip: 'First-time customers / target expected by now' },
+        { k: 'rc', l: 'Reactivated', num: 1, v: (r) => r.rc, r: (r) => vn(r.rc, r.rt), tip: 'Customers who ordered again after a long gap / target expected by now' },
         { k: 'p', l: 'Pace', v: (r) => (r.p == null ? 9 : r.p), r: (r) => paceCell(r.p), tip: PACE_TIP, w: '150px' },
       ];
       const seg = `<span class="pseg t4-seg" role="tablist" aria-label="Rows">${[['store', 'Dark store'], ['city', 'City']].map(([v, l]) => `<button type="button" role="tab" aria-selected="${g === v}" class="${g === v ? 'on' : ''}" data-act="t4tg" data-v="${v}">${l}</button>`).join('')}</span>`;
       let t = P.table({ id: 'tm-t4terr-' + g, title: '<h3>Territory performance</h3>', cols, rows, sort: { k: 'p', d: 1 }, search: (r) => r.name + ' ' + r.sub, ph: `Search ${noun.toLowerCase()}`, tools: seg, noCols: true, exportIcon: true,
         rowGo: g === 'store' ? (r) => '#/tstore/' + encodeURIComponent(r.id) : null, rowAct: g === 'city' ? { act: 'modal', args: (r) => ({ n: 't4city', c: r.id }) } : null, empty: { t: 'No match', s: 'Try another name.' } });
       const T = rows.length ? (() => { const A = perAgg(ses, PK()); const o = { A, gmv: sum(rows, (r) => r.gmv), tgt: sum(rows, (r) => r.tgt), pg: sum(rows, (r) => r.pg), pt: sum(rows, (r) => r.pt), q: sum(rows, (r) => r.q), qt: sum(rows, (r) => r.qt), nw: sum(rows, (r) => r.nw), nt: sum(rows, (r) => r.nt), rc: sum(rows, (r) => r.rc), rt: sum(rows, (r) => r.rt) }; o.p = paceOf([[o.gmv, o.tgt], [o.pg, o.pt], [o.q, o.qt], [o.nw, o.nt], [o.rc, o.rt]]); return o; })() : null;
-      if (T) { const cells = [`<span class="t4-nm"><b>Total</b><small>${esc(P.scopeLabel())}</small></span>`, cinCell(T.A), vt(T.gmv, T.tgt, P.inr), vt(T.pg, T.pt, P.inr), vt(T.q, T.qt, nf), vt(T.nw, T.nt, nf), vt(T.rc, T.rt, nf), paceCell(T.p)];
+      if (T) { const cells = [`<span class="t4-nm"><b>Total</b><small>${esc(P.scopeLabel())}</small></span>`, cinCell(T.A), vt(T.gmv, T.tgt, P.inr), vt(T.pg, T.pt, P.inr), vn(T.q, T.qt), vn(T.nw, T.nt), vn(T.rc, T.rt), paceCell(T.p)];
         t = t.replace('</tbody></table>', `</tbody><tfoot><tr class="t4-tot">${cells.map((c, i) => `<td class="${cols[i].num ? 'num' : ''}">${c}</td>`).join('')}</tr></tfoot></table>`); }
       if (ai) t = t.replace('<div class="tscroll"', ai.replace(/<\/?b\b[^>]*>/g, '') + '<div class="tscroll"'); /* 23 Dec Figma: the AI line is plain text */
       return `<section class="card t4-tc">${t}</section>`; };
@@ -977,7 +990,7 @@
     const W = (x) => (Math.max(0, Math.min(1, x)) * 100).toFixed(1) + '%';
     const bar = (fill, t) => `<div class="t3-tb"><i class="${t}" style="width:${W(fill)}"></i>${now ? `<u style="left:${W(dn)}"></u>` : ''}</div>`;
     const word = (p) => (p == null ? '' : p >= 0.995 && p <= 1.005 ? 'On pace' : p > 1 ? `${P.pct(p - 1)} ahead of pace` : `${P.pct(1 - p)} behind pace`);
-    const cards = M.map((r) => { const f = r.money ? P.inr : (x) => (x > 0 && x < 10 && x % 1 ? (Math.round(x * 10) / 10).toFixed(1) : P.num(x, 0)); /* 24 Nov: a day's share of a small monthly target shows one decimal, not 0 */
+    const cards = M.map((r) => { const f = r.money ? P.inr : (x) => P.num(x > 0 && x < 1 ? 1 : Math.round(x)); /* 24 Dec user: customers and orders are whole; a day's share of a small monthly target shows 1, not 0 */
       if (r.key === 'buyers' && false) { const d = r.a - (r.prev || 0); return `<div class="t3-tc"><span class="l">${esc(r.l)}</span><div class="v"><b class="num">${P.num(r.a)}</b><small>no target</small></div><div class="t3-tb e"></div><span class="s ${d < 0 ? 'r' : ''}">${d >= 0 ? '+' : '−'}${P.num(Math.abs(d))} vs last period</span></div>`; }
       return `<div class="t3-tc" title="${esc(r.l)}: ${f(r.a)} of ${f(r.full)}${now ? ` · expected by now ${f(r.exp)}` : ''}"><span class="l">${esc(r.l)}</span><div class="v"><b class="num">${f(r.a)}</b><small>/ ${f(r.full)}</small></div>${bar(r.full ? r.a / r.full : 0, tone(r.p))}<span class="s ${tone(r.p)}">${now ? word(r.p) : P.pct(r.full ? r.a / r.full : 0) + ' of target'}</span></div>`; }).join('');
     // 30 Nov user: the overall score is a gauge like the health score, with more room; the four targets stay as they are below it
@@ -988,7 +1001,7 @@
        Targets is one long progress bar and a bar per target, each with a tick for where it should be by now */
     void gauge; void cards;
     return P.tgt18({ of: `of the target for ${({ today: 'today', yday: 'yesterday', l7: 'the last 7 days', week: 'this week', mtd: 'this month' })[k] || perL(k).toLowerCase()}`, ach, pace, exp: now ? dn : null,
-      rows: M.map((r) => { const f = r.money ? P.inr : (x) => (x > 0 && x < 10 && x % 1 ? (Math.round(x * 10) / 10).toFixed(1) : P.num(x, 0)); return { l: r.l, a: f(r.a), t: f(r.full), r: r.full ? r.a / r.full : 0, p: r.p }; }) });
+      rows: M.map((r) => { const f = r.money ? P.inr : (x) => P.num(x > 0 && x < 1 ? 1 : Math.round(x)); return { l: r.l, a: f(r.a), t: f(r.full), r: r.full ? r.a / r.full : 0, p: r.p }; }) });
     return `<section class="card t3-c t3-tg t3-tg2"><div class="t3-h"><h3>Targets</h3></div>
       <div class="t3-to t3-to2">${gauge}<div class="t3-tov"><span class="m">of the target for ${esc(({ today: 'today', yday: 'yesterday', l7: 'the last 7 days', week: 'this week', mtd: 'this month' })[k] || perL(k).toLowerCase())}</span><span class="s ${tone(pace)}">${now ? word(pace) : ''}</span></div></div>
       <div class="t3-tcs">${cards}</div></section>`;
