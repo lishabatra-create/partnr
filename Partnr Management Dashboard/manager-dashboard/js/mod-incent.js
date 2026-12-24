@@ -777,7 +777,7 @@
       { l: `W${w.no - 2}`, d: '1 Nov', /* 23 Dec user: one copy pattern per row · week in Period, only the November days in Dates (W44 counts 1 Nov only) */ v: P.sum(ses, (s) => r10(s.lastPayout * 0.96 / 7)), st: 'Confirmed' },
       { l: `W${w.no - 1}`, d: '2 Nov to 8 Nov', v: P.sum(ses, 'lastPayout'), st: 'Confirmed' },
       { l: `W${w.no}`, d: `${w.from} to ${w.to}`, v: P.sum(ses, (s) => earn(s).week.core), st: 'Provisional' },
-      { l: `W${w.no + 1} to W${w.no + 3}`, d: '16 Nov to 30 Nov', v: null, st: 'Upcoming' }, // 23 Dec user: every week not started yet sits in one Upcoming row (W49 counts 30 Nov only)
+      /* 24 Dec user: no Upcoming row · weeks not started yet are named in the Total card instead */
       { l: 'Bonuses, drives and campaigns', m: 1, /* 23 Dec user: drives run on their own dates, so not 'Monthly schemes' */ d: 'Settled when each scheme ends' + (P.sum(rows, 'adj') ? ' · includes approved adjustments' : ''), v: P.sum(ses, (s) => earn(s).mon.prov - earn(s).week.core) + P.sum(rows, 'adj'), st: 'Provisional' },
     ];
     const stepper = `<div class="in2-life">${STAGES.map((l, i) => `<div class="${i < cy.stage ? 'done' : i === cy.stage ? 'on' : ''}"><i>${i < cy.stage ? '✓' : i + 1}</i><b>${l}</b><em>${esc(cy.dates[i])}</em></div>`).join('')}</div>`;
@@ -788,7 +788,7 @@
     return `<section class="cc5 in2-cyc in2-cyc5 tcard" id="in2-cyc">${head(`${esc(cy.l)} payouts`, '')}
       <div class="in2-pol">${per.map((x, i) => { const t = x.m ? x.l : x.d; const sub = x.m ? x.d : x.l; /* 23 Dec user (Figma 421:5410): one card per period · dates on top, week below, status tag, amount */
         return `<div class="in2-po${x.v == null ? '' : ' click'}" ${x.v == null ? '' : `role="button" tabindex="0" data-act="modal" data-n="in2Wk" data-i="${i}"`}><div class="in2-pot"><b>${esc(t)}</b><span>${esc(sub)}</span></div>${P.badge(x.st, pst[x.st], true)}<b class="num in2-poa">${x.v == null ? '<span class="muted">-</span>' : kAmt(x.v)}</b></div>`; }).join('')}
-        <div class="in2-po in2-potot"><div class="in2-pot"><b>Total</b><span>Paid with December payroll</span></div><b class="num in2-poa">${kAmt(per.reduce((a, x) => a + (x.v || 0), 0))}</b></div></div></section>`;
+        <div class="in2-po in2-potot"><div class="in2-pot"><b>Total so far</b><span>Paid with December payroll · W${w.no + 1} to W${w.no + 3} (16 to 30 Nov) still to come</span></div><b class="num in2-poa">${kAmt(per.reduce((a, x) => a + (x.v || 0), 0))}</b></div></div></section>`;
   }
   // C · AI payout intelligence as cards, largest ₹ first
   function payAi(cy, ses, rows) {
