@@ -2309,21 +2309,21 @@
   const triesOf = (m) => (IDX.int[m.id] || []).filter((i) => i.outcome !== 'In progress');
   const whyB = (m) => { const c = {}; triesOf(m).forEach((i) => (i.issues || []).forEach((k) => { if (WHYB[k]) c[k] = (c[k] || 0) + 1; })); return (Object.entries(c).sort((a, b) => b[1] - a[1])[0] || [])[0] || null; };
   const WX = {
-    blocked: { l: 'Visited, still not buying', fn: (m, f) => { const t = triesOf(m); return !!m.se && !f.closed && !f.tx && t.length >= 2 && !t.some((i) => i.outcome === 'Order placed') && !!whyB(m); } },
-    nose: { l: 'No SE to visit them', fn: (m) => needsRe(m) && !m.pendingTransfer },
-    slip: { l: 'Key customers buying less', fn: (m, f) => !!m.se && !f.closed && isKey(m) && f.tx && f.gmvPrev >= HV_MIN && f.gmvP <= f.gmvPrev * 0.6 },
+    blocked: { l: 'Visited, but not ordering', fn: (m, f) => { const t = triesOf(m); return !!m.se && !f.closed && !f.tx && t.length >= 2 && !t.some((i) => i.outcome === 'Order placed') && !!whyB(m); } },
+    nose: { l: 'Customers without an SE', fn: (m) => needsRe(m) && !m.pendingTransfer },
+    slip: { l: 'Key customers ordering less', fn: (m, f) => !!m.se && !f.closed && isKey(m) && f.tx && f.gmvPrev >= HV_MIN && f.gmvP <= f.gmvPrev * 0.6 },
   };
   const wxSet = (k, ms) => { const fx = facts(); return ms.filter((m) => WX[k].fn(m, fx.get(m.id))).sort((a, b) => amg(b) - amg(a)); };
   function oppIntel(ms) {
     const B = wxSet('blocked', ms), N = wxSet('nose', ms), L = wxSet('slip', ms); const fx = facts(); const cs = (n) => `<b>${P.num(n)}</b> ${n === 1 ? 'customer' : 'customers'}`;
     const top = Object.entries(P.groupBy(B, whyB)).sort((a, b) => b[1].length - a[1].length).slice(0, 2).map(([k, xs]) => `${WHYB[k].toLowerCase()} (${P.num(xs.length)})`).join(' and ');
     const C = [
-      { k: 'blocked', n: B.length, cta: 'See their reasons', b: B.length ? `${cs(B.length)} had 2 or more visits or calls and no order, mostly over ${top}. Another visit won’t fix that.` : 'Nobody is held back by price, credit, stock or delivery right now.' },
-      { k: 'nose', n: N.length, cta: 'Reassign customers', href: '#/mechanics?tab=pool', b: N.length ? `${cs(N.length)} lost their SE, so no beat plan includes them. They used to bring <b>${P.inr(P.sum(N, amg))}</b> a month.` : 'Every customer who had an SE still has one.' },
-      { k: 'slip', n: L.length, cta: 'See customers', b: L.length ? `<b>${P.num(L.length)}</b> key ${L.length === 1 ? 'customer still orders but spends' : 'customers still order but spend'} at least 40% less: <b>${P.inr(P.sum(L, (m) => fx.get(m.id).gmvPrev - fx.get(m.id).gmvP))}</b> down on the period before.` : 'No key customer’s spending has dropped sharply.' },
+      { k: 'blocked', n: B.length, cta: 'See reasons', b: B.length ? `${cs(B.length)} got 2 or more visits or calls but didn’t order, mostly because of ${top}. More visits won’t change that.` : 'No customer is held back by price, credit, stock or delivery right now.' },
+      { k: 'nose', n: N.length, cta: 'Reassign customers', href: '#/mechanics?tab=pool', b: N.length ? `${cs(N.length)} have no SE, so they aren’t in any beat plan. Together they brought in <b>${P.inr(P.sum(N, amg))}</b> a month.` : 'Every customer has an SE.' },
+      { k: 'slip', n: L.length, cta: 'See customers', b: L.length ? `<b>${P.num(L.length)}</b> key ${L.length === 1 ? 'customer still orders, but spends' : 'customers still order, but spend'} 40% or more less: <b>${P.inr(P.sum(L, (m) => fx.get(m.id).gmvPrev - fx.get(m.id).gmvP))}</b> lower than the period before.` : 'No key customer is spending much less.' },
     ];
     const card = (c) => `<div class="cx-oi2-c"><h3 class="cx-oi2-h">${esc(WX[c.k].l)}</h3><p class="cx-oi2-b">${c.b}</p>${!c.n ? '<span class="cx-oi2-a"></span>' : c.href ? `<a class="linkbtn cx-oi2-a" href="${c.href}">${esc(c.cta)} ${sm('right', 12)}</a>` : `<button type="button" class="linkbtn cx-oi2-a" data-act="modal" data-n="cxWatch" data-k="${c.k}">${esc(c.cta)} ${sm('right', 12)}</button>`}</div>`;
-    return `<section class="cx-aid cx-oi cx-oi2"><div class="cx-aid-h">${sm('sparkle', 16)}<div class="t"><b class="cx-oi-t">Needs you, not the beat plan</b></div></div><div class="cx-oi2-g">${C.map(card).join('')}</div></section>`;
+    return `<section class="cx-aid cx-oi cx-oi2"><div class="cx-aid-h">${sm('sparkle', 16)}<div class="t"><b class="cx-oi-t">Needs your intervention</b></div></div><div class="cx-oi2-g">${C.map(card).join('')}</div></section>`;
   }
   P.modals.cxWatch = (d) => {
     const k = d.k === 'slip' ? 'slip' : 'blocked'; const fx = facts(); const xs = wxSet(k, scopeMechs()); const N = 10;

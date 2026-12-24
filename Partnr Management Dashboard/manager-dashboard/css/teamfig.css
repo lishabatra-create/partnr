@@ -232,12 +232,12 @@ body .modal .vc-aic:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x), body .modal .vc-rpi:n
 .app.r-team .main .t4-two > .t4-needs:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { height: auto !important; align-self: stretch !important; }
 /* All SEs: scrolls sideways; Needs attention column wide enough for two tags; no cut tags */
 .app.r-team .main #tbl-tm-roster .tscroll:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { overflow-x: auto !important; }
-.app.r-team .main #tbl-tm-roster table.t:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { min-width: 1360px !important; width: 100% !important; }
+.app.r-team .main #tbl-tm-roster table.t:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { min-width: 1390px !important; width: 100% !important; }
 .app.r-team .main #tbl-tm-roster .t4-tags:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { overflow: visible !important; flex-wrap: nowrap !important; -webkit-mask-image: none !important; mask-image: none !important; }
 .app.r-team .main #tbl-tm-roster .t4-tags > *:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { flex: none !important; }
 /* sticky first and last columns: solid white so scrolled cells don't show through */
 body .app.r-team .main :is(#tbl-tm-roster, .t4-tc) table.t tbody tr > td:first-child:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x), body .app.r-team .main #tbl-tm-roster table.t tbody tr > td:last-child:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { background: #fff !important; }
-body .app.r-team .main :is(#tbl-tm-roster, .t4-tc) table.t tbody tr:hover > td:first-child:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x), body .app.r-team .main #tbl-tm-roster table.t tbody tr:hover > td:last-child:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { background: #f9fafb !important; }
+body .app.r-team .main :is(#tbl-tm-roster, .t4-tc) table.t tbody tr:hover > td:first-child:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x), body .app.r-team .main #tbl-tm-roster table.t tbody tr:hover > td:last-child:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { background: #f4f8ff !important; }
 body .app.r-team .main #tbl-tm-roster table.t thead tr > th:last-child:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { background: #f4f8ff !important; }
 /* icon buttons: icon in the middle (Figma Icon button 18:530) */
 .app.r-team .main .t2-ib:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { display: inline-flex !important; align-items: center !important; justify-content: center !important; padding: 0 !important; }
@@ -260,3 +260,7 @@ body .app.r-team .main #tbl-tm-roster table.t thead th:last-child:not(#x#x#x#x#x
 body .app.r-team .main #tbl-tm-roster table.t tbody td:last-child:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { padding-left: 16px !important; padding-right: 16px !important; }
 body .app.r-team .main #tbl-tm-roster table.t tbody td:nth-last-child(2):not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { overflow: hidden; }
 body .app.r-team .main :is(#tbl-tm-roster, .t4-tc) table.t tr > :is(th, td):first-child:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { box-shadow: inset -1px 0 0 #e9ecf1 !important; }
+/* 24 Dec user: the column after the frozen SE column starts 20 from its line (it was touching it); the hovered row is one colour from edge to edge */
+body .app.r-team .main #tbl-tm-roster table.t:not(#x) tr > :is(th, td):nth-child(2):not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { padding-left: 20px !important; }
+body .app.r-team .main #tbl-tm-roster table.t thead th:nth-child(2):not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { width: 164px !important; }
+body .app.r-team .main .t4-tc table.t thead th:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { max-width: none !important; }

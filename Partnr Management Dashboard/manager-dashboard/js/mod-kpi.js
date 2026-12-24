@@ -44,6 +44,7 @@
     const vc = V.cloneNode(true); const sm = vc.querySelector('small, .c5-pkc'); const of = sm || q('.c5-hero > .c5-pkc, .tg3-of, .b2d-tv > small, :scope > .v > em'); if (sm) sm.remove(); vc.querySelectorAll('svg').forEach((x) => x.remove());
     o.v = txt(vc); o.of = txt(of).replace(/^\/\s*/, '/ ');
     const st = q('.ov-kw, .tg3-pace'); if (st) { o.st = txt(st); o.stt = /^slightly/i.test(o.st) ? 'warn' : /^behind|^off/i.test(o.st) ? 'bad' : 'good'; if (o.st === 'Behind') o.st = 'Behind pace'; }
+    const av = q('.t4-avg'); if (av) o.note = txt(av); /* 24 Dec: My Team, longer periods: say that the number is a daily average */
     const F = q('.c5-pace, .cx-k6-l, .in2-kcf, .b2d-ts, .kf, .c5-vs, :scope > .m, :scope > em, :scope > small, :scope > i'); const ft = txt(F);
     let dl = q('.ds-dl, .delta'); if (!dl) { const x = q('.pb2-r, .pb2-g'); if (x && dirOf(x.querySelector('b') || x)) dl = x; }
     if (dl && /\d/.test(txt(dl))) o.ch = change(dl, el, el.matches('.kpi') && /^vs /i.test(ft) ? ft : '');
