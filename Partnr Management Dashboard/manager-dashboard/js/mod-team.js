@@ -2845,6 +2845,9 @@
   // expected as a dashed grey-blue line, faint dashed grid, small muted labels (x uppercase), dotted crosshair + white tooltip card,
   // all inside a softly rounded plot panel. One hover column per point; a column can open the tmInsList drawer.
   function piLine(labels, series, o = {}) {
+    // 24 Dec user: the graph starts at the left edge. Leading days with nothing to judge (the month opens on a Sunday) are not drawn.
+    const lead = labels.findIndex((_, i) => series.some((q) => q.v[i] != null && isFinite(q.v[i])));
+    if (lead > 0) return piLine(labels.slice(lead), series.map((q) => ({ ...q, v: q.v.slice(lead) })), { ...o, tip: (i) => o.tip(i + lead), click: o.click ? (i) => o.click(i + lead) : null, now: o.now != null ? o.now - lead : o.now, tones: o.tones ? Object.fromEntries(Object.entries(o.tones).map(([k, v]) => [k - lead, v])) : o.tones });
     const w = 640, h = o.h || 220, pr = 14, pt = 16, pb = 26, n = labels.length; const id = 'pi2g' + (++PIG);
     const vals = series.flatMap((s) => s.v.filter((x) => x != null && isFinite(x)));
     const nice = (v) => { const e = Math.pow(10, Math.floor(Math.log10(v))); const m = v / e; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * e; };
@@ -3260,13 +3263,12 @@
   }
   P.A.tmAtNudge = (d) => { const s = D.seById[d.se]; P.S.pop = null; const fn = s.name.split(' ')[0]; const open = (D.beats[s.id] ? D.beats[s.id].visits : []).filter((v) => v.status !== 'done' && v.status !== 'inprogress').length;
     P.S.modal = { n: 'nudge', se: d.se, text: s.att.status === 'nci' ? `Hi ${fn}, I don’t see your check-in yet. Please check in on the app, or let me know if you can’t make it today.` : s.att.status === 'absent' ? `Hi ${fn}, you’re marked absent today and ${open} visits are planned. Please tell me when you can resume.` : on(s) && gpsK(s) !== 'fresh' ? `Hi ${fn}, your location hasn’t updated for a while. Please open the app so your visits sync.` : `Hi ${fn}, ${open} of today’s visits are still open. What’s your plan for the rest of the day?` }; };
-  P.A.tmMap = (d) => { P.S.pop = null; P.S.bt = P.S.bt || { sel: null, mq: '', pb: { i: 0, playing: false }, rp: {}, log: [], cmp: {} }; P.S.bt.sel = d.se; P.S.bt.mq = ''; if (P.S.bx) { Object.assign(P.S.bx, { xv: 'map', sel: d.se, fly: d.se, mf: 'all', mq: '', qf: 'all', af: 'all' }); if (P.S.t['bx-exec']) P.S.t['bx-exec'].q = ''; P.go('#/beat?tab=execution&view=map'); return; } location.hash = '#/beat?tab=map&se=' + d.se; return false; };
+  P.A.tmMap = (d) => { P.S.pop = null; P.S.bt = P.S.bt || { sel: null, mq: '', rp: {}, log: [], cmp: {} }; P.S.bt.sel = d.se; P.S.bt.mq = ''; if (P.S.bx) { Object.assign(P.S.bx, { xv: 'map', sel: d.se, fly: d.se, mf: 'all', mq: '', qf: 'all', af: 'all' }); if (P.S.t['bx-exec']) P.S.t['bx-exec'].q = ''; P.go('#/beat?tab=execution&view=map'); return; } location.hash = '#/beat?tab=map&se=' + d.se; return false; };
 
   function vAttendance(ses0, R, base) {
     fresh(); const A = (P.S.tm.av = P.S.tm.av || { act: 'all', att: [], q: '', sel: null, stop: null });
     const BX = (P.S.bx = P.S.bx || {});
-    // Track Activity opened from this map: the same in-page tracking workspace as Beat Plans · Field Activity
-    if (BX.trk && BX.trkAt === 'team' && D.seById[BX.trk] && P.bxTrackHtml) return avInterventions(base) + P.bxTrackHtml(BX.trk); // 17 Nov: Planned work at risk sits above
+
     const live = P.S.f.period === 'today';
     const stale = (s) => on(s) && (gpsK(s) === 'stale' || gpsK(s) === 'none' || actK(s) === 'unknown');
     const AF = [['all', 'All SEs', () => true, ''], ['visit', 'On visit', (s) => actK(s) === 'visit', 'Latest update shows a visit in progress'], ['call', 'Calling', (s) => actK(s) === 'call', 'Latest update shows a call in progress'], ['travel', 'Travelling', (s) => actK(s) === 'travel', 'Moving between stops'], ['store', 'At dark store', (s) => actK(s) === 'store', 'At their dark store'], ['idle', 'Idle', (s) => actK(s) === 'idle', 'No visit or call logged recently · not proof of idleness'], ['stale', 'No recent location', stale, `No app or GPS update for ${AT.STALE}+ min · not the same as absent`]];
@@ -3305,7 +3307,7 @@
         ${at ? `<span class="r4">${P.ic('alert').replace('<svg ', '<svg style="width:12px;height:12px;flex:none" ')}${esc(why(s))}</span>` : ''}</button>`; }).join('');
     const list = `<div class="av-l"><label class="ts13-q av-q">${P.ic('search')}<span class="sr">Search SEs</span><input id="tm-avq" data-in="tmAvQ" value="${esc(A.q)}" placeholder="Search SE, ID or store"></label>
       <div class="av-ll">${li || P.empty('No SEs match', 'Change the activity or attendance filter.', 'users')}${rows.length > 150 ? `<div class="note">Showing 150 of ${rows.length} · search to narrow.</div>` : ''}</div></div>`;
-    // ---- map: the same live map as Beat Plans · Field Activity (real base map, small pins, groups of 3+, snapshot + Track Activity) ----
+    // ---- map: the same live map as Beat Plans · Field Activity (real base map, small pins, groups of 3+, snapshot) ----
     const dots = rows.filter((s) => (P.bxOnMap ? P.bxOnMap(s) : on(s) && s.act.gpsAgo != null));
     const noLoc = rows.length - dots.length;
     const mapH = P.bxMapSlot ? `<div class="av-lm">${P.bxMapSlot(rows)}</div>` : '';
@@ -3614,7 +3616,7 @@
     return `${lean ? '' : `<div class="card tight"><div class="row wrap"><div class="stats" style="flex:1">
       ${P.stat({ l: 'Planned', v: b.visits.length })}${P.stat({ l: 'Done', v: n((v) => v.status === 'done'), tone: 'pos' })}${P.stat({ l: 'Missed', v: n((v) => v.status === 'missed'), tone: 'crit' })}${P.stat({ l: 'Priority open', v: n((v) => v.prio === 'High' && v.status !== 'done'), tone: 'warn' })}
       ${P.stat({ l: 'Plan status', v: esc(b.status[0].toUpperCase() + b.status.slice(1)) + (b.status === 'published' ? (b.ack ? ' ✓' : '') : ''), tip: b.ack ? 'Acknowledged by SE' : 'Not acknowledged' })}</div>
-      <div class="col">${P.btn('Review plan', { href: P.L.beat(s.id), icon: 'edit', cls: 'sm dark' })}${P.btn('Route playback', { act: 'drawer', args: { n: 'playback', se: s.id }, icon: 'play', cls: 'sm' })}</div></div></div>`}
+      <div class="col">${P.btn('Review plan', { href: P.L.beat(s.id), icon: 'edit', cls: 'sm dark' })}</div></div></div>`}
     ${P.table({ id: 'se-beat', rows: b.visits, noun: 'visits', cols: [
       { k: 'time', l: 'Time', v: (v) => v.tMin }, { k: 'mech', l: 'Mechanic', r: (v) => P.mechA(v.mech) },
       { k: 'type', l: 'Visit type', r: (v) => esc(D.visitTypes[v.type] || v.type) }, { k: 'prio', l: 'Priority', r: (v) => P.badge(v.prio, v.prio === 'High' ? 'warn' : '') },
@@ -3820,7 +3822,7 @@
   }
   function tJourney(s) {
     const day = P.S.tm.jday; const j = journeyEvents(s, day); const gaps = j.ev.filter((e) => e.k === 'gap');
-    return `<div class="row wrap">${P.pills([[0, 'Today'], [1, 'Yesterday']].map(([k, l]) => [String(k), l]), String(day), (id) => `data-act="tmJday" data-v="${id}"`)}<span class="sp"></span><span class="note">Gaps of ${P.cfg('journey_gap_min')} min+ are flagged automatically ${P.cfgBadge('journey_gap_min')}</span>${P.btn('Route playback', { act: 'drawer', args: { n: 'playback', se: s.id }, icon: 'play', cls: 'sm' })}</div>
+    return `<div class="row wrap">${P.pills([[0, 'Today'], [1, 'Yesterday']].map(([k, l]) => [String(k), l]), String(day), (id) => `data-act="tmJday" data-v="${id}"`)}<span class="sp"></span><span class="note">Gaps of ${P.cfg('journey_gap_min')} min+ are flagged automatically ${P.cfgBadge('journey_gap_min')}</span></div>
     <div class="grid g-21">${pcard({ t: day ? 'Yesterday' : 'Today so far', sub: j.pin ? `Punch-in ${j.pin} · punch-out ${j.out || 'not yet'}` : 'No punch-in', body: j.ev.length ? P.timeline(j.ev.map((e) => ({ t: m2tm(e.m), c: e.c, h: e.h }))) : P.empty('No journey yet', s.att.status === 'leave' ? 'On leave.' : 'Not punched in.', 'clock') })}
       ${pcard({ t: 'Summary', body: P.kvList([['Punch-in', j.pin || '—'], ['First visit', day === 0 ? s.firstVisit || '—' : (j.ev.find((e) => e.k === 'visit') ? m2tm(j.ev.find((e) => e.k === 'visit').m) : '—')], ['Last visit', day === 0 ? s.lastVisit || '—' : (j.ev.filter((e) => e.k === 'visit').slice(-1)[0] ? m2tm(j.ev.filter((e) => e.k === 'visit').slice(-1)[0].m) : '—')], ['Punch-out', j.out || (day === 0 ? 'Not yet' : '—')], ['Gaps ≥ ' + P.cfg('journey_gap_min') + ' min', gaps.length ? `<b class="warn-t">${gaps.length}</b> · longest ${Math.max(...gaps.map((g) => g.gap))} min` : '0'], ['Visits / calls / orders', `${j.ev.filter((e) => e.k === 'visit').length} / ${j.ev.filter((e) => e.k === 'call').length} / ${j.ev.filter((e) => e.k === 'order').length}`]]) + `<div class="note mt8">GPS and gaps show location and timing only · not proof of productivity.</div>` })}</div>`;
   }
@@ -4121,7 +4123,7 @@
   function spBeat(s, R, x) {
     const sub = x.sub || '';
     const b = D.beats[s.id]; const n = (f) => b.visits.filter(f).length;
-    const acts = `<div class="row wrap gap8"><a class="btn sm dark" href="${P.L.beat(s.id)}">${P.ic('edit')}Review / edit plan</a><button class="btn sm" data-act="tmMap" data-se="${s.id}" ${on(s) && gpsK(s) !== 'none' ? '' : 'disabled'}>${P.ic('pin')}View live tracking</button><button class="btn sm" data-act="drawer" data-n="playback" data-se="${s.id}">${P.ic('play')}Planned vs actual route</button></div>`;
+    const acts = `<div class="row wrap gap8"><a class="btn sm dark" href="${P.L.beat(s.id)}">${P.ic('edit')}Review / edit plan</a><button class="btn sm" data-act="tmMap" data-se="${s.id}" ${on(s) && gpsK(s) !== 'none' ? '' : 'disabled'}>${P.ic('pin')}View live tracking</button></div>`;
     const pills = subPills(s, 'beat', [['', 'Today’s visits'], ['journey', 'Journey'], ['attendance', 'Attendance']], sub);
     if (sub === 'journey') return pills + tJourney(s);
     if (sub === 'attendance') return pills + tAttend(s);
@@ -5161,7 +5163,7 @@
     const loc = spLoc(s);
     /* 23 Dec user: last GPS is plain location data, not AI → a caption on the map with a pin icon */ const gps = day === 0 && on(s) && s.act.gpsAgo != null ? `<div class="sp2-gps">${P.ic('pin')}<span>Last GPS: ${esc(/^dark store/i.test(String(loc.l)) ? P.storeName(s.store).replace(/ \(.*\)/, '') + ' dark store' : String(loc.l).replace(/ \(.*\)/, ''))} · ${P.ago(s.act.gpsAgo)}</span></div>` : '';
     return `<div class="row wrap gap8 sp2-jh">${dayP}</div>
-      <div class="sp2-j"><section class="card sp2-jm">${gps}${map}<div class="note">Map positions are schematic (sample data). Solid line joins actual visit check-ins in time order · it is not a GPS trail. Route playback is in Beat Plans when GPS history exists.</div></section>
+      <div class="sp2-j"><section class="card sp2-jm">${gps}${map}<div class="note">Map positions are schematic (sample data). Solid line joins actual visit check-ins in time order · it is not a GPS trail.</div></section>
       <section class="card sp2-jt"><div class="ds-sh"><h3>Timeline</h3><span class="muted small">${dayLabel(day)}</span></div>${tl}</section></div>`;
   }
   P.A.spJd = (d) => { P.S.tm.spJd = +d.v; P.S.tm.spSel = null; };

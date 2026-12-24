@@ -109,6 +109,8 @@
       /* 23 Dec user: an icon-only button keeps its icon in the middle (Figma Icon button) */
       if (el.matches('button, a.btn, [role="button"]') && el.querySelector('svg') && !(el.textContent || '').trim()) return;
       const st = getComputedStyle(el);
+      /* 24 Dec user: a round badge (rank 1, 2, 3, step number, initials) keeps its number in the middle */
+      if (el !== c && el.offsetWidth && el.offsetWidth <= 48 && Math.abs(el.offsetWidth - el.offsetHeight) <= 2 && (st.borderTopLeftRadius === '50%' || parseFloat(st.borderTopLeftRadius) >= el.offsetWidth / 2 - 1)) return;
       if (/right|center|end/.test(st.textAlign)) el.style.setProperty('text-align', 'left', 'important');
       if (/flex|grid/.test(st.display) && LEFTJ.test(st.justifyContent)) el.style.setProperty('justify-content', 'flex-start', 'important');
       if (/flex|grid/.test(st.display) && /center|end/.test(st.justifyItems)) el.style.setProperty('justify-items', 'start', 'important');
@@ -116,6 +118,14 @@
       if (d < 2) for (const k of el.children) if (!k.closest('svg, [class*="bar"], [class*="spark"], .pt-tag')) fix(k, d + 1);
     };
     fix(c, 0);
+  });
+
+  /* 24 Dec user: "SEs" inside a title or button that already spaces its parts had a double space ("SEs  on expected pace") */
+  const seGap = (r) => r.querySelectorAll('.pl-w').forEach((w) => {
+    if (w.dataset.sg || !w.parentElement) return; const st = getComputedStyle(w.parentElement); if (!/flex/.test(st.display) || /column/.test(st.flexDirection)) return;
+    const g = parseFloat(st.columnGap) || 0; if (!g) return; w.dataset.sg = 1; const t = w.textContent;
+    if (w.previousSibling) w.style.setProperty('margin-left', t[0] === '\u00a0' ? -g + 'px' : '0px', 'important');
+    if (w.nextSibling && t[t.length - 1] === '\u00a0') w.style.setProperty('margin-right', -g + 'px', 'important');
   });
 
   let busy = false;
@@ -155,7 +165,7 @@
     el.classList.toggle('fx-end', o && el.scrollLeft + el.clientWidth >= el.scrollWidth - 1);
     if (o && !el.dataset.fxs) { el.dataset.fxs = 1; el.addEventListener('scroll', () => el.classList.toggle('fx-end', el.scrollLeft + el.clientWidth >= el.scrollWidth - 1), { passive: true }); }
   });
-  const run = () => { if (busy || !on()) return; busy = true; requestAnimationFrame(() => { try { pu(); toasts(); tagScroll(); document.querySelectorAll('.app, .modal, .drawer').forEach((r) => { words(r); cards(r); cols(r); coh(r); }); e2e(document); } catch (e) { /* never block a render */ } busy = false; }); };
+  const run = () => { if (busy || !on()) return; busy = true; requestAnimationFrame(() => { try { pu(); toasts(); tagScroll(); document.querySelectorAll('.app, .modal, .drawer').forEach((r) => { words(r); cards(r); cols(r); seGap(r); coh(r); }); e2e(document); } catch (e) { /* never block a render */ } busy = false; }); };
   P.finalsFigma = run; (P.after = P.after || []).push(run);
   try { new MutationObserver((ms) => { if (ms.some((m) => m.addedNodes.length)) run(); }).observe(document.body, { childList: true, subtree: true }); } catch (e) { /* P.after covers renders */ }
   let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { document.querySelectorAll('.fx-e2e').forEach((b) => { b.classList.remove('fx-e2e', 'fx-last'); ['margin-left', 'margin-right', 'margin-bottom', 'width', 'max-width'].forEach((p) => b.style.removeProperty(p)); }); run(); }, 150); });

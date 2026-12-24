@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const P = window.P, D = P.D, esc = P.esc;
-  const S = (P.S.bt = P.S.bt || { sel: null, mq: '', pb: { i: 0, playing: false }, rp: {}, log: [], cmp: {} });
+  const S = (P.S.bt = P.S.bt || { sel: null, mq: '', rp: {}, log: [], cmp: {} });
   const hm = (t) => String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(Math.round(t % 60)).padStart(2, '0');
   const sm = (n, w = 14) => P.ic(n).replace('<svg ', `<svg style="width:${w}px;height:${w}px;vertical-align:-2px" `);
   const PLAN_ST = { published: ['Published', 'pos'], pending: ['Pending review', 'warn'], generated: ['Generated', 'info'], changes: ['Needs changes', 'crit'], unplanned: ['Unplanned', ''] };
@@ -86,8 +86,7 @@
      Team map: one small location marker per SE at their latest recorded location (sample data). SEs whose markers would overlap at the
      current zoom share one marker with a “+N” badge (N = the other SEs at that spot); zooming in separates them. Selecting an SE (list or
      marker) flies to the marker and opens the snapshot anchored to it; other markers stay where they are; no route on the team map.
-     Track Activity: the same card switches to a tracking workspace (Live Tracking pattern: itinerary + planned vs recorded route + time
-     scrubber). The recorded path only joins GPS points actually logged today (check-in, visit check-ins, latest ping); nothing is invented
+     Beat plan page map: the recorded path only joins GPS points actually logged today (check-in, visit check-ins, latest ping); nothing is invented
      between them, and an SE with no GPS today gets the planned route only. */
   const STORE_LL = { 'DEL-OKH': [28.5311, 77.2762], 'DEL-ROH': [28.7366, 77.1132], 'DEL-DWK': [28.5823, 77.05], 'DEL-MYP': [28.6304, 77.129], 'DEL-SHD': [28.6735, 77.2894], 'NOI-63': [28.627, 77.379], 'NOI-18': [28.57, 77.326], GNO: [28.4744, 77.504], 'GZB-SBD': [28.674, 77.356], 'GZB-RJN': [28.685, 77.435], GGN: [28.472, 77.045], 'GGN-UV': [28.502, 77.085], 'GGN-SR': [28.41, 77.042], 'GGN-PV': [28.505, 77.03], 'FBD-NIT': [28.39, 77.3], 'FBD-BLB': [28.34, 77.32], SNP: [28.9931, 77.0151], MNS: [28.355, 76.938] };
   const CITY_LL = { DEL: [28.62, 77.2], NOI: [28.54, 77.39], GZB: [28.67, 77.44], GGN: [28.46, 77.03], FBD: [28.4, 77.31], SNP: [28.99, 77.02], MNS: [28.36, 76.94] };
@@ -160,7 +159,7 @@
     if (X.sel && !D.seById[X.sel]) X.sel = null;
     if (X.trk && !D.seById[X.trk]) X.trk = null;
     LV.rows = list;
-    if (X.trk && X.trkAt === 'beat') return bxTrack(D.seById[X.trk]);
+
     // list order: critical first (red wash), then needs attention (amber line), then progressing normally · each flagged card says the broad status and the reason
     const li = list.slice(0, 150).map((s, ix) => { const e = ex(s); const tr = tierOf(s); const cs = caseOf(s); const at = tr === 0 && ix < 2; /* 16 Nov comment: only the 2 most critical cards are red */ const on = X.sel === s.id;
       const nogps = onDuty(s) && gpsNone(s);
@@ -183,85 +182,25 @@
     return `<section class="card bx-live"><div class="bx-th"><div><h3>Field Activity</h3></div><span class="sp"></span><div class="bx-ctl">${srch}${dds}${sw}</div></div>
       <div class="bx-lg"><div class="bx-ll">${li || P.empty('No SEs match', 'Change the filter or search.', 'users')}${list.length > 150 ? `<div class="note">Showing 150 of ${list.length} · search to narrow.</div>` : ''}</div><div class="bx-lmap" id="bx-lmap-slot"></div></div></section>`;
   }
-  // the same Field Activity map on My Team · Attendance & availability: rows = that list; tracking opens in place there too
+  // the same Field Activity map on My Team · Attendance & availability: rows = that list
   P.bxMapSlot = (rows) => { LV.rows = rows || []; return '<div class="bx-lmap" id="bx-lmap-slot"></div>'; };
-  P.bxTrackHtml = (id) => { const s = D.seById[id]; return s ? bxTrack(s) : ''; };
   P.bxOnMap = (s) => onMapOK(s);
   P.A.bxMqO = () => { X.mqOpen = true; setTimeout(() => { const i = document.getElementById('bx-mq'); if (i) i.focus(); }, 30); };
 
-  /* ---------- Track Activity workspace (in the same card; Live Tracking pattern) ---------- */
-  const trT = (t) => (X.tt != null && t.cur ? Math.min(X.tt, t.cur.t) : null); // playback time, null = latest
-  // status of each planned visit at playback time T (null = latest, which also shows missed / skipped / overdue)
-  function trSt(t, T) {
-    const rec = (x) => x.it && x.t != null && (T == null || x.t <= T);
-    const nx = t.stops.find((x) => !rec(x) && (T != null || (x.v.status !== 'missed' && x.v.status !== 'skipped')));
+  /* ---------- today's stops on the map of the SE's beat plan page (24 Dec user: route playback and the Track activity screen removed) ---------- */
+  // status of each planned visit from the latest record (also shows missed / skipped / overdue)
+  function trSt(t) {
+    const rec = (x) => x.it && x.t != null;
+    const nx = t.stops.find((x) => !rec(x) && x.v.status !== 'missed' && x.v.status !== 'skipped');
     return t.stops.map((x) => {
-      if (rec(x)) { if (T == null ? x.v.status === 'inprogress' : T < x.t + (x.dur || 0)) return ['Current', 'info', 'cur']; return ['Completed', 'pos', 'done']; }
-      if (T == null) { if (x.v.status === 'missed' && D.nowMin >= END) return ['Missed', 'crit', 'miss']; if (x.v.status === 'skipped') return ['Skipped', 'warn', 'skip']; if (isOD(x.v)) return ['Overdue', 'crit', 'od']; } // overdue isn't missed until the field day ends
+      if (rec(x)) return x.v.status === 'inprogress' ? ['Current', 'info', 'cur'] : ['Completed', 'pos', 'done'];
+      if (x.v.status === 'missed' && D.nowMin >= END) return ['Missed', 'crit', 'miss']; if (x.v.status === 'skipped') return ['Skipped', 'warn', 'skip']; if (isOD(x.v)) return ['Overdue', 'crit', 'od']; // overdue isn't missed until the field day ends
       return x === nx ? ['Next', 'next', 'next'] : ['Upcoming', '', 'up'];
     });
   }
   const TRC = { done: '#5cb88e', cur: '#9db7ec', next: '#9db7ec', up: '#c4ccd9', od: '#e3827a', miss: '#e3827a', skip: '#efa266' }; // 17 Nov user: a planned stop that hasn't happened is grey, never the dark blue of recorded activity
-  // playback bar (Field Activity tracking and the individual beat plan page share it)
-  function trkBar(s, t, T) {
-    let bar;
-    if (t.ci != null && t.cur) {
-      const t0 = t.ci, t1 = t.cur.t, tv = T == null ? t1 : T; const pc = (m) => Math.max(0, Math.min(100, ((m - t0) / Math.max(1, t1 - t0)) * 100)).toFixed(1);
-      const at = t.rec.filter((x) => x.t <= tv).slice(-1)[0];
-      bar = `<div class="bx-mbar bx-tkb" data-stop="1"><button class="btn sm icon ${X.tplay ? '' : 'dark'}" data-act="bxTplay" title="${X.tplay ? 'Pause' : 'Play the day'}" aria-label="${X.tplay ? 'Pause' : 'Play the day'}">${P.ic(X.tplay ? 'pause' : 'play')}</button>
-        <div class="tl"><span>${hm(t0)}</span><div class="tr"><div class="fill" style="width:${pc(tv)}%"></div>${t.rec.map((x) => `<i style="left:${pc(x.t)}%" title="${esc(x.l)} · ${hm(x.t)}"></i>`).join('')}<b class="now ${T == null ? '' : 'pb'}" style="left:${pc(tv)}%"><em>${hm(tv)}</em></b><input type="range" min="${t0}" max="${t1}" step="1" value="${tv}" data-ch="bxTt" aria-label="Move through today’s recorded activity"></div><span>${hm(t1)}</span></div>
-        <div class="md">${T == null ? `<span class="bx-pill pos"><i class="lv"></i>Latest · ${hm(t1)}</span>` : `<span class="bx-pill warn">Playback · ${hm(tv)}</span><button class="linkbtn" data-act="bxTtNow">Back to latest</button>`}</div>
-        <div class="at">${T == null ? `Latest recorded position: ${esc(at ? at.l : '—')} · ${hm(t1)}` : `Position at the last GPS record before ${hm(tv)}: ${esc(at ? at.l : '—')} (${at ? hm(at.t) : '—'})`}</div></div>`;
-    } else bar = `<div class="bx-mbar bx-tkb na" data-stop="1">${P.ic('info')}<span><b>No GPS recorded today</b> · ${esc(ATTX[s.att.status] || 'No location yet')}. Showing the planned route only · playback needs recorded locations.</span></div>`;
-    return bar;
-  }
-  function bxTrack(s) {
-    const t = trk(s); const e = t.e; const T = trT(t); const sts = trSt(t, T); const live = !t.cur ? null : t.cur;
-    const sto = P.storeName(s.store).replace(/ \(.*\)/, '');
-    const act = onDuty(s) ? (P.ACT[s.act.status] || ['—'])[0] : ATTX[s.att.status] || '—';
-    const tEnd = t.cur ? t.cur.t : null; const inField = t.ci != null && tEnd != null ? tEnd - t.ci : null;
-    const tile = (l, v, sub, x) => `<div class="bx-tkt ${x || ''}"><span>${l}</span><b>${v}</b>${sub ? `<em>${sub}</em>` : ''}</div>`;
-    // short, decision-oriented tiles: the number + one comparison
-    const pctOf = (a, b) => (b ? Math.round((a / b) * 100) + '%' : '—');
-    const tiles = tile('Planned', `${t.plannedKm.toFixed(1)} km`, `${t.stops.length} stops`)
-      + tile('Travelled', t.recKm != null ? `${t.recKm.toFixed(1)} km` : '—', /* 24 Nov user: no ≈ sign */ t.recKm != null ? `${pctOf(t.recKm, t.plannedKm)} of plan` : 'No GPS today', t.recKm != null ? (t.recKm < 0.05 && t.plannedKm ? 'zero' : '') : 'na')
-      + tile('In field', inField != null ? fmHM(inField) : '—', t.ci != null ? (s.att.out ? `Out at ${esc(s.att.out)}` : `Since ${esc(s.att.time)}`) : esc(ATTX[s.att.status] || 'Not checked in'))
-      + tile('Visits', `${e.done}<i>/${e.planned}</i>`, e.remain ? `Still to visit · ${e.remain}` : 'All done', e.planned && !e.done ? 'zero' : '')
-      + tile('Priority', `${e.prDone}<i>/${e.pr}</i>`, e.prOD ? `<span class="neg">${e.prOD} overdue</span>` : e.pr - e.prDone ? `Still to visit · ${e.pr - e.prDone}` : 'All done', e.pr && !e.prDone ? 'zero' : '')
-      + tile('Now', esc(act), live ? (s.att.out ? 'Day ended' : esc(P.ago(s.act.gpsAgo))) : 'No location');
-    const cards = t.stops.map((x, i) => { const st = sts[i]; const on = X.tv === x.v.id; const m = x.m;
-      return `<div class="bx-ic bx-tkc ${st[2] === 'done' ? 'pos' : st[2] === 'next' ? 'next' : st[2] === 'cur' ? 'cur' : st[2] === 'miss' || st[2] === 'od' ? 'bad' : ''} ${on ? 'on' : ''}" data-act="bxTv" data-id="${x.v.id}" id="bxtv-${x.v.id}" role="button" tabindex="0">
-        <span class="tt2 num">${esc(x.v.time)}</span><span class="ck" style="--c:${TRC[st[2]]}">${st[2] === 'done' ? sm('check', 14) : st[2] === 'miss' ? sm('x', 13) : ''}</span>
-        <div class="b"><div class="tt"><b class="nm">${esc(m.name)}</b><span class="sx ${st[1]}">${st[0]}</span></div>
-          <div class="ds">${esc(x.v.objective || VTL(x.v.type))} · ${esc(locM(m))}${x.v.prio === 'High' ? ' · <em>Priority</em>' : ''}</div>${x.v.why ? `<div class="ds">${esc(x.v.why)}</div>` : ''}</div></div>`; }).join(''); // 16 Nov user reference: planned visits as a vertical timeline
-    const doneN = sts.filter((x) => x[2] === 'done').length;
-    const bar = trkBar(s, t, T);
-    return `<section class="card bx-live bx-trk"><div class="bx-tkh">
-        <button class="btn sm icon bx-back" data-act="bxTrkX" title="Back to team map" aria-label="Back to team map">${sm('left', 16)}</button>
-        <div class="who">${P.av(s.name, s.photo, '')}<div><b>${esc(s.name)}</b><span>${esc(sto)} · ${pill(s)}${(() => { const ph = pill(s); return ph.includes('>' + esc(act) + '<') ? '' : `<span class="bx-pill info">${esc(act)}</span>`; })()}</span></div></div>
-        <span class="sp"></span><div class="a"><button class="btn sm icon" data-act="call" data-se="${s.id}" title="Call" aria-label="Call">${P.ic('phone')}</button><button class="btn sm icon" ${nAttr(s)} title="Send nudge" aria-label="Send nudge">${P.ic('send')}</button><a class="btn sm" href="${P.L.se(s.id)}">View Profile</a><a class="btn sm" href="${P.L.beat(s.id)}">Beat plan calendar</a></div></div>
-      <div class="bx-tkg"><aside class="bx-tkl">${bhBox(s)}<div class="bx-tkst"><div class="h"><b>Activity summary</b><span>Today · updated ${esc(live ? hm(live.t) : D.nowL)}</span></div><div class="g">${tiles}</div></div>
-        <div class="bx-tkvh"><b>Planned visits</b><span>${t.stops.length} stops · ${doneN} completed${T == null ? '' : ' by ' + hm(T)}</span></div>
-        <div class="bx-tkv">${cards || P.empty('No beat plan today', isUnav(s) ? UNAV[s.att.status] : 'Nothing was planned.', 'route')}</div></aside>
-        <div class="bx-tkm"><div class="bx-lmap" id="bx-lmap-slot"></div>${bar}</div></div></section>`;
-  }
-  let tpTimer = null;
-  const stopPlay = () => { X.tplay = false; if (tpTimer) { clearInterval(tpTimer); tpTimer = null; } };
-  P.A.bxTrk = (d) => { if (LV.map && !X.trk) LV.saved = { c: LV.map.getCenter(), z: LV.map.getZoom() }; stopPlay(); X.trk = d.se; X.trkAt = P.R && P.R.name === 'team' ? 'team' : 'beat'; X.sel = d.se; X.tv = null; X.tt = null; LV.trkFit = null; if (LV.map) LV.map.closePopup();
-    setTimeout(() => { const c = document.querySelector('.bx-trk'); if (c && c.getBoundingClientRect().top < 70) c.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 60); };
-  P.A.bxTrkX = () => { stopPlay(); X.trk = null; X.tv = null; X.tt = null; LV.back = true; };
   P.A.bxTv = (d) => { X.tv = X.tv === d.id ? null : d.id; LV.panTv = X.tv; };
   P.A.bxTvx = () => { X.tv = null; };
-  P.C.bxTt = (v) => { stopPlay(); const s = D.seById[X.trk]; const t = s && trk(s); X.tt = t && t.cur && +v >= t.cur.t ? null : +v; };
-  P.A.bxTtNow = () => { stopPlay(); X.tt = null; };
-  P.A.bxTplay = () => {
-    if (X.tplay) { stopPlay(); return; }
-    const s = D.seById[X.trk]; const t = s && trk(s); if (!t || !t.cur || t.ci == null) return;
-    X.tplay = true; if (X.tt == null || X.tt >= t.cur.t) X.tt = t.ci;
-    const step = Math.max(3, Math.round((t.cur.t - t.ci) / 70));
-    tpTimer = setInterval(() => { if (!X.tplay || !X.trk || !document.getElementById('bx-lmap-slot')) { stopPlay(); return; } const t2 = trk(D.seById[X.trk]); if (!t2.cur) { stopPlay(); return; }
-      X.tt += step; if (X.tt >= t2.cur.t) { X.tt = null; stopPlay(); } P.render(); }, 380);
-  };
 
   /* ---------- the Leaflet map (one instance, moved between the team view and the tracking workspace) ---------- */
   const LV = { host: null, map: null, layers: {}, sig: '', fitted: false, markers: {}, tmk: {} };
@@ -334,43 +273,42 @@
     const html = `<div class="bx-lpp"><div class="h">${P.av(s.name, s.photo, 'sm')}<div><b>${esc(s.name)}</b><span>${esc(P.storeName(s.store).replace(/ \(.*\)/, ''))} · ${esc((P.ACT[s.act.status] || ['—'])[0])}</span><span class="bx-lpu ${stale(s) ? 'warn-t' : ''}">${sm('pin', 11)}${esc(gpsNone(s) ? 'Location unavailable' : String(locTxt(s)).replace(/^Location\s*/i, 'Updated '))}</span></div><span class="bx-lpi"><button class="btn xs icon" data-bxa="call" data-se="${s.id}" title="Call" aria-label="Call">${P.ic('phone')}</button><button class="btn xs icon" data-bxa="modal" data-n="nudge" data-ses="${s.id}" title="Send nudge" aria-label="Send nudge">${P.ic('send')}</button></span></div>
       <div class="k"><div><span>Visits</span><b>${e.done}/${e.planned}</b></div><div><span>Priority</span><b>${e.prDone}/${e.pr}</b></div><div><span>Status</span><b class="${xSt(s)[1] === 'pos' ? 'pos' : xSt(s)[1] ? 'neg' : ''}">${esc(xSt(s)[0])}</b></div></div>
       ${cs || (e.due && e.done < e.due) ? `<div class="bx-lai">${sm('sparkle', 13)}<span>${e.due ? `<b>${P.num(e.due)} visit${e.due === 1 ? '' : 's'}</b> should have been completed by now · <b>${P.num(e.done)}</b> done` : esc(cs.reason)}${e.prOD ? ` · <b>${P.num(e.prOD)}</b> priority overdue` : ''}${s.att.status === 'nci' ? ' · not checked in' : ''}</span></div>` : ''}
-      <div class="a"><a class="btn xs" href="${P.L.beat(s.id)}">Beat plan calendar</a><button class="btn xs dark" data-bxa="bxTrk" data-se="${s.id}">Track activity</button></div></div>`; // 16 Nov comment: Call/Nudge icons top-right, no close ×, no View profile; one secondary + one primary on the right
-    const pop = window.L.popup({ className: 'bx-lpop', closeButton: false, autoClose: true, maxWidth: 450, minWidth: 430, offset: [0, -12], autoPanPaddingTopLeft: [20, 60], autoPanPaddingBottomRight: [20, 20] }).setContent(html);
+      <div class="a"><a class="btn xs dark" href="${P.L.beat(s.id)}">Beat plan calendar</a></div></div>`; // 16 Nov comment: Call/Nudge icons top-right, no close ×, no View profile; one secondary + one primary on the right
+    const pop = window.L.popup({ className: 'bx-lpop', closeButton: false, autoClose: true, maxWidth: 450, minWidth: 430, offset: [0, -12], autoPanPaddingTopLeft: [20, 60], autoPanPaddingBottomRight: [20, 72] }).setContent(html);
     if (m) m.bindPopup(pop).openPopup(); else { pop.setContent(html).setLatLng(LV.map.getCenter()).openOn(LV.map); }
     keepPopClear(pop, 56);
   }
   // keep an open snapshot clear of the controls / legend at the top of the map (nudges the map down when needed)
   function keepPopClear(pop, top) { setTimeout(() => { const el = pop && pop.getElement && pop.getElement(); if (!el || !LV.map) return; const r = el.getBoundingClientRect(), mr = LV.map.getContainer().getBoundingClientRect(); const dy = Math.min(0, r.top - mr.top - top); const dl = r.left - mr.left - 16, dr = mr.right - 16 - r.right; const dx = dl < 0 ? dl : dr < 0 ? -dr : 0; if (dx || dy) LV.map.panBy([dx, dy], { animate: true, duration: 0.3 }); }, 40); }
   // compact visit snapshot (map marker or visit list)
-  function visitPop(x, st, T) {
+  function visitPop(x, st) {
     const v = x.v, m = x.m, it = x.it;
-    const actual = it && T != null && x.t > T ? `Not yet at ${hm(T)} · checked in later at ${esc(it.time)}` : it ? `${esc(it.time)} – ${hm(x.t + (x.dur || 0))} · ${x.dur} min${x.gpsOff ? ' · <span class="warn-t">GPS outside geofence</span>' : ''}` : v.status === 'missed' && D.nowMin >= END ? 'Missed · no check-in' : v.status === 'skipped' ? 'Skipped by the SE' : isOD(v) ? 'Overdue · not visited yet' : 'Not visited yet';
+    const actual = it ? `${esc(it.time)} – ${hm(x.t + (x.dur || 0))} · ${x.dur} min${x.gpsOff ? ' · <span class="warn-t">GPS outside geofence</span>' : ''}` : v.status === 'missed' && D.nowMin >= END ? 'Missed · no check-in' : v.status === 'skipped' ? 'Skipped by the SE' : isOD(v) ? 'Overdue · not visited yet' : 'Not visited yet';
     return `<div class="bx-vpp"><div class="h"><span class="n" style="background:${TRC[st[2]]}">${x.n}</span><div><a class="bx-vpn" href="${P.L.mech(m.id)}"><b>${esc(m.name)}</b></a><span>${esc(locM(m))} · <span class="bx-pill ${st[1]}">${st[0]}</span>${v.prio === 'High' ? ' <span class="bx-pill bp-hp">High priority</span>' : ''}</span></div><button class="x" data-bxa="bxTvx" title="Close" aria-label="Close">${P.ic('x')}</button></div>
       <dl><div><dt>Objective</dt><dd>${esc(VTL(v.type))} visit${v.objective ? ' · ' + esc(v.objective) : ''}</dd></div><div><dt>Planned</dt><dd>${esc(v.time)}</dd></div><div><dt>Actual</dt><dd>${actual}</dd></div><div><dt>Why this visit?</dt><dd><b>${esc(whyV(v).k)}</b> · ${esc(whyV(v).t)}</dd></div></dl>
       ${it ? `<div class="a"><a class="btn xs" href="${P.L.int(it.id)}">Visit record</a></div>` : ''}</div>`;
   }
   function lvDrawTrk(s) {
     const L = window.L, map = LV.map; const g = LV.layers.trk; g.clearLayers(); LV.tmk = {};
-    const t = trk(s); const T = trT(t); const sts = trSt(t, T);
-    const recT = T == null ? t.rec : t.rec.filter((x) => x.t <= T); const pos = recT[recT.length - 1] || null;
-    // planned route (plan order) · recorded GPS path up to the playback time · remaining route from the SE’s position through the stops still to do
+    const t = trk(s); const sts = trSt(t);
+    const recT = t.rec; const pos = recT[recT.length - 1] || null;
+    // planned route (plan order) · recorded GPS path so far · remaining route from the SE’s position through the stops still to do
     L.polyline([t.home].concat(t.stops.map((x) => x.ll)), { pane: 'trkl', color: '#a9a5e8', weight: 3, dashArray: '7 7', lineCap: 'round', lineJoin: 'round', interactive: false }).addTo(g);
     if (recT.length > 1) { L.polyline(recT.map((x) => x.ll), { pane: 'trkl', color: '#ffffff', weight: 8, opacity: 0.85, lineJoin: 'round', interactive: false }).addTo(g); L.polyline(recT.map((x) => x.ll), { pane: 'trkl', color: '#163a7f', weight: 4.5, lineCap: 'round', lineJoin: 'round', interactive: false }).addTo(g); }
     // every recorded GPS fix is drawn as a point, so the solid line reads as "joined fixes", never as a road the SE was seen on
     recT.forEach((x) => L.circleMarker(x.ll, { pane: 'trkl', radius: 3.2, color: '#163a7f', weight: 2, fillColor: '#ffffff', fillOpacity: 1, interactive: false }).addTo(g));
     const rem = t.stops.filter((x, i) => ['next', 'up', 'od'].includes(sts[i][2])).map((x) => x.ll);
-    if (rem.length && !(T == null && s.att.out)) L.polyline([pos ? pos.ll : t.home].concat(rem), { pane: 'trkl', color: '#3d63b8', weight: 3.5, dashArray: '1 8', lineCap: 'round', lineJoin: 'round', interactive: false }).addTo(g);
+    if (rem.length && !s.att.out) L.polyline([pos ? pos.ll : t.home].concat(rem), { pane: 'trkl', color: '#3d63b8', weight: 3.5, dashArray: '1 8', lineCap: 'round', lineJoin: 'round', interactive: false }).addTo(g);
     L.marker(t.home, { pane: 'trkp', icon: PIN(`<span>${'<svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z" fill="#3d63b8"/></svg>'}</span>`, 'bx-thm', 30) }).bindTooltip(`<b>${esc((D.storeById[s.store] || {}).name || 'Dark store')}</b><br>Start of the beat${t.ci != null ? ' · check-in ' + esc(s.att.time) : ''}`, { direction: 'top', offset: [0, -14], className: 'bx-ltt' }).addTo(g);
-    t.off.filter((x) => T == null || x.t <= T).forEach((x) => L.marker(x.ll, { pane: 'trkp', icon: PIN('<span></span>', 'bx-tdi', 14) }).bindTooltip(`<b>Unplanned visit</b><br>${esc(x.m.name)} · ${esc(x.it.time)}`, { direction: 'top', className: 'bx-ltt' }).addTo(g));
+    t.off.forEach((x) => L.marker(x.ll, { pane: 'trkp', icon: PIN('<span></span>', 'bx-tdi', 14) }).bindTooltip(`<b>Unplanned visit</b><br>${esc(x.m.name)} · ${esc(x.it.time)}`, { direction: 'top', className: 'bx-ltt' }).addTo(g));
     t.stops.forEach((x, i) => { const st = sts[i]; const on = X.tv === x.v.id;
       const mk = L.marker(x.ll, { pane: 'trkp', zIndexOffset: on ? 1000 : st[2] === 'next' ? 300 : 0, icon: PIN(`<span style="--c:${TRC[st[2]]}">${x.n}</span>${x.v.prio === 'High' && st[2] !== 'done' ? '<em></em>' : ''}`, 'bx-tst' + (on ? ' on' : '') + (st[2] === 'next' ? ' nx' : ''), on ? 30 : 24) }).addTo(g);
       if (!on) mk.bindTooltip(`<b>${x.n}. ${esc(x.m.name)}</b><br>${esc(x.v.time)} · ${st[0]}`, { direction: 'top', offset: [0, -10], className: 'bx-ltt' });
       mk.on('click', () => { X.tv = x.v.id; LV.panTv = null; P.render(); });
       LV.tmk[x.v.id] = { mk, x, st }; });
-    // SE position: latest recorded (live) or the last GPS record before the playback time (+ a faded marker for the latest)
-    if (T != null && t.cur) L.marker(t.cur.ll, { pane: 'trkp', icon: PIN(`<span><img src="${P.avSrc(s.name, s.photo)}" alt=""></span>`, 'bx-tse ghost', 22) }).bindTooltip(`Latest recorded position · ${hm(t.cur.t)}`, { direction: 'top', className: 'bx-ltt' }).addTo(g);
-    if (pos) L.marker(pos.ll, { pane: 'trkp', zIndexOffset: 2000, icon: PIN(`<span><img src="${P.avSrc(s.name, s.photo)}" alt=""></span><b>${T == null ? (s.att.out ? 'Checked out · ' : 'Latest · ') + hm(pos.t) : 'Playback · ' + hm(T)}</b>`, 'bx-tse ' + (T == null ? 'live' : 'pb'), 30) }).bindTooltip(`<b>${esc(s.name)}</b><br>${esc(pos.l)} · GPS ${hm(pos.t)}`, { direction: 'top', offset: [0, -16], className: 'bx-ltt' }).addTo(g);
-    if (X.tv && LV.tmk[X.tv]) { const o = LV.tmk[X.tv]; o.mk.bindPopup(window.L.popup({ className: 'bx-lpop bx-vpop', closeButton: false, autoClose: true, maxWidth: 330, minWidth: 300, offset: [0, -14], autoPanPaddingTopLeft: [24, 96], autoPanPaddingBottomRight: [24, 120] }).setContent(visitPop(o.x, o.st, T))).openPopup(); keepPopClear(o.mk.getPopup(), 96); }
+    // SE position: latest recorded
+    if (pos) L.marker(pos.ll, { pane: 'trkp', zIndexOffset: 2000, icon: PIN(`<span><img src="${P.avSrc(s.name, s.photo)}" alt=""></span><b>${(s.att.out ? 'Checked out · ' : 'Latest · ') + hm(pos.t)}</b>`, 'bx-tse live', 30) }).bindTooltip(`<b>${esc(s.name)}</b><br>${esc(pos.l)} · GPS ${hm(pos.t)}`, { direction: 'top', offset: [0, -16], className: 'bx-ltt' }).addTo(g);
+    if (X.tv && LV.tmk[X.tv]) { const o = LV.tmk[X.tv]; o.mk.bindPopup(window.L.popup({ className: 'bx-lpop bx-vpop', closeButton: false, autoClose: true, maxWidth: 330, minWidth: 300, offset: [0, -14], autoPanPaddingTopLeft: [24, 96], autoPanPaddingBottomRight: [24, 120] }).setContent(visitPop(o.x, o.st))).openPopup(); keepPopClear(o.mk.getPopup(), 96); }
   }
   P.after.push(() => {
     if (typeof document === 'undefined') return; const slot = document.getElementById('bx-lmap-slot'); if (!slot) return;
@@ -380,7 +318,7 @@
     // track mode only where the tracking workspace is on screen (Beat Plans · Field Activity or My Team · Attendance)
     { const pk = document.querySelector('.bp .bx-trk[data-se]'); if (pk && D.seById[pk.dataset.se] && X.trk !== pk.dataset.se) X.trk = pk.dataset.se; } // SE plan page: track this SE's route
     const T = !!(X.trk && D.seById[X.trk] && document.querySelector('.bx-trk')); if (T !== LV.trkOn) LV.sig = ''; LV.trkOn = T;
-    const sig = (LV.rows || []).map((s) => s.id).join(',') + '|' + (X.sel || '') + '|' + (T ? X.trk : '') + '|' + (X.tt == null ? '' : X.tt) + '|' + (X.tv || '');
+    const sig = (LV.rows || []).map((s) => s.id).join(',') + '|' + (X.sel || '') + '|' + (T ? X.trk : '') + '|' + (X.tv || '');
     if (T) {
       LV.lastTrkAt = X.trkAt;
       if (LV.trkFit !== X.trk) { LV.trkFit = X.trk; lvFitTrk(false); }
@@ -458,14 +396,6 @@
   .bx-ic.bx-tkc.on{background:#f6f8fc;border-color:#9db7ec}
   .bx-tkm{position:relative;min-width:0}
   .bx-trk .bx-tkm>.bx-lmap,.r-beat .bx-trk .bx-tkm>.bx-lmap{position:absolute!important;inset:0;height:auto!important}
-  .bx-mbar.bx-tkb{right:14px;z-index:950}
-  .bx-tkb .md{display:flex;align-items:center;gap:8px}
-  .bx-tkb .md .bx-pill{gap:5px}
-  .bx-tkb .lv{width:7px;height:7px;border-radius:50%;background:#5cb88e;display:inline-block;box-shadow:0 0 0 3px rgba(23,137,92,.18)}
-  .bx-tkb .tr .now.pb{border-color:#d98a1c}
-  .bx-tkb .tr .now.pb em{background:#d98a1c}
-  .bx-tkb.na{flex-wrap:nowrap;gap:10px;font-size:12.5px;color:#5b6475}
-  .bx-tkb.na svg{width:16px;height:16px;color:#6d7794;flex:none}
   .bx-thm span{display:grid;place-items:center;width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:#e6eefb;border:2px solid #3d63b8;box-shadow:0 1px 4px rgba(20,34,74,.3)}
   .bx-thm svg{width:15px;height:15px}
   .bx-tst{position:relative}
@@ -477,11 +407,8 @@
   .bx-tse{position:relative}
   .bx-tse span{display:grid;place-items:center;width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:#163a7f;color:#fff;border:3px solid #fff;font:700 10.5px Inter,system-ui,sans-serif;box-shadow:0 2px 6px rgba(20,34,74,.4)}
   .bx-tse.live span{animation:bxPulse 2.2s ease-out infinite}
-  .bx-tse.pb span{background:#fff;color:#b26b0c;border-color:#e8a33a}
-  .bx-tse.ghost span{background:#8a93a6;opacity:.6;border-width:2px;font-size:9px}
   .bx-tse b{position:absolute;left:50%;top:calc(100% + 4px);transform:translateX(-50%);white-space:nowrap;background:#fff;color:#14224a;font:600 11px Inter,system-ui,sans-serif;padding:2px 7px;border-radius:6px;box-shadow:0 1px 4px rgba(20,34,74,.25)}
-  .bx-tse.pb b{background:#fff4e5;color:#b26b0c}
-  .bx-tse span img,.bx-lpt.sel span img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}.bx-tse.pb span img{opacity:.85}
+  .bx-tse span img,.bx-lpt.sel span img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
   @keyframes bxPulse{0%{box-shadow:0 0 0 0 rgba(22,58,127,.4),0 2px 6px rgba(20,34,74,.4)}70%{box-shadow:0 0 0 12px rgba(22,58,127,0),0 2px 6px rgba(20,34,74,.4)}100%{box-shadow:0 0 0 0 rgba(22,58,127,0),0 2px 6px rgba(20,34,74,.4)}}
   .bx-vpp .h{display:flex;gap:10px;align-items:flex-start}
   .bx-vpp .h .n{flex:none;width:26px;height:26px;border-radius:50%;color:#fff;display:grid;place-items:center;font-weight:700;font-size:12px}
@@ -501,7 +428,7 @@
   /* ================= Live team map ================= */
   const ACOL = { visit: '#5cb88e', call: '#9db7ec', travel: '#9db7ec', store: '#c4ccd9', idle: '#efa266' };
 
-  /* ================= Route playback drawer ================= */
+  /* ================= An SE's stops today (planned and recorded), used by the maps ================= */
   function route(seId) {
     const s = D.seById[seId]; const b = plan(seId); const st = D.storeById[s.store];
     const vs = b.visits.slice().sort((a, c) => a.tMin - c.tMin);
@@ -521,46 +448,6 @@
     const last = actual[actual.length - 1]; if (last && onDuty(s) && D.nowMin - (last.t + (last.dwell || 0)) >= gapMin && s.act.status !== 'visit') gaps.push({ from: last.t + (last.dwell || 0), to: D.nowMin, g: D.nowMin - (last.t + (last.dwell || 0)), open: true });
     return { s, b, st, stops, actual, gaps };
   }
-  P.drawers.playback = (d) => {
-    const r = route(d.se); const pb = S.pb; if (pb.se !== d.se) { pb.se = d.se; pb.i = r.actual.length - 1; pb.playing = false; }
-    const pts = r.stops.concat([{ x: r.st.x, y: r.st.y }]);
-    const xs = pts.map((p) => p.x), ys = pts.map((p) => p.y);
-    const minx = Math.min(...xs) - 1.5, miny = Math.min(...ys) - 1.5, w = Math.max(6, Math.max(...xs) - minx + 1.5), h = Math.max(4, Math.max(...ys) - miny + 1.5);
-    const sw = w / 120;
-    const planned = r.stops.map((p, i) => (i ? 'L' : 'M') + p.x.toFixed(2) + ' ' + p.y.toFixed(2)).join(' ');
-    const shown = r.actual.slice(0, pb.i + 1);
-    const act = shown.map((p, i) => (i ? 'L' : 'M') + p.x.toFixed(2) + ' ' + p.y.toFixed(2)).join(' ');
-    const cur = shown[shown.length - 1];
-    const col = { start: '#163a7f', done: '#5cb88e', inprogress: '#9db7ec', missed: '#e3827a', skipped: '#efa266', planned: '#c4ccd9' };
-    const svg = `<svg viewBox="${minx} ${miny} ${w} ${h}" preserveAspectRatio="xMidYMid meet" style="height:300px;width:100%;display:block;background:#eef3fb;border-radius:12px">
-      <path d="${planned}" fill="none" stroke="#9aa6bf" stroke-width="${sw * 1.6}" stroke-dasharray="${sw * 5} ${sw * 4}"/>
-      <path d="${act}" fill="none" stroke="#163a7f" stroke-width="${sw * 2.6}" stroke-linejoin="round" stroke-linecap="round"/>
-      ${r.stops.map((p, i) => `<g><title>${esc(p.m ? p.m.name : p.label)} · ${hm(p.t)}</title><circle cx="${p.x}" cy="${p.y}" r="${sw * 5}" fill="${col[p.kind] || '#a3acc4'}" stroke="#fff" stroke-width="${sw * 1.2}"/>${p.gpsOff ? `<circle cx="${p.x}" cy="${p.y}" r="${sw * 9}" fill="none" stroke="#a35a00" stroke-width="${sw}" stroke-dasharray="${sw * 2}"/>` : ''}<text x="${p.x}" y="${p.y - sw * 8}" text-anchor="middle" style="font:700 ${sw * 9}px Inter;fill:#14224a">${i || 'S'}</text></g>`).join('')}
-      ${cur ? `<circle cx="${cur.x}" cy="${cur.y}" r="${sw * 8}" fill="none" stroke="#f6cf37" stroke-width="${sw * 2.5}"/>` : ''}</svg>`;
-    const tlx = r.stops.map((p, i) => ({ sortT: p.t, t: hm(p.t), c: { start: '', done: 'g', inprogress: '', missed: 'r', skipped: 'o', planned: 'n' }[p.kind], h: p.kind === 'start' ? `<b>${esc(p.label)}</b>${p.ok ? '' : ' <span class="muted">· no check-in</span>'}` : `<b>${i}. ${esc(p.m.name)}</b> ${P.badge(V_ST[p.kind][0], V_ST[p.kind][1])} ${p.v.prio === 'High' ? P.badge('High', 'crit') : ''}<div class="muted small">${esc(D.visitTypes[p.v.type] || p.v.type)}${p.dwell != null ? ' · dwell ' + P.fmtDur(p.it ? P.ixDurSec(p.it) : p.dwell * 60) : ''}${p.it && P.isShortVisit(p.it) ? ' ' + P.badge('Short visit', 'warn') : ''}${p.offPlan ? ' ' + P.badge('Off-plan', 'gold') : ''}${p.outcome ? ' · ' + esc(p.outcome) : ''}${p.gpsOff ? ' · <b class="warn-t">GPS ±' + p.acc + ' m, outside the ' + P.cfg('geofence_m') + ' m geofence</b>' : ''}${p.it ? ` · <a href="${P.L.int(p.it.id)}">evidence</a>` : ''}</div>` }));
-    const tl = tlx.concat(r.gaps.map((g) => ({ sortT: g.from + 0.5, t: hm(g.from), c: 'o', h: `<b class="warn-t">Journey gap · ${g.g} min</b>${g.open ? ' ' + P.badge('Ongoing', 'warn') : ''}<div class="muted small">No visit or call ${hm(g.from)}–${hm(g.to)} · rule ${P.cfg('journey_gap_min')} min ${P.cfgBadge('journey_gap_min')}</div>` }))).sort((a, c) => a.sortT - c.sortT);
-    const ex = r.stops.filter((p) => p.gpsOff).length, miss = r.stops.filter((p) => p.kind === 'missed' || p.kind === 'skipped').length;
-    return {
-      title: 'Route playback · ' + esc(r.s.name), sub: `Today · ${esc(r.st.name)} · planned (dashed) vs actual (solid)`, wide: true,
-      body: `${svg}
-        <div class="row gap12"><button class="btn sm ${pb.playing ? '' : 'dark'}" data-act="btPlay">${P.ic(pb.playing ? 'pause' : 'play')}${pb.playing ? 'Pause' : 'Play'}</button><input type="range" min="0" max="${Math.max(0, r.actual.length - 1)}" value="${pb.i}" data-ch="btPb" aria-label="Playback position" style="flex:1"><span class="num b">${cur ? hm(cur.t) : '—'}</span></div>
-        <div class="mini-kpis"><div class="mk"><div class="mv">${r.stops.length - 1}</div><div class="ml">Planned stops</div></div><div class="mk"><div class="mv">${r.actual.length - 1}</div><div class="ml">Visited</div></div><div class="mk"><div class="mv neg">${miss}</div><div class="ml">Missed / skipped</div></div><div class="mk"><div class="mv warn-t">${ex}</div><div class="ml">GPS exceptions</div></div><div class="mk"><div class="mv warn-t">${r.gaps.length}</div><div class="ml">Gaps ≥ ${P.cfg('journey_gap_min')} min</div></div></div>
-        ${ex ? P.err('GPS exceptions need review, not penalties: accuracy varies indoors and in dense markets. Check visit evidence first.', 'info') : ''}
-        <div class="sec-t">Timeline</div>${P.timeline(tl)}`,
-      foot: `${P.btn('View plan', { href: P.L.beat(r.s.id), cls: 'sm' })}${P.btn('Open SE', { href: P.L.se(r.s.id), cls: 'sm ghost' })}<span class="sp"></span><span class="note">${P.fresh('field')}</span>`,
-    };
-  };
-  let timer = null;
-  P.A.btPlay = () => {
-    const pb = S.pb; pb.playing = !pb.playing;
-    if (timer) { clearInterval(timer); timer = null; }
-    if (pb.playing) {
-      const r = route(pb.se); if (pb.i >= r.actual.length - 1) pb.i = 0;
-      timer = setInterval(() => { const dr = P.S.drawer; if (!dr || dr.n !== 'playback' || !pb.playing) { clearInterval(timer); timer = null; pb.playing = false; return; } const n = route(pb.se).actual.length; if (pb.i >= n - 1) { pb.playing = false; clearInterval(timer); timer = null; } else pb.i++; P.render(); }, 800);
-    }
-  };
-  P.C.btPb = (v) => { S.pb.i = +v; };
-
   /* =====================================================================================================
      Beat Plans & Field Tracking · field-operations workspace (v3)
      Plans are generated and delivered automatically; Managers inspect, edit and replan only when needed.
@@ -1595,7 +1482,7 @@
     const s = D.seById[R.arg]; if (!s) return P.card({ body: P.empty('SE not found', 'This SE is not in your scope.', 'alert') });
     const b = plan(s.id); const e = ex(s); const calls = callsOf(s);
     // beat plans are AI-owned: there is no edit mode (an old ?edit=1 link just opens the plan). The route map is the Field Activity tracking map, in place.
-    if (X.trk !== s.id || X.trkAt !== 'plan') { stopPlay(); X.trk = s.id; X.trkAt = 'plan'; X.tv = null; X.tt = null; X.stop = null; LV.trkFit = null; }
+    if (X.trk !== s.id || X.trkAt !== 'plan') { X.trk = s.id; X.trkAt = 'plan'; X.tv = null; X.stop = null; LV.trkFit = null; }
     const xs = xSt(s);
     const actL = onDuty(s) ? (P.ACT[s.act.status] || ['—'])[0] + (s.act.since ? ' · ' + P.age(s.act.since) : '') : '';
     // 30 Nov user: the first section follows the SE profile header (band, avatar, tags, tiles); the actions are Call, Message and the SE profile
@@ -1609,7 +1496,7 @@
     const wkS = P.cmStrip ? P.cmStrip(s) : ''; const wOff = P.vtOff ? P.vtOff('cmbp-' + s.id) : 0;
     if (wOff) return `<div class="r-team bx bp">${head}${wkS}${P.cmDayCard(s, wOff)}</div>`;
     if (!e.planned) return `<div class="r-team bx bp">${head}${wkS}${P.card({ body: P.empty(isUnav(s) ? UNAV[s.att.status] + ' today' : 'No beat plan for today', isUnav(s) ? (s.att.status === 'leave' && lvTxt(s, 0) ? `No plan today. Its ${lvTxt(s, 0)}.` : 'SEs on leave or weekly off get no plan for the day.') : 'Nothing was generated for this SE today. The AI plans again at 06:30.', 'route') })}</div>`;
-    const ovS = bpSummary(s, e, calls); const kcM = ovS.match(/<!--BPKC-->[\s\S]*?<!--\/BPKC-->/); const ov = `<section class="card np bp-ov">${kcM ? ovS.replace(kcM[0], '') : ovS}<div class="bp-mapc bx-trk" data-se="${s.id}"><div class="bx-tkm"><div class="bx-lmap" id="bx-lmap-slot"></div>${trkBar(s, trk(s), trT(trk(s)))}</div></div></section>`;
+    const ovS = bpSummary(s, e, calls); const kcM = ovS.match(/<!--BPKC-->[\s\S]*?<!--\/BPKC-->/); const ov = `<section class="card np bp-ov">${kcM ? ovS.replace(kcM[0], '') : ovS}<div class="bp-mapc bx-trk" data-se="${s.id}"><div class="bx-tkm"><div class="bx-lmap" id="bx-lmap-slot"></div></div></div></section>`;
     const view = X.bpv === 'calls' ? 'calls' : 'visits';
     const er = enRoute(s);
     const stopRow = (v) => { const m = D.mechById[v.mech]; const live = b.visits.find((x) => x.id === v.id) || v; const it = live.interaction && D.intById[live.interaction];
@@ -1627,7 +1514,7 @@
     const note = b.note ? `<div class="sp2-note">${P.ic('msg')}<div><b>Manager instructions</b> · ${esc(b.note.by)} · ${esc(b.note.at)}<p>${esc(b.note.t)}</p></div></div>` : '';
     const list = `<section class="card bp-list" id="bp-list"><div class="bx-th bp-lh"><div><h3>Today’s planned work</h3></div><span class="sp"></span>${P.pills([['visits', `Visits · ${e.planned}`], ['calls', `Calls · ${callL.length}`]], view, (id) => `data-act="bxBpv" data-v="${id}"`)}</div>
       ${note}<div class="bp-stl">${view === 'calls' ? callsH : stops}</div></section>`;
-    const tools = `<div class="bp-tools"><button type="button" class="btn" data-act="drawer" data-n="bxHist" data-se="${s.id}">Plan history</button><button type="button" class="btn" data-act="drawer" data-n="playback" data-se="${s.id}">Route playback</button></div>`; /* 23 Dec, Figma SE beat plan */
+    const tools = `<div class="bp-tools"><button type="button" class="btn" data-act="drawer" data-n="bxHist" data-se="${s.id}">Plan history</button></div>`; /* 23 Dec, Figma SE beat plan */
     return `<div class="r-team bx bp">${head}${wkS}${ov}${tools}${list}</div>`;
   }
   // plan history: original plan, every manager change, publication status · no version labels up front
