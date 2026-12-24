@@ -6,6 +6,12 @@ Every visual or content change to the prototype gets one line here: date, page, 
 
 A Claude line always says why the change was made. Older changes (before 30 Nov) were never logged; the two found on 30 Nov are listed at the end.
 
+## 24 Dec 2026 · My Team: table pop-ups match Figma (CM)
+
+- **You:** "My team table has a lot of problems" (Checked in · Month to date). The header row is one full band with no white gap at Checked in; the table starts right under the pop-up header; headers, cells and section titles share one left edge; numbers are SemiBold; rows are 56 tall. The "Fewest days checked in" list follows the Figma SE row: 75 tall, black names, "4 of 8 days" in the same place in every row, call and nudge on every row. The pop-up has one scroll, and the header row stays on top.
+- **Claude:** The same rules cover the other My Team table pop-ups (each KPI, attention groups, attendance day, city) and the Beat Plans and Orders pop-ups built from the same table. The "today" KPI pop-ups lose the Dark store column, because the store is already under each name. On pace / Behind is plain text, as in Figma. The header row keeps the light blue of every other dashboard table; Figma has it white in this pop-up.
+- **Claude:** Tables in pop-ups were about 2% too narrow (a white strip on the right, seen on Nudges · Fixed nudges), because they were measured while the pop-up was still opening. Fixed for all CM pop-ups.
+
 ## 23 Dec · Action Centre side sheets: copy pass
 
 Checked every case side sheet against the ux-writing and design-ux-copy guides and rewrote the wording (dashboard and Figma "Final · Side sheets" + Action Centre pop-up variants).
@@ -17,6 +23,10 @@ Checked every case side sheet against the ux-writing and design-ux-copy guides a
 - Buttons are verb + object: Call Aarti, Message on WhatsApp, Reject return, Count as present, Use new location, Mark shop closed, Start improvement plan. "Mark resolved" became "Already handled" (or Dismiss on AI suggestions, Mark as handled when it is the only action). Its pop-up is now "Mark as handled".
 - Escalate to VP shows only on money decisions (returns, warranty, pay claims), safety and overdue decisions.
 - Demo data fixed: pay claim at stake now matches the claim; GPS claims no longer show a pay reason; return-rate case no longer shows 9% and 14% together.
+
+## 24 Dec 2026 · Page titles: no "Amit Joshi · CM" line (CM)
+
+- **You:** The small "Amit Joshi · CM" line above page titles is removed on every CM page. Real breadcrumbs (for example My Team / Prateek Jain) still show. It had come back on 23 Dec when the breadcrumb styling forced every kicker visible.
 
 ## 23 Dec 2026 · Figma: pop-ups with real content, case side sheets
 

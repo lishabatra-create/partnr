@@ -447,7 +447,8 @@ body.pt-on { --shadow-float: 0 0 12px rgba(17, 19, 24, .08), 0 10px 28px rgba(17
 body.pt-on :is(.modal, .drawer, .pop):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { box-shadow: 0 0 12px rgba(17, 19, 24, .08), 0 10px 28px rgba(17, 19, 24, .12) !important; }
 .pt-on :is(.modal, .drawer) .fx-e2e.fx-last:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { border-radius: 0 !important; }
 .pt-on :is(.modal, .drawer) .db > .fx-e2e:first-child:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { margin-top: -16px !important; border-top: 0 !important; }
-body.pt-on .modal[data-pu] > .db > .fx-e2e:first-child:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { margin-top: -4px !important; }
+/* 24 Dec user: the table starts right under the pop-up header (Figma Review table: no space around the content) */
+body.pt-on .modal[data-pu] > .db > .fx-e2e:first-child:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { margin-top: -20px !important; }
 
 /* 22 Dec user: "AI insights are not the same as Figma" → AI card (24:922) with AI insight (24:836):
    card 16 inside, 12 between title row and insights; title row: sparkle 20 + 16/20 Medium; insights side by side, 12 apart;
@@ -597,3 +598,25 @@ body :is(.modal, .drawer) > .df > .cp-left:not(#a):not(#b):not(#c):not(#d):not(#
    Needs your attention header gets the same height as Field activity and Team health, so all three titles start at the same height. */
 .pt-on .app .ov-bl:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) .v > em { margin-left: auto !important; display: inline-block !important; width: auto !important; text-align: right !important; }
 body .app .ov .cc5.ov-na > .c5-h:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { min-height: 43px !important; align-items: center !important; }
+
+/* 24 Dec · Final · Nudges (Figma 238:265, 275:1491) */
+/* section count: filled blue pill, white 12 */
+body.pt-on .app .main .ng-lh .ng-n:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) { display: inline-flex !important; align-items: center !important; justify-content: center !important; min-width: 20px !important; height: 20px !important; padding: 0 6px !important; border: 0 !important; border-radius: 20px !important; background: linear-gradient(180deg, #2f6fe4, #2450a3) !important; color: #fff !important; font: 500 12px/18px Geist, Inter, sans-serif !important; }
+body.pt-on .app .main .ng-lh h2:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6):not(#n7):not(#n8):not(#n9):not(#n10):not(#n11):not(#n12):not(#n13):not(#n14) { font: 500 20px/28px Poppins, Inter, sans-serif !important; }
+/* absent rows: call button at the end of the same line */
+body .app .main .ng-rl .ng-rli.ng-rli-c:not(#a):not(#b):not(#c):not(#d) { grid-template-columns: 28px minmax(0, 1fr) minmax(0, .8fr) auto 32px !important; height: 48px !important; align-items: center !important; }
+body .app .main .ng-rli-c .ng-rcall:not(#a):not(#b):not(#c) { grid-column: 5 !important; grid-row: 1 !important; justify-self: end !important; margin: 0 !important; }
+/* rules table: every column fits the card, messages wrap in grey 12 */
+body .app .main .ng-rtw .ng-rtb:not(#a):not(#b):not(#c):not(#d):not(#e) { min-width: 0 !important; width: 100% !important; table-layout: fixed !important; }
+body .app .main .ng-rtb td.ng-msgc:not(#a):not(#b):not(#c) span { display: -webkit-box !important; -webkit-line-clamp: 3; -webkit-box-orient: vertical; white-space: normal !important; overflow: hidden; color: #6b7280 !important; font: 400 12px/18px Poppins, Inter, sans-serif !important; }
+body .app .main .ng-rtb td:not(#a):not(#b) { white-space: normal !important; vertical-align: middle; }
+body .app .main .ng-rtb .ng-cen:not(#a):not(#b) { color: #6b7280 !important; }
+body .app .main .ng-rtb .ng-you:not(#a):not(#b) { color: #2f6fe4 !important; }
+body .app .main .ng-rtb tr.off td:not(#a):not(#b) { opacity: .55; }
+body.pt-on .app .main .ng-rtb td.ng-msgc:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g), body.pt-on .app .main .ng-rtb td.ng-msgc:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) span { color: #6b7280 !important; font: 400 12px/18px Poppins, Inter, sans-serif !important; white-space: normal !important; }
+body.pt-on .app .main .ng-rtb td .ng-pn:not(#a):not(#b):not(#c):not(#d):not(#e), body.pt-on .app .main .ng-rtb td .ng-pn:not(#a):not(#b):not(#c):not(#d):not(#e) b { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; display: block !important; max-width: none !important; }
+/* 24 Dec user: mandatory fields carry a red asterisk */
+.modal .lb .ng-req { margin-left: 2px; color: #bc271d; font-weight: 500; }
+body .app .main .ng-rtb .ng-del:disabled:not(#a):not(#b) { opacity: .4; cursor: not-allowed; }
+body .app .main .ng-rtb td.ng-edc:not(#a):not(#b):not(#c) { white-space: nowrap !important; }
+body .app .main .ng-rtb .ng-edc .ng-ed + .ng-ed:not(#a):not(#b) { margin-left: 8px; }

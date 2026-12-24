@@ -71,6 +71,8 @@
      Body S 12/18 #4b5563 (underlined on hover), a "/" between steps in #6b7280, gap 8, the current page last in Body S strong #2450a3. */
   const crumbs = () => document.querySelectorAll('.app .crumbs').forEach((k) => {
     const set = (e, css) => Object.entries(css).forEach(([a, v]) => e.style.setProperty(a, v, 'important'));
+    /* 24 Dec user: "Remove this Amit Joshi · CM from everywhere". A kicker with no earlier page (plain "name · role" text) is not a breadcrumb: hide it */
+    if (!k.querySelector('a')) return set(k, { display: 'none' });
     set(k, { display: 'flex', 'align-items': 'center', gap: '8px', 'flex-wrap': 'wrap', font: '400 12px/18px Poppins, sans-serif', 'letter-spacing': '0' });
     const kids = [...k.children]; const last = kids.filter((e) => !e.classList.contains('sep')).pop();
     kids.forEach((e) => {
