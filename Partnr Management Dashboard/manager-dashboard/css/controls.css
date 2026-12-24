@@ -3530,3 +3530,8 @@ body .app .main .in2-cyc5 .in2-poa:not(#a):not(#b) { flex: none; width: 104px; t
 /* 24 Dec user: payout pop-up SE table is the Figma "Table · In a pop-up" (62:5301): end to end in the pop-up body, no box around it */
 body .modal .in2-wktb .tbl-wrap:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: transparent !important; padding: 0 !important; overflow: visible !important; }
 body .modal .in2-wktb { margin-top: 4px; }
+body .modal .in2-wkt .in2-wkst { display: flex; align-items: center; min-height: 32px; }
+/* Number card label in capitals as in Figma (pop-up text rules turned it off); 20 above and below the cards */
+.pt-on .modal .in2-wkt .kx-l:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) span:not(.pl-s) { text-transform: uppercase !important; }
+body .modal .in2-wkt:not(#a) { margin-bottom: 4px !important; }
+body .modal .in2-wktb:not(#a) { margin-top: 0 !important; }

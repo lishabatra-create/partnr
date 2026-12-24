@@ -1247,7 +1247,9 @@
     const per = (P.S.in2per || [])[+a.i]; if (!per) return { title: 'Payout', body: P.empty('Nothing to show', '') };
     const ses = ses0(); const tot0 = per.v || 0; const wsum = P.sum(ses, (s) => s.lastPayout || 1) || 1;
     const rows = ses.map((s) => ({ s, v: r10(tot0 * (s.lastPayout || 1) / wsum) })).filter((r) => r.v > 0).sort((x, y) => y.v - x.v);
-    const tiles = `<div class="in2-wkt">${[['Amount', P.inr(tot0)], ['SEs paid', P.num(rows.length)], ['Status', per.st]].map(([l, v]) => `<div><span>${l}</span><b class="num">${v}</b></div>`).join('')}</div>`;
+    /* 24 Dec user: Figma Number cards (22:726); the status is the same tag as on the payouts cards */
+    const nc = (l, v) => `<div class="kx kx-n"><span class="kx-l"><span>${l}</span></span><span class="kx-b">${v}</span></div>`; const nv = (v) => `<span class="kx-v"><b class="kx-num">${v}</b></span>`;
+    const tiles = `<div class="in2-wkt">${nc('Amount', nv(P.inr(tot0)))}${nc('SE<span class="pl-s">s</span> paid', nv(P.num(rows.length)))}${nc('Status', `<span class="in2-wkst">${P.badge(per.st, { Confirmed: 'pos', Paid: 'pos', Provisional: 'warn' }[per.st] || 'out', true)}</span>`)}</div>`;
     /* 24 Dec user: the SE list is the Figma table · In a pop-up · SE and amount, sorted by amount, 10 per page */
     const list = `<div class="in2-wktb">${P.table({ id: 'in2-wk-' + a.i, title: '', bar: false, /* Figma Table · In a pop-up (62:5301): end to end, no tools */ rows: rows.map((r) => ({ id: r.s.id, s: r.s, name: r.s.name, v: r.v })), noun: 'SEs', pageSize: 10, noCols: 1, export: false, sort: { k: 'v', d: -1 }, empty: P.empty('No SEs match', 'Try another search.', 'users'),
       cols: [
