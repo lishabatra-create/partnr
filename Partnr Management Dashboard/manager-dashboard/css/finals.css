@@ -620,3 +620,12 @@ body.pt-on .app .main .ng-rtb td .ng-pn:not(#a):not(#b):not(#c):not(#d):not(#e),
 body .app .main .ng-rtb .ng-del:disabled:not(#a):not(#b) { opacity: .4; cursor: not-allowed; }
 body .app .main .ng-rtb td.ng-edc:not(#a):not(#b):not(#c) { white-space: nowrap !important; }
 body .app .main .ng-rtb .ng-edc .ng-ed + .ng-ed:not(#a):not(#b) { margin-left: 8px; }
+
+/* 24 Dec user: Visits & Calls table · When = day on top, time under it (no overlap); words never split */
+body.pt-on .app .main [id^="tbl-vc-"] table:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l) .vc-when2 { display: flex !important; flex-direction: column !important; align-items: flex-start !important; gap: 2px !important; min-width: 0 !important; white-space: nowrap !important; }
+body.pt-on .app .main [id^="tbl-vc-"] table:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l) .vc-when2 b { font: 500 14px/20px Poppins, Inter, sans-serif !important; color: #111318 !important; }
+body.pt-on .app .main [id^="tbl-vc-"] table:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l) .vc-when2 small { font: 400 12px/18px Poppins, Inter, sans-serif !important; color: #6b7280 !important; }
+body.pt-on .app .main [id^="tbl-vc-"] table:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j):not(#k):not(#l) .vc-w :is(b, q) { word-break: normal !important; overflow-wrap: break-word !important; hyphens: none !important; }
+/* the table card never grows past the page; on narrow screens the table scrolls inside it */
+body.pt-on .app .main .vc-card.vc-rev:not(#a):not(#b):not(#c):not(#d) { min-width: 0 !important; max-width: 100% !important; box-sizing: border-box !important; }
+body.pt-on .app .main .vc-card.vc-rev #tbl-vc-rev:not(#a):not(#b):not(#c), body.pt-on .app .main .vc-card.vc-rev #tbl-vc-rev > .tscroll:not(#a):not(#b):not(#c) { min-width: 0 !important; max-width: 100% !important; width: 100% !important; overflow-x: auto !important; }

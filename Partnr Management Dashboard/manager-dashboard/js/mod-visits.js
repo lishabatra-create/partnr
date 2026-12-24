@@ -1,6 +1,6 @@
 /* Visits & Calls (17 Nov user, PM sheet CM-30/31/32/33/41/42/69/71/72/82/84/86).
-   One place for every SE ↔ mec\u200bhanic visit and call. The AI reviews all of them and shows the CM only what went wrong:
-   orders not placed, mec\u200bhanic complaints, promises due or missed, pitch gaps, checklist / SOP misses and suspicious visits.
+   One place for every SE ↔ mec\u2060hanic visit and call. The AI reviews all of them and shows the CM only what went wrong:
+   orders not placed, mec\u2060hanic complaints, promises due or missed, pitch gaps, checklist / SOP misses and suspicious visits.
    Every flag carries its evidence (a quote + timestamp from the recording, or the data rule). CM actions: Call SE · Send nudge
    (18 Nov audit: no review actions — reviewing isn't the CM's job). Replaces the screen of the old hidden "Calls & Visits" page (#/interactions); the
    old single-interaction page (#/interaction/:id) stays for deep links. */
@@ -96,7 +96,7 @@
   /* 19 Nov user: four groups only. "Orders not placed" → Goals not met (each visit/call has a goal; pitch gaps fold into it);
      Visit & call quality removed (checklist misses stay on the Visits / Calls tabs and the detail page). */
   const GRP = [
-    ['goal', 'Goals not met', 'target'], ['complaint', 'Mec\u200bhanic complaints', 'alert'], ['promise', 'Follow-ups & promises', 'clock'], ['susp', 'Suspicious visits', 'shield'],
+    ['goal', 'Goals not met', 'target'], ['complaint', 'Mec\u2060hanic complaints', 'alert'], ['promise', 'Follow-ups & promises', 'clock'], ['susp', 'Suspicious visits', 'shield'],
   ];
   /* 18 Nov user: a tile with high-severity items gets a soft red tint */
   P.css(`.vc-gt.vc-gt-alert{background:linear-gradient(180deg,#fff5f4 0%,#fff 100%);border-color:#f6d3cf}.vc-gt.vc-gt-alert .vc-gb b{color:#b42318}`);
@@ -145,7 +145,7 @@
     const ck = checklist(i); const miss = ck.filter((c) => !c.ok);
     if (miss.length >= 2) out.push({ g: 'quality', sev: 'low', t: `${i.type === 'visit' ? 'Visit checklist' : 'Call SOP'}: ${miss.length} of ${ck.length} missed`, w: miss.map((c) => c.l).join(' · '), q: '', ts: '', val: 0, nudge: `Hi ${fst(D.seById[i.se])}, on your ${i.type} with ${m.name} you missed: ${miss.map((c) => c.l.toLowerCase()).join(', ')}. Please cover these on every ${i.type}.` });
     if (i.type === 'visit' && live(i) && photo(i) === false) out.push({ g: 'quality', sev: 'low', t: 'No workshop photo', w: 'No workshop photo', q: '', ts: '', val: 0, nudge: `Hi ${fst(D.seById[i.se])}, your visit to ${m.name} has no workshop photo. Please take one at every visit.` });
-    if (i.type === 'visit' && P.isShortVisit && P.isShortVisit(i)) out.push({ g: 'susp', sev: 'med', t: 'Drive-by visit', w: `Checked in for ${i.dur} min`, q: '', ts: '', val: 0, nudge: `Hi ${fst(D.seById[i.se])}, your visit to ${m.name} lasted ${i.dur} min. Please spend proper time with each mec\u200bhanic.` });
+    if (i.type === 'visit' && P.isShortVisit && P.isShortVisit(i)) out.push({ g: 'susp', sev: 'med', t: 'Drive-by visit', w: `Checked in for ${i.dur} min`, q: '', ts: '', val: 0, nudge: `Hi ${fst(D.seById[i.se])}, your visit to ${m.name} lasted ${i.dur} min. Please spend proper time with each mec\u2060hanic.` });
     if (i.gps && !i.gps.inRadius && i.gps.acc >= 100) out.push({ g: 'susp', sev: 'med', t: 'Checked in away from the shop', w: `Location was ${i.gps.acc} m from the shop`, q: '', ts: '', val: 0, nudge: `Hi ${fst(D.seById[i.se])}, your check-in at ${m.name} was ${i.gps.acc} m from the shop. Please check in at the shop.` });
     out.forEach((f, k) => { if (f.g === 'promise') return; f.id = i.id + ':' + k; f.i = i; f.conf = Math.min(0.98, (i.conf || 0.8) + (f.q ? 0.05 : 0)); });
     return (fm[i.id] = out);
@@ -183,9 +183,9 @@
   if (!D._vcDue) { D._vcDue = 1; (D.nextSteps || []).filter((x) => x.status === 'Open' && x.dueIn === 0).sort((a, b) => String(a.id).localeCompare(String(b.id))).forEach((x, k) => { if (k >= 12) x.dueIn = 1 + (k % 3); }); }
   // why an expected order didn't come in — from the flag and the customer's objections
   const lostWhy = (f) => f.why || (f.t === 'Order never asked for' ? 'not asked' : (f.i.issues || []).includes('price') ? 'price' : (f.i.issues || []).includes('inventory') ? 'stock' : (f.i.issues || []).includes('competitor') ? 'competitor' : 'will order later');
-  const WHYL = { 'not asked': 'the order was never asked for', price: 'a price objection', stock: 'stock problems', competitor: 'a competitor', 'will order later': 'the mec\u200bhanic said they would order later', 'not pitched': 'the recommended Partnr products were not pitched', 'not interested': 'the mec\u200bhanic was not interested' };
-  const WHYS = { 'not asked': "doesn't ask for the order", price: 'loses on price', stock: 'hits stock problems', competitor: 'loses to a competitor', 'will order later': "hears 'will order later' and doesn't follow up", 'not pitched': "doesn't pitch the recommended Partnr products", 'not interested': 'mec\u200bhanics say they are not interested' };
-  const WHYA = { 'not asked': 'Call and coach the close: always ask “kitna rakh doon?”.', price: 'Share the current offer and margin story.', stock: 'Check stock with the dark store before the visit.', competitor: 'Pitch the Partnr margin and offer.', 'will order later': 'Call those mec\u200bhanics back within 24 h.', 'not pitched': 'Nudge to pitch the recommended Partnr products first.', 'not interested': 'Coach on the opening and the offer.' };
+  const WHYL = { 'not asked': 'the order was never asked for', price: 'a price objection', stock: 'stock problems', competitor: 'a competitor', 'will order later': 'the mec\u2060hanic said they would order later', 'not pitched': 'the recommended Partnr products were not pitched', 'not interested': 'the mec\u2060hanic was not interested' };
+  const WHYS = { 'not asked': "doesn't ask for the order", price: 'loses on price', stock: 'hits stock problems', competitor: 'loses to a competitor', 'will order later': "hears 'will order later' and doesn't follow up", 'not pitched': "doesn't pitch the recommended Partnr products", 'not interested': 'mec\u2060hanics say they are not interested' };
+  const WHYA = { 'not asked': 'Call and coach the close: always ask “kitna rakh doon?”.', price: 'Share the current offer and margin story.', stock: 'Check stock with the dark store before the visit.', competitor: 'Pitch the Partnr margin and offer.', 'will order later': 'Call those mec\u2060hanics back within 24 h.', 'not pitched': 'Nudge to pitch the recommended Partnr products first.', 'not interested': 'Coach on the opening and the offer.' };
   const nudgeBtn = (ids, label, text) => { const u = P.uniq ? P.uniq(ids) : [...new Set(ids)]; return u.length ? `<button type="button" class="btn xs" data-act="modal" data-n="nudge" data-ses="${u.join(',')}" data-text="${esc(text || '')}">${ic('send', 13)}${label || `Nudge ${P.num(u.length)} SE${u.length === 1 ? '' : 's'}`}</button>` : ''; };
   // 18 Nov audit: one colour threshold set for quality (≥90 green, ≥80 amber, else red); conversion uses the 40% goal (≥40 green, ≥30 amber)
   const CONV_GOAL = 0.4, CONV_WARN = 0.3; // one set for the KPI, pop-ups and Quality card
@@ -229,7 +229,7 @@
       aiAct = nudgeBtn(weakSes.map((x) => x.s.id), weakSes.length ? `Nudge the ${P.num(weakSes.length)} under 80%` : '', weak ? `Please make “${weak[1].toLowerCase()}” part of every visit and call.` : '');
     } else if (tab === 'promises') {
       aiTxt = od.length ? `${B(P.num(od.length))} promises are overdue across ${B(P.num(new Set(od.map((x) => x.se)).size))} SEs, because they were not followed up on the day; ${P.num(dueT)} more are due ${dayW()}. Promises kept: ${B(P.pct(keptR))}.` : `No promises overdue; ${B(P.num(dueT))} due ${dayW()}.`;
-      aiAct = nudgeBtn((od.length ? od : due).map((x) => x.se), '', 'You have a mec\u200bhanic promise that is due or overdue. Please complete it today and update the app.');
+      aiAct = nudgeBtn((od.length ? od : due).map((x) => x.se), '', 'You have a mec\u2060hanic promise that is due or overdue. Please complete it today and update the app.');
     } else {
       /* 19 Nov user: one line — what needs attention most and why; few numbers */
       const tw = topW && topW[1]; const tSes = tw ? Object.entries(P.groupBy(tw, (f) => f.i.se)).sort((a, b) => b[1].length - a[1].length).slice(0, 2).map(([id]) => fst(D.seById[id])) : [];
@@ -267,7 +267,7 @@
     // Follow-ups planned: open follow-ups, due today / overdue; click → every follow-up by mechanic
     const fuM = new Set(openS.map((x) => x.mech)).size;
     const k4 = { icon: 'clock', l: 'Follow-ups planned', val: P.num(openS.length), st: od.length ? 'st-r' : dueT ? 'st-a' : 'st-g', foot: od.length ? `Overdue · ${P.num(od.length)} · Due ${dayW()} · ${P.num(dueT)}` : `Due ${dayW()} · ${P.num(dueT)}`,
-      act: 'data-act="modal" data-n="vcFu"', t: `Open follow-ups SEs agreed with ${P.num(fuM)} mec\u200bhanics (callbacks, revisits, price lists, samples). Click to see them all.` };
+      act: 'data-act="modal" data-n="vcFu"', t: `Open follow-ups SEs agreed with ${P.num(fuM)} mec\u2060hanics (callbacks, revisits, price lists, samples). Click to see them all.` };
     // 2 Dec user (CM-90): Orders likely missed · visits and calls where the customer showed interest and no order followed, with the ₹ at risk
     const lmV = Q.map((f) => f.val || 0).filter((v) => v > 0);
     const k5 = { icon: 'alert', l: 'Orders likely missed', val: P.num(lmV.length), st: lmV.length ? 'st-a' : 'st-g', foot: lmV.length ? `At risk · ${P.inr(P.sum(lmV, (v) => v))}` : 'Nothing at risk', act: `data-act="go" data-href="${h('review')}"`, t: 'Visits and calls where the customer showed interest but no order followed within 24 hours. ₹ at risk is estimated from the customer’s usual order. Click to open the list.' };
@@ -346,12 +346,12 @@
     const sel = (ch, v, opts, l) => P.ddF('vc-' + ch, l, opts.map(([k, t]) => [k, t, '']), v, ch, { on: v !== 'all' }); // 20 Nov user: system filter dropdowns
     const tools = sel('vcQi', qi, [['all', 'All issues']].concat(GRP.map(([g, l]) => [g, l])), 'Issue') + sel('vcQa', qa, [['all', 'Visits and calls'], ['visit', 'Visits'], ['call', 'Calls']], 'Activity');
     const dayL = (i) => (i.day === 0 ? 'Today' : i.day === 1 ? 'Yesterday' : '2 days ago');
-    const tbl = P.table({ id: 'vc-rev', rows, select: false, noCols: true, noun: 'items', pageSize: 10, export: false, tools, search: (f) => [D.seById[f.i.se].name, (D.mechById[f.i.mech] || {}).name, f.t, f.w, f.q].join(' '), ph: 'Search SE, mec​hanic or issue',
+    const tbl = P.table({ id: 'vc-rev', rows, select: false, noCols: true, noun: 'items', pageSize: 10, export: false, tools, search: (f) => [D.seById[f.i.se].name, (D.mechById[f.i.mech] || {}).name, f.t, f.w, f.q].join(' '), ph: 'Search SE, mec⁠hanic or issue',
       rowAct: { act: 'vcOpen', args: (f) => ({ id: f.i.id }) },
       cols: [
         { k: 'ty', l: 'Activity', w: '96px', v: (f) => f.i.type, r: (f) => `<span class="vc-act ${f.i.type}">${ic(f.i.type === 'visit' ? 'pin' : 'phone', 13)}${f.i.type === 'visit' ? 'Visit' : 'Call'}</span>` },
         { k: 'who', l: 'SE', w: '16%', v: (f) => D.seById[f.i.se].name, r: (f) => seC(f.i.se) },
-        { k: 'mu', l: 'Mec​hanic', w: '15%', v: (f) => (f.pattern ? '' : (D.mechById[f.i.mech] || {}).name || ''), r: (f) => (f.pattern ? `<span class="faint" title="A repeated pattern across this SE's visits and calls">Several</span>` : muC(f.i)) },
+        { k: 'mu', l: 'Mec⁠hanic', w: '15%', v: (f) => (f.pattern ? '' : (D.mechById[f.i.mech] || {}).name || ''), r: (f) => (f.pattern ? `<span class="faint" title="A repeated pattern across this SE's visits and calls">Several</span>` : muC(f.i)) },
         { k: 'iss', l: 'Issue', w: '128px', v: (f) => f.g, r: (f) => `<span class="vc-pill ${GTN[f.g]}"><i></i>${GTAG[f.g]}</span>` },
         { k: 'what', l: 'What went wrong', v: (f) => SEV[f.sev][2], r: (f) => `<div class="vc-w" title="${esc(f.w || '')}"><b>${esc(f.g === 'goal' ? `${GOALL[f.goal]}: ${f.w}` : f.t)}</b>${f.q ? `<q>${esc(f.q)}</q>` : ''}</div>` },
         { k: 'val', l: 'At risk', num: 1, w: '96px', v: (f) => f.val, r: (f) => (f.val ? `<b class="num">${P.inr(f.val)}</b>` : '<span class="faint">—</span>') },
@@ -366,7 +366,7 @@
     const cz = (() => { if (!L.length) return ''; const c = Object.entries(P.groupBy(L, (f) => (m.g === 'goal' ? WHYL[lostWhy(f)] : f.t.replace(/ · .*/, '').replace(/ in \d+ of \d+$/, '').toLowerCase()))).sort((a, b) => b[1].length - a[1].length)[0]; return `Main cause: <b>${esc(c[0])}</b> (${P.num(c[1].length)} of ${P.num(L.length)}). `; })();
     const red = P.uniq(L.filter((f) => f.sev !== 'low').map((f) => f.i.se));
     const line = L.length ? `${cz}${v ? `<b>${P.inr(v)}</b> at risk · ` : ''}<b>${P.num(L.filter((f) => f.sev === 'high').length)}</b> high${bySe && bySe[1].length >= 2 ? ` · <b>${esc(D.seById[bySe[0]].name)}</b> has ${P.num(bySe[1].length)}` : ''}.` : '';
-    const act = nudgeBtn(red.length ? red : L.map((f) => f.i.se), 'Nudge all', (L[0] || {}).nudge ? 'Please act on the mec\u200bhanic issue flagged on your visit or call today.' : '');
+    const act = nudgeBtn(red.length ? red : L.map((f) => f.i.se), 'Nudge all', (L[0] || {}).nudge ? 'Please act on the mec\u2060hanic issue flagged on your visit or call today.' : '');
     // 24 Nov user: a table (SE · customer · issue · reason · at risk · when), the AI line says the main cause and the action only
     const cz2 = (() => { if (!L.length) return ''; const c = Object.entries(P.groupBy(L, (f) => (m.g === 'goal' ? WHYL[lostWhy(f)] : f.t.replace(/ · .*/, '').replace(/ in \d+ of \d+$/, '').toLowerCase()))).sort((a, b) => b[1].length - a[1].length)[0]; return c[0]; })();
     const line2 = L.length ? (m.g === 'goal' ? `Most were missed because <b>${esc(cz2)}</b>. Start with the SEs at the top.` : `Most common: <b>${esc(cz2)}</b>. Start with the SEs at the top.`) : ''; void line;
@@ -384,7 +384,7 @@
       return `<tr class="click" data-act="vcOpen" data-id="${x.int}"><td><b>${esc(m.name || '—')}</b></td><td><span class="vc-who">${P.av(s.name, s.photo, 'sm')}<b>${esc(s.name)}</b></span></td><td>${esc(x.text)}</td><td><span class="vc-pill ${tn}"><i></i>${esc(tl)}</span></td>
         <td data-stop="1"><span class="vc-acts"><button type="button" class="btn sm icon" data-act="call" data-se="${s.id}" title="Call ${esc(fst(s))}" aria-label="Call SE">${P.ic('phone')}</button><button type="button" class="btn sm icon" data-act="modal" data-n="nudge" data-ses="${s.id}" data-text="${esc(`Hi ${fst(s)}, your follow-up with ${m.name}: “${x.text}”. Please do it ${relDue(x) <= 0 ? 'today' : 'on time'}.`)}" aria-label="Send nudge">${P.ic('send')}</button></span></td></tr>`; }).join('');
     return { wide: 1, title: `Follow-ups due · ${P.num(due.length)}`, sub: `${P.num(od)} overdue · ${P.num(due.length - od)} due ${dayW().toLowerCase()} · ${P.num(ALL)} planned in all`,
-      body: due.length ? `<div class="tscroll vc-fu"><table class="t"><thead><tr><th>Mec\u200bhanic</th><th>SE</th><th>Follow-up</th><th>When</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>` : P.empty('Nothing overdue or due today', `${P.num(ALL)} follow-ups are planned for later days.`, 'check'),
+      body: due.length ? `<div class="tscroll vc-fu"><table class="t"><thead><tr><th>Mec\u2060hanic</th><th>SE</th><th>Follow-up</th><th>When</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>` : P.empty('Nothing overdue or due today', `${P.num(ALL)} follow-ups are planned for later days.`, 'check'),
       foot: due.length > 20 || ALL > due.length ? `<span class="sp"></span><a class="btn" href="#/interactions?tab=visits">View All</a>` : '' }; };
 
   /* ---------- B · All visits & calls ---------- */
@@ -405,12 +405,12 @@
     const fbar = `<div class="vc-flt">${sel('se', 'SE', seO)}${sel('st', 'Dark store', stO)}${sel('out', 'Outcome', ouO)}<label class="vc-fc"><input type="checkbox" data-ch="vcF" data-k="fg" ${fl.fg ? 'checked' : ''}> Flagged only</label></div>`;
     const rows = xs.slice().sort((a, b) => (a.outcome === 'In progress') - (b.outcome === 'In progress') || a.day - b.day || b.time.localeCompare(a.time)); // 17 Nov user: finished visits and calls (with outcomes and orders) first; in-progress ones last
     const tbl = P.table({ id: 'vc-all', rows, select: false, noCols: true, noun: 'visits and calls', pageSize: 25, export: false,
-      search: (i) => [D.seById[i.se].name, (D.mechById[i.mech] || {}).name, i.outcome, i.id].join(' '), ph: 'Search SE, mec\u200bhanic or outcome',
+      search: (i) => [D.seById[i.se].name, (D.mechById[i.mech] || {}).name, i.outcome, i.id].join(' '), ph: 'Search SE, mec\u2060hanic or outcome',
       rowAct: { act: 'vcOpen', args: (i) => ({ id: i.id }) },
       cols: [
         { k: 'when', l: 'When', w: '130px', v: (i) => i.day * 1e4 - +i.time.replace(':', ''), r: (i) => `<span class="num">${esc(whenL(i))}</span>` },
         { k: 'se', l: 'SE', v: (i) => D.seById[i.se].name, r: (i) => seC(i.se) },
-        { k: 'mu', l: 'Mec\u200bhanic', v: (i) => (D.mechById[i.mech] || {}).name || '', r: muC },
+        { k: 'mu', l: 'Mec\u2060hanic', v: (i) => (D.mechById[i.mech] || {}).name || '', r: muC },
         ...(ty === 'call' ? [] : [{ k: 'ph', l: 'Photo', w: '84px', nosort: 1, r: (i) => { if (i.type === 'call') return '<span class="vc-nn" title="Calls don’t need a workshop photo">Not needed</span>'; const ph = photo(i); return ph ? `<img class="vc-th" src="assets/workshop-1.jpg" alt="" style="object-position:${ph.pos}">` : ph === false ? '<span class="vc-thn" title="No photo taken">' + ic('x', 12) + '</span>' : '<span class="faint">—</span>'; } }]),
         { k: 'type', l: 'Type', w: '110px', v: (i) => i.type, r: (i) => `${i.type === 'visit' ? 'Visit' : 'Call'} · <span class="num">${i.dur} min</span>` },
         { k: 'out', l: 'Outcome', w: '18%', v: (i) => outL(i), r: (i) => `<span class="pill ${OUTT[outL(i)] || ''}">${esc(outL(i))}</span>` },
@@ -430,14 +430,14 @@
     const fn = { all: () => true, missed: (x) => x.dueIn < 0, today: (x) => x.dueIn === 0 }[S.pf] || (() => true);
     const rows = steps.filter((x) => x.status !== 'Done').filter(fn).sort((a, b) => pst(a)[2] - pst(b)[2] || a.dueIn - b.dueIn);
     const kept = steps.filter((x) => x.status === 'Done').length, closed = steps.filter((x) => x.status === 'Done' || x.dueIn < 0).length;
-    const tbl = P.table({ id: 'vc-prom', rows, select: false, noCols: true, noun: 'promises', pageSize: 25, export: false, search: (x) => [x.text, D.seById[x.se].name, (D.mechById[x.mech] || {}).name].join(' '), ph: 'Search promise, SE or mec\u200bhanic',
+    const tbl = P.table({ id: 'vc-prom', rows, select: false, noCols: true, noun: 'promises', pageSize: 25, export: false, search: (x) => [x.text, D.seById[x.se].name, (D.mechById[x.mech] || {}).name].join(' '), ph: 'Search promise, SE or mec\u2060hanic',
       rowAct: { act: 'vcOpen', args: (x) => ({ id: x.int }) },
       cols: [
         { k: 't', l: 'Promise', v: (x) => x.text, r: (x) => `<b title="${x.source === 'AI' ? 'Picked up by AI from the recording' : 'Logged by the SE'}">${esc(x.text)}</b>` },
         { k: 'se', l: 'SE', v: (x) => D.seById[x.se].name, r: (x) => seC(x.se) },
-        { k: 'mu', l: 'Mec\u200bhanic', v: (x) => (D.mechById[x.mech] || {}).name || '', r: (x) => muC(D.intById[x.int] || { mech: x.mech, store: x.store }) },
+        { k: 'mu', l: 'Mec\u2060hanic', v: (x) => (D.mechById[x.mech] || {}).name || '', r: (x) => muC(D.intById[x.int] || { mech: x.mech, store: x.store }) },
         { k: 'st', l: 'Status', w: '150px', v: (x) => x.dueIn, r: (x) => `<span class="vc-tag ${pst(x)[1]}">${esc(pst(x)[0])}</span>` },
-        { k: 'a', l: '', w: '96px', nosort: 1, r: (x) => (x.status === 'Done' ? '' : `<span class="vc-acts" data-stop="1"><button type="button" class="btn sm icon" data-act="call" data-se="${x.se}" title="Call SE" aria-label="Call SE">${P.ic('phone')}</button><button type="button" class="btn sm icon" data-act="modal" data-n="nudge" data-ses="${x.se}" data-text="${esc(`Hi ${fst(D.seById[x.se])}, you promised ${(D.mechById[x.mech] || {}).name || 'the mec\u200bhanic'}: “${x.text}”. ${x.dueIn < 0 ? 'It is overdue' : 'It is due'} — please do it today.`)}" title="Send nudge" aria-label="Send nudge">${P.ic('send')}</button></span>`) },
+        { k: 'a', l: '', w: '96px', nosort: 1, r: (x) => (x.status === 'Done' ? '' : `<span class="vc-acts" data-stop="1"><button type="button" class="btn sm icon" data-act="call" data-se="${x.se}" title="Call SE" aria-label="Call SE">${P.ic('phone')}</button><button type="button" class="btn sm icon" data-act="modal" data-n="nudge" data-ses="${x.se}" data-text="${esc(`Hi ${fst(D.seById[x.se])}, you promised ${(D.mechById[x.mech] || {}).name || 'the mec\u2060hanic'}: “${x.text}”. ${x.dueIn < 0 ? 'It is overdue' : 'It is due'} — please do it today.`)}" title="Send nudge" aria-label="Send nudge">${P.ic('send')}</button></span>`) },
       ] });
     return `<section class="cc5 vc-card"><div class="vc-ch"><h3>Promises & follow-ups</h3><div class="vc-chr">${P.pills(PF, S.pf, (id) => `data-act="vcPf" data-v="${id}"`)}</div></div>
       ${closed ? `<div class="ds-ai ai-sum vc-kept vc-kept-ai" role="note">${ic('sparkle', 15)}<span><b class="num">${P.pct(kept / closed)}</b> of promises that fell due were kept${closed - kept ? `; <b class="num">${P.num(closed - kept)}</b> were missed because the SEs did not follow up in time, so nudge them to close them today` : ''}</span></div>` : ''}${tbl}</section>`;
@@ -531,13 +531,13 @@
     const FLG = [['goal', 'Goal not met'], ['complaint', 'Complaint'], ['promise', 'Follow-up due'], ['susp', 'Suspicious'], ['quality', 'Checklist miss']].filter(([k]) => base.some((i) => flags(i).some((f) => f.g === k)));
     const fbar = `<div class="vc-flt">${sel('out', 'Outcome', ouO)}${sel('fg', 'Flag', FLG)}</div>`;
     const rows = xs.slice().sort((a, b) => (a.outcome === 'In progress') - (b.outcome === 'In progress') || a.day - b.day || b.time.localeCompare(a.time));
-    const srch = `<label class="tsearch vc-q">${P.ic('search')}<span class="sr">Search</span><input id="tq-${tid}" data-in="tq" data-t="${tid}" value="${esc((P.S.t[tid] || {}).q || '')}" placeholder="Search SE, mec\u200bhanic or outcome"></label>`;
+    const srch = `<label class="tsearch vc-q">${P.ic('search')}<span class="sr">Search</span><input id="tq-${tid}" data-in="tq" data-t="${tid}" value="${esc((P.S.t[tid] || {}).q || '')}" placeholder="Search SE, mec\u2060hanic or outcome"></label>`;
     const multiDay = new Set(rows.map((i) => i.day)).size > 1; /* 8 Dec user: columns spread over the full width (were fixed px, leaving a third empty) */
     const tbl = P.table({ id: tid, rows, select: false, noCols: true, noun: ty === 'call' ? 'calls' : 'visits', pageSize: 10, export: false,
       rowAct: { act: 'vcOpen', args: (i) => ({ id: i.id }) },
       cols: [
         { k: 'when', l: 'When', w: '10%', v: (i) => i.day * 1e4 - +i.time.replace(':', ''), r: (i) => `<span class="vc-w"><b class="num">${esc(i.time)}</b>${multiDay ? `<small>${i.day === 0 ? 'Today' : i.day === 1 ? 'Yesterday' : '2 days ago'}</small>` : ''}</span>` }, /* 8 Dec user: no 'Today' on every row when the list is one day */
-        { k: 'se', l: 'SE · mec\u200bhanic', w: '28%', v: (i) => D.seById[i.se].name, r: (i) => { const s = D.seById[i.se], m = D.mechById[i.mech] || {}; return `<span class="vc-who">${P.av(s.name, s.photo, 'sm')}<span><b>${esc(s.name)}</b><small>${esc(m.name || '—')}</small></span></span>`; } },
+        { k: 'se', l: 'SE · mec\u2060hanic', w: '28%', v: (i) => D.seById[i.se].name, r: (i) => { const s = D.seById[i.se], m = D.mechById[i.mech] || {}; return `<span class="vc-who">${P.av(s.name, s.photo, 'sm')}<span><b>${esc(s.name)}</b><small>${esc(m.name || '—')}</small></span></span>`; } },
         { k: 'out', l: 'Outcome', w: '18%', v: (i) => outL(i), r: (i) => `<span class="vc-w"><span class="pill ${OUTT[outL(i)] || ''}">${esc(outL(i))}</span><small>${i.dur} min</small></span>` },
         { k: 'ord', l: 'Order', num: 1, w: '12%', v: (i) => (i.order && D.orderById[i.order] ? D.orderById[i.order].amount : 0), r: (i) => (i.order && D.orderById[i.order] ? P.inr(D.orderById[i.order].amount) : '<span class="faint">—</span>') },
         ...(ty === 'visit' ? [{ k: 'ph', l: 'Photo', w: '12%', nosort: 1, r: (i) => { const ph = photo(i); return ph ? `<img class="vc-th" src="assets/workshop-1.jpg" alt="" style="object-position:${ph.pos}">` : ph === false ? '<span class="vc-thn" title="No photo taken">' + ic('x', 12) + '</span>' : '<span class="faint">—</span>'; } }] : []),
@@ -560,7 +560,7 @@
     const N = S.pmAll[ty] ? rows.length : 7;
     const item = (x) => { const s = D.seById[x.se]; const m = D.mechById[x.mech] || {}; const st = pst(x);
       // 18 Nov user: status as quiet coloured text in the meta line, not a pill; actions sit on the title row
-      return `<div class="vc-pm vc-pm2" role="button" tabindex="0" data-act="vcOpen" data-id="${x.int}"><div class="vc-pm-t"><b title="${x.source === 'AI' ? 'Picked up by AI from the recording' : 'Logged by the SE'}">${esc(x.text)}</b><span class="vc-acts" data-stop="1"><button type="button" class="btn sm icon" data-act="call" data-se="${x.se}" title="Call ${esc(fst(s))}" aria-label="Call SE">${P.ic('phone')}</button><button type="button" class="btn sm icon" data-act="modal" data-n="nudge" data-ses="${x.se}" data-text="${esc(`Hi ${fst(s)}, you promised ${m.name || 'the mec\u200bhanic'}: “${x.text}”. ${x.dueIn < 0 ? 'It is overdue' : 'It is due'} — please do it today.`)}" title="Send nudge" aria-label="Send nudge">${P.ic('send')}</button></span></div>
+      return `<div class="vc-pm vc-pm2" role="button" tabindex="0" data-act="vcOpen" data-id="${x.int}"><div class="vc-pm-t"><b title="${x.source === 'AI' ? 'Picked up by AI from the recording' : 'Logged by the SE'}">${esc(x.text)}</b><span class="vc-acts" data-stop="1"><button type="button" class="btn sm icon" data-act="call" data-se="${x.se}" title="Call ${esc(fst(s))}" aria-label="Call SE">${P.ic('phone')}</button><button type="button" class="btn sm icon" data-act="modal" data-n="nudge" data-ses="${x.se}" data-text="${esc(`Hi ${fst(s)}, you promised ${m.name || 'the mec\u2060hanic'}: “${x.text}”. ${x.dueIn < 0 ? 'It is overdue' : 'It is due'} — please do it today.`)}" title="Send nudge" aria-label="Send nudge">${P.ic('send')}</button></span></div>
         <div class="vc-pm-m">${P.av(s.name, s.photo, 'sm')}<span class="vc-pm-who">${esc(s.name)} · ${esc(m.name || '—')}</span><span class="vc-pm-st t-${st[1]}"><i></i>${esc(stTxt(x))}</span></div></div>`; };
     // 19 Nov user: the AI line sits under the title; the list scrolls inside the card (no Show all)
     return `<section class="cc5 vc-card vc-prom2"><div class="vc-ch"><h3>Promises & follow-ups</h3><span class="sp"></span><label class="vc-dd"><span>Show</span><select class="inp" data-ch="vcPfC" aria-label="Show promises">${PF.map(([v, l]) => `<option value="${v}" ${S.pf === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label></div>
@@ -659,7 +659,7 @@
       const pt = (() => { const [h, m] = String(i.time).split(':').map(Number); const t = h * 60 + m + lag; return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); })();
       const checks = [[!away, away ? `Taken ${ph.m} m from the shop` : `At the shop · ${ph.m} m`], [sameShop, sameShop ? 'Same shopfront as earlier visits' : 'Shopfront differs from earlier visits'], [clear, clear ? 'Clear photo, signboard readable' : 'Blurry, signboard not readable']];
       const bad = checks.filter((c) => !c[0]).length; /* 19 Nov user: photo time after check-in is no longer a check */ const v = bad === 0 ? ['Verified', 'pos'] : bad === 1 && clear && sameShop ? ['Check', 'warn'] : ['Not verified', 'crit'];
-      const note = bad === 0 ? 'Time, location and shopfront all match: this visit looks genuine.' : !sameShop ? 'The shopfront doesn’t match earlier visits to this mec\u200bhanic: the SE may have visited a different shop.' : away ? `The photo was taken ${ph.m} m away: possibly from outside or on the way.` : !clear ? 'The photo is too blurry to confirm the shop; ask for a clearer one next time.' : 'The photo looks right.';
+      const note = bad === 0 ? 'Time, location and shopfront all match: this visit looks genuine.' : !sameShop ? 'The shopfront doesn’t match earlier visits to this mec\u2060hanic: the SE may have visited a different shop.' : away ? `The photo was taken ${ph.m} m away: possibly from outside or on the way.` : !clear ? 'The photo is too blurry to confirm the shop; ask for a clearer one next time.' : 'The photo looks right.';
       return card('Workshop photo', `<div class="vc-phs"><figure class="vc-ph"><img src="assets/workshop-1.jpg" alt="Workshop photo at ${esc(mc.name || '')}" style="object-position:${ph.pos}"><span class="vc-phb ${v[1]}">${ic(v[1] === 'pos' ? 'check' : v[1] === 'warn' ? 'alert' : 'x', 12)}${v[0]}</span><figcaption>${ic('clock', 12)}${pt}</figcaption></figure>
         <div class="vc-pv"><ul class="vc-ck">${checks.map(([ok, l]) => `<li class="${ok ? 'ok' : 'no'}">${ic(ok ? 'check' : 'x', 13)}${l}</li>`).join('')}</ul><p>${ic('sparkle', 13)}<span>${note}</span></p></div></div>`); })();
     const flagsB = F.length ? card('What went wrong', F.map((f) => `<div class="vc-df">${sevTag(f.sev)}<div><b>${esc(f.t)}</b>${f.w || f.val ? `<small>${esc(f.w)}${f.w && f.val ? ' · ' : ''}${f.val ? `<b>${P.inr(f.val)}</b> at risk` : ''}</small>` : ''}${f.q ? `<q>${esc(f.q)}</q><span class="vc-ts">${ic('play', 12)}${f.ts} in the recording · AI confidence ${P.pct(f.conf)}</span>` : ''}</div></div>`).join(''), 'vc-cf')
@@ -690,10 +690,10 @@
         ${rc.also.length ? `<div class="vc-also"><span>Also ordered</span>${rc.also.map((a) => `<span class="vc-alsoi">${esc(a.name)} <b>× ${a.qty}</b></span>`).join('')}</div>` : ''}`, 'vc-rpc') : '';
     const prom = st.length ? `<section class="vc-c vc-fuc">${ic('calendar', 15)}<span><b>Follow-up created</b> for ${esc(dueL(st[0].dueIn).toLowerCase())}: ${esc(st[0].text)}</span></section>` : ''; // 19 Nov user
     const lines = [];
-    if (live(i)) { lines.push(['00:05', 'SE', 'Namaste bhai, kaisa chal raha hai kaam?', false]); F.filter((f) => f.q).forEach((f) => lines.push([f.ts, 'Mec\u200bhanic', f.q, true])); rc.items.filter((t) => t.p).slice(0, 2).forEach((t) => lines.push([t.pts, 'SE', `${t.x.name} pe abhi offer chal raha hai.`, false])); lines.sort((a, b) => a[0].localeCompare(b[0])); }
+    if (live(i)) { lines.push(['00:05', 'SE', 'Namaste bhai, kaisa chal raha hai kaam?', false]); F.filter((f) => f.q).forEach((f) => lines.push([f.ts, 'Mec\u2060hanic', f.q, true])); rc.items.filter((t) => t.p).slice(0, 2).forEach((t) => lines.push([t.pts, 'SE', `${t.x.name} pe abhi offer chal raha hai.`, false])); lines.sort((a, b) => a[0].localeCompare(b[0])); }
     const ph = photo(i);
     const phB = i.type !== 'visit' ? '' : card('Workshop photo', ph ? `<figure class="vc-ph"><img src="assets/workshop-1.jpg" alt="Workshop photo at ${esc(mc.name || '')}" style="object-position:${ph.pos}"><figcaption>${ic('clock', 12)}${esc(ph.at)} · ${ic('pin', 12)}${i.gps && !i.gps.inRadius ? `<span class="neg">${ph.m} m from the shop</span>` : `at the shop · ${ph.m} m`}</figcaption></figure>` : `<div class="vc-noph">${ic('x', 14)}No photo taken at this visit</div>`);
-    const rec = card('Recording', `${1 ? `<div class="vc-play">${ic('play', 14)}<span class="vc-wave"></span><span class="num">${mm(i.dur * 60)}</span></div><div class="vc-file"><span class="vc-fi"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><div><b>Transcript_${esc((mc.name || 'mechanic').replace(/[^A-Za-z0-9]+/g, '-'))}_${esc(String(i.date || whenL(i)).replace(/[^A-Za-z0-9]+/g, '-'))}.txt</b><small>${lines.length + 6} lines · ${Math.max(2, Math.round(i.dur * 0.6))} KB</small></div><button class="btn xs" data-act="vcTr" data-id="${esc(i.id)}">${ic('download', 13)}Download</button></div>` : `<div class="muted small">${i.consent === 'declined' ? 'Mec\u200bhanic declined recording' : 'No recording for this visit'} · checked on time, location and outcome only</div>`}
+    const rec = card('Recording', `${1 ? `<div class="vc-play">${ic('play', 14)}<span class="vc-wave"></span><span class="num">${mm(i.dur * 60)}</span></div><div class="vc-file"><span class="vc-fi"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><div><b>Transcript_${esc((mc.name || 'mechanic').replace(/[^A-Za-z0-9]+/g, '-'))}_${esc(String(i.date || whenL(i)).replace(/[^A-Za-z0-9]+/g, '-'))}.txt</b><small>${lines.length + 6} lines · ${Math.max(2, Math.round(i.dur * 0.6))} KB</small></div><button class="btn xs" data-act="vcTr" data-id="${esc(i.id)}">${ic('download', 13)}Download</button></div>` : `<div class="muted small">${i.consent === 'declined' ? 'Mec\u2060hanic declined recording' : 'No recording for this visit'} · checked on time, location and outcome only</div>`}
       ${o ? `<div class="vc-assist"><a href="${P.L.order(o.id)}">Order ${esc(o.id)}</a></div>` : ''}`); /* 17 Nov comment: pre-visit brief / call prompts line removed; order link kept */
     /* 2 Dec user (CM-86, CM-73): calls get a Call assist section (prompts shown / used, pre-call brief, next-call suggestion) and, when the AI summary failed, a rule-based summary built from keywords and the SE's notes */
     const isCall = i.type !== 'visit' && live(i);
