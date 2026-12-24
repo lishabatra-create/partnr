@@ -2323,7 +2323,7 @@
       { k: 'slip', n: L.length, cta: 'See customers', b: L.length ? `<b>${P.num(L.length)}</b> key ${L.length === 1 ? 'customer still orders, but spends' : 'customers still order, but spend'} 40% or more less: <b>${P.inr(P.sum(L, (m) => fx.get(m.id).gmvPrev - fx.get(m.id).gmvP))}</b> lower than the period before.` : 'No key customer is spending much less.' },
     ];
     const card = (c) => `<div class="cx-oi2-c"><h3 class="cx-oi2-h">${esc(WX[c.k].l)}</h3><p class="cx-oi2-b">${c.b}</p>${!c.n ? '<span class="cx-oi2-a"></span>' : c.href ? `<a class="linkbtn cx-oi2-a" href="${c.href}">${esc(c.cta)} ${sm('right', 12)}</a>` : `<button type="button" class="linkbtn cx-oi2-a" data-act="modal" data-n="cxWatch" data-k="${c.k}">${esc(c.cta)} ${sm('right', 12)}</button>`}</div>`;
-    return `<section class="cx-aid cx-oi cx-oi2"><div class="cx-aid-h">${sm('sparkle', 16)}<div class="t"><b class="cx-oi-t">The beat plan can’t fix these</b></div></div><div class="cx-oi2-g">${C.map(card).join('')}</div></section>`;
+    return `<section class="cx-aid cx-oi cx-oi2"><div class="cx-aid-h">${sm('sparkle', 16)}<div class="t"><b class="cx-oi-t">Needs your intervention</b></div></div><div class="cx-oi2-g">${C.map(card).join('')}</div></section>`;
   }
   P.modals.cxWatch = (d) => {
     const k = d.k === 'slip' ? 'slip' : 'blocked'; const fx = facts(); const xs = wxSet(k, scopeMechs()); const N = 10;
