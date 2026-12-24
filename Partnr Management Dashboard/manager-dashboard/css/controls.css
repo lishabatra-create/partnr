@@ -3527,3 +3527,6 @@ body .app .main .in2-cyc5 .in2-pot:not(#a):not(#b) { flex: 1 1 0; min-width: 0; 
 body .app .main .in2-cyc5 .in2-pot b:not(#a):not(#b) { font: 500 14px/20px Poppins, sans-serif; color: #111318; }
 body .app .main .in2-cyc5 .in2-pot span:not(#a):not(#b) { font: 400 12px/18px Poppins, sans-serif; color: #4b5563; }
 body .app .main .in2-cyc5 .in2-poa:not(#a):not(#b) { flex: none; width: 104px; text-align: right; font: 500 20px/28px Poppins, sans-serif; color: #111318; letter-spacing: -0.02em; }
+/* 24 Dec user: payout pop-up SE table is the Figma "Table · In a pop-up" (62:5301): end to end in the pop-up body, no box around it */
+body .modal .in2-wktb .tbl-wrap:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: transparent !important; padding: 0 !important; overflow: visible !important; }
+body .modal .in2-wktb { margin-top: 4px; }

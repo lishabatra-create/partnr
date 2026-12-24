@@ -1248,7 +1248,12 @@
     const ses = ses0(); const tot0 = per.v || 0; const wsum = P.sum(ses, (s) => s.lastPayout || 1) || 1;
     const rows = ses.map((s) => ({ s, v: r10(tot0 * (s.lastPayout || 1) / wsum) })).filter((r) => r.v > 0).sort((x, y) => y.v - x.v);
     const tiles = `<div class="in2-wkt">${[['Amount', P.inr(tot0)], ['SEs paid', P.num(rows.length)], ['Status', per.st]].map(([l, v]) => `<div><span>${l}</span><b class="num">${v}</b></div>`).join('')}</div>`;
-    const list = `<div class="in2-wkl">${rows.map((r) => `<div>${P.av(r.s.name, r.s.photo, 'sm')}<span class="n"><b>${esc(r.s.name)}</b><em>${esc(P.storeName(r.s.store).replace(/ \(.*\)/, ''))}</em></span><b class="num">${P.inr(r.v)}</b></div>`).join('')}</div>`;
+    /* 24 Dec user: the SE list is the Figma table · In a pop-up · SE and amount, sorted by amount, 10 per page */
+    const list = `<div class="in2-wktb">${P.table({ id: 'in2-wk-' + a.i, title: '', bar: false, /* Figma Table · In a pop-up (62:5301): end to end, no tools */ rows: rows.map((r) => ({ id: r.s.id, s: r.s, name: r.s.name, v: r.v })), noun: 'SEs', pageSize: 10, noCols: 1, export: false, sort: { k: 'v', d: -1 }, empty: P.empty('No SEs match', 'Try another search.', 'users'),
+      cols: [
+        { k: 'name', l: 'SE', r: (r) => `<div class="in2-se">${P.av(r.s.name, r.s.photo, 'sm')}<span><b>${esc(r.s.name)}</b><em>${esc(P.storeName(r.s.store).replace(/ \(.*\)/, ''))} · ${esc(CITY[r.s.city] || r.s.city)}</em></span></div>` },
+        { k: 'v', l: 'Amount', num: 1, r: (r) => `<b class="num">${P.inr(r.v)}</b>` },
+      ] })}</div>`;
     return { title: `${esc(per.l.replace(/ – /g, ' to '))} payout`, sub: esc(per.d.replace(/–/g, ' to ')), wide: 1, body: tiles + list, foot: '<span class="sp"></span><button class="btn" data-act="close" data-w="modal">Close</button>' };
   };
   /* 1 Dec user: Propose a drive as one form · Save draft secondary, Submit for approval primary, no Cancel or Back */
