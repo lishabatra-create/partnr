@@ -6,6 +6,42 @@ Every visual or content change to the prototype gets one line here: date, page, 
 
 A Claude line always says why the change was made. Older changes (before 30 Nov) were never logged; the two found on 30 Nov are listed at the end.
 
+## 23 Dec · Action Centre side sheets: copy pass
+
+Checked every case side sheet against the ux-writing and design-ux-copy guides and rewrote the wording (dashboard and Figma "Final · Side sheets" + Action Centre pop-up variants).
+- Title says who and what happened in a short sentence ("Lucky Auto Care cancelled ₹8,160"); the case code moved to the start of the grey line under it.
+- Line under the title: code · Raised 2 days ago · due. "1 days" fixed; due reads "7 h overdue", "Due in 3 h", "Win-back call 1 day overdue". Your own requests and tasks say "You sent this" / "You assigned this".
+- Sections: What happened, Who, Details, History. Rule names, "Evidence-backed suggestion" and internal notes removed from the text.
+- Repeated rows removed (Waiting, Category, Details that repeated the title).
+- History: "Flagged by Partnr" for system cases, "Partnr tried …" without rule codes.
+- Buttons are verb + object: Call Aarti, Message on WhatsApp, Reject return, Count as present, Use new location, Mark shop closed, Start improvement plan. "Mark resolved" became "Already handled" (or Dismiss on AI suggestions, Mark as handled when it is the only action). Its pop-up is now "Mark as handled".
+- Escalate to VP shows only on money decisions (returns, warranty, pay claims), safety and overdue decisions.
+- Demo data fixed: pay claim at stake now matches the claim; GPS claims no longer show a pay reason; return-rate case no longer shows 9% and 14% together.
+
+## 23 Dec 2026 · Figma: pop-ups with real content, case side sheets
+
+- **You:** Pop-up content was cut off in Figma. Swapped-in content kept the placeholder's 148 px height. Every Pop-up instance now grows with its content, and the global Pop-up no longer clips it.
+- **You:** The Pop-up component has one variant per real pop-up, with its actual sections inside: Action Centre (8), general (5), Nudges (3), My Team (10), Visits & Calls (5), Beat (8), Customers (3). Title, subtitle and buttons are set per variant.
+- **You:** "Final · Side sheets" has a side sheet body for each Action Centre case type (9, plus one general body), each ending in History with Add note. There are 10 finished case side sheet examples built on the Side sheet component.
+- **Claude:** The module pop-ups that had no assembled example got their titles and buttons from the dashboard.
+- **You:** The 8 old case pop-up examples on "Final · Overview" are deleted. The case content parts stay because the case side sheets use them, and their section heading now says so.
+
+## 23 Dec 2026 · Action Centre: every case is one side sheet
+
+- **You:** Every Action Centre case now opens as the same side sheet, built on the Figma "Side sheet" component (Final · Side sheets). This replaces the 22 Dec rule (pop-ups, Return the only sheet). Header: case ID | title, then "Raised … | due" (red when overdue). Body: titled cards. Footer: Escalate to VP on the left, the decision on the right.
+- **You:** The old case sheet is gone: no "ORD-… · High · Needs action" tag row, no icon list, no "What happens next" box, and no second row of 5 action buttons repeating the footer.
+- **Claude:** The case pop-ups had lost their styling in an earlier Nudges change (labels ran into values, the selfie box was missing). It's restored, and those cases show the same sections inside the side sheet.
+- **Claude:** Cases without a dedicated layout get Issue details (amount and priority, then the reason), SE (with cohort), Evidence (details, customer, category, waiting) with "Open full record", and History with "Add note". "Escalate to VP" is left out where it doesn't apply: requests already with the VP, AI suggestions, and requests you forward to the VP.
+
+## 23 Dec 2026 · Customer page: Category and Brand contribution (dashboard, CM)
+
+- **You:** As in Figma, Category & brand contribution is two cards, "Category contribution" and "Brand contribution", side by side under Purchase trend, which is now full width.
+- **Claude:** Each bar is sized against the top row, as in Figma. The percentage stays the share of the 45-day total.
+
+## 23 Dec 2026 · Calling an SE who is off today (SE page)
+
+- **You:** The call button in the SE page header is no longer greyed out with "Not working today". The CM can call any SE, working or not. It opens the usual "Before you call" pop-up.
+
 ## 23 Dec 2026 · Filter dropdowns inside an old label box
 
 - **You:** "Promises & follow-ups" (Visits & Calls, both tabs) showed a "Show" box around the "Show promises: All" dropdown. The box is gone and the dropdown reads "Promises: All", like every other filter. The fix is in the shared dropdown, so any filter wrapped like this gets the same treatment.

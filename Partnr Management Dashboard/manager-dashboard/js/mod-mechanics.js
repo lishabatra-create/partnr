@@ -1801,7 +1801,7 @@
 
   /* ---------- Overview ---------- */
   function cdOverview(ctx) {
-    return `${cdKpis(ctx)}${cdAiCard(ctx)}${ctx.live.length ? `<div class="grid cd-g2t">${cdTrend(ctx)}${cdMix(ctx)}</div>` : cdTrend(ctx)}${cdOppCard(ctx)}${cdCoverage(ctx)}${cdProfile(ctx)}`;
+    return `${cdKpis(ctx)}${cdAiCard(ctx)}${cdTrend(ctx)}${ctx.live.length ? `<div class="grid cd-g2m">${cdMix(ctx)}</div>` : ''}${cdOppCard(ctx)}${cdCoverage(ctx)}${cdProfile(ctx)}`;
   }
 
 
@@ -1912,12 +1912,16 @@
     const { live } = ctx;
     const byCat = {}, byBrand = {}; let tot = 0;
     live.forEach((x) => x.lines.forEach((l) => { const s = D.skuById[l.sku]; if (!s) return; const v = l.qty * l.price; tot += v; const c = (D.categories.find((y) => y.id === s.cat) || {}).name || 'Other'; byCat[c] = (byCat[c] || 0) + v; byBrand[s.brand] = (byBrand[s.brand] || 0) + v; }));
-    if (!tot) return P.card({ t: 'Category & brand contribution', cls: 'cd-mx', body: `<div class="cd-none">${sm('cart', 14)} No orders in the last 45 days to break down.</div>` });
+    if (!tot) return ['Category contribution', 'Brand contribution'].map((t) => P.card({ t, cls: 'cd-mx', body: `<div class="cd-none">${sm('cart', 14)} No orders in the last 45 days to break down.</div>` })).join('');
     const rows = (ob, n) => { const xs = Object.entries(ob).filter(([k]) => k !== 'Other').sort((a, b) => b[1] - a[1]); const top = xs.slice(0, n); const rest = P.sum(xs.slice(n), (x) => x[1]) + (ob.Other || 0); /* 25 Nov: one "Others" row */ if (rest > 0) top.push(['Others', rest]); return top; };
-    const bar = ([l, v]) => { const p = v / tot; const wd = Math.max(1.5, p * 100); const inside = wd > 78; const cls = l === 'Partnr' ? 'pn' : l === 'Others' ? 'ot' : '';
+    /* 23 Dec user: bars are sized against the top row (Figma Ranked row), the share stays the share of the total */
+    const bar = (mx) => ([l, v]) => { const p = v / tot; const wd = Math.max(1.5, (v / mx) * 100); const inside = wd > 78; const cls = l === 'Partnr' ? 'pn' : l === 'Others' ? 'ot' : '';
       return `<div class="cd-bar ${cls}"><span class="cd-bar-l" title="${esc(l)}">${esc(l)}</span><span class="cd-bar-t"><i style="width:${wd.toFixed(1)}%"></i><em class="${inside ? 'in' : ''}" style="${inside ? `right:calc(${(100 - wd).toFixed(1)}% + 8px)` : `left:calc(${wd.toFixed(1)}% + 8px)`}">${P.pct(p)}</em></span><span class="cd-bar-v">${P.inr(v)}</span></div>`; };
-    return P.card({ t: 'Category & brand contribution', cls: 'cd-mx', sub: `Last 45 days · ${P.inr(tot, { full: 1 })} across ${live.length} order${live.length === 1 ? '' : 's'}`,
-      body: `<div class="cd-pi-h">Categories</div>${rows(byCat, 4).map(bar).join('')}<div class="cd-pi-h mt16">Brands</div>${rows(byBrand, 4).map(bar).join('')}${!byBrand.Partnr ? '<div class="cd-pi-n">No Partnr products bought in this window.</div>' : ''}` });
+    /* 23 Dec user: category and brand are two sections (Figma "Customers/Category contribution" and "Customers/Brand contribution"), side by side under Purchase trend */
+    const sub = `Last 45 days · ${P.inr(tot, { full: 1 })} across ${live.length} order${live.length === 1 ? '' : 's'}`;
+    const list = (ob) => { const rs = rows(ob, 4); const mx = Math.max(...rs.map((r) => r[1])); return rs.map(bar(mx)).join(''); };
+    return P.card({ t: 'Category contribution', cls: 'cd-mx', sub, body: list(byCat) })
+      + P.card({ t: 'Brand contribution', cls: 'cd-mx', sub, body: `${list(byBrand)}${!byBrand.Partnr ? '<div class="cd-pi-n">No Partnr products bought in this window.</div>' : ''}` });
   }
   P.C.cxOF = (v, el) => { S.otab[el.dataset.k] = v; };
 
@@ -2091,7 +2095,7 @@
 .cd-ev{padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.92);border:1px solid #ebe6f8}.cd-ev .l{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#7a6fae}
 .cd-ev ul{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:13px;line-height:1.45;color:#333d55}
 /* purchase trend + contribution */
-.cd-g2t{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.cd-g2t{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:stretch}.cd-g2m{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch}
 .cd-pi-h{font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#5b6478;margin-bottom:10px}.mt16{margin-top:16px}
 .cd-pi-i{margin-top:10px;font-size:13px;color:#333d55;line-height:1.55}.cd-pi-i b{font-weight:600;color:#111a33}
 .cd-pi-flag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;background:#eef1f6;color:#333d55;font-size:12px;font-weight:600;margin-right:4px}.cd-pi-flag.up{background:#e7f6ee;color:#1f7a4c}.cd-pi-flag.dn{background:#fde9e7;color:#b8322a}
@@ -2148,7 +2152,7 @@
 .cd-pf-f{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid #f0f2f6}.cd-pf-f .linkbtn{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600}
 .cd-pf-n{margin-left:auto;font-size:12px;color:#8a93a8}
 @media (max-width:1200px){.cd-cts{grid-template-columns:repeat(3,minmax(0,1fr))}.cd-aio-g{grid-template-columns:1fr}}
-@media (max-width:1100px){.cd-ai-g,.cd-g2t,.cd-cv,.cd-pf-g{grid-template-columns:1fr}.cd-h{flex-wrap:wrap}}
+@media (max-width:1100px){.cd-ai-g,.cd-g2t,.cd-g2m,.cd-cv,.cd-pf-g{grid-template-columns:1fr}.cd-h{flex-wrap:wrap}}
   `);
   P.A.cxKycCorr = (d) => { const m = D.mechById[d.id]; if (!m || !m.se) return; const t = P.addTask({ title: `Correct KYC details for ${m.name}`, se: m.se, due: 'Tomorrow', mech: m.id }); const k = (D.kycPipe || []).find((x) => x.mech === m.id); if (k) k.stage = 'Needs info'; S.ver++; P.toast('Correction requested · task ' + t.id, { link: ['Track', '#/actions?tab=spocs&kind=followup&status=progress'] }); };
   P.modals.cxEdit = (d) => { const m = D.mechById[d.id]; return { title: 'Edit ' + esc(m.name), sub: 'Contact details only · shop identity, KYC and store mapping go through verification', body: `<div class="form"><div class="fld"><label for="cx-eo">Contact name</label><input class="inp" id="cx-eo" name="owner" value="${esc(m.owner)}"></div><div class="fld"><label for="cx-ep">Alternate phone</label><input class="inp" id="cx-ep" name="alt" value="${esc(m.altPhone || '')}" placeholder="Optional"></div><div class="note">${P.illus('CM edit rights assumed — awaiting confirmation')} Changes are logged in the audit history.</div></div>`, foot: `<span class="sp"></span><button class="btn" data-act="close" data-w="modal">Cancel</button><button class="btn primary" data-act="cxEditSave" data-id="${m.id}">Save</button>` }; };
