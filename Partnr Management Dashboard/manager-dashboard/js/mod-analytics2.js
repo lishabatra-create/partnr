@@ -749,7 +749,7 @@
         const chipS = st ? `<div class="sa-ctx">${ic('pin', 13)}<span>Showing <b>${esc(storeName(st))}</b> · from the location diagnosis</span><button type="button" class="sa-x" data-act="saStore" data-v="" aria-label="Show all dark stores">×</button></div>` : '';
         const prd = productsCard(sesD, R); const net = MD.curTot - MD.prevTot; const dnP = PRD_LAST && PRD_LAST.dn;
         const aiD = `<div class="ds-ai sa-gai">${ic('sparkle', 14)}<span>Unique customers ${net < 0 ? `fell by <b>${P.num(-net)}</b>` : `rose by <b>${P.num(net)}</b>`}: ${P.num(MD.abs)} stopped buying and ${P.num(MD.first + MD.back)} were new or came back.${dnP ? ` <b>${esc(dnP.name)}</b> is the biggest product drop (${fmtD('gmv', dnP.g - dnP.gp)}).` : ''} Nudge SEs to win back lapsed buyers first.</span></div>`;
-        body = `${chipS}${aiD}${buyers(sesD, R, MD)}${sources(sesD, R)}${prd}`;
+        body = `${chipS}${aiD}${buyers(sesD, R, MD)}${sources(sesD, R)}`; void prd; /* 24 Dec user: Products & brands card removed from Sales drivers (still computed for the AI line) */
       } else body = `${attention(F)}${monthOutlook(ses, R)}${gmCard(ses)}${geography(R, L)}${cmpTab(L)}`; void scorecard; void trajDrv; void recommendations;
       return `<div class="c5 c5-v2 sa">${snapshot(ses, R, OL, L)}${tabs}<div class="sa-tab" role="tabpanel">${body}</div>
 </div>`;
