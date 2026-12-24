@@ -112,7 +112,7 @@
   /* ---------- 3b · Needs your attention: "What only I can clear, and what is most urgent?" ---------- */
   const TAB_OF = { approve: ['return', 'disc', 'reassign', 'visitreq', 'issue', 'closed', 'pool', 'complaint', 'leave', 'kyc', 'cci', 'pipact', 'nudgeesc'], people: ['nci', 'achk', 'absent3', 'idle4', 'lowvisits', 'missed', 'late', 'behind15', 'tcall', 'twa', 'tgrp', 'pipflag', 'retse', 'cancels', 'behind', 'loc'] };
   const SKIP = new Set(['war', 'sysnudge', 'evidgrp', 'behindgrp', 'followup', 'gps', 'short', 'evidence', 'cancel', 'lapse', 'hvrisk']);
-  const LANES = [['approve', 'Approve', '', 'Review'], ['verify', 'Verify', '', 'Verify'], ['people', 'Call SEs', '', 'Open']]; // 24 Nov user: each line is an action
+  const LANES = [['approve', 'Approve', '', 'Review'], ['verify', 'Verify', '', 'Review'], ['people', 'Call SEs', '', 'Review']]; // 24 Nov user: each line is an action · 24 Dec user: every row button says Review
   // 24 Nov user: one "who or what" line per issue, whatever it is about (SEs, customers or dark stores), with a matching icon
   const kindOf = (i) => (i.mech || i.cat === 'returns' ? 'cust' : !i.se && i.area === 'orders' ? 'store' : 'se');
   const nameOf = (i, k) => (k === 'se' ? (D.seById[i.se] || {}).name : k === 'cust' ? ((D.mechById || {})[i.mech] || {}).name || String(i.sub || '').split(' · ')[0] : String(i.title || '').split(' · ')[0]);
