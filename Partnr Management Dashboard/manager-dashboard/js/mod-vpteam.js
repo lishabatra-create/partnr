@@ -481,7 +481,7 @@
   /* ================= the route ================= */
   // 7 Dec user: "WHERE DID ALL CMS AND ALL SES PAGE GO" - the tabs are back; the CM list lives on its own tab (it left the Overview)
   const tTabs = (on) => P.tabs([{ id: 'overview', l: 'Overview' }, { id: 'team', l: 'Entire team' }], on, (id) => '#/vpteam' + (id === 'overview' ? '' : '?tab=' + id)); /* 9 Dec user (approved): two tabs */
-  P.after && P.after.push(() => { const to = P._vqTo; if (!to || !/^#\/vpteam/.test(location.hash || '')) return; if (P._vqDone === location.hash) return; P._vqDone = location.hash; P._vqTo = ''; setTimeout(() => { const el = document.getElementById(to); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 120); });
+  P.after && P.after.push(() => { const to = P._vqTo; if (!to || !/^#\/vpteam/.test(P.curHash())) return; if (P._vqDone === P.curHash()) return; P._vqDone = P.curHash(); P._vqTo = ''; setTimeout(() => { const el = document.getElementById(to); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 120); });
   const rt = P.routes.vpteam; rt.noPeriod = true; rt.actions = (R) => (((R && R.q) || {}).tab === 'ses' ? '' : teamScope()); /* 7 Dec user: team size as a context line, not KPI tiles */ // the old SEs-tab "Compare to" switch (mod-vp18.js) compares nothing on this page
   rt.render = function (R) {
     const q = (R && R.q) || {}; const N = P.vpNat();

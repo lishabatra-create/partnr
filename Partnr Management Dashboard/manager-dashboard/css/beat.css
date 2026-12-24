@@ -709,3 +709,5 @@ button.bx-cal-sr:hover { background: #f3f7ff; }
 /* 17 Nov user: Field Activity progress bar — the marker is labelled ("9 due" = visits that should be done by now) */
 .app .bx-cbar { position: relative; margin-top: 14px; }
 .app .bx-cbar em .bx-dl { position: absolute; bottom: calc(100% + 2px); left: 50%; transform: translateX(-50%); font-style: normal; font-size: 10.5px; font-weight: 600; line-height: 1; color: #6d7794; white-space: nowrap; pointer-events: none; }
+/* 24 Dec user: the tabs sit at the same height with the same underline on Today's beats and Beat plan results; the days switch no longer makes the tab row taller */
+@media (min-width: 641px) { body .app.r-beat .main .bx-tabs > .tabs-end:not(#a):not(#b):not(#c) { position: absolute; right: 0; bottom: 6px; margin: 0 !important; padding: 0 !important; } body .app.r-beat .main .bx-tabs:not(#a):not(#b) { position: relative; overflow: visible !important; } }

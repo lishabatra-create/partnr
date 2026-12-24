@@ -279,8 +279,8 @@
   P.A.vtGo = (d) => { V.lv = d.lv || 'se'; V.cl = d.cl || ''; V.mo = 'nov'; P.go('#/vptargets?tab=all'); scrollTo('vt-all-s'); return false; };
   P.A.vtTo = (d) => { scrollTo(d.id); return false; };
   // old links: ?tab=setting / changes → change requests; ?tab=allocation → SE level; ?tab=cohorts → cohort gates
-  P.after && P.after.push(() => { if (!/^#\/vptargets/.test(location.hash || '')) return; const q = new URLSearchParams((location.hash.split('?')[1] || ''));
-    const t = q.get('tab'), to = q.get('to'); if (!t && !to) return; const key = location.hash; if (P._vtTo === key) return; P._vtTo = key;
+  P.after && P.after.push(() => { if (!/^#\/vptargets/.test(P.curHash())) return; const q = new URLSearchParams((P.curHash().split('?')[1] || ''));
+    const t = q.get('tab'), to = q.get('to'); if (!t && !to) return; const key = P.curHash(); if (P._vtTo === key) return; P._vtTo = key;
     if (t === 'allocation') { V.lv = 'se'; V.mo = 'dec'; P.render && setTimeout(() => P.render(), 0); }
     scrollTo(to && to !== 'vt-all' ? to : t === 'setting' || t === 'changes' ? 'vt-chg' : t === 'history' ? 'vt-hist' : 'vt-all-s'); });
 

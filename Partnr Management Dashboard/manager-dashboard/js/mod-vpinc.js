@@ -236,7 +236,7 @@
   P.C.viSt = (v) => { V.st = v || 'all'; }; P.C.viCl = (v) => { V.cl = v || ''; }; P.C.viCo = (v) => { V.co = v || ''; };
   P.A.viTy = (d) => { V.ty = d.v; }; P.A.viSs = (d) => { V.ss = d.v; };
   // links from Targets, the insights and the gate chart: ?cl= / ?co= set the at-risk list's filters, ?to= scrolls to a section; ?tab=programs opens Schemes
-  P.after && P.after.push(() => { if (!/^#\/vpincentives/.test(location.hash || '')) return; const key = location.hash; if (P._viTo === key) return; P._viTo = key; const q = new URLSearchParams(location.hash.split('?')[1] || '');
+  P.after && P.after.push(() => { if (!/^#\/vpincentives/.test(P.curHash())) return; const key = P.curHash(); if (P._viTo === key) return; P._viTo = key; const q = new URLSearchParams(P.curHash().split('?')[1] || '');
     let re = false; if (q.has('cl')) { V.cl = q.get('cl'); re = true; } if (q.has('co')) { V.co = q.get('co'); re = true; } if (q.has('cl') || q.has('co')) { if (!q.has('cl')) V.cl = ''; if (!q.has('co')) V.co = ''; }
     const to = q.get('to') || (q.get('tab') === 'programs' ? 'vi-sch' : ''); if (re && P.render) setTimeout(() => P.render(), 0);
     if (to) setTimeout(() => { const el = document.getElementById(to); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 120); });

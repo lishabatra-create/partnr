@@ -561,6 +561,8 @@
   const ordHref = (h) => { const m = /^#\/order\/([^/?]+)$/.exec(h || ''); return m && P.R && !(P.role && P.role() === 'vp') && P.modals.or2Ord && D.orderById[m[1]] ? m[1] : null; };
   P.openOrder = (id) => { P.A.modal({ n: 'or2Ord', id }); P.render(); };
   try { document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[href^="#/order/"]'); if (!a || a.dataset.act || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; const id = ordHref(a.getAttribute('href')); if (!id) return; e.preventDefault(); e.stopPropagation(); P.openOrder(id); }, true); } catch (e) { /* no DOM */ }
+  /* 24 Dec: the address of the page that is open. On the live site the address bar never changes (useHash is off), so nothing may read location.hash to know the page */
+  P.curHash = () => (P.useHash ? location.hash : P.cur || location.hash) || '';
   P.go = (h) => { const oid = ordHref(h); if (oid) { P.openOrder(oid); return; } if (P.useHash) { if (location.hash === h) P.render(); else location.hash = h; return; } P.cur = h; P.onRoute(); };
   P.href = (patch) => { const R = P.R; const q = Object.assign({}, R.q, patch); return '#/' + R.name + (R.arg ? '/' + R.arg : '') + P.qs(q); };
 

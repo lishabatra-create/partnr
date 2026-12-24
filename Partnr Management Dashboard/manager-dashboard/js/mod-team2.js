@@ -861,7 +861,7 @@
   // sidebar: the single My Team entry (18 Nov: the new version is final)
   try { const fo = P.NAV.find(([g]) => g === 'Field Operations'); if (fo) { const i = fo[1].findIndex((x) => x[0] === 'team?nv=1'); if (i >= 0) fo[1].splice(i, 1); } } /* one My Team entry: it opens the new version */ catch (e) { /* nav not ready */ }
   // the first version's address still works
-  P.route('team2', { title: () => '', render: () => { if (typeof location !== 'undefined') setTimeout(() => { location.hash = '#/team'; }, 0); return ''; } });
+  P.route('team2', { title: () => '', render: () => { if (typeof location !== 'undefined') setTimeout(() => { P.go('#/team'); }, 0); return ''; } });
 })();
 
 /* ===== SE detail (new) · #/se/<id>?nv=1 — 18 Nov 2026, Batch 2 (think.md §3.2). The original SE page is untouched:

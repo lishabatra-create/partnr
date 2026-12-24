@@ -545,7 +545,7 @@
   let tmLastY = 0, tmPrev = null;
   try { window.addEventListener('scroll', () => { tmLastY = window.scrollY; }, { passive: true }); } catch (e) { /* headless */ }
   P.after.push(() => { try {
-    const R = P.R; const key = R.name === 'team' ? 'team|' + (R.q.view || 'all') : R.name; const hash = R.hash || location.hash; const prev = tmPrev; tmPrev = { key, hash };
+    const R = P.R; const key = R.name === 'team' ? 'team|' + (R.q.view || 'all') : R.name; const hash = R.hash || P.curHash(); const prev = tmPrev; tmPrev = { key, hash };
     if (R.name !== 'team' || !prev || !prev.key.startsWith('team|') || prev.hash === hash) return;
     const saved = tmLastY; const sameTab = prev.key === key;
     requestAnimationFrame(() => { const st = document.querySelector('.tm-stick'); if (!st) return; const top = document.querySelector('.top');
@@ -2144,7 +2144,7 @@
   P.after.push(() => { const R = P.R; if (!R || R.name !== 'team' || R.q.to !== 'all' || P.S.tm.toH === R.hash) return; P.S.tm.toH = R.hash;
     const el = document.querySelector('section.tm-all'); if (el) requestAnimationFrame(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' })); });
   // clicking the same KPI card again (unchanged hash) still brings the table back into view
-  document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[href*="to=all"]'); if (!a || a.getAttribute('href') !== location.hash) return; const el = document.querySelector('section.tm-all'); if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, true);
+  document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[href*="to=all"]'); if (!a || a.getAttribute('href') !== P.curHash()) return; const el = document.querySelector('section.tm-all'); if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, true);
   function vAll(ses0, R, base) {
     MODEL = null; model();
     const q = R.q; const qf = QF.some((x) => x[0] === q.qf) ? q.qf : 'all';
@@ -3263,7 +3263,7 @@
   }
   P.A.tmAtNudge = (d) => { const s = D.seById[d.se]; P.S.pop = null; const fn = s.name.split(' ')[0]; const open = (D.beats[s.id] ? D.beats[s.id].visits : []).filter((v) => v.status !== 'done' && v.status !== 'inprogress').length;
     P.S.modal = { n: 'nudge', se: d.se, text: s.att.status === 'nci' ? `Hi ${fn}, I don’t see your check-in yet. Please check in on the app, or let me know if you can’t make it today.` : s.att.status === 'absent' ? `Hi ${fn}, you’re marked absent today and ${open} visits are planned. Please tell me when you can resume.` : on(s) && gpsK(s) !== 'fresh' ? `Hi ${fn}, your location hasn’t updated for a while. Please open the app so your visits sync.` : `Hi ${fn}, ${open} of today’s visits are still open. What’s your plan for the rest of the day?` }; };
-  P.A.tmMap = (d) => { P.S.pop = null; P.S.bt = P.S.bt || { sel: null, mq: '', rp: {}, log: [], cmp: {} }; P.S.bt.sel = d.se; P.S.bt.mq = ''; if (P.S.bx) { Object.assign(P.S.bx, { xv: 'map', sel: d.se, fly: d.se, mf: 'all', mq: '', qf: 'all', af: 'all' }); if (P.S.t['bx-exec']) P.S.t['bx-exec'].q = ''; P.go('#/beat?tab=execution&view=map'); return; } location.hash = '#/beat?tab=map&se=' + d.se; return false; };
+  P.A.tmMap = (d) => { P.S.pop = null; P.S.bt = P.S.bt || { sel: null, mq: '', rp: {}, log: [], cmp: {} }; P.S.bt.sel = d.se; P.S.bt.mq = ''; if (P.S.bx) { Object.assign(P.S.bx, { xv: 'map', sel: d.se, fly: d.se, mf: 'all', mq: '', qf: 'all', af: 'all' }); if (P.S.t['bx-exec']) P.S.t['bx-exec'].q = ''; P.go('#/beat?tab=execution&view=map'); return; } P.go('#/beat?tab=map&se=' + d.se); return false; };
 
   function vAttendance(ses0, R, base) {
     fresh(); const A = (P.S.tm.av = P.S.tm.av || { act: 'all', att: [], q: '', sel: null, stop: null });
@@ -3434,7 +3434,7 @@
   @media (max-width:1100px){.r-team .av-g{grid-template-columns:minmax(0,1fr)}.r-team .av-l{border-right:0;border-bottom:1px solid #eef0f4;max-height:340px}.r-team .av-ras{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media (max-width:640px){.r-team .av-reset{top:336px}.r-team .av-m .bx-mapw{height:380px}.r-team .av-mp{position:static;width:auto;max-width:none;box-shadow:none;border-width:1px 0 0;border-radius:0}.r-team .av-ras{grid-template-columns:minmax(0,1fr)}}
   `);
-  P.C.tmAtGps = (v) => { location.hash = P.href({ gps: v || null }); return false; };
+  P.C.tmAtGps = (v) => { P.go(P.href({ gps: v || null })); return false; };
   const attBulk = [{ l: 'Send attendance follow-up', act: 'tmAtBulkNudge', icon: 'send' }, { l: 'Review affected plans', act: 'tmAtBulkAff', icon: 'route' }];
   P.A.tmAtBulkNudge = (d) => { P.S.modal = { n: 'tmInstr', ids: d.ids, k: 'att:' + D.now.toDateString() }; };
   P.A.tmAtBulkAff = (d) => { P.S.drawer = { n: 'tmAff', ids: d.ids }; };
@@ -4388,7 +4388,7 @@
   P.S.tm.ds = P.S.tm.ds || { lens: 'sales', attn: false };
   // open from Territory Summary: remember where we came from so Back restores grouping, filters and scroll
   const openStore = (id) => {
-    P.S.tm.dsBack = { hash: location.hash || '#/team', y: (typeof window !== 'undefined' ? window.scrollY : 0), grp: P.S.tm.grp, drill: P.S.tm.drill, tq: P.S.tm.tq };
+    P.S.tm.dsBack = { hash: P.curHash() || '#/team', y: (typeof window !== 'undefined' ? window.scrollY : 0), grp: P.S.tm.grp, drill: P.S.tm.drill, tq: P.S.tm.tq };
     P.S.pf.tstore = {}; P.S.tm.ds = { qf: 'all', f: { coh: [], att: [], st: [] } }; // fresh table filters for each store
     P.S.pop = null; P.S.drawer = null; P.go('#/tstore/' + encodeURIComponent(id));
   };

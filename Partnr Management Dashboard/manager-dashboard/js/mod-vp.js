@@ -459,7 +459,7 @@
   // Same global filters as the CM Overview: period segments + cluster · city · dark store; no line under the greeting
   vpRoute('vpcommand', 'Command Centre', command, { kicker: greet, title: () => '', noPeriod: false, periodSeg: true, filters: ['cluster', 'city', 'store'] }); /* 8 Dec user: "Merge into one": the Executive briefing button is gone; its cards live on the Daily briefing page */
   P.vpBriefLines = () => { command(); return P._vpBrief || { lines: [], at: '' }; }; /* the month cards, for the Daily briefing page */
-  P.A.vpBriefGo = (d) => { P.S.modal = null; if (d.href) { location.hash = d.href; return; } P.A.vpEvidence(d); };
+  P.A.vpBriefGo = (d) => { P.S.modal = null; if (d.href) { P.go(d.href); return; } P.A.vpEvidence(d); };
   // As VP, the cluster filter lists all 7 clusters (the CM sees only their own)
   const rowF0 = P.rowF; P.rowF = (name) => { const n = name || (P.R && P.R.name); return role === 'vp' && /^vp/.test(n || '') ? ['cluster', 'city', 'store'] : rowF0(name); }; // 25 Nov: global filters on every VP page
   const fCl = P.FOPTS.cluster.opts; P.FOPTS.cluster.opts = () => (role === 'vp' ? CL.map(([id, cm, , , , , , nse]) => [id, clName(id), id === 'NC1' ? D.ses.length + ' SEs' : nse + ' SEs']) : fCl());

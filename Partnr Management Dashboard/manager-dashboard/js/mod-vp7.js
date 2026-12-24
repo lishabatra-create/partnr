@@ -626,7 +626,7 @@
 
   /* ---- Earnings: CMs first (one row per CM), then the gate split by cohort, then every SE with filters ---- */
   S.i2 = S.i2 || {};
-  P.C.vpI2F = (v, el) => { const q = Object.fromEntries(new URLSearchParams(location.hash.split('?')[1] || '')); delete q.tab; q[el.dataset.k] = v; P.go(i2h(q)); return false; };
+  P.C.vpI2F = (v, el) => { const q = Object.fromEntries(new URLSearchParams(P.curHash().split('?')[1] || '')); delete q.tab; q[el.dataset.k] = v; P.go(i2h(q)); return false; };
   P.vpI2Earn = (R, o) => { const q = (R && R.q) || {};
     const N = P.vpNat(); const A = agg(N.ses);
     const rows = N.cl.map((c) => { const r = agg(c.list || [], 'cl:' + c.id + ':' + (c.list || []).length); return { c, r, share: r.earned / Math.max(1, c.gmv || 0) }; }).sort((x, y) => y.r.riskM - x.r.riskM);

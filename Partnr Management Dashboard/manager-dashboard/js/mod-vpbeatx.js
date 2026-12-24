@@ -97,5 +97,5 @@
     } catch (e) { console.warn('vpbeatx', e); }
     return h; };
   r.__vb = 1;
-  P.after && P.after.push(() => { if (typeof document === 'undefined') return; const m = /[?&]to=([\w-]+)/.exec(location.hash || ''); if (!m || !/^#\/vpbeat/.test(location.hash)) return; const el = document.getElementById('tbl-' + m[1]) || document.getElementById(m[1]); if (el && el.scrollIntoView) setTimeout(() => el.scrollIntoView({ block: 'start', behavior: 'smooth' }), 60); });
+  P.after && P.after.push(() => { if (typeof document === 'undefined') return; const m = /[?&]to=([\w-]+)/.exec(P.curHash()); if (!m || !/^#\/vpbeat/.test(P.curHash())) return; const el = document.getElementById('tbl-' + m[1]) || document.getElementById(m[1]); if (el && el.scrollIntoView) setTimeout(() => el.scrollIntoView({ block: 'start', behavior: 'smooth' }), 60); });
 })();
