@@ -99,7 +99,7 @@
   const naOpen0 = P.A.naOpen; P.A.naOpen = (d) => { const it = find(d.id); if (it && KINDS.has(it.k)) return open(it); return naOpen0(d); };
   // the old record drawers for these cases open the pop-up instead
   const MAP = { discrepancy: (id) => id, acCci: (id) => id, acLoc: (id) => id, cxCase: (id) => String(id).replace(/^B-/, 'CL-'), in2Req: (id) => (items().find((i) => i.k === 'sent' && i.open && i.open.id === id) || {}).id };
-  const drawer0 = P.A.drawer; P.A.drawer = (d) => { /* 23 Dec user: on Incentives & Payouts a payout dispute opens its side sheet (Figma Final · Side sheets); the Action Centre keeps the pop-up */ if (d.n === 'discrepancy' && P.R && P.R.name === 'incentives') return drawer0(d); const f = MAP[d.n]; const it = f && find(f(d.id)); if (it && KINDS.has(it.k)) return open(it); return drawer0(d); };
+  const drawer0 = P.A.drawer; P.A.drawer = (d) => { /* 23 Dec user: on Incentives & Payouts a payout dispute opens its side sheet (Figma Final · Side sheets); the Action Centre keeps the pop-up */ if ((d.n === 'discrepancy' || d.n === 'in2Req') && P.R && P.R.name === 'incentives') return drawer0(d); /* 24 Dec user: requests too */ const f = MAP[d.n]; const it = f && find(f(d.id)); if (it && KINDS.has(it.k)) return open(it); return drawer0(d); };
   const call0 = P.A.acApprove; if (call0) P.A.acApprove = (d) => { const it = find(d.id); if (it && it.k === 'return' && !d.cp) return open(it); return call0(d); };
 
   P.A.cpDo = (d) => { P.S.modal = null; P.S.drawer = null; P.S.drawer = null; P.A.naDecide({ id: d.id, v: d.v }); };

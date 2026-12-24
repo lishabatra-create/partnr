@@ -887,19 +887,37 @@
   const nextAct = (c) => (c.status === 'Draft' ? 'Submit' : /With/.test(c.status) ? (c.by === D.manager.name ? 'Awaiting decision' : 'Track') : c.status === 'Approved' ? (c.scheme ? 'Live' : 'Applied') : '—');
   const rType = (c) => (c.kind === 'drive' ? 'Drive proposal' : c.kind === 'prod' ? 'Product campaign proposal' : 'Scheme change');
   const rArea = (c) => { const sc = c.scheme && scById(c.scheme); if (!sc) return c.area || 'All SEs · scheme-wide'; return `${sc.elig.l} · ${ses0().filter((s) => eligOK(sc, s)).length} SEs`; };
+  /* 24 Dec user: the request side sheet is built from the Figma side sheet parts (Final · Side sheets), like the payout dispute:
+     ID | title, type | created; Request summary (cost, status tag, who it is with); Details; Reason; History; decision buttons in the footer.
+     No CM → VP → Live strip and no Next action row (History and the footer already say both). */
   P.drawers.in2Req = (a) => {
-    const c = D.changeRequests.find((x) => x.id === a.id) || D.changeRequests[0]; const sg = stage(c); const sc = c.scheme && scById(c.scheme);
-    const steps = `<div class="steps">${CHAIN.map((l, i) => `<span class="${i < sg || sg === 2 ? 'done' : i === sg ? 'on' : ''}">${i < sg || sg === 2 ? '✓ ' : ''}${l}</span>`).join('<span class="faint">→</span>')}<span class="faint">→</span><span class="${c.status === 'Approved' ? 'done' : ''}">Live</span></div>`;
-    const mine = c.by === D.manager.name;
-    const foot = c.status === 'Draft' ? `<button class="btn ghost danger" data-act="in2Cr" data-id="${c.id}" data-d="delete">Discard</button><span class="sp"></span>${sc ? `<button class="btn" data-act="in2Propose" data-from="${sc.id}">${sm('edit', 14)}Edit</button>` : ''}<button class="btn primary" data-act="in2Cr" data-id="${c.id}" data-d="submit">${sm('send', 14)}Submit</button>`
-      : c.status === 'With VP' ? `${mine ? `<button class="btn" data-act="in2Cr" data-id="${c.id}" data-d="withdraw">${sm('undo', 14)}Withdraw</button>` : ''}<span class="sp"></span><button class="btn ghost" data-act="in2Cr" data-id="${c.id}" data-d="reject" title="Simulates the approver's decision">Mark rejected (demo)</button><button class="btn ghost" data-act="in2Cr" data-id="${c.id}" data-d="nhok" title="Simulates the VP's decision">Mark approved (demo)</button>`
-      : c.status === 'With VP of Sales' ? `<span class="sp"></span><button class="btn ghost" data-act="in2Cr" data-id="${c.id}" data-d="vpok" title="Simulates the VP's decision">Mark VP approved (demo)</button>`
-      : `<span class="sp"></span>${sc ? `<button class="btn primary" data-act="drawer" data-n="in2Scheme" data-id="${sc.id}">View scheme</button>` : '<button class="btn" data-act="close" data-w="drawer">Close</button>'}`;
+    const c = D.changeRequests.find((x) => x.id === a.id) || D.changeRequests[0]; const sc = c.scheme && scById(c.scheme);
+    const mine = c.by === D.manager.name; const vp = esc(D.manager.reportsTo.name) + ' (VP)';
+    const who = (by) => (by === D.manager.name ? 'you' : esc(by) + (by === D.manager.reportsTo.name || by === D.manager.vp.name ? ' (VP)' : ''));
+    const tag = (t, tone) => `<span class="dc-tag ${tone}">${esc(t)}</span>`;
+    const ST = { Draft: ['Draft', 'grey'], 'With VP': ['With VP', 'blue'], 'With VP of Sales': ['With VP', 'blue'], Approved: ['Approved', 'green'], Rejected: ['Rejected', 'red'], Withdrawn: ['Withdrawn', 'grey'] }[c.status] || [c.status, 'grey'];
+    const side = c.status === 'Draft' ? `Goes to ${vp} when you submit` : /With/.test(c.status) ? `Waiting on ${vp}` : '';
+    const amt = (String(c.impact || '').match(/[+−-]?₹[\d,]+/) || [''])[0];
+    const card = (title, inner, cls = '') => `<section class="dc-sec"><div class="dc-st">${title}</div><div class="dc-card ${cls}">${inner}</div></section>`;
+    const row = (l, v) => `<div class="dc-kv"><span>${l}</span><b>${v}</b></div>`;
+    const area = c.area || (sc ? `${sc.elig.l} · ${ses0().filter((x) => eligOK(sc, x)).length} SEs` : '');
+    const det = [area ? row('Applies to', esc(area)) : '', row('Cost', esc(c.impact) + ' · estimate'), sc ? row('Scheme', `<button type="button" class="linkbtn" data-act="drawer" data-n="in2Scheme" data-id="${sc.id}">${esc(sc.name)}</button> · ${esc(sc.from)} to ${esc(sc.to)}`) : ''].join('');
+    const hk = (n) => (/Reject/.test(n) ? 'r' : /Approv|Activated/.test(n) ? 'g' : /Submit/.test(n) ? 'b' : 'n');
+    const hl = (h) => { const [head, ...rest] = String(h.note).split(/\s+[—·-]\s+/); const t = /Draft/.test(head) ? `Draft saved by ${who(h.by)}` : /Submit/.test(head) ? `Sent to ${vp} by ${who(h.by)}` : `${head} by ${who(h.by)}`; return [t, rest.join(' · ')]; };
+    const hist = `<ol class="dc-tl">${c.history.map((h) => { const [t, sub] = hl(h); return `<li class="${hk(h.note)}"><i></i><div><p><b>${t}</b><time>${esc(h.at)}</time></p>${sub ? `<span>${esc(sub)}</span>` : ''}</div></li>`; }).join('')}</ol>`;
+    const foot = c.status === 'Draft' ? `${sc ? `<button class="btn fg" data-act="in2Propose" data-from="${sc.id}">Edit</button>` : ''}<span class="sp"></span><button class="btn fg danger" data-act="in2Cr" data-id="${c.id}" data-d="delete">Discard</button><button class="btn fg primary" data-act="in2Cr" data-id="${c.id}" data-d="submit">${sm('send', 14)}Submit</button>`
+      : c.status === 'With VP' ? `${mine ? `<button class="btn fg" data-act="in2Cr" data-id="${c.id}" data-d="withdraw">Withdraw</button>` : ''}<span class="sp"></span><button class="btn fg" data-act="in2Cr" data-id="${c.id}" data-d="reject" title="Simulates the VP's decision">Mark rejected (demo)</button><button class="btn fg" data-act="in2Cr" data-id="${c.id}" data-d="nhok" title="Simulates the VP's decision">Mark approved (demo)</button>`
+      : c.status === 'With VP of Sales' ? `<span class="sp"></span><button class="btn fg" data-act="in2Cr" data-id="${c.id}" data-d="vpok" title="Simulates the VP's decision">Mark approved (demo)</button>`
+      : sc ? `<span class="sp"></span><button class="btn fg" data-act="drawer" data-n="in2Scheme" data-id="${sc.id}">View scheme</button>` : '';
     return {
-      title: esc(c.title), sub: `${esc(c.id)} · ${rType(c)} · ${esc(c.by)} · ${esc(c.at)}`, wide: true,
-      body: `<i class="in2-mk"></i><div class="row wrap">${P.badge(c.status, RT[c.status])}${P.badge('Approver: ' + esc(approver(c)), 'out')}</div>${steps}
-        ${P.kvList([['Area / SEs', esc(rArea(c))], ['Reason', esc(c.reason)], ['Est. financial impact', `<b>${esc(c.impact)}</b> ${P.illus('Estimate')}`], sc ? ['Scheme', `<button type="button" class="linkbtn" data-act="drawer" data-n="in2Scheme" data-id="${sc.id}">${esc(sc.name)}</button> · ${esc(sc.reward)} · ${esc(sc.from)}–${esc(sc.to)}`] : null, ['Next action', nextAct(c)]])}
-        <div><div class="sec-t">Approval timeline</div>${P.timeline(c.history.map((h) => ({ t: h.at, h: `<b>${esc(h.by)}</b> · ${esc(h.note)}`, c: /Reject/.test(h.note) ? 'r' : /Approv/.test(h.note) ? 'g' : '' })))}</div>`,
+      title: `${esc(c.id)}<span class="dc-pipe" aria-hidden="true"></span>${esc(c.title)}`,
+      sub: `<span class="dc-sub">${rType(c)}<span class="dc-pipe" aria-hidden="true"></span>Created ${mine ? '' : 'by ' + esc(c.by) + ' '}${esc(c.at)}</span>`,
+      body: `<div class="dc2">
+        ${card('Request summary', `${amt ? `<b class="dc-amt">${esc(amt)}</b>` : ''}${tag(ST[0], ST[1])}<span class="sp"></span>${side ? `<span class="dc-own">${side}</span>` : ''}`, 'dc-row')}
+        ${card('Details', det)}
+        ${card('Reason', `<p class="dc-q">${esc(c.reason)}</p>`)}
+        ${card('History', hist)}
+      </div>`,
       foot,
     };
   };
