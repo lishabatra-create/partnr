@@ -625,8 +625,8 @@
         { k: 'cin', l: 'SEs checked in', num: 1, v: (r) => (r.A.sch ? r.A.cin / r.A.sch : 0), r: (r) => cinCell(r.A), tip: 'Checked in / scheduled to work (an average per working day for longer periods)' },
         { k: 'gmv', l: 'GMV', num: 1, v: (r) => r.gmv, r: (r) => vt(r.gmv, r.tgt, P.inr), tip: 'GMV / the target expected by now' },
         { k: 'pg', l: 'Partnr GMV', num: 1, v: (r) => r.pg, r: (r) => vt(r.pg, r.pt, P.inr), tip: 'Partnr GMV / the Partnr target expected by now' },
-        { k: 'q', l: 'Qualifying orders', num: 1, v: (r) => r.q, r: (r) => vn(r.q, r.qt), tip: 'Orders of ₹1,500 or more, not cancelled or returned / target expected by now' },
-        { k: 'nw', l: 'New customers', num: 1, v: (r) => r.nw, r: (r) => vn(r.nw, r.nt), tip: 'First-time customers / target expected by now' },
+        { k: 'q', l: 'Qualifying', num: 1, v: (r) => r.q, r: (r) => vn(r.q, r.qt), tip: 'Orders of ₹1,500 or more, not cancelled or returned / target expected by now' },
+        { k: 'nw', l: 'New', num: 1, v: (r) => r.nw, r: (r) => vn(r.nw, r.nt), tip: 'First-time customers / target expected by now' },
         { k: 'rc', l: 'Reactivated', num: 1, v: (r) => r.rc, r: (r) => vn(r.rc, r.rt), tip: 'Customers who ordered again after a long gap / target expected by now' },
         { k: 'p', l: 'Pace', v: (r) => (r.p == null ? 9 : r.p), r: (r) => paceCell(r.p), tip: PACE_TIP, w: '150px' },
       ];

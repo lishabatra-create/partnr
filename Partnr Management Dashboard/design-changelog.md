@@ -6,6 +6,12 @@ Every visual or content change to the prototype gets one line here: date, page, 
 
 A Claude line always says why the change was made. Older changes (before 30 Nov) were never logged; the two found on 30 Nov are listed at the end.
 
+## 24 Dec 2026 · My Team: space after the first column (CM)
+
+- **You:** In All SEs, GMV was touching the line after the SE column. It now starts 20 from the line, in the header and every row, and the GMV column is wider so it stays clear of Partnr GMV.
+- **Claude:** A hovered row is one colour from edge to edge (the SE column was grey, the rest blue).
+- **Claude:** Territory summary headers were cut off ("Qualifying ord"). They now read Qualifying and New, the same as All SEs, and show in full.
+
 ## 24 Dec 2026 · My Team: KPI cards count whole people and open the list of SEs (CM)
 
 - **You:** "Why is it 1.8 not checked in". For periods longer than a day the cards showed a daily average with decimals. People are now always whole numbers, and Checked in + Not checked in always add up to the number scheduled.
