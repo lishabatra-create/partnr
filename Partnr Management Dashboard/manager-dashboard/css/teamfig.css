@@ -264,3 +264,26 @@ body .app.r-team .main :is(#tbl-tm-roster, .t4-tc) table.t tr > :is(th, td):firs
 body .app.r-team .main #tbl-tm-roster table.t:not(#x) tr > :is(th, td):nth-child(2):not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { padding-left: 20px !important; }
 body .app.r-team .main #tbl-tm-roster table.t thead th:nth-child(2):not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { width: 164px !important; }
 body .app.r-team .main .t4-tc table.t thead th:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { max-width: none !important; }
+
+/* ===== 24 Dec user: Today's beat execution, more informational (Beat Plans) ===== */
+/* same frame as My Team · All SEs: one-row headers, SE stays on the left and the buttons on the right while the table scrolls */
+body .app.r-beat .main #tbl-bx-exec .tscroll:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { overflow-x: auto !important; }
+body .app.r-beat .main #tbl-bx-exec table.t:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { width: 100% !important; min-width: 0 !important; }
+body .app.r-beat .main #tbl-bx-exec table.t thead th:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { white-space: nowrap !important; width: auto !important; max-width: none !important; }
+body .app.r-beat .main #tbl-bx-exec table.t tr > :is(th, td):not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { padding-left: 0 !important; padding-right: 16px !important; }
+body .app.r-beat .main #tbl-bx-exec table.t tr > :is(th, td):first-child:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { position: sticky !important; left: 0 !important; z-index: 3 !important; padding-left: 16px !important; box-shadow: inset -1px 0 0 #e9ecf1 !important; }
+body .app.r-beat .main #tbl-bx-exec table.t tr > :is(th, td):nth-child(2):not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { padding-left: 20px !important; }
+body .app.r-beat .main #tbl-bx-exec table.t tr > :is(th, td):last-child:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { position: sticky !important; right: 0 !important; z-index: 3 !important; padding: 0 16px !important; box-shadow: inset 1px 0 0 #e9ecf1 !important; }
+body .app.r-beat .main #tbl-bx-exec table.t thead th:is(:first-child, :last-child):not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { background: #f4f8ff !important; z-index: 4 !important; }
+body .app.r-beat .main #tbl-bx-exec table.t tbody td:is(:first-child, :last-child):not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { background: #fff !important; }
+body .app.r-beat .main #tbl-bx-exec table.t tbody tr:has(.b2-s.ns) > td:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { background: #fdf6f6 !important; }
+body .app.r-beat .main #tbl-bx-exec table.t tbody tr:hover > td:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x), body .app.r-beat .main #tbl-bx-exec table.t tbody tr:has(.b2-s.ns):hover > td:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { background: #f4f8ff !important; }
+body .app.r-beat .main #tbl-bx-exec .b2-in:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { display: flex !important; flex-direction: column; gap: 2px; }
+body .app.r-beat .main #tbl-bx-exec .b2-in small:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { font: 400 12px/18px Poppins, Inter, sans-serif !important; color: #6b7280 !important; }
+body .app.r-beat .main #tbl-bx-exec .b2-noin:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { color: #6b7280 !important; }
+body .app.r-beat .main #tbl-bx-exec .t4-pcr:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { display: flex; align-items: center; gap: 8px; }
+body .app.r-beat .main #tbl-bx-exec .t4-pc small:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { display: none !important; }
+/* sort arrow shows on hover and on the sorted column only, as in All SEs, and takes no room */
+body .app.r-beat .main #tbl-bx-exec table.t th .ar:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { display: inline-block !important; width: 0 !important; margin-left: 2px !important; overflow: visible !important; opacity: 0 !important; }
+body .app.r-beat .main #tbl-bx-exec table.t th:is(:hover, .sorted) .ar:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { opacity: .7 !important; }
+body .app.r-beat .main .bx-th .bx-sub:not(#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x#x) { margin: 2px 0 0 !important; font: 400 12px/18px Poppins, Inter, sans-serif !important; color: #6b7280 !important; }

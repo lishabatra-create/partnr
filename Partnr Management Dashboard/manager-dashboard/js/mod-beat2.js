@@ -221,18 +221,29 @@
     if (now < st || ci > st) return { min: 0, on: false }; const end = Math.min(now, tMin(s.att.out) || now, st + len); return { min: Math.max(0, end - st), on: now < st + len && !s.att.out }; };
   const offTxt = (s) => ({ nci: 'Not checked in', absent: 'Absent', leave: 'On leave', off: 'Weekly off' }[(s.att || {}).status] || '');
   const dash = '<span class="b2-dash">–</span>';
+  /* 24 Dec user: "more informational: visits done, calls done, orders placed and the KPI number targets, how they are doing; headers should be
+     understandable and specific to the beat plan". Every number reads done / planned (or so far / today's target), one header per number.
+     Order: how the beat is going, the work, what it brought in, then the attendance. Check-out and break now sit under the check-in time. */
+  const orderT = (s) => (s.target && s.target.gmv ? Math.max(1, Math.round((s.target.orders || 0) * P.pv(s, 'tgt', P.per().cur) / s.target.gmv)) : 0);
+  const inrT = (s, m, t) => { const a = P.pv(s, m, P.per().cur), b = P.pv(s, t, P.per().cur); return b ? `<span class="t2-vt"><b>${P.inr(a)}</b><small>/ ${P.inr(b)}</small></span>` : dash; };
+  const foOf = (s) => { const xs = vis(s).filter((v) => v.type === 'first_order'); return { n: xs.length, won: xs.filter((v) => v.status === 'done' && v.interaction && ordOf((D.intById || {})[v.interaction] || {})).length }; };
+  const inCell = (s) => { if (!onDuty(s)) return `<span class="b2-tm b2-noin">${offTxt(s) || 'Not checked in'}</span>`; const b = brk(s);
+    const sub = s.att.out ? `Checked out ${esc(clk2(s.att.out))}` : b && b.on ? `On break, ${P.num(b.min)} min` : b && b.min ? `Break ${P.num(b.min)} min` : 'No break yet';
+    return `<span class="b2-in"><span class="b2-tm${s.att.status === 'late' ? ' late' : ''}" title="${s.att.status === 'late' ? 'Checked in late' : 'Checked in on time'}">${esc(clk2(s.att.time))}</span><small>${sub}</small></span>`; };
+  const pace = (s) => (away(s) || !P.t4pace ? null : P.t4pace.sePace(s));
   function execCols() {
     return [
-      { k: 'name', l: 'SE', v: (s) => s.name, r: (s) => { const w = whyTxt(s); return `${who(s, esc(s.cohort === 'None' ? 'No cohort' : s.cohort + ' cohort'))}${w ? `<span class="b2-why" hidden>${w}</span>` : ''}`; } },
-      { k: 'store', l: 'Dark store', v: (s) => P.storeName(s.store), r: (s) => esc(P.storeName(s.store).replace(/ \(.*\)/, '')) },
-      { k: 'ci', l: 'Check‑in', v: (s) => (onDuty(s) ? tMin(s.att.time) : 9999), r: (s) => (onDuty(s) ? `<span class="b2-tm${s.att.status === 'late' ? ' late' : ''}" title="${s.att.status === 'late' ? 'Checked in late' : 'Checked in'}">${esc(clk2(s.att.time))}</span>` : dash), tip: 'Check-in time today' },
-      { k: 'co', l: 'Check‑out', v: (s) => (onDuty(s) && s.att.out ? tMin(s.att.out) : 9999), r: (s) => (!onDuty(s) ? dash : s.att.out ? `<span class="b2-tm">${esc(clk2(s.att.out))}</span>` : '<span class="b2-open">In field</span>'), tip: 'Check-out time today · In field: not checked out yet' },
-      { k: 'bk', l: 'Break', v: (s) => { const b = brk(s); return b ? b.min : -1; }, r: (s) => { const b = brk(s); if (!b) return dash; if (b.on) return `<span class="b2-tm">${P.num(b.min)} min</span><small class="b2-onb">On break</small>`; return b.min ? `<span class="b2-tm">${P.num(b.min)} min</span>` : '<span class="b2-dash">None yet</span>'; }, tip: 'Break time taken today' },
-      { k: 'vi', l: 'Visits', v: (s) => vis(s).filter((v) => v.status === 'done').length, r: (s) => fr(vis(s).filter((v) => v.status === 'done').length, vis(s).length), tip: 'Done / planned today' },
-      { k: 'ca', l: 'Calls', v: callsDone, r: (s) => fr(callsDone(s), plCalls(s)), tip: 'Done / planned today' },
-      { k: 'pr', l: 'Priority', tip: 'Priority visits done / planned', v: (s) => vis(s).filter((v) => v.prio === 'High' && v.status === 'done').length, r: (s) => { const pr = vis(s).filter((v) => v.prio === 'High'); return fr(pr.filter((v) => v.status === 'done').length, pr.length); }, tip: 'High-priority visits done / planned today' },
-      { k: 'or', l: 'Orders', v: ordersToday, r: (s) => `<span class="t2-n">${P.num(ordersToday(s))}</span>`, tip: 'Orders taken on today’s visits and calls' },
-      { k: 'st', l: 'Status', v: (s) => B2ST(s)[2], r: (s) => { const x = B2ST(s); return `<span class="b2-s ${x[1]}" title="${esc(st(s)[2] || '')}">${x[0]}</span>`; }, tip: 'Not started: visits already due and no check-in · Behind: fewer visits done than due by now · On schedule · Done · Off today: leave, weekly off or no plan' },
+      { k: 'name', l: 'SE', v: (s) => s.name, r: (s) => { const w = whyTxt(s); return `${who(s, esc(P.storeName(s.store).replace(/ \(.*\)/, '')))}${w ? `<span class="b2-why" hidden>${w}</span>` : ''}`; } },
+      { k: 'st', l: 'Beat status', v: (s) => B2ST(s)[2], r: (s) => { const x = B2ST(s); return `<span class="b2-s ${x[1]}" title="${esc(st(s)[2] || '')}">${x[0]}</span>`; }, tip: 'Behind: fewer visits done than planned by now. Not started: visits are due but there is no check-in. Off today: leave, weekly off or no plan.' },
+      { k: 'vi', l: 'Visits done', v: (s) => vis(s).filter((v) => v.status === 'done').length, r: (s) => fr(vis(s).filter((v) => v.status === 'done').length, vis(s).length), tip: 'Visits done / visits in today’s beat plan' },
+      { k: 'ca', l: 'Calls done', v: callsDone, r: (s) => fr(callsDone(s), plCalls(s)), tip: 'Calls done / calls in today’s beat plan' },
+      { k: 'pr', l: 'Priority visits', v: (s) => vis(s).filter((v) => v.prio === 'High' && v.status === 'done').length, r: (s) => { const pr = vis(s).filter((v) => v.prio === 'High'); return fr(pr.filter((v) => v.status === 'done').length, pr.length); }, tip: 'Priority visits done / planned today: follow-ups, reorders and first orders the AI marked as high priority' },
+      { k: 'or', l: 'Orders placed', v: ordersToday, r: (s) => (away(s) ? dash : fr(ordersToday(s), orderT(s))), tip: 'Orders placed on today’s visits and calls / today’s order target' },
+      { k: 'fo', l: 'First orders', v: (s) => foOf(s).won, r: (s) => { const f = foOf(s); return fr(f.won, f.n); }, tip: 'New shops that placed their first order / first-order visits planned today' },
+      { k: 'gm', l: 'GMV', v: (s) => P.pv(s, 'gmv', P.per().cur), r: (s) => (away(s) ? dash : inrT(s, 'gmv', 'tgt')), tip: 'GMV so far today / today’s GMV target. Includes orders customers placed on their own.' },
+      { k: 'pg', l: 'Partnr GMV', v: (s) => P.pv(s, 'partnr', P.per().cur), r: (s) => (away(s) ? dash : inrT(s, 'partnr', 'ptgt')), tip: 'Partnr GMV so far today / today’s Partnr GMV target' },
+      { k: 'pc', l: 'Target pace', v: (s) => { const p = pace(s); return p == null ? -1 : p; }, r: (s) => { const p = pace(s); return p == null ? dash : P.t4pace.cell(p); }, tip: P.t4pace ? P.t4pace.tip : '' },
+      { k: 'ci', l: 'Check‑in', v: (s) => (onDuty(s) ? tMin(s.att.time) : 9999), r: inCell, tip: 'Check-in time today, with break time or check-out under it' },
       { k: 'menu', l: 'Action', nosort: 1, r: (s) => (away(s) || !vis(s).length ? '' : `<span class="t2-acts" data-stop="1"><button type="button" class="t2-ib" data-act="call" data-se="${s.id}" title="Call ${esc(first(s))}" aria-label="Call ${esc(s.name)}">${ic('phone', 15)}</button><button type="button" class="t2-ib" data-act="modal" data-n="nudge" data-ses="${s.id}" title="Send ${esc(first(s))} a nudge" aria-label="Send ${esc(s.name)} a nudge">${ic('send', 15)}</button></span>`) },
     ];
   }
@@ -677,6 +688,5 @@
   body .app.r-beat .b2-dash{color:#8a93a8;white-space:nowrap}
   body .app.app.r-beat #main #tbl-bx-exec table.t:not(#a):not(#b){width:100%!important;min-width:1040px!important}
   body .app.app.r-beat #main #tbl-bx-exec table.t :is(th,td):not(#a):not(#b){padding-left:14px!important;padding-right:14px!important}
-  body .app.app.r-beat #main #tbl-bx-exec table.t thead th:not(#a):not(#b):not(#c){white-space:normal!important;line-height:16px!important;vertical-align:middle}
-  body .app.app.r-beat #main #tbl-bx-exec table.t thead th:nth-child(8):not(#a):not(#b){width:84px;max-width:84px}`);
+  body .app.app.r-beat #main #tbl-bx-exec table.t thead th:not(#a):not(#b):not(#c){white-space:nowrap!important;line-height:16px!important;vertical-align:middle}`);
 })();
