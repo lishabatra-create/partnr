@@ -18,6 +18,10 @@ Checked every case side sheet against the ux-writing and design-ux-copy guides a
 - Escalate to VP shows only on money decisions (returns, warranty, pay claims), safety and overdue decisions.
 - Demo data fixed: pay claim at stake now matches the claim; GPS claims no longer show a pay reason; return-rate case no longer shows 9% and 14% together.
 
+## 24 Dec 2026 · Page titles: no "Amit Joshi · CM" line (CM)
+
+- **You:** The small "Amit Joshi · CM" line above page titles is removed on every CM page. Real breadcrumbs (for example My Team / Prateek Jain) still show. It had come back on 23 Dec when the breadcrumb styling forced every kicker visible.
+
 ## 23 Dec 2026 · Figma: pop-ups with real content, case side sheets
 
 - **You:** Pop-up content was cut off in Figma. Swapped-in content kept the placeholder's 148 px height. Every Pop-up instance now grows with its content, and the global Pop-up no longer clips it.
