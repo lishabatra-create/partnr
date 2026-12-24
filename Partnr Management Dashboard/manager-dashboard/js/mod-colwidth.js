@@ -41,7 +41,9 @@
     const box = t.parentElement.clientWidth; const fits = t.getBoundingClientRect().width <= box + 1;
     if (c && body) { const tmp = document.createElement('tbody'); tmp.innerHTML = c; [...tmp.rows].forEach((r) => { if (r.cells.length === hr.cells.length) { body.appendChild(r); add.push(r); } }); if (add.length && P.partsFigma) { try { P.partsFigma(); } catch (e) { /* tags keep their first look */ } } }
     if (fits && add.length && t.getBoundingClientRect().width > box + 1) add.forEach((r) => [...r.cells].forEach((x) => x.classList.add('cw-wrap'))); // a table that fits its card keeps fitting: the longest values wrap
-    const w = [...hr.cells].map((x) => x.getBoundingClientRect().width); const tw = t.getBoundingClientRect().width;
+    /* 24 Dec: a pop-up zooms open, and measuring during the zoom made its table 2% too narrow (a white strip on the right): take the zoom out */
+    const sc = !document.body.classList.contains('role-vp') && t.offsetWidth ? t.getBoundingClientRect().width / t.offsetWidth : 1;
+    const w = [...hr.cells].map((x) => x.getBoundingClientRect().width / sc); const tw = t.getBoundingClientRect().width / sc;
     add.forEach((r) => r.remove()); ars.forEach(([a, x]) => { a.textContent = x; });
     return w.every((x) => x > 0) ? { w, tw } : null;
   };
