@@ -173,7 +173,7 @@
   function foot(it) {
     const open = !NA.fin(it.out); const mine = NA.isMine(it);
     if (!open) return `<span class="sp"></span><button type="button" class="btn" data-act="close" data-w="drawer">Close</button>`;
-    const B = []; const btn = (b, cls) => NA.btn(Object.assign({}, b, { cls, l: relabel(b, it) }), '');
+    const B = []; const btn = (b, cls) => NA.btn(Object.assign({}, b, { cls, l: relabel(b, it) }), '').replace(/(class="[^"]*?)\b(xs|sm)\b/g, '$1').replace(/\s{2,}/g, ' '); /* 24 Dec user: every footer button is the normal size */
     const escB = showEsc(it) && !(it.btn && /Esc/i.test(it.btn.act + it.btn.l)) ? `<button type="button" class="btn" data-act="naEsc" data-id="${esc(it.id)}">Escalate to VP</button>` : '';
     const res = (l, cls) => `<button type="button" class="btn ${cls || ''}" data-act="naRes" data-id="${esc(it.id)}" data-v="resolved">${esc(l)}</button>`;
     if (it.dec && mine) { const [r, a] = DEC(it); B.push(`<button type="button" class="btn danger fill" data-act="naDecide" data-id="${esc(it.id)}" data-v="reject">${esc(r)}</button>`); B.push(`<button type="button" class="btn primary" data-act="naDecide" data-id="${esc(it.id)}" data-v="approve">${esc(it.role === 'Forward' ? 'Forward to VP' : a)}</button>`); }
