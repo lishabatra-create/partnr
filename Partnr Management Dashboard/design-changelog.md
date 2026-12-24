@@ -6,6 +6,10 @@ Every visual or content change to the prototype gets one line here: date, page, 
 
 A Claude line always says why the change was made. Older changes (before 30 Nov) were never logged; the two found on 30 Nov are listed at the end.
 
+## 24 Dec 2026 · Beat Plans & Field: always opens on Today, with progress bars (CM)
+
+- **You:** "Beat plan KPIs should show progress bars". On the live site, Beat Plans opened an old month-history page (Visit progress, SEs below plan…) after any page was set to MTD or another longer period. That page is not the approved design and has no bars. Beat Plans now always opens on Today's beats, with the approved KPI cards: Visits done, Priority visits done and First orders won have a bar in their status colour. Orders from beats has no target, so no bar.
+
 ## 24 Dec 2026 · My Team: space after the first column (CM)
 
 - **You:** In All SEs, GMV was touching the line after the SE column. It now starts 20 from the line, in the header and every row, and the GMV column is wider so it stays clear of Partnr GMV.

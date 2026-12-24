@@ -18,7 +18,7 @@
   rc.title = () => '';
   rc.actions = (R) => (R && R.arg ? '' : `<button type="button" class="btn sm" data-act="bxCalOpen">${ic('calendar', 14)}Beat plan calendar</button>`); // 19 Nov user: the CTA sits top right on every Beat Plans tab // 19 Nov comment: no "Today’s field execution across 48 SEs" line under the page title
   if (!P._b2per) { P._b2per = 1;
-    const onBeat = () => /^#\/beat(\?|\/|$)/.test(location.hash || '');
+    const onBeat = () => /^#\/beat(\?|\/|$)/.test((P.useHash ? location.hash : P.cur || location.hash) || ''); /* 24 Dec: on the live site the address does not follow a click, so read the page from P.cur; without this Beat Plans opened as month history after My Team was set to MTD */
     const asToday = (fn) => function () { if (onBeat() && P.S && P.S.f && P.S.f.period !== 'today') { const s0 = P.S.f.period; P.S.f.period = 'today'; try { return fn.apply(this, arguments); } finally { P.S.f.period = s0; } } return fn.apply(this, arguments); };
     P.per = asToday(P.per); // shared period helper
     if (P.render) P.render = asToday(P.render); // the whole page (route, pop-ups, drawers) renders as Today; mod-beat.js reads the period directly
