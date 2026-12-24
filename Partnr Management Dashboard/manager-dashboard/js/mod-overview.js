@@ -112,7 +112,7 @@
   /* ---------- 3b · Needs your attention: "What only I can clear, and what is most urgent?" ---------- */
   const TAB_OF = { approve: ['return', 'disc', 'reassign', 'visitreq', 'issue', 'closed', 'pool', 'complaint', 'leave', 'kyc', 'cci', 'pipact', 'nudgeesc'], people: ['nci', 'achk', 'absent3', 'idle4', 'lowvisits', 'missed', 'late', 'behind15', 'tcall', 'twa', 'tgrp', 'pipflag', 'retse', 'cancels', 'behind', 'loc'] };
   const SKIP = new Set(['war', 'sysnudge', 'evidgrp', 'behindgrp', 'followup', 'gps', 'short', 'evidence', 'cancel', 'lapse', 'hvrisk']);
-  const LANES = [['approve', 'Approve', '', 'Review'], ['verify', 'Verify', '', 'Verify'], ['people', 'Call SEs', '', 'Open']]; // 24 Nov user: each line is an action
+  const LANES = [['approve', 'Approve', '', 'Review'], ['verify', 'Verify', '', 'Review'], ['people', 'Call SEs', '', 'Review']]; // 24 Nov user: each line is an action · 24 Dec user: every row button says Review
   // 24 Nov user: one "who or what" line per issue, whatever it is about (SEs, customers or dark stores), with a matching icon
   const kindOf = (i) => (i.mech || i.cat === 'returns' ? 'cust' : !i.se && i.area === 'orders' ? 'store' : 'se');
   const nameOf = (i, k) => (k === 'se' ? (D.seById[i.se] || {}).name : k === 'cust' ? ((D.mechById || {})[i.mech] || {}).name || String(i.sub || '').split(' · ')[0] : String(i.title || '').split(' · ')[0]);
@@ -171,7 +171,7 @@
     const tot = { on: 0, slight: 0, behind: 0 }; S.forEach((s) => { tot[bOf(s)]++; });
     const low = S.slice().sort((a, b) => paceOf([a]) - paceOf([b])).slice(0, 3);
     const ai = `${B(P.num(tot.behind))} ${tot.behind === 1 ? 'SE is' : 'SEs are'} behind ${esc(R.lab)}. Furthest behind: ${low.map((s) => `${esc(s.name)} (${esc(cOf(s))}, ${P.pct(paceOf([s]))})`).join(', ')}.`;
-    const hd = head('Team health', '', `${L0 === 'city' ? `<span class="pseg ov-seg" role="tablist" aria-label="Show by">${[['city', 'Cities'], ['store', 'Dark stores']].map(([v, l]) => `<button type="button" role="tab" aria-selected="${L === v}" class="${L === v ? 'on' : ''}" data-act="ovThl" data-v="${v}">${l}</button>`).join('')}</span>` : ''}${askAi(ai, withGeo('#/team?nv=1'))}${va(withGeo('#/team?nv=1'), 'Open My Team')}`);
+    const hd = head('Team health', '', `${L0 === 'city' ? `<span class="pseg ov-seg" role="tablist" aria-label="Show by">${[['city', 'Cities'], ['store', 'Dark stores']].map(([v, l]) => `<button type="button" role="tab" aria-selected="${L === v}" class="${L === v ? 'on' : ''}" data-act="ovThl" data-v="${v}">${l}</button>`).join('')}</span>` : ''}${askAi(ai, withGeo('#/team?nv=1'))}`); /* 24 Dec user: no View all on Team health */
     const href = (x) => (L === 'se' ? `#/se/${x.id}?nv=1` : withGeo('#/team?nv=1&' + (L === 'store' ? 'store' : 'city') + '=' + x.id));
     const bar = (c, n) => `<span class="ov-hb">${BAND3.map(([k, l, col]) => (c[k] ? `<i style="flex:${c[k] / n};background:${col}" title="${esc(l)}: ${c[k]} SE${c[k] === 1 ? '' : 's'}">${c[k]}</i>` : '')).join('')}</span>`;
     return card(6, 'ov-th3', `${hd}

@@ -592,3 +592,8 @@ body .drawer:has(> .db > .cp) > .db:not(#a):not(#b):not(#c) { padding: 24px !imp
 body .drawer:has(> .db > .cp) > .df:not(#a):not(#b):not(#c) { padding: 16px 24px !important; gap: 8px !important; justify-content: flex-end !important; }
 body :is(.modal, .drawer) > .df > .sp + .btn:not(.primary):not(.danger):not(#a) { margin-left: 0; }
 body :is(.modal, .drawer) > .df > .cp-left:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) { order: -2 !important; }
+
+/* 24 Dec user: Overview. Every Field activity percentage sits at the right edge (red ones were next to the numbers);
+   Needs your attention header gets the same height as Field activity and Team health, so all three titles start at the same height. */
+.pt-on .app .ov-bl:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) .v > em { margin-left: auto !important; display: inline-block !important; width: auto !important; text-align: right !important; }
+body .app .ov .cc5.ov-na > .c5-h:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) { min-height: 43px !important; align-items: center !important; }
