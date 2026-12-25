@@ -1,0 +1,17 @@
+/* Wireframe layout helpers. Layout only: every spacing, colour and type value is a design-system token.
+   Everything visual comes from tokens.css, base.css and components.css. */
+.wf-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); }
+.wf-sb { justify-content: space-between; }
+.wf-stack { display: flex; flex-direction: column; gap: var(--space-16); min-width: 0; }
+.wf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--wf-min, 180px)), 1fr)); gap: var(--space-16); }
+/* spans on the 12-column grid (.ds-grid-12); they stack at 1100 and below like .ds-pair */
+.wf-s4 { grid-column: span 4; } .wf-s5 { grid-column: span 5; } .wf-s6 { grid-column: span 6; } .wf-s7 { grid-column: span 7; } .wf-s8 { grid-column: span 8; }
+@media (max-width: 1100px) { .ds-grid-12 > [class*="wf-s"] { grid-column: 1 / -1; } }
+/* the detail card beside the Home list stays in view under the sticky top bar */
+.wf-sticky { position: sticky; top: calc(var(--size-topbar) + var(--space-16)); }
+.wf-hr { display: flex; flex-direction: column; gap: var(--space-8); padding-top: var(--space-16); border-top: 1px solid var(--color-border-subtle); }
+.wf-list { margin: 0; padding-left: var(--space-20); display: flex; flex-direction: column; gap: var(--space-6); font: var(--text-body); color: var(--color-text-primary); }
+/* one grey line under a card title (Small, text-secondary) */
+.wf-sub { margin-top: var(--space-4); font: var(--text-small); letter-spacing: var(--tracking-small); color: var(--color-text-secondary); }
+.ds-card a:not([class]) { color: var(--color-text-brand); }
+.wf-row > .ds-field { flex: 1 1 160px; }
