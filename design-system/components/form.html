@@ -1,0 +1,79 @@
+<!--
+COMPONENT: Form controls (Field, Text input, Select / dropdown, Search, Textarea, Checkbox, Switch)
+Use: every input is 40 tall with an 8 corner. A label (12 medium) sits 4 above; helper text (12 regular) 4 below.
+Required fields carry a red asterisk; optional fields say "Optional" after the label.
+Focus and open: blue border + 3px pale-blue ring. Invalid: red border.
+-->
+<style>
+.ds-field { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+.ds-label { font: var(--text-small-strong); letter-spacing: var(--tracking-small-strong); color: var(--color-text-primary); }
+.ds-label .req { margin-left: var(--space-2); color: var(--color-danger-text); font-weight: var(--font-weight-medium); }
+.ds-label .opt { margin-left: var(--space-4); color: var(--color-text-secondary); font-weight: var(--font-weight-regular); }
+.ds-help { font: var(--text-small); letter-spacing: 0; color: var(--color-text-secondary); }
+.ds-form { display: flex; flex-direction: column; gap: var(--space-16); }
+.ds-form-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-16); align-items: start; }
+@media (max-width: 560px) { .ds-form-2 { grid-template-columns: minmax(0, 1fr); } }
+
+.ds-input, .ds-select {
+  width: 100%; height: var(--size-control); padding: 0 var(--space-12);
+  border: 1px solid var(--color-border-control); border-radius: var(--radius-control);
+  background-color: var(--color-surface); color: var(--color-text-primary);
+  font: var(--text-body); letter-spacing: var(--tracking-body); outline: none; box-shadow: none;
+}
+.ds-input::placeholder, .ds-textarea::placeholder { color: var(--color-text-placeholder); opacity: 1; }
+.ds-input:focus, .ds-textarea:focus, .ds-select:focus, .ds-select[aria-expanded="true"] { border-color: var(--color-border-focus); box-shadow: var(--shadow-focus); }
+.ds-input:disabled, .ds-textarea:disabled, .ds-select:disabled { border-color: var(--color-border-subtle); background-color: var(--color-surface-subtle); color: var(--color-text-secondary); }
+.ds-input[aria-invalid="true"], .ds-textarea[aria-invalid="true"], .ds-select[aria-invalid="true"] { border-color: var(--color-danger-input); }
+
+/* Select / dropdown trigger: value on the left, 20 chevron on the right; empty = placeholder grey */
+.ds-select { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); text-align: left; cursor: pointer; }
+.ds-select > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ds-select.is-empty > span { color: var(--color-text-placeholder); }
+.ds-select > svg { width: var(--size-icon-lg); height: var(--size-icon-lg); color: var(--color-icon-primary); }
+
+/* Search: icon 20 inside at 12, text starts at 40 */
+.ds-search { position: relative; display: block; }
+.ds-search > svg { position: absolute; left: var(--space-12); top: 50%; transform: translateY(-50%); width: var(--size-icon-lg); height: var(--size-icon-lg); color: var(--color-icon-primary); pointer-events: none; }
+.ds-search > .ds-input { padding-left: var(--space-40); }
+.ds-search > kbd { position: absolute; right: var(--space-12); top: 50%; transform: translateY(-50%); padding: 1px var(--space-6);
+  border: 1px solid var(--color-border-subtle); border-radius: var(--radius-option); background: var(--color-surface);
+  font: var(--text-figure-s); color: var(--color-text-placeholder); }
+
+.ds-textarea { width: 100%; min-height: 96px; padding: var(--space-12) var(--space-16); resize: vertical;
+  border: 1px solid var(--color-border-control); border-radius: var(--radius-control); background: var(--color-surface);
+  font: var(--text-body); color: var(--color-text-primary); outline: none; }
+
+/* Checkbox: brand blue tick (native control with accent colour) */
+.ds-check { display: inline-flex; align-items: center; gap: var(--space-8); font: var(--text-body); cursor: pointer; }
+.ds-check input { width: var(--size-icon-sm); height: var(--size-icon-sm); margin: 0; accent-color: var(--color-brand); }
+
+/* Switch: 40 × 24, 2 inside, knob 20; off grey, on brand blue; for settings that apply at once */
+.ds-switch { display: inline-flex; flex: none; width: var(--size-control); height: var(--size-tag); padding: var(--space-2); border: 0;
+  border-radius: var(--radius-round); background: var(--color-text-placeholder); cursor: pointer; transition: background var(--duration-fast); }
+.ds-switch > i { display: block; width: var(--size-icon-lg); height: var(--size-icon-lg); border-radius: 50%; background: var(--color-surface); transition: transform var(--duration-fast); }
+.ds-switch[aria-checked="true"] { background: var(--color-brand); }
+.ds-switch[aria-checked="true"] > i { transform: translateX(var(--space-16)); }
+</style>
+
+<!-- EXAMPLES -->
+<div class="ref-grid" style="max-width:560px">
+  <div class="ds-form">
+    <label class="ds-field"><span class="ds-label">Goal<span class="req">*</span></span>
+      <button type="button" class="ds-select is-empty"><span>Select a goal</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></label>
+    <div class="ds-form-2">
+      <label class="ds-field"><span class="ds-label">Reward per result (₹)<span class="req">*</span></span><input class="ds-input" placeholder="Enter an amount"></label>
+      <label class="ds-field"><span class="ds-label">Budget (₹)<span class="req">*</span></span><input class="ds-input" value="17000"><span class="ds-help">₹17 K left this month</span></label>
+    </div>
+    <label class="ds-field"><span class="ds-label">Name<span class="opt">Optional</span></span><input class="ds-input" placeholder="For example: Noida reactivation drive"></label>
+    <div class="ds-form-2">
+      <label class="ds-field"><span class="ds-label">Focused</span><input class="ds-input" value="Typing…" style="border-color:var(--color-border-focus);box-shadow:var(--shadow-focus)"></label>
+      <label class="ds-field"><span class="ds-label">Open dropdown</span><button type="button" class="ds-select" aria-expanded="true"><span>Reactivation</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></label>
+      <label class="ds-field"><span class="ds-label">Invalid</span><input class="ds-input" aria-invalid="true" value="abc"></label>
+      <label class="ds-field"><span class="ds-label">Disabled</span><input class="ds-input" disabled value="Central rule"></label>
+    </div>
+    <label class="ds-field"><span class="ds-label">Suggested message</span><textarea class="ds-textarea">You are one push away from this week's incentive gate.</textarea></label>
+    <label class="ds-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input class="ds-input" placeholder="Search SE"></label>
+    <div class="ref-row"><label class="ds-check"><input type="checkbox" checked> Delhi</label><label class="ds-check"><input type="checkbox"> Noida</label>
+      <button class="ds-switch" role="switch" aria-checked="true" aria-label="On"><i></i></button><button class="ds-switch" role="switch" aria-checked="false" aria-label="Off"><i></i></button></div>
+  </div>
+</div>

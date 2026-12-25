@@ -1,0 +1,110 @@
+<!--
+COMPONENT: Section card, KPI cards (Main, Small, Number, Needs-attention), Needs-your-attention card
+Section card = the container for every block on a page. Title row (16/20) + optional right-side actions, then content 16 below.
+KPI card: Main (number 26 + target + bar + status/change) for headline targets (Overview, Targets);
+  Small (number 24, one bottom line) everywhere else; Number card (compact, 12 16 padding) for plain counts.
+Needs-your-attention card = the red-cornered card that lists what needs the manager now.
+A card never sits inside another card; tiles inside cards use the tile fill instead.
+-->
+<style>
+.ds-card { display: flex; flex-direction: column; gap: var(--space-16); padding: var(--space-16); min-width: 0;
+  background: var(--color-surface); border: 1px solid var(--color-border-card); border-radius: var(--radius-control); box-shadow: var(--shadow-none); }
+.ds-card__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); min-height: 20px; }
+.ds-card__title { font: var(--text-heading-m); letter-spacing: var(--tracking-heading-m); color: var(--color-text-primary); }
+.ds-card__actions { display: flex; align-items: center; gap: var(--space-8); }
+
+/* ---------- KPI card ---------- */
+.ds-kpi { display: flex; flex-direction: column; gap: var(--space-8); padding: var(--space-16); min-width: 0;
+  background: var(--color-surface); border: 1px solid var(--color-border-card); border-radius: var(--radius-control); color: var(--color-text-primary); }
+.ds-kpi--main { gap: var(--space-12); }
+.ds-kpi--number { padding: var(--space-12) var(--space-16); justify-content: space-between; }
+a.ds-kpi:hover, button.ds-kpi:hover { border-color: var(--color-border-control-hover); cursor: pointer; }
+.ds-kpi__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); }
+.ds-kpi__label { flex: 1; min-width: 0; font: var(--text-heading-s); letter-spacing: var(--tracking-heading-s); text-transform: uppercase; color: var(--color-text-secondary); }
+.ds-kpi__icon { display: inline-flex; align-items: center; justify-content: center; flex: none; width: var(--size-icon-chip-sm); height: var(--size-icon-chip-sm);
+  border-radius: var(--radius-control); background: var(--color-surface-selected); color: var(--color-icon-brand); }
+.ds-kpi__icon > svg { width: var(--size-icon-sm); height: var(--size-icon-sm); stroke-width: 1.9; }
+.ds-kpi--main .ds-kpi__icon { width: var(--size-icon-chip-lg); height: var(--size-icon-chip-lg); }
+.ds-kpi--main .ds-kpi__icon > svg { width: var(--size-icon-md); height: var(--size-icon-md); }
+.ds-kpi__body { display: flex; flex-direction: column; gap: var(--space-4); }
+.ds-kpi--main .ds-kpi__body { gap: var(--space-8); }
+.ds-kpi__value { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-4); }
+.ds-kpi__num { font: var(--number-kpi-m); letter-spacing: var(--tracking-number-kpi); color: var(--color-text-primary); white-space: nowrap; }
+.ds-kpi--main .ds-kpi__num { font: var(--number-kpi-l); letter-spacing: var(--tracking-number-kpi); }
+.ds-kpi__of { font: var(--number-of); color: var(--color-text-muted); white-space: nowrap; }
+.ds-kpi--main .ds-kpi__of, .ds-kpi--number .ds-kpi__of { color: var(--color-text-secondary); }
+.ds-kpi--number .ds-kpi__of { font: var(--number-small); font-family: var(--font-number); }
+.ds-kpi__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-8); min-height: 18px; }
+/* In a Main KPI the foot sits inside __body, so value, bar and foot are all 8 apart.
+   Status word → 8 → change; the change and its "vs Oct" are grouped 6 apart in __delta. */
+.ds-kpi__delta { display: inline-flex; align-items: center; gap: var(--space-6); white-space: nowrap; }
+.ds-kpi__status { font: var(--text-small-strong); white-space: nowrap; }
+.ds-kpi__status.good { color: var(--color-success-text); } .ds-kpi__status.warn { color: var(--color-warning-text); } .ds-kpi__status.bad { color: var(--color-danger-text); }
+.ds-kpi__vs { font: var(--text-small); letter-spacing: var(--tracking-small); color: var(--color-text-secondary); white-space: nowrap; }
+/* "Escalated to you" only: red-white corners */
+.ds-kpi--attention { border-color: var(--color-attention-border); background: var(--gradient-attention-kpi), var(--color-surface); }
+.ds-kpi--attention .ds-kpi__icon { background: var(--color-danger-fill); color: var(--color-danger-dot); }
+
+/* ---------- Needs your attention ---------- */
+.ds-attn { display: flex; flex-direction: column; gap: var(--space-16); padding: var(--space-16); min-width: 0;
+  border: 1px solid var(--color-attention-border); border-radius: var(--radius-control);
+  background: var(--gradient-attention), var(--color-attention-fill); box-shadow: var(--shadow-card); }
+.ds-attn__title { display: flex; align-items: center; gap: var(--space-8); font: var(--text-heading-m); letter-spacing: var(--tracking-heading-m); }
+.ds-attn__title > svg { width: var(--size-icon-lg); height: var(--size-icon-lg); color: var(--color-danger-dot); }
+/* list form: white items 6 apart */
+.ds-attn__list { display: flex; flex-direction: column; gap: var(--space-6); }
+.ds-attn__item { display: flex; align-items: center; gap: var(--space-12); padding: var(--space-12) var(--space-16); background: var(--color-surface); border-radius: var(--radius-control); }
+.ds-attn__item > svg { width: var(--size-icon-lg); height: var(--size-icon-lg); color: var(--color-danger-dot); }
+.ds-attn__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-4); }
+.ds-attn__text b { font: var(--text-body-strong); color: var(--color-text-primary); }
+.ds-attn__text span { font: var(--text-small); letter-spacing: 0; color: var(--color-text-secondary); }
+/* summary-strip form (sits above an end-to-end table) */
+.ds-attn__sum { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); background: var(--color-surface); border: 1px solid var(--color-border-card); border-radius: var(--radius-control); }
+.ds-attn__cell { display: flex; align-items: center; gap: var(--space-12); padding: var(--space-12) var(--space-16); }
+.ds-attn__cell + .ds-attn__cell { border-left: 1px solid var(--color-border-card); }
+.ds-attn__chip { display: inline-flex; align-items: center; justify-content: center; flex: none; width: var(--size-icon-chip); height: var(--size-icon-chip);
+  border-radius: var(--radius-control); background: var(--color-attention-chip-fill); color: var(--color-attention-chip-icon); }
+.ds-attn__chip > svg { width: var(--size-icon-sm); height: var(--size-icon-sm); }
+.ds-attn__cell > div > b { display: block; font: var(--number-summary); color: var(--color-text-primary); }
+.ds-attn__cell > div > span { display: block; font: var(--text-small); letter-spacing: 0; color: var(--color-text-muted); }
+
+/* Tile inside a card (fact tile) */
+.ds-tile { display: flex; flex-direction: column; align-items: center; gap: var(--space-4); padding: var(--space-16); border-radius: var(--radius-control); background: var(--color-surface-tile); }
+.ds-tile > span { font: var(--text-small); letter-spacing: 0; color: var(--color-text-muted); }
+.ds-tile > b { font: var(--text-body-strong); color: var(--color-text-primary); }
+</style>
+
+<!-- EXAMPLES -->
+<div class="ref-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+  <div class="ds-kpi ds-kpi--main">
+    <div class="ds-kpi__head"><span class="ds-kpi__label">Retail GMV</span><span class="ds-kpi__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3a5 5 0 0 0 0-10"/></svg></span></div>
+    <div class="ds-kpi__body"><div class="ds-kpi__value"><span class="ds-kpi__num">₹66.7 L</span><span class="ds-kpi__of">/ ₹1.86 Cr</span></div>
+      <span class="ds-bar"><i class="good" style="width:36%"></i></span>
+      <div class="ds-kpi__foot"><span class="ds-kpi__status good">On pace</span><span class="ds-kpi__delta"><span class="ds-change ds-change--bad"><svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 4.5V9H4.5"/></svg>−2.6%</span><span class="ds-kpi__vs">vs Oct</span></span></div></div>
+  </div>
+  <div class="ds-kpi ds-kpi--small">
+    <div class="ds-kpi__head"><span class="ds-kpi__label">Checked in</span><span class="ds-kpi__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div>
+    <div class="ds-kpi__body"><div class="ds-kpi__value"><span class="ds-kpi__num">39</span><span class="ds-kpi__of">/ 41</span></div><span class="ds-bar"><i class="good" style="width:95%"></i></span></div>
+    <div class="ds-kpi__foot"><span class="ds-kpi__status good">On pace</span><span class="ds-kpi__vs">Daily average</span></div>
+  </div>
+  <div class="ds-kpi ds-kpi--attention">
+    <div class="ds-kpi__head"><span class="ds-kpi__label">Escalated to you</span><span class="ds-kpi__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span></div>
+    <div class="ds-kpi__body"><div class="ds-kpi__value"><span class="ds-kpi__num">4</span></div></div>
+    <div class="ds-kpi__foot"><span class="ds-kpi__vs">Waiting for your decision</span></div>
+  </div>
+</div>
+<div class="ref-grid" style="grid-template-columns:2fr 3fr;margin-top:16px">
+  <section class="ds-card"><div class="ds-card__head"><h3 class="ds-card__title">Section card</h3><button class="ds-link-caps">View all</button></div>
+    <p class="t-small">Content sits 16 below the title. Padding 16 on all sides.</p>
+    <div class="ref-grid" style="grid-template-columns:1fr 1fr;gap:16px"><div class="ds-tile"><span>Dark store</span><b>Gurgaon Sector 14</b></div><div class="ds-tile"><span>Customers</span><b class="ds-num">62</b></div></div></section>
+  <section class="ds-attn"><h3 class="ds-attn__title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>Needs your attention</h3>
+    <div class="ds-attn__list">
+      <div class="ds-attn__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><div class="ds-attn__text"><b>Absent 3+ days without leave</b><span>No check-in for 3 working days and no leave recorded.</span></div><button class="ds-btn ds-btn--sm">Call 3 SEs</button></div>
+      <div class="ds-attn__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><div class="ds-attn__text"><b>No work for 4 hours</b><span>No visit, call or order for 4 hours.</span></div><button class="ds-btn ds-btn--sm">Nudge all 5</button></div>
+    </div>
+    <div class="ds-attn__sum">
+      <div class="ds-attn__cell"><span class="ds-attn__chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>10</b><span>Approve</span></div></div>
+      <div class="ds-attn__cell"><span class="ds-attn__chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><div><b>34</b><span>Verify</span></div></div>
+    </div>
+  </section>
+</div>

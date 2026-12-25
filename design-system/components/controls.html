@@ -1,0 +1,68 @@
+<!--
+COMPONENT: Filter chip, Segmented control, Tabs, Count badge
+Filter chip = a dropdown filter that reads "Label: Value" (City: All). Page header and table toolbars.
+Segmented control = switches a view or period inside one card or page (Today / Yesterday / MTD; Visits / Calls / Orders).
+Tabs = switches between sub-pages of a module; a 1px line runs under the whole bar.
+Count badge = a number beside a nav item, tab or section title.
+-->
+<style>
+/* Filter chip: Normal 40, Small 32 */
+.ds-chip { display: inline-flex; align-items: center; gap: var(--space-6); height: var(--size-control); padding: 0 var(--space-12);
+  border: 1px solid var(--color-border-control); border-radius: var(--radius-control); background: var(--color-surface);
+  color: var(--color-text-primary); font: var(--text-small-strong); letter-spacing: var(--tracking-small-strong); white-space: nowrap; cursor: pointer; }
+.ds-chip > svg { width: var(--size-icon-sm); height: var(--size-icon-sm); color: inherit; }
+.ds-chip:hover { border-color: var(--color-border-control-hover); }
+.ds-chip.is-applied, .ds-chip[aria-expanded="true"] { background: var(--color-surface-selected); border-color: var(--color-border-selected); color: var(--color-text-brand); }
+.ds-chip:disabled { background: var(--color-surface-subtle); color: var(--color-text-placeholder); }
+.ds-chip--sm { height: var(--size-control-sm); padding: 0 var(--space-10); gap: var(--space-4); }
+/* Items-per-page dropdown in a table footer: 80 × 32 */
+.ds-chip--ipp { font-family: var(--font-number); width: 80px; height: var(--size-control-sm); padding: var(--space-6) var(--space-10); gap: var(--space-4); justify-content: space-between; }
+
+/* Segmented control: 40 track, 4 inside and between, segments 32 */
+.ds-seg { display: inline-flex; align-items: center; gap: var(--space-4); height: var(--size-control); padding: var(--space-4);
+  border: 0; border-radius: var(--radius-control); background: var(--color-segment-track); max-width: 100%; }
+.ds-seg > button { height: var(--size-control-sm); padding: 0 var(--space-12); border: 0; border-radius: var(--radius-control); background: transparent;
+  color: var(--color-text-secondary); font: var(--text-small-strong); letter-spacing: var(--tracking-small-strong); white-space: nowrap; cursor: pointer; }
+.ds-seg > button:hover:not([aria-pressed="true"]) { background: var(--color-segment-hover); color: var(--color-text-primary); }
+.ds-seg > button[aria-pressed="true"] { background: var(--color-surface); color: var(--color-text-primary); box-shadow: var(--shadow-segment); }
+
+/* Tabs: 40 tall, 8 at the sides, 4 apart; chosen = blue text + 2px blue underline */
+.ds-tabs { display: flex; align-items: flex-end; gap: var(--space-4); border-bottom: 1px solid var(--color-border-subtle); }
+.ds-tabs > a, .ds-tabs > button { display: inline-flex; align-items: center; gap: var(--space-6); height: var(--size-control); padding: 0 var(--space-8);
+  margin-bottom: -1px; border: 0; border-bottom: 2px solid transparent; background: none; cursor: pointer;
+  color: var(--color-text-secondary); font: var(--text-body-strong); letter-spacing: var(--tracking-body-strong); }
+.ds-tabs > :hover { color: var(--color-text-primary); border-bottom-color: var(--color-border-control); }
+.ds-tabs > [aria-selected="true"] { color: var(--color-text-brand); border-bottom-color: var(--color-brand); }
+.ds-tabs > .end { margin-left: auto; align-self: flex-start; padding-bottom: var(--space-6); border: 0; }
+
+/* Count badge: 20 pill (C6 decided 25 Dec: three styles kept) */
+.ds-badge { display: inline-flex; align-items: center; justify-content: center; min-width: var(--size-badge); height: var(--size-badge); padding: 0 var(--space-6);
+  border: 0; border-radius: var(--radius-popup); background: var(--color-track); color: var(--color-text-secondary);
+  font: var(--text-badge); letter-spacing: var(--tracking-badge); }
+/* Tabs: every tab's badge is blue, selected or not (as shown). Side nav: only the selected item's badge is blue. */
+.ds-tabs .ds-badge, [aria-selected="true"] > .ds-badge, .ds-badge--selected { background: var(--gradient-badge-brand); color: var(--color-text-inverse); }
+/* Number badge in a table cell ("Need you"): grey pill, Geist 600 14/20 dark (C6 decided 25 Dec: three styles kept) */
+.ds-badge--number { font: var(--number-table); letter-spacing: 0; color: var(--color-text-primary); }
+.ds-badge--critical { font: var(--number-badge); letter-spacing: 0; }
+.ds-badge--critical { background: var(--color-button-danger); color: var(--color-text-inverse); }
+</style>
+
+<!-- EXAMPLES -->
+<div class="ref-row">
+  <button class="ds-chip">City: All<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <button class="ds-chip is-applied">City: Delhi<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <button class="ds-chip" disabled>Dark store: All<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <button class="ds-chip ds-chip--sm">Day: Today<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <button class="ds-chip ds-chip--ipp">10<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+</div>
+<div class="ref-row">
+  <div class="ds-seg" role="group"><button>Today</button><button>Yesterday</button><button>Last 7 days</button><button>Week</button><button aria-pressed="true">MTD</button></div>
+  <div class="ds-seg" role="group"><button aria-pressed="true">Visits</button><button>Calls</button><button>Orders</button></div>
+</div>
+<nav class="ds-tabs" role="tablist" style="margin-top:16px">
+  <button role="tab" aria-selected="true">All SEs <span class="ds-badge">48</span></button>
+  <button role="tab">Territory summary</button>
+  <button role="tab">Performance insights</button>
+  <button role="tab">Escalated <span class="ds-badge ds-badge--critical">3</span></button>
+</nav>
+<div class="ref-row" style="margin-top:16px"><span class="ds-badge">20</span><span class="ds-badge ds-badge--selected">59</span><span class="ds-badge ds-badge--critical">59</span></div>

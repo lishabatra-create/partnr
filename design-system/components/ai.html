@@ -1,0 +1,44 @@
+<!--
+COMPONENT: AI card, AI insight, AI strip, AI line
+Anything the AI wrote sits on the blue-to-gold AI fill with a gradient outline and a blue sparkle, so it is never mistaken for data.
+AI card = a titled group of insights (white inner cards, side by side, 12 apart).
+AI strip = one AI sentence in a single row, optional tag and small buttons on the right.
+AI line = one AI sentence with no box (inside another card).
+-->
+<style>
+.ds-ai { border: 1px solid transparent; border-radius: var(--radius-control);
+  background: var(--gradient-ai-fill) padding-box, linear-gradient(var(--color-surface), var(--color-surface)) padding-box, var(--gradient-ai-border) border-box; }
+.ds-ai-card { display: flex; flex-direction: column; gap: var(--space-12); padding: var(--space-16); }
+.ds-ai-card__head { display: flex; align-items: center; gap: var(--space-8); min-height: 20px; font: var(--text-heading-m); letter-spacing: var(--tracking-heading-m); color: var(--color-text-primary); }
+.ds-sparkle { width: var(--size-icon-lg); height: var(--size-icon-lg); color: var(--color-icon-brand); flex: none; }
+.ds-ai-card__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-12); }
+.ds-insight { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-12); padding: var(--space-16); background: var(--color-surface); border-radius: var(--radius-control); min-width: 0; }
+.ds-insight h4 { font: var(--text-heading-m); letter-spacing: var(--tracking-heading-m); color: var(--color-text-primary); }
+.ds-insight p { margin-top: calc(-1 * var(--space-6)); font: var(--text-paragraph); color: var(--color-text-secondary); }
+.ds-insight p b { font-weight: var(--font-weight-medium); color: var(--color-text-primary); }
+.ds-insight .ds-btn { margin-top: auto; }
+
+.ds-ai-strip { display: flex; align-items: center; gap: var(--space-12); padding: var(--space-12) var(--space-16); }
+.ds-ai-strip > .msg { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--space-8); font: var(--text-paragraph); color: var(--color-text-primary); }
+.ds-ai-strip > .msg b { font-weight: var(--font-weight-medium); }
+.ds-ai-strip > .acts { display: flex; gap: var(--space-8); flex: none; }
+
+.ds-ai-line { display: flex; align-items: flex-start; gap: var(--space-6); }
+.ds-ai-line > svg { width: var(--size-icon-sm); height: var(--size-icon-sm); margin-top: var(--space-2); color: var(--color-icon-brand); }
+.ds-ai-line > span { font: var(--text-body); color: var(--color-text-secondary); }
+</style>
+
+<!-- EXAMPLES -->
+<section class="ds-ai ds-ai-card">
+  <div class="ds-ai-card__head"><svg class="ds-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/><path d="M19 3v4M17 5h4"/></svg>Needs your intervention</div>
+  <div class="ds-ai-card__grid">
+    <div class="ds-insight"><h4>Visited, but not ordering</h4><p><b class="ds-num">85</b> customers got 2 or more visits or calls this month and still did not order. Price and credit come up most.</p><button class="ds-btn">See reasons</button></div>
+    <div class="ds-insight"><h4>Customers without an SE</h4><p><b class="ds-num">28</b> customers have no SE, so they are not on any beat plan.</p><button class="ds-btn">Reassign customers</button></div>
+  </div>
+</section>
+<div class="ds-ai ds-ai-strip" style="margin-top:16px">
+  <svg class="ds-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg>
+  <span class="msg">Reactivated is at 64% of pace. <span class="ds-tag ds-tag--line ds-tag--dot ds-tag--danger">Not on track</span></span>
+  <span class="acts"><button class="ds-btn ds-btn--sm">Call</button><button class="ds-btn ds-btn--sm ds-btn--primary">Send nudge</button></span>
+</div>
+<div class="ds-ai-line" style="margin-top:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg><span>Most of the gap is in Okhla, where 3 SEs missed check-in.</span></div>

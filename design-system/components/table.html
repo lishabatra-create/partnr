@@ -1,0 +1,112 @@
+<!--
+COMPONENT: Table ("Table, end to end"), table footer, group row, total row
+A table always lives in a section card. It runs to the card's left and right edges (no side padding),
+with a 1px line above the header. Header band is pale blue, UPPERCASE 12. Rows are 16 above and below.
+Everything in a table is left aligned. No line after the last row. Footer under the table.
+-->
+<style>
+.ds-table-wrap { margin: 0 calc(-1 * var(--space-16)); border-top: 1px solid var(--color-border-subtle); overflow-x: auto; }
+:is(.ds-card, .ds-attn) > .ds-table-wrap:last-child { margin-bottom: calc(-1 * var(--space-16)); border-radius: 0 0 calc(var(--radius-control) - 1px) calc(var(--radius-control) - 1px); }
+.ds-attn > .ds-table-wrap { background: var(--color-surface); }
+.ds-table { width: 100%; border-collapse: collapse; }
+.ds-table th { padding: var(--space-10) var(--space-12) var(--space-10) 0; background: var(--color-surface-tile); border-bottom: 1px solid var(--color-border-subtle);
+  text-align: left; vertical-align: middle; white-space: nowrap;
+  font: var(--text-heading-s); letter-spacing: var(--tracking-heading-s); text-transform: uppercase; color: var(--color-text-secondary); }
+.ds-table th[aria-sort] { cursor: pointer; }
+.ds-table th[aria-sort="ascending"], .ds-table th[aria-sort="descending"] { color: var(--color-text-brand); }
+.ds-table td { padding: var(--space-16) var(--space-12) var(--space-16) 0; border-bottom: 1px solid var(--color-border-subtle); background: var(--color-surface);
+  text-align: left; vertical-align: middle; font: var(--text-body); letter-spacing: var(--tracking-body); color: var(--color-text-primary); }
+.ds-table :is(th, td):first-child { padding-left: var(--space-16); }
+.ds-table :is(th, td):last-child { padding-right: var(--space-16); }
+.ds-table tbody tr:last-child td { border-bottom: 0; }
+.ds-table tbody tr:hover td { background: var(--color-surface-hover); }
+.ds-table tbody tr[aria-selected="true"] td { background: var(--color-surface-selected); }
+.ds-table tr.is-total td, .ds-table tfoot td { background: var(--color-surface-tile); }
+/* cell content */
+.ds-cell-2 { display: flex; flex-direction: column; min-width: 0; }
+.ds-cell-2 b { font: var(--text-body-strong); color: var(--color-text-primary); }
+.ds-cell-2 small { font: var(--text-small); letter-spacing: 0; color: var(--color-text-secondary); }
+.ds-person { display: flex; align-items: center; gap: var(--space-8); }
+.ds-vt { display: inline-flex; align-items: baseline; gap: var(--space-4); white-space: nowrap; }
+.ds-vt > b { font: var(--number-table); color: var(--color-text-primary); }
+.ds-vt > small { font: var(--text-body); font-family: var(--font-number); color: var(--color-text-muted); } /* "/ 41" */
+.ds-pace { display: inline-flex; align-items: center; gap: var(--space-8); }
+.ds-pace > .ds-bar { width: 72px; flex: none; }
+.ds-pace > b { font: var(--number-row); color: var(--color-text-primary); }
+.ds-acts { display: inline-flex; gap: var(--space-8); }
+/* Issue cell (Needs your attention table): title, then who (people icon + count + names) and where (pin + place) on one line.
+   13 icon, 5 and 3 gaps are off the scale, as rendered */
+/* Needs your attention table: fixed layout; Need you 84, Priority 104, action 116 (padding included); Issue takes the rest */
+.ds-table--attn { table-layout: fixed; }
+.ds-table--attn col.need { width: 84px; } .ds-table--attn col.prio { width: 104px; } .ds-table--attn col.act { width: 116px; }
+.ds-issue > b { display: block; font: var(--text-body-strong); color: var(--color-text-primary); }
+.ds-issue__meta { display: flex; align-items: center; flex-wrap: wrap; margin-top: var(--space-4); }
+.ds-issue__who { display: inline-flex; align-items: center; gap: 5px; font: var(--text-body-strong); color: var(--color-text-primary); }
+.ds-issue__who > svg { width: 13px; height: 13px; color: var(--color-text-placeholder); }
+.ds-issue__where { display: inline-flex; align-items: center; gap: 3px; margin-left: var(--space-8); font: var(--text-caption-loose); color: var(--color-text-secondary); }
+.ds-issue__where > svg { width: var(--size-icon-xs); height: var(--size-icon-xs); color: var(--color-text-placeholder); }
+.ds-tags { display: flex; align-items: center; gap: var(--space-4); flex-wrap: nowrap; }
+
+/* Group row (cases grouped by priority): 16 0 16 20, chevron 16, dot 8, label, count */
+.ds-group-row td { padding: var(--space-16) 0 var(--space-16) var(--space-20); }
+.ds-group { display: flex; align-items: center; gap: var(--space-12); }
+.ds-group > svg { width: var(--size-icon-sm); height: var(--size-icon-sm); color: var(--color-icon-primary); }
+.ds-group > i { width: var(--size-mark); height: var(--size-mark); margin-right: calc(-1 * var(--space-4)); border-radius: 50%; background: var(--group-dot, var(--color-danger-dot)); }
+.ds-group > b { font: var(--text-body-strong); color: var(--color-text-primary); }
+.ds-group > span { font: var(--text-body); font-family: var(--font-number); color: var(--color-text-secondary); }
+
+/* Footer: items per page | "1 to 10 of 48" | Page 1 of 5 + arrows */
+.ds-tfoot { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--space-12); padding: var(--space-12) 0 0;
+  font: var(--text-body); color: var(--color-text-secondary); }
+.ds-tfoot__ipp { display: inline-flex; align-items: center; gap: var(--space-8); justify-self: start; }
+.ds-tfoot__sum { justify-self: center; }
+.ds-tfoot__pg { display: inline-flex; align-items: center; gap: var(--space-12); justify-self: end; }
+.ds-tfoot__pg b { padding: 0 var(--space-4); font: var(--text-body-strong); color: var(--color-text-primary); }
+.ds-card > .ds-table-wrap + .ds-tfoot { margin-top: calc(-1 * var(--space-16) + var(--space-12)); padding-top: 0; }
+</style>
+
+<!-- EXAMPLES -->
+<section class="ds-card">
+  <div class="ds-card__head"><h3 class="ds-card__title">All SEs</h3>
+    <div class="ds-card__actions"><label class="ds-search" style="width:200px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input class="ds-input" placeholder="Search SE"></label><button class="ds-chip">Issues: All<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></div></div>
+  <div class="ds-table-wrap">
+    <table class="ds-table">
+      <thead><tr><th aria-sort="none">SE</th><th>GMV</th><th>Pace</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+        <tr><td><div class="ds-person"><span class="ds-avatar ds-avatar--sm" style="--ring:var(--color-cohort-green)">PJ</span><div class="ds-cell-2"><b>Prateek Jain</b><small>Okhla</small></div></div></td>
+          <td><span class="ds-vt"><b>₹1.11 L</b><small>/ ₹1.91 L</small></span></td><td><span class="ds-pace"><span class="ds-bar"><i class="bad" style="width:58%"></i></span><b>58%</b></span></td>
+          <td><span class="ds-tag ds-tag--dot ds-tag--danger">Behind</span></td>
+          <td><span class="ds-acts"><button class="ds-icon-btn ds-icon-btn--sm" aria-label="Call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></button></span></td></tr>
+        <tr aria-selected="true"><td><div class="ds-person"><span class="ds-avatar ds-avatar--sm" style="--ring:var(--color-cohort-yellow)">VK</span><div class="ds-cell-2"><b>Vikas Kapoor</b><small>Rohini</small></div></div></td>
+          <td><span class="ds-vt"><b>₹1.25 L</b><small>/ ₹1.49 L</small></span></td><td><span class="ds-pace"><span class="ds-bar"><i class="warn" style="width:76%"></i></span><b>76%</b></span></td>
+          <td><span class="ds-tag ds-tag--dot ds-tag--warning">Slightly behind</span></td><td><span class="ref-note">selected row</span></td></tr>
+        <tr class="ds-group-row"><td colspan="5"><div class="ds-group"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg><i></i><b>Critical</b><span>1</span></div></td></tr>
+        <tr class="is-total"><td><b class="t-body-strong">Total</b></td><td><span class="ds-vt"><b>₹2.36 L</b><small>/ ₹3.40 L</small></span></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="ds-tfoot"><span class="ds-tfoot__ipp">Items per page <button class="ds-chip ds-chip--ipp">10<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></span>
+    <span class="ds-tfoot__sum">1 to 10 of 48</span>
+    <span class="ds-tfoot__pg"><button class="ds-btn ds-btn--sm" style="width:32px;padding:0" disabled aria-label="Previous">‹</button><b>Page 1 of 5</b><button class="ds-btn ds-btn--sm" style="width:32px;padding:0" aria-label="Next">›</button></span></div>
+</section>
+
+<p class="ref-note">Needs your attention, summary form (Overview): title + View all, summary strip, then an end-to-end table with issue cells, number badges, fill tags and Review buttons</p>
+<section class="ds-attn" style="max-width:660px">
+  <div class="ds-card__head" style="min-height:43px"><h3 class="ds-attn__title">Needs your attention</h3><button class="ds-link-caps">View all</button></div>
+  <div class="ds-attn__sum">
+    <div class="ds-attn__cell"><span class="ds-attn__chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>10</b><span>Approve</span></div></div>
+    <div class="ds-attn__cell"><span class="ds-attn__chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><div><b>34</b><span>Verify</span></div></div>
+  </div>
+  <div class="ds-table-wrap">
+    <table class="ds-table ds-table--attn">
+      <colgroup><col><col class="need"><col class="prio"><col class="act"></colgroup>
+      <thead><tr><th>Issue</th><th>Need you</th><th>Priority</th><th></th></tr></thead>
+      <tbody>
+        <tr><td><div class="ds-issue"><b>Safety &amp; field incidents reported</b><div class="ds-issue__meta"><span class="ds-issue__who"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>1 SE · Ravi</span><span class="ds-issue__where"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Noida Sector 63</span></div></div></td>
+          <td><span class="ds-badge ds-badge--number">1</span></td><td><span class="ds-tag ds-tag--dot ds-tag--danger">Critical</span></td><td><button class="ds-btn ds-btn--sm">Review</button></td></tr>
+        <tr><td><div class="ds-issue"><b>New shop request</b><div class="ds-issue__meta"><span class="ds-issue__who"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 9l9-6 9 6v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg>1 customer · Sai Bike Point</span><span class="ds-issue__where"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Okhla</span></div></div></td>
+          <td><span class="ds-badge ds-badge--number">1</span></td><td><span class="ds-tag ds-tag--dot ds-tag--neutral">Low</span></td><td><button class="ds-btn ds-btn--sm">Review</button></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>

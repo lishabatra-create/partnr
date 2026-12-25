@@ -1,0 +1,93 @@
+<!--
+COMPONENT: Extensions for the CM wireframes (Option cards, Calendar day cells, Note boxes, Tinted cells, Category tree)
+Approved by the design owner on 25 Dec 2026 and built only from existing tokens. See DESIGN_SYSTEM.md section 13.
+Option cards = pick exactly one of a few choices that need their details visible (Set focus: one incentive or one offer).
+  Use a select + single-choice list instead when the choices are short labels.
+Calendar day cells = a month view: 7 columns, one bordered cell per day; today uses the selected look.
+Note box = a short plain note inside a card, pop-up or side sheet ("what this will do", a message preview).
+  Warning note = something the person must know before they act (a clash with another change). Not for page errors (open question 2).
+Tinted cells: a table comparing places; green = up 5% or more, red = down 10% or more, with a key under the table.
+Category tree: pick one category or sub-category to filter a list; built like side-nav items.
+-->
+<style>
+/* ---------- Option cards (radio) ---------- */
+.ds-choices { display: flex; flex-direction: column; gap: var(--space-8); }
+.ds-choice { display: flex; align-items: center; gap: var(--space-12); width: 100%; padding: var(--space-12) var(--space-16);
+  background: var(--color-surface); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-control); text-align: left; cursor: pointer; }
+.ds-choice > input { flex: none; width: var(--size-icon-sm); height: var(--size-icon-sm); margin: 0; accent-color: var(--color-brand); }
+.ds-choice__text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.ds-choice__text > b { font: var(--text-body-strong); color: var(--color-text-primary); }
+.ds-choice__text > span { font: var(--text-small); letter-spacing: 0; color: var(--color-text-secondary); }
+.ds-choice:hover { background: var(--color-surface-hover); }
+.ds-choice:has(> input:checked) { background: var(--color-surface-selected); border-color: var(--color-border-selected); }
+.ds-choice:has(> input:checked) .ds-choice__text > b { color: var(--color-text-brand); }
+.ds-choice:has(> input:disabled) { opacity: .4; cursor: not-allowed; }   /* same 40% as disabled buttons */
+
+/* ---------- Calendar day cells ---------- */
+.ds-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--space-8); }
+.ds-cal__dow { padding: 0 var(--space-8); font: var(--text-heading-s); letter-spacing: var(--tracking-heading-s); text-transform: uppercase; color: var(--color-text-secondary); }
+.ds-cal__day { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-6); min-width: 0; min-height: calc(3 * var(--size-control));
+  padding: var(--space-8); background: var(--color-surface); border: 1px solid var(--color-border-card); border-radius: var(--radius-control); color: var(--color-text-primary); }
+.ds-cal__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); width: 100%; }
+.ds-cal__num { font: var(--number-row); }
+a.ds-cal__day:hover { background: var(--color-surface-hover); }
+.ds-cal__day.is-today { background: var(--color-surface-selected); border-color: var(--color-border-selected); }
+.ds-cal__day.is-off { background: var(--color-surface-subtle); color: var(--color-text-muted); }
+.ds-cal__day.is-off .ds-cal__num { color: var(--color-text-muted); }
+.ds-cal__empty { min-height: calc(3 * var(--size-control)); }
+/* what the CM changed: blue line tags that may wrap inside the narrow cell */
+.ds-cal__day > .ds-tag { max-width: 100%; height: auto; min-height: var(--size-tag); justify-content: flex-start; white-space: normal; text-align: left; }
+
+/* ---------- Note boxes ---------- */
+.ds-note { padding: var(--space-12) var(--space-16); border-radius: var(--radius-control); background: var(--color-surface-tile);
+  font: var(--text-body); letter-spacing: var(--tracking-body); color: var(--color-text-primary); }
+.ds-note b { font-weight: var(--font-weight-medium); }
+.ds-note--warning { background: var(--color-warning-fill); border: 1px solid var(--color-warning-border); }
+.ds-note--warning > b:first-child { color: var(--color-warning-text); }
+/* Tinted cells (.ds-table--tint): a table that compares places. A cell is up (success fill) or down (danger fill) against the earlier period. */
+.ds-table--tint :is(th, td):not(:first-child) { padding-left: var(--space-12); }
+.ds-table td.is-up { background: var(--color-success-fill); }
+.ds-table td.is-down { background: var(--color-danger-fill); }
+.ds-legend > span > i.is-up { background: var(--color-success-fill); outline: 1px solid var(--color-success-border); }
+.ds-legend > span > i.is-down { background: var(--color-danger-fill); outline: 1px solid var(--color-danger-border); }
+
+/* Category tree (.ds-tree): pick one category or sub-category to filter a list. Items are built like side-nav items. */
+.ds-tree { display: flex; flex-direction: column; gap: var(--space-4); }
+.ds-tree__item { display: flex; align-items: center; gap: var(--space-8); height: var(--size-nav-item); padding: 0 var(--space-12); border: 0; border-radius: var(--radius-control); background: none; font: var(--text-body); color: var(--color-text-secondary); text-align: left; cursor: pointer; }
+.ds-tree__item > svg, .ds-tree__item > .sp { width: var(--size-icon-sm); height: var(--size-icon-sm); flex: none; color: var(--color-icon-muted); }
+.ds-tree__item.is-child { padding-left: calc(var(--space-12) + var(--size-icon-sm) + var(--space-8)); }
+.ds-tree__item .l { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ds-tree__item .c { font: var(--number-small); color: var(--color-text-muted); }
+.ds-tree__item:hover { background: var(--color-surface-hover); color: var(--color-text-primary); }
+.ds-tree__item[aria-current="true"] { background: var(--color-surface-selected); color: var(--color-text-brand); font: var(--text-body-strong); }
+.ds-tree__item[aria-current="true"] .c { color: var(--color-text-brand); }
+</style>
+
+<!-- EXAMPLES -->
+<div class="ds-choices" role="radiogroup" style="max-width:420px">
+  <label class="ds-choice"><input type="radio" name="ex-i" checked><span class="ds-choice__text"><b>Chain kit day</b><span>Sell 5 chain kits, earn ₹250</span></span></label>
+  <label class="ds-choice"><input type="radio" name="ex-i"><span class="ds-choice__text"><b>First orders day</b><span>2 first orders, earn ₹200</span></span></label>
+  <label class="ds-choice"><input type="radio" name="ex-i" disabled><span class="ds-choice__text"><b>Spare parts day</b><span>₹8,000 of spare parts, earn ₹250</span></span><span class="ds-tag ds-tag--line ds-tag--dot ds-tag--warning">Pending approval</span></label>
+</div>
+<div class="ds-cal" style="margin-top:16px;max-width:640px">
+  <div class="ds-cal__dow">Mon</div><div class="ds-cal__dow">Tue</div><div class="ds-cal__dow">Wed</div><div class="ds-cal__dow">Thu</div><div class="ds-cal__dow">Fri</div><div class="ds-cal__dow">Sat</div><div class="ds-cal__dow">Sun</div>
+  <div class="ds-cal__day"><div class="ds-cal__top"><span class="ds-cal__num">9</span><span class="ds-tag ds-tag--dot ds-tag--success">Done</span></div><span class="ds-tag ds-tag--line ds-tag--info">30-day reminder</span></div>
+  <a class="ds-cal__day is-today"><div class="ds-cal__top"><span class="ds-cal__num">10</span><span class="ds-tag ds-tag--dot ds-tag--info">Today</span></div><span class="ds-tag ds-tag--line ds-tag--info">Partnr push</span></a>
+  <div class="ds-cal__day"><div class="ds-cal__top"><span class="ds-cal__num">11</span><span class="ds-tag ds-tag--dot ds-tag--neutral">Upcoming</span></div></div>
+  <div class="ds-cal__day"><div class="ds-cal__top"><span class="ds-cal__num">12</span><span class="ds-tag ds-tag--dot ds-tag--neutral">Upcoming</span></div></div>
+  <div class="ds-cal__day"><div class="ds-cal__top"><span class="ds-cal__num">13</span></div></div>
+  <div class="ds-cal__day"><div class="ds-cal__top"><span class="ds-cal__num">14</span></div></div>
+  <div class="ds-cal__day is-off"><div class="ds-cal__top"><span class="ds-cal__num">15</span><span class="t-small">Weekly off</span></div></div>
+</div>
+<div class="ds-note" style="margin-top:16px;max-width:520px">Customers who buy chain kits go first, in both visits and calls, for these 11 SEs.</div>
+<div class="ds-note ds-note--warning" style="margin-top:8px;max-width:520px"><b>2 of these 10 SEs have a focus on this day.</b> This change decides 80% of their calls.</div>
+
+<div class="ds-card" style="margin-top:16px"><div class="ds-table-wrap"><table class="ds-table ds-table--tint"><thead><tr><th>Category</th><th>Delhi</th><th>Noida</th><th>Gurgaon</th></tr></thead><tbody>
+<tr><td><b class="t-body-strong">Lubricants</b></td><td><div class="ds-cell-2"><b class="n-table">₹13.4 L</b><small>+2%</small></div></td><td class="is-down"><div class="ds-cell-2"><b class="n-table">₹6.3 L</b><small>−12%</small></div></td><td class="is-up"><div class="ds-cell-2"><b class="n-table">₹5.2 L</b><small>+6%</small></div></td></tr>
+</tbody></table></div><div class="ds-legend"><span><i class="is-up"></i>Up 5% or more</span><span><i class="is-down"></i>Down 10% or more</span></div></div>
+<div class="ds-card" style="margin-top:16px;max-width:360px"><div class="ds-tree">
+<button class="ds-tree__item"><span class="sp"></span><span class="l">All categories</span><span class="c">1,248</span></button>
+<button class="ds-tree__item" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg><span class="l">Lubricants</span><span class="c">412</span></button>
+<button class="ds-tree__item is-child" aria-current="true"><span class="l">Gear oil</span><span class="c">84</span></button>
+<button class="ds-tree__item" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg><span class="l">Brake parts</span><span class="c">142</span></button>
+</div></div>

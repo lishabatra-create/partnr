@@ -460,3 +460,8 @@
 #c .pg-tv { max-height: 300px; overflow: auto; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-control); }
 #c .pg-who > input { margin-top: var(--space-4); }
 #c .f3 { align-items: end; }
+
+/* Products, Sales by location: tinted cells (= .ds-table--tint with td.is-up / td.is-down, design-system extension) */
+#c .t.ds-table--tint :is(th, td):not(:first-child) { padding-left: var(--space-12); }
+#c .t tbody td.is-up, #c .t tbody tr:hover > td.is-up { background: var(--color-success-fill); }
+#c .t tbody td.is-down, #c .t tbody tr:hover > td.is-down { background: var(--color-danger-fill); }

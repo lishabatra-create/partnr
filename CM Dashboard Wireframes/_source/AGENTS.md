@@ -24,6 +24,10 @@ The user's rule from 25 Dec 2026: this project must follow the design system exa
 - Before calling any screen done, run it against `CHECKLIST.md` and report the result, including every failure.
 - Converted on 25 Dec 2026: all screens use the system. The hand-built pages use `pages/pages.css` (tokens only). Extensions approved that day (option cards, calendar day cells, notes) are in `design-system/components/extensions.html`. Layout helpers are in `ds/wf.css`.
 
+## Component guide (preferred, 25 Dec 2026)
+
+`component-guide.md` lists the parts and blocks that exist in the built dashboard code (snapshot of branch `release-0.0.1`). The user prefers reusing its parts (section 4) wherever possible and keeping the design system within them. It's a preference, not a hard rule. The design system still sets the look (Poppins and tokens, not the guide's Inter and hex values). When a screen needs a part the design system lacks but the guide has, propose adding it to the design system first.
+
 ## Making a change
 
 1. Edit `gen.py`, then run `python3 gen.py`. It writes `project/` and `prev/`.

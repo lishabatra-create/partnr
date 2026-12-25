@@ -1,0 +1,116 @@
+<!--
+COMPONENT: Data display: Progress bar, Progress row, Split bar + key (legend), Ranked rows, Progress ring, Column chart, Line-chart styling, Gauge
+Progress bar = how far along (8 tall). Fill colour judges the state: green on pace, yellow slightly behind, red behind,
+blue gradient when there is no judgement. A 1 × 16 dark mark shows "due by now".
+Split bar = parts of one total (16 tall, 2px white gaps, flat colours). Ranked rows = compare 5+ items on one measure.
+Ring = a percentage inside a 40 circle. Column chart = how each day/week/category went.
+-->
+<style>
+.ds-bar { position: relative; display: block; height: var(--size-bar); border-radius: var(--radius-bar); background: var(--color-track); }
+.ds-bar > i { display: block; height: 100%; border-radius: var(--radius-bar); background: var(--gradient-bar-brand); }
+.ds-bar > i.good { background: var(--gradient-bar-success); }
+.ds-bar > i.warn { background: var(--gradient-bar-warning); }
+.ds-bar > i.bad  { background: var(--gradient-bar-danger); }
+.ds-bar > u { position: absolute; top: calc(-1 * var(--space-4)); width: 1px; height: var(--size-split); background: var(--color-chart-target); }
+
+/* Progress row: name + sub-line | bar | value "/ target" | % at the right edge */
+.ds-prow { display: grid; grid-template-columns: 88px minmax(0, 1fr) auto; align-items: center; gap: var(--space-14); margin-top: var(--space-14); padding: var(--space-10) 0; border-top: 1px solid var(--color-border-subtle); } /* every row: 14 above, line, 10 inside */
+.ds-prow__name b { display: block; font: var(--text-body-strong); color: var(--color-text-primary); }
+.ds-prow__name small { display: block; font: var(--text-caption-tight); color: var(--color-text-secondary); }
+.ds-prow__v { display: flex; align-items: baseline; gap: var(--space-4); min-width: 142px; }
+.ds-prow__v b { font: var(--number-row); color: var(--color-text-primary); }
+.ds-prow__v small { font: var(--number-caption); color: var(--color-text-muted); }
+.ds-prow__v em { margin-left: auto; font: var(--number-row); font-style: normal; color: var(--color-text-primary); }
+.ds-prow__v em.good { color: var(--color-success-text); } .ds-prow__v em.warn { color: var(--color-warning-text); } .ds-prow__v em.bad { color: var(--color-danger-text); }
+
+/* Hero row: big number + "/ total + words" + ring pushed to the right (Field activity) */
+.ds-hero { display: flex; align-items: center; gap: var(--space-8); }
+.ds-hero > b { font: var(--number-hero); letter-spacing: var(--tracking-number-hero); color: var(--color-text-primary); }
+.ds-hero > span:not(.ds-ring) { font: var(--text-body-strong); color: var(--color-text-muted); }
+.ds-hero > .ds-ring { margin-left: auto; }
+/* Split bar */
+.ds-split { display: flex; gap: var(--space-2); height: var(--size-split); border-radius: var(--radius-bar); overflow: hidden; background: var(--color-surface); }
+.ds-split > i { height: 100%; display: flex; align-items: center; justify-content: center; font: var(--number-figure-s); font-style: normal; color: var(--color-text-primary); }
+/* Key / legend: mark 8, corner 2, 8 to label; items 8 × 16 apart */
+.ds-legend { display: flex; flex-wrap: wrap; gap: var(--space-8) var(--space-16); }
+.ds-legend > span { display: inline-flex; align-items: center; gap: var(--space-8); font: var(--text-small); letter-spacing: var(--tracking-small); color: var(--color-text-secondary); }
+.ds-legend > span > i { width: var(--size-mark); height: var(--size-mark); border-radius: var(--radius-bar); flex: none; }
+.ds-legend b { font: var(--number-small); color: var(--color-text-primary); }
+
+/* Ranked rows: top row blue gradient, the rest soft blue */
+.ds-ranked { display: flex; flex-direction: column; gap: var(--space-12); }
+.ds-rrow { display: grid; grid-template-columns: 100px minmax(0, 1fr) auto; align-items: center; gap: var(--space-16); }
+.ds-rrow .n { font: var(--text-body-strong); letter-spacing: -0.01em; color: var(--color-text-primary); }
+.ds-rrow .b { height: var(--size-bar); border-radius: var(--radius-bar); background: var(--color-track); overflow: hidden; }
+.ds-rrow .b > i { display: block; height: 100%; border-radius: var(--radius-bar); background: var(--color-brand-soft); }
+.ds-rrow:first-child .b > i { background: var(--gradient-bar-brand); }
+.ds-rrow .v { font: var(--number-row); color: var(--color-text-primary); }
+.ds-rrow .v small { font: var(--number-caption); color: var(--color-text-muted); margin-left: var(--space-4); }
+
+/* Progress ring: 40, stroke 4, % in the state text colour */
+.ds-ring { position: relative; display: inline-flex; align-items: center; justify-content: center; width: var(--size-control); height: var(--size-control);
+  font: var(--number-figure-s); }
+.ds-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.ds-ring circle { fill: none; stroke: var(--color-track); stroke-width: 4; }
+.ds-ring circle.arc { stroke: currentColor; stroke-linecap: round; }
+.ds-ring.good { color: var(--color-success-text); } .ds-ring.warn { color: var(--color-warning-text); } .ds-ring.bad { color: var(--color-danger-text); }
+
+/* Column chart: bars 24 (16 when grouped, 4 apart), top corners 4; grid lines; axis text 12 */
+.ds-cols { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: var(--space-8); }
+.ds-cols__y { display: flex; flex-direction: column; justify-content: space-between; height: 160px; font: var(--number-caption); color: var(--color-text-muted); text-align: right; }
+.ds-cols__plot { position: relative; height: 160px; display: flex; align-items: flex-end; justify-content: space-around;
+  background-image: linear-gradient(var(--color-chart-grid), var(--color-chart-grid)), linear-gradient(var(--color-chart-grid), var(--color-chart-grid)), linear-gradient(var(--color-chart-grid), var(--color-chart-grid)), linear-gradient(var(--color-chart-grid), var(--color-chart-grid)), linear-gradient(var(--color-chart-baseline), var(--color-chart-baseline));
+  background-size: 100% 1px; background-position: 0 0, 0 25%, 0 50%, 0 75%, 0 100%; background-repeat: no-repeat; }
+.ds-cols__bar { width: 24px; display: flex; flex-direction: column-reverse; border-radius: var(--radius-tag) var(--radius-tag) 0 0; overflow: hidden; }
+.ds-cols__bar > i { display: block; }
+.ds-cols__x { grid-column: 2; display: flex; justify-content: space-around; font: var(--text-small); letter-spacing: var(--tracking-small); color: var(--color-text-muted); }
+.ds-cols__x .now { font-weight: var(--font-weight-medium); color: var(--color-text-primary); }
+</style>
+
+<!-- EXAMPLES -->
+<p class="ref-note">Hero row (Field activity) with progress rows under it</p>
+<div class="ds-card" style="max-width:440px">
+  <div class="ds-hero"><b>3,626</b><span>/ 4,757 visits planned</span><span class="ds-ring warn"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17"/><circle class="arc" cx="20" cy="20" r="17" stroke-dasharray="81.2 106.8"/></svg><span>76%</span></span></div>
+  <div>
+    <div class="ds-prow"><div class="ds-prow__name"><b>Delhi</b><small>13 SEs</small></div><span class="ds-bar"><i class="warn" style="width:66%"></i><u style="left:95%"></u></span><div class="ds-prow__v"><b>892</b><small>/ 1,289</small><em class="warn">69%</em></div></div>
+    <div class="ds-prow"><div class="ds-prow__name"><b>Faridabad</b><small>6 SEs</small></div><span class="ds-bar"><i class="warn" style="width:31%"></i><u style="left:44.5%"></u></span><div class="ds-prow__v"><b>425</b><small>/ 602</small><em class="warn">71%</em></div></div>
+  </div>
+</div>
+
+<div class="ref-grid" style="grid-template-columns:1fr 1fr">
+  <div>
+    <div class="ref-row" style="flex-direction:column;align-items:stretch;gap:12px">
+      <span class="ds-bar"><i style="width:62%"></i></span>
+      <span class="ds-bar"><i class="good" style="width:82%"></i></span>
+      <span class="ds-bar"><i class="warn" style="width:48%"></i><u style="left:64%"></u></span>
+      <span class="ds-bar"><i class="bad" style="width:30%"></i></span>
+    </div>
+    <div style="margin-top:16px">
+      <a class="ds-prow"><span class="ds-prow__name"><b>Delhi</b><small>13 SEs</small></span><span class="ds-bar"><i class="warn" style="width:66%"></i><u style="left:94%"></u></span><span class="ds-prow__v"><b>892</b><small>/ 1,289</small><em class="warn">69%</em></span></a>
+      <a class="ds-prow"><span class="ds-prow__name"><b>Okhla</b><small>3 SEs</small></span><span class="ds-bar"><i class="bad" style="width:52%"></i><u style="left:94%"></u></span><span class="ds-prow__v"><b>158</b><small>/ 301</small><em class="bad">52%</em></span></a>
+    </div>
+  </div>
+  <div>
+    <div class="ds-split"><i style="flex:1953;background:var(--color-chart-2);color:var(--color-text-inverse)"></i><i style="flex:141;background:var(--color-success-solid)"></i><i style="flex:611;background:var(--color-chart-4)"></i><i style="flex:354;background:var(--color-chart-other)"></i></div>
+    <div class="ds-legend" style="margin-top:12px"><span><i style="background:var(--color-chart-2)"></i>Active <b>1,953</b></span><span><i style="background:var(--color-success-solid)"></i>Reactivated <b>141</b></span><span><i style="background:var(--color-chart-4)"></i>Inactive <b>611</b></span><span><i style="background:var(--color-chart-other)"></i>Never ordered <b>354</b></span></div>
+    <div class="ds-split" style="margin-top:16px"><i style="flex:4;background:var(--color-success-solid)">4</i><i style="flex:6;background:var(--color-warning-solid)">6</i><i style="flex:1;background:var(--color-danger-solid)">1</i></div>
+    <div class="ds-ranked" style="margin-top:16px">
+      <div class="ds-rrow"><span class="n">Partnr</span><span class="b"><i style="width:100%"></i></span><span class="v">₹11.5 L<small>17% of sales</small></span></div>
+      <div class="ds-rrow"><span class="n">Uno Minda</span><span class="b"><i style="width:45%"></i></span><span class="v">₹5.20 L<small>8% of sales</small></span></div>
+    </div>
+    <div class="ref-row" style="margin-top:16px">
+      <span class="ds-ring warn"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17"/><circle class="arc" cx="20" cy="20" r="17" stroke-dasharray="81.2 106.8"/></svg><span>76%</span></span>
+      <span class="ds-ring good"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17"/><circle class="arc" cx="20" cy="20" r="17" stroke-dasharray="96 106.8"/></svg><span>90%</span></span>
+    </div>
+  </div>
+</div>
+<div class="ds-cols" style="margin-top:16px;max-width:520px">
+  <div class="ds-cols__y"><span>₹20 L</span><span>₹15 L</span><span>₹10 L</span><span>₹5 L</span><span>₹0</span></div>
+  <div class="ds-cols__plot">
+    <span class="ds-cols__bar" style="height:90%"><i style="height:34%;background:var(--color-chart-2)"></i><i style="height:66%;background:var(--color-chart-4)"></i></span>
+    <span class="ds-cols__bar" style="height:40%"><i style="height:12%;background:var(--color-chart-2)"></i><i style="height:88%;background:var(--color-chart-4)"></i></span>
+    <span class="ds-cols__bar" style="height:30%"><i style="height:100%;background:var(--color-chart-4)"></i></span>
+  </div>
+  <div class="ds-cols__x"><span>Lubricants</span><span>Chain kits</span><span class="now">Battery</span></div>
+</div>
+<div class="ds-legend" style="margin-top:12px"><span><i style="background:var(--color-chart-2)"></i>Partnr products</span><span><i style="background:var(--color-chart-4)"></i>Other products</span></div>

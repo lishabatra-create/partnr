@@ -1,0 +1,291 @@
+/* ==========================================================================
+   Design tokens · CM dashboard design system
+   Every value was measured in the finished prototype (rendered styles at
+   1440 × 900) or copied from its final style layer. Nothing is rounded.
+   Names describe the job, not the colour. Components use these variables only.
+
+   Decisions behind the values: DESIGN_SYSTEM.md, section 13.
+   The value shown is what the prototype renders today.
+   ========================================================================== */
+
+:root {
+  /* ---------- Fonts ---------- */
+  --font-text: Poppins, sans-serif;          /* every word */
+  --font-number: Geist, sans-serif;          /* every number, no exceptions (decided 25 Dec) */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  /* ---------- Text styles: use as `font: var(--text-x); letter-spacing: var(--tracking-x);` ---------- */
+  --text-display-l: 500 24px/36px var(--font-text);    --tracking-display-l: -0.04em;   /* page title */
+  --text-heading-l: 500 20px/28px var(--font-text);    --tracking-heading-l: -0.02em;   /* section title on a page */
+  --text-heading-m: 500 16px/20px var(--font-text);    --tracking-heading-m: -0.01em;   /* card, table, AI card, insight titles */
+  --text-popup-title: 500 16px/20px var(--font-text);  --tracking-popup-title: 0em;     /* pop-up / side-sheet header */
+  --text-heading-s: 500 12px/16px var(--font-text);    --tracking-heading-s: 0.05em;    /* UPPERCASE: KPI labels, table headers, nav groups */
+  --text-body-strong: 500 14px/20px var(--font-text);  --tracking-body-strong: 0em;     /* names, list titles, buttons, tabs */
+  --text-body: 400 14px/20px var(--font-text);         --tracking-body: 0em;            /* table cells, inputs, sentences */
+  --text-paragraph: 400 14px/22px var(--font-text);    --tracking-paragraph: 0em;       /* AI reasons and AI strip message */
+  --text-small-strong: 500 12px/18px var(--font-text); --tracking-small-strong: 0em;    /* field labels, chips, tags, segments, status words */
+  --text-small: 400 12px/18px var(--font-text);        --tracking-small: -0.01em;       /* second lines, helper text, legends, captions */
+  --text-action-s: 500 12px/16px var(--font-text);     --tracking-action-s: 0.04em;     /* UPPERCASE link: View all */
+  --text-badge: 500 12px/16px var(--font-number);      --tracking-badge: 0.05em;        /* nav and tab count badges (Geist, decided 25 Dec) */
+  --text-figure-s: 600 12px/16px var(--font-text);                                      /* keyboard hint, avatar initials (letters, not numbers) */
+  --text-caption-loose: 400 12px/20px var(--font-text);                                 /* "where" part of an issue cell (place name) */
+  --text-caption-tight: 400 12px/16px var(--font-text);                                 /* sub-line under a name in progress rows ("13 SEs") */
+  --number-hero: 600 32px/38px var(--font-number);     --tracking-number-hero: -0.01em; /* big card number, e.g. "3,626" */
+  --number-kpi-l: 600 26px/36px var(--font-number);    --tracking-number-kpi: -0.02em;  /* main KPI value */
+  --number-kpi-m: 600 24px/32px var(--font-number);                                     /* small KPI value, gauge centre */
+  --number-summary: 600 20px/normal var(--font-number);                                 /* summary-strip counts */
+  --number-tile: 600 18px/24px var(--font-number);     --tracking-number-tile: -0.01em; /* cohort number tiles */
+  --number-of: 500 14px/20px var(--font-number);                                        /* "/ total" beside a KPI value */
+  --number-table: 600 14px/20px var(--font-number);                                     /* numbers in table cells */
+  --number-row: 600 14px/20px var(--font-number);                                       /* values and % in progress, ranked and pace rows */
+  --number-badge: 500 12px/16px var(--font-number);                                     /* count on the top-bar alerts badge decided 25 Dec */
+  --number-figure-s: 600 12px/16px var(--font-number);                                  /* % inside a progress ring, numbers printed on split-bar parts */
+  --number-caption: 500 12px/18px var(--font-number);                                   /* "/ target" in progress rows, units after ranked values, chart axis values */
+  --number-small: 500 12px/18px var(--font-number);                                     /* changes (↗ 6%), legend numbers */
+
+  /* ---------- Text colours ---------- */
+  --color-text-primary: #111318;      /* titles, values, names, body text, input text */
+  --color-text-secondary: #4b5563;    /* second lines, labels, KPI labels, table headers, helper text, tabs off */
+  --color-text-muted: #6b7280;        /* page subtitle, "/ target", axis labels, side-nav group labels, captions */
+  --color-text-placeholder: #9ca3af;  /* placeholders, disabled text */
+  --color-text-inverse: #ffffff;      /* text on primary, danger and brand fills */
+  --color-text-brand: #2450a3;        /* links, View all, selected tab / nav item / option text */
+
+  /* ---------- Icon colours ---------- */
+  --color-icon-primary: #111318;      /* icons in buttons, inputs, chips, icon buttons */
+  --color-icon-secondary: #4b5563;    /* side-nav icons */
+  --color-icon-muted: #6b7280;        /* close ×, collapse button, profile-card chevron, menu icons */
+  --color-icon-brand: #2450a3;        /* AI sparkle, KPI icon chip, selected nav icon */
+
+  /* ---------- Surfaces ---------- */
+  --color-surface: #ffffff;           /* cards, buttons (base), inputs, menus, pop-ups, side sheets, toasts */
+  --color-surface-hover: #f4f8ff;     /* nav hover, table row hover, menu/close hover */
+  --color-surface-hover-list: #f4f7fe; /* hover in the single-choice list only, as shown */
+  --color-surface-selected: #eef3fd;  /* selected nav item, selected table row, applied filter, selected menu option, KPI icon chip */
+  --color-surface-subtle: #f1f3f7;    /* close button, disabled input, grey tag fill */
+  --color-surface-tile: #f4f8ff;      /* fact tiles in the profile header, table header band, total row */
+  --color-surface-empty-icon: #f6f7fa;/* empty-state icon circle */
+  --color-avatar-fill: #eef2fa;       /* initials avatar background when there is no photo */
+  --color-page: #ffffff;              /* base of the page behind the canvas glow */
+  --gradient-page: radial-gradient(70vw 60vh at 10% 0%, rgba(120, 165, 255, .16), rgba(0, 0, 0, 0) 70%),
+                   radial-gradient(60vw 60vh at 90% 45%, rgba(110, 160, 255, .12), rgba(0, 0, 0, 0) 70%),
+                   radial-gradient(70vw 55vh at 35% 100%, rgba(140, 185, 255, .10), rgba(0, 0, 0, 0) 70%);
+
+  /* ---------- Borders and lines ---------- */
+  --color-border-control: #e1e3e8;    /* buttons, inputs, chips, icon buttons, chart baseline */
+  --color-border-control-hover: #cfd6e2; /* chip hover, clickable KPI card hover */
+  --color-border-icon-hover: #9ca3af; /* icon button hover */
+  --color-border-subtle: #e9ecf1;     /* dividers, table row lines, pop-up header/footer lines, tab bar line, side-nav edge */
+  --color-border-card: #e8ebf1;       /* card and KPI card outline, side-sheet left edge, attention summary strip (as shown; decided 25 Dec) */
+  --color-border-selected: #c7d6f6;   /* applied filter chip, blue tag outline */
+  --color-border-focus: #2450a3;      /* focused / open input */
+  --color-focus-ring: #e3ebfb;        /* 3px ring around a focused input */
+  --color-divider-pipe: #e3e6ed;      /* 1 × 20 pipe between page filters and page buttons */
+
+  /* ---------- Brand blue and data ---------- */
+  --color-brand: #2450a3;             /* selected, links, focus, switches on, chart primary */
+  --color-brand-bright: #2f6fe4;      /* top of the blue count-badge gradient */
+  --color-brand-strong: #163a7f;      /* chart part 1 (darkest) */
+  --color-brand-mid: #5b8be0;         /* chart part 3 */
+  --color-brand-soft: #9fb8ee;        /* chart part 4, "past" values, non-top ranked bars, start of the blue bar gradient */
+  --color-brand-pale: #c7d6f6;        /* chart part 5 */
+  --color-segment-track: #eef3fd;     /* segmented-control track */
+
+  --color-track: #e9ecf1;             /* empty part of progress bars, rings and ranked bars; grey count badge */
+  --color-chart-grid: #e9ecf1;
+  --color-chart-baseline: #e1e3e8;
+  --color-chart-target: #111318;      /* dashed target line, "due by now" mark */
+  --color-chart-other: #9ca3af;       /* "Others" part */
+  --color-chart-1: #163a7f;
+  --color-chart-2: #2450a3;
+  --color-chart-3: #5b8be0;
+  --color-chart-4: #9fb8ee;
+  --color-chart-5: #c7d6f6;
+
+  /* ---------- Status: success (green) ---------- */
+  --color-success-text: #126e4a;
+  --color-success-dot: #17895c;
+  --color-success-border: #cdeedc;
+  --color-success-fill: #e7f6ee;
+  --color-success-solid: #3daf78;     /* split-bar parts, map pins */
+  --gradient-bar-success: linear-gradient(90deg, #a3dfc0, #3daf78);
+
+  /* ---------- Status: warning (yellow) ---------- */
+  --color-warning-text: #7a5a00;
+  --color-warning-dot: #9a6d05;
+  --color-warning-border: #ffebc2;
+  --color-warning-fill: #fff7e6;
+  --color-warning-solid: #e0a526;
+  --gradient-bar-warning: linear-gradient(90deg, #fdd98a, #e0a526);
+
+  /* ---------- Status: danger (red) ---------- */
+  --color-danger-text: #bc271d;
+  --color-danger-dot: #d93025;
+  --color-danger-border: #fad4d0;
+  --color-danger-fill: #fdecea;
+  --color-danger-solid: #e5554a;
+  --color-danger-input: #d93025;      /* invalid input border, error toast icon */
+  --gradient-bar-danger: linear-gradient(90deg, #f5aba4, #e5554a);
+
+  /* ---------- Status: info (blue) ---------- */
+  --color-info-text: #2450a3;
+  --color-info-dot: #2450a3;
+  --color-info-border: #c7d6f6;
+  --color-info-fill: #eef3fd;
+  --gradient-bar-brand: linear-gradient(90deg, #9fb8ee, #2450a3);   /* plain progress (no judgement), top ranked bar, profile band */
+
+  /* ---------- Status: neutral (grey) ---------- */
+  --color-neutral-text: #4b5563;
+  --color-neutral-dot: #6b7280;
+  --color-neutral-border: #e9ecf1;
+  --color-neutral-fill: #f1f3f7;
+
+  /* ---------- Needs-your-attention surfaces ---------- */
+  --color-attention-border: #f3c4be;
+  --color-attention-fill: #faf1f1;
+  --gradient-attention: radial-gradient(120% 90% at 0% 0%, rgba(248, 205, 200, .5) 0%, rgba(249, 213, 208, .4) 17%, rgba(251, 225, 222, .3) 35%, rgba(251, 225, 222, 0) 65%),
+                        radial-gradient(120% 90% at 100% 100%, rgba(248, 205, 200, .5) 0%, rgba(249, 213, 208, .4) 17%, rgba(251, 225, 222, .4) 35%, rgba(251, 225, 222, 0) 65%);
+  --gradient-attention-kpi: radial-gradient(120% 90% at 0% 0%, #f8cdc8 0%, rgba(251, 225, 222, .6) 35%, rgba(251, 225, 222, 0) 65%),
+                            radial-gradient(120% 90% at 100% 100%, #f8cdc8 0%, rgba(251, 225, 222, .6) 35%, rgba(251, 225, 222, 0) 65%);
+  --color-attention-chip-fill: #fdf1ef;   /* icon chip in the attention summary strip */
+  --color-attention-chip-icon: #b4473f;
+
+  /* ---------- Cohorts (dots, rings and cohort tags only) ---------- */
+  --color-cohort-yellow: #e8bf1c;   --color-cohort-yellow-fill: #fcf6df;
+  --color-cohort-blue: #2f6fe4;     --color-cohort-blue-fill: #e2ebfb;
+  --color-cohort-orange: #e8833a;   --color-cohort-orange-fill: #fceee3;
+  --color-cohort-green: #2e9e6a;    --color-cohort-green-fill: #e2f1ea;
+
+  /* ---------- Live map pins ---------- */
+  --color-pin-visit: #3daf78;
+  --color-pin-calling: #2450a3;
+  --color-pin-travelling: #9fb8ee;
+  --color-pin-store: #9ca3af;
+  --color-pin-idle: #e0a526;
+  --color-pin-alert: #e5554a;
+
+  /* ---------- Buttons ---------- */
+  --gradient-button-primary: radial-gradient(120% 160% at 50% 50%, #0d0f14 0%, #1c1f27 45%, #3a3e48 100%);
+  --gradient-button-primary-hover: radial-gradient(120% 160% at 50% 50%, #1c1f27 0%, #2a2e38 45%, #4b5563 100%);
+  --color-button-primary-border: #4b5563;
+  --gradient-button-secondary: radial-gradient(120% 170% at 50% 50%, #ffffff 0%, #f4f5f7 55%, #e4e6ea 100%);
+  --gradient-button-secondary-hover: radial-gradient(120% 170% at 50% 50%, #f6f7f9 0%, #e9ecf1 55%, #e1e3e8 100%);
+  --color-button-danger: #bc271d;          /* flat danger button */
+  --color-button-danger-hover: #9c2018;
+  --gradient-badge-brand: linear-gradient(180deg, #2f6fe4 0%, #2450a3 100%);
+  --color-segment-hover: rgba(255, 255, 255, .6);
+
+  /* ---------- AI ---------- */
+  --gradient-ai-fill: linear-gradient(107.85deg, rgba(191, 211, 254, .8) 10.94%, rgba(222, 230, 255, .8) 42.49%, rgba(249, 232, 174, .8) 89.06%);
+  --gradient-ai-border: linear-gradient(90deg, #3769df, #b99814);
+
+  /* ---------- Overlays ---------- */
+  --color-scrim-sheet: rgba(15, 30, 70, .28);   /* behind side sheets */
+  --color-scrim-popup: rgba(15, 30, 70, .18);   /* behind pop-ups */
+  --blur-scrim: 1.5px;
+
+  /* ---------- Spacing (px) ---------- */
+  --space-0: 0px;
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-14: 14px;              /* progress rows only (gap between name, bar and value) */
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-28: 28px;
+  --space-36: 36px;
+  --space-40: 40px;
+
+  /* ---------- Sizes ---------- */
+  --size-control: 40px;          /* buttons, inputs, chips, segmented track, icon buttons, tabs */
+  --size-control-sm: 32px;       /* small buttons, small chips, segments, row icon buttons, pager buttons */
+  --size-tag: 24px;
+  --size-tag-lg: 30px;           /* normal tag, cohort tag */
+  --size-badge: 20px;
+  --size-nav-item: 36px;
+  --size-icon-xs: 12px;
+  --size-icon-sm: 16px;
+  --size-icon-md: 18px;
+  --size-icon-lg: 20px;
+  --size-icon-chip-sm: 28px;     /* small KPI icon chip */
+  --size-icon-chip: 32px;        /* attention summary icon chip */
+  --size-icon-chip-lg: 34px;     /* main KPI icon chip */
+  --size-avatar-sm: 28px;
+  --size-avatar-md: 32px;
+  --size-avatar-lg: 40px;
+  --size-avatar-xl: 64px;
+  --size-bar: 8px;               /* progress bars, ranked bars */
+  --size-split: 16px;            /* split bars, day strip */
+  --size-dot: 6px;               /* dot inside tags */
+  --size-mark: 8px;              /* legend mark, group-row dot */
+  --size-sidenav: 272px;
+  --size-sidenav-collapsed: 72px;
+  --size-sidenav-brand: 56px;    /* */
+  --size-topbar: 60px;           /* */
+  --size-search-global: 440px;
+  --size-popup-confirm: 400px;
+  --size-popup-form: 560px;
+  --size-popup-wide: 800px;       /* pop-up for a wider form or a short table (1 Dec rule; added 25 Dec) */
+  --size-popup-table: 1040px;
+  --size-sheet: 640px;
+  --size-sheet-wide: 880px;       /* side sheet holding a wide table (1 Dec rule; added 25 Dec) */
+  --size-toast-min: 380px;
+  --size-toast-max: 480px;
+
+  /* ---------- Radius ---------- */
+  --radius-bar: 2px;             /* progress, split and ranked bars, legend marks */
+  --radius-tag: 4px;             /* tags, checkboxes, column-chart top corners */
+  --radius-option: 6px;          /* menu options, keyboard hint */
+  --radius-control: 8px;         /* cards, buttons, inputs, chips, segments, icon chips, toasts, profile menu */
+  --radius-menu: 14px;           /* multi-select filter menu */
+  --radius-list: 10px;           /* single-choice list */
+  --radius-popup: 20px;          /* pop-ups; also the count-badge pill */
+  --radius-round: 999px;         /* close button, switch, avatars (50%) */
+  --radius-sheet: 0px;           /* side sheets are square */
+
+  /* ---------- Shadows ---------- */
+  --shadow-none: none;
+  --shadow-card: 0 0 8px rgba(17, 19, 24, .06);                                       /* attention cards, profile menu, map caption. Normal cards have no shadow (decided 25 Dec) */
+  --shadow-popup: 0 0 12px rgba(17, 19, 24, .08), 0 10px 28px rgba(17, 19, 24, .12);  /* pop-ups, side sheets, filter menu */
+  --shadow-toast: 0 6px 18px rgba(17, 19, 24, .10);
+  --shadow-segment: 0 1px 2px rgba(16, 24, 40, .08);                                  /* selected segment */
+  --shadow-focus: 0 0 0 3px #e3ebfb;
+  --shadow-dropdown: 0 12px 32px -12px rgba(16, 24, 40, .22);                         /* single-choice list */
+
+  /* ---------- Layers ---------- */
+  --z-topbar: 30;
+  --z-search: 60;
+  --z-menu: 70;
+  --z-scrim-sheet: 90;
+  --z-sheet: 100;
+  --z-scrim-popup: 105;
+  --z-popup: 110;
+  --z-nav-mobile: 120;
+  --z-toast: 200;
+  --z-dropdown: 10050;           /* single-select dropdown list, above pop-ups */
+
+  /* ---------- Motion ---------- */
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --ease-sheet: cubic-bezier(.32, .72, 0, 1);
+  --duration-fast: 150ms;        /* switches, hover colour changes */
+  --duration-press: 140ms;       /* button press scale */
+  --duration-fade: 200ms;        /* scrim fade */
+  --duration-popup: 220ms;       /* pop-up enter */
+  --duration-toast: 250ms;       /* toast enter */
+  --duration-sheet: 280ms;       /* side sheet enter */
+  --toast-lifetime: 4200ms;      /* a toast stays this long; at most 3 at once */
+
+  /* ---------- Breakpoints (for reference; CSS variables cannot be used inside @media) ----------
+     --bp-wide: 1360px     wide desktop; the five main KPIs stay 3 + 2 here too
+     --bp-desktop: 1101px  desktop layout from here up; at 1100 and below pairs stack and the header wraps
+     --bp-tablet: 820px    at 820 and below the side nav becomes a slide-in panel
+     --bp-phone: 640px     at 640 and below main KPIs go 1 per row, small KPIs 2 per row
+     --bp-narrow: 600px    at 600 and below the page side padding is 16
+     --bp-form: 560px      at 560 and below two-column forms become one column */
+}

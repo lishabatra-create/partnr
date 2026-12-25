@@ -1,0 +1,73 @@
+<!--
+COMPONENT: Tag (status), Cohort tag, Change
+Tag = one status word. Small 24 is the default. Two fills:
+  - "fill": tinted background, no border. Used inside tables (status column).
+  - "line": white with a 1px tinted border. Used in lists, cards, headers and side sheets.
+  A dot (6) means a status; no dot means a name or category (e.g. customer tier).
+Normal 30 (filled, 8 corners) exists in code for a tag beside a person's name.
+Cohort tag = which cohort an SE is in: 30 tall, cohort-tinted fill, cohort dot, dark text.
+Change = a delta against a period: arrow + number, green when good and red when bad (not by direction).
+-->
+<style>
+.ds-tag { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-4); height: var(--size-tag); padding: var(--space-2) var(--space-8);
+  border: 0; border-radius: var(--radius-tag); white-space: nowrap; font: var(--text-small-strong); letter-spacing: 0; vertical-align: middle;
+  background: var(--tag-fill); color: var(--tag-text); }
+.ds-tag--line { background: var(--color-surface); border: 1px solid var(--tag-border); }
+.ds-tag--dot::before { content: ''; width: var(--size-dot); height: var(--size-dot); border-radius: 50%; background: var(--tag-dot); flex: none; }
+.ds-tag--lg { height: var(--size-tag-lg); padding: 0 var(--space-12); border-radius: var(--radius-control); }
+.ds-tag--success { --tag-text: var(--color-success-text); --tag-dot: var(--color-success-dot); --tag-border: var(--color-success-border); --tag-fill: var(--color-success-fill); }
+.ds-tag--warning { --tag-text: var(--color-warning-text); --tag-dot: var(--color-warning-dot); --tag-border: var(--color-warning-border); --tag-fill: var(--color-warning-fill); }
+.ds-tag--danger  { --tag-text: var(--color-danger-text);  --tag-dot: var(--color-danger-dot);  --tag-border: var(--color-danger-border);  --tag-fill: var(--color-danger-fill); }
+.ds-tag--info    { --tag-text: var(--color-info-text);    --tag-dot: var(--color-info-dot);    --tag-border: var(--color-info-border);    --tag-fill: var(--color-info-fill); }
+.ds-tag--neutral { --tag-text: var(--color-neutral-text); --tag-dot: var(--color-neutral-dot); --tag-border: var(--color-neutral-border); --tag-fill: var(--color-neutral-fill); }
+
+/* Cohort as a 24 line tag beside a person's name: cohort dot, dark text, grey outline */
+.ds-tag--cohort-yellow { --tag-text: var(--color-text-primary); --tag-dot: var(--color-cohort-yellow); --tag-border: var(--color-border-subtle); --tag-fill: var(--color-cohort-yellow-fill); }
+.ds-tag--cohort-blue { --tag-text: var(--color-text-primary); --tag-dot: var(--color-cohort-blue); --tag-border: var(--color-border-subtle); --tag-fill: var(--color-cohort-blue-fill); }
+.ds-tag--cohort-orange { --tag-text: var(--color-text-primary); --tag-dot: var(--color-cohort-orange); --tag-border: var(--color-border-subtle); --tag-fill: var(--color-cohort-orange-fill); }
+.ds-tag--cohort-green { --tag-text: var(--color-text-primary); --tag-dot: var(--color-cohort-green); --tag-border: var(--color-border-subtle); --tag-fill: var(--color-cohort-green-fill); }
+.ds-cohort { display: inline-flex; align-items: center; gap: var(--space-6); height: var(--size-tag-lg); padding: var(--space-6) var(--space-12);
+  border: 0; border-radius: var(--radius-control); background: var(--coh-fill); color: var(--color-text-primary);
+  font: var(--text-small-strong); white-space: nowrap; }
+.ds-cohort::before { content: ''; width: var(--size-dot); height: var(--size-dot); border-radius: 50%; background: var(--coh-dot); flex: none; }
+.ds-cohort--yellow { --coh-dot: var(--color-cohort-yellow); --coh-fill: var(--color-cohort-yellow-fill); }
+.ds-cohort--blue   { --coh-dot: var(--color-cohort-blue);   --coh-fill: var(--color-cohort-blue-fill); }
+.ds-cohort--orange { --coh-dot: var(--color-cohort-orange); --coh-fill: var(--color-cohort-orange-fill); }
+.ds-cohort--green  { --coh-dot: var(--color-cohort-green);  --coh-fill: var(--color-cohort-green-fill); }
+
+.ds-change { display: inline-flex; align-items: center; gap: var(--space-2); font: var(--number-small); white-space: nowrap; }
+.ds-change > svg { width: var(--size-icon-xs); height: var(--size-icon-xs); fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.ds-change--good { color: var(--color-success-text); }
+.ds-change--bad { color: var(--color-danger-text); }
+</style>
+
+<!-- EXAMPLES -->
+<div class="ref-row">
+  <span class="ds-tag ds-tag--dot ds-tag--success">On pace</span>
+  <span class="ds-tag ds-tag--dot ds-tag--warning">High</span>
+  <span class="ds-tag ds-tag--dot ds-tag--danger">Critical</span>
+  <span class="ds-tag ds-tag--dot ds-tag--info">In progress</span>
+  <span class="ds-tag ds-tag--dot ds-tag--neutral">Medium</span>
+  <span class="ref-note">fill · in tables</span>
+</div>
+<div class="ref-row">
+  <span class="ds-tag ds-tag--line ds-tag--dot ds-tag--success">On pace</span>
+  <span class="ds-tag ds-tag--line ds-tag--dot ds-tag--warning">Slightly behind</span>
+  <span class="ds-tag ds-tag--line ds-tag--dot ds-tag--danger">Not on track</span>
+  <span class="ds-tag ds-tag--line ds-tag--dot ds-tag--info">Steady</span>
+  <span class="ds-tag ds-tag--line ds-tag--dot ds-tag--neutral">Not started</span>
+  <span class="ref-note">line · lists, cards, side sheets</span>
+</div>
+<div class="ref-row">
+  <span class="ds-tag ds-tag--info">Platinum</span><span class="ds-tag ds-tag--warning">Gold</span><span class="ds-tag ds-tag--neutral">Silver</span>
+  <span class="ref-note">no dot = a name, not a status</span>
+  <span class="ds-tag ds-tag--lg ds-tag--success">Normal 30</span>
+</div>
+<div class="ref-row">
+  <span class="ds-cohort ds-cohort--yellow">Yellow cohort</span><span class="ds-cohort ds-cohort--blue">Blue cohort</span>
+  <span class="ds-cohort ds-cohort--orange">Orange cohort</span><span class="ds-cohort ds-cohort--green">Green cohort</span>
+</div>
+<div class="ref-row">
+  <span class="ds-change ds-change--good"><svg viewBox="0 0 12 12"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg>+0.9%</span>
+  <span class="ds-change ds-change--bad"><svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 4.5V9H4.5"/></svg>−2.6%</span>
+</div>

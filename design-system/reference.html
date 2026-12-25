@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CM dashboard design system · reference</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Poppins:wght@400;500;600&display=swap">
+<style>
+/* ==========================================================================
+   Design tokens · CM dashboard design system
+   Every value was measured in the finished prototype (rendered styles at
+   1440 × 900) or copied from its final style layer. Nothing is rounded.
+   Names describe the job, not the colour. Components use these variables only.
+
+   Decisions behind the values: DESIGN_SYSTEM.md, section 13.
+   The value shown is what the prototype renders today.
+   ========================================================================== */
+
+:root {
+  /* ---------- Fonts ---------- */
+  --font-text: Poppins, sans-serif;          /* every word */
+  --font-number: Geist, sans-serif;          /* every number, no exceptions (decided 25 Dec) */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  /* ---------- Text styles: use as `font: var(--text-x); letter-spacing: var(--tracking-x);` ---------- */
+  --text-display-l: 500 24px/36px var(--font-text);    --tracking-display-l: -0.04em;   /* page title */
+  --text-heading-l: 500 20px/28px var(--font-text);    --tracking-heading-l: -0.02em;   /* section title on a page */
+  --text-heading-m: 500 16px/20px var(--font-text);    --tracking-heading-m: -0.01em;   /* card, table, AI card, insight titles */
+  --text-popup-title: 500 16px/20px var(--font-text);  --tracking-popup-title: 0em;     /* pop-up / side-sheet header */
+  --text-heading-s: 500 12px/16px var(--font-text);    --tracking-heading-s: 0.05em;    /* UPPERCASE: KPI labels, table headers, nav groups */
+  --text-body-strong: 500 14px/20px var(--font-text);  --tracking-body-strong: 0em;     /* names, list titles, buttons, tabs */
+  --text-body: 400 14px/20px var(--font-text);         --tracking-body: 0em;            /* table cells, inputs, sentences */
+  --text-paragraph: 400 14px/22px var(--font-text);    --tracking-paragraph: 0em;       /* AI reasons and AI strip message */
+  --text-small-strong: 500 12px/18px var(--font-text); --tracking-small-strong: 0em;    /* field labels, chips, tags, segments, status words */
+  --text-small: 400 12px/18px var(--font-text);        --tracking-small: -0.01em;       /* second lines, helper text, legends, captions */
+  --text-action-s: 500 12px/16px var(--font-text);     --tracking-action-s: 0.04em;     /* UPPERCASE link: View all */
+  --text-badge: 500 12px/16px var(--font-number);      --tracking-badge: 0.05em;        /* nav and tab count badges (Geist, decided 25 Dec) */
+  --text-figure-s: 600 12px/16px var(--font-text);                                      /* keyboard hint, avatar initials (letters, not numbers) */
+  --text-caption-loose: 400 12px/20px var(--font-text);                                 /* "where" part of an issue cell (place name) */
+  --text-caption-tight: 400 12px/16px var(--font-text);                                 /* sub-line under a name in progress rows ("13 SEs") */
+  --number-hero: 600 32px/38px var(--font-number);     --tracking-number-hero: -0.01em; /* big card number, e.g. "3,626" */
+  --number-kpi-l: 600 26px/36px var(--font-number);    --tracking-number-kpi: -0.02em;  /* main KPI value */
+  --number-kpi-m: 600 24px/32px var(--font-number);                                     /* small KPI value, gauge centre */
+  --number-summary: 600 20px/normal var(--font-number);                                 /* summary-strip counts */
+  --number-tile: 600 18px/24px var(--font-number);     --tracking-number-tile: -0.01em; /* cohort number tiles */
+  --number-of: 500 14px/20px var(--font-number);                                        /* "/ total" beside a KPI value */
+  --number-table: 600 14px/20px var(--font-number);                                     /* numbers in table cells */
+  --number-row: 600 14px/20px var(--font-number);                                       /* values and % in progress, ranked and pace rows */
+  --number-badge: 500 12px/16px var(--font-number);                                     /* count on the top-bar alerts badge decided 25 Dec */
+  --number-figure-s: 600 12px/16px var(--font-number);                                  /* % inside a progress ring, numbers printed on split-bar parts */
+  --number-caption: 500 12px/18px var(--font-number);                                   /* "/ target" in progress rows, units after ranked values, chart axis values */
+  --number-small: 500 12px/18px var(--font-number);                                     /* changes (↗ 6%), legend numbers */
+
+  /* ---------- Text colours ---------- */
+  --color-text-primary: #111318;      /* titles, values, names, body text, input text */
+  --color-text-secondary: #4b5563;    /* second lines, labels, KPI labels, table headers, helper text, tabs off */
+  --color-text-muted: #6b7280;        /* page subtitle, "/ target", axis labels, side-nav group labels, captions */
+  --color-text-placeholder: #9ca3af;  /* placeholders, disabled text */
+  --color-text-inverse: #ffffff;      /* text on primary, danger and brand fills */
+  --color-text-brand: #2450a3;        /* links, View all, selected tab / nav item / option text */
+
+  /* ---------- Icon colours ---------- */
+  --color-icon-primary: #111318;      /* icons in buttons, inputs, chips, icon buttons */
+  --color-icon-secondary: #4b5563;    /* side-nav icons */
+  --color-icon-muted: #6b7280;        /* close ×, collapse button, profile-card chevron, menu icons */
+  --color-icon-brand: #2450a3;        /* AI sparkle, KPI icon chip, selected nav icon */
+
+  /* ---------- Surfaces ---------- */
+  --color-surface: #ffffff;           /* cards, buttons (base), inputs, menus, pop-ups, side sheets, toasts */
+  --color-surface-hover: #f4f8ff;     /* nav hover, table row hover, menu/close hover */
+  --color-surface-hover-list: #f4f7fe; /* hover in the single-choice list only, as shown */
+  --color-surface-selected: #eef3fd;  /* selected nav item, selected table row, applied filter, selected menu option, KPI icon chip */
+  --color-surface-subtle: #f1f3f7;    /* close button, disabled input, grey tag fill */
+  --color-surface-tile: #f4f8ff;      /* fact tiles in the profile header, table header band, total row */
+  --color-surface-empty-icon: #f6f7fa;/* empty-state icon circle */
+  --color-avatar-fill: #eef2fa;       /* initials avatar background when there is no photo */
+  --color-page: #ffffff;              /* base of the page behind the canvas glow */
+  --gradient-page: radial-gradient(70vw 60vh at 10% 0%, rgba(120, 165, 255, .16), rgba(0, 0, 0, 0) 70%),
+                   radial-gradient(60vw 60vh at 90% 45%, rgba(110, 160, 255, .12), rgba(0, 0, 0, 0) 70%),
+                   radial-gradient(70vw 55vh at 35% 100%, rgba(140, 185, 255, .10), rgba(0, 0, 0, 0) 70%);
+
+  /* ---------- Borders and lines ---------- */
+  --color-border-control: #e1e3e8;    /* buttons, inputs, chips, icon buttons, chart baseline */
+  --color-border-control-hover: #cfd6e2; /* chip hover, clickable KPI card hover */
+  --color-border-icon-hover: #9ca3af; /* icon button hover */
+  --color-border-subtle: #e9ecf1;     /* dividers, table row lines, pop-up header/footer lines, tab bar line, side-nav edge */
+  --color-border-card: #e8ebf1;       /* card and KPI card outline, side-sheet left edge, attention summary strip (as shown; decided 25 Dec) */
+  --color-border-selected: #c7d6f6;   /* applied filter chip, blue tag outline */
+  --color-border-focus: #2450a3;      /* focused / open input */
+  --color-focus-ring: #e3ebfb;        /* 3px ring around a focused input */
+  --color-divider-pipe: #e3e6ed;      /* 1 × 20 pipe between page filters and page buttons */
+
+  /* ---------- Brand blue and data ---------- */
+  --color-brand: #2450a3;             /* selected, links, focus, switches on, chart primary */
+  --color-brand-bright: #2f6fe4;      /* top of the blue count-badge gradient */
+  --color-brand-strong: #163a7f;      /* chart part 1 (darkest) */
+  --color-brand-mid: #5b8be0;         /* chart part 3 */
+  --color-brand-soft: #9fb8ee;        /* chart part 4, "past" values, non-top ranked bars, start of the blue bar gradient */
+  --color-brand-pale: #c7d6f6;        /* chart part 5 */
+  --color-segment-track: #eef3fd;     /* segmented-control track */
+
+  --color-track: #e9ecf1;             /* empty part of progress bars, rings and ranked bars; grey count badge */
+  --color-chart-grid: #e9ecf1;
+  --color-chart-baseline: #e1e3e8;
+  --color-chart-target: #111318;      /* dashed target line, "due by now" mark */
+  --color-chart-other: #9ca3af;       /* "Others" part */
+  --color-chart-1: #163a7f;
+  --color-chart-2: #2450a3;
+  --color-chart-3: #5b8be0;
+  --color-chart-4: #9fb8ee;
+  --color-chart-5: #c7d6f6;
+
+  /* ---------- Status: success (green) ---------- */
+  --color-success-text: #126e4a;
+  --color-success-dot: #17895c;
+  --color-success-border: #cdeedc;
+  --color-success-fill: #e7f6ee;
+  --color-success-solid: #3daf78;     /* split-bar parts, map pins */
+  --gradient-bar-success: linear-gradient(90deg, #a3dfc0, #3daf78);
+
+  /* ---------- Status: warning (yellow) ---------- */
+  --color-warning-text: #7a5a00;
+  --color-warning-dot: #9a6d05;
+  --color-warning-border: #ffebc2;
+  --color-warning-fill: #fff7e6;
+  --color-warning-solid: #e0a526;
+  --gradient-bar-warning: linear-gradient(90deg, #fdd98a, #e0a526);
+
+  /* ---------- Status: danger (red) ---------- */
+  --color-danger-text: #bc271d;
+  --color-danger-dot: #d93025;
+  --color-danger-border: #fad4d0;
+  --color-danger-fill: #fdecea;
+  --color-danger-solid: #e5554a;
+  --color-danger-input: #d93025;      /* invalid input border, error toast icon */
+  --gradient-bar-danger: linear-gradient(90deg, #f5aba4, #e5554a);
+
+  /* ---------- Status: info (blue) ---------- */
+  --color-info-text: #2450a3;
+  --color-info-dot: #2450a3;
+  --color-info-border: #c7d6f6;
+  --color-info-fill: #eef3fd;
+  --gradient-bar-brand: linear-gradient(90deg, #9fb8ee, #2450a3);   /* plain progress (no judgement), top ranked bar, profile band */
+
+  /* ---------- Status: neutral (grey) ---------- */
+  --color-neutral-text: #4b5563;
+  --color-neutral-dot: #6b7280;
+  --color-neutral-border: #e9ecf1;
+  --color-neutral-fill: #f1f3f7;
+
+  /* ---------- Needs-your-attention surfaces ---------- */
+  --color-attention-border: #f3c4be;
+  --color-attention-fill: #faf1f1;
+  --gradient-attention: radial-gradient(120% 90% at 0% 0%, rgba(248, 205, 200, .5) 0%, rgba(249, 213, 208, .4) 17%, rgba(251, 225, 222, .3) 35%, rgba(251, 225, 222, 0) 65%),
+                        radial-gradient(120% 90% at 100% 100%, rgba(248, 205, 200, .5) 0%, rgba(249, 213, 208, .4) 17%, rgba(251, 225, 222, .4) 35%, rgba(251, 225, 222, 0) 65%);
+  --gradient-attention-kpi: radial-gradient(120% 90% at 0% 0%, #f8cdc8 0%, rgba(251, 225, 222, .6) 35%, rgba(251, 225, 222, 0) 65%),
+                            radial-gradient(120% 90% at 100% 100%, #f8cdc8 0%, rgba(251, 225, 222, .6) 35%, rgba(251, 225, 222, 0) 65%);
+  --color-attention-chip-fill: #fdf1ef;   /* icon chip in the attention summary strip */
+  --color-attention-chip-icon: #b4473f;
+
+  /* ---------- Cohorts (dots, rings and cohort tags only) ---------- */
+  --color-cohort-yellow: #e8bf1c;   --color-cohort-yellow-fill: #fcf6df;
+  --color-cohort-blue: #2f6fe4;     --color-cohort-blue-fill: #e2ebfb;
+  --color-cohort-orange: #e8833a;   --color-cohort-orange-fill: #fceee3;
+  --color-cohort-green: #2e9e6a;    --color-cohort-green-fill: #e2f1ea;
+
+  /* ---------- Live map pins ---------- */
+  --color-pin-visit: #3daf78;
+  --color-pin-calling: #2450a3;
+  --color-pin-travelling: #9fb8ee;
+  --color-pin-store: #9ca3af;
+  --color-pin-idle: #e0a526;
+  --color-pin-alert: #e5554a;
+
+  /* ---------- Buttons ---------- */
+  --gradient-button-primary: radial-gradient(120% 160% at 50% 50%, #0d0f14 0%, #1c1f27 45%, #3a3e48 100%);
+  --gradient-button-primary-hover: radial-gradient(120% 160% at 50% 50%, #1c1f27 0%, #2a2e38 45%, #4b5563 100%);
+  --color-button-primary-border: #4b5563;
+  --gradient-button-secondary: radial-gradient(120% 170% at 50% 50%, #ffffff 0%, #f4f5f7 55%, #e4e6ea 100%);
+  --gradient-button-secondary-hover: radial-gradient(120% 170% at 50% 50%, #f6f7f9 0%, #e9ecf1 55%, #e1e3e8 100%);
+  --color-button-danger: #bc271d;          /* flat danger button */
+  --color-button-danger-hover: #9c2018;
+  --gradient-badge-brand: linear-gradient(180deg, #2f6fe4 0%, #2450a3 100%);
+  --color-segment-hover: rgba(255, 255, 255, .6);
+
+  /* ---------- AI ---------- */
+  --gradient-ai-fill: linear-gradient(107.85deg, rgba(191, 211, 254, .8) 10.94%, rgba(222, 230, 255, .8) 42.49%, rgba(249, 232, 174, .8) 89.06%);
+  --gradient-ai-border: linear-gradient(90deg, #3769df, #b99814);
+
+  /* ---------- Overlays ---------- */
+  --color-scrim-sheet: rgba(15, 30, 70, .28);   /* behind side sheets */
+  --color-scrim-popup: rgba(15, 30, 70, .18);   /* behind pop-ups */
+  --blur-scrim: 1.5px;
+
+  /* ---------- Spacing (px) ---------- */
+  --space-0: 0px;
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-14: 14px;              /* progress rows only (gap between name, bar and value) */
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-28: 28px;
+  --space-36: 36px;
+  --space-40: 40px;
+
+  /* ---------- Sizes ---------- */
+  --size-control: 40px;          /* buttons, inputs, chips, segmented track, icon buttons, tabs */
+  --size-control-sm: 32px;       /* small buttons, small chips, segments, row icon buttons, pager buttons */
+  --size-tag: 24px;
+  --size-tag-lg: 30px;           /* normal tag, cohort tag */
+  --size-badge: 20px;
+  --size-nav-item: 36px;
+  --size-icon-xs: 12px;
+  --size-icon-sm: 16px;
+  --size-icon-md: 18px;
+  --size-icon-lg: 20px;
+  --size-icon-chip-sm: 28px;     /* small KPI icon chip */
+  --size-icon-chip: 32px;        /* attention summary icon chip */
+  --size-icon-chip-lg: 34px;     /* main KPI icon chip */
+  --size-avatar-sm: 28px;
+  --size-avatar-md: 32px;
+  --size-avatar-lg: 40px;
+  --size-avatar-xl: 64px;
+  --size-bar: 8px;               /* progress bars, ranked bars */
+  --size-split: 16px;            /* split bars, day strip */
+  --size-dot: 6px;               /* dot inside tags */
+  --size-mark: 8px;              /* legend mark, group-row dot */
+  --size-sidenav: 272px;
+  --size-sidenav-collapsed: 72px;
+  --size-sidenav-brand: 56px;    /* */
+  --size-topbar: 60px;           /* */
+  --size-search-global: 440px;
+  --size-popup-confirm: 400px;
+  --size-popup-form: 560px;
+  --size-popup-wide: 800px;       /* pop-up for a wider form or a short table (1 Dec rule; added 25 Dec) */
+  --size-popup-table: 1040px;
+  --size-sheet: 640px;
+  --size-sheet-wide: 880px;       /* side sheet holding a wide table (1 Dec rule; added 25 Dec) */
+  --size-toast-min: 380px;
+  --size-toast-max: 480px;
+
+  /* ---------- Radius ---------- */
+  --radius-bar: 2px;             /* progress, split and ranked bars, legend marks */
+  --radius-tag: 4px;             /* tags, checkboxes, column-chart top corners */
+  --radius-option: 6px;          /* menu options, keyboard hint */
+  --radius-control: 8px;         /* cards, buttons, inputs, chips, segments, icon chips, toasts, profile menu */
+  --radius-menu: 14px;           /* multi-select filter menu */
+  --radius-list: 10px;           /* single-choice list */
+  --radius-popup: 20px;          /* pop-ups; also the count-badge pill */
+  --radius-round: 999px;         /* close button, switch, avatars (50%) */
+  --radius-sheet: 0px;           /* side sheets are square */
+
+  /* ---------- Shadows ---------- */
+  --shadow-none: none;
+  --shadow-card: 0 0 8px rgba(17, 19, 24, .06);                                       /* attention cards, profile menu, map caption. Normal cards have no shadow (decided 25 Dec) */
+  --shadow-popup: 0 0 12px rgba(17, 19, 24, .08), 0 10px 28px rgba(17, 19, 24, .12);  /* pop-ups, side sheets, filter menu */
+  --shadow-toast: 0 6px 18px rgba(17, 19, 24, .10);
+  --shadow-segment: 0 1px 2px rgba(16, 24, 40, .08);                                  /* selected segment */
+  --shadow-focus: 0 0 0 3px #e3ebfb;
+  --shadow-dropdown: 0 12px 32px -12px rgba(16, 24, 40, .22);                         /* single-choice list */
+
+  /* ---------- Layers ---------- */
+  --z-topbar: 30;
+  --z-search: 60;
+  --z-menu: 70;
+  --z-scrim-sheet: 90;
+  --z-sheet: 100;
+  --z-scrim-popup: 105;
+  --z-popup: 110;
+  --z-nav-mobile: 120;
+  --z-toast: 200;
+  --z-dropdown: 10050;           /* single-select dropdown list, above pop-ups */
+
+  /* ---------- Motion ---------- */
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --ease-sheet: cubic-bezier(.32, .72, 0, 1);
+  --duration-fast: 150ms;        /* switches, hover colour changes */
+  --duration-press: 140ms;       /* button press scale */
+  --duration-fade: 200ms;        /* scrim fade */
+  --duration-popup: 220ms;       /* pop-up enter */
+  --duration-toast: 250ms;       /* toast enter */
+  --duration-sheet: 280ms;       /* side sheet enter */
+  --toast-lifetime: 4200ms;      /* a toast stays this long; at most 3 at once */
+
+  /* ---------- Breakpoints (for reference; CSS variables cannot be used inside @media) ----------
+     --bp-wide: 1360px     wide desktop; the five main KPIs stay 3 + 2 here too
+     --bp-desktop: 1101px  desktop layout from here up; at 1100 and below pairs stack and the header wraps
+     --bp-tablet: 820px    at 820 and below the side nav becomes a slide-in panel
+     --bp-phone: 640px     at 640 and below main KPIs go 1 per row, small KPIs 2 per row
+     --bp-narrow: 600px    at 600 and below the page side padding is 16
+     --bp-form: 560px      at 560 and below two-column forms become one column */
+}
+
+/* ==========================================================================
+   Base: reset, text-style classes and the page shell. Load after tokens.css.
+   Fonts: Poppins (words) 400/500/600 and Geist (numbers) 400–700 from Google Fonts:
+   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Poppins:wght@400;500;600&display=swap">
+   ========================================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font: var(--text-body); letter-spacing: var(--tracking-body);
+  color: var(--color-text-primary);
+  background: var(--color-page);
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: inherit; text-decoration: none; }
+svg { flex: none; }
+h1, h2, h3, h4, p { margin: 0; }
+
+/* ---------- Text-style classes (DESIGN_SYSTEM.md section 3) ---------- */
+.t-display-l    { font: var(--text-display-l);    letter-spacing: var(--tracking-display-l);    color: var(--color-text-primary); }
+.t-heading-l    { font: var(--text-heading-l);    letter-spacing: var(--tracking-heading-l);    color: var(--color-text-primary); }
+.t-heading-m    { font: var(--text-heading-m);    letter-spacing: var(--tracking-heading-m);    color: var(--color-text-primary); }
+.t-popup-title  { font: var(--text-popup-title);  letter-spacing: var(--tracking-popup-title);  color: var(--color-text-primary); }
+.t-heading-s    { font: var(--text-heading-s);    letter-spacing: var(--tracking-heading-s);    color: var(--color-text-secondary); text-transform: uppercase; }
+.t-body-strong  { font: var(--text-body-strong);  letter-spacing: var(--tracking-body-strong);  color: var(--color-text-primary); }
+.t-body         { font: var(--text-body);         letter-spacing: var(--tracking-body);         color: var(--color-text-primary); }
+.t-paragraph    { font: var(--text-paragraph);    letter-spacing: var(--tracking-paragraph);    color: var(--color-text-secondary); }
+.t-small-strong { font: var(--text-small-strong); letter-spacing: var(--tracking-small-strong); color: var(--color-text-primary); }
+.t-small        { font: var(--text-small);        letter-spacing: var(--tracking-small);        color: var(--color-text-secondary); }
+.t-caption      { font: var(--text-small);        letter-spacing: var(--tracking-small);        color: var(--color-text-muted); }
+.t-action-s     { font: var(--text-action-s);     letter-spacing: var(--tracking-action-s);     color: var(--color-text-brand); text-transform: uppercase; }
+.t-nav-group    { font: var(--text-heading-s);    letter-spacing: var(--tracking-heading-s);    color: var(--color-text-muted); text-transform: uppercase; }
+
+.n-hero    { font: var(--number-hero);    letter-spacing: var(--tracking-number-hero); color: var(--color-text-primary); }
+.n-kpi-l   { font: var(--number-kpi-l);   letter-spacing: var(--tracking-number-kpi);  color: var(--color-text-primary); }
+.n-kpi-m   { font: var(--number-kpi-m);   letter-spacing: var(--tracking-number-kpi);  color: var(--color-text-primary); }
+.n-summary { font: var(--number-summary); color: var(--color-text-primary); }
+.n-tile    { font: var(--number-tile);    letter-spacing: var(--tracking-number-tile); color: var(--color-text-primary); }
+.n-of      { font: var(--number-of);      color: var(--color-text-secondary); }
+.n-table   { font: var(--number-table);   color: var(--color-text-primary); font-variant-numeric: tabular-nums; }
+.n-row     { font: var(--number-row);     color: var(--color-text-primary); }
+.n-small   { font: var(--number-small);   color: var(--color-text-primary); }
+
+/* ---------- Numbers inside word styles ----------
+   Every number is Geist. Add .ds-num to a number that sits in a slot styled for words
+   (fact-tile value, bold number in AI text, a count beside a label). Size and weight stay as they are. */
+.ds-num.ds-num { font-family: var(--font-number); } /* doubled class so it wins over component text styles */
+
+/* ---------- Page shell ----------
+   [side nav 272] [column: top bar 60 / main (24 sides, 40 bottom) on the page glow] */
+.ds-app { display: grid; grid-template-columns: var(--size-sidenav) minmax(0, 1fr); min-height: 100vh; background: var(--color-page); }
+.ds-app.is-collapsed { grid-template-columns: var(--size-sidenav-collapsed) minmax(0, 1fr); }
+.ds-column { min-width: 0; display: flex; flex-direction: column; background: var(--gradient-page), var(--color-page); }
+.ds-main { min-width: 0; padding: 0 var(--space-24) var(--space-40); }
+.ds-page { display: flex; flex-direction: column; gap: var(--space-24); }      /* page sections 24 apart */
+.ds-grid-12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-16); align-items: stretch; } /* cards 16 apart */
+.ds-grid-12 > .span-6 { grid-column: span 6; }
+.ds-pair  { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-16); align-items: stretch; }
+.ds-2-3   { display: grid; grid-template-columns: 2fr 3fr; gap: var(--space-16); align-items: stretch; }
+/* Main KPI row (5 cards): 3 + 2 on a 6-column grid from 1101 up, 2 per row from 641 to 1100, 1 per row (12 apart) at 640 and below */
+.ds-kpis { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-16); }
+.ds-kpis > * { grid-column: span 2; }
+.ds-kpis > :nth-child(n+4) { grid-column: span 3; }
+@media (max-width: 1100px) { .ds-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ds-kpis > *, .ds-kpis > :nth-child(n+4) { grid-column: auto; } }
+@media (max-width: 640px) { .ds-kpis { grid-template-columns: minmax(0, 1fr); gap: var(--space-12); } }
+@media (max-width: 1100px) {
+  .ds-grid-12 > .span-6 { grid-column: 1 / -1; }
+  .ds-pair, .ds-2-3 { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 820px) {
+  .ds-app, .ds-app.is-collapsed { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) { .ds-main { padding-left: var(--space-16); padding-right: var(--space-16); } }
+
+.ds-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-8);
+  height: var(--size-control); padding: 0 var(--space-16);
+  border: 1px solid var(--color-border-control); border-radius: var(--radius-control);
+  background: var(--gradient-button-secondary); color: var(--color-text-primary);
+  font: var(--text-body-strong); letter-spacing: var(--tracking-body-strong);
+  white-space: nowrap; cursor: pointer; box-shadow: var(--shadow-none);
+  transition: transform var(--duration-press) var(--ease-out);
+}
+.ds-btn > svg { width: var(--size-icon-md); height: var(--size-icon-md); }
+.ds-btn:hover:not(:disabled) { background: var(--gradient-button-secondary-hover); }
+.ds-btn:active:not(:disabled) { transform: scale(.97); }
+.ds-btn--sm { height: var(--size-control-sm); padding: 0 var(--space-12); }
+.ds-btn--sm > svg { width: var(--size-icon-sm); height: var(--size-icon-sm); }
+
+.ds-btn--primary { border-color: var(--color-button-primary-border); background: var(--gradient-button-primary); color: var(--color-text-inverse); }
+.ds-btn--primary:hover:not(:disabled) { background: var(--gradient-button-primary-hover); }
+
+/* Danger: flat red for every destructive confirm, Log out included */
+.ds-btn--danger { border-color: var(--color-button-danger); background: var(--color-button-danger); color: var(--color-text-inverse); }
+.ds-btn--danger:hover:not(:disabled) { border-color: var(--color-button-danger-hover); background: var(--color-button-danger-hover); }
+
+/* Disabled, as rendered: keeps its paint, border turns subtle, text placeholder grey, 40% opacity */
+.ds-btn:disabled { border-color: var(--color-border-subtle); color: var(--color-text-placeholder); opacity: .4; cursor: not-allowed; }
+
+/* Link caps: View all */
+.ds-link-caps { display: inline-flex; align-items: center; gap: var(--space-6); padding: 0; border: 0; background: none; cursor: pointer;
+  font: var(--text-action-s); letter-spacing: var(--tracking-action-s); text-transform: uppercase; color: var(--color-text-brand); }
+/* Text link inside menus and footers (Clear, Done) */
+.ds-link { padding: var(--space-4) var(--space-6); border: 0; border-radius: var(--radius-option); background: none; cursor: pointer;
+  font: var(--text-small-strong); color: var(--color-text-brand); }
+.ds-link:hover { background: var(--color-surface-hover); }
+
+/* Icon button: outline 40 (icon 20) or 32 (icon 18) */
+.ds-icon-btn { display: inline-flex; align-items: center; justify-content: center; width: var(--size-control); height: var(--size-control); padding: 0;
+  border: 1px solid var(--color-border-control); border-radius: var(--radius-control); background: var(--color-surface); color: var(--color-icon-primary); cursor: pointer; }
+.ds-icon-btn > svg { width: var(--size-icon-lg); height: var(--size-icon-lg); }
+.ds-icon-btn:hover { border-color: var(--color-border-icon-hover); }
+.ds-icon-btn--sm { width: var(--size-control-sm); height: var(--size-control-sm); }
+.ds-icon-btn--sm > svg { width: var(--size-icon-md); height: var(--size-icon-md); }
+/* count on an icon button (top-bar alerts) */
+.ds-icon-btn { position: relative; }
+.ds-icon-btn > .ds-badge { position: absolute; top: calc(-1 * var(--space-8)); right: calc(-1 * var(--space-8)); }
+
+/* Close button in pop-up and side-sheet headers: 32 round, grey fill, 16 icon */
+.ds-close { display: inline-flex; align-items: center; justify-content: center; flex: none; width: var(--size-control-sm); height: var(--size-control-sm);
+  padding: 0; border: 0; border-radius: var(--radius-round); background: var(--color-surface-subtle); color: var(--color-icon-muted); cursor: pointer; }
+.ds-close > svg { width: var(--size-icon-sm); height: var(--size-icon-sm); }
+.ds-close:hover { background: var(--color-border-subtle); }
+.ds-field { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+.ds-label { font: var(--text-small-strong); letter-spacing: var(--tracking-small-strong); color: var(--color-text-primary); }
+.ds-label .req { margin-left: var(--space-2); color: var(--color-danger-text); font-weight: var(--font-weight-medium); }
+.ds-label .opt { margin-left: var(--space-4); color: var(--color-text-secondary); font-weight: var(--font-weight-regular); }
+.ds-help { font: var(--text-small); letter-spacing: 0; color: var(--color-text-secondary); }
+.ds-form { display: flex; flex-direction: column; gap: var(--space-16); }
+.ds-form-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-16); align-items: start; }
+@media (max-width: 560px) { .ds-form-2 { grid-template-columns: minmax(0, 1fr); } }
+
+.ds-input, .ds-select {
+  width: 100%; height: var(--size-control); padding: 0 var(--space-12);
+  border: 1px solid var(--color-border-control); border-radius: var(--radius-control);
+  background-color: var(--color-surface); color: var(--color-text-primary);
+  font: var(--text-body); letter-spacing: var(--tracking-body); outline: none; box-shadow: none;
+}
+.ds-input::placeholder, .ds-textarea::placeholder { color: var(--color-text-placeholder); opacity: 1; }
+.ds-input:focus, .ds-textarea:focus, .ds-select:focus, .ds-select[aria-expanded="true"] { border-color: var(--color-border-focus); box-shadow: var(--shadow-focus); }
+.ds-input:disabled, .ds-textarea:disabled, .ds-select:disabled { border-color: var(--color-border-subtle); background-color: var(--color-surface-subtle); color: var(--color-text-secondary); }
+.ds-input[aria-invalid="true"], .ds-textarea[aria-invalid="true"], .ds-select[aria-invalid="true"] { border-color: var(--color-danger-input); }
+
+/* Select / dropdown trigger: value on the left, 20 chevron on the right; empty = placeholder grey */
+.ds-select { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); text-align: left; cursor: pointer; }
+.ds-select > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ds-select.is-empty > span { color: var(--color-text-placeholder); }
+.ds-select > svg { width: var(--size-icon-lg); height: var(--size-icon-lg); color: var(--color-icon-primary); }
+
+/* Search: icon 20 inside at 12, text starts at 40 */
+.ds-search { position: relative; display: block; }
+.ds-search > svg { position: absolute; left: var(--space-12); top: 50%; transform: translateY(-50%); width: var(--size-icon-lg); height: var(--size-icon-lg); color: var(--color-icon-primary); pointer-events: none; }
+.ds-search > .ds-input { padding-left: var(--space-40); }
+.ds-search > kbd { position: absolute; right: var(--space-12); top: 50%; transform: translateY(-50%); padding: 1px var(--space-6);
+  border: 1px solid var(--color-border-subtle); border-radius: var(--radius-option); background: var(--color-surface);
+  font: var(--text-figure-s); color: var(--color-text-placeholder); }
+
+.ds-textarea { width: 100%; min-height: 96px; padding: var(--space-12) var(--space-16); resize: vertical;
+  border: 1px solid var(--color-border-control); border-radius: var(--radius-control); background: var(--color-surface);
+  font: var(--text-body); color: var(--color-text-primary); outline: none; }
+
+/* Checkbox: brand blue tick (native control with accent colour) */
+.ds-check { display: inline-flex; align-items: center; gap: var(--space-8); font: var(--text-body); cursor: pointer; }
+.ds-check input { width: var(--size-icon-sm); height: var(--size-icon-sm); margin: 0; accent-color: var(--color-brand); }
+
+/* Switch: 40 × 24, 2 inside, knob 20; off grey, on brand blue; for settings that apply at once */
+.ds-switch { display: inline-flex; flex: none; width: var(--size-control); height: var(--size-tag); padding: var(--space-2); border: 0;
+  border-radius: var(--radius-round); background: var(--color-text-placeholder); cursor: pointer; transition: background var(--duration-fast); }
+.ds-switch > i { display: block; width: var(--size-icon-lg); height: var(--size-icon-lg); border-radius: 50%; background: var(--color-surface); transition: transform var(--duration-fast); }
+.ds-switch[aria-checked="true"] { background: var(--color-brand); }
+.ds-switch[aria-checked="true"] > i { transform: translateX(var(--space-16)); }
+/* Filter chip: Normal 40, Small 32 */
+.ds-chip { display: inline-flex; align-items: center; gap: var(--space-6); height: var(--size-control); padding: 0 var(--space-12);
+  border: 1px solid var(--color-border-control); border-radius: var(--radius-control); background: var(--color-surface);
+  color: var(--color-text-primary); font: var(--text-small-strong); letter-spacing: var(--tracking-small-strong); white-space: nowrap; cursor: pointer; }
+.ds-chip > svg { width: var(--size-icon-sm); height: var(--size-icon-sm); color: inherit; }
+.ds-chip:hover { border-color: var(--color-border-control-hover); }
+.ds-chip.is-applied, .ds-chip[aria-expanded="true"] { background: var(--color-surface-selected); border-color: var(--color-border-selected); color: var(--color-text-brand); }
+.ds-chip:disabled { background: var(--color-surface-subtle); color: var(--color-text-placeholder); }
+.ds-chip--sm { height: var(--size-control-sm); padding: 0 var(--space-10); gap: var(--space-4); }
+/* Items-per-page dropdown in a table footer: 80 × 32 */
+.ds-chip--ipp { font-family: var(--font-number); width: 80px; height: var(--size-control-sm); padding: var(--space-6) var(--space-10); gap: var(--space-4); justify-content: space-between; }
+
+/* Segmented control: 40 track, 4 inside and between, segments 32 */
+.ds-seg { display: inline-flex; align-items: center; gap: var(--space-4); height: var(--size-control); padding: var(--space-4);
+  border: 0; border-radius: var(--radius-control); background: var(--color-segment-track); max-width: 100%; }
+.ds-seg > button { height: var(--size-control-sm); padding: 0 var(--space-12); border: 0; border-radius: var(--radius-control); background: transparent;
+  color: var(--color-text-secondary); font: var(--text-small-strong); letter-spacing: var(--tracking-small-strong); white-space: nowrap; cursor: pointer; }
+.ds-seg > button:hover:not([aria-pressed="true"]) { background: var(--color-segment-hover); color: var(--color-text-primary); }
+.ds-seg > button[aria-pressed="true"] { background: var(--color-surface); color: var(--color-text-primary); box-shadow: var(--shadow-segment); }
+
+/* Tabs: 40 tall, 8 at the sides, 4 apart; chosen = blue text + 2px blue underline */
+.ds-tabs { display: flex; align-items: flex-end; gap: var(--space-4); border-bottom: 1px solid var(--color-border-subtle); }
+.ds-tabs > a, .ds-tabs > button { display: inline-flex; align-items: center; gap: var(--space-6); height: var(--size-control); padding: 0 var(--space-8);
+  margin-bottom: -1px; border: 0; border-bottom: 2px solid transparent; background: none; cursor: pointer;
+  color: var(--color-text-secondary); font: var(--text-body-strong); letter-spacing: var(--tracking-body-strong); }
+.ds-tabs > :hover { color: var(--color-text-primary); border-bottom-color: var(--color-border-control); }
+.ds-tabs > [aria-selected="true"] { color: var(--color-text-brand); border-bottom-color: var(--color-brand); }
+.ds-tabs > .end { margin-left: auto; align-self: flex-start; padding-bottom: var(--space-6); border: 0; }
+
+/* Count badge: 20 pill (C6 decided 25 Dec: three styles kept) */
+.ds-badge { display: inline-flex; align-items: center; justify-content: center; min-width: var(--size-badge); height: var(--size-badge); padding: 0 var(--space-6);
+  border: 0; border-radius: var(--radius-popup); background: var(--color-track); color: var(--color-text-secondary);
+  font: var(--text-badge); letter-spacing: var(--tracking-badge); }
+/* Tabs: every tab's badge is blue, selected or not (as shown). Side nav: only the selected item's badge is blue. */
+.ds-tabs .ds-badge, [aria-selected="true"] > .ds-badge, .ds-badge--selected { background: var(--gradient-badge-brand); color: var(--color-text-inverse); }
+/* Number badge in a table cell ("Need you"): grey pill, Geist 600 14/20 dark (C6 decided 25 Dec: three styles kept) */
+.ds-badge--number { font: var(--number-table); letter-spacing: 0; color: var(--color-text-primary); }
+.ds-badge--critical { font: var(--number-badge); letter-spacing: 0; }
+.ds-badge--critical { background: var(--color-button-danger); color: var(--color-text-inverse); }
+.ds-tag { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-4); height: var(--size-tag); padding: var(--space-2) var(--space-8);
+  border: 0; border-radius: var(--radius-tag); white-space: nowrap; font: var(--text-small-strong); letter-spacing: 0; vertical-align: middle;
+  background: var(--tag-fill); color: var(--tag-text); }
+.ds-tag--line { background: var(--color-surface); border: 1px solid var(--tag-border); }
+.ds-tag--dot::before { content: ''; width: var(--size-dot); height: var(--size-dot); border-radius: 50%; background: var(--tag-dot); flex: none; }
+.ds-tag--lg { height: var(--size-tag-lg); padding: 0 var(--space-12); border-radius: var(--radius-control); }
+.ds-tag--success { --tag-text: var(--color-success-text); --tag-dot: var(--color-success-dot); --tag-border: var(--color-success-border); --tag-fill: var(--color-success-fill); }
+.ds-tag--warning { --tag-text: var(--color-warning-text); --tag-dot: var(--color-warning-dot); --tag-border: var(--color-warning-border); --tag-fill: var(--color-warning-fill); }
+.ds-tag--danger  { --tag-text: var(--color-danger-text);  --tag-dot: var(--color-danger-dot);  --tag-border: var(--color-danger-border);  --tag-fill: var(--color-danger-fill); }
+.ds-tag--info    { --tag-text: var(--color-info-text);    --tag-dot: var(--color-info-dot);    --tag-border: var(--color-info-border);    --tag-fill: var(--color-info-fill); }
+.ds-tag--neutral { --tag-text: var(--color-neutral-text); --tag-dot: var(--color-neutral-dot); --tag-border: var(--color-neutral-border); --tag-fill: var(--color-neutral-fill); }
+
+/* Cohort as a 24 line tag beside a person's name: cohort dot, dark text, grey outline */
+.ds-tag--cohort-yellow { --tag-text: var(--color-text-primary); --tag-dot: var(--color-cohort-yellow); --tag-border: var(--color-border-subtle); --tag-fill: var(--color-cohort-yellow-fill); }
+.ds-tag--cohort-blue { --tag-text: var(--color-text-primary); --tag-dot: var(--color-cohort-blue); --tag-border: var(--color-border-subtle); --tag-fill: var(--color-cohort-blue-fill); }
+.ds-tag--cohort-orange { --tag-text: var(--color-text-primary); --tag-dot: var(--color-cohort-orange); --tag-border: var(--color-border-subtle); --tag-fill: var(--color-cohort-orange-fill); }
+.ds-tag--cohort-green { --tag-text: var(--color-text-primary); --tag-dot: var(--color-cohort-green); --tag-border: var(--color-border-subtle); --tag-fill: var(--color-cohort-green-fill); }
+.ds-cohort { display: inline-flex; align-items: center; gap: var(--space-6); height: var(--size-tag-lg); padding: var(--space-6) var(--space-12);
+  border: 0; border-radius: var(--radius-control); background: var(--coh-fill); color: var(--color-text-primary);
+  font: var(--text-small-strong); white-space: nowrap; }
+.ds-cohort::before { content: ''; width: var(--size-dot); height: var(--size-dot); border-radius: 50%; background: var(--coh-dot); flex: none; }
+.ds-cohort--yellow { --coh-dot: var(--color-cohort-yellow); --coh-fill: var(--color-cohort-yellow-fill); }
+.ds-cohort--blue   { --coh-dot: var(--color-cohort-blue);   --coh-fill: var(--color-cohort-blue-fill); }
+.ds-cohort--orange { --coh-dot: var(--color-cohort-orange); --coh-fill: var(--color-cohort-orange-fill); }
+.ds-cohort--green  { --coh-dot: var(--color-cohort-green);  --coh-fill: var(--color-cohort-green-fill); }
+
+.ds-change { display: inline-flex; align-items: center; gap: var(--space-2); font: var(--number-small); white-space: nowrap; }
+.ds-change > svg { width: var(--size-icon-xs); height: var(--size-icon-xs); fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.ds-change--good { color: var(--color-success-text); }
+.ds-change--bad { color: var(--color-danger-text); }
+.ds-card { display: flex; flex-direction: column; gap: var(--space-16); padding: var(--space-16); min-width: 0;
+  background: var(--color-surface); border: 1px solid var(--color-border-card); border-radius: var(--radius-control); box-shadow: var(--shadow-none); }
+.ds-card__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); min-height: 20px; }
+.ds-card__title { font: var(--text-heading-m); letter-spacing: var(--tracking-heading-m); color: var(--color-text-primary); }
+.ds-card__actions { display: flex; align-items: center; gap: var(--space-8); }
+
+/* ---------- KPI card ---------- */
+.ds-kpi { display: flex; flex-direction: column; gap: var(--space-8); padding: var(--space-16); min-width: 0;
+  background: var(--color-surface); border: 1px solid var(--color-border-card); border-radius: var(--radius-control); color: var(--color-text-primary); }
+.ds-kpi--main { gap: var(--space-12); }
+.ds-kpi--number { padding: var(--space-12) var(--space-16); justify-content: space-between; }
+a.ds-kpi:hover, button.ds-kpi:hover { border-color: var(--color-border-control-hover); cursor: pointer; }
+.ds-kpi__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); }
+.ds-kpi__label { flex: 1; min-width: 0; font: var(--text-heading-s); letter-spacing: var(--tracking-heading-s); text-transform: uppercase; color: var(--color-text-secondary); }
+.ds-kpi__icon { display: inline-flex; align-items: center; justify-content: center; flex: none; width: var(--size-icon-chip-sm); height: var(--size-icon-chip-sm);
+  border-radius: var(--radius-control); background: var(--color-surface-selected); color: var(--color-icon-brand); }
+.ds-kpi__icon > svg { width: var(--size-icon-sm); height: var(--size-icon-sm); stroke-width: 1.9; }
+.ds-kpi--main .ds-kpi__icon { width: var(--size-icon-chip-lg); height: var(--size-icon-chip-lg); }
+.ds-kpi--main .ds-kpi__icon > svg { width: var(--size-icon-md); height: var(--size-icon-md); }
+.ds-kpi__body { display: flex; flex-direction: column; gap: var(--space-4); }
+.ds-kpi--main .ds-kpi__body { gap: var(--space-8); }
+.ds-kpi__value { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-4); }
+.ds-kpi__num { font: var(--number-kpi-m); letter-spacing: var(--tracking-number-kpi); color: var(--color-text-primary); white-space: nowrap; }
+.ds-kpi--main .ds-kpi__num { font: var(--number-kpi-l); letter-spacing: var(--tracking-number-kpi); }
+.ds-kpi__of { font: var(--number-of); color: var(--color-text-muted); white-space: nowrap; }
+.ds-kpi--main .ds-kpi__of, .ds-kpi--number .ds-kpi__of { color: var(--color-text-secondary); }
+.ds-kpi--number .ds-kpi__of { font: var(--number-small); font-family: var(--font-number); }
+.ds-kpi__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-8); min-height: 18px; }
+/* In a Main KPI the foot sits inside __body, so value, bar and foot are all 8 apart.
+   Status word → 8 → change; the change and its "vs Oct" are grouped 6 apart in __delta. */
+.ds-kpi__delta { display: inline-flex; align-items: center; gap: var(--space-6); white-space: nowrap; }
+.ds-kpi__status { font: var(--text-small-strong); white-space: nowrap; }
+.ds-kpi__status.good { color: var(--color-success-text); } .ds-kpi__status.warn { color: var(--color-warning-text); } .ds-kpi__status.bad { color: var(--color-danger-text); }
+.ds-kpi__vs { font: var(--text-small); letter-spacing: var(--tracking-small); color: var(--color-text-secondary); white-space: nowrap; }
+/* "Escalated to you" only: red-white corners */
+.ds-kpi--attention { border-color: var(--color-attention-border); background: var(--gradient-attention-kpi), var(--color-surface); }
+.ds-kpi--attention .ds-kpi__icon { background: var(--color-danger-fill); color: var(--color-danger-dot); }
+
+/* ---------- Needs your attention ---------- */
+.ds-attn { display: flex; flex-direction: column; gap: var(--space-16); padding: var(--space-16); min-width: 0;
+  border: 1px solid var(--color-attention-border); border-radius: var(--radius-control);
+  background: var(--gradient-attention), var(--color-attention-fill); box-shadow: var(--shadow-card); }
+.ds-attn__title { display: flex; align-items: center; gap: var(--space-8); font: var(--text-heading-m); letter-spacing: var(--tracking-heading-m); }
+.ds-attn__title > svg { width: var(--size-icon-lg); height: var(--size-icon-lg); color: var(--color-danger-dot); }
+/* list form: white items 6 apart */
+.ds-attn__list { display: flex; flex-direction: column; gap: var(--space-6); }
+.ds-attn__item { display: flex; align-items: center; gap: var(--space-12); padding: var(--space-12) var(--space-16); background: var(--color-surface); border-radius: var(--radius-control); }
+.ds-attn__item > svg { width: var(--size-icon-lg); height: var(--size-icon-lg); color: var(--color-danger-dot); }
+.ds-attn__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-4); }
+.ds-attn__text b { font: var(--text-body-strong); color: var(--color-text-primary); }
+.ds-attn__text span { font: var(--text-small); letter-spacing: 0; color: var(--color-text-secondary); }
+/* summary-strip form (sits above an end-to-end table) */
+.ds-attn__sum { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); background: var(--color-surface); border: 1px solid var(--color-border-card); border-radius: var(--radius-control); }
+.ds-attn__cell { display: flex; align-items: center; gap: var(--space-12); padding: var(--space-12) var(--space-16); }
+.ds-attn__cell + .ds-attn__cell { border-left: 1px solid var(--color-border-card); }
+.ds-attn__chip { display: inline-flex; align-items: center; justify-content: center; flex: none; width: var(--size-icon-chip); height: var(--size-icon-chip);
+  border-radius: var(--radius-control); background: var(--color-attention-chip-fill); color: var(--color-attention-chip-icon); }
+.ds-attn__chip > svg { width: var(--size-icon-sm); height: var(--size-icon-sm); }
+.ds-attn__cell > div > b { display: block; font: var(--number-summary); color: var(--color-text-primary); }
+.ds-attn__cell > div > span { display: block; font: var(--text-small); letter-spacing: 0; color: var(--color-text-muted); }
+
+/* Tile inside a card (fact tile) */
+.ds-tile { display: flex; flex-direction: column; align-items: center; gap: var(--space-4); padding: var(--space-16); border-radius: var(--radius-control); background: var(--color-surface-tile); }
+.ds-tile > span { font: var(--text-small); letter-spacing: 0; color: var(--color-text-muted); }
+.ds-tile > b { font: var(--text-body-strong); color: var(--color-text-primary); }
+.ds-table-wrap { margin: 0 calc(-1 * var(--space-16)); border-top: 1px solid var(--color-border-subtle); overflow-x: auto; }
+:is(.ds-card, .ds-attn) > .ds-table-wrap:last-child { margin-bottom: calc(-1 * var(--space-16)); border-radius: 0 0 calc(var(--radius-control) - 1px) calc(var(--radius-control) - 1px); }
+.ds-attn > .ds-table-wrap { background: var(--color-surface); }
+.ds-table { width: 100%; border-collapse: collapse; }
+.ds-table th { padding: var(--space-10) var(--space-12) var(--space-10) 0; background: var(--color-surface-tile); border-bottom: 1px solid var(--color-border-subtle);
+  text-align: left; vertical-align: middle; white-space: nowrap;
+  font: var(--text-heading-s); letter-spacing: var(--tracking-heading-s); text-transform: uppercase; color: var(--color-text-secondary); }
+.ds-table th[aria-sort] { cursor: pointer; }
+.ds-table th[aria-sort="ascending"], .ds-table th[aria-sort="descending"] { color: var(--color-text-brand); }
+.ds-table td { padding: var(--space-16) var(--space-12) var(--space-16) 0; border-bottom: 1px solid var(--color-border-subtle); background: var(--color-surface);
+  text-align: left; vertical-align: middle; font: var(--text-body); letter-spacing: var(--tracking-body); color: var(--color-text-primary); }
+.ds-table :is(th, td):first-child { padding-left: var(--space-16); }
+.ds-table :is(th, td):last-child { padding-right: var(--space-16); }
+.ds-table tbody tr:last-child td { border-bottom: 0; }
+.ds-table tbody tr:hover td { background: var(--color-surface-hover); }
+.ds-table tbody tr[aria-selected="true"] td { background: var(--color-surface-selected); }
+.ds-table tr.is-total td, .ds-table tfoot td { background: var(--color-surface-tile); }
+/* cell content */
+.ds-cell-2 { display: flex; flex-direction: column; min-width: 0; }
+.ds-cell-2 b { font: var(--text-body-strong); color: var(--color-text-primary); }
+.ds-cell-2 small { font: var(--text-small); letter-spacing: 0; color: var(--color-text-secondary); }
+.ds-person { display: flex; align-items: center; gap: var(--space-8); }
+.ds-vt { display: inline-flex; align-items: baseline; gap: var(--space-4); white-space: nowrap; }
+.ds-vt > b { font: var(--number-table); color: var(--color-text-primary); }
+.ds-vt > small { font: var(--text-body); font-family: var(--font-number); color: var(--color-text-muted); } /* "/ 41" */
+.ds-pace { display: inline-flex; align-items: center; gap: var(--space-8); }
+.ds-pace > .ds-bar { width: 72px; flex: none; }
+.ds-pace > b { font: var(--number-row); color: var(--color-text-primary); }
+.ds-acts { display: inline-flex; gap: var(--space-8); }
+/* Issue cell (Needs your attention table): title, then who (people icon + count + names) and where (pin + place) on one line.
+   13 icon, 5 and 3 gaps are off the scale, as rendered */
+/* Needs your attention table: fixed layout; Need you 84, Priority 104, action 116 (padding included); Issue takes the rest */
+.ds-table--attn { table-layout: fixed; }
+.ds-table--attn col.need { width: 84px; } .ds-table--attn col.prio { width: 104px; } .ds-table--attn col.act { width: 116px; }
+.ds-issue > b { display: block; font: var(--text-body-strong); color: var(--color-text-primary); }
+.ds-issue__meta { display: flex; align-items: center; flex-wrap: wrap; margin-top: var(--space-4); }
+.ds-issue__who { display: inline-flex; align-items: center; gap: 5px; font: var(--text-body-strong); color: var(--color-text-primary); }
+.ds-issue__who > svg { width: 13px; height: 13px; color: var(--color-text-placeholder); }
+.ds-issue__where { display: inline-flex; align-items: center; gap: 3px; margin-left: var(--space-8); font: var(--text-caption-loose); color: var(--color-text-secondary); }
+.ds-issue__where > svg { width: var(--size-icon-xs); height: var(--size-icon-xs); color: var(--color-text-placeholder); }
+.ds-tags { display: flex; align-items: center; gap: var(--space-4); flex-wrap: nowrap; }
+
+/* Group row (cases grouped by priority): 16 0 16 20, chevron 16, dot 8, label, count */
+.ds-group-row td { padding: var(--space-16) 0 var(--space-16) var(--space-20); }
+.ds-group { display: flex; align-items: center; gap: var(--space-12); }
+.ds-group > svg { width: var(--size-icon-sm); height: var(--size-icon-sm); color: var(--color-icon-primary); }
+.ds-group > i { width: var(--size-mark); height: var(--size-mark); margin-right: calc(-1 * var(--space-4)); border-radius: 50%; background: var(--group-dot, var(--color-danger-dot)); }
+.ds-group > b { font: var(--text-body-strong); color: var(--color-text-primary); }
+.ds-group > span { font: var(--text-body); font-family: var(--font-number); color: var(--color-text-secondary); }
+
+/* Footer: items per page | "1 to 10 of 48" | Page 1 of 5 + arrows */
+.ds-tfoot { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--space-12); padding: var(--space-12) 0 0;
+  font: var(--text-body); color: var(--color-text-secondary); }
+.ds-tfoot__ipp { display: inline-flex; align-items: center; gap: var(--space-8); justify-self: start; }
+.ds-tfoot__sum { justify-self: center; }
+.ds-tfoot__pg { display: inline-flex; align-items: center; gap: var(--space-12); justify-self: end; }
+.ds-tfoot__pg b { padding: 0 var(--space-4); font: var(--text-body-strong); color: var(--color-text-primary); }
+.ds-card > .ds-table-wrap + .ds-tfoot { margin-top: calc(-1 * var(--space-16) + var(--space-12)); padding-top: 0; }
+.ds-bar { position: relative; display: block; height: var(--size-bar); border-radius: var(--radius-bar); background: var(--color-track); }
+.ds-bar > i { display: block; height: 100%; border-radius: var(--radius-bar); background: var(--gradient-bar-brand); }
+.ds-bar > i.good { background: var(--gradient-bar-success); }
+.ds-bar > i.warn { background: var(--gradient-bar-warning); }
+.ds-bar > i.bad  { background: var(--gradient-bar-danger); }
+.ds-bar > u { position: absolute; top: calc(-1 * var(--space-4)); width: 1px; height: var(--size-split); background: var(--color-chart-target); }
+
+/* Progress row: name + sub-line | bar | value "/ target" | % at the right edge */
+.ds-prow { display: grid; grid-template-columns: 88px minmax(0, 1fr) auto; align-items: center; gap: var(--space-14); margin-top: var(--space-14); padding: var(--space-10) 0; border-top: 1px solid var(--color-border-subtle); } /* every row: 14 above, line, 10 inside */
+.ds-prow__name b { display: block; font: var(--text-body-strong); color: var(--color-text-primary); }
+.ds-prow__name small { display: block; font: var(--text-caption-tight); color: var(--color-text-secondary); }
+.ds-prow__v { display: flex; align-items: baseline; gap: var(--space-4); min-width: 142px; }
+.ds-prow__v b { font: var(--number-row); color: var(--color-text-primary); }
+.ds-prow__v small { font: var(--number-caption); color: var(--color-text-muted); }
+.ds-prow__v em { margin-left: auto; font: var(--number-row); font-style: normal; color: var(--color-text-primary); }
+.ds-prow__v em.good { color: var(--color-success-text); } .ds-prow__v em.warn { color: var(--color-warning-text); } .ds-prow__v em.bad { color: var(--color-danger-text); }
+
+/* Hero row: big number + "/ total + words" + ring pushed to the right (Field activity) */
+.ds-hero { display: flex; align-items: center; gap: var(--space-8); }
+.ds-hero > b { font: var(--number-hero); letter-spacing: var(--tracking-number-hero); color: var(--color-text-primary); }
+.ds-hero > span:not(.ds-ring) { font: var(--text-body-strong); color: var(--color-text-muted); }
+.ds-hero > .ds-ring { margin-left: auto; }
+/* Split bar */
+.ds-split { display: flex; gap: var(--space-2); height: var(--size-split); border-radius: var(--radius-bar); overflow: hidden; background: var(--color-surface); }
+.ds-split > i { height: 100%; display: flex; align-items: center; justify-content: center; font: var(--number-figure-s); font-style: normal; color: var(--color-text-primary); }
+/* Key / legend: mark 8, corner 2, 8 to label; items 8 × 16 apart */
+.ds-legend { display: flex; flex-wrap: wrap; gap: var(--space-8) var(--space-16); }
+.ds-legend > span { display: inline-flex; align-items: center; gap: var(--space-8); font: var(--text-small); letter-spacing: var(--tracking-small); color: var(--color-text-secondary); }
+.ds-legend > span > i { width: var(--size-mark); height: var(--size-mark); border-radius: var(--radius-bar); flex: none; }
+.ds-legend b { font: var(--number-small); color: var(--color-text-primary); }
+
+/* Ranked rows: top row blue gradient, the rest soft blue */
+.ds-ranked { display: flex; flex-direction: column; gap: var(--space-12); }
+.ds-rrow { display: grid; grid-template-columns: 100px minmax(0, 1fr) auto; align-items: center; gap: var(--space-16); }
+.ds-rrow .n { font: var(--text-body-strong); letter-spacing: -0.01em; color: var(--color-text-primary); }
+.ds-rrow .b { height: var(--size-bar); border-radius: var(--radius-bar); background: var(--color-track); overflow: hidden; }
+.ds-rrow .b > i { display: block; height: 100%; border-radius: var(--radius-bar); background: var(--color-brand-soft); }
+.ds-rrow:first-child .b > i { background: var(--gradient-bar-brand); }
+.ds-rrow .v { font: var(--number-row); color: var(--color-text-primary); }
+.ds-rrow .v small { font: var(--number-caption); color: var(--color-text-muted); margin-left: var(--space-4); }
+
+/* Progress ring: 40, stroke 4, % in the state text colour */
+.ds-ring { position: relative; display: inline-flex; align-items: center; justify-content: center; width: var(--size-control); height: var(--size-control);
+  font: var(--number-figure-s); }
+.ds-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.ds-ring circle { fill: none; stroke: var(--color-track); stroke-width: 4; }
+.ds-ring circle.arc { stroke: currentColor; stroke-linecap: round; }
+.ds-ring.good { color: var(--color-success-text); } .ds-ring.warn { color: var(--color-warning-text); } .ds-ring.bad { color: var(--color-danger-text); }
+
+/* Column chart: bars 24 (16 when grouped, 4 apart), top corners 4; grid lines; axis text 12 */
+.ds-cols { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: var(--space-8); }
+.ds-cols__y { display: flex; flex-direction: column; justify-content: space-between; height: 160px; font: var(--number-caption); color: var(--color-text-muted); text-align: right; }
+.ds-cols__plot { position: relative; height: 160px; display: flex; align-items: flex-end; justify-content: space-around;
+  background-image: linear-gradient(var(--color-chart-grid), var(--color-chart-grid)), linear-gradient(var(--color-chart-grid), var(--color-chart-grid)), linear-gradient(var(--color-chart-grid), var(--color-chart-grid)), linear-gradient(var(--color-chart-grid), var(--color-chart-grid)), linear-gradient(var(--color-chart-baseline), var(--color-chart-baseline));
+  background-size: 100% 1px; background-position: 0 0, 0 25%, 0 50%, 0 75%, 0 100%; background-repeat: no-repeat; }
+.ds-cols__bar { width: 24px; display: flex; flex-direction: column-reverse; border-radius: var(--radius-tag) var(--radius-tag) 0 0; overflow: hidden; }
+.ds-cols__bar > i { display: block; }
+.ds-cols__x { grid-column: 2; display: flex; justify-content: space-around; font: var(--text-small); letter-spacing: var(--tracking-small); color: var(--color-text-muted); }
+.ds-cols__x .now { font-weight: var(--font-weight-medium); color: var(--color-text-primary); }
+.ds-ai { border: 1px solid transparent; border-radius: var(--radius-control);
+  background: var(--gradient-ai-fill) padding-box, linear-gradient(var(--color-surface), var(--color-surface)) padding-box, var(--gradient-ai-border) border-box; }
+.ds-ai-card { display: flex; flex-direction: column; gap: var(--space-12); padding: var(--space-16); }
+.ds-ai-card__head { display: flex; align-items: center; gap: var(--space-8); min-height: 20px; font: var(--text-heading-m); letter-spacing: var(--tracking-heading-m); color: var(--color-text-primary); }
+.ds-sparkle { width: var(--size-icon-lg); height: var(--size-icon-lg); color: var(--color-icon-brand); flex: none; }
+.ds-ai-card__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-12); }
+.ds-insight { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-12); padding: var(--space-16); background: var(--color-surface); border-radius: var(--radius-control); min-width: 0; }
+.ds-insight h4 { font: var(--text-heading-m); letter-spacing: var(--tracking-heading-m); color: var(--color-text-primary); }
+.ds-insight p { margin-top: calc(-1 * var(--space-6)); font: var(--text-paragraph); color: var(--color-text-secondary); }
+.ds-insight p b { font-weight: var(--font-weight-medium); color: var(--color-text-primary); }
+.ds-insight .ds-btn { margin-top: auto; }
+
+.ds-ai-strip { display: flex; align-items: center; gap: var(--space-12); padding: var(--space-12) var(--space-16); }
+.ds-ai-strip > .msg { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--space-8); font: var(--text-paragraph); color: var(--color-text-primary); }
+.ds-ai-strip > .msg b { font-weight: var(--font-weight-medium); }
+.ds-ai-strip > .acts { display: flex; gap: var(--space-8); flex: none; }
+
+.ds-ai-line { display: flex; align-items: flex-start; gap: var(--space-6); }
+.ds-ai-line > svg { width: var(--size-icon-sm); height: var(--size-icon-sm); margin-top: var(--space-2); color: var(--color-icon-brand); }
+.ds-ai-line > span { font: var(--text-body); color: var(--color-text-secondary); }
+@keyframes ds-pop   { from { transform: translateY(10px) scale(.98); opacity: 0; } }
+@keyframes ds-slide { from { transform: translateX(40px); opacity: 0; } }
+@keyframes ds-fade  { from { opacity: 0; } }
+
+.ds-scrim { position: fixed; inset: 0; z-index: var(--z-scrim-popup); background: var(--color-scrim-popup); backdrop-filter: blur(var(--blur-scrim)); animation: ds-fade var(--duration-fade); }
+.ds-scrim--sheet { z-index: var(--z-scrim-sheet); background: var(--color-scrim-sheet); }
+
+.ds-popup { position: relative; z-index: var(--z-popup); display: flex; flex-direction: column; width: min(var(--size-popup-form), calc(100vw - 32px)); max-height: calc(100vh - 32px);
+  overflow: hidden; background: var(--color-surface); border-radius: var(--radius-popup); box-shadow: var(--shadow-popup); animation: ds-pop var(--duration-popup) var(--ease-out); }
+.ds-popup--confirm { width: min(var(--size-popup-confirm), calc(100vw - 32px)); }
+.ds-popup--wide { width: min(var(--size-popup-wide), calc(100vw - 32px)); }
+.ds-popup--table { width: min(var(--size-popup-table), calc(100vw - 32px)); }
+.ds-ov-head { display: flex; align-items: flex-start; gap: var(--space-12); padding: var(--space-20) var(--space-24) var(--space-16); border-bottom: 1px solid var(--color-border-subtle); }
+.ds-ov-head:not(:has(.sub)) { align-items: center; }
+.ds-ov-head > div { flex: 1; min-width: 0; }
+.ds-ov-head h2 { font: var(--text-popup-title); letter-spacing: var(--tracking-popup-title); color: var(--color-text-primary); }
+.ds-ov-head .sub { margin-top: var(--space-4); font: var(--text-small); letter-spacing: var(--tracking-small); color: var(--color-text-secondary); }
+.ds-ov-body { display: flex; flex-direction: column; gap: var(--space-16); padding: var(--space-20); overflow: auto; }
+.ds-ov-body > p { font: var(--text-body); color: var(--color-text-secondary); }
+.ds-ov-body > .ds-table-wrap:first-child { margin: calc(-1 * var(--space-20)) calc(-1 * var(--space-20)) 0; border-top: 0; }  /* a table pop-up starts right under the header */
+.ds-ov-foot { display: flex; align-items: center; justify-content: flex-end; gap: var(--space-8); padding: var(--space-12) var(--space-20); border-top: 1px solid var(--color-border-subtle); }
+.ds-ov-foot > .note { margin-right: auto; font: var(--text-small); color: var(--color-text-secondary); }
+
+.ds-sheet { position: fixed; top: 0; right: 0; bottom: 0; z-index: var(--z-sheet); display: flex; flex-direction: column; width: min(var(--size-sheet), calc(100vw - 20px));
+  background: var(--color-surface); border-left: 1px solid var(--color-border-card); border-radius: var(--radius-sheet); box-shadow: var(--shadow-popup); animation: ds-slide var(--duration-sheet) var(--ease-sheet); }
+.ds-sheet--wide { width: min(var(--size-sheet-wide), calc(100vw - 20px)); }
+.ds-sheet > .ds-ov-body { flex: 1; padding: var(--space-24); gap: var(--space-20); }
+.ds-sheet > .ds-ov-foot { padding: var(--space-16) var(--space-24); }
+/* side-sheet sections: grey title 4 above a bordered card */
+.ds-sec { display: flex; flex-direction: column; gap: var(--space-4); }
+.ds-sec__title { font: var(--text-small-strong); color: var(--color-text-secondary); }
+.ds-sec__card { display: flex; flex-direction: column; gap: var(--space-8); padding: var(--space-16); background: var(--color-surface); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-control); }
+/* details rows: label 12 grey (min 120) | value 12 medium; 12 above and below; line between */
+.ds-kv { display: flex; align-items: baseline; gap: var(--space-16); padding: var(--space-12) 0; border-bottom: 1px solid var(--color-border-subtle); }
+.ds-kv:last-child { border-bottom: 0; }
+.ds-kv > span { flex: none; min-width: 120px; font: var(--text-small); letter-spacing: 0; color: var(--color-text-secondary); }
+.ds-kv > b { flex: 1; font: var(--text-small-strong); color: var(--color-text-primary); }
+
+/* Toast */
+.ds-toasts { position: fixed; right: var(--space-24); bottom: var(--space-24); z-index: var(--z-toast); display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-8); }
+.ds-toast { display: flex; align-items: center; gap: var(--space-12); min-width: min(var(--size-toast-min), calc(100vw - 48px)); max-width: min(var(--size-toast-max), calc(100vw - 48px));
+  padding: var(--space-12) var(--space-12) var(--space-12) var(--space-16); background: var(--color-surface); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-control);
+  box-shadow: var(--shadow-toast); font: var(--text-body-strong); letter-spacing: -0.01em; color: var(--color-text-primary); animation: ds-pop var(--duration-toast) var(--ease-out); }
+.ds-toast__icon { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; flex: none; border-radius: var(--radius-round); background: var(--color-success-fill); color: var(--color-success-dot); }
+.ds-toast--error .ds-toast__icon { background: var(--color-danger-fill); color: var(--color-danger-input); }
+.ds-toast__msg { flex: 1; min-width: 0; }
+.ds-toast__action { padding: 0 var(--space-4); border: 0; border-radius: var(--radius-tag); background: none; color: var(--color-text-brand); font: var(--text-body-strong); cursor: pointer; }
+.ds-toast__action:hover { text-decoration: underline; }
+.ds-toast__sep { width: 1px; height: 20px; background: var(--color-border-subtle); flex: none; }
+.ds-toast__x { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: var(--radius-round); background: none; color: var(--color-icon-muted); cursor: pointer; }
+.ds-toast__x:hover { background: var(--color-surface-subtle); color: var(--color-text-primary); }
+.ds-toast__x > svg { width: var(--size-icon-sm); height: var(--size-icon-sm); }
+
+/* Menus: three styles, kept on purpose. Filter menu (multi-select): search from 8 options, options 32, footer with count + Clear / Done */
+.ds-menu { width: 260px; padding: var(--space-8); background: var(--color-surface); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-menu); box-shadow: var(--shadow-popup); z-index: var(--z-menu); }
+.ds-menu > .ds-input { margin-bottom: var(--space-4); }
+.ds-opt { display: flex; align-items: center; gap: var(--space-8); height: var(--size-control-sm); padding: var(--space-6) var(--space-8); border-radius: var(--radius-option);
+  font: var(--text-body-strong); color: var(--color-text-primary); cursor: pointer; }
+.ds-opt:hover { background: var(--color-surface-hover); }
+.ds-opt[aria-selected="true"] { background: var(--color-surface-selected); color: var(--color-text-brand); }
+.ds-opt input { width: var(--size-icon-sm); height: var(--size-icon-sm); margin: 0; accent-color: var(--color-brand); }
+.ds-opt .meta { margin-left: auto; font: var(--text-small-strong); color: var(--color-text-placeholder); }
+.ds-menu__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); margin-top: var(--space-4); padding-top: var(--space-8); border-top: 1px solid var(--color-border-subtle); }
+.ds-menu__foot > span { font: var(--text-small-strong); color: var(--color-text-muted); }
+/* Single-choice list: as wide as its field, 4 below it; corners 10, 4 inside; options 36 tall with a 14 tick column */
+.ds-list { padding: var(--space-4); max-height: 320px; overflow: auto; background: var(--color-surface); border: 1px solid var(--color-border-card); border-radius: var(--radius-list); box-shadow: var(--shadow-dropdown); z-index: var(--z-dropdown); }
+.ds-list__opt { display: flex; align-items: center; gap: var(--space-8); padding: var(--space-8) var(--space-10); border-radius: var(--radius-option); font: var(--text-body); color: var(--color-text-primary); white-space: nowrap; cursor: pointer; }
+.ds-list__opt::before { content: ''; width: 14px; flex: none; }
+.ds-list__opt:has(> svg)::before { content: none; }
+.ds-list__opt > svg { width: 14px; height: 14px; }
+.ds-list__opt:hover { background: var(--color-surface-hover-list); }
+.ds-list__opt[aria-selected="true"] { color: var(--color-text-brand); font-weight: var(--font-weight-semibold); }
+.ds-list__opt[aria-disabled="true"] { opacity: .45; cursor: default; }
+/* Profile menu: 8 corners, card shadow, rows 40, icon 20 grey */
+.ds-pmenu { width: 247px; padding: var(--space-8); background: var(--color-surface); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-control); box-shadow: var(--shadow-card); }
+.ds-pmenu__item { display: flex; align-items: center; gap: var(--space-12); width: 100%; min-height: var(--size-control); padding: var(--space-8); border: 0; border-radius: var(--radius-option); background: none;
+  font: var(--text-body); color: var(--color-text-primary); text-align: left; cursor: pointer; }
+.ds-pmenu__item > svg { width: var(--size-icon-lg); height: var(--size-icon-lg); color: var(--color-icon-muted); }
+.ds-pmenu__item:hover { background: var(--color-surface-hover); }
+.ds-pmenu__item[aria-current="true"] { background: var(--color-surface-selected); color: var(--color-text-brand); }
+.ds-pmenu__item--danger { color: var(--color-danger-text); }
+.ds-pmenu__sep { height: 1px; margin: 0; background: var(--color-border-subtle); }
+.ds-pmenu__label { padding: var(--space-4) var(--space-8); font: var(--text-heading-s); letter-spacing: 0; color: var(--color-text-secondary); } /* same size as Heading S, but not uppercase */
+/* ---------- Side nav ---------- */
+.ds-side { position: sticky; top: 0; display: flex; flex-direction: column; width: var(--size-sidenav); height: 100vh; flex: none; overflow-y: auto;
+  background: var(--color-surface); border-right: 1px solid var(--color-border-subtle); }
+.ds-side__brand { display: flex; align-items: center; gap: var(--space-8); height: var(--size-sidenav-brand); flex: none; padding: 0 var(--space-12) 0 var(--space-20);
+  border-bottom: 1px solid var(--color-border-subtle); }
+.ds-side__brand > .logo { height: 22px; width: auto; display: block; }  /* the Partnr wordmark image, 22 tall */
+.ds-side__collapse { display: grid; place-items: center; width: var(--size-control-sm); height: var(--size-control-sm); margin-left: auto; padding: 0;
+  border: 0; border-radius: var(--radius-control); background: none; color: var(--color-icon-muted); cursor: pointer; }
+.ds-side__collapse:hover { background: var(--color-surface-hover); }
+.ds-side__collapse > svg { width: var(--size-icon-sm); height: var(--size-icon-sm); }
+.ds-side__group { padding: var(--space-8) var(--space-24); font: var(--text-heading-s); letter-spacing: var(--tracking-heading-s); text-transform: uppercase; color: var(--color-text-muted); }
+.ds-side__group ~ .ds-side__group { padding-top: var(--space-16); }
+.ds-side__list { display: flex; flex-direction: column; gap: var(--space-4); padding: 0 var(--space-12); }
+.ds-side__item { display: flex; align-items: center; gap: var(--space-12); height: var(--size-nav-item); padding: 0 var(--space-12); border-radius: var(--radius-control);
+  font: var(--text-body); color: var(--color-text-secondary); text-decoration: none; cursor: pointer; }
+.ds-side__item > svg { width: var(--size-icon-sm); height: var(--size-icon-sm); flex: none; color: var(--color-icon-secondary); stroke-width: 1.9; }
+.ds-side__item > .label { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ds-side__item:hover { background: var(--color-surface-hover); }
+.ds-side__item[aria-current="page"] { background: var(--color-surface-selected); color: var(--color-text-brand); font-weight: var(--font-weight-medium); letter-spacing: -0.02em; }
+.ds-side__item[aria-current="page"] > svg { color: var(--color-icon-brand); }
+/* count pill: grey; blue gradient on the selected item */
+.ds-side__count { display: inline-flex; align-items: center; height: 20px; padding: 0 var(--space-6); border-radius: var(--radius-popup);
+  background: var(--color-border-subtle); color: var(--color-text-secondary); font: var(--text-badge); letter-spacing: var(--tracking-badge); }
+.ds-side__item[aria-current="page"] > .ds-side__count { background: var(--gradient-badge-brand); color: var(--color-text-inverse); }
+/* Settings: its own list after the last group, 12 above, no group label */
+.ds-side__list--settings { padding-top: var(--space-12); }
+.ds-side__bottom { margin-top: auto; display: flex; flex-direction: column; gap: var(--space-8); padding: var(--space-8) var(--space-12) var(--space-12); }
+.ds-side__profile { display: flex; align-items: center; gap: var(--space-12); padding: var(--space-10) var(--space-12); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-control); background: var(--color-surface); cursor: pointer; }
+.ds-side__profile > div { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.ds-side__profile b { font: var(--text-small-strong); color: var(--color-text-primary); }
+.ds-side__profile span { font: var(--text-small); letter-spacing: 0; color: var(--color-text-secondary); }
+.ds-side__profile > svg { width: var(--size-icon-sm); height: var(--size-icon-sm); color: var(--color-icon-muted); }
+/* collapsed: 72 wide, icons only, labels / counts / group words hidden */
+.ds-side--collapsed { width: var(--size-sidenav-collapsed); }
+.ds-side--collapsed .ds-side__brand { padding: 0; justify-content: center; }
+.ds-side--collapsed .ds-side__brand > .logo, .ds-side--collapsed .label, .ds-side--collapsed .ds-side__count,
+.ds-side--collapsed .ds-side__profile > div, .ds-side--collapsed .ds-side__profile > svg { display: none; }
+.ds-side--collapsed .ds-side__collapse { margin: 0; }
+.ds-side--collapsed .ds-side__group { height: 0; padding: var(--space-8) 0; overflow: hidden; font-size: 0; }
+.ds-side--collapsed .ds-side__item { justify-content: center; padding: 0; }
+.ds-side--collapsed .ds-side__profile { justify-content: center; padding: var(--space-10) 0; border: 0; }
+
+/* ---------- Top bar ---------- */
+.ds-top { position: sticky; top: 0; z-index: var(--z-topbar); display: flex; align-items: center; gap: var(--space-12); height: var(--size-topbar);
+  padding: var(--space-10) var(--space-24) 9px var(--space-28); /* 9 bottom: 60 minus the 1px line, as rendered */ background: var(--color-surface); border-bottom: 1px solid var(--color-border-subtle); }
+.ds-top > .ds-search { width: var(--size-search-global); max-width: 100%; z-index: var(--z-search); }
+.ds-top__right { margin-left: auto; display: flex; align-items: center; gap: var(--space-12); }
+.ds-top__fresh { display: inline-flex; align-items: center; }
+.ds-top__updated { padding: var(--space-6) var(--space-2) var(--space-6) var(--space-8); font: var(--text-small); letter-spacing: 0; color: var(--color-text-muted); white-space: nowrap; }
+/* refresh: a 24-wide icon button right after the text, 15 icon at stroke 1.9, icon-muted (C19 decided: palette, not the old #6b7385) */
+.ds-top__refresh { display: grid; place-items: center; width: 24px; height: 30px; padding: 1px var(--space-6); border: 0; background: none; color: var(--color-icon-muted); cursor: pointer; }
+.ds-top__refresh > svg { width: 15px; height: 15px; }
+
+/* ---------- Page header ---------- */
+/* 28 above; 24 from the bottom of the text to the first section (rendered as 12 padding + 12); controls centred on the text block */
+.ds-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); flex-wrap: wrap; padding: var(--space-28) 0 var(--space-24); }
+.ds-head__text { min-width: 0; }
+.ds-head h1 { font: var(--text-display-l); letter-spacing: var(--tracking-display-l); color: var(--color-text-primary); }
+.ds-head p { margin-top: var(--space-6); font: var(--text-body); color: var(--color-text-muted); }
+.ds-head__controls { display: flex; align-items: center; gap: var(--space-8); flex-wrap: wrap; }
+.ds-pipe { width: 1px; height: 20px; background: var(--color-divider-pipe); flex: none; }
+@media (max-width: 1100px) { .ds-head { align-items: flex-start; flex-direction: column; } }
+
+/* ---------- Breadcrumb (only when there is an earlier page) ---------- */
+.ds-crumb { display: flex; align-items: center; gap: var(--space-8); font: var(--text-small); letter-spacing: 0; color: var(--color-text-secondary); }
+.ds-crumb a { color: var(--color-text-secondary); text-decoration: none; }
+.ds-crumb a:hover { text-decoration: underline; }
+.ds-crumb [aria-current="page"] { font-weight: var(--font-weight-medium); color: var(--color-text-brand); }
+/* ---------- Avatar ---------- */
+.ds-avatar { display: inline-grid; place-items: center; width: var(--size-avatar-md); height: var(--size-avatar-md); flex: none; overflow: hidden;
+  border-radius: var(--radius-round); background: var(--color-avatar-fill); color: var(--color-brand-strong); font: var(--text-figure-s); text-transform: uppercase; }
+.ds-avatar > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ds-avatar--sm { width: var(--size-avatar-sm); height: var(--size-avatar-sm); }
+.ds-avatar--md { width: var(--size-avatar-md); height: var(--size-avatar-md); }
+.ds-avatar--lg { width: var(--size-avatar-lg); height: var(--size-avatar-lg); }
+.ds-avatar--xl { width: var(--size-avatar-xl); height: var(--size-avatar-xl); font: var(--text-heading-m); }
+/* cohort ring in lists: 2 white + 1.5 cohort colour (set --ring) */
+.ds-avatar[style*="--ring"] { box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 3.5px var(--ring); }
+/* in the profile header: 4 white + 3 cohort colour */
+.ds-avatar--xl[style*="--ring"] { box-shadow: 0 0 0 4px var(--color-surface), 0 0 0 7px var(--ring); }
+
+/* ---------- Empty state ---------- */
+.ds-empty { display: flex; flex-direction: column; align-items: center; gap: var(--space-6); padding: var(--space-36) var(--space-20); text-align: center; }
+.ds-empty__icon { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: var(--space-6); border-radius: var(--radius-round);
+  background: var(--color-surface-empty-icon); color: var(--color-text-placeholder); }
+.ds-empty__icon > svg { width: var(--size-icon-lg); height: var(--size-icon-lg); }
+.ds-empty h4 { font: var(--text-body-strong); color: var(--color-text-primary); }
+.ds-empty p { font: var(--text-body); color: var(--color-text-muted); max-width: 360px; }
+.ds-empty .ds-btn { margin-top: var(--space-10); }
+
+/* ---------- Profile header ---------- */
+.ds-profile { position: relative; overflow: hidden; background: var(--color-surface); border: 1px solid var(--color-border-card); border-radius: var(--radius-control); }
+.ds-profile__band { position: absolute; left: 0; right: 0; top: 0; height: 88px; background: var(--gradient-bar-brand); }
+.ds-profile__main { display: flex; align-items: center; gap: var(--space-16); padding: 104px var(--space-24) var(--space-16); } /* 104 = 88 band + 16 */
+.ds-profile__who { display: flex; flex-direction: column; gap: var(--space-8); min-width: 0; }
+.ds-profile__name { font: var(--text-heading-m); letter-spacing: 0; color: var(--color-text-primary); }
+.ds-profile__tags { display: flex; flex-wrap: wrap; gap: var(--space-8); }
+.ds-profile__acts { position: absolute; z-index: 1; top: var(--space-24); right: var(--space-16); display: flex; gap: var(--space-12); }
+.ds-profile__acts .ds-icon-btn, .ds-profile__acts .ds-btn { background: var(--color-surface); }
+.ds-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-16); margin-top: var(--space-16); padding: var(--space-16) var(--space-24); }
+.ds-fact { display: flex; flex-direction: column; align-items: center; gap: var(--space-8); /* label and value 8 apart */ padding: var(--space-16); border-radius: var(--radius-control); background: var(--color-surface-tile); text-align: center; }
+.ds-fact > span { font: var(--text-small); letter-spacing: 0; color: var(--color-text-muted); }
+.ds-fact > b { font: var(--text-body-strong); color: var(--color-text-primary); }
+@media (max-width: 820px) { .ds-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* ---------- Option cards (radio) ---------- */
+.ds-choices { display: flex; flex-direction: column; gap: var(--space-8); }
+.ds-choice { display: flex; align-items: center; gap: var(--space-12); width: 100%; padding: var(--space-12) var(--space-16);
+  background: var(--color-surface); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-control); text-align: left; cursor: pointer; }
+.ds-choice > input { flex: none; width: var(--size-icon-sm); height: var(--size-icon-sm); margin: 0; accent-color: var(--color-brand); }
+.ds-choice__text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.ds-choice__text > b { font: var(--text-body-strong); color: var(--color-text-primary); }
+.ds-choice__text > span { font: var(--text-small); letter-spacing: 0; color: var(--color-text-secondary); }
+.ds-choice:hover { background: var(--color-surface-hover); }
+.ds-choice:has(> input:checked) { background: var(--color-surface-selected); border-color: var(--color-border-selected); }
+.ds-choice:has(> input:checked) .ds-choice__text > b { color: var(--color-text-brand); }
+.ds-choice:has(> input:disabled) { opacity: .4; cursor: not-allowed; }   /* same 40% as disabled buttons */
+
+/* ---------- Calendar day cells ---------- */
+.ds-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--space-8); }
+.ds-cal__dow { padding: 0 var(--space-8); font: var(--text-heading-s); letter-spacing: var(--tracking-heading-s); text-transform: uppercase; color: var(--color-text-secondary); }
+.ds-cal__day { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-6); min-width: 0; min-height: calc(3 * var(--size-control));
+  padding: var(--space-8); background: var(--color-surface); border: 1px solid var(--color-border-card); border-radius: var(--radius-control); color: var(--color-text-primary); }
+.ds-cal__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); width: 100%; }
+.ds-cal__num { font: var(--number-row); }
+a.ds-cal__day:hover { background: var(--color-surface-hover); }
+.ds-cal__day.is-today { background: var(--color-surface-selected); border-color: var(--color-border-selected); }
+.ds-cal__day.is-off { background: var(--color-surface-subtle); color: var(--color-text-muted); }
+.ds-cal__day.is-off .ds-cal__num { color: var(--color-text-muted); }
+.ds-cal__empty { min-height: calc(3 * var(--size-control)); }
+/* what the CM changed: blue line tags that may wrap inside the narrow cell */
+.ds-cal__day > .ds-tag { max-width: 100%; height: auto; min-height: var(--size-tag); justify-content: flex-start; white-space: normal; text-align: left; }
+
+/* ---------- Note boxes ---------- */
+.ds-note { padding: var(--space-12) var(--space-16); border-radius: var(--radius-control); background: var(--color-surface-tile);
+  font: var(--text-body); letter-spacing: var(--tracking-body); color: var(--color-text-primary); }
+.ds-note b { font-weight: var(--font-weight-medium); }
+.ds-note--warning { background: var(--color-warning-fill); border: 1px solid var(--color-warning-border); }
+.ds-note--warning > b:first-child { color: var(--color-warning-text); }
+/* Tinted cells (.ds-table--tint): a table that compares places. A cell is up (success fill) or down (danger fill) against the earlier period. */
+.ds-table--tint :is(th, td):not(:first-child) { padding-left: var(--space-12); }
+.ds-table td.is-up { background: var(--color-success-fill); }
+.ds-table td.is-down { background: var(--color-danger-fill); }
+.ds-legend > span > i.is-up { background: var(--color-success-fill); outline: 1px solid var(--color-success-border); }
+.ds-legend > span > i.is-down { background: var(--color-danger-fill); outline: 1px solid var(--color-danger-border); }
+
+/* Category tree (.ds-tree): pick one category or sub-category to filter a list. Items are built like side-nav items. */
+.ds-tree { display: flex; flex-direction: column; gap: var(--space-4); }
+.ds-tree__item { display: flex; align-items: center; gap: var(--space-8); height: var(--size-nav-item); padding: 0 var(--space-12); border: 0; border-radius: var(--radius-control); background: none; font: var(--text-body); color: var(--color-text-secondary); text-align: left; cursor: pointer; }
+.ds-tree__item > svg, .ds-tree__item > .sp { width: var(--size-icon-sm); height: var(--size-icon-sm); flex: none; color: var(--color-icon-muted); }
+.ds-tree__item.is-child { padding-left: calc(var(--space-12) + var(--size-icon-sm) + var(--space-8)); }
+.ds-tree__item .l { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ds-tree__item .c { font: var(--number-small); color: var(--color-text-muted); }
+.ds-tree__item:hover { background: var(--color-surface-hover); color: var(--color-text-primary); }
+.ds-tree__item[aria-current="true"] { background: var(--color-surface-selected); color: var(--color-text-brand); font: var(--text-body-strong); }
+.ds-tree__item[aria-current="true"] .c { color: var(--color-text-brand); }
+
+.ref-body { display: grid; grid-template-columns: 220px minmax(0, 1fr); min-height: 100vh; background: var(--color-surface); }
+.ref-toc { position: sticky; top: 0; height: 100vh; overflow: auto; padding: 24px 16px; border-right: 1px solid var(--color-border-subtle); display: flex; flex-direction: column; gap: 2px; }
+.ref-toc b { font: var(--text-heading-s); letter-spacing: var(--tracking-heading-s); text-transform: uppercase; color: var(--color-text-muted); padding: 16px 8px 6px; }
+.ref-toc a { padding: 6px 8px; border-radius: 6px; font: var(--text-body); color: var(--color-text-secondary); }
+.ref-toc a:hover { background: var(--color-surface-hover); }
+.ref-main { padding: 32px 40px 80px; display: flex; flex-direction: column; gap: 48px; min-width: 0; }
+.ref-sec h2 { font: var(--text-heading-l); letter-spacing: var(--tracking-heading-l); margin-bottom: 8px; }
+.ref-head { margin: 0 0 16px; font: var(--text-small); color: var(--color-text-secondary); white-space: pre-wrap; }
+.ref-demo { padding: 24px; border: 1px dashed var(--color-border-control); border-radius: 12px; background: var(--color-page); }
+.ref-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.ref-row + .ref-row, .ref-grid + .ref-row, .ref-row + .ref-grid { margin-top: 16px; }
+.ref-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.ref-note { font: var(--text-small); color: var(--color-text-muted); margin: 16px 0 8px; }
+.ref-sws { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.ref-sw { display: flex; flex-direction: column; gap: 2px; font: var(--text-small); }
+.ref-sw span { height: 48px; border-radius: 8px; border: 1px solid var(--color-border-subtle); margin-bottom: 6px; }
+.ref-sw b { font: var(--text-small-strong); } .ref-sw code, .ref-type code, .ref-sp code, .ref-rad code, td code { font: 12px/18px ui-monospace, Menlo, monospace; color: var(--color-text-secondary); }
+.ref-sw small, .ref-type small, .ref-rad small { color: var(--color-text-muted); }
+.ref-type { display: grid; grid-template-columns: 340px 1fr; gap: 4px 24px; padding: 12px 0; border-bottom: 1px solid var(--color-border-subtle); align-items: baseline; }
+.ref-type small { grid-column: 2; }
+.ref-sp { display: grid; grid-template-columns: 60px 120px 1fr; align-items: center; gap: 12px; padding: 4px 0; }
+.ref-sp span { order: -1; height: 16px; background: var(--color-brand-soft); border-radius: 2px; }
+.ref-rads { display: flex; flex-wrap: wrap; gap: 24px; }
+.ref-rad { display: flex; flex-direction: column; gap: 2px; width: 180px; font: var(--text-small); }
+.ref-rad span { width: 96px; height: 64px; border: 1px solid var(--color-border-control); background: var(--color-surface); margin-bottom: 8px; }
+.ref-tbl { border-collapse: collapse; width: 100%; font: var(--text-small); }
+.ref-tbl td { padding: 6px 12px 6px 0; border-bottom: 1px solid var(--color-border-subtle); vertical-align: top; }
+
+</style></head>
+<body><div class="ref-body">
+<nav class="ref-toc"><b>Tokens</b><a href="#colours">Colours</a><a href="#type">Type</a><a href="#spacing">Spacing</a><a href="#radius">Radius &amp; shadow</a><a href="#other">Sizes, layers, motion</a><b>Components</b><a href="#button">Buttons</a><a href="#form">Form controls</a><a href="#controls">Filter chip, Segmented control, Tabs, Count badge</a><a href="#tag">Tag</a><a href="#card">Section card, KPI cards</a><a href="#table">Table</a><a href="#dataviz">Data display: Progress bar, Progress row, Split bar + key</a><a href="#ai">AI card, AI insight, AI strip, AI line</a><a href="#overlay">Pop-up</a><a href="#navigation">Side nav</a><a href="#misc">Avatar, Empty state, Profile header</a><a href="#extensions">Extensions for the CM wireframes</a></nav>
+<main class="ref-main">
+<header><h1 class="t-display-l">CM dashboard design system</h1><p class="t-body" style="color:var(--color-text-muted)">Every token and component, rendered from tokens.css and components/. Generated by build.py. Words in Poppins, numbers in Geist.</p></header>
+<section class="ref-sec" id="colours"><h2>Colours</h2><div class="ref-sws"><div class="ref-sw"><span style="background:var(--color-text-primary)"></span><b>--color-text-primary</b><code>#111318</code><small>titles, values, names, body text, input text</small></div><div class="ref-sw"><span style="background:var(--color-text-secondary)"></span><b>--color-text-secondary</b><code>#4b5563</code><small>second lines, labels, KPI labels, table headers, helper text, tabs off</small></div><div class="ref-sw"><span style="background:var(--color-text-muted)"></span><b>--color-text-muted</b><code>#6b7280</code><small>page subtitle, &quot;/ target&quot;, axis labels, side-nav group labels, captions</small></div><div class="ref-sw"><span style="background:var(--color-text-placeholder)"></span><b>--color-text-placeholder</b><code>#9ca3af</code><small>placeholders, disabled text</small></div><div class="ref-sw"><span style="background:var(--color-text-inverse)"></span><b>--color-text-inverse</b><code>#ffffff</code><small>text on primary, danger and brand fills</small></div><div class="ref-sw"><span style="background:var(--color-text-brand)"></span><b>--color-text-brand</b><code>#2450a3</code><small>links, View all, selected tab / nav item / option text</small></div><div class="ref-sw"><span style="background:var(--color-icon-primary)"></span><b>--color-icon-primary</b><code>#111318</code><small>icons in buttons, inputs, chips, icon buttons</small></div><div class="ref-sw"><span style="background:var(--color-icon-secondary)"></span><b>--color-icon-secondary</b><code>#4b5563</code><small>side-nav icons</small></div><div class="ref-sw"><span style="background:var(--color-icon-muted)"></span><b>--color-icon-muted</b><code>#6b7280</code><small>close ×, collapse button, profile-card chevron, menu icons</small></div><div class="ref-sw"><span style="background:var(--color-icon-brand)"></span><b>--color-icon-brand</b><code>#2450a3</code><small>AI sparkle, KPI icon chip, selected nav icon</small></div><div class="ref-sw"><span style="background:var(--color-surface)"></span><b>--color-surface</b><code>#ffffff</code><small>cards, buttons (base), inputs, menus, pop-ups, side sheets, toasts</small></div><div class="ref-sw"><span style="background:var(--color-surface-hover)"></span><b>--color-surface-hover</b><code>#f4f8ff</code><small>nav hover, table row hover, menu/close hover</small></div><div class="ref-sw"><span style="background:var(--color-surface-hover-list)"></span><b>--color-surface-hover-list</b><code>#f4f7fe</code><small>hover in the single-choice list only, as shown</small></div><div class="ref-sw"><span style="background:var(--color-surface-selected)"></span><b>--color-surface-selected</b><code>#eef3fd</code><small>selected nav item, selected table row, applied filter, selected menu option, KPI icon chip</small></div><div class="ref-sw"><span style="background:var(--color-surface-subtle)"></span><b>--color-surface-subtle</b><code>#f1f3f7</code><small>close button, disabled input, grey tag fill</small></div><div class="ref-sw"><span style="background:var(--color-surface-tile)"></span><b>--color-surface-tile</b><code>#f4f8ff</code><small>fact tiles in the profile header, table header band, total row</small></div><div class="ref-sw"><span style="background:var(--color-surface-empty-icon)"></span><b>--color-surface-empty-icon</b><code>#f6f7fa</code><small>empty-state icon circle</small></div><div class="ref-sw"><span style="background:var(--color-avatar-fill)"></span><b>--color-avatar-fill</b><code>#eef2fa</code><small>initials avatar background when there is no photo</small></div><div class="ref-sw"><span style="background:var(--color-page)"></span><b>--color-page</b><code>#ffffff</code><small>base of the page behind the canvas glow</small></div><div class="ref-sw"><span style="background:var(--gradient-page)"></span><b>--gradient-page</b><code>radial-gradient(70vw 60vh at 10% 0%, rgba(120, 165, 255, .16), rgba(0, 0, 0, 0) 70%), radial-gradient(60vw 60vh at 90% 45%, rgba(110, 160, 255, .12), rgba(0, 0, 0, 0) 70%), radial-gradient(70vw 55vh at 35% 100%, rgba(140, 185, 255, .10), rgba(0, 0, 0, 0) 70%)</code><small></small></div><div class="ref-sw"><span style="background:var(--color-border-control)"></span><b>--color-border-control</b><code>#e1e3e8</code><small>buttons, inputs, chips, icon buttons, chart baseline</small></div><div class="ref-sw"><span style="background:var(--color-border-control-hover)"></span><b>--color-border-control-hover</b><code>#cfd6e2</code><small>chip hover, clickable KPI card hover</small></div><div class="ref-sw"><span style="background:var(--color-border-icon-hover)"></span><b>--color-border-icon-hover</b><code>#9ca3af</code><small>icon button hover</small></div><div class="ref-sw"><span style="background:var(--color-border-subtle)"></span><b>--color-border-subtle</b><code>#e9ecf1</code><small>dividers, table row lines, pop-up header/footer lines, tab bar line, side-nav edge</small></div><div class="ref-sw"><span style="background:var(--color-border-card)"></span><b>--color-border-card</b><code>#e8ebf1</code><small>card and KPI card outline, side-sheet left edge, attention summary strip (as shown; decided 25 Dec)</small></div><div class="ref-sw"><span style="background:var(--color-border-selected)"></span><b>--color-border-selected</b><code>#c7d6f6</code><small>applied filter chip, blue tag outline</small></div><div class="ref-sw"><span style="background:var(--color-border-focus)"></span><b>--color-border-focus</b><code>#2450a3</code><small>focused / open input</small></div><div class="ref-sw"><span style="background:var(--color-focus-ring)"></span><b>--color-focus-ring</b><code>#e3ebfb</code><small>3px ring around a focused input</small></div><div class="ref-sw"><span style="background:var(--color-divider-pipe)"></span><b>--color-divider-pipe</b><code>#e3e6ed</code><small>1 × 20 pipe between page filters and page buttons</small></div><div class="ref-sw"><span style="background:var(--color-brand)"></span><b>--color-brand</b><code>#2450a3</code><small>selected, links, focus, switches on, chart primary</small></div><div class="ref-sw"><span style="background:var(--color-brand-bright)"></span><b>--color-brand-bright</b><code>#2f6fe4</code><small>top of the blue count-badge gradient</small></div><div class="ref-sw"><span style="background:var(--color-brand-strong)"></span><b>--color-brand-strong</b><code>#163a7f</code><small>chart part 1 (darkest)</small></div><div class="ref-sw"><span style="background:var(--color-brand-mid)"></span><b>--color-brand-mid</b><code>#5b8be0</code><small>chart part 3</small></div><div class="ref-sw"><span style="background:var(--color-brand-soft)"></span><b>--color-brand-soft</b><code>#9fb8ee</code><small>chart part 4, &quot;past&quot; values, non-top ranked bars, start of the blue bar gradient</small></div><div class="ref-sw"><span style="background:var(--color-brand-pale)"></span><b>--color-brand-pale</b><code>#c7d6f6</code><small>chart part 5</small></div><div class="ref-sw"><span style="background:var(--color-segment-track)"></span><b>--color-segment-track</b><code>#eef3fd</code><small>segmented-control track</small></div><div class="ref-sw"><span style="background:var(--color-track)"></span><b>--color-track</b><code>#e9ecf1</code><small>empty part of progress bars, rings and ranked bars; grey count badge</small></div><div class="ref-sw"><span style="background:var(--color-chart-grid)"></span><b>--color-chart-grid</b><code>#e9ecf1</code><small></small></div><div class="ref-sw"><span style="background:var(--color-chart-baseline)"></span><b>--color-chart-baseline</b><code>#e1e3e8</code><small></small></div><div class="ref-sw"><span style="background:var(--color-chart-target)"></span><b>--color-chart-target</b><code>#111318</code><small>dashed target line, &quot;due by now&quot; mark</small></div><div class="ref-sw"><span style="background:var(--color-chart-other)"></span><b>--color-chart-other</b><code>#9ca3af</code><small>&quot;Others&quot; part</small></div><div class="ref-sw"><span style="background:var(--color-chart-1)"></span><b>--color-chart-1</b><code>#163a7f</code><small></small></div><div class="ref-sw"><span style="background:var(--color-chart-2)"></span><b>--color-chart-2</b><code>#2450a3</code><small></small></div><div class="ref-sw"><span style="background:var(--color-chart-3)"></span><b>--color-chart-3</b><code>#5b8be0</code><small></small></div><div class="ref-sw"><span style="background:var(--color-chart-4)"></span><b>--color-chart-4</b><code>#9fb8ee</code><small></small></div><div class="ref-sw"><span style="background:var(--color-chart-5)"></span><b>--color-chart-5</b><code>#c7d6f6</code><small></small></div><div class="ref-sw"><span style="background:var(--color-success-text)"></span><b>--color-success-text</b><code>#126e4a</code><small></small></div><div class="ref-sw"><span style="background:var(--color-success-dot)"></span><b>--color-success-dot</b><code>#17895c</code><small></small></div><div class="ref-sw"><span style="background:var(--color-success-border)"></span><b>--color-success-border</b><code>#cdeedc</code><small></small></div><div class="ref-sw"><span style="background:var(--color-success-fill)"></span><b>--color-success-fill</b><code>#e7f6ee</code><small></small></div><div class="ref-sw"><span style="background:var(--color-success-solid)"></span><b>--color-success-solid</b><code>#3daf78</code><small>split-bar parts, map pins</small></div><div class="ref-sw"><span style="background:var(--gradient-bar-success)"></span><b>--gradient-bar-success</b><code>linear-gradient(90deg, #a3dfc0, #3daf78)</code><small></small></div><div class="ref-sw"><span style="background:var(--color-warning-text)"></span><b>--color-warning-text</b><code>#7a5a00</code><small></small></div><div class="ref-sw"><span style="background:var(--color-warning-dot)"></span><b>--color-warning-dot</b><code>#9a6d05</code><small></small></div><div class="ref-sw"><span style="background:var(--color-warning-border)"></span><b>--color-warning-border</b><code>#ffebc2</code><small></small></div><div class="ref-sw"><span style="background:var(--color-warning-fill)"></span><b>--color-warning-fill</b><code>#fff7e6</code><small></small></div><div class="ref-sw"><span style="background:var(--color-warning-solid)"></span><b>--color-warning-solid</b><code>#e0a526</code><small></small></div><div class="ref-sw"><span style="background:var(--gradient-bar-warning)"></span><b>--gradient-bar-warning</b><code>linear-gradient(90deg, #fdd98a, #e0a526)</code><small></small></div><div class="ref-sw"><span style="background:var(--color-danger-text)"></span><b>--color-danger-text</b><code>#bc271d</code><small></small></div><div class="ref-sw"><span style="background:var(--color-danger-dot)"></span><b>--color-danger-dot</b><code>#d93025</code><small></small></div><div class="ref-sw"><span style="background:var(--color-danger-border)"></span><b>--color-danger-border</b><code>#fad4d0</code><small></small></div><div class="ref-sw"><span style="background:var(--color-danger-fill)"></span><b>--color-danger-fill</b><code>#fdecea</code><small></small></div><div class="ref-sw"><span style="background:var(--color-danger-solid)"></span><b>--color-danger-solid</b><code>#e5554a</code><small></small></div><div class="ref-sw"><span style="background:var(--color-danger-input)"></span><b>--color-danger-input</b><code>#d93025</code><small>invalid input border, error toast icon</small></div><div class="ref-sw"><span style="background:var(--gradient-bar-danger)"></span><b>--gradient-bar-danger</b><code>linear-gradient(90deg, #f5aba4, #e5554a)</code><small></small></div><div class="ref-sw"><span style="background:var(--color-info-text)"></span><b>--color-info-text</b><code>#2450a3</code><small></small></div><div class="ref-sw"><span style="background:var(--color-info-dot)"></span><b>--color-info-dot</b><code>#2450a3</code><small></small></div><div class="ref-sw"><span style="background:var(--color-info-border)"></span><b>--color-info-border</b><code>#c7d6f6</code><small></small></div><div class="ref-sw"><span style="background:var(--color-info-fill)"></span><b>--color-info-fill</b><code>#eef3fd</code><small></small></div><div class="ref-sw"><span style="background:var(--gradient-bar-brand)"></span><b>--gradient-bar-brand</b><code>linear-gradient(90deg, #9fb8ee, #2450a3)</code><small>plain progress (no judgement), top ranked bar, profile band</small></div><div class="ref-sw"><span style="background:var(--color-neutral-text)"></span><b>--color-neutral-text</b><code>#4b5563</code><small></small></div><div class="ref-sw"><span style="background:var(--color-neutral-dot)"></span><b>--color-neutral-dot</b><code>#6b7280</code><small></small></div><div class="ref-sw"><span style="background:var(--color-neutral-border)"></span><b>--color-neutral-border</b><code>#e9ecf1</code><small></small></div><div class="ref-sw"><span style="background:var(--color-neutral-fill)"></span><b>--color-neutral-fill</b><code>#f1f3f7</code><small></small></div><div class="ref-sw"><span style="background:var(--color-attention-border)"></span><b>--color-attention-border</b><code>#f3c4be</code><small></small></div><div class="ref-sw"><span style="background:var(--color-attention-fill)"></span><b>--color-attention-fill</b><code>#faf1f1</code><small></small></div><div class="ref-sw"><span style="background:var(--gradient-attention)"></span><b>--gradient-attention</b><code>radial-gradient(120% 90% at 0% 0%, rgba(248, 205, 200, .5) 0%, rgba(249, 213, 208, .4) 17%, rgba(251, 225, 222, .3) 35%, rgba(251, 225, 222, 0) 65%), radial-gradient(120% 90% at 100% 100%, rgba(248, 205, 200, .5) 0%, rgba(249, 213, 208, .4) 17%, rgba(251, 225, 222, .4) 35%, rgba(251, 225, 222, 0) 65%)</code><small></small></div><div class="ref-sw"><span style="background:var(--gradient-attention-kpi)"></span><b>--gradient-attention-kpi</b><code>radial-gradient(120% 90% at 0% 0%, #f8cdc8 0%, rgba(251, 225, 222, .6) 35%, rgba(251, 225, 222, 0) 65%), radial-gradient(120% 90% at 100% 100%, #f8cdc8 0%, rgba(251, 225, 222, .6) 35%, rgba(251, 225, 222, 0) 65%)</code><small></small></div><div class="ref-sw"><span style="background:var(--color-attention-chip-fill)"></span><b>--color-attention-chip-fill</b><code>#fdf1ef</code><small>icon chip in the attention summary strip</small></div><div class="ref-sw"><span style="background:var(--color-attention-chip-icon)"></span><b>--color-attention-chip-icon</b><code>#b4473f</code><small></small></div><div class="ref-sw"><span style="background:var(--color-cohort-yellow)"></span><b>--color-cohort-yellow</b><code>#e8bf1c</code><small></small></div><div class="ref-sw"><span style="background:var(--color-cohort-yellow-fill)"></span><b>--color-cohort-yellow-fill</b><code>#fcf6df</code><small></small></div><div class="ref-sw"><span style="background:var(--color-cohort-blue)"></span><b>--color-cohort-blue</b><code>#2f6fe4</code><small></small></div><div class="ref-sw"><span style="background:var(--color-cohort-blue-fill)"></span><b>--color-cohort-blue-fill</b><code>#e2ebfb</code><small></small></div><div class="ref-sw"><span style="background:var(--color-cohort-orange)"></span><b>--color-cohort-orange</b><code>#e8833a</code><small></small></div><div class="ref-sw"><span style="background:var(--color-cohort-orange-fill)"></span><b>--color-cohort-orange-fill</b><code>#fceee3</code><small></small></div><div class="ref-sw"><span style="background:var(--color-cohort-green)"></span><b>--color-cohort-green</b><code>#2e9e6a</code><small></small></div><div class="ref-sw"><span style="background:var(--color-cohort-green-fill)"></span><b>--color-cohort-green-fill</b><code>#e2f1ea</code><small></small></div><div class="ref-sw"><span style="background:var(--color-pin-visit)"></span><b>--color-pin-visit</b><code>#3daf78</code><small></small></div><div class="ref-sw"><span style="background:var(--color-pin-calling)"></span><b>--color-pin-calling</b><code>#2450a3</code><small></small></div><div class="ref-sw"><span style="background:var(--color-pin-travelling)"></span><b>--color-pin-travelling</b><code>#9fb8ee</code><small></small></div><div class="ref-sw"><span style="background:var(--color-pin-store)"></span><b>--color-pin-store</b><code>#9ca3af</code><small></small></div><div class="ref-sw"><span style="background:var(--color-pin-idle)"></span><b>--color-pin-idle</b><code>#e0a526</code><small></small></div><div class="ref-sw"><span style="background:var(--color-pin-alert)"></span><b>--color-pin-alert</b><code>#e5554a</code><small></small></div><div class="ref-sw"><span style="background:var(--gradient-button-primary)"></span><b>--gradient-button-primary</b><code>radial-gradient(120% 160% at 50% 50%, #0d0f14 0%, #1c1f27 45%, #3a3e48 100%)</code><small></small></div><div class="ref-sw"><span style="background:var(--gradient-button-primary-hover)"></span><b>--gradient-button-primary-hover</b><code>radial-gradient(120% 160% at 50% 50%, #1c1f27 0%, #2a2e38 45%, #4b5563 100%)</code><small></small></div><div class="ref-sw"><span style="background:var(--color-button-primary-border)"></span><b>--color-button-primary-border</b><code>#4b5563</code><small></small></div><div class="ref-sw"><span style="background:var(--gradient-button-secondary)"></span><b>--gradient-button-secondary</b><code>radial-gradient(120% 170% at 50% 50%, #ffffff 0%, #f4f5f7 55%, #e4e6ea 100%)</code><small></small></div><div class="ref-sw"><span style="background:var(--gradient-button-secondary-hover)"></span><b>--gradient-button-secondary-hover</b><code>radial-gradient(120% 170% at 50% 50%, #f6f7f9 0%, #e9ecf1 55%, #e1e3e8 100%)</code><small></small></div><div class="ref-sw"><span style="background:var(--color-button-danger)"></span><b>--color-button-danger</b><code>#bc271d</code><small>flat danger button</small></div><div class="ref-sw"><span style="background:var(--color-button-danger-hover)"></span><b>--color-button-danger-hover</b><code>#9c2018</code><small></small></div><div class="ref-sw"><span style="background:var(--gradient-badge-brand)"></span><b>--gradient-badge-brand</b><code>linear-gradient(180deg, #2f6fe4 0%, #2450a3 100%)</code><small></small></div><div class="ref-sw"><span style="background:var(--color-segment-hover)"></span><b>--color-segment-hover</b><code>rgba(255, 255, 255, .6)</code><small></small></div><div class="ref-sw"><span style="background:var(--gradient-ai-fill)"></span><b>--gradient-ai-fill</b><code>linear-gradient(107.85deg, rgba(191, 211, 254, .8) 10.94%, rgba(222, 230, 255, .8) 42.49%, rgba(249, 232, 174, .8) 89.06%)</code><small></small></div><div class="ref-sw"><span style="background:var(--gradient-ai-border)"></span><b>--gradient-ai-border</b><code>linear-gradient(90deg, #3769df, #b99814)</code><small></small></div><div class="ref-sw"><span style="background:var(--color-scrim-sheet)"></span><b>--color-scrim-sheet</b><code>rgba(15, 30, 70, .28)</code><small>behind side sheets</small></div><div class="ref-sw"><span style="background:var(--color-scrim-popup)"></span><b>--color-scrim-popup</b><code>rgba(15, 30, 70, .18)</code><small>behind pop-ups</small></div></div></section>
+<section class="ref-sec" id="type"><h2>Type styles</h2><div class="ref-type"><div style="font:var(--text-display-l);letter-spacing:var(--tracking-display-l, 0);text-transform:none">Needs your attention</div><code>--text-display-l · 500 24px/36px var(--font-text)</code><small></small></div><div class="ref-type"><div style="font:var(--text-heading-l);letter-spacing:var(--tracking-heading-l, 0);text-transform:none">Needs your attention</div><code>--text-heading-l · 500 20px/28px var(--font-text)</code><small></small></div><div class="ref-type"><div style="font:var(--text-heading-m);letter-spacing:var(--tracking-heading-m, 0);text-transform:none">Needs your attention</div><code>--text-heading-m · 500 16px/20px var(--font-text)</code><small></small></div><div class="ref-type"><div style="font:var(--text-popup-title);letter-spacing:var(--tracking-popup-title, 0);text-transform:none">Needs your attention</div><code>--text-popup-title · 500 16px/20px var(--font-text)</code><small></small></div><div class="ref-type"><div style="font:var(--text-heading-s);letter-spacing:var(--tracking-heading-s, 0);text-transform:uppercase">Needs your attention</div><code>--text-heading-s · 500 12px/16px var(--font-text)</code><small></small></div><div class="ref-type"><div style="font:var(--text-body-strong);letter-spacing:var(--tracking-body-strong, 0);text-transform:none">Needs your attention</div><code>--text-body-strong · 500 14px/20px var(--font-text)</code><small></small></div><div class="ref-type"><div style="font:var(--text-body);letter-spacing:var(--tracking-body, 0);text-transform:none">Needs your attention</div><code>--text-body · 400 14px/20px var(--font-text)</code><small></small></div><div class="ref-type"><div style="font:var(--text-paragraph);letter-spacing:var(--tracking-paragraph, 0);text-transform:none">Needs your attention</div><code>--text-paragraph · 400 14px/22px var(--font-text)</code><small></small></div><div class="ref-type"><div style="font:var(--text-small-strong);letter-spacing:var(--tracking-small-strong, 0);text-transform:none">Needs your attention</div><code>--text-small-strong · 500 12px/18px var(--font-text)</code><small></small></div><div class="ref-type"><div style="font:var(--text-small);letter-spacing:var(--tracking-small, 0);text-transform:none">Needs your attention</div><code>--text-small · 400 12px/18px var(--font-text)</code><small></small></div><div class="ref-type"><div style="font:var(--text-action-s);letter-spacing:var(--tracking-action-s, 0);text-transform:uppercase">Needs your attention</div><code>--text-action-s · 500 12px/16px var(--font-text)</code><small></small></div><div class="ref-type"><div style="font:var(--text-badge);letter-spacing:var(--tracking-badge, 0);text-transform:none">Needs your attention</div><code>--text-badge · 500 12px/16px var(--font-number)</code><small></small></div><div class="ref-type"><div style="font:var(--text-figure-s);letter-spacing:var(--tracking-figure-s, 0);text-transform:none">Needs your attention</div><code>--text-figure-s · 600 12px/16px var(--font-text)</code><small>keyboard hint, avatar initials (letters, not numbers)</small></div><div class="ref-type"><div style="font:var(--text-caption-loose);letter-spacing:var(--tracking-caption-loose, 0);text-transform:none">Needs your attention</div><code>--text-caption-loose · 400 12px/20px var(--font-text)</code><small>&quot;where&quot; part of an issue cell (place name)</small></div><div class="ref-type"><div style="font:var(--text-caption-tight);letter-spacing:var(--tracking-caption-tight, 0);text-transform:none">Needs your attention</div><code>--text-caption-tight · 400 12px/16px var(--font-text)</code><small>sub-line under a name in progress rows (&quot;13 SEs&quot;)</small></div><div class="ref-type"><div style="font:var(--number-hero);letter-spacing:var(--tracking-number-hero, 0);text-transform:none">₹66.7 L · 3,626</div><code>--number-hero · 600 32px/38px var(--font-number)</code><small></small></div><div class="ref-type"><div style="font:var(--number-kpi-l);letter-spacing:var(--tracking-number-kpi-l, 0);text-transform:none">₹66.7 L · 3,626</div><code>--number-kpi-l · 600 26px/36px var(--font-number)</code><small></small></div><div class="ref-type"><div style="font:var(--number-kpi-m);letter-spacing:var(--tracking-number-kpi-m, 0);text-transform:none">₹66.7 L · 3,626</div><code>--number-kpi-m · 600 24px/32px var(--font-number)</code><small>small KPI value, gauge centre</small></div><div class="ref-type"><div style="font:var(--number-summary);letter-spacing:var(--tracking-number-summary, 0);text-transform:none">₹66.7 L · 3,626</div><code>--number-summary · 600 20px/normal var(--font-number)</code><small>summary-strip counts</small></div><div class="ref-type"><div style="font:var(--number-tile);letter-spacing:var(--tracking-number-tile, 0);text-transform:none">₹66.7 L · 3,626</div><code>--number-tile · 600 18px/24px var(--font-number)</code><small></small></div><div class="ref-type"><div style="font:var(--number-of);letter-spacing:var(--tracking-number-of, 0);text-transform:none">₹66.7 L · 3,626</div><code>--number-of · 500 14px/20px var(--font-number)</code><small>&quot;/ total&quot; beside a KPI value</small></div><div class="ref-type"><div style="font:var(--number-table);letter-spacing:var(--tracking-number-table, 0);text-transform:none">₹66.7 L · 3,626</div><code>--number-table · 600 14px/20px var(--font-number)</code><small>numbers in table cells</small></div><div class="ref-type"><div style="font:var(--number-row);letter-spacing:var(--tracking-number-row, 0);text-transform:none">₹66.7 L · 3,626</div><code>--number-row · 600 14px/20px var(--font-number)</code><small>values and % in progress, ranked and pace rows</small></div><div class="ref-type"><div style="font:var(--number-badge);letter-spacing:var(--tracking-number-badge, 0);text-transform:none">₹66.7 L · 3,626</div><code>--number-badge · 500 12px/16px var(--font-number)</code><small>count on the top-bar alerts badge decided 25 Dec</small></div><div class="ref-type"><div style="font:var(--number-figure-s);letter-spacing:var(--tracking-number-figure-s, 0);text-transform:none">₹66.7 L · 3,626</div><code>--number-figure-s · 600 12px/16px var(--font-number)</code><small>% inside a progress ring, numbers printed on split-bar parts</small></div><div class="ref-type"><div style="font:var(--number-caption);letter-spacing:var(--tracking-number-caption, 0);text-transform:none">₹66.7 L · 3,626</div><code>--number-caption · 500 12px/18px var(--font-number)</code><small>&quot;/ target&quot; in progress rows, units after ranked values, chart axis values</small></div><div class="ref-type"><div style="font:var(--number-small);letter-spacing:var(--tracking-number-small, 0);text-transform:none">₹66.7 L · 3,626</div><code>--number-small · 500 12px/18px var(--font-number)</code><small>changes (↗ 6%), legend numbers</small></div></section>
+<section class="ref-sec" id="spacing"><h2>Spacing</h2><div class="ref-sp"><span style="width:var(--space-0)"></span><code>--space-0</code><b>0px</b></div><div class="ref-sp"><span style="width:var(--space-2)"></span><code>--space-2</code><b>2px</b></div><div class="ref-sp"><span style="width:var(--space-4)"></span><code>--space-4</code><b>4px</b></div><div class="ref-sp"><span style="width:var(--space-6)"></span><code>--space-6</code><b>6px</b></div><div class="ref-sp"><span style="width:var(--space-8)"></span><code>--space-8</code><b>8px</b></div><div class="ref-sp"><span style="width:var(--space-10)"></span><code>--space-10</code><b>10px</b></div><div class="ref-sp"><span style="width:var(--space-12)"></span><code>--space-12</code><b>12px</b></div><div class="ref-sp"><span style="width:var(--space-14)"></span><code>--space-14</code><b>14px</b></div><div class="ref-sp"><span style="width:var(--space-16)"></span><code>--space-16</code><b>16px</b></div><div class="ref-sp"><span style="width:var(--space-20)"></span><code>--space-20</code><b>20px</b></div><div class="ref-sp"><span style="width:var(--space-24)"></span><code>--space-24</code><b>24px</b></div><div class="ref-sp"><span style="width:var(--space-28)"></span><code>--space-28</code><b>28px</b></div><div class="ref-sp"><span style="width:var(--space-36)"></span><code>--space-36</code><b>36px</b></div><div class="ref-sp"><span style="width:var(--space-40)"></span><code>--space-40</code><b>40px</b></div></section>
+<section class="ref-sec" id="radius"><h2>Radius and shadow</h2><div class="ref-rads"><div class="ref-rad"><span style="border-radius:var(--radius-bar)"></span><code>--radius-bar</code><b>2px</b><small>progress, split and ranked bars, legend marks</small></div><div class="ref-rad"><span style="border-radius:var(--radius-tag)"></span><code>--radius-tag</code><b>4px</b><small>tags, checkboxes, column-chart top corners</small></div><div class="ref-rad"><span style="border-radius:var(--radius-option)"></span><code>--radius-option</code><b>6px</b><small>menu options, keyboard hint</small></div><div class="ref-rad"><span style="border-radius:var(--radius-control)"></span><code>--radius-control</code><b>8px</b><small>cards, buttons, inputs, chips, segments, icon chips, toasts, profile menu</small></div><div class="ref-rad"><span style="border-radius:var(--radius-menu)"></span><code>--radius-menu</code><b>14px</b><small>multi-select filter menu</small></div><div class="ref-rad"><span style="border-radius:var(--radius-list)"></span><code>--radius-list</code><b>10px</b><small>single-choice list</small></div><div class="ref-rad"><span style="border-radius:var(--radius-popup)"></span><code>--radius-popup</code><b>20px</b><small>pop-ups; also the count-badge pill</small></div><div class="ref-rad"><span style="border-radius:var(--radius-round)"></span><code>--radius-round</code><b>999px</b><small>close button, switch, avatars (50%)</small></div><div class="ref-rad"><span style="border-radius:var(--radius-sheet)"></span><code>--radius-sheet</code><b>0px</b><small>side sheets are square</small></div></div><div class="ref-rads" style="margin-top:24px"><div class="ref-rad"><span style="box-shadow:var(--shadow-none);border-color:transparent"></span><code>--shadow-none</code><small>none</small></div><div class="ref-rad"><span style="box-shadow:var(--shadow-card);border-color:transparent"></span><code>--shadow-card</code><small>attention cards, profile menu, map caption. Normal cards have no shadow (decided 25 Dec)</small></div><div class="ref-rad"><span style="box-shadow:var(--shadow-popup);border-color:transparent"></span><code>--shadow-popup</code><small>pop-ups, side sheets, filter menu</small></div><div class="ref-rad"><span style="box-shadow:var(--shadow-toast);border-color:transparent"></span><code>--shadow-toast</code><small>0 6px 18px rgba(17, 19, 24, .10)</small></div><div class="ref-rad"><span style="box-shadow:var(--shadow-segment);border-color:transparent"></span><code>--shadow-segment</code><small>selected segment</small></div><div class="ref-rad"><span style="box-shadow:var(--shadow-focus);border-color:transparent"></span><code>--shadow-focus</code><small>0 0 0 3px #e3ebfb</small></div><div class="ref-rad"><span style="box-shadow:var(--shadow-dropdown);border-color:transparent"></span><code>--shadow-dropdown</code><small>single-choice list</small></div></div></section>
+<section class="ref-sec" id="other"><h2>Sizes, layers, motion, breakpoints</h2><table class="ref-tbl"><tr><td><code>--font-text</code></td><td>Poppins, sans-serif</td><td>every word</td></tr><tr><td><code>--font-number</code></td><td>Geist, sans-serif</td><td>every number, no exceptions (decided 25 Dec)</td></tr><tr><td><code>--font-weight-regular</code></td><td>400</td><td></td></tr><tr><td><code>--font-weight-medium</code></td><td>500</td><td></td></tr><tr><td><code>--font-weight-semibold</code></td><td>600</td><td></td></tr><tr><td><code>--blur-scrim</code></td><td>1.5px</td><td></td></tr><tr><td><code>--size-control</code></td><td>40px</td><td>buttons, inputs, chips, segmented track, icon buttons, tabs</td></tr><tr><td><code>--size-control-sm</code></td><td>32px</td><td>small buttons, small chips, segments, row icon buttons, pager buttons</td></tr><tr><td><code>--size-tag</code></td><td>24px</td><td></td></tr><tr><td><code>--size-tag-lg</code></td><td>30px</td><td>normal tag, cohort tag</td></tr><tr><td><code>--size-badge</code></td><td>20px</td><td></td></tr><tr><td><code>--size-nav-item</code></td><td>36px</td><td></td></tr><tr><td><code>--size-icon-xs</code></td><td>12px</td><td></td></tr><tr><td><code>--size-icon-sm</code></td><td>16px</td><td></td></tr><tr><td><code>--size-icon-md</code></td><td>18px</td><td></td></tr><tr><td><code>--size-icon-lg</code></td><td>20px</td><td></td></tr><tr><td><code>--size-icon-chip-sm</code></td><td>28px</td><td>small KPI icon chip</td></tr><tr><td><code>--size-icon-chip</code></td><td>32px</td><td>attention summary icon chip</td></tr><tr><td><code>--size-icon-chip-lg</code></td><td>34px</td><td>main KPI icon chip</td></tr><tr><td><code>--size-avatar-sm</code></td><td>28px</td><td></td></tr><tr><td><code>--size-avatar-md</code></td><td>32px</td><td></td></tr><tr><td><code>--size-avatar-lg</code></td><td>40px</td><td></td></tr><tr><td><code>--size-avatar-xl</code></td><td>64px</td><td></td></tr><tr><td><code>--size-bar</code></td><td>8px</td><td>progress bars, ranked bars</td></tr><tr><td><code>--size-split</code></td><td>16px</td><td>split bars, day strip</td></tr><tr><td><code>--size-dot</code></td><td>6px</td><td>dot inside tags</td></tr><tr><td><code>--size-mark</code></td><td>8px</td><td>legend mark, group-row dot</td></tr><tr><td><code>--size-sidenav</code></td><td>272px</td><td></td></tr><tr><td><code>--size-sidenav-collapsed</code></td><td>72px</td><td></td></tr><tr><td><code>--size-sidenav-brand</code></td><td>56px</td><td></td></tr><tr><td><code>--size-topbar</code></td><td>60px</td><td></td></tr><tr><td><code>--size-search-global</code></td><td>440px</td><td></td></tr><tr><td><code>--size-popup-confirm</code></td><td>400px</td><td></td></tr><tr><td><code>--size-popup-form</code></td><td>560px</td><td></td></tr><tr><td><code>--size-popup-wide</code></td><td>800px</td><td>pop-up for a wider form or a short table (1 Dec rule; added 25 Dec)</td></tr><tr><td><code>--size-popup-table</code></td><td>1040px</td><td></td></tr><tr><td><code>--size-sheet</code></td><td>640px</td><td></td></tr><tr><td><code>--size-sheet-wide</code></td><td>880px</td><td>side sheet holding a wide table (1 Dec rule; added 25 Dec)</td></tr><tr><td><code>--size-toast-min</code></td><td>380px</td><td></td></tr><tr><td><code>--size-toast-max</code></td><td>480px</td><td></td></tr><tr><td><code>--z-topbar</code></td><td>30</td><td></td></tr><tr><td><code>--z-search</code></td><td>60</td><td></td></tr><tr><td><code>--z-menu</code></td><td>70</td><td></td></tr><tr><td><code>--z-scrim-sheet</code></td><td>90</td><td></td></tr><tr><td><code>--z-sheet</code></td><td>100</td><td></td></tr><tr><td><code>--z-scrim-popup</code></td><td>105</td><td></td></tr><tr><td><code>--z-popup</code></td><td>110</td><td></td></tr><tr><td><code>--z-nav-mobile</code></td><td>120</td><td></td></tr><tr><td><code>--z-toast</code></td><td>200</td><td></td></tr><tr><td><code>--z-dropdown</code></td><td>10050</td><td>single-select dropdown list, above pop-ups</td></tr><tr><td><code>--ease-out</code></td><td>cubic-bezier(.23, 1, .32, 1)</td><td></td></tr><tr><td><code>--ease-sheet</code></td><td>cubic-bezier(.32, .72, 0, 1)</td><td></td></tr><tr><td><code>--duration-fast</code></td><td>150ms</td><td>switches, hover colour changes</td></tr><tr><td><code>--duration-press</code></td><td>140ms</td><td>button press scale</td></tr><tr><td><code>--duration-fade</code></td><td>200ms</td><td>scrim fade</td></tr><tr><td><code>--duration-popup</code></td><td>220ms</td><td>pop-up enter</td></tr><tr><td><code>--duration-toast</code></td><td>250ms</td><td>toast enter</td></tr><tr><td><code>--duration-sheet</code></td><td>280ms</td><td>side sheet enter</td></tr><tr><td><code>--toast-lifetime</code></td><td>4200ms</td><td>a toast stays this long; at most 3 at once</td></tr><tr><td><code>--bp-wide</code></td><td>1360px</td><td>wide desktop; the five main KPIs stay 3 + 2 here too</td></tr><tr><td><code>--bp-desktop</code></td><td>1101px</td><td>desktop layout from here up; at 1100 and below pairs stack and the header wraps</td></tr><tr><td><code>--bp-tablet</code></td><td>820px</td><td>at 820 and below the side nav becomes a slide-in panel</td></tr><tr><td><code>--bp-phone</code></td><td>640px</td><td>at 640 and below main KPIs go 1 per row, small KPIs 2 per row</td></tr><tr><td><code>--bp-narrow</code></td><td>600px</td><td>at 600 and below the page side padding is 16</td></tr><tr><td><code>--bp-form</code></td><td>560px</td><td>at 560 and below two-column forms become one column </td></tr></table></section>
+<section class="ref-sec" id="button"><h2>Buttons (Primary, Secondary, Danger, Link caps, Icon button, Close button)</h2><pre class="ref-head">Use: Primary = the one main action of a view or footer. Secondary = every other action.
+Danger = destructive confirm only. Link caps = &quot;View all&quot; in a card header.
+Icon button = an action shown as an icon only (with a tooltip / aria-label).
+Sizes: Normal 40 (page header, footers, AI insights), Small 32 (table rows, cards, top bar, AI strip).</pre><div class="ref-demo"><div class="ref-row">
+  <button class="ds-btn ds-btn--primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Propose a drive</button>
+  <button class="ds-btn">Save draft</button>
+  <button class="ds-btn ds-btn--danger">Reject</button>
+  <button class="ds-btn ds-btn--primary" disabled>Submit for approval</button>
+  <button class="ds-btn" disabled>Disabled</button>
+</div>
+<div class="ref-row">
+  <button class="ds-btn ds-btn--sm">Review</button>
+  <button class="ds-btn ds-btn--sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>Nudge</button>
+  <button class="ds-btn ds-btn--sm ds-btn--primary">Send nudge</button>
+  <button class="ds-link-caps">View all</button>
+  <button class="ds-link">Clear</button>
+</div>
+<div class="ref-row">
+  <button class="ds-icon-btn" aria-label="Alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><span class="ds-badge ds-badge--critical">59</span></button>
+  <button class="ds-icon-btn ds-icon-btn--sm" aria-label="Call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></button>
+  <button class="ds-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+</div></div></section><section class="ref-sec" id="form"><h2>Form controls (Field, Text input, Select / dropdown, Search, Textarea, Checkbox, Switch)</h2><pre class="ref-head">Use: every input is 40 tall with an 8 corner. A label (12 medium) sits 4 above; helper text (12 regular) 4 below.
+Required fields carry a red asterisk; optional fields say &quot;Optional&quot; after the label.
+Focus and open: blue border + 3px pale-blue ring. Invalid: red border.</pre><div class="ref-demo"><div class="ref-grid" style="max-width:560px">
+  <div class="ds-form">
+    <label class="ds-field"><span class="ds-label">Goal<span class="req">*</span></span>
+      <button type="button" class="ds-select is-empty"><span>Select a goal</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></label>
+    <div class="ds-form-2">
+      <label class="ds-field"><span class="ds-label">Reward per result (₹)<span class="req">*</span></span><input class="ds-input" placeholder="Enter an amount"></label>
+      <label class="ds-field"><span class="ds-label">Budget (₹)<span class="req">*</span></span><input class="ds-input" value="17000"><span class="ds-help">₹17 K left this month</span></label>
+    </div>
+    <label class="ds-field"><span class="ds-label">Name<span class="opt">Optional</span></span><input class="ds-input" placeholder="For example: Noida reactivation drive"></label>
+    <div class="ds-form-2">
+      <label class="ds-field"><span class="ds-label">Focused</span><input class="ds-input" value="Typing…" style="border-color:var(--color-border-focus);box-shadow:var(--shadow-focus)"></label>
+      <label class="ds-field"><span class="ds-label">Open dropdown</span><button type="button" class="ds-select" aria-expanded="true"><span>Reactivation</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></label>
+      <label class="ds-field"><span class="ds-label">Invalid</span><input class="ds-input" aria-invalid="true" value="abc"></label>
+      <label class="ds-field"><span class="ds-label">Disabled</span><input class="ds-input" disabled value="Central rule"></label>
+    </div>
+    <label class="ds-field"><span class="ds-label">Suggested message</span><textarea class="ds-textarea">You are one push away from this week's incentive gate.</textarea></label>
+    <label class="ds-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input class="ds-input" placeholder="Search SE"></label>
+    <div class="ref-row"><label class="ds-check"><input type="checkbox" checked> Delhi</label><label class="ds-check"><input type="checkbox"> Noida</label>
+      <button class="ds-switch" role="switch" aria-checked="true" aria-label="On"><i></i></button><button class="ds-switch" role="switch" aria-checked="false" aria-label="Off"><i></i></button></div>
+  </div>
+</div></div></section><section class="ref-sec" id="controls"><h2>Filter chip, Segmented control, Tabs, Count badge</h2><pre class="ref-head">Filter chip = a dropdown filter that reads &quot;Label: Value&quot; (City: All). Page header and table toolbars.
+Segmented control = switches a view or period inside one card or page (Today / Yesterday / MTD; Visits / Calls / Orders).
+Tabs = switches between sub-pages of a module; a 1px line runs under the whole bar.
+Count badge = a number beside a nav item, tab or section title.</pre><div class="ref-demo"><div class="ref-row">
+  <button class="ds-chip">City: All<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <button class="ds-chip is-applied">City: Delhi<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <button class="ds-chip" disabled>Dark store: All<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <button class="ds-chip ds-chip--sm">Day: Today<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <button class="ds-chip ds-chip--ipp">10<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+</div>
+<div class="ref-row">
+  <div class="ds-seg" role="group"><button>Today</button><button>Yesterday</button><button>Last 7 days</button><button>Week</button><button aria-pressed="true">MTD</button></div>
+  <div class="ds-seg" role="group"><button aria-pressed="true">Visits</button><button>Calls</button><button>Orders</button></div>
+</div>
+<nav class="ds-tabs" role="tablist" style="margin-top:16px">
+  <button role="tab" aria-selected="true">All SEs <span class="ds-badge">48</span></button>
+  <button role="tab">Territory summary</button>
+  <button role="tab">Performance insights</button>
+  <button role="tab">Escalated <span class="ds-badge ds-badge--critical">3</span></button>
+</nav>
+<div class="ref-row" style="margin-top:16px"><span class="ds-badge">20</span><span class="ds-badge ds-badge--selected">59</span><span class="ds-badge ds-badge--critical">59</span></div></div></section><section class="ref-sec" id="tag"><h2>Tag (status), Cohort tag, Change</h2><pre class="ref-head">Tag = one status word. Small 24 is the default. Two fills:
+  - &quot;fill&quot;: tinted background, no border. Used inside tables (status column).
+  - &quot;line&quot;: white with a 1px tinted border. Used in lists, cards, headers and side sheets.
+  A dot (6) means a status; no dot means a name or category (e.g. customer tier).
+Normal 30 (filled, 8 corners) exists in code for a tag beside a person&#x27;s name.
+Cohort tag = which cohort an SE is in: 30 tall, cohort-tinted fill, cohort dot, dark text.
+Change = a delta against a period: arrow + number, green when good and red when bad (not by direction).</pre><div class="ref-demo"><div class="ref-row">
+  <span class="ds-tag ds-tag--dot ds-tag--success">On pace</span>
+  <span class="ds-tag ds-tag--dot ds-tag--warning">High</span>
+  <span class="ds-tag ds-tag--dot ds-tag--danger">Critical</span>
+  <span class="ds-tag ds-tag--dot ds-tag--info">In progress</span>
+  <span class="ds-tag ds-tag--dot ds-tag--neutral">Medium</span>
+  <span class="ref-note">fill · in tables</span>
+</div>
+<div class="ref-row">
+  <span class="ds-tag ds-tag--line ds-tag--dot ds-tag--success">On pace</span>
+  <span class="ds-tag ds-tag--line ds-tag--dot ds-tag--warning">Slightly behind</span>
+  <span class="ds-tag ds-tag--line ds-tag--dot ds-tag--danger">Not on track</span>
+  <span class="ds-tag ds-tag--line ds-tag--dot ds-tag--info">Steady</span>
+  <span class="ds-tag ds-tag--line ds-tag--dot ds-tag--neutral">Not started</span>
+  <span class="ref-note">line · lists, cards, side sheets</span>
+</div>
+<div class="ref-row">
+  <span class="ds-tag ds-tag--info">Platinum</span><span class="ds-tag ds-tag--warning">Gold</span><span class="ds-tag ds-tag--neutral">Silver</span>
+  <span class="ref-note">no dot = a name, not a status</span>
+  <span class="ds-tag ds-tag--lg ds-tag--success">Normal 30</span>
+</div>
+<div class="ref-row">
+  <span class="ds-cohort ds-cohort--yellow">Yellow cohort</span><span class="ds-cohort ds-cohort--blue">Blue cohort</span>
+  <span class="ds-cohort ds-cohort--orange">Orange cohort</span><span class="ds-cohort ds-cohort--green">Green cohort</span>
+</div>
+<div class="ref-row">
+  <span class="ds-change ds-change--good"><svg viewBox="0 0 12 12"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg>+0.9%</span>
+  <span class="ds-change ds-change--bad"><svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 4.5V9H4.5"/></svg>−2.6%</span>
+</div></div></section><section class="ref-sec" id="card"><h2>Section card, KPI cards (Main, Small, Number, Needs-attention), Needs-your-attention card</h2><pre class="ref-head">Section card = the container for every block on a page. Title row (16/20) + optional right-side actions, then content 16 below.
+KPI card: Main (number 26 + target + bar + status/change) for headline targets (Overview, Targets);
+  Small (number 24, one bottom line) everywhere else; Number card (compact, 12 16 padding) for plain counts.
+Needs-your-attention card = the red-cornered card that lists what needs the manager now.
+A card never sits inside another card; tiles inside cards use the tile fill instead.</pre><div class="ref-demo"><div class="ref-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+  <div class="ds-kpi ds-kpi--main">
+    <div class="ds-kpi__head"><span class="ds-kpi__label">Retail GMV</span><span class="ds-kpi__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3a5 5 0 0 0 0-10"/></svg></span></div>
+    <div class="ds-kpi__body"><div class="ds-kpi__value"><span class="ds-kpi__num">₹66.7 L</span><span class="ds-kpi__of">/ ₹1.86 Cr</span></div>
+      <span class="ds-bar"><i class="good" style="width:36%"></i></span>
+      <div class="ds-kpi__foot"><span class="ds-kpi__status good">On pace</span><span class="ds-kpi__delta"><span class="ds-change ds-change--bad"><svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 4.5V9H4.5"/></svg>−2.6%</span><span class="ds-kpi__vs">vs Oct</span></span></div></div>
+  </div>
+  <div class="ds-kpi ds-kpi--small">
+    <div class="ds-kpi__head"><span class="ds-kpi__label">Checked in</span><span class="ds-kpi__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div>
+    <div class="ds-kpi__body"><div class="ds-kpi__value"><span class="ds-kpi__num">39</span><span class="ds-kpi__of">/ 41</span></div><span class="ds-bar"><i class="good" style="width:95%"></i></span></div>
+    <div class="ds-kpi__foot"><span class="ds-kpi__status good">On pace</span><span class="ds-kpi__vs">Daily average</span></div>
+  </div>
+  <div class="ds-kpi ds-kpi--attention">
+    <div class="ds-kpi__head"><span class="ds-kpi__label">Escalated to you</span><span class="ds-kpi__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span></div>
+    <div class="ds-kpi__body"><div class="ds-kpi__value"><span class="ds-kpi__num">4</span></div></div>
+    <div class="ds-kpi__foot"><span class="ds-kpi__vs">Waiting for your decision</span></div>
+  </div>
+</div>
+<div class="ref-grid" style="grid-template-columns:2fr 3fr;margin-top:16px">
+  <section class="ds-card"><div class="ds-card__head"><h3 class="ds-card__title">Section card</h3><button class="ds-link-caps">View all</button></div>
+    <p class="t-small">Content sits 16 below the title. Padding 16 on all sides.</p>
+    <div class="ref-grid" style="grid-template-columns:1fr 1fr;gap:16px"><div class="ds-tile"><span>Dark store</span><b>Gurgaon Sector 14</b></div><div class="ds-tile"><span>Customers</span><b class="ds-num">62</b></div></div></section>
+  <section class="ds-attn"><h3 class="ds-attn__title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>Needs your attention</h3>
+    <div class="ds-attn__list">
+      <div class="ds-attn__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><div class="ds-attn__text"><b>Absent 3+ days without leave</b><span>No check-in for 3 working days and no leave recorded.</span></div><button class="ds-btn ds-btn--sm">Call 3 SEs</button></div>
+      <div class="ds-attn__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><div class="ds-attn__text"><b>No work for 4 hours</b><span>No visit, call or order for 4 hours.</span></div><button class="ds-btn ds-btn--sm">Nudge all 5</button></div>
+    </div>
+    <div class="ds-attn__sum">
+      <div class="ds-attn__cell"><span class="ds-attn__chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>10</b><span>Approve</span></div></div>
+      <div class="ds-attn__cell"><span class="ds-attn__chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><div><b>34</b><span>Verify</span></div></div>
+    </div>
+  </section>
+</div></div></section><section class="ref-sec" id="table"><h2>Table (&quot;Table, end to end&quot;), table footer, group row, total row</h2><pre class="ref-head">A table always lives in a section card. It runs to the card&#x27;s left and right edges (no side padding),
+with a 1px line above the header. Header band is pale blue, UPPERCASE 12. Rows are 16 above and below.
+Everything in a table is left aligned. No line after the last row. Footer under the table.</pre><div class="ref-demo"><section class="ds-card">
+  <div class="ds-card__head"><h3 class="ds-card__title">All SEs</h3>
+    <div class="ds-card__actions"><label class="ds-search" style="width:200px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input class="ds-input" placeholder="Search SE"></label><button class="ds-chip">Issues: All<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></div></div>
+  <div class="ds-table-wrap">
+    <table class="ds-table">
+      <thead><tr><th aria-sort="none">SE</th><th>GMV</th><th>Pace</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+        <tr><td><div class="ds-person"><span class="ds-avatar ds-avatar--sm" style="--ring:var(--color-cohort-green)">PJ</span><div class="ds-cell-2"><b>Prateek Jain</b><small>Okhla</small></div></div></td>
+          <td><span class="ds-vt"><b>₹1.11 L</b><small>/ ₹1.91 L</small></span></td><td><span class="ds-pace"><span class="ds-bar"><i class="bad" style="width:58%"></i></span><b>58%</b></span></td>
+          <td><span class="ds-tag ds-tag--dot ds-tag--danger">Behind</span></td>
+          <td><span class="ds-acts"><button class="ds-icon-btn ds-icon-btn--sm" aria-label="Call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></button></span></td></tr>
+        <tr aria-selected="true"><td><div class="ds-person"><span class="ds-avatar ds-avatar--sm" style="--ring:var(--color-cohort-yellow)">VK</span><div class="ds-cell-2"><b>Vikas Kapoor</b><small>Rohini</small></div></div></td>
+          <td><span class="ds-vt"><b>₹1.25 L</b><small>/ ₹1.49 L</small></span></td><td><span class="ds-pace"><span class="ds-bar"><i class="warn" style="width:76%"></i></span><b>76%</b></span></td>
+          <td><span class="ds-tag ds-tag--dot ds-tag--warning">Slightly behind</span></td><td><span class="ref-note">selected row</span></td></tr>
+        <tr class="ds-group-row"><td colspan="5"><div class="ds-group"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg><i></i><b>Critical</b><span>1</span></div></td></tr>
+        <tr class="is-total"><td><b class="t-body-strong">Total</b></td><td><span class="ds-vt"><b>₹2.36 L</b><small>/ ₹3.40 L</small></span></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="ds-tfoot"><span class="ds-tfoot__ipp">Items per page <button class="ds-chip ds-chip--ipp">10<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></span>
+    <span class="ds-tfoot__sum">1 to 10 of 48</span>
+    <span class="ds-tfoot__pg"><button class="ds-btn ds-btn--sm" style="width:32px;padding:0" disabled aria-label="Previous">‹</button><b>Page 1 of 5</b><button class="ds-btn ds-btn--sm" style="width:32px;padding:0" aria-label="Next">›</button></span></div>
+</section>
+
+<p class="ref-note">Needs your attention, summary form (Overview): title + View all, summary strip, then an end-to-end table with issue cells, number badges, fill tags and Review buttons</p>
+<section class="ds-attn" style="max-width:660px">
+  <div class="ds-card__head" style="min-height:43px"><h3 class="ds-attn__title">Needs your attention</h3><button class="ds-link-caps">View all</button></div>
+  <div class="ds-attn__sum">
+    <div class="ds-attn__cell"><span class="ds-attn__chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>10</b><span>Approve</span></div></div>
+    <div class="ds-attn__cell"><span class="ds-attn__chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><div><b>34</b><span>Verify</span></div></div>
+  </div>
+  <div class="ds-table-wrap">
+    <table class="ds-table ds-table--attn">
+      <colgroup><col><col class="need"><col class="prio"><col class="act"></colgroup>
+      <thead><tr><th>Issue</th><th>Need you</th><th>Priority</th><th></th></tr></thead>
+      <tbody>
+        <tr><td><div class="ds-issue"><b>Safety &amp; field incidents reported</b><div class="ds-issue__meta"><span class="ds-issue__who"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>1 SE · Ravi</span><span class="ds-issue__where"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Noida Sector 63</span></div></div></td>
+          <td><span class="ds-badge ds-badge--number">1</span></td><td><span class="ds-tag ds-tag--dot ds-tag--danger">Critical</span></td><td><button class="ds-btn ds-btn--sm">Review</button></td></tr>
+        <tr><td><div class="ds-issue"><b>New shop request</b><div class="ds-issue__meta"><span class="ds-issue__who"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 9l9-6 9 6v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg>1 customer · Sai Bike Point</span><span class="ds-issue__where"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Okhla</span></div></div></td>
+          <td><span class="ds-badge ds-badge--number">1</span></td><td><span class="ds-tag ds-tag--dot ds-tag--neutral">Low</span></td><td><button class="ds-btn ds-btn--sm">Review</button></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section></div></section><section class="ref-sec" id="dataviz"><h2>Data display: Progress bar, Progress row, Split bar + key (legend), Ranked rows, Progress ring, Column chart, Line-chart styling, Gauge</h2><pre class="ref-head">Progress bar = how far along (8 tall). Fill colour judges the state: green on pace, yellow slightly behind, red behind,
+blue gradient when there is no judgement. A 1 × 16 dark mark shows &quot;due by now&quot;.
+Split bar = parts of one total (16 tall, 2px white gaps, flat colours). Ranked rows = compare 5+ items on one measure.
+Ring = a percentage inside a 40 circle. Column chart = how each day/week/category went.</pre><div class="ref-demo"><p class="ref-note">Hero row (Field activity) with progress rows under it</p>
+<div class="ds-card" style="max-width:440px">
+  <div class="ds-hero"><b>3,626</b><span>/ 4,757 visits planned</span><span class="ds-ring warn"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17"/><circle class="arc" cx="20" cy="20" r="17" stroke-dasharray="81.2 106.8"/></svg><span>76%</span></span></div>
+  <div>
+    <div class="ds-prow"><div class="ds-prow__name"><b>Delhi</b><small>13 SEs</small></div><span class="ds-bar"><i class="warn" style="width:66%"></i><u style="left:95%"></u></span><div class="ds-prow__v"><b>892</b><small>/ 1,289</small><em class="warn">69%</em></div></div>
+    <div class="ds-prow"><div class="ds-prow__name"><b>Faridabad</b><small>6 SEs</small></div><span class="ds-bar"><i class="warn" style="width:31%"></i><u style="left:44.5%"></u></span><div class="ds-prow__v"><b>425</b><small>/ 602</small><em class="warn">71%</em></div></div>
+  </div>
+</div>
+
+<div class="ref-grid" style="grid-template-columns:1fr 1fr">
+  <div>
+    <div class="ref-row" style="flex-direction:column;align-items:stretch;gap:12px">
+      <span class="ds-bar"><i style="width:62%"></i></span>
+      <span class="ds-bar"><i class="good" style="width:82%"></i></span>
+      <span class="ds-bar"><i class="warn" style="width:48%"></i><u style="left:64%"></u></span>
+      <span class="ds-bar"><i class="bad" style="width:30%"></i></span>
+    </div>
+    <div style="margin-top:16px">
+      <a class="ds-prow"><span class="ds-prow__name"><b>Delhi</b><small>13 SEs</small></span><span class="ds-bar"><i class="warn" style="width:66%"></i><u style="left:94%"></u></span><span class="ds-prow__v"><b>892</b><small>/ 1,289</small><em class="warn">69%</em></span></a>
+      <a class="ds-prow"><span class="ds-prow__name"><b>Okhla</b><small>3 SEs</small></span><span class="ds-bar"><i class="bad" style="width:52%"></i><u style="left:94%"></u></span><span class="ds-prow__v"><b>158</b><small>/ 301</small><em class="bad">52%</em></span></a>
+    </div>
+  </div>
+  <div>
+    <div class="ds-split"><i style="flex:1953;background:var(--color-chart-2);color:var(--color-text-inverse)"></i><i style="flex:141;background:var(--color-success-solid)"></i><i style="flex:611;background:var(--color-chart-4)"></i><i style="flex:354;background:var(--color-chart-other)"></i></div>
+    <div class="ds-legend" style="margin-top:12px"><span><i style="background:var(--color-chart-2)"></i>Active <b>1,953</b></span><span><i style="background:var(--color-success-solid)"></i>Reactivated <b>141</b></span><span><i style="background:var(--color-chart-4)"></i>Inactive <b>611</b></span><span><i style="background:var(--color-chart-other)"></i>Never ordered <b>354</b></span></div>
+    <div class="ds-split" style="margin-top:16px"><i style="flex:4;background:var(--color-success-solid)">4</i><i style="flex:6;background:var(--color-warning-solid)">6</i><i style="flex:1;background:var(--color-danger-solid)">1</i></div>
+    <div class="ds-ranked" style="margin-top:16px">
+      <div class="ds-rrow"><span class="n">Partnr</span><span class="b"><i style="width:100%"></i></span><span class="v">₹11.5 L<small>17% of sales</small></span></div>
+      <div class="ds-rrow"><span class="n">Uno Minda</span><span class="b"><i style="width:45%"></i></span><span class="v">₹5.20 L<small>8% of sales</small></span></div>
+    </div>
+    <div class="ref-row" style="margin-top:16px">
+      <span class="ds-ring warn"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17"/><circle class="arc" cx="20" cy="20" r="17" stroke-dasharray="81.2 106.8"/></svg><span>76%</span></span>
+      <span class="ds-ring good"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17"/><circle class="arc" cx="20" cy="20" r="17" stroke-dasharray="96 106.8"/></svg><span>90%</span></span>
+    </div>
+  </div>
+</div>
+<div class="ds-cols" style="margin-top:16px;max-width:520px">
+  <div class="ds-cols__y"><span>₹20 L</span><span>₹15 L</span><span>₹10 L</span><span>₹5 L</span><span>₹0</span></div>
+  <div class="ds-cols__plot">
+    <span class="ds-cols__bar" style="height:90%"><i style="height:34%;background:var(--color-chart-2)"></i><i style="height:66%;background:var(--color-chart-4)"></i></span>
+    <span class="ds-cols__bar" style="height:40%"><i style="height:12%;background:var(--color-chart-2)"></i><i style="height:88%;background:var(--color-chart-4)"></i></span>
+    <span class="ds-cols__bar" style="height:30%"><i style="height:100%;background:var(--color-chart-4)"></i></span>
+  </div>
+  <div class="ds-cols__x"><span>Lubricants</span><span>Chain kits</span><span class="now">Battery</span></div>
+</div>
+<div class="ds-legend" style="margin-top:12px"><span><i style="background:var(--color-chart-2)"></i>Partnr products</span><span><i style="background:var(--color-chart-4)"></i>Other products</span></div></div></section><section class="ref-sec" id="ai"><h2>AI card, AI insight, AI strip, AI line</h2><pre class="ref-head">Anything the AI wrote sits on the blue-to-gold AI fill with a gradient outline and a blue sparkle, so it is never mistaken for data.
+AI card = a titled group of insights (white inner cards, side by side, 12 apart).
+AI strip = one AI sentence in a single row, optional tag and small buttons on the right.
+AI line = one AI sentence with no box (inside another card).</pre><div class="ref-demo"><section class="ds-ai ds-ai-card">
+  <div class="ds-ai-card__head"><svg class="ds-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/><path d="M19 3v4M17 5h4"/></svg>Needs your intervention</div>
+  <div class="ds-ai-card__grid">
+    <div class="ds-insight"><h4>Visited, but not ordering</h4><p><b class="ds-num">85</b> customers got 2 or more visits or calls this month and still did not order. Price and credit come up most.</p><button class="ds-btn">See reasons</button></div>
+    <div class="ds-insight"><h4>Customers without an SE</h4><p><b class="ds-num">28</b> customers have no SE, so they are not on any beat plan.</p><button class="ds-btn">Reassign customers</button></div>
+  </div>
+</section>
+<div class="ds-ai ds-ai-strip" style="margin-top:16px">
+  <svg class="ds-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg>
+  <span class="msg">Reactivated is at 64% of pace. <span class="ds-tag ds-tag--line ds-tag--dot ds-tag--danger">Not on track</span></span>
+  <span class="acts"><button class="ds-btn ds-btn--sm">Call</button><button class="ds-btn ds-btn--sm ds-btn--primary">Send nudge</button></span>
+</div>
+<div class="ds-ai-line" style="margin-top:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg><span>Most of the gap is in Okhla, where 3 SEs missed check-in.</span></div></div></section><section class="ref-sec" id="overlay"><h2>Pop-up (confirm 400 / form 560 / wide 800 / table 1040), Side sheet (640, wide 880), Toast, Menus (filter menu, dropdown list, profile menu), Details rows, Side-sheet sections</h2><pre class="ref-head">Pop-up = a short decision, a form, or a list/table opened from a page. Centred, 20 corners, scrim behind.
+Side sheet = a case or record you work through; full height on the right, square corners.
+Toast = confirmation after an action, bottom right, 4.2 s.
+Menus: filter menu = pick several values (checkboxes). Single-choice list = pick one value from a dropdown field or a one-value filter; tick on the chosen one.
+The three menu styles are kept on purpose (decided 25 Dec). Profile menu = account and view switch.</pre><div class="ref-demo"><div class="ref-row" style="align-items:flex-start;gap:24px">
+  <div class="ds-popup ds-popup--confirm" style="animation:none">
+    <div class="ds-ov-head"><div><h2>Log out?</h2></div><button class="ds-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="ds-ov-body"><p>You will need to log in again to use the dashboard.</p></div>
+    <div class="ds-ov-foot"><button class="ds-btn ds-btn--danger">Log out</button></div>
+  </div>
+  <div class="ds-popup" style="animation:none;width:420px">
+    <div class="ds-ov-head"><div><h2>Nudge Prateek Jain</h2><p class="sub">Okhla</p></div><button class="ds-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="ds-ov-body"><label class="ds-field"><span class="ds-label">Suggested message</span><textarea class="ds-textarea">You are one push away from this week's incentive gate.</textarea></label></div>
+    <div class="ds-ov-foot"><span class="note">Sent in the SE app</span><button class="ds-btn">Save draft</button><button class="ds-btn ds-btn--primary">Send nudge</button></div>
+  </div>
+</div>
+<div class="ref-row" style="align-items:flex-start;gap:24px;margin-top:24px">
+  <div class="ds-sheet" style="position:relative;inset:auto;height:auto;width:420px;animation:none">
+    <div class="ds-ov-head"><div><h2>Safety: SE threatened at a shop</h2><p class="sub">FI-231 · Raised 19 h ago</p></div><button class="ds-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="ds-ov-body">
+      <div class="ds-sec"><span class="ds-sec__title">What happened</span><div class="ds-sec__card"><span><span class="ds-tag ds-tag--line ds-tag--dot ds-tag--danger">Critical</span></span><span class="t-body">Ravi Chauhan reported being threatened at a shop over unpaid dues.</span></div></div>
+      <div class="ds-sec"><span class="ds-sec__title">Details</span><div class="ds-sec__card" style="gap:0;padding-top:4px;padding-bottom:4px"><div class="ds-kv"><span>Customer ID</span><b>CU-10293</b></div><div class="ds-kv"><span>Dark store</span><b>Noida Sector 63</b></div></div></div>
+    </div>
+    <div class="ds-ov-foot"><button class="ds-btn">Already handled</button><button class="ds-btn ds-btn--primary">Escalate to VP</button></div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <div class="ds-menu">
+      <input class="ds-input" placeholder="Search">
+      <label class="ds-opt" aria-selected="true"><input type="checkbox" checked>Delhi<span class="meta">NC1</span></label>
+      <label class="ds-opt"><input type="checkbox">Noida<span class="meta">NC1</span></label>
+      <div class="ds-menu__foot"><span>1 selected</span><span><button class="ds-link">Clear</button><button class="ds-link">Done</button></span></div>
+    </div>
+    <div class="ds-list" role="listbox">
+      <div class="ds-list__opt" role="option" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Reactivation</div>
+      <div class="ds-list__opt" role="option">Acquisition</div>
+      <div class="ds-list__opt" role="option" aria-disabled="true">Partnr share</div>
+    </div>
+    <div class="ds-pmenu">
+      <button class="ds-pmenu__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>My profile</button>
+      <div class="ds-pmenu__sep"></div><div class="ds-pmenu__label">Switch view</div>
+      <button class="ds-pmenu__item" aria-current="true">CM Dashboard</button>
+      <button class="ds-pmenu__item ds-pmenu__item--danger">Log out</button>
+    </div>
+  </div>
+</div>
+<div class="ref-row" style="margin-top:24px;flex-direction:column;align-items:flex-start">
+  <div class="ds-toast" style="animation:none"><span class="ds-toast__icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-toast__msg">Nudge sent to Prateek Jain</span><button class="ds-toast__action">View</button><span class="ds-toast__sep"></span><button class="ds-toast__x" aria-label="Dismiss"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="ds-toast ds-toast--error" style="animation:none"><span class="ds-toast__icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span><span class="ds-toast__msg">Add a message first</span><button class="ds-toast__x" aria-label="Dismiss"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+</div></div></section><section class="ref-sec" id="navigation"><h2>Side nav (expanded 272 / collapsed 72), Top bar (60), Page header, Breadcrumb</h2><pre class="ref-head">Every desktop page = side nav on the left + a column holding the top bar and the page.
+The page header holds the title, one grey sentence under it, and on the right one row of controls:
+filter chips → period segmented control → 1×20 pipe → page buttons (all 8 apart).</pre><div class="ref-demo"><div class="ref-row" style="align-items:stretch;gap:24px">
+  <aside class="ds-side" style="height:560px;position:relative">
+    <div class="ds-side__brand"><span class="logo" style="font:var(--text-heading-m)">Partnr</span><button class="ds-side__collapse" aria-label="Collapse menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg></button></div>
+    <div class="ds-side__group">Home</div>
+    <nav class="ds-side__list">
+      <a class="ds-side__item" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg><span class="label">Overview</span></a>
+      <a class="ds-side__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><span class="label">Action Centre</span><span class="ds-side__count">59</span></a>
+    </nav>
+    <div class="ds-side__group">Team</div>
+    <nav class="ds-side__list">
+      <a class="ds-side__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg><span class="label">My Team</span></a>
+    </nav>
+    <nav class="ds-side__list ds-side__list--settings"><a class="ds-side__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="label">Settings</span></a></nav>
+    <div class="ds-side__bottom"><div class="ds-side__profile"><span class="ds-avatar ds-avatar--md">AK</span><div><b>Amit Kumar</b><span>Cluster Manager</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></svg></div></div>
+  </aside>
+  <aside class="ds-side ds-side--collapsed" style="height:560px;position:relative">
+    <div class="ds-side__brand"><button class="ds-side__collapse" aria-label="Expand menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg></button></div>
+    <div class="ds-side__group">Home</div>
+    <nav class="ds-side__list"><a class="ds-side__item" aria-current="page" aria-label="Overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg><span class="label">Overview</span></a></nav>
+    <div class="ds-side__bottom"><div class="ds-side__profile"><span class="ds-avatar ds-avatar--md">AK</span></div></div>
+  </aside>
+  <div style="flex:1;min-width:0;border:1px dashed var(--color-border-subtle)">
+    <header class="ds-top" style="position:relative">
+      <label class="ds-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input class="ds-input" placeholder="Search SEs, customers, stores"><kbd>/</kbd></label>
+      <div class="ds-top__right"><button class="ds-btn ds-btn--sm">Quick actions</button><span class="ds-top__fresh"><span class="ds-top__updated">Updated 15:50</span><button class="ds-top__refresh" aria-label="Refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button></span>
+        <button class="ds-icon-btn" aria-label="Alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><span class="ds-badge ds-badge--critical">8</span></button></div>
+    </header>
+    <div style="padding:0 24px">
+      <nav class="ds-crumb" style="padding-top:16px"><a href="#">My Team</a><span>/</span><span aria-current="page">Prateek Jain</span></nav>
+      <div class="ds-head">
+        <div class="ds-head__text"><h1>Good afternoon, Amit</h1><p>Here's how your cluster is doing today.</p></div>
+        <div class="ds-head__controls">
+          <button class="ds-chip">City: All<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="ds-seg" role="group"><button aria-pressed="true">Today</button><button aria-pressed="false">MTD</button></div>
+          <span class="ds-pipe"></span>
+          <button class="ds-btn ds-btn--primary">Set focus day</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></div></section><section class="ref-sec" id="misc"><h2>Avatar, Empty state, Profile header (with fact tiles)</h2><pre class="ref-head">Avatar = a person (SE, CM). Photo when there is one, initials when not. In lists the avatar carries the SE&#x27;s cohort colour as a ring.
+Empty state = shown in place of a list, table or chart that has nothing to show. Always says what to do next.
+Profile header = top of a person&#x27;s page: blue band, large avatar, name, tags, actions, four fact tiles.</pre><div class="ref-demo"><div class="ref-row" style="gap:20px">
+  <span class="ds-avatar ds-avatar--sm">PJ</span>
+  <span class="ds-avatar ds-avatar--sm" style="--ring:var(--color-cohort-green)">PJ</span>
+  <span class="ds-avatar ds-avatar--md">AK</span>
+  <span class="ds-avatar ds-avatar--lg">RC</span>
+  <span class="ds-avatar ds-avatar--xl" style="--ring:var(--color-cohort-yellow)">PJ</span>
+</div>
+<div class="ds-card" style="margin-top:24px">
+  <div class="ds-empty">
+    <span class="ds-empty__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
+    <h4>No SEs match</h4>
+    <p>Pick another filter, clear a list filter or search.</p>
+  </div>
+</div>
+<section class="ds-profile" style="margin-top:24px">
+  <div class="ds-profile__band"></div>
+  <div class="ds-profile__acts">
+    <button class="ds-icon-btn" aria-label="Call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></button>
+    <button class="ds-btn">Beat plan calendar</button>
+  </div>
+  <div class="ds-profile__main">
+    <span class="ds-avatar ds-avatar--xl" style="--ring:var(--color-cohort-yellow)">KV</span>
+    <div class="ds-profile__who">
+      <div class="ds-profile__name">Karan Verma</div>
+      <div class="ds-profile__tags"><span class="ds-tag ds-tag--line ds-tag--dot ds-tag--cohort-yellow">Yellow cohort</span><span class="ds-tag ds-tag--line ds-tag--dot ds-tag--success">Weekly gate · open</span><span class="ds-tag ds-tag--line ds-tag--dot ds-tag--warning">Behind pace</span></div>
+    </div>
+  </div>
+  <div class="ds-facts">
+    <div class="ds-fact"><span>POC ID</span><b>SE-0217</b></div>
+    <div class="ds-fact"><span>Dark store</span><b>Gurgaon Sector 14</b></div>
+    <div class="ds-fact"><span>Phone</span><b>+91 •••••• 1732</b></div>
+    <div class="ds-fact"><span>Customers</span><b class="ds-num">62</b></div>
+  </div>
+</section></div></section><section class="ref-sec" id="extensions"><h2>Extensions for the CM wireframes (Option cards, Calendar day cells, Note boxes, Tinted cells, Category tree)</h2><pre class="ref-head">Approved by the design owner on 25 Dec 2026 and built only from existing tokens. See DESIGN_SYSTEM.md section 13.
+Option cards = pick exactly one of a few choices that need their details visible (Set focus: one incentive or one offer).
+  Use a select + single-choice list instead when the choices are short labels.
+Calendar day cells = a month view: 7 columns, one bordered cell per day; today uses the selected look.
+Note box = a short plain note inside a card, pop-up or side sheet (&quot;what this will do&quot;, a message preview).
+  Warning note = something the person must know before they act (a clash with another change). Not for page errors (open question 2).
+Tinted cells: a table comparing places; green = up 5% or more, red = down 10% or more, with a key under the table.
+Category tree: pick one category or sub-category to filter a list; built like side-nav items.</pre><div class="ref-demo"><div class="ds-choices" role="radiogroup" style="max-width:420px">
+  <label class="ds-choice"><input type="radio" name="ex-i" checked><span class="ds-choice__text"><b>Chain kit day</b><span>Sell 5 chain kits, earn ₹250</span></span></label>
+  <label class="ds-choice"><input type="radio" name="ex-i"><span class="ds-choice__text"><b>First orders day</b><span>2 first orders, earn ₹200</span></span></label>
+  <label class="ds-choice"><input type="radio" name="ex-i" disabled><span class="ds-choice__text"><b>Spare parts day</b><span>₹8,000 of spare parts, earn ₹250</span></span><span class="ds-tag ds-tag--line ds-tag--dot ds-tag--warning">Pending approval</span></label>
+</div>
+<div class="ds-cal" style="margin-top:16px;max-width:640px">
+  <div class="ds-cal__dow">Mon</div><div class="ds-cal__dow">Tue</div><div class="ds-cal__dow">Wed</div><div class="ds-cal__dow">Thu</div><div class="ds-cal__dow">Fri</div><div class="ds-cal__dow">Sat</div><div class="ds-cal__dow">Sun</div>
+  <div class="ds-cal__day"><div class="ds-cal__top"><span class="ds-cal__num">9</span><span class="ds-tag ds-tag--dot ds-tag--success">Done</span></div><span class="ds-tag ds-tag--line ds-tag--info">30-day reminder</span></div>
+  <a class="ds-cal__day is-today"><div class="ds-cal__top"><span class="ds-cal__num">10</span><span class="ds-tag ds-tag--dot ds-tag--info">Today</span></div><span class="ds-tag ds-tag--line ds-tag--info">Partnr push</span></a>
+  <div class="ds-cal__day"><div class="ds-cal__top"><span class="ds-cal__num">11</span><span class="ds-tag ds-tag--dot ds-tag--neutral">Upcoming</span></div></div>
+  <div class="ds-cal__day"><div class="ds-cal__top"><span class="ds-cal__num">12</span><span class="ds-tag ds-tag--dot ds-tag--neutral">Upcoming</span></div></div>
+  <div class="ds-cal__day"><div class="ds-cal__top"><span class="ds-cal__num">13</span></div></div>
+  <div class="ds-cal__day"><div class="ds-cal__top"><span class="ds-cal__num">14</span></div></div>
+  <div class="ds-cal__day is-off"><div class="ds-cal__top"><span class="ds-cal__num">15</span><span class="t-small">Weekly off</span></div></div>
+</div>
+<div class="ds-note" style="margin-top:16px;max-width:520px">Customers who buy chain kits go first, in both visits and calls, for these 11 SEs.</div>
+<div class="ds-note ds-note--warning" style="margin-top:8px;max-width:520px"><b>2 of these 10 SEs have a focus on this day.</b> This change decides 80% of their calls.</div>
+
+<div class="ds-card" style="margin-top:16px"><div class="ds-table-wrap"><table class="ds-table ds-table--tint"><thead><tr><th>Category</th><th>Delhi</th><th>Noida</th><th>Gurgaon</th></tr></thead><tbody>
+<tr><td><b class="t-body-strong">Lubricants</b></td><td><div class="ds-cell-2"><b class="n-table">₹13.4 L</b><small>+2%</small></div></td><td class="is-down"><div class="ds-cell-2"><b class="n-table">₹6.3 L</b><small>−12%</small></div></td><td class="is-up"><div class="ds-cell-2"><b class="n-table">₹5.2 L</b><small>+6%</small></div></td></tr>
+</tbody></table></div><div class="ds-legend"><span><i class="is-up"></i>Up 5% or more</span><span><i class="is-down"></i>Down 10% or more</span></div></div>
+<div class="ds-card" style="margin-top:16px;max-width:360px"><div class="ds-tree">
+<button class="ds-tree__item"><span class="sp"></span><span class="l">All categories</span><span class="c">1,248</span></button>
+<button class="ds-tree__item" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg><span class="l">Lubricants</span><span class="c">412</span></button>
+<button class="ds-tree__item is-child" aria-current="true"><span class="l">Gear oil</span><span class="c">84</span></button>
+<button class="ds-tree__item" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg><span class="l">Brake parts</span><span class="c">142</span></button>
+</div></div></div></section>
+</main></div></body></html>

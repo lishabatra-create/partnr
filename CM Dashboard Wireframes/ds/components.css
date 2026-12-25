@@ -384,7 +384,7 @@ a.ds-kpi:hover, button.ds-kpi:hover { border-color: var(--color-border-control-h
 .ds-ai-line > svg { width: var(--size-icon-sm); height: var(--size-icon-sm); margin-top: var(--space-2); color: var(--color-icon-brand); }
 .ds-ai-line > span { font: var(--text-body); color: var(--color-text-secondary); }
 
-/* ===== Pop-up (confirm 400 / form 560 / table 1040), Side sheet (640), Toast, Menus (filter menu, dropdown list, profile menu), Details rows, Side-sheet sections ===== */
+/* ===== Pop-up (confirm 400 / form 560 / wide 800 / table 1040), Side sheet (640, wide 880), Toast, Menus (filter menu, dropdown list, profile menu), Details rows, Side-sheet sections ===== */
 @keyframes ds-pop   { from { transform: translateY(10px) scale(.98); opacity: 0; } }
 @keyframes ds-slide { from { transform: translateX(40px); opacity: 0; } }
 @keyframes ds-fade  { from { opacity: 0; } }
@@ -395,6 +395,7 @@ a.ds-kpi:hover, button.ds-kpi:hover { border-color: var(--color-border-control-h
 .ds-popup { position: relative; z-index: var(--z-popup); display: flex; flex-direction: column; width: min(var(--size-popup-form), calc(100vw - 32px)); max-height: calc(100vh - 32px);
   overflow: hidden; background: var(--color-surface); border-radius: var(--radius-popup); box-shadow: var(--shadow-popup); animation: ds-pop var(--duration-popup) var(--ease-out); }
 .ds-popup--confirm { width: min(var(--size-popup-confirm), calc(100vw - 32px)); }
+.ds-popup--wide { width: min(var(--size-popup-wide), calc(100vw - 32px)); }
 .ds-popup--table { width: min(var(--size-popup-table), calc(100vw - 32px)); }
 .ds-ov-head { display: flex; align-items: flex-start; gap: var(--space-12); padding: var(--space-20) var(--space-24) var(--space-16); border-bottom: 1px solid var(--color-border-subtle); }
 .ds-ov-head:not(:has(.sub)) { align-items: center; }
@@ -409,6 +410,7 @@ a.ds-kpi:hover, button.ds-kpi:hover { border-color: var(--color-border-control-h
 
 .ds-sheet { position: fixed; top: 0; right: 0; bottom: 0; z-index: var(--z-sheet); display: flex; flex-direction: column; width: min(var(--size-sheet), calc(100vw - 20px));
   background: var(--color-surface); border-left: 1px solid var(--color-border-card); border-radius: var(--radius-sheet); box-shadow: var(--shadow-popup); animation: ds-slide var(--duration-sheet) var(--ease-sheet); }
+.ds-sheet--wide { width: min(var(--size-sheet-wide), calc(100vw - 20px)); }
 .ds-sheet > .ds-ov-body { flex: 1; padding: var(--space-24); gap: var(--space-20); }
 .ds-sheet > .ds-ov-foot { padding: var(--space-16) var(--space-24); }
 /* side-sheet sections: grey title 4 above a bordered card */
@@ -575,7 +577,7 @@ a.ds-kpi:hover, button.ds-kpi:hover { border-color: var(--color-border-control-h
 .ds-fact > b { font: var(--text-body-strong); color: var(--color-text-primary); }
 @media (max-width: 820px) { .ds-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-/* ===== Extensions for the CM wireframes (Option cards, Calendar day cells, Note boxes) ===== */
+/* ===== Extensions for the CM wireframes (Option cards, Calendar day cells, Note boxes, Tinted cells, Category tree) ===== */
 /* ---------- Option cards (radio) ---------- */
 .ds-choices { display: flex; flex-direction: column; gap: var(--space-8); }
 .ds-choice { display: flex; align-items: center; gap: var(--space-12); width: 100%; padding: var(--space-12) var(--space-16);
@@ -610,3 +612,20 @@ a.ds-cal__day:hover { background: var(--color-surface-hover); }
 .ds-note b { font-weight: var(--font-weight-medium); }
 .ds-note--warning { background: var(--color-warning-fill); border: 1px solid var(--color-warning-border); }
 .ds-note--warning > b:first-child { color: var(--color-warning-text); }
+/* Tinted cells (.ds-table--tint): a table that compares places. A cell is up (success fill) or down (danger fill) against the earlier period. */
+.ds-table--tint :is(th, td):not(:first-child) { padding-left: var(--space-12); }
+.ds-table td.is-up { background: var(--color-success-fill); }
+.ds-table td.is-down { background: var(--color-danger-fill); }
+.ds-legend > span > i.is-up { background: var(--color-success-fill); outline: 1px solid var(--color-success-border); }
+.ds-legend > span > i.is-down { background: var(--color-danger-fill); outline: 1px solid var(--color-danger-border); }
+
+/* Category tree (.ds-tree): pick one category or sub-category to filter a list. Items are built like side-nav items. */
+.ds-tree { display: flex; flex-direction: column; gap: var(--space-4); }
+.ds-tree__item { display: flex; align-items: center; gap: var(--space-8); height: var(--size-nav-item); padding: 0 var(--space-12); border: 0; border-radius: var(--radius-control); background: none; font: var(--text-body); color: var(--color-text-secondary); text-align: left; cursor: pointer; }
+.ds-tree__item > svg, .ds-tree__item > .sp { width: var(--size-icon-sm); height: var(--size-icon-sm); flex: none; color: var(--color-icon-muted); }
+.ds-tree__item.is-child { padding-left: calc(var(--space-12) + var(--size-icon-sm) + var(--space-8)); }
+.ds-tree__item .l { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ds-tree__item .c { font: var(--number-small); color: var(--color-text-muted); }
+.ds-tree__item:hover { background: var(--color-surface-hover); color: var(--color-text-primary); }
+.ds-tree__item[aria-current="true"] { background: var(--color-surface-selected); color: var(--color-text-brand); font: var(--text-body-strong); }
+.ds-tree__item[aria-current="true"] .c { color: var(--color-text-brand); }

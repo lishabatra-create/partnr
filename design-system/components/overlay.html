@@ -1,0 +1,140 @@
+<!--
+COMPONENT: Pop-up (confirm 400 / form 560 / wide 800 / table 1040), Side sheet (640, wide 880), Toast, Menus (filter menu, dropdown list, profile menu), Details rows, Side-sheet sections
+Pop-up = a short decision, a form, or a list/table opened from a page. Centred, 20 corners, scrim behind.
+Side sheet = a case or record you work through; full height on the right, square corners.
+Toast = confirmation after an action, bottom right, 4.2 s.
+Menus: filter menu = pick several values (checkboxes). Single-choice list = pick one value from a dropdown field or a one-value filter; tick on the chosen one.
+The three menu styles are kept on purpose (decided 25 Dec). Profile menu = account and view switch.
+-->
+<style>
+@keyframes ds-pop   { from { transform: translateY(10px) scale(.98); opacity: 0; } }
+@keyframes ds-slide { from { transform: translateX(40px); opacity: 0; } }
+@keyframes ds-fade  { from { opacity: 0; } }
+
+.ds-scrim { position: fixed; inset: 0; z-index: var(--z-scrim-popup); background: var(--color-scrim-popup); backdrop-filter: blur(var(--blur-scrim)); animation: ds-fade var(--duration-fade); }
+.ds-scrim--sheet { z-index: var(--z-scrim-sheet); background: var(--color-scrim-sheet); }
+
+.ds-popup { position: relative; z-index: var(--z-popup); display: flex; flex-direction: column; width: min(var(--size-popup-form), calc(100vw - 32px)); max-height: calc(100vh - 32px);
+  overflow: hidden; background: var(--color-surface); border-radius: var(--radius-popup); box-shadow: var(--shadow-popup); animation: ds-pop var(--duration-popup) var(--ease-out); }
+.ds-popup--confirm { width: min(var(--size-popup-confirm), calc(100vw - 32px)); }
+.ds-popup--wide { width: min(var(--size-popup-wide), calc(100vw - 32px)); }
+.ds-popup--table { width: min(var(--size-popup-table), calc(100vw - 32px)); }
+.ds-ov-head { display: flex; align-items: flex-start; gap: var(--space-12); padding: var(--space-20) var(--space-24) var(--space-16); border-bottom: 1px solid var(--color-border-subtle); }
+.ds-ov-head:not(:has(.sub)) { align-items: center; }
+.ds-ov-head > div { flex: 1; min-width: 0; }
+.ds-ov-head h2 { font: var(--text-popup-title); letter-spacing: var(--tracking-popup-title); color: var(--color-text-primary); }
+.ds-ov-head .sub { margin-top: var(--space-4); font: var(--text-small); letter-spacing: var(--tracking-small); color: var(--color-text-secondary); }
+.ds-ov-body { display: flex; flex-direction: column; gap: var(--space-16); padding: var(--space-20); overflow: auto; }
+.ds-ov-body > p { font: var(--text-body); color: var(--color-text-secondary); }
+.ds-ov-body > .ds-table-wrap:first-child { margin: calc(-1 * var(--space-20)) calc(-1 * var(--space-20)) 0; border-top: 0; }  /* a table pop-up starts right under the header */
+.ds-ov-foot { display: flex; align-items: center; justify-content: flex-end; gap: var(--space-8); padding: var(--space-12) var(--space-20); border-top: 1px solid var(--color-border-subtle); }
+.ds-ov-foot > .note { margin-right: auto; font: var(--text-small); color: var(--color-text-secondary); }
+
+.ds-sheet { position: fixed; top: 0; right: 0; bottom: 0; z-index: var(--z-sheet); display: flex; flex-direction: column; width: min(var(--size-sheet), calc(100vw - 20px));
+  background: var(--color-surface); border-left: 1px solid var(--color-border-card); border-radius: var(--radius-sheet); box-shadow: var(--shadow-popup); animation: ds-slide var(--duration-sheet) var(--ease-sheet); }
+.ds-sheet--wide { width: min(var(--size-sheet-wide), calc(100vw - 20px)); }
+.ds-sheet > .ds-ov-body { flex: 1; padding: var(--space-24); gap: var(--space-20); }
+.ds-sheet > .ds-ov-foot { padding: var(--space-16) var(--space-24); }
+/* side-sheet sections: grey title 4 above a bordered card */
+.ds-sec { display: flex; flex-direction: column; gap: var(--space-4); }
+.ds-sec__title { font: var(--text-small-strong); color: var(--color-text-secondary); }
+.ds-sec__card { display: flex; flex-direction: column; gap: var(--space-8); padding: var(--space-16); background: var(--color-surface); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-control); }
+/* details rows: label 12 grey (min 120) | value 12 medium; 12 above and below; line between */
+.ds-kv { display: flex; align-items: baseline; gap: var(--space-16); padding: var(--space-12) 0; border-bottom: 1px solid var(--color-border-subtle); }
+.ds-kv:last-child { border-bottom: 0; }
+.ds-kv > span { flex: none; min-width: 120px; font: var(--text-small); letter-spacing: 0; color: var(--color-text-secondary); }
+.ds-kv > b { flex: 1; font: var(--text-small-strong); color: var(--color-text-primary); }
+
+/* Toast */
+.ds-toasts { position: fixed; right: var(--space-24); bottom: var(--space-24); z-index: var(--z-toast); display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-8); }
+.ds-toast { display: flex; align-items: center; gap: var(--space-12); min-width: min(var(--size-toast-min), calc(100vw - 48px)); max-width: min(var(--size-toast-max), calc(100vw - 48px));
+  padding: var(--space-12) var(--space-12) var(--space-12) var(--space-16); background: var(--color-surface); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-control);
+  box-shadow: var(--shadow-toast); font: var(--text-body-strong); letter-spacing: -0.01em; color: var(--color-text-primary); animation: ds-pop var(--duration-toast) var(--ease-out); }
+.ds-toast__icon { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; flex: none; border-radius: var(--radius-round); background: var(--color-success-fill); color: var(--color-success-dot); }
+.ds-toast--error .ds-toast__icon { background: var(--color-danger-fill); color: var(--color-danger-input); }
+.ds-toast__msg { flex: 1; min-width: 0; }
+.ds-toast__action { padding: 0 var(--space-4); border: 0; border-radius: var(--radius-tag); background: none; color: var(--color-text-brand); font: var(--text-body-strong); cursor: pointer; }
+.ds-toast__action:hover { text-decoration: underline; }
+.ds-toast__sep { width: 1px; height: 20px; background: var(--color-border-subtle); flex: none; }
+.ds-toast__x { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: var(--radius-round); background: none; color: var(--color-icon-muted); cursor: pointer; }
+.ds-toast__x:hover { background: var(--color-surface-subtle); color: var(--color-text-primary); }
+.ds-toast__x > svg { width: var(--size-icon-sm); height: var(--size-icon-sm); }
+
+/* Menus: three styles, kept on purpose. Filter menu (multi-select): search from 8 options, options 32, footer with count + Clear / Done */
+.ds-menu { width: 260px; padding: var(--space-8); background: var(--color-surface); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-menu); box-shadow: var(--shadow-popup); z-index: var(--z-menu); }
+.ds-menu > .ds-input { margin-bottom: var(--space-4); }
+.ds-opt { display: flex; align-items: center; gap: var(--space-8); height: var(--size-control-sm); padding: var(--space-6) var(--space-8); border-radius: var(--radius-option);
+  font: var(--text-body-strong); color: var(--color-text-primary); cursor: pointer; }
+.ds-opt:hover { background: var(--color-surface-hover); }
+.ds-opt[aria-selected="true"] { background: var(--color-surface-selected); color: var(--color-text-brand); }
+.ds-opt input { width: var(--size-icon-sm); height: var(--size-icon-sm); margin: 0; accent-color: var(--color-brand); }
+.ds-opt .meta { margin-left: auto; font: var(--text-small-strong); color: var(--color-text-placeholder); }
+.ds-menu__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); margin-top: var(--space-4); padding-top: var(--space-8); border-top: 1px solid var(--color-border-subtle); }
+.ds-menu__foot > span { font: var(--text-small-strong); color: var(--color-text-muted); }
+/* Single-choice list: as wide as its field, 4 below it; corners 10, 4 inside; options 36 tall with a 14 tick column */
+.ds-list { padding: var(--space-4); max-height: 320px; overflow: auto; background: var(--color-surface); border: 1px solid var(--color-border-card); border-radius: var(--radius-list); box-shadow: var(--shadow-dropdown); z-index: var(--z-dropdown); }
+.ds-list__opt { display: flex; align-items: center; gap: var(--space-8); padding: var(--space-8) var(--space-10); border-radius: var(--radius-option); font: var(--text-body); color: var(--color-text-primary); white-space: nowrap; cursor: pointer; }
+.ds-list__opt::before { content: ''; width: 14px; flex: none; }
+.ds-list__opt:has(> svg)::before { content: none; }
+.ds-list__opt > svg { width: 14px; height: 14px; }
+.ds-list__opt:hover { background: var(--color-surface-hover-list); }
+.ds-list__opt[aria-selected="true"] { color: var(--color-text-brand); font-weight: var(--font-weight-semibold); }
+.ds-list__opt[aria-disabled="true"] { opacity: .45; cursor: default; }
+/* Profile menu: 8 corners, card shadow, rows 40, icon 20 grey */
+.ds-pmenu { width: 247px; padding: var(--space-8); background: var(--color-surface); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-control); box-shadow: var(--shadow-card); }
+.ds-pmenu__item { display: flex; align-items: center; gap: var(--space-12); width: 100%; min-height: var(--size-control); padding: var(--space-8); border: 0; border-radius: var(--radius-option); background: none;
+  font: var(--text-body); color: var(--color-text-primary); text-align: left; cursor: pointer; }
+.ds-pmenu__item > svg { width: var(--size-icon-lg); height: var(--size-icon-lg); color: var(--color-icon-muted); }
+.ds-pmenu__item:hover { background: var(--color-surface-hover); }
+.ds-pmenu__item[aria-current="true"] { background: var(--color-surface-selected); color: var(--color-text-brand); }
+.ds-pmenu__item--danger { color: var(--color-danger-text); }
+.ds-pmenu__sep { height: 1px; margin: 0; background: var(--color-border-subtle); }
+.ds-pmenu__label { padding: var(--space-4) var(--space-8); font: var(--text-heading-s); letter-spacing: 0; color: var(--color-text-secondary); } /* same size as Heading S, but not uppercase */
+</style>
+
+<!-- EXAMPLES (shown in place, without the fixed positioning) -->
+<div class="ref-row" style="align-items:flex-start;gap:24px">
+  <div class="ds-popup ds-popup--confirm" style="animation:none">
+    <div class="ds-ov-head"><div><h2>Log out?</h2></div><button class="ds-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="ds-ov-body"><p>You will need to log in again to use the dashboard.</p></div>
+    <div class="ds-ov-foot"><button class="ds-btn ds-btn--danger">Log out</button></div>
+  </div>
+  <div class="ds-popup" style="animation:none;width:420px">
+    <div class="ds-ov-head"><div><h2>Nudge Prateek Jain</h2><p class="sub">Okhla</p></div><button class="ds-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="ds-ov-body"><label class="ds-field"><span class="ds-label">Suggested message</span><textarea class="ds-textarea">You are one push away from this week's incentive gate.</textarea></label></div>
+    <div class="ds-ov-foot"><span class="note">Sent in the SE app</span><button class="ds-btn">Save draft</button><button class="ds-btn ds-btn--primary">Send nudge</button></div>
+  </div>
+</div>
+<div class="ref-row" style="align-items:flex-start;gap:24px;margin-top:24px">
+  <div class="ds-sheet" style="position:relative;inset:auto;height:auto;width:420px;animation:none">
+    <div class="ds-ov-head"><div><h2>Safety: SE threatened at a shop</h2><p class="sub">FI-231 · Raised 19 h ago</p></div><button class="ds-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="ds-ov-body">
+      <div class="ds-sec"><span class="ds-sec__title">What happened</span><div class="ds-sec__card"><span><span class="ds-tag ds-tag--line ds-tag--dot ds-tag--danger">Critical</span></span><span class="t-body">Ravi Chauhan reported being threatened at a shop over unpaid dues.</span></div></div>
+      <div class="ds-sec"><span class="ds-sec__title">Details</span><div class="ds-sec__card" style="gap:0;padding-top:4px;padding-bottom:4px"><div class="ds-kv"><span>Customer ID</span><b>CU-10293</b></div><div class="ds-kv"><span>Dark store</span><b>Noida Sector 63</b></div></div></div>
+    </div>
+    <div class="ds-ov-foot"><button class="ds-btn">Already handled</button><button class="ds-btn ds-btn--primary">Escalate to VP</button></div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <div class="ds-menu">
+      <input class="ds-input" placeholder="Search">
+      <label class="ds-opt" aria-selected="true"><input type="checkbox" checked>Delhi<span class="meta">NC1</span></label>
+      <label class="ds-opt"><input type="checkbox">Noida<span class="meta">NC1</span></label>
+      <div class="ds-menu__foot"><span>1 selected</span><span><button class="ds-link">Clear</button><button class="ds-link">Done</button></span></div>
+    </div>
+    <div class="ds-list" role="listbox">
+      <div class="ds-list__opt" role="option" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Reactivation</div>
+      <div class="ds-list__opt" role="option">Acquisition</div>
+      <div class="ds-list__opt" role="option" aria-disabled="true">Partnr share</div>
+    </div>
+    <div class="ds-pmenu">
+      <button class="ds-pmenu__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>My profile</button>
+      <div class="ds-pmenu__sep"></div><div class="ds-pmenu__label">Switch view</div>
+      <button class="ds-pmenu__item" aria-current="true">CM Dashboard</button>
+      <button class="ds-pmenu__item ds-pmenu__item--danger">Log out</button>
+    </div>
+  </div>
+</div>
+<div class="ref-row" style="margin-top:24px;flex-direction:column;align-items:flex-start">
+  <div class="ds-toast" style="animation:none"><span class="ds-toast__icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-toast__msg">Nudge sent to Prateek Jain</span><button class="ds-toast__action">View</button><span class="ds-toast__sep"></span><button class="ds-toast__x" aria-label="Dismiss"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="ds-toast ds-toast--error" style="animation:none"><span class="ds-toast__icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span><span class="ds-toast__msg">Add a message first</span><button class="ds-toast__x" aria-label="Dismiss"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+</div>

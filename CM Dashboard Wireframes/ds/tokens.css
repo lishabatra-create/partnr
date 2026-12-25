@@ -231,8 +231,10 @@
   --size-search-global: 440px;
   --size-popup-confirm: 400px;
   --size-popup-form: 560px;
+  --size-popup-wide: 800px;       /* pop-up for a wider form or a short table (1 Dec rule; added 25 Dec) */
   --size-popup-table: 1040px;
   --size-sheet: 640px;
+  --size-sheet-wide: 880px;       /* side sheet holding a wide table (1 Dec rule; added 25 Dec) */
   --size-toast-min: 380px;
   --size-toast-max: 480px;
 

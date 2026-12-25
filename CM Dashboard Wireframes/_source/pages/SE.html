@@ -186,7 +186,7 @@ singh:visit('Singh Bike Point','Visit, 11:05, 18 min',[['Outcome','<b>Ordered â‚
 let from;
 function shut(){$('#sc').hidden=$('#pn').hidden=true;from&&from.isConnected&&from.focus()}
 function toast(t){$('#tm').textContent=t;$('#to').hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>$('#to').hidden=true,4200)}
-function show(b,p){from=b;$('#pn').innerHTML=`${dsHead(p[0],p[1])}<div class="ds-ov-body bd">${p[2]}</div>${p[3]?`<div class="ds-ov-foot">${p[3]}</div>`:''}`;$('#sc').hidden=$('#pn').hidden=false;$('#pn [data-x]').focus();$$('#pn [data-x]').forEach(x=>x.onclick=shut);const o=$('#pn [data-ok]');if(o)o.onclick=()=>{shut();toast(o.dataset.ok)};const n=$('#pn [data-go]');if(n)n.onclick=()=>show(b,P[n.dataset.go])}
+function show(b,p){from=b;$('#pn').classList.toggle('ds-sheet--wide',p===P.att);$('#pn').innerHTML=`${dsHead(p[0],p[1])}<div class="ds-ov-body bd">${p[2]}</div>${p[3]?`<div class="ds-ov-foot">${p[3]}</div>`:''}`;$('#sc').hidden=$('#pn').hidden=false;$('#pn [data-x]').focus();$$('#pn [data-x]').forEach(x=>x.onclick=shut);const o=$('#pn [data-ok]');if(o)o.onclick=()=>{shut();toast(o.dataset.ok)};const n=$('#pn [data-go]');if(n)n.onclick=()=>show(b,P[n.dataset.go])}
 $$('[data-p]').forEach(b=>b.onclick=()=>show(b,P[b.dataset.p]));$('#pn2').onclick=e=>{TP.forEach((t,i)=>t[3]=+(i===3));topics();nudge(e.currentTarget)};$$('[data-nudge]').forEach(b=>b.onclick=()=>nudge(b));
 $('#sc').onclick=shut;document.addEventListener('keydown',e=>e.key==='Escape'&&!$('#pn').hidden&&shut());$('[data-call]').onclick=()=>toast('Calling Neha on your phone');
 plan();goals();chart();topics();addEventListener('resize',chart);

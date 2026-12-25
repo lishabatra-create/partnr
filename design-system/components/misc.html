@@ -1,0 +1,80 @@
+<!--
+COMPONENT: Avatar, Empty state, Profile header (with fact tiles)
+Avatar = a person (SE, CM). Photo when there is one, initials when not. In lists the avatar carries the SE's cohort colour as a ring.
+Empty state = shown in place of a list, table or chart that has nothing to show. Always says what to do next.
+Profile header = top of a person's page: blue band, large avatar, name, tags, actions, four fact tiles.
+-->
+<style>
+/* ---------- Avatar ---------- */
+.ds-avatar { display: inline-grid; place-items: center; width: var(--size-avatar-md); height: var(--size-avatar-md); flex: none; overflow: hidden;
+  border-radius: var(--radius-round); background: var(--color-avatar-fill); color: var(--color-brand-strong); font: var(--text-figure-s); text-transform: uppercase; }
+.ds-avatar > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ds-avatar--sm { width: var(--size-avatar-sm); height: var(--size-avatar-sm); }
+.ds-avatar--md { width: var(--size-avatar-md); height: var(--size-avatar-md); }
+.ds-avatar--lg { width: var(--size-avatar-lg); height: var(--size-avatar-lg); }
+.ds-avatar--xl { width: var(--size-avatar-xl); height: var(--size-avatar-xl); font: var(--text-heading-m); }
+/* cohort ring in lists: 2 white + 1.5 cohort colour (set --ring) */
+.ds-avatar[style*="--ring"] { box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 3.5px var(--ring); }
+/* in the profile header: 4 white + 3 cohort colour */
+.ds-avatar--xl[style*="--ring"] { box-shadow: 0 0 0 4px var(--color-surface), 0 0 0 7px var(--ring); }
+
+/* ---------- Empty state ---------- */
+.ds-empty { display: flex; flex-direction: column; align-items: center; gap: var(--space-6); padding: var(--space-36) var(--space-20); text-align: center; }
+.ds-empty__icon { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: var(--space-6); border-radius: var(--radius-round);
+  background: var(--color-surface-empty-icon); color: var(--color-text-placeholder); }
+.ds-empty__icon > svg { width: var(--size-icon-lg); height: var(--size-icon-lg); }
+.ds-empty h4 { font: var(--text-body-strong); color: var(--color-text-primary); }
+.ds-empty p { font: var(--text-body); color: var(--color-text-muted); max-width: 360px; }
+.ds-empty .ds-btn { margin-top: var(--space-10); }
+
+/* ---------- Profile header ---------- */
+.ds-profile { position: relative; overflow: hidden; background: var(--color-surface); border: 1px solid var(--color-border-card); border-radius: var(--radius-control); }
+.ds-profile__band { position: absolute; left: 0; right: 0; top: 0; height: 88px; background: var(--gradient-bar-brand); }
+.ds-profile__main { display: flex; align-items: center; gap: var(--space-16); padding: 104px var(--space-24) var(--space-16); } /* 104 = 88 band + 16 */
+.ds-profile__who { display: flex; flex-direction: column; gap: var(--space-8); min-width: 0; }
+.ds-profile__name { font: var(--text-heading-m); letter-spacing: 0; color: var(--color-text-primary); }
+.ds-profile__tags { display: flex; flex-wrap: wrap; gap: var(--space-8); }
+.ds-profile__acts { position: absolute; z-index: 1; top: var(--space-24); right: var(--space-16); display: flex; gap: var(--space-12); }
+.ds-profile__acts .ds-icon-btn, .ds-profile__acts .ds-btn { background: var(--color-surface); }
+.ds-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-16); margin-top: var(--space-16); padding: var(--space-16) var(--space-24); }
+.ds-fact { display: flex; flex-direction: column; align-items: center; gap: var(--space-8); /* label and value 8 apart */ padding: var(--space-16); border-radius: var(--radius-control); background: var(--color-surface-tile); text-align: center; }
+.ds-fact > span { font: var(--text-small); letter-spacing: 0; color: var(--color-text-muted); }
+.ds-fact > b { font: var(--text-body-strong); color: var(--color-text-primary); }
+@media (max-width: 820px) { .ds-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+
+<!-- EXAMPLES -->
+<div class="ref-row" style="gap:20px">
+  <span class="ds-avatar ds-avatar--sm">PJ</span>
+  <span class="ds-avatar ds-avatar--sm" style="--ring:var(--color-cohort-green)">PJ</span>
+  <span class="ds-avatar ds-avatar--md">AK</span>
+  <span class="ds-avatar ds-avatar--lg">RC</span>
+  <span class="ds-avatar ds-avatar--xl" style="--ring:var(--color-cohort-yellow)">PJ</span>
+</div>
+<div class="ds-card" style="margin-top:24px">
+  <div class="ds-empty">
+    <span class="ds-empty__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
+    <h4>No SEs match</h4>
+    <p>Pick another filter, clear a list filter or search.</p>
+  </div>
+</div>
+<section class="ds-profile" style="margin-top:24px">
+  <div class="ds-profile__band"></div>
+  <div class="ds-profile__acts">
+    <button class="ds-icon-btn" aria-label="Call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></button>
+    <button class="ds-btn">Beat plan calendar</button>
+  </div>
+  <div class="ds-profile__main">
+    <span class="ds-avatar ds-avatar--xl" style="--ring:var(--color-cohort-yellow)">KV</span>
+    <div class="ds-profile__who">
+      <div class="ds-profile__name">Karan Verma</div>
+      <div class="ds-profile__tags"><span class="ds-tag ds-tag--line ds-tag--dot ds-tag--cohort-yellow">Yellow cohort</span><span class="ds-tag ds-tag--line ds-tag--dot ds-tag--success">Weekly gate · open</span><span class="ds-tag ds-tag--line ds-tag--dot ds-tag--warning">Behind pace</span></div>
+    </div>
+  </div>
+  <div class="ds-facts">
+    <div class="ds-fact"><span>POC ID</span><b>SE-0217</b></div>
+    <div class="ds-fact"><span>Dark store</span><b>Gurgaon Sector 14</b></div>
+    <div class="ds-fact"><span>Phone</span><b>+91 •••••• 1732</b></div>
+    <div class="ds-fact"><span>Customers</span><b class="ds-num">62</b></div>
+  </div>
+</section>
