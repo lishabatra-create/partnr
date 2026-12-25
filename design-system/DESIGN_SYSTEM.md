@@ -702,7 +702,7 @@ Always a word plus colour, never colour alone. Use the word map in section 4. In
 1. **Look for the closest existing component** and use it unchanged. Most "new" needs are a card + table, a card + progress rows, a pop-up + form, or a side sheet + sections.
 2. **Compose, don't invent.** Build from existing tokens and components: a new block is a section card containing existing pieces.
 3. **If you need a value**, take it from the scale (spacing, type, radius). If nothing fits, use the nearest token and flag it. Never introduce a raw value silently.
-4. **If you need a new pattern**, design it in the Figma design file first, then add it here (tokens, component file, this document) and rebuild. Don't ship a one-off.
+4. **If you need a new pattern**, propose it to the design owner, built from existing tokens. Once approved, add it straight here (tokens, component file, this document) and rebuild. It doesn't have to be in Figma first (decided 25 Dec). Don't ship a one-off.
 5. **If the request clashes with a rule** (e.g. someone asks for an Export button or a Cancel button), follow the rule and raise the clash with the design owner.
 6. **For behaviour this document doesn't specify** (loading, errors, focus), check section 14. If it's listed there, it's undecided: ask, and don't invent a style.
 7. Record every decision you make in this document so the next person doesn't have to guess.

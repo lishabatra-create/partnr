@@ -90,10 +90,15 @@ There is no ASM, National Distribution Head or any other level. Don't use those 
 More SPOCs must not proportionally increase what a CM reviews manually. Aggregate routine activity; surface exceptions, opportunities and decisions that need intervention.
 
 ## Visual direction
-Follow the Figma design system (file `1jwi4fhnbSyFFFRXgbTuOF`) through `design-system.md`. Older visual notes (Nov refresh, §6.69, `#/system` sheet) are retired as of 8 Dec 2026.
+On this branch (`dashboard-new`), follow the `design-system/` folder (see the next section). Older visual notes (Nov refresh, §6.69, `#/system` sheet) are retired as of 8 Dec 2026.
 
 ## Design system (must follow)
-`Partnr Management Dashboard/design-system.md` is the only design system. It is generated directly from the Figma file "Partnr design system" (key `1jwi4fhnbSyFFFRXgbTuOF`); 8 Dec 2026, user: follow the Figma design system always, the MD made from Figma directly, no other design-system files. Read it before any design change on any page and follow it exactly. A new pattern goes into Figma first, then the MD is regenerated from Figma.
+Each branch has its own dashboard design system (user, 25 Dec 2026):
+
+- **`dashboard-new` (this branch): the `design-system/` folder.** Read `DESIGN_SYSTEM.md` before any dashboard design change, follow it exactly, and check the result against `CHECKLIST.md`.
+- **`main` (the older branch): `Partnr Management Dashboard/design-system.md`**, made from the Figma file "Partnr design system" (key `1jwi4fhnbSyFFFRXgbTuOF`). Don't use it on this branch.
+
+On this branch a new part goes straight into the `design-system/` folder once the designer approves it. It doesn't have to be in Figma first.
 
 ## Prototype
 `Partnr Management Dashboard/manager-dashboard/` — serve with `node tools/serve.js 5178`.
