@@ -351,6 +351,17 @@ a.ds-kpi:hover, button.ds-kpi:hover { border-color: var(--color-border-control-h
 .ds-ring circle.arc { stroke: currentColor; stroke-linecap: round; }
 .ds-ring.good { color: var(--color-success-text); } .ds-ring.warn { color: var(--color-warning-text); } .ds-ring.bad { color: var(--color-danger-text); }
 
+/* Gauge: half circle, up to 220 wide, stroke 16, flat ends; the score sits in the middle, on the baseline.
+   The arc has pathLength 100, so stroke-dasharray="60 100" fills 60%. No state class = no judgement (brand blue). */
+.ds-gauge { position: relative; width: 100%; max-width: 220px; margin: 0 auto; }
+.ds-gauge > svg { display: block; width: 100%; }
+.ds-gauge path { fill: none; stroke: var(--color-track); stroke-width: var(--space-16); }
+.ds-gauge path.arc { stroke: var(--color-brand); }
+.ds-gauge.good path.arc { stroke: var(--color-success-solid); }
+.ds-gauge.warn path.arc { stroke: var(--color-warning-solid); }
+.ds-gauge.bad path.arc { stroke: var(--color-danger-solid); }
+.ds-gauge > .ds-kpi__value { position: absolute; left: 0; right: 0; bottom: 0; justify-content: center; }
+
 /* Column chart: bars 24 (16 when grouped, 4 apart), top corners 4; grid lines; axis text 12 */
 .ds-cols { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: var(--space-8); }
 .ds-cols__y { display: flex; flex-direction: column; justify-content: space-between; height: 160px; font: var(--number-caption); color: var(--color-text-muted); text-align: right; }

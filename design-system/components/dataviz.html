@@ -3,7 +3,8 @@ COMPONENT: Data display: Progress bar, Progress row, Split bar + key (legend), R
 Progress bar = how far along (8 tall). Fill colour judges the state: green on pace, yellow slightly behind, red behind,
 blue gradient when there is no judgement. A 1 × 16 dark mark shows "due by now".
 Split bar = parts of one total (16 tall, 2px white gaps, flat colours). Ranked rows = compare 5+ items on one measure.
-Ring = a percentage inside a 40 circle. Column chart = how each day/week/category went.
+Ring = a percentage inside a 40 circle. Gauge = one score out of a fixed total, as the main figure of a card (Health score).
+Column chart = how each day/week/category went.
 -->
 <style>
 .ds-bar { position: relative; display: block; height: var(--size-bar); border-radius: var(--radius-bar); background: var(--color-track); }
@@ -54,6 +55,17 @@ Ring = a percentage inside a 40 circle. Column chart = how each day/week/categor
 .ds-ring circle { fill: none; stroke: var(--color-track); stroke-width: 4; }
 .ds-ring circle.arc { stroke: currentColor; stroke-linecap: round; }
 .ds-ring.good { color: var(--color-success-text); } .ds-ring.warn { color: var(--color-warning-text); } .ds-ring.bad { color: var(--color-danger-text); }
+
+/* Gauge: half circle, up to 220 wide, stroke 16, flat ends; the score sits in the middle, on the baseline.
+   The arc has pathLength 100, so stroke-dasharray="60 100" fills 60%. No state class = no judgement (brand blue). */
+.ds-gauge { position: relative; width: 100%; max-width: 220px; margin: 0 auto; }
+.ds-gauge > svg { display: block; width: 100%; }
+.ds-gauge path { fill: none; stroke: var(--color-track); stroke-width: var(--space-16); }
+.ds-gauge path.arc { stroke: var(--color-brand); }
+.ds-gauge.good path.arc { stroke: var(--color-success-solid); }
+.ds-gauge.warn path.arc { stroke: var(--color-warning-solid); }
+.ds-gauge.bad path.arc { stroke: var(--color-danger-solid); }
+.ds-gauge > .ds-kpi__value { position: absolute; left: 0; right: 0; bottom: 0; justify-content: center; }
 
 /* Column chart: bars 24 (16 when grouped, 4 apart), top corners 4; grid lines; axis text 12 */
 .ds-cols { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: var(--space-8); }
@@ -114,3 +126,13 @@ Ring = a percentage inside a 40 circle. Column chart = how each day/week/categor
   <div class="ds-cols__x"><span>Lubricants</span><span>Chain kits</span><span class="now">Battery</span></div>
 </div>
 <div class="ds-legend" style="margin-top:12px"><span><i style="background:var(--color-chart-2)"></i>Partnr products</span><span><i style="background:var(--color-chart-4)"></i>Other products</span></div>
+
+<p class="ref-note">Gauge (Health score), with its status word under it</p>
+<div class="ref-grid" style="grid-template-columns:repeat(3,1fr)">
+  <div class="ds-card"><div class="ds-gauge good"><svg viewBox="0 0 220 112" role="img" aria-label="Health score 82 of 100"><path d="M22 104A88 88 0 0 1 198 104"/><path class="arc" pathLength="100" stroke-dasharray="82 100" d="M22 104A88 88 0 0 1 198 104"/></svg><div class="ds-kpi__value"><span class="ds-kpi__num">82</span><span class="ds-kpi__of">/ 100</span></div></div>
+    <div style="display:flex;justify-content:center"><span class="ds-tag ds-tag--line ds-tag--dot ds-tag--success">Healthy</span></div></div>
+  <div class="ds-card"><div class="ds-gauge warn"><svg viewBox="0 0 220 112" role="img" aria-label="Health score 60 of 100"><path d="M22 104A88 88 0 0 1 198 104"/><path class="arc" pathLength="100" stroke-dasharray="60 100" d="M22 104A88 88 0 0 1 198 104"/></svg><div class="ds-kpi__value"><span class="ds-kpi__num">60</span><span class="ds-kpi__of">/ 100</span></div></div>
+    <div style="display:flex;justify-content:center"><span class="ds-tag ds-tag--line ds-tag--dot ds-tag--warning">Needs attention</span></div></div>
+  <div class="ds-card"><div class="ds-gauge bad"><svg viewBox="0 0 220 112" role="img" aria-label="Health score 38 of 100"><path d="M22 104A88 88 0 0 1 198 104"/><path class="arc" pathLength="100" stroke-dasharray="38 100" d="M22 104A88 88 0 0 1 198 104"/></svg><div class="ds-kpi__value"><span class="ds-kpi__num">38</span><span class="ds-kpi__of">/ 100</span></div></div>
+    <div style="display:flex;justify-content:center"><span class="ds-tag ds-tag--line ds-tag--dot ds-tag--danger">Poor</span></div></div>
+</div>
