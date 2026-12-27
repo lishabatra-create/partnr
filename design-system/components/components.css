@@ -588,7 +588,7 @@ a.ds-kpi:hover, button.ds-kpi:hover { border-color: var(--color-border-control-h
 .ds-fact > b { font: var(--text-body-strong); color: var(--color-text-primary); }
 @media (max-width: 820px) { .ds-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-/* ===== Extensions for the CM wireframes (Option cards, Calendar day cells, Note boxes, Tinted cells, Category tree, Map) ===== */
+/* ===== Extensions for the CM wireframes (Option cards, Calendar day cells, Note boxes, Tinted cells, Category tree, Map, Photo, Recording player) ===== */
 /* ---------- Option cards (radio) ---------- */
 .ds-choices { display: flex; flex-direction: column; gap: var(--space-8); }
 .ds-choice { display: flex; align-items: center; gap: var(--space-12); width: 100%; padding: var(--space-12) var(--space-16);
@@ -653,3 +653,31 @@ a.ds-cal__day:hover { background: var(--color-surface-hover); }
 .ds-pin--store { background: var(--color-pin-store); }
 .ds-pin--idle { background: var(--color-pin-idle); }
 .ds-pin--alert { background: var(--color-pin-alert); }
+
+/* ---------- Photo (evidence) ---------- */
+/* The frame is a button that opens the photo larger. Put an <img> in it, or the image icon when there is no file to show. */
+.ds-photo { display: flex; flex-direction: column; gap: var(--space-8); margin: 0; }
+.ds-photo__frame { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-8); width: 100%; height: calc(5 * var(--size-control)); padding: 0; overflow: hidden;
+  background: var(--color-surface-subtle); border: 1px solid var(--color-border-card); border-radius: var(--radius-control); font: var(--text-body); color: var(--color-text-secondary); }
+.ds-photo__frame > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ds-photo__frame > svg { width: var(--size-icon-lg); height: var(--size-icon-lg); color: var(--color-icon-muted); }
+button.ds-photo__frame { cursor: pointer; }
+button.ds-photo__frame:hover { border-color: var(--color-border-control-hover); }
+.ds-photo__zoom { position: absolute; top: var(--space-8); right: var(--space-8); display: grid; place-items: center; width: var(--size-control-sm); height: var(--size-control-sm);
+  background: var(--color-surface); border: 1px solid var(--color-border-control); border-radius: var(--radius-control); color: var(--color-icon-primary); }
+.ds-photo__zoom > svg { width: var(--size-icon-sm); height: var(--size-icon-sm); }
+.ds-photo > figcaption { font: var(--text-small); letter-spacing: 0; color: var(--color-text-secondary); }
+.ds-photo--large > .ds-photo__frame { height: auto; aspect-ratio: 16 / 9; }
+
+/* ---------- Recording player ---------- */
+/* Play or pause, a line to drag, and the time. Set --at on the line to the part played, in %. */
+.ds-player { display: flex; align-items: center; gap: var(--space-12); }
+.ds-player > .ds-icon-btn { flex: none; }
+.ds-player__line { flex: 1; min-width: 0; height: var(--size-icon-sm); margin: 0; appearance: none; -webkit-appearance: none; background: none; cursor: pointer; }
+.ds-player__line::-webkit-slider-runnable-track { height: var(--size-bar); border-radius: var(--radius-bar); background: var(--gradient-bar-brand) 0 0 / var(--at, 0%) 100% no-repeat, var(--color-track); }
+.ds-player__line::-moz-range-track { height: var(--size-bar); border-radius: var(--radius-bar); background: var(--gradient-bar-brand) 0 0 / var(--at, 0%) 100% no-repeat, var(--color-track); }
+.ds-player__line::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; box-sizing: border-box; width: var(--size-icon-sm); height: var(--size-icon-sm); margin-top: calc((var(--size-bar) - var(--size-icon-sm)) / 2);
+  background: var(--color-surface); border: 2px solid var(--color-brand); border-radius: 50%; }
+.ds-player__line::-moz-range-thumb { box-sizing: border-box; width: var(--size-icon-sm); height: var(--size-icon-sm); background: var(--color-surface); border: 2px solid var(--color-brand); border-radius: 50%; }
+.ds-player__time { flex: none; font: var(--number-caption); font-variant-numeric: tabular-nums; color: var(--color-text-muted); white-space: nowrap; }
+.ds-player__time > b { font-weight: inherit; color: var(--color-text-primary); }

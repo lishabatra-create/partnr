@@ -611,8 +611,8 @@ Always a word plus colour, never colour alone. Use the word map in section 4. In
 - An icon-only control always has an `aria-label`.
 
 ### Imagery
-- Only people photos (avatars) and the Partnr logo and wordmark. No illustrations, stock photos or decorative graphics.
-- Photos are round, cover-cropped, with the cohort ring where the person is an SE.
+- Only people photos (avatars), photos SEs take as proof (`.ds-photo`, section 13) and the Partnr logo and wordmark. No illustrations, stock photos or decorative graphics.
+- People photos are round, cover-cropped, with the cohort ring where the person is an SE.
 - Use made-up demo people and data. Never real customer names, phone numbers or personal details; mask phone numbers ("+91 •••••• 1732").
 
 ### Numbers and dates
@@ -739,6 +739,16 @@ Places where the prototype disagreed with itself, and what was decided on 25 Dec
   - Place (`.ds-map__place`): a dark store. Its pins 4 apart, at most 120 wide before they wrap, with the store name 4 below in Small `#4b5563`.
   - Pin (`.ds-pin`): 20 round with a 2 white outline, in the live map pin colours (section 4): `--visit`, `--calling`, `--travelling`, `--store`, `--idle`, `--alert`. Each pin is a button that opens a 400 pop-up about that SE.
   - A key with counts (`.ds-legend`) always sits under the map. Colour is never the only sign: each pin's `aria-label` gives the name and the status, the pop-up repeats it in words, and a List view of the same SEs is always there.
+- **Photo (27 Dec, approved by the design owner).** `.ds-photo` in `components/extensions.html`, built only from existing tokens. A photo an SE took as proof, such as the shopfront on a visit.
+  - Frame (`.ds-photo__frame`): full width, 200 tall (5 × control), `#f1f3f7`, 1px `#e8ebf1`, radius 8, photo cover-cropped. The whole frame is a button with an `aria-label`; a 32 white expand mark sits 8 from the top right. Hover outline `#cfd6e2`.
+  - It opens an 800 pop-up with the same photo at 16:9 (`.ds-photo--large`).
+  - Caption 8 below in Small `#4b5563`: who took it and when. Anything judged (distance from the shop) goes in details rows under it, as line tags.
+  - No photo: the same frame, not a button, saying "No photo taken" in Body. When a wireframe has no file to show, a 20 image icon stands in for the photo.
+- **Recording player (27 Dec, approved by the design owner).** `.ds-player` in `components/extensions.html`, built only from existing tokens. Listen to one recorded visit or call.
+  - A 40 icon button (Play, or Pause while it plays), the line, then the time, 12 apart.
+  - Line (`.ds-player__line`): a range input that looks like a progress bar: 8 tall, radius 2, track `#e9ecf1`, brand gradient for the part played, and a 16 round white handle with a 2 `#2450a3` outline. Click or drag to jump.
+  - Time (`.ds-player__time`): "04:30 / 12:00" in `--number-caption`, the part played in `#111318`, the rest `#6b7280`.
+  - No recording: a sentence that says why ("No recording. The customer did not pick up."), and no player.
 - **Gauge (27 Dec, approved by the design owner).** `.ds-gauge` in `components/dataviz.html`, built only from existing tokens. The dashboard already has a gauge and this package named it, but never defined it. Used for the Health score on an SE's page. One change from the dashboard: numbers are Geist (C4). The status words and cut-offs used there (75 and up Healthy, 55 to 74 Needs attention, under 55 Poor) are a proposal, not a rule (open question 16).
 - **Pop-up 800 and side sheet 880 (restored 25 Dec).** The prototype has three pop-up widths (560, 800, 1040) and two side-sheet widths (640, 880), set by the design owner on 1 Dec. This package had missed 800 and 880; they are now `--size-popup-wide` (`.ds-popup--wide`) and `--size-sheet-wide` (`.ds-sheet--wide`).
 - **Two versions, more common one used:** checked options and checkboxes `#2450a3` (C12); AI strip text 14/22 (C14); every divider `#e9ecf1`, with 16 row padding in pop-up tables too (C15, C17, C26); icon stroke 1.9 (C21); warning % `#7a5a00` (C30). Top bar stays 60 tall and the nav brand row 56.
