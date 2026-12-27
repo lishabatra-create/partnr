@@ -1,6 +1,6 @@
 <!--
-COMPONENT: Extensions for the CM wireframes (Option cards, Calendar day cells, Note boxes, Tinted cells, Category tree)
-Approved by the design owner on 25 Dec 2026 and built only from existing tokens. See DESIGN_SYSTEM.md section 13.
+COMPONENT: Extensions for the CM wireframes (Option cards, Calendar day cells, Note boxes, Tinted cells, Category tree, Map)
+Approved by the design owner on 25 Dec 2026 (Map: 27 Dec 2026) and built only from existing tokens. See DESIGN_SYSTEM.md section 13.
 Option cards = pick exactly one of a few choices that need their details visible (Set focus: one incentive or one offer).
   Use a select + single-choice list instead when the choices are short labels.
 Calendar day cells = a month view: 7 columns, one bordered cell per day; today uses the selected look.
@@ -8,6 +8,7 @@ Note box = a short plain note inside a card, pop-up or side sheet ("what this wi
   Warning note = something the person must know before they act (a clash with another change). Not for page errors (open question 2).
 Tinted cells: a table comparing places; green = up 5% or more, red = down 10% or more, with a key under the table.
 Category tree: pick one category or sub-category to filter a list; built like side-nav items.
+Map = where each SE is now: one pin per SE, grouped at their dark store, with a key under it. Always offer the list as well.
 -->
 <style>
 /* ---------- Option cards (radio) ---------- */
@@ -61,6 +62,19 @@ a.ds-cal__day:hover { background: var(--color-surface-hover); }
 .ds-tree__item:hover { background: var(--color-surface-hover); color: var(--color-text-primary); }
 .ds-tree__item[aria-current="true"] { background: var(--color-surface-selected); color: var(--color-text-brand); font: var(--text-body-strong); }
 .ds-tree__item[aria-current="true"] .c { color: var(--color-text-brand); }
+
+/* ---------- Map of SEs ---------- */
+/* Pins grouped at their dark store. Place each .ds-map__place with left and top in %. */
+.ds-map { position: relative; height: calc(12 * var(--size-control)); overflow: hidden; background: var(--color-surface-subtle); border: 1px solid var(--color-border-card); border-radius: var(--radius-control); }
+.ds-map__place { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: var(--space-4); font: var(--text-small); letter-spacing: 0; color: var(--color-text-secondary); white-space: nowrap; }
+.ds-map__pins { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-4); max-width: calc(3 * var(--size-control)); }
+.ds-pin { width: var(--size-icon-lg); height: var(--size-icon-lg); padding: 0; border: 2px solid var(--color-surface); border-radius: 50%; cursor: pointer; }
+.ds-pin--visit { background: var(--color-pin-visit); }
+.ds-pin--calling { background: var(--color-pin-calling); }
+.ds-pin--travelling { background: var(--color-pin-travelling); }
+.ds-pin--store { background: var(--color-pin-store); }
+.ds-pin--idle { background: var(--color-pin-idle); }
+.ds-pin--alert { background: var(--color-pin-alert); }
 </style>
 
 <!-- EXAMPLES -->
@@ -91,3 +105,5 @@ a.ds-cal__day:hover { background: var(--color-surface-hover); }
 <button class="ds-tree__item is-child" aria-current="true"><span class="l">Gear oil</span><span class="c">84</span></button>
 <button class="ds-tree__item" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg><span class="l">Brake parts</span><span class="c">142</span></button>
 </div></div>
+<div class="ds-card" style="margin-top:16px;max-width:640px"><div class="ds-map" role="group" aria-label="Map of SEs"><div class="ds-map__place" style="left:22%;top:24%"><div class="ds-map__pins"><button type="button" class="ds-pin ds-pin--visit" title="Tarun Gill" aria-label="Tarun Gill, On a visit"></button><button type="button" class="ds-pin ds-pin--travelling" title="Naveen Rathi" aria-label="Naveen Rathi, Travelling"></button></div><span>Rohini</span></div><div class="ds-map__place" style="left:52%;top:52%"><div class="ds-map__pins"><button type="button" class="ds-pin ds-pin--idle" title="Neha Verma" aria-label="Neha Verma, Idle"></button><button type="button" class="ds-pin ds-pin--calling" title="Kiran Bhatt" aria-label="Kiran Bhatt, Calling"></button><button type="button" class="ds-pin ds-pin--visit" title="Deepa Nair" aria-label="Deepa Nair, On a visit"></button></div><span>Okhla</span></div><div class="ds-map__place" style="left:78%;top:76%"><div class="ds-map__pins"><button type="button" class="ds-pin ds-pin--alert" title="Shalini Sehrawat" aria-label="Shalini Sehrawat, Needs you"></button></div><span>Ballabgarh</span></div></div>
+<div class="ds-legend"><span><i class="ds-pin--visit"></i>On a visit <b>2</b></span><span><i class="ds-pin--calling"></i>Calling <b>1</b></span><span><i class="ds-pin--travelling"></i>Travelling <b>1</b></span><span><i class="ds-pin--idle"></i>Idle <b>1</b></span><span><i class="ds-pin--alert"></i>Needs you <b>1</b></span></div></div>

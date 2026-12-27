@@ -588,7 +588,7 @@ a.ds-kpi:hover, button.ds-kpi:hover { border-color: var(--color-border-control-h
 .ds-fact > b { font: var(--text-body-strong); color: var(--color-text-primary); }
 @media (max-width: 820px) { .ds-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-/* ===== Extensions for the CM wireframes (Option cards, Calendar day cells, Note boxes, Tinted cells, Category tree) ===== */
+/* ===== Extensions for the CM wireframes (Option cards, Calendar day cells, Note boxes, Tinted cells, Category tree, Map) ===== */
 /* ---------- Option cards (radio) ---------- */
 .ds-choices { display: flex; flex-direction: column; gap: var(--space-8); }
 .ds-choice { display: flex; align-items: center; gap: var(--space-12); width: 100%; padding: var(--space-12) var(--space-16);
@@ -640,3 +640,16 @@ a.ds-cal__day:hover { background: var(--color-surface-hover); }
 .ds-tree__item:hover { background: var(--color-surface-hover); color: var(--color-text-primary); }
 .ds-tree__item[aria-current="true"] { background: var(--color-surface-selected); color: var(--color-text-brand); font: var(--text-body-strong); }
 .ds-tree__item[aria-current="true"] .c { color: var(--color-text-brand); }
+
+/* ---------- Map of SEs ---------- */
+/* Pins grouped at their dark store. Place each .ds-map__place with left and top in %. */
+.ds-map { position: relative; height: calc(12 * var(--size-control)); overflow: hidden; background: var(--color-surface-subtle); border: 1px solid var(--color-border-card); border-radius: var(--radius-control); }
+.ds-map__place { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: var(--space-4); font: var(--text-small); letter-spacing: 0; color: var(--color-text-secondary); white-space: nowrap; }
+.ds-map__pins { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-4); max-width: calc(3 * var(--size-control)); }
+.ds-pin { width: var(--size-icon-lg); height: var(--size-icon-lg); padding: 0; border: 2px solid var(--color-surface); border-radius: 50%; cursor: pointer; }
+.ds-pin--visit { background: var(--color-pin-visit); }
+.ds-pin--calling { background: var(--color-pin-calling); }
+.ds-pin--travelling { background: var(--color-pin-travelling); }
+.ds-pin--store { background: var(--color-pin-store); }
+.ds-pin--idle { background: var(--color-pin-idle); }
+.ds-pin--alert { background: var(--color-pin-alert); }
