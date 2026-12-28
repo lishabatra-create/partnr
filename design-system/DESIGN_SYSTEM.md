@@ -408,6 +408,7 @@ Each entry gives: what it's for, variants and sizes, states, measurements, and w
 - Two styles:
   - **Fill** (default): tinted background, no border. Use inside tables.
   - **Line** (`--line`): white with a 1px tinted border. Use in lists, cards, headers and side sheets.
+  - **Issue chips are always fill** (user, 29 Dec 2026): the red and yellow chips that say what is wrong with an SE, with a dot, also in lists, cards and side sheets. Other statuses there stay line.
 - **Dot** (`--dot`): a 6 dot before the word, 4 gap. A dot means a status; no dot means a name or category (e.g. tier).
 - Colours: `--success`, `--warning`, `--danger`, `--info`, `--neutral` (see the status-word map in section 4).
 - **Beside a person's name** use the normal 24 line tags. Their cohort is a line tag too, in its cohort colour: `.ds-tag--line.ds-tag--dot.ds-tag--cohort-yellow` (`-blue`, `-orange`, `-green`), in sentence case ("Yellow cohort").
@@ -620,7 +621,7 @@ Every list, table and chart has one (7.13). Never leave a blank card or a "0" wi
 - **Page-level errors and loading:** not defined in the current look (section 14).
 
 ### Status
-Always a word plus colour, never colour alone. Use the word map in section 4. In tables use the fill tag; elsewhere use the line tag with a dot.
+Always a word plus colour, never colour alone. Use the word map in section 4. In tables use the fill tag; elsewhere use the line tag with a dot. Issue chips are always fill (7.4).
 
 ### Iconography
 - Lucide-style line icons: 24 viewBox, `fill: none`, `stroke: currentColor`, round caps and joins.
@@ -667,7 +668,7 @@ Always a word plus colour, never colour alone. Use the word map in section 4. In
 4. Use 40 controls in page headers, forms and pop-up footers; 32 buttons in table rows, card headers, the top bar (Quick actions) and AI strips. Exceptions: top-bar icon buttons are 40, and segmented controls are always 40, even in a card header.
 5. Keep at most **one Primary button per view** (page header or pop-up footer), placed last.
 6. Put every table inside a card, end to end, left aligned, with no line after the last row.
-7. Show status as a tag with a word from the status map; fill tags in tables, line tags elsewhere.
+7. Show status as a tag with a word from the status map; fill tags in tables, line tags elsewhere (issue chips: always fill).
 8. Close pop-ups with the ×; put the main action last at the right of the footer.
 9. Give every list, table and chart an empty state.
 10. Put AI content on the AI fill and outline, with the sparkle, in an AI card, strip or line.
@@ -702,7 +703,7 @@ Always a word plus colour, never colour alone. Use the word map in section 4. In
 | Using `#2f6fe4` or `#163a7f` as the link or selected colour | `#2450a3` is the brand colour for links and selected states. `#2f6fe4` is only the top of the badge gradient (and the blue cohort); `#163a7f` is the darkest chart part and initials. |
 | Card padding 20 or 24 | 16. (Pop-up body is 20, side-sheet body 24; those aren't cards.) |
 | Shadow on cards | None. |
-| Line tags in tables / fill tags in headers | Fill in tables; line (with a dot for status) elsewhere. |
+| Line tags in tables / fill tags in headers | Fill in tables; line (with a dot for status) elsewhere. Issue chips are always fill. |
 | 40 buttons in table rows, 32 in page headers | 32 in rows and card heads; 40 in page headers and footers. |
 | Numbers in Poppins, or words in Geist | Every number in Geist, count badges included; every word in Poppins. |
 | Tabs used for Today / MTD | Segmented control. Tabs are for sub-pages. |
