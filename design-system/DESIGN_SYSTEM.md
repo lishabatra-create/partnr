@@ -415,8 +415,8 @@ Each entry gives: what it's for, variants and sizes, states, measurements, and w
 
 | Variant | Class | Measurements | Use |
 | --- | --- | --- | --- |
-| Main | `.ds-kpi--main` | Padding 16, gap 12. Head: label (Heading S, uppercase) + 34 icon chip (radius 8, `#eef3fd`, 18 brand icon). Body gap 8, holding three things 8 apart: value `--number-kpi-l` + "/ target" `--number-of` (text-secondary), 4 apart; a progress bar (8); and the foot. Foot: status word (Small Strong, coloured), 8, then the change and "vs Oct" grouped 6 apart (`__delta`). Card height at 1440: 158. | The 5 headline targets on the Overview and Targets pages. |
-| Small | `.ds-kpi` | Padding 16, gap 8. 28 icon chip with 16 icon. Value `--number-kpi-m`; "/ total" text-muted. One foot line. | Plain counts with a context line, everywhere else. |
+| Main | `.ds-kpi--main` | Padding 16, gap 12. Head, top aligned: on the left (`__text`) the label (Heading S, uppercase) over the value `--number-kpi-l` + "/ target" `--number-of` (text-secondary, 4 apart), label and value 4 apart; on the right, in the corner, a 34 icon chip (radius 8, `#eef3fd`, 18 brand icon). Body: a progress bar (8) and the foot, 8 apart. Foot: status word (Small Strong, coloured), 8, then the change and "vs Oct" grouped 6 apart (`__delta`). Card height at 1440: 136. | The 5 headline targets on the Overview and Targets pages. |
+| Small | `.ds-kpi` | Same head. Padding 16, gap 8. 28 icon chip with 16 icon. Value `--number-kpi-m`; "/ total" text-muted. One foot line. | Plain counts with a context line, everywhere else. |
 | Number | `.ds-kpi--number` | Padding 12 16, content spaced top to bottom. | Compact counts in pop-ups and dense rows (e.g. Amount / SEs paid / Status). |
 | Needs attention | `.ds-kpi--attention` | Border `#f3c4be`, red radial corners over white, red icon chip (`#fdecea` / `#d93025`). | Only "Escalated to you". |
 
@@ -723,6 +723,7 @@ Places where the prototype disagreed with itself, and what was decided on 25 Dec
 - **C6 (25 Dec): keep the three count-badge styles** (nav and tab badges, the alerts badge, the table number badge). Tab badges are blue on every tab; side-nav badges are blue only on the selected item.
 - **Fonts: Poppins for words, Geist for numbers, everywhere.** Inter is gone, including from the single-choice list and avatar initials.
 - **C27: main KPIs stay 3 + 2** at every desktop width.
+- **KPI card head (28 Dec, decided by the design owner): label and value are stacked, with the icon beside them in the top right corner** (`.ds-kpi__text` inside `.ds-kpi__head`). This removes the empty space around the label. The built dashboard still has label and icon on one line with the value below, so it needs this change.
 - **C16: the cohort tag colours are used everywhere**, including list rings, the profile-header ring and the cohort tag beside a name (which used to be green for every cohort).
 - **C9: danger buttons are flat red everywhere**, Log out included.
 - **C28: no View buttons on rows.** The row opens the detail. On the dashboard, the discrepancy rows on Incentives & Payouts aren't clickable yet, so make them clickable before removing their View buttons.

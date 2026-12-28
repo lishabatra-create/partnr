@@ -19,8 +19,9 @@ A card never sits inside another card; tiles inside cards use the tile fill inst
 .ds-kpi--main { gap: var(--space-12); }
 .ds-kpi--number { padding: var(--space-12) var(--space-16); justify-content: space-between; }
 a.ds-kpi:hover, button.ds-kpi:hover { border-color: var(--color-border-control-hover); cursor: pointer; }
-.ds-kpi__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); }
-.ds-kpi__label { flex: 1; min-width: 0; font: var(--text-heading-s); letter-spacing: var(--tracking-heading-s); text-transform: uppercase; color: var(--color-text-secondary); }
+.ds-kpi__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-8); }
+.ds-kpi__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-4); }  /* label over value; the icon sits beside it, in the top right corner */
+.ds-kpi__label { min-width: 0; font: var(--text-heading-s); letter-spacing: var(--tracking-heading-s); text-transform: uppercase; color: var(--color-text-secondary); }
 .ds-kpi__icon { display: inline-flex; align-items: center; justify-content: center; flex: none; width: var(--size-icon-chip-sm); height: var(--size-icon-chip-sm);
   border-radius: var(--radius-control); background: var(--color-surface-selected); color: var(--color-icon-brand); }
 .ds-kpi__icon > svg { width: var(--size-icon-sm); height: var(--size-icon-sm); stroke-width: 1.9; }
@@ -77,19 +78,18 @@ a.ds-kpi:hover, button.ds-kpi:hover { border-color: var(--color-border-control-h
 <!-- EXAMPLES -->
 <div class="ref-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
   <div class="ds-kpi ds-kpi--main">
-    <div class="ds-kpi__head"><span class="ds-kpi__label">Retail GMV</span><span class="ds-kpi__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3a5 5 0 0 0 0-10"/></svg></span></div>
-    <div class="ds-kpi__body"><div class="ds-kpi__value"><span class="ds-kpi__num">₹66.7 L</span><span class="ds-kpi__of">/ ₹1.86 Cr</span></div>
+    <div class="ds-kpi__head"><div class="ds-kpi__text"><span class="ds-kpi__label">Retail GMV</span><div class="ds-kpi__value"><span class="ds-kpi__num">₹66.7 L</span><span class="ds-kpi__of">/ ₹1.86 Cr</span></div></div><span class="ds-kpi__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3a5 5 0 0 0 0-10"/></svg></span></div>
+    <div class="ds-kpi__body">
       <span class="ds-bar"><i class="good" style="width:36%"></i></span>
       <div class="ds-kpi__foot"><span class="ds-kpi__status good">On pace</span><span class="ds-kpi__delta"><span class="ds-change ds-change--bad"><svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 4.5V9H4.5"/></svg>−2.6%</span><span class="ds-kpi__vs">vs Oct</span></span></div></div>
   </div>
   <div class="ds-kpi ds-kpi--small">
-    <div class="ds-kpi__head"><span class="ds-kpi__label">Checked in</span><span class="ds-kpi__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div>
-    <div class="ds-kpi__body"><div class="ds-kpi__value"><span class="ds-kpi__num">39</span><span class="ds-kpi__of">/ 41</span></div><span class="ds-bar"><i class="good" style="width:95%"></i></span></div>
+    <div class="ds-kpi__head"><div class="ds-kpi__text"><span class="ds-kpi__label">Checked in</span><div class="ds-kpi__value"><span class="ds-kpi__num">39</span><span class="ds-kpi__of">/ 41</span></div></div><span class="ds-kpi__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div>
+    <div class="ds-kpi__body"><span class="ds-bar"><i class="good" style="width:95%"></i></span></div>
     <div class="ds-kpi__foot"><span class="ds-kpi__status good">On pace</span><span class="ds-kpi__vs">Daily average</span></div>
   </div>
   <div class="ds-kpi ds-kpi--attention">
-    <div class="ds-kpi__head"><span class="ds-kpi__label">Escalated to you</span><span class="ds-kpi__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span></div>
-    <div class="ds-kpi__body"><div class="ds-kpi__value"><span class="ds-kpi__num">4</span></div></div>
+    <div class="ds-kpi__head"><div class="ds-kpi__text"><span class="ds-kpi__label">Escalated to you</span><div class="ds-kpi__value"><span class="ds-kpi__num">4</span></div></div><span class="ds-kpi__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span></div>
     <div class="ds-kpi__foot"><span class="ds-kpi__vs">Waiting for your decision</span></div>
   </div>
 </div>

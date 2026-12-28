@@ -187,8 +187,9 @@
 .ds-kpi--main { gap: var(--space-12); }
 .ds-kpi--number { padding: var(--space-12) var(--space-16); justify-content: space-between; }
 a.ds-kpi:hover, button.ds-kpi:hover { border-color: var(--color-border-control-hover); cursor: pointer; }
-.ds-kpi__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); }
-.ds-kpi__label { flex: 1; min-width: 0; font: var(--text-heading-s); letter-spacing: var(--tracking-heading-s); text-transform: uppercase; color: var(--color-text-secondary); }
+.ds-kpi__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-8); }
+.ds-kpi__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-4); }  /* label over value; the icon sits beside it, in the top right corner */
+.ds-kpi__label { min-width: 0; font: var(--text-heading-s); letter-spacing: var(--tracking-heading-s); text-transform: uppercase; color: var(--color-text-secondary); }
 .ds-kpi__icon { display: inline-flex; align-items: center; justify-content: center; flex: none; width: var(--size-icon-chip-sm); height: var(--size-icon-chip-sm);
   border-radius: var(--radius-control); background: var(--color-surface-selected); color: var(--color-icon-brand); }
 .ds-kpi__icon > svg { width: var(--size-icon-sm); height: var(--size-icon-sm); stroke-width: 1.9; }
