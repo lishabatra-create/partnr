@@ -166,7 +166,7 @@ All colours are in `tokens.css` with a comment on where each is used. Summary:
 | `--color-chart-other` | `#9ca3af` | The "Others" part. |
 | `--color-chart-grid` / `-baseline` / `-target` | `#e9ecf1` / `#e1e3e8` / `#111318` | Grid lines; baseline; dashed target line and "due by now" mark. |
 | `--color-track` | `#e9ecf1` | Empty part of bars and rings; grey count badge. |
-| `--color-segment-track` | `#eef3fd` | Segmented-control track. |
+| `--color-segment-track` | `#f4f8ff` | Segmented-control track. Lighter than selected blue, so it does not look applied (28 Dec 2026; was `#eef3fd`). |
 
 ### Status (one set per meaning)
 Each status has text, dot, border, fill and (for charts) a solid colour and bar gradient.

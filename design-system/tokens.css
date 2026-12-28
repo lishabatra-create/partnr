@@ -91,7 +91,7 @@
   --color-brand-mid: #5b8be0;         /* chart part 3 */
   --color-brand-soft: #9fb8ee;        /* chart part 4, "past" values, non-top ranked bars, start of the blue bar gradient */
   --color-brand-pale: #c7d6f6;        /* chart part 5 */
-  --color-segment-track: #eef3fd;     /* segmented-control track */
+  --color-segment-track: #f4f8ff;     /* segmented-control track */
 
   --color-track: #e9ecf1;             /* empty part of progress bars, rings and ranked bars; grey count badge */
   --color-chart-grid: #e9ecf1;
