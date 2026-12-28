@@ -15,3 +15,31 @@
 .wf-sub { margin-top: var(--space-4); font: var(--text-small); letter-spacing: var(--tracking-small); color: var(--color-text-secondary); }
 .ds-card a:not([class]) { color: var(--color-text-brand); }
 .wf-row > .ds-field { flex: 1 1 160px; }
+/* a number inside an attention title keeps the title's size and colour (the component's reason style would shrink it) */
+.ds-attn__text b .ds-num { font: inherit; font-family: var(--font-number); color: inherit; }
+/* A table that starts or ends a side-sheet card sits flush with its edge. */
+.ds-sec__card:has(> .ds-table-wrap) { overflow: hidden; }
+.ds-sec__card > .ds-table-wrap:first-child { margin-top: calc(-1 * var(--space-16)); }
+.ds-sec__card > .ds-table-wrap:last-child { margin-bottom: calc(-1 * var(--space-16)); }
+/* A table inside a switchable part of a card ends flush with the card. */
+.wf-flush { margin-bottom: calc(-1 * var(--space-16)); }
+.wf-flush > .ds-table-wrap { border-radius: 0 0 calc(var(--radius-control) - 1px) calc(var(--radius-control) - 1px); }
+/* ---- used by the shared script (pages/wf.js) */
+[hidden] { display: none !important; }
+.wf-center { display: grid; place-items: center; }
+.wf-drop { z-index: var(--z-dropdown); }
+.wf-menu { width: calc(8 * var(--size-control)); }
+.wf-opts { max-height: calc(8 * var(--size-control)); overflow: auto; }
+.wf-search { position: relative; }
+.wf-results { position: absolute; top: calc(100% + var(--space-4)); left: 0; right: 0; max-height: calc(12 * var(--size-control)); }
+.wf-go { cursor: pointer; }
+.wf-pre { white-space: pre-line; }
+.wf-white { background: var(--color-surface); border-radius: var(--radius-control); }
+.wf-short { width: calc(4 * var(--size-control)); }
+.wf-set { padding: var(--space-12) 0; border-bottom: 1px solid var(--color-border-subtle); }
+.wf-set:last-child { border-bottom: 0; }
+.ds-attn__item[aria-current="true"] { background: var(--color-surface-selected); }
+.ds-table tr[aria-selected="true"] > td { background: var(--color-surface-selected); }
+button.ds-kpi { text-align: left; cursor: pointer; }
+/* a card head with search, switch and filters drops its controls to a second line when there is no room */
+@media (max-width: 1100px) { #logs .ds-card__head, #logs .ds-card__actions { flex-wrap: wrap; } }

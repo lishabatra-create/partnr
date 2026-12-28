@@ -18,7 +18,7 @@
 
 #c [hidden], .po [hidden] { display: none !important; }
 #c :is(h1, h2, h3, h4, p, ul, ol, dl, dd) { margin: 0; }
-#c ul, #c ol { padding: 0; list-style: none; }
+#c :is(ul, ol):where(:not(.wf-list)) { padding: 0; list-style: none; }
 
 /* ---------- 1. Page header, breadcrumb, profile header ---------- */
 /* .ds-head has 24 below it and .ds-page adds 24 more; the system wants 24 in all */
@@ -51,8 +51,9 @@
 #c .bad { color: var(--color-danger-text); font-weight: var(--font-weight-medium); }
 #c .gd { color: var(--color-success-text); font-weight: var(--font-weight-medium); }
 #c .am { color: var(--color-warning-text); font-weight: var(--font-weight-medium); }
-#c a[href] { color: var(--color-text-brand); }
-#c a[href]:hover { text-decoration: underline; }
+/* text links only: link buttons, tabs, breadcrumbs and other ds- parts keep their own colour */
+#c a[href]:where(:not([class*="ds-"], [role="tab"], .ds-crumb a)) { color: var(--color-text-brand); }
+#c a[href]:where(:not([class*="ds-"], [role="tab"], .ds-crumb a)):hover { text-decoration: underline; }
 /* text link (a button that reads as a link) */
 #c .lk, .po .lk { padding: 0; border: 0; background: none; cursor: pointer; text-align: left;
   font: var(--text-body-strong); letter-spacing: var(--tracking-body-strong); color: var(--color-text-brand); }
@@ -144,7 +145,7 @@
   font: var(--text-small-strong); letter-spacing: 0; color: var(--tag-text);
   --tag-text: var(--color-neutral-text); --tag-dot: var(--color-neutral-dot); --tag-border: var(--color-neutral-border); --tag-fill: var(--color-neutral-fill); }
 #c .tag::before, .po .tag::before { content: ''; width: var(--size-dot); height: var(--size-dot); border-radius: 50%; background: var(--tag-dot); flex: none; }
-#c .t .tag { border: 0; background: var(--tag-fill); }
+#c .t .tag, #c .ds-table .tag { border: 0; background: var(--tag-fill); }
 #c .tag.g { --tag-text: var(--color-success-text); --tag-dot: var(--color-success-dot); --tag-border: var(--color-success-border); --tag-fill: var(--color-success-fill); }
 #c .tag.a { --tag-text: var(--color-warning-text); --tag-dot: var(--color-warning-dot); --tag-border: var(--color-warning-border); --tag-fill: var(--color-warning-fill); }
 #c .tag.r { --tag-text: var(--color-danger-text); --tag-dot: var(--color-danger-dot); --tag-border: var(--color-danger-border); --tag-fill: var(--color-danger-fill); }
@@ -465,3 +466,12 @@
 #c .t.ds-table--tint :is(th, td):not(:first-child) { padding-left: var(--space-12); }
 #c .t tbody td.is-up, #c .t tbody tr:hover > td.is-up { background: var(--color-success-fill); }
 #c .t tbody td.is-down, #c .t tbody tr:hover > td.is-down { background: var(--color-danger-fill); }
+
+/* SE: centred tags and text under the health score gauge (.ds-gauge) */
+#c .pg-mid { justify-content: center; text-align: center; }
+/* SE: a tab's content keeps the page's 24 between sections; cards side by side end level */
+#c .pg-pane { gap: var(--space-24); }
+#c .pg-fill > .card { flex: 1; }
+
+/* Offers, Is it working?: a line tag over its reason, built from .ds-tag and Body */
+#c .pg-works { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-8); font: var(--text-body); letter-spacing: var(--tracking-body); color: var(--color-text-primary); }
