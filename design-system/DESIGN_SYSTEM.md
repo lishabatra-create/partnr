@@ -544,7 +544,7 @@ Three styles, kept on purpose (decided 25 Dec): filter menu, single-choice list,
 
 **Side nav** (`.ds-side`): 272 wide (collapsed 64), white, 1px `#e9ecf1` on the right, full height, sticky.
 - **Brand row:** 60 tall, the same as the top bar, so their lines meet (28 Dec; was 56). Padding 0 12 0 20, 1px line under it. Partnr wordmark image (`assets/partnr-wordmark.png`) 22 tall; collapse button at the right (32, radius 8, 16 icon `#6b7280`, hover `#f4f8ff`).
-- **Group label:** Heading S uppercase `#6b7280`, padding 8 24; 16 above from the second group on.
+- **Group label:** Heading S uppercase `#6b7280`, padding 8 24; 16 above whenever a list comes before it, including Home (28 Dec 2026).
 - **Items:** list padding 0 12, 4 apart; 12 above when the list comes straight after the brand row (Home). Item 36 tall, padding 0 12, gap 12, radius 8, Body `#4b5563`, 16 icon `#4b5563`.
   - Hover `#f4f8ff`.
   - Selected (`aria-current="page"`): `#eef3fd`, text and icon `#2450a3`, weight 500, −0.02em.
