@@ -429,9 +429,10 @@ a.ds-kpi:hover, button.ds-kpi:hover { border-color: var(--color-border-control-h
 .ds-sec { display: flex; flex-direction: column; gap: var(--space-4); }
 .ds-sec__title { font: var(--text-small-strong); color: var(--color-text-secondary); }
 .ds-sec__card { display: flex; flex-direction: column; gap: var(--space-8); padding: var(--space-16); background: var(--color-surface); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-control); }
-/* details rows: label 12 grey (min 120) | value 12 medium; 12 above and below; line between */
-.ds-kv { display: flex; align-items: baseline; gap: var(--space-16); padding: var(--space-12) 0; border-bottom: 1px solid var(--color-border-subtle); }
-.ds-kv:last-child { border-bottom: 0; }
+/* details rows: label 12 grey (min 120) | value 12 medium; rows 10 apart, no lines */
+.ds-kv { display: flex; align-items: baseline; gap: var(--space-12); }
+.ds-kv + .ds-kv { margin-top: var(--space-10); }
+.ds-sec__card > .ds-kv + .ds-kv { margin-top: var(--space-2); }  /* the card already puts 8 between them */
 .ds-kv > span { flex: none; min-width: 120px; font: var(--text-small); letter-spacing: 0; color: var(--color-text-secondary); }
 .ds-kv > b { flex: 1; font: var(--text-small-strong); color: var(--color-text-primary); }
 

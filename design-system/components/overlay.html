@@ -39,9 +39,10 @@ The three menu styles are kept on purpose (decided 25 Dec). Profile menu = accou
 .ds-sec { display: flex; flex-direction: column; gap: var(--space-4); }
 .ds-sec__title { font: var(--text-small-strong); color: var(--color-text-secondary); }
 .ds-sec__card { display: flex; flex-direction: column; gap: var(--space-8); padding: var(--space-16); background: var(--color-surface); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-control); }
-/* details rows: label 12 grey (min 120) | value 12 medium; 12 above and below; line between */
-.ds-kv { display: flex; align-items: baseline; gap: var(--space-16); padding: var(--space-12) 0; border-bottom: 1px solid var(--color-border-subtle); }
-.ds-kv:last-child { border-bottom: 0; }
+/* details rows: label 12 grey (min 120) | value 12 medium; rows 10 apart, no lines */
+.ds-kv { display: flex; align-items: baseline; gap: var(--space-12); }
+.ds-kv + .ds-kv { margin-top: var(--space-10); }
+.ds-sec__card > .ds-kv + .ds-kv { margin-top: var(--space-2); }  /* the card already puts 8 between them */
 .ds-kv > span { flex: none; min-width: 120px; font: var(--text-small); letter-spacing: 0; color: var(--color-text-secondary); }
 .ds-kv > b { flex: 1; font: var(--text-small-strong); color: var(--color-text-primary); }
 
@@ -110,7 +111,7 @@ The three menu styles are kept on purpose (decided 25 Dec). Profile menu = accou
     <div class="ds-ov-head"><div><h2>Safety: SE threatened at a shop</h2><p class="sub">FI-231 · Raised 19 h ago</p></div><button class="ds-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
     <div class="ds-ov-body">
       <div class="ds-sec"><span class="ds-sec__title">What happened</span><div class="ds-sec__card"><span><span class="ds-tag ds-tag--line ds-tag--dot ds-tag--danger">Critical</span></span><span class="t-body">Ravi Chauhan reported being threatened at a shop over unpaid dues.</span></div></div>
-      <div class="ds-sec"><span class="ds-sec__title">Details</span><div class="ds-sec__card" style="gap:0;padding-top:4px;padding-bottom:4px"><div class="ds-kv"><span>Customer ID</span><b>CU-10293</b></div><div class="ds-kv"><span>Dark store</span><b>Noida Sector 63</b></div></div></div>
+      <div class="ds-sec"><span class="ds-sec__title">Details</span><div class="ds-sec__card"><div class="ds-kv"><span>Customer ID</span><b>CU-10293</b></div><div class="ds-kv"><span>Dark store</span><b>Noida Sector 63</b></div></div></div>
     </div>
     <div class="ds-ov-foot"><button class="ds-btn">Already handled</button><button class="ds-btn ds-btn--primary">Escalate to VP</button></div>
   </div>

@@ -20,7 +20,7 @@ Go through this before you call any CM dashboard screen done. Every "no" is a fi
 - [ ] 40 controls in headers, forms and footers; 32 buttons in rows, card heads, top bar and AI strips; segmented controls and top-bar icon buttons always 40 (§7.1).
 - [ ] Tabs only for sub-pages; segmented control for period or view; filter chips read "Label: Value" (§7.3).
 - [ ] Pop-ups: 400 / 560 / 800 / 1040 wide, radius 20, × to close, **no Cancel** (Log out included), main action last (§7.9).
-- [ ] Side sheets: 640 (880 only for a table that does not fit), square corners, sections as title + bordered card (§7.9).
+- [ ] Side sheets: 640 (880 only for a table that does not fit), square corners, everything in the body in a section with a title + bordered card, nothing loose (§7.9).
 - [ ] Required fields have a red `*`; errors show a red border plus a reason under the field (§7.2).
 
 ## Type and colour

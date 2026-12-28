@@ -498,8 +498,8 @@ AI text says **why** in at most 3 lines. Each insight has exactly one button.
 - 640 wide (wide: 880, `.ds-sheet--wide`, only when the sheet holds a table that doesn't fit in 640), full height, at the right; square corners; 1px `#e8ebf1` line on its left; `--shadow-popup`. Scrim `rgba(15,30,70,.28)` with a 1.5px blur.
 - Enters from the right over 280ms (`--ease-sheet`).
 - Header: same as the pop-up. Body: padding 24, gap 20. Footer: padding 16 24, 1px line above.
-- **Sections** (`.ds-sec`): a title (Small Strong `#4b5563`) 4 above a bordered card (1px `#e9ecf1`, radius 8, padding 16, gap 8). Sections are 20–24 apart.
-- **Details rows** (`.ds-kv`): label Small text-secondary (min 120) | value Small Strong; 16 gap; padding 12 0; line between rows, none after the last.
+- **Sections** (`.ds-sec`): a title (Small Strong `#4b5563`) 4 above a bordered card (1px `#e9ecf1`, radius 8, padding 16, gap 8). Sections are 20–24 apart. In a side sheet, everything in the body sits in a section: a title, then its card. Nothing sits loose, including tags and advice at the top.
+- **Details rows** (`.ds-kv`): label Small text-secondary (min 120) | value Small Strong; 12 gap; rows 10 apart, no lines and no padding of their own, so the card keeps its normal 16.
 
 **Pop-up vs side sheet vs page:** a pop-up is for something you finish in one go (confirm, a short form, look at a list). A side sheet is for a record with history and several sections, read alongside the page. A full page is for something with its own sub-views or URL.
 
@@ -724,6 +724,8 @@ Places where the prototype disagreed with itself, and what was decided on 25 Dec
 - **Fonts: Poppins for words, Geist for numbers, everywhere.** Inter is gone, including from the single-choice list and avatar initials.
 - **C27: main KPIs stay 3 + 2** at every desktop width.
 - **KPI card head (28 Dec, decided by the design owner): label and value are stacked, with the icon beside them in the top right corner** (`.ds-kpi__text` inside `.ds-kpi__head`). This removes the empty space around the label. The built dashboard still has label and icon on one line with the value below, so it needs this change.
+- **Details rows are compact everywhere (28 Dec, decided by the design owner)**: no lines, 10 apart, as in the Evidence card of the payout dispute side sheet. The built dashboard also has a version with lines and 12 of padding (`.kv2r`), which needs to change. One difference from the Evidence card: the label column is 120, not 88, so longer labels stay on one line.
+- **Side sheets are only title + card sections (28 Dec, decided by the design owner)**: everything in the body goes in a section with a title and a card, including tags, advice, notes and fields.
 - **C16: the cohort tag colours are used everywhere**, including list rings, the profile-header ring and the cohort tag beside a name (which used to be green for every cohort).
 - **C9: danger buttons are flat red everywhere**, Log out included.
 - **C28: no View buttons on rows.** The row opens the detail. On the dashboard, the discrepancy rows on Incentives & Payouts aren't clickable yet, so make them clickable before removing their View buttons.
