@@ -45,6 +45,17 @@ The three menu styles are kept on purpose (decided 25 Dec). Profile menu = accou
 .ds-sec__card > .ds-kv + .ds-kv { margin-top: var(--space-2); }  /* the card already puts 8 between them */
 .ds-kv > span { flex: none; min-width: 120px; font: var(--text-small); letter-spacing: 0; color: var(--color-text-secondary); }
 .ds-kv > b { flex: 1; font: var(--text-small-strong); color: var(--color-text-primary); }
+/* history: oldest first; 6 dot | what happened over its note | time; rows 8 apart, a 1px line joins the dots */
+.ds-history { display: flex; flex-direction: column; gap: var(--space-8); }
+.ds-history__item { position: relative; display: grid; grid-template-columns: var(--size-dot) minmax(0, 1fr) auto; gap: var(--space-8); }
+.ds-history__item > i { width: var(--size-dot); height: var(--size-dot); margin-top: var(--space-6); border-radius: var(--radius-round); background: var(--color-text-placeholder); }
+.ds-history__item > i.warn { background: var(--color-warning-solid); } .ds-history__item > i.bad { background: var(--color-danger-solid); }
+.ds-history__item > i.good { background: var(--color-success-solid); } .ds-history__item > i.info { background: var(--color-info-dot); }
+.ds-history__item:not(:last-child)::before { content: ''; position: absolute; left: calc((var(--size-dot) - 1px) / 2); top: calc(var(--space-12) + var(--space-2)); bottom: calc(-1 * var(--space-12)); width: 1px; background: var(--color-border-control); }
+.ds-history__text { display: flex; flex-direction: column; min-width: 0; }
+.ds-history__text > b { font: var(--text-small-strong); color: var(--color-text-primary); }
+.ds-history__text > small, .ds-history__time { font: var(--text-small); letter-spacing: 0; color: var(--color-text-secondary); }
+.ds-history__time { white-space: nowrap; }
 
 /* Toast */
 .ds-toasts { position: fixed; right: var(--space-24); bottom: var(--space-24); z-index: var(--z-toast); display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-8); }
@@ -112,6 +123,7 @@ The three menu styles are kept on purpose (decided 25 Dec). Profile menu = accou
     <div class="ds-ov-body">
       <div class="ds-sec"><span class="ds-sec__title">What happened</span><div class="ds-sec__card"><span><span class="ds-tag ds-tag--line ds-tag--dot ds-tag--danger">Critical</span></span><span class="t-body">Ravi Chauhan reported being threatened at a shop over unpaid dues.</span></div></div>
       <div class="ds-sec"><span class="ds-sec__title">Details</span><div class="ds-sec__card"><div class="ds-kv"><span>Customer ID</span><b>CU-10293</b></div><div class="ds-kv"><span>Dark store</span><b>Noida Sector 63</b></div></div></div>
+      <div class="ds-sec"><span class="ds-sec__title">History</span><div class="ds-sec__card"><div class="ds-history"><div class="ds-history__item"><i class="bad"></i><span class="ds-history__text"><b>Raised by Ravi Chauhan</b></span><span class="ds-history__time">15:35</span></div><div class="ds-history__item"><i></i><span class="ds-history__text"><b>Note by you</b><small>Called, no answer. Trying again in 10 minutes.</small></span><span class="ds-history__time">15:50</span></div></div></div></div>
     </div>
     <div class="ds-ov-foot"><button class="ds-btn">Already handled</button><button class="ds-btn ds-btn--primary">Escalate to VP</button></div>
   </div>

@@ -441,6 +441,17 @@ a.ds-kpi:hover, button.ds-kpi:hover { border-color: var(--color-border-control-h
 .ds-sec__card > .ds-kv + .ds-kv { margin-top: var(--space-2); }  /* the card already puts 8 between them */
 .ds-kv > span { flex: none; min-width: 120px; font: var(--text-small); letter-spacing: 0; color: var(--color-text-secondary); }
 .ds-kv > b { flex: 1; font: var(--text-small-strong); color: var(--color-text-primary); }
+/* history: oldest first; 6 dot | what happened over its note | time; rows 8 apart, a 1px line joins the dots */
+.ds-history { display: flex; flex-direction: column; gap: var(--space-8); }
+.ds-history__item { position: relative; display: grid; grid-template-columns: var(--size-dot) minmax(0, 1fr) auto; gap: var(--space-8); }
+.ds-history__item > i { width: var(--size-dot); height: var(--size-dot); margin-top: var(--space-6); border-radius: var(--radius-round); background: var(--color-text-placeholder); }
+.ds-history__item > i.warn { background: var(--color-warning-solid); } .ds-history__item > i.bad { background: var(--color-danger-solid); }
+.ds-history__item > i.good { background: var(--color-success-solid); } .ds-history__item > i.info { background: var(--color-info-dot); }
+.ds-history__item:not(:last-child)::before { content: ''; position: absolute; left: calc((var(--size-dot) - 1px) / 2); top: calc(var(--space-12) + var(--space-2)); bottom: calc(-1 * var(--space-12)); width: 1px; background: var(--color-border-control); }
+.ds-history__text { display: flex; flex-direction: column; min-width: 0; }
+.ds-history__text > b { font: var(--text-small-strong); color: var(--color-text-primary); }
+.ds-history__text > small, .ds-history__time { font: var(--text-small); letter-spacing: 0; color: var(--color-text-secondary); }
+.ds-history__time { white-space: nowrap; }
 
 /* Toast */
 .ds-toasts { position: fixed; right: var(--space-24); bottom: var(--space-24); z-index: var(--z-toast); display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-8); }

@@ -511,6 +511,7 @@ AI text says **why** in at most 3 lines. Each insight has exactly one button.
 - Header: same as the pop-up. Body: padding 24, gap 20. Footer: padding 16 24, 1px line above.
 - **Sections** (`.ds-sec`): a title (Small Strong `#4b5563`) 4 above a bordered card (1px `#e9ecf1`, radius 8, padding 16, gap 8). Sections are 20–24 apart. In a side sheet, everything in the body sits in a section: a title, then its card. Nothing sits loose, including tags and advice at the top.
 - **Details rows** (`.ds-kv`): label Small text-secondary (min 120) | value Small Strong; 12 gap; rows 10 apart, no lines and no padding of their own, so the card keeps its normal 16.
+- **History** (`.ds-history`, 28 Dec 2026, from the dashboard's own side sheets): what happened, oldest first. Each row: a 6 dot | what happened (Small Strong) over an optional note (Small text-secondary) | the time at the right (Small text-secondary). 8 between them, rows 8 apart, and a 1px `#e1e3e8` line joins the dots. Dot colours: grey `#9ca3af` by default, yellow `#e0a526` raised or ignored, red `#e5554a` safety or rejected, blue `#2450a3` escalated, green `#3daf78` solved or approved.
 
 **Pop-up vs side sheet vs page:** a pop-up is for something you finish in one go (confirm, a short form, look at a list). A side sheet is for a record with history and several sections, read alongside the page. A full page is for something with its own sub-views or URL.
 
@@ -741,6 +742,7 @@ Places where the prototype disagreed with itself, and what was decided on 25 Dec
 - **C27: main KPIs stay 3 + 2** at every desktop width.
 - **KPI card head (28 Dec, decided by the design owner): label and value are stacked, with the icon beside them in the top right corner** (`.ds-kpi__text` inside `.ds-kpi__head`). This removes the empty space around the label. The built dashboard still has label and icon on one line with the value below, so it needs this change.
 - **Details rows are compact everywhere (28 Dec, decided by the design owner)**: no lines, 10 apart, as in the Evidence card of the payout dispute side sheet. The built dashboard also has a version with lines and 12 of padding (`.kv2r`), which needs to change. One difference from the Evidence card: the label column is 120, not 88, so longer labels stay on one line.
+- **History list added (28 Dec, asked for by the design owner)**: it was in the built dashboard's side sheets but missing here. The line between the dots follows the design owner's picture; the dashboard has only the dots.
 - **Section titles are one size (28 Dec, decided by the design owner)**: 16 (Heading M) inside a card and above a group of cards, because a group of cards is a section too. Titles outside a card were 20.
 - **Side sheets are only title + card sections (28 Dec, decided by the design owner)**: everything in the body goes in a section with a title and a card, including tags, advice, notes and fields.
 - **C16: the cohort tag colours are used everywhere**, including list rings, the profile-header ring and the cohort tag beside a name (which used to be green for every cohort).
