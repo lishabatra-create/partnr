@@ -73,8 +73,8 @@ Each style is a composite token. Always set both: `font: var(--text-x); letter-s
 | Token | Weight / size / line | Tracking | Default colour | Where it's used |
 | --- | --- | --- | --- | --- |
 | `--text-display-l` | 500 24/36 | −0.04em | text-primary | Page title (one per page). |
-| `--text-heading-l` | 500 20/28 | −0.02em | text-primary | A section title on a page that sits outside a card (rare). |
-| `--text-heading-m` | 500 16/20 | −0.01em | text-primary | Card titles, table titles, AI card title, AI insight heading, Needs your attention title, person name in a profile header (tracking 0 there). |
+| `--text-heading-l` | 500 20/28 | −0.02em | text-primary | Only the date or week between the arrows above a calendar. Not for section titles (28 Dec 2026). |
+| `--text-heading-m` | 500 16/20 | −0.01em | text-primary | Every section title, inside a card or above a group of cards; table titles, AI card title, AI insight heading, Needs your attention title, person name in a profile header (tracking 0 there). |
 | `--text-popup-title` | 500 16/20 | 0 | text-primary | Pop-up and side-sheet header title. |
 | `--text-heading-s` | 500 12/16, UPPERCASE | 0.05em (0.6px) | text-secondary | KPI labels, table headers, side-nav group labels (text-muted there). |
 | `--text-body-strong` | 500 14/20 | 0 | text-primary | Names, list item titles, buttons, tabs, menu options, toast message, empty-state title, fact-tile value. |
@@ -310,6 +310,7 @@ CSS variables can't be used inside `@media`; use these numbers.
 - Common rows: **pair** 1:1 (`.ds-pair`), **2:3** (`.ds-2-3`, e.g. Overview second row: Field activity on the left, Needs your attention on the right), full width.
 - **Main KPI row** (`.ds-kpis`): 5 cards as 3 + 2 on a 6-column grid, 16 apart (see breakpoints). Main KPI bars have no "due by now" mark.
 - Sections down a page are **24 apart** (`.ds-page`).
+- **Section title above a group of cards** (28 Dec 2026): Heading M, the same as a card title, with 16 under it.
 
 ### Page header (`.ds-head`)
 - 28 above the title. Title (Display L); one grey sentence (Body, text-muted) **6 below it**.
@@ -739,6 +740,7 @@ Places where the prototype disagreed with itself, and what was decided on 25 Dec
 - **C27: main KPIs stay 3 + 2** at every desktop width.
 - **KPI card head (28 Dec, decided by the design owner): label and value are stacked, with the icon beside them in the top right corner** (`.ds-kpi__text` inside `.ds-kpi__head`). This removes the empty space around the label. The built dashboard still has label and icon on one line with the value below, so it needs this change.
 - **Details rows are compact everywhere (28 Dec, decided by the design owner)**: no lines, 10 apart, as in the Evidence card of the payout dispute side sheet. The built dashboard also has a version with lines and 12 of padding (`.kv2r`), which needs to change. One difference from the Evidence card: the label column is 120, not 88, so longer labels stay on one line.
+- **Section titles are one size (28 Dec, decided by the design owner)**: 16 (Heading M) inside a card and above a group of cards, because a group of cards is a section too. Titles outside a card were 20.
 - **Side sheets are only title + card sections (28 Dec, decided by the design owner)**: everything in the body goes in a section with a title and a card, including tags, advice, notes and fields.
 - **C16: the cohort tag colours are used everywhere**, including list rings, the profile-header ring and the cohort tag beside a name (which used to be green for every cohort).
 - **C9: danger buttons are flat red everywhere**, Log out included.

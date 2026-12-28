@@ -7,6 +7,7 @@ Go through this before you call any CM dashboard screen done. Every "no" is a fi
 - [ ] One page title (24/36 500) with one grey sentence 6 under it; 28 above the title, 24 from the subtitle to the first section; header controls centred on the title block (§6).
 - [ ] Header controls in order: filter chips → period segmented control → pipe → buttons, 8 apart (§6).
 - [ ] Breadcrumb shown only if the page was opened from another page (§7.12).
+- [ ] Every section title is 16 (Heading M), inside a card or above a group of cards, with 16 under it when it is above cards (§3, §6).
 - [ ] Sections 24 apart; cards in a row 16 apart, the same height, with head rows the same height (§6).
 
 ## Cards and tables
