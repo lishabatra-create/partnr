@@ -82,7 +82,7 @@ Each style is a composite token. Always set both: `font: var(--text-x); letter-s
 | `--text-paragraph` | 400 14/22 | 0 | text-secondary | AI reasons and the AI strip message (text-primary there). |
 | `--text-small-strong` | 500 12/18 | 0 | text-primary | Field labels, filter chips, tags, segments, status words, side-sheet section titles (text-secondary), menu footer links. |
 | `--text-small` | 400 12/18 | −0.01em | text-secondary | Second lines, helper text, pop-up subtitle, legends, captions, details-row labels, "Updated 15:50". Tracking is 0 in table second lines, details rows, fact tiles and the side nav. |
-| `--text-action-s` | 500 12/16, UPPERCASE | 0.04em | text-brand | "View all" link in a card header. |
+| `--text-action-s` | 500 12/16, UPPERCASE | 0.04em | text-brand | Link caps. Not for View all since 28 Dec 2026. |
 | `--text-badge` | 500 12/16 | 0.05em | text-secondary | Count badges on nav items and tabs (Geist: the only number style in this words table). |
 | `--text-figure-s` | 600 12/16 | 0 | text-primary | Keyboard hint, avatar initials. |
 | `--text-caption-tight` | 400 12/16 | 0 | text-secondary | Sub-line under a name in progress rows ("13 SEs"). |
@@ -322,7 +322,7 @@ CSS variables can't be used inside `@media`; use these numbers.
 
 ### Inside a card
 - Padding 16 on all sides; content 16 below the title row; title row min height 20.
-- Card title row: title (Heading M) on the left; on the right, optional View all (link caps), filters or small buttons, 8 apart. View all lines up with the title, not with the middle of the title and its line.
+- Card title row: title (Heading M) on the left; on the right, optional View all (`.ds-link--lg`), filters or small buttons, 8 apart. View all lines up with the title, not with the middle of the title and its line.
 - **A segmented control in a card sits on its own line under the title row**, at the left, 16 above and below (28 Dec 2026; it was at the right of the title row). It is always 40. If filters are picked, their chips come between the two.
 - **Cards side by side share a head-row height.**
 - A table inside a card runs to the card's edges (section 7.8).
@@ -341,7 +341,8 @@ Each entry gives: what it's for, variants and sizes, states, measurements, and w
 | Secondary | `.ds-btn` | White-to-grey gradient, 1px `#e1e3e8` outline, dark text | Every action that isn't the main one. Row buttons (Review, Call, Nudge). |
 | Primary | `.ds-btn--primary` | Near-black gradient, `#4b5563` outline, white text | The **one** main action of a view or pop-up footer. At most one per view. |
 | Danger | `.ds-btn--danger` | Flat `#bc271d`, white text; hover `#9c2018` | A destructive confirm (Reject, Remove, Log out). |
-| Link caps | `.ds-link-caps` | 12/16 500 uppercase blue, +0.04em | "View all" in a card header. |
+| Link, large | `.ds-link.ds-link--lg` | 14/20 500 blue (Body Strong), normal case; padding 4 6 that shows only on hover (`#f4f8ff`), so the arrow lines up with the card's edge. Always ends with an arrow, icon 16, gap 4, same blue: **right arrow** when it opens a side sheet, **top right arrow** when it goes to another page | "View all" and "See all" at the top right of a card (28 Dec 2026; was Link caps). |
+| Link caps | `.ds-link-caps` | 12/16 500 uppercase blue, +0.04em | Kept from the prototype. Don't use it for View all: caps are for labels. |
 | Link | `.ds-link` | 12/18 500 blue, padding 4 6, radius 6, hover `#f4f8ff` | Clear / Done in menus and footers. |
 | Icon button | `.ds-icon-btn` | 40 × 40 (or `--sm` 32), white, 1px `#e1e3e8`, icon 20 (18 small) | An action shown as an icon only. Needs an `aria-label`. |
 | Close | `.ds-close` | 32 round, fill `#f1f3f7`, icon 16 `#6b7280`; hover `#e9ecf1` | Top right of every pop-up and side sheet. |
@@ -350,7 +351,7 @@ Each entry gives: what it's for, variants and sizes, states, measurements, and w
 - Use Normal in page headers, pop-up footers and AI insights; Small in table rows, card headers, the top bar and AI strips. Icon buttons in the top bar are 40.
 - **States:** hover = lighter gradient (secondary/primary) or darker red (danger); pressed = `scale(.97)` over 140ms; disabled = 40% opacity, outline `#e9ecf1`, text `#9ca3af`, `not-allowed` cursor. Icon button hover = outline `#9ca3af`. No loading or focus style exists (section 14).
 - **Count on an icon button:** `.ds-badge--critical` (red) at top −8, right −8 (top-bar alerts).
-- **Button vs link caps vs link:** a button does something; View all goes to the full list; Clear/Done act inside a menu.
+- **Button vs large link vs link:** a button does something; View all goes to the full list; Clear/Done act inside a menu.
 
 ### 7.2 Form controls (`form.html`)
 **Field** (`.ds-field`): label (Small Strong, text-primary) 4 above the control; helper text (Small, text-secondary, tracking 0) 4 below. A required field has a red `*` (`.req`, 2 after the label). An optional field says "Optional" (`.opt`, 400 text-secondary, 4 after the label). Fields in a form are 16 apart (`.ds-form`); two columns with `.ds-form-2` (16 gap, one column at ≤ 560).
@@ -437,7 +438,7 @@ Each entry gives: what it's for, variants and sizes, states, measurements, and w
 
 **Needs your attention card** (`.ds-attn`): what needs the manager's decision now.
 - Padding 16, gap 16, 1px `#f3c4be`, fill `#faf1f1` plus red radial corners, `--shadow-card`, radius 8.
-- Title row: Heading M. In the **list form** (team pages) a 20 red alert icon (`#d93025`) comes first, 8 gap. In the **summary form** (Overview) there's no icon, and View all (link caps) sits at the right of a head row (`.ds-card__head`).
+- Title row: Heading M. In the **list form** (team pages) a 20 red alert icon (`#d93025`) comes first, 8 gap. In the **summary form** (Overview) there's no icon, and View all (`.ds-link--lg`) sits at the right of a head row (`.ds-card__head`).
 - **List form** (`__list`), used on team pages: white items 6 apart. Each item has padding 12 16, radius 8, a 20 red icon, 12 gap, a title (Body Strong) over a reason (Small, 4 below), and one Secondary button. The row button always says **Review** (or a direct verb when the action needs no review, e.g. "Call 3 SEs").
 - **Summary strip** (`__sum`), used on the Overview above a table: a white strip with a 1px `#e8ebf1` outline and radius 8. Equal cells, padding 12 16, gap 12, 1px dividers. Each cell has a 32 chip (`#fdf1ef`, 16 icon `#b4473f`), then the count (`--number-summary`) over its label (Small, text-muted).
 - **Table under the strip:** an end-to-end table (7.6) on white that runs to the card's sides and bottom. Columns: Issue (issue cell) | Need you (number badge) | Priority (fill tag with dot) | a Small "Review" button. Fixed layout (`.ds-table--attn` with a `colgroup`): Need you 84, Priority 104, action 116, padding included; Issue takes the rest. Example in `table.html`.
@@ -709,7 +710,7 @@ Always a word plus colour, never colour alone. Use the word map in section 4. In
 | Pop-up with radius 8 or 12 | 20. Side sheet 0. |
 | Two Primary buttons in one view | One Primary; the rest Secondary. |
 | Right-aligned numbers in tables | Left aligned. |
-| "VIEW ALL" typed in caps | Type "View all"; CSS uppercases it. |
+| "VIEW ALL" in caps | "View all" in normal case, with the large link (`.ds-link--lg`). |
 | Status shown by colour only | Always a word in a tag. |
 | A Cancel button next to the main action | Remove it; the × closes. |
 | Gaps of 14 everywhere | 14 is only for progress rows; use 12 or 16. |
