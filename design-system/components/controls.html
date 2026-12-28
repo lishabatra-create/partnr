@@ -1,6 +1,7 @@
 <!--
-COMPONENT: Filter chip, Segmented control, Tabs, Count badge
-Filter chip = a dropdown filter that reads "Label: Value" (City: All). Page header and table toolbars.
+COMPONENT: Filter chip, Selected filters, Segmented control, Tabs, Count badge
+Filter chip = a dropdown filter that reads "City: All", or "City: 2 selected". Page header and table toolbars.
+Selected filters = one small chip per picked option, on the line under the filters, then Clear all.
 Segmented control = switches a view or period inside one card or page (Today / Yesterday / MTD; Visits / Calls / Orders).
 Tabs = switches between sub-pages of a module; a 1px line runs under the whole bar.
 Count badge = a number beside a nav item, tab or section title.
@@ -17,6 +18,10 @@ Count badge = a number beside a nav item, tab or section title.
 .ds-chip--sm { height: var(--size-control-sm); padding: 0 var(--space-10); gap: var(--space-4); }
 /* Items-per-page dropdown in a table footer: 80 × 32 */
 .ds-chip--ipp { font-family: var(--font-number); width: 80px; height: var(--size-control-sm); padding: var(--space-6) var(--space-10); gap: var(--space-4); justify-content: space-between; }
+
+/* Selected filters: the line under the filters. Small applied chips with a 16 close icon, 8 apart, then a text link. Wraps. */
+.ds-picked { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); }
+.ds-head > .ds-picked { width: 100%; }
 
 /* Segmented control: 40 track, 4 inside and between, segments 32 */
 .ds-seg { display: inline-flex; align-items: center; gap: var(--space-4); height: var(--size-control); padding: var(--space-4);
@@ -50,10 +55,16 @@ Count badge = a number beside a nav item, tab or section title.
 <!-- EXAMPLES -->
 <div class="ref-row">
   <button class="ds-chip">City: All<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
-  <button class="ds-chip is-applied">City: Delhi<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <button class="ds-chip is-applied">City: 2 selected<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
   <button class="ds-chip" disabled>Dark store: All<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
   <button class="ds-chip ds-chip--sm">Day: Today<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
   <button class="ds-chip ds-chip--ipp">10<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+</div>
+<div class="ds-picked" role="group" aria-label="Selected filters" style="margin:16px 0">
+  <button class="ds-chip ds-chip--sm is-applied" aria-label="Remove City: Delhi">City: Delhi<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  <button class="ds-chip ds-chip--sm is-applied" aria-label="Remove City: Noida">City: Noida<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  <button class="ds-chip ds-chip--sm is-applied" aria-label="Remove Dark store: Okhla">Dark store: Okhla<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  <button class="ds-link">Clear all</button>
 </div>
 <div class="ref-row">
   <div class="ds-seg" role="group"><button>Today</button><button>Yesterday</button><button>Last 7 days</button><button>Week</button><button aria-pressed="true">MTD</button></div>

@@ -315,6 +315,7 @@ CSS variables can't be used inside `@media`; use these numbers.
 - **24 from the bottom of the subtitle to the first section** (rendered as 12 padding + 12 gap).
 - Controls on the right, **vertically centred on the title block**, in this order: **filter chips → period segmented control → pipe (1 × 20) → page buttons**. All 8 apart; 8 between the text block and the controls. The pipe and buttons appear only when the page has buttons. The main page button (Primary) is last.
 - At ≤ 1100 the controls drop under the title.
+- Selected filters (`.ds-picked`, §7.3) take a full line under the title and controls.
 
 ### Inside a card
 - Padding 16 on all sides; content 16 below the title row; title row min height 20.
@@ -365,11 +366,17 @@ Each entry gives: what it's for, variants and sizes, states, measurements, and w
 
 ### 7.3 Filter chip, segmented control, tabs, count badge (`controls.html`)
 
-**Filter chip** (`.ds-chip`): a dropdown that filters the page or a table. Reads **"Label: Value"** ("City: All").
+**Filter chip** (`.ds-chip`): a dropdown that filters the page or a table. Reads **"City: All"** with nothing picked, and **"City: 2 selected"** once something is. It counts the options; the selected filters line below names them.
 - Normal 40 tall, padding 0 12, gap 6, 16 chevron, Small Strong text, 1px `#e1e3e8`, radius 8, white.
 - Small (`--sm`) 32, padding 0 10, gap 4. Items-per-page (`--ipp`) 80 × 32 in table footers.
 - States: hover outline `#cfd6e2`; applied (`.is-applied`) or open (`aria-expanded="true"`) = fill `#eef3fd`, outline `#c7d6f6`, text `#2450a3`; disabled = fill `#f1f3f7`, text `#9ca3af`.
 - Opens the filter menu (7.10).
+
+**Selected filters** (`.ds-picked`, approved 28 Dec 2026): what is picked in the filters, on every page that has them.
+- On the line under the filters: the last item inside `.ds-head` for page filters, right after the card's title row for table filters. Each set of filters has its own line.
+- One chip per picked option: small applied filter chip (`.ds-chip--sm.is-applied`) reading "City: Delhi" with a 16 close icon. Clicking it removes that option.
+- After the chips, a text link (`.ds-link`) "Clear all". It clears that line only.
+- 8 apart, starts at the left, wraps. Never cut the list short. No line when nothing is picked.
 
 **Segmented control** (`.ds-seg`): switches a view or period that stays on the same page (Today / Yesterday / MTD; Visits / Calls / Orders).
 - Track 40 tall, padding 4, gap 4, radius 8, fill `#eef3fd`. Segments 32 tall, padding 0 12, radius 8, Small Strong `#4b5563`.

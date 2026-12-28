@@ -101,7 +101,7 @@
 .ds-switch[aria-checked="true"] { background: var(--color-brand); }
 .ds-switch[aria-checked="true"] > i { transform: translateX(var(--space-16)); }
 
-/* ===== Filter chip, Segmented control, Tabs, Count badge ===== */
+/* ===== Filter chip, Selected filters, Segmented control, Tabs, Count badge ===== */
 /* Filter chip: Normal 40, Small 32 */
 .ds-chip { display: inline-flex; align-items: center; gap: var(--space-6); height: var(--size-control); padding: 0 var(--space-12);
   border: 1px solid var(--color-border-control); border-radius: var(--radius-control); background: var(--color-surface);
@@ -113,6 +113,10 @@
 .ds-chip--sm { height: var(--size-control-sm); padding: 0 var(--space-10); gap: var(--space-4); }
 /* Items-per-page dropdown in a table footer: 80 × 32 */
 .ds-chip--ipp { font-family: var(--font-number); width: 80px; height: var(--size-control-sm); padding: var(--space-6) var(--space-10); gap: var(--space-4); justify-content: space-between; }
+
+/* Selected filters: the line under the filters. Small applied chips with a 16 close icon, 8 apart, then a text link. Wraps. */
+.ds-picked { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); }
+.ds-head > .ds-picked { width: 100%; }
 
 /* Segmented control: 40 track, 4 inside and between, segments 32 */
 .ds-seg { display: inline-flex; align-items: center; gap: var(--space-4); height: var(--size-control); padding: var(--space-4);
