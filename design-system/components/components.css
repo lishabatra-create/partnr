@@ -119,8 +119,8 @@
 .ds-head > .ds-picked { width: 100%; }
 
 /* Segmented control: 40 track, 4 inside and between, segments 32 */
-.ds-seg { display: inline-flex; align-items: center; gap: var(--space-4); height: var(--size-control); padding: var(--space-4);
-  border: 0; border-radius: var(--radius-control); background: var(--color-segment-track); max-width: 100%; }
+.ds-seg { display: inline-flex; align-items: center; gap: var(--space-4); height: var(--size-control); padding: calc(var(--space-4) - 1px);
+  border: 1px solid var(--color-segment-border); border-radius: var(--radius-control); background: var(--color-segment-track); max-width: 100%; }
 .ds-seg > button { height: var(--size-control-sm); padding: 0 var(--space-12); border: 0; border-radius: var(--radius-control); background: transparent;
   color: var(--color-text-secondary); font: var(--text-small-strong); letter-spacing: var(--tracking-small-strong); white-space: nowrap; cursor: pointer; }
 .ds-seg > button:hover:not([aria-pressed="true"]) { background: var(--color-segment-hover); color: var(--color-text-primary); }

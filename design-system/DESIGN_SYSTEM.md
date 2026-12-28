@@ -167,6 +167,7 @@ All colours are in `tokens.css` with a comment on where each is used. Summary:
 | `--color-chart-grid` / `-baseline` / `-target` | `#e9ecf1` / `#e1e3e8` / `#111318` | Grid lines; baseline; dashed target line and "due by now" mark. |
 | `--color-track` | `#e9ecf1` | Empty part of bars and rings; grey count badge. |
 | `--color-segment-track` | `#f4f8ff` | Segmented-control track. Lighter than selected blue, so it does not look applied (28 Dec 2026; was `#eef3fd`). |
+| `--color-segment-border` | `#eef3fd` | Segmented-control outline, 1px (28 Dec 2026). |
 
 ### Status (one set per meaning)
 Each status has text, dot, border, fill and (for charts) a solid colour and bar gradient.
@@ -379,7 +380,7 @@ Each entry gives: what it's for, variants and sizes, states, measurements, and w
 - 8 apart, starts at the left, wraps. Never cut the list short. No line when nothing is picked.
 
 **Segmented control** (`.ds-seg`): switches a view or period that stays on the same page (Today / Yesterday / MTD; Visits / Calls / Orders).
-- Track 40 tall, padding 4, gap 4, radius 8, fill `#eef3fd`. Segments 32 tall, padding 0 12, radius 8, Small Strong `#4b5563`.
+- Track 40 tall including a 1px `#eef3fd` border, 4 from the outer edge to the segments, gap 4, radius 8, fill `#f4f8ff`. Segments 32 tall, padding 0 12, radius 8, Small Strong `#4b5563`.
 - Selected (`aria-pressed="true"`) = white, text `#111318`, `--shadow-segment`. Hover on others = `rgba(255,255,255,.6)`, text primary.
 
 **Tabs** (`.ds-tabs`): switch between sub-pages of a module.
