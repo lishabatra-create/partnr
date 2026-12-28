@@ -8,7 +8,7 @@ Go through this before you call any CM dashboard screen done. Every "no" is a fi
 - [ ] Header controls in order: filter chips → period segmented control → pipe → buttons, 8 apart (§6).
 - [ ] Breadcrumb shown only if the page was opened from another page (§7.12).
 - [ ] Every section title is 16 (Heading M), inside a card or above a group of cards, with 16 under it when it is above cards (§3, §6).
-- [ ] Sections 24 apart; cards in a row 16 apart, the same height, with head rows the same height (§6).
+- [ ] Cards 16 apart, side by side and down the page; 24 under the page header, tabs and page filters; cards in a row the same height, with head rows the same height (§6).
 
 ## Cards and tables
 - [ ] Every block is a section card: 16 padding, 8 radius, `#e8ebf1` outline, **no shadow**; KPI cards the same (§7.5).

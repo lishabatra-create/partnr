@@ -216,7 +216,7 @@ What the common steps are for:
 - **12:** inside an AI card, between AI insights, inside a toast, table cell right padding, between a cell's icon chip and text.
 - **16:** card padding, gap inside a card, between cards, between fields, table row top/bottom padding, table first/last column side padding.
 - **20:** pop-up body padding, side-sheet body gap.
-- **24:** between page sections, page side padding, side-sheet body padding, pop-up header side padding.
+- **24:** under the page header, tabs and page filters, above a section title, page side padding, side-sheet body padding, pop-up header side padding.
 - **28:** above the page title.
 - **36:** empty-state top/bottom padding.
 - **40:** bottom of the page.
@@ -281,7 +281,7 @@ CSS variables can't be used inside `@media`; use these numbers.
 | 1360 | Wide desktop. The 5 main KPIs stay 3 + 2. |
 | ≤ 1100 | Side nav starts collapsed (64); pairs and 2:3 rows stack; page header wraps (title above controls); main KPIs 2 per row. |
 | ≤ 820 | Side nav becomes a slide-in panel (z 120); content full width. Fact tiles 2 per row. |
-| ≤ 640 | Main KPIs 1 per row (12 apart); small KPIs 2 per row. |
+| ≤ 640 | Main KPIs 1 per row; small KPIs 2 per row. |
 | ≤ 600 | Page side padding 16. |
 | ≤ 560 | Two-column forms become one column. |
 
@@ -297,7 +297,7 @@ CSS variables can't be used inside `@media`; use these numbers.
 │ right line   │ Main: padding 0 24 40, on the page glow       │
 │ #e9ecf1)     │   Breadcrumb (only when there is an earlier page)
 │              │   Page header: 28 above, 12 below             │
-│              │   Page sections, 24 apart                     │
+│              │   Cards, 16 apart both ways                   │
 └──────────────┴───────────────────────────────────────────────┘
 ```
 - Classes: `.ds-app` > `.ds-side` + `.ds-column` > `.ds-top` + `.ds-main` > `.ds-page`.
@@ -309,7 +309,8 @@ CSS variables can't be used inside `@media`; use these numbers.
 - **12 columns, 16 gutters** (`.ds-grid-12`). Cards in the same row are 16 apart and stretch to the same height.
 - Common rows: **pair** 1:1 (`.ds-pair`), **2:3** (`.ds-2-3`, e.g. Overview second row: Field activity on the left, Needs your attention on the right), full width.
 - **Main KPI row** (`.ds-kpis`): 5 cards as 3 + 2 on a 6-column grid, 16 apart (see breakpoints). Main KPI bars have no "due by now" mark.
-- Sections down a page are **24 apart** (`.ds-page`).
+- **Cards are 16 apart in both directions**, side by side and down the page (`.ds-page`; 28 Dec 2026, was 24 down the page). The page header, the tabs and a row of page filters keep 24 below them, and a section title above a group of cards has 24 above it.
+- When each side of a row holds one card, both cards end level.
 - **Section title above a group of cards** (28 Dec 2026): Heading M, the same as a card title, with 16 under it.
 
 ### Page header (`.ds-head`)
@@ -659,7 +660,7 @@ Always a word plus colour, never colour alone. Use the word map in section 4. In
 **Do**
 1. Use tokens for every colour, font, size, space, radius, shadow, layer and duration. No raw values in components.
 2. Use Poppins for words and Geist for every number, with no exceptions.
-3. Pad cards 16 on all sides, keep 16 between cards and 24 between page sections.
+3. Pad cards 16 on all sides, keep 16 between cards, side by side and down the page.
 4. Use 40 controls in page headers, forms and pop-up footers; 32 buttons in table rows, card headers, the top bar (Quick actions) and AI strips. Exceptions: top-bar icon buttons are 40, and segmented controls are always 40, even in a card header.
 5. Keep at most **one Primary button per view** (page header or pop-up footer), placed last.
 6. Put every table inside a card, end to end, left aligned, with no line after the last row.

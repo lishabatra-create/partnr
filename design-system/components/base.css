@@ -53,17 +53,19 @@ h1, h2, h3, h4, p { margin: 0; }
 .ds-app.is-collapsed { grid-template-columns: var(--size-sidenav-collapsed) minmax(0, 1fr); }
 .ds-column { min-width: 0; display: flex; flex-direction: column; background: var(--gradient-page), var(--color-page); }
 .ds-main { min-width: 0; padding: 0 var(--space-24) var(--space-40); }
-.ds-page { display: flex; flex-direction: column; gap: var(--space-24); }      /* page sections 24 apart */
+.ds-page { display: flex; flex-direction: column; gap: var(--space-16); }      /* cards 16 apart down the page, the same as side by side (28 Dec) */
+.ds-page :is(.ds-head, .ds-crumb), .ds-page > .ds-tabs { margin-bottom: var(--space-8); }  /* 16 + 8: the page header and tabs keep 24 below them */
+.ds-page > .ds-profile + .ds-tabs { margin-top: var(--space-8); }
 .ds-grid-12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-16); align-items: stretch; } /* cards 16 apart */
 .ds-grid-12 > .span-6 { grid-column: span 6; }
 .ds-pair  { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-16); align-items: stretch; }
 .ds-2-3   { display: grid; grid-template-columns: 2fr 3fr; gap: var(--space-16); align-items: stretch; }
-/* Main KPI row (5 cards): 3 + 2 on a 6-column grid from 1101 up, 2 per row from 641 to 1100, 1 per row (12 apart) at 640 and below */
+/* Main KPI row (5 cards): 3 + 2 on a 6-column grid from 1101 up, 2 per row from 641 to 1100, 1 per row at 640 and below */
 .ds-kpis { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-16); }
 .ds-kpis > * { grid-column: span 2; }
 .ds-kpis > :nth-child(n+4) { grid-column: span 3; }
 @media (max-width: 1100px) { .ds-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ds-kpis > *, .ds-kpis > :nth-child(n+4) { grid-column: auto; } }
-@media (max-width: 640px) { .ds-kpis { grid-template-columns: minmax(0, 1fr); gap: var(--space-12); } }
+@media (max-width: 640px) { .ds-kpis { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 1100px) {
   .ds-grid-12 > .span-6 { grid-column: 1 / -1; }
   .ds-pair, .ds-2-3 { grid-template-columns: minmax(0, 1fr); }
