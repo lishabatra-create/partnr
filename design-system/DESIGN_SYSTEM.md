@@ -322,8 +322,9 @@ CSS variables can't be used inside `@media`; use these numbers.
 
 ### Inside a card
 - Padding 16 on all sides; content 16 below the title row; title row min height 20.
-- Card title row: title (Heading M) on the left; on the right, optional View all (link caps), a segmented control (always 40), or small buttons, 8 apart.
-- **Cards side by side share a head-row height.** In the Overview's second row both head rows are 43: the Field activity head holds a 40 segmented control with 3 above it, and the Needs your attention head is given the same 43 minimum.
+- Card title row: title (Heading M) on the left; on the right, optional View all (link caps), filters or small buttons, 8 apart. View all lines up with the title, not with the middle of the title and its line.
+- **A segmented control in a card sits on its own line under the title row**, at the left, 16 above and below (28 Dec 2026; it was at the right of the title row). It is always 40. If filters are picked, their chips come between the two.
+- **Cards side by side share a head-row height.**
 - A table inside a card runs to the card's edges (section 7.8).
 
 ---
