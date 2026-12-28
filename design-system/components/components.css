@@ -513,6 +513,8 @@ a.ds-kpi:hover, button.ds-kpi:hover { border-color: var(--color-border-control-h
 .ds-side__count { display: inline-flex; align-items: center; height: 20px; padding: 0 var(--space-6); border-radius: var(--radius-popup);
   background: var(--color-border-subtle); color: var(--color-text-secondary); font: var(--text-badge); letter-spacing: var(--tracking-badge); }
 .ds-side__item[aria-current="page"] > .ds-side__count { background: var(--gradient-badge-brand); color: var(--color-text-inverse); }
+/* a list right under the brand row, with no group label (Home): 12 above, the same as at its sides */
+.ds-side__brand + .ds-side__list { padding-top: var(--space-12); }
 /* Settings: its own list after the last group, 12 above, no group label */
 .ds-side__list--settings { padding-top: var(--space-12); }
 .ds-side__bottom { margin-top: auto; display: flex; flex-direction: column; gap: var(--space-8); padding: var(--space-8) var(--space-12) var(--space-12); }
@@ -541,6 +543,28 @@ a.ds-kpi:hover, button.ds-kpi:hover { border-color: var(--color-border-control-h
 /* refresh: a 24-wide icon button right after the text, 15 icon at stroke 1.9, icon-muted (C19 decided: palette, not the old #6b7385) */
 .ds-top__refresh { display: grid; place-items: center; width: 24px; height: 30px; padding: 1px var(--space-6); border: 0; background: none; color: var(--color-icon-muted); cursor: pointer; }
 .ds-top__refresh > svg { width: 15px; height: 15px; }
+
+/* ---------- 820 and below: the side nav slides in over the page ----------
+   Opened by the menu button in the top bar; closed by its ×, a click outside or Esc. Add .is-open to .ds-side and put a .ds-scrim--nav behind it. */
+.ds-top__menu, .ds-side__close { display: none; }
+.ds-scrim--nav { z-index: var(--z-popup); background: var(--color-scrim-sheet); }
+@keyframes ds-slide-left { from { transform: translateX(-40px); opacity: 0; } }
+@media (max-width: 820px) {
+  .ds-top { padding-left: var(--space-24); }
+  .ds-top__menu { display: inline-flex; flex: none; }
+  .ds-top > .ds-search { flex: 1 1 0; width: auto; min-width: 0; }
+  .ds-side { display: none; position: fixed; left: 0; bottom: 0; height: auto; z-index: var(--z-nav-mobile); border-right: 0; box-shadow: var(--shadow-popup); }
+  .ds-side.is-open { display: flex; animation: ds-slide-left var(--duration-sheet) var(--ease-sheet); }
+  .ds-side__collapse { display: none; }
+  .ds-side__close { display: inline-flex; margin-left: auto; }
+}
+/* phones: Quick actions is its icon only; "Updated" and the "/" hint are hidden, so the search keeps its room */
+@media (max-width: 600px) {
+  .ds-top, .ds-top__right { gap: var(--space-8); }
+  .ds-top { padding-left: var(--space-16); padding-right: var(--space-16); }
+  .ds-top__updated, .ds-top > .ds-search > kbd, .ds-top__right > .ds-btn > span { display: none; }
+  .ds-top__right > .ds-btn { width: var(--size-control); height: var(--size-control); padding: 0; }
+}
 
 /* ---------- Page header ---------- */
 /* 28 above; 24 from the bottom of the text to the first section (rendered as 12 padding + 12); controls centred on the text block */

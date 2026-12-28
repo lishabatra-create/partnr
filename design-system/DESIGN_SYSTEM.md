@@ -232,7 +232,7 @@ What the common steps are for:
 | `--size-icon-chip-sm/-chip/-chip-lg` | 28 / 32 / 34 | Small KPI icon chip / attention summary chip / main KPI icon chip. |
 | `--size-avatar-sm/md/lg/xl` | 28 / 32 / 40 / 64 | Table rows / side-nav profile / – / profile header. |
 | `--size-bar` / `--size-split` / `--size-dot` / `--size-mark` | 8 / 16 / 6 / 8 | Progress bar / split bar and "due by now" mark / tag dot / legend mark and group dot. |
-| `--size-sidenav` / `-collapsed` / `-brand` | 272 / 72 / 56 | Side nav. |
+| `--size-sidenav` / `-collapsed` / `-brand` | 272 / 72 / 60 | Side nav. The brand row is as tall as the top bar. |
 | `--size-topbar` | 60 | Top bar. |
 | `--size-search-global` | 440 | Top-bar search. |
 | `--size-popup-confirm/form/wide/table` | 400 / 560 / 800 / 1040 | Pop-up widths. |
@@ -278,7 +278,7 @@ CSS variables can't be used inside `@media`; use these numbers.
 | --- | --- |
 | ≥ 1101 | Desktop: pairs side by side; main KPIs 3 + 2. |
 | 1360 | Wide desktop. The 5 main KPIs stay 3 + 2. |
-| ≤ 1100 | Pairs and 2:3 rows stack; page header wraps (title above controls); main KPIs 2 per row. |
+| ≤ 1100 | Side nav starts collapsed (72); pairs and 2:3 rows stack; page header wraps (title above controls); main KPIs 2 per row. |
 | ≤ 820 | Side nav becomes a slide-in panel (z 120); content full width. Fact tiles 2 per row. |
 | ≤ 640 | Main KPIs 1 per row (12 apart); small KPIs 2 per row. |
 | ≤ 600 | Page side padding 16. |
@@ -541,20 +541,25 @@ Three styles, kept on purpose (decided 25 Dec): filter menu, single-choice list,
 ### 7.12 Navigation (`navigation.html`)
 
 **Side nav** (`.ds-side`): 272 wide (collapsed 72), white, 1px `#e9ecf1` on the right, full height, sticky.
-- **Brand row:** 56 tall, padding 0 12 0 20, 1px line under it. Partnr wordmark image 22 tall; collapse button at the right (32, radius 8, 16 icon `#6b7280`, hover `#f4f8ff`).
+- **Brand row:** 60 tall, the same as the top bar, so their lines meet (28 Dec; was 56). Padding 0 12 0 20, 1px line under it. Partnr wordmark image (`assets/partnr-wordmark.png`) 22 tall; collapse button at the right (32, radius 8, 16 icon `#6b7280`, hover `#f4f8ff`).
 - **Group label:** Heading S uppercase `#6b7280`, padding 8 24; 16 above from the second group on.
-- **Items:** list padding 0 12, 4 apart. Item 36 tall, padding 0 12, gap 12, radius 8, Body `#4b5563`, 16 icon `#4b5563`.
+- **Items:** list padding 0 12, 4 apart; 12 above when the list comes straight after the brand row (Home). Item 36 tall, padding 0 12, gap 12, radius 8, Body `#4b5563`, 16 icon `#4b5563`.
   - Hover `#f4f8ff`.
   - Selected (`aria-current="page"`): `#eef3fd`, text and icon `#2450a3`, weight 500, −0.02em.
   - Count pill at the right: 20 tall, padding 0 6, grey `#e9ecf1` / `#4b5563`; blue gradient with white text on the selected item.
 - **Settings:** its own list after the last group, 12 above, no group label (`.ds-side__list--settings`). Same item style.
 - **Profile card** at the bottom (padding 8 12 12): padding 10 12, gap 12, 1px `#e9ecf1`, radius 8. 32 avatar, name Small Strong over role Small `#4b5563`, 16 up-down chevron. Opens the profile menu.
 - **Collapsed:** 72 wide, icons only, centred; labels, counts and group words hidden.
-- At ≤ 820 it becomes a slide-in panel above the page (layer 120).
+- **821 to 1100:** starts collapsed; the collapse button expands it. This choice is kept apart from the one on wider screens.
+- **At ≤ 820** it is hidden and slides in from the left over the page (layer 120), 272 wide, with the side-sheet speed, shadow and scrim (`.ds-side.is-open`, `.ds-scrim--nav`, layer 110).
+  - Open: a 40 icon button with a three-line icon at the left of the top bar (`.ds-top__menu`).
+  - Close: the round × (`.ds-close.ds-side__close`) in the brand row, in place of the collapse button; a click outside; or Esc. It is always full width here, never collapsed.
 
 **Top bar** (`.ds-top`): 60 tall, white, 1px `#e9ecf1` under it, padding 10 24 9 28, sticky (layer 30).
 - Left: global search, 440 × 40, with a "/" keyboard hint.
 - Right, 12 apart: Quick actions (Small Secondary button with a lightning icon) · "Updated 15:50" (Small text-muted, padding 6 2 6 8) directly followed by a refresh icon button (24 × 30, 15 icon) · 40 icon buttons (alerts last, red count badge at top −8, right −8).
+- At ≤ 820: the menu button comes first, the search fills the room left, left padding 24.
+- At ≤ 600: side padding 16, gaps 8, Quick actions is a 40 × 40 icon (with an `aria-label`), and "Updated" and the "/" hint are hidden.
 
 **Page header** (`.ds-head`): see section 6.
 
@@ -781,9 +786,7 @@ These aren't defined in the current look. Nothing in this package invents them. 
 9. **Dark mode:** none.
 10. **Empty-state grey** `#f6f7fa` is used only there. Keep it, or use `#f1f3f7`?
 11. **Exit animations** for pop-ups, sheets and toasts: none today.
-12. **Side nav on phones:** the slide-in panel at ≤ 820 has no defined open/close control style in the new look.
-13. **Maximum content width** on very wide screens: none today. Should content stop growing at some width?
-14. **Toast placement with a side sheet open:** toasts sit above the sheet at the bottom right. Is that intended?
-15. **Logo files** aren't included in this package (the wordmark is 22 tall in the nav brand row).
-16. **Thresholds for green / yellow / red** on progress rows, rings and KPI status words: the rule (e.g. against "due by now") isn't defined anywhere visible.
-17. **Icons per nav item and per KPI:** the prototype uses specific icons, but there's no list of which icon means what. Pick from the Lucide set and keep them consistent.
+12. **Maximum content width** on very wide screens: none today. Should content stop growing at some width?
+13. **Toast placement with a side sheet open:** toasts sit above the sheet at the bottom right. Is that intended?
+14. **Thresholds for green / yellow / red** on progress rows, rings and KPI status words: the rule (e.g. against "due by now") isn't defined anywhere visible.
+15. **Icons per nav item and per KPI:** the prototype uses specific icons, but there's no list of which icon means what. Pick from the Lucide set and keep them consistent.
