@@ -225,7 +225,7 @@
   --size-dot: 6px;               /* dot inside tags */
   --size-mark: 8px;              /* legend mark, group-row dot */
   --size-sidenav: 272px;
-  --size-sidenav-collapsed: 72px;
+  --size-sidenav-collapsed: 64px;
   --size-sidenav-brand: 60px;    /* same as the top bar, so the two lines meet (28 Dec) */
   --size-topbar: 60px;           /* */
   --size-search-global: 440px;

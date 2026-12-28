@@ -1,11 +1,12 @@
 <!--
-COMPONENT: Side nav (expanded 272 / collapsed 72), Top bar (60), Page header, Breadcrumb
+COMPONENT: Side nav (expanded 272 / collapsed 64), Top bar (60), Page header, Breadcrumb
 Every desktop page = side nav on the left + a column holding the top bar and the page.
 The page header holds the title, one grey sentence under it, and on the right one row of controls:
 filter chips → period segmented control → 1×20 pipe → page buttons (all 8 apart).
 -->
 <style>
-/* ---------- Side nav ---------- */
+/* ---------- Side nav ----------
+   The expanded nav sets every position; the collapsed nav keeps them, so icons don't move. Only the avatar moves, 9 left, to sit centred under them. */
 .ds-side { position: sticky; top: 0; display: flex; flex-direction: column; width: var(--size-sidenav); height: 100vh; flex: none; overflow-y: auto;
   background: var(--color-surface); border-right: 1px solid var(--color-border-subtle); }
 .ds-side__brand { display: flex; align-items: center; gap: var(--space-8); height: var(--size-sidenav-brand); flex: none; padding: 0 var(--space-12) 0 var(--space-20);
@@ -15,7 +16,7 @@ filter chips → period segmented control → 1×20 pipe → page buttons (all 8
   border: 0; border-radius: var(--radius-control); background: none; color: var(--color-icon-muted); cursor: pointer; }
 .ds-side__collapse:hover { background: var(--color-surface-hover); }
 .ds-side__collapse > svg { width: var(--size-icon-sm); height: var(--size-icon-sm); }
-.ds-side__group { padding: var(--space-8) var(--space-24); font: var(--text-heading-s); letter-spacing: var(--tracking-heading-s); text-transform: uppercase; color: var(--color-text-muted); }
+.ds-side__group { padding: var(--space-8) var(--space-24); white-space: nowrap; font: var(--text-heading-s); letter-spacing: var(--tracking-heading-s); text-transform: uppercase; color: var(--color-text-muted); }
 .ds-side__group ~ .ds-side__group { padding-top: var(--space-16); }
 .ds-side__list { display: flex; flex-direction: column; gap: var(--space-4); padding: 0 var(--space-12); }
 .ds-side__item { display: flex; align-items: center; gap: var(--space-12); height: var(--size-nav-item); padding: 0 var(--space-12); border-radius: var(--radius-control);
@@ -39,15 +40,14 @@ filter chips → period segmented control → 1×20 pipe → page buttons (all 8
 .ds-side__profile b { font: var(--text-small-strong); color: var(--color-text-primary); }
 .ds-side__profile span { font: var(--text-small); letter-spacing: 0; color: var(--color-text-secondary); }
 .ds-side__profile > svg { width: var(--size-icon-sm); height: var(--size-icon-sm); color: var(--color-icon-muted); }
-/* collapsed: 72 wide, icons only, labels / counts / group words hidden */
+/* collapsed: 64 wide, icons only. Labels, counts and group words are hidden; every row keeps its height and place */
 .ds-side--collapsed { width: var(--size-sidenav-collapsed); }
 .ds-side--collapsed .ds-side__brand { padding: 0; justify-content: center; }
 .ds-side--collapsed .ds-side__brand > .logo, .ds-side--collapsed .label, .ds-side--collapsed .ds-side__count,
-.ds-side--collapsed .ds-side__profile > div, .ds-side--collapsed .ds-side__profile > svg { display: none; }
+.ds-side--collapsed .ds-side__profile > svg { display: none; }
+.ds-side--collapsed .ds-side__group, .ds-side--collapsed .ds-side__profile > div { visibility: hidden; overflow: hidden; white-space: nowrap; }
 .ds-side--collapsed .ds-side__collapse { margin: 0; }
-.ds-side--collapsed .ds-side__group { height: 0; padding: var(--space-8) 0; overflow: hidden; font-size: 0; }
-.ds-side--collapsed .ds-side__item { justify-content: center; padding: 0; }
-.ds-side--collapsed .ds-side__profile { justify-content: center; padding: var(--space-10) 0; border: 0; }
+.ds-side--collapsed .ds-side__profile { padding-left: calc(var(--space-4) - 1px); /* 4 with the line: centres the avatar */ padding-right: 0; border-color: transparent; background: none; }
 
 /* ---------- Top bar ---------- */
 .ds-top { position: sticky; top: 0; z-index: var(--z-topbar); display: flex; align-items: center; gap: var(--space-12); height: var(--size-topbar);
@@ -119,7 +119,7 @@ filter chips → period segmented control → 1×20 pipe → page buttons (all 8
     <div class="ds-side__brand"><button class="ds-side__collapse" aria-label="Expand menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg></button></div>
     <div class="ds-side__group">Home</div>
     <nav class="ds-side__list"><a class="ds-side__item" aria-current="page" aria-label="Overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg><span class="label">Overview</span></a></nav>
-    <div class="ds-side__bottom"><div class="ds-side__profile"><span class="ds-avatar ds-avatar--md">AK</span></div></div>
+    <div class="ds-side__bottom"><div class="ds-side__profile"><span class="ds-avatar ds-avatar--md">AK</span><div><b>Amit Kumar</b><span>Cluster Manager</span></div></div></div>
   </aside>
   <div style="flex:1;min-width:0;border:1px dashed var(--color-border-subtle)">
     <header class="ds-top" style="position:relative">

@@ -232,7 +232,7 @@ What the common steps are for:
 | `--size-icon-chip-sm/-chip/-chip-lg` | 28 / 32 / 34 | Small KPI icon chip / attention summary chip / main KPI icon chip. |
 | `--size-avatar-sm/md/lg/xl` | 28 / 32 / 40 / 64 | Table rows / side-nav profile / – / profile header. |
 | `--size-bar` / `--size-split` / `--size-dot` / `--size-mark` | 8 / 16 / 6 / 8 | Progress bar / split bar and "due by now" mark / tag dot / legend mark and group dot. |
-| `--size-sidenav` / `-collapsed` / `-brand` | 272 / 72 / 60 | Side nav. The brand row is as tall as the top bar. |
+| `--size-sidenav` / `-collapsed` / `-brand` | 272 / 64 / 60 | Side nav. The brand row is as tall as the top bar. |
 | `--size-topbar` | 60 | Top bar. |
 | `--size-search-global` | 440 | Top-bar search. |
 | `--size-popup-confirm/form/wide/table` | 400 / 560 / 800 / 1040 | Pop-up widths. |
@@ -278,7 +278,7 @@ CSS variables can't be used inside `@media`; use these numbers.
 | --- | --- |
 | ≥ 1101 | Desktop: pairs side by side; main KPIs 3 + 2. |
 | 1360 | Wide desktop. The 5 main KPIs stay 3 + 2. |
-| ≤ 1100 | Side nav starts collapsed (72); pairs and 2:3 rows stack; page header wraps (title above controls); main KPIs 2 per row. |
+| ≤ 1100 | Side nav starts collapsed (64); pairs and 2:3 rows stack; page header wraps (title above controls); main KPIs 2 per row. |
 | ≤ 820 | Side nav becomes a slide-in panel (z 120); content full width. Fact tiles 2 per row. |
 | ≤ 640 | Main KPIs 1 per row (12 apart); small KPIs 2 per row. |
 | ≤ 600 | Page side padding 16. |
@@ -540,7 +540,7 @@ Three styles, kept on purpose (decided 25 Dec): filter menu, single-choice list,
 
 ### 7.12 Navigation (`navigation.html`)
 
-**Side nav** (`.ds-side`): 272 wide (collapsed 72), white, 1px `#e9ecf1` on the right, full height, sticky.
+**Side nav** (`.ds-side`): 272 wide (collapsed 64), white, 1px `#e9ecf1` on the right, full height, sticky.
 - **Brand row:** 60 tall, the same as the top bar, so their lines meet (28 Dec; was 56). Padding 0 12 0 20, 1px line under it. Partnr wordmark image (`assets/partnr-wordmark.png`) 22 tall; collapse button at the right (32, radius 8, 16 icon `#6b7280`, hover `#f4f8ff`).
 - **Group label:** Heading S uppercase `#6b7280`, padding 8 24; 16 above from the second group on.
 - **Items:** list padding 0 12, 4 apart; 12 above when the list comes straight after the brand row (Home). Item 36 tall, padding 0 12, gap 12, radius 8, Body `#4b5563`, 16 icon `#4b5563`.
@@ -549,7 +549,7 @@ Three styles, kept on purpose (decided 25 Dec): filter menu, single-choice list,
   - Count pill at the right: 20 tall, padding 0 6, grey `#e9ecf1` / `#4b5563`; blue gradient with white text on the selected item.
 - **Settings:** its own list after the last group, 12 above, no group label (`.ds-side__list--settings`). Same item style.
 - **Profile card** at the bottom (padding 8 12 12): padding 10 12, gap 12, 1px `#e9ecf1`, radius 8. 32 avatar, name Small Strong over role Small `#4b5563`, 16 up-down chevron. Opens the profile menu.
-- **Collapsed:** 72 wide, icons only, centred; labels, counts and group words hidden.
+- **Collapsed:** 64 wide (28 Dec; was 72), icons only; labels, counts and group words hidden. The expanded nav sets the positions: icons and every row stay exactly where they are when the nav collapses, centred in the narrow nav. Only the avatar moves, 9 to the left, to sit centred under the icons (28 Dec, decided by the design owner).
 - **821 to 1100:** starts collapsed; the collapse button expands it. This choice is kept apart from the one on wider screens.
 - **At ≤ 820** it is hidden and slides in from the left over the page (layer 120), 272 wide, with the side-sheet speed, shadow and scrim (`.ds-side.is-open`, `.ds-scrim--nav`, layer 110).
   - Open: a 40 icon button with a three-line icon at the left of the top bar (`.ds-top__menu`).
