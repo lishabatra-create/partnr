@@ -389,6 +389,7 @@ Each entry gives: what it's for, variants and sizes, states, measurements, and w
 
 **Count badge** (`.ds-badge`): a number beside a nav item, tab or title.
 - 20 tall pill, min width 20, padding 0 6, `--text-badge`. Grey (`#e9ecf1` / `#4b5563`) by default.
+- After a card title or tab label: vertically centred on the words, 6 apart.
 - Blue gradient with white text: in the side nav only on the selected item; in tabs on **every** tab, selected or not.
 - Red (`--critical`) with Geist 500 12/16 (`--number-badge`) on the alerts icon button.
 - Three badge styles are kept on purpose (decided 25 Dec): nav and tab badges (Geist 12 with slightly spaced letters), the alerts badge (Geist 12, red), and the number badge in table cells (Geist 14 semibold, below).

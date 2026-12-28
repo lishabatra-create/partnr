@@ -544,6 +544,8 @@ h1, h2, h3, h4, p { margin: 0; }
   background: var(--color-surface); border: 1px solid var(--color-border-card); border-radius: var(--radius-control); box-shadow: var(--shadow-none); }
 .ds-card__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); min-height: 20px; }
 .ds-card__title { font: var(--text-heading-m); letter-spacing: var(--tracking-heading-m); color: var(--color-text-primary); }
+/* a count after the title: centred on the words, 6 apart, as in tabs */
+.ds-card__title:has(> .ds-badge) { display: flex; align-items: center; gap: var(--space-6); }
 .ds-card__actions { display: flex; align-items: center; gap: var(--space-8); }
 
 /* ---------- KPI card ---------- */
