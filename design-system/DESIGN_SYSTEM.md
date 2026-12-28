@@ -456,7 +456,7 @@ Each entry gives: what it's for, variants and sizes, states, measurements, and w
 - **Cell content:**
   - two lines (`.ds-cell-2`): Body Strong over Small text-secondary;
   - person (`.ds-person`): 28 avatar with cohort ring + two lines, 8 gap; All SEs rows are 72 tall;
-  - value / target (`.ds-vt`): `--number-table` + "/ 41" Body text-muted, 4 gap;
+  - value / target (`.ds-vt`): `--number-table` + "/ 41" Small text-muted in the number font, 4 gap (user, 29 Dec 2026; it was Body);
   - pace (`.ds-pace`): 72-wide bar + `--number-row` value, 8 gap;
   - tags (`.ds-tags`, 4 gap, no wrap);
   - row actions (`.ds-acts`, Small buttons, 8 gap);
