@@ -408,7 +408,7 @@ Each entry gives: what it's for, variants and sizes, states, measurements, and w
 - Two styles:
   - **Fill** (default): tinted background, no border. Use inside tables.
   - **Line** (`--line`): white with a 1px tinted border. Use in lists, cards, headers and side sheets.
-  - **Issue chips are always fill** (user, 29 Dec 2026): the red and yellow chips that say what is wrong with an SE, with a dot, also in lists, cards and side sheets. Other statuses there stay line.
+  - **Issue chips are always fill** (user, 29 Dec 2026): the red and yellow chips that say what is wrong with an SE, with a dot, also in lists, cards and side sheets. So are decision results in the Decisions side sheet (Approved, Rejected, Confirmed). Other statuses there stay line.
 - **Dot** (`--dot`): a 6 dot before the word, 4 gap. A dot means a status; no dot means a name or category (e.g. tier).
 - Colours: `--success`, `--warning`, `--danger`, `--info`, `--neutral` (see the status-word map in section 4).
 - **Beside a person's name** use the normal 24 line tags. Their cohort is a line tag too, in its cohort colour: `.ds-tag--line.ds-tag--dot.ds-tag--cohort-yellow` (`-blue`, `-orange`, `-green`), in sentence case ("Yellow cohort").
