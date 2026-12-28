@@ -413,6 +413,8 @@ a.ds-kpi:hover, button.ds-kpi:hover { border-color: var(--color-border-control-h
 
 .ds-scrim { position: fixed; inset: 0; z-index: var(--z-scrim-popup); background: var(--color-scrim-popup); backdrop-filter: blur(var(--blur-scrim)); animation: ds-fade var(--duration-fade); }
 .ds-scrim--sheet { z-index: var(--z-scrim-sheet); background: var(--color-scrim-sheet); }
+/* while a scrim is up the page behind it doesn't scroll; only the pop-up or side sheet does (user, 29 Dec 2026). The gutter keeps the page from shifting when its scrollbar goes */
+html:has(.ds-scrim:not([hidden]), dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
 
 .ds-popup { position: relative; z-index: var(--z-popup); display: flex; flex-direction: column; width: min(var(--size-popup-form), calc(100vw - 32px)); max-height: calc(100vh - 32px);
   overflow: hidden; background: var(--color-surface); border-radius: var(--radius-popup); box-shadow: var(--shadow-popup); animation: ds-pop var(--duration-popup) var(--ease-out); }

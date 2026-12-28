@@ -23,6 +23,7 @@ Go through this before you call any CM dashboard screen done. Every "no" is a fi
 - [ ] Every picked filter option shows as a chip on the line under the filters, followed by Clear all; the line wraps (§7.3).
 - [ ] Pop-ups: 400 / 560 / 800 / 1040 wide, radius 20, × to close, **no Cancel** (Log out included), main action last (§7.9).
 - [ ] Side sheets: 640 (880 only for a table that does not fit), square corners, everything in the body in a section with a title + bordered card, nothing loose (§7.9).
+- [ ] With a pop-up or side sheet open, the page behind doesn't scroll (§7.9).
 - [ ] Required fields have a red `*`; errors show a red border plus a reason under the field (§7.2).
 
 ## Type and colour

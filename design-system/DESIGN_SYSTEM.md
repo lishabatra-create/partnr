@@ -500,6 +500,8 @@ AI text says **why** in at most 3 lines. Each insight has exactly one button.
 
 ### 7.9 Pop-ups and side sheets (`overlay.html`)
 
+**The page behind doesn't scroll** (user, 29 Dec 2026): while a scrim is up (pop-up, side sheet, or the menu on a phone), only what is on top of it scrolls, also after it reaches its end. The page stays where it was when the scrim closes. `.ds-scrim` does this by itself. Dropdowns and menus without a scrim don't lock the page.
+
 **Pop-up** (`.ds-popup`): a short decision, a form, or a table opened from a page. Centred on a scrim.
 - Widths: confirm 400 (`--confirm`), form 560 (default), wide 800 (`--wide`, a wider form or a short table), table 1040 (`--table`); never wider than the window minus 32.
 - Box: white, radius 20, `--shadow-popup`. Scrim `rgba(15,30,70,.18)` with a 1.5px blur. Enters over 220ms; the scrim fades in over 200ms.
