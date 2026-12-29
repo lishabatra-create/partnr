@@ -236,6 +236,14 @@ The user asked for every action in the wireframes to be clickable, following the
 - Last month is compared on the same working days, up to the same time today (16:00). Last month per SE, and orders by source, are in `se-sales.json`; the SE page uses the same October figures.
 - Orders leave out cancelled and returned ones (client, 23 Dec 2026). To do on Orders: 2,388 counted, plus 105 cancelled and 28 returned, is 2,521 placed; replacements without Approve and Reject; SEs with many returns; places from the SEs' own orders (six dark stores are missing today); remove "How orders were placed", which is on Sales now.
 
+## Products (user, 29 Dec 2026)
+
+- Categories and Brands on Overview list every row, with no "Show all" button. All products lists everything, 50 per page, with the standard table footer.
+- Products card on Overview: Dropped first, then Selling most and Out of stock, 5 rows each. It sits above Categories and Brands. View all opens All products with the same list chosen (the Show filter).
+- Dropped is the client's ask from the 24 Dec call (1:10): products from last month's top 200 in the chosen places, down 5% or more, most money lost first, with their October rank. The sample has only 49 products, so all of them are in the top 200, and the rank uses 1 to 10 Oct because the sample has no full October.
+- What one SE sells belongs on SE detail. Products looks at many SEs together.
+- Not drawn yet, proposed to the user: products that most SEs in a city sell and some don't. Known problem: sales by dark store here don't match the SEs' own figures (the team total does).
+
 ## Making a change
 
 1. Edit `gen.py`, then run `python3 gen.py`. It writes `project/` and `prev/`.
