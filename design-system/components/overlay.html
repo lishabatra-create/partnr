@@ -1,10 +1,11 @@
 <!--
-COMPONENT: Pop-up (confirm 400 / form 560 / wide 800 / table 1040), Side sheet (640, wide 880), Toast, Menus (filter menu, dropdown list, profile menu), Details rows, Side-sheet sections
+COMPONENT: Pop-up (confirm 400 / form 560 / wide 800 / table 1040), Side sheet (640, wide 880), Toast, Menus (filter menu, dropdown list, profile menu), Details rows, Side-sheet sections, Tooltip
 Pop-up = a short decision, a form, or a list/table opened from a page. Centred, 20 corners, scrim behind.
 Side sheet = a case or record you work through; full height on the right, square corners.
 Toast = confirmation after an action, bottom right, 4.2 s.
 Menus: filter menu = pick several values (checkboxes). Single-choice list = pick one value from a dropdown field or a one-value filter; tick on the chosen one.
 The three menu styles are kept on purpose (decided 25 Dec). Profile menu = account and view switch.
+Tooltip = how a number is worked out, on an info icon beside it. Never for something the person must act on.
 -->
 <style>
 @keyframes ds-pop   { from { transform: translateY(10px) scale(.98); opacity: 0; } }
@@ -104,6 +105,17 @@ html:has(.ds-scrim:not([hidden]), dialog[open]) { overflow: hidden; scrollbar-gu
 .ds-pmenu__item--danger { color: var(--color-danger-text); }
 .ds-pmenu__sep { height: 1px; margin: 0; background: var(--color-border-subtle); }
 .ds-pmenu__label { padding: var(--space-4) var(--space-8); font: var(--text-heading-s); letter-spacing: 0; color: var(--color-text-secondary); } /* same size as Heading S, but not uppercase */
+/* Tooltip (29 Dec): an info icon beside a number; the box opens above it on hover, tap and keyboard focus */
+.ds-tip { position: relative; display: inline-flex; }
+.ds-tip__btn { display: inline-flex; padding: var(--space-4); border: 0; border-radius: var(--radius-option); background: none; cursor: pointer; color: var(--color-icon-muted); }
+.ds-tip__btn > svg { width: var(--size-icon-sm); height: var(--size-icon-sm); }
+.ds-tip__btn:hover, .ds-tip__btn:focus { color: var(--color-text-brand); }
+.ds-tip__box { position: absolute; z-index: var(--z-menu); bottom: calc(100% + var(--space-4)); left: 50%; transform: translateX(-50%); width: max-content; max-width: 260px; padding: var(--space-12);
+  border: 1px solid var(--color-border-subtle); border-radius: var(--radius-control); background: var(--color-surface); box-shadow: var(--shadow-popup);
+  font: var(--text-small); letter-spacing: 0; color: var(--color-text-primary); text-align: left; visibility: hidden; }
+.ds-tip__btn:hover + .ds-tip__box, .ds-tip__btn:focus + .ds-tip__box { visibility: visible; }
+.ds-tip__box ul { display: grid; gap: var(--space-4); margin: 0; padding: 0 0 0 var(--space-16); list-style: disc; }
+.ds-tip__box li::marker { color: var(--color-icon-muted); }
 </style>
 
 <!-- EXAMPLES (shown in place, without the fixed positioning) -->
@@ -149,7 +161,8 @@ html:has(.ds-scrim:not([hidden]), dialog[open]) { overflow: hidden; scrollbar-gu
     </div>
   </div>
 </div>
+<div class="ref-row" style="margin-top:96px;padding-left:48px;gap:4px"><b class="t-heading-l ds-num">23%</b><span class="ds-tip"><button type="button" class="ds-tip__btn" aria-label="How this is worked out" aria-describedby="ex-tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button><span class="ds-tip__box" role="tooltip" id="ex-tip" style="visibility:visible"><ul><li>Orders: 2 of 8</li><li>Visits: 2 of 7</li></ul></span></span></div>
 <div class="ref-row" style="margin-top:24px;flex-direction:column;align-items:flex-start">
-  <div class="ds-toast" style="animation:none"><span class="ds-toast__icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-toast__msg">Nudge sent to Prateek Jain</span><button class="ds-toast__action">View</button><span class="ds-toast__sep"></span><button class="ds-toast__x" aria-label="Dismiss"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="ds-toast"style="animation:none"><span class="ds-toast__icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-toast__msg">Nudge sent to Prateek Jain</span><button class="ds-toast__action">View</button><span class="ds-toast__sep"></span><button class="ds-toast__x" aria-label="Dismiss"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
   <div class="ds-toast ds-toast--error" style="animation:none"><span class="ds-toast__icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span><span class="ds-toast__msg">Add a message first</span><button class="ds-toast__x" aria-label="Dismiss"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
 </div>

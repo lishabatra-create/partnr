@@ -73,7 +73,7 @@ Each style is a composite token. Always set both: `font: var(--text-x); letter-s
 | Token | Weight / size / line | Tracking | Default colour | Where it's used |
 | --- | --- | --- | --- | --- |
 | `--text-display-l` | 500 24/36 | −0.04em | text-primary | Page title (one per page). |
-| `--text-heading-l` | 500 20/28 | −0.02em | text-primary | Only the date or week between the arrows above a calendar. Not for section titles (28 Dec 2026). |
+| `--text-heading-l` | 500 20/28 | −0.02em | text-primary | The date or week between the arrows above a calendar, and numbers and times in large fact tiles (`.ds-facts--lg`, 29 Dec 2026). Not for section titles (28 Dec 2026). |
 | `--text-heading-m` | 500 16/20 | −0.01em | text-primary | Every section title, inside a card or above a group of cards; table titles, AI card title, AI insight heading, Needs your attention title, person name in a profile header (tracking 0 there). |
 | `--text-popup-title` | 500 16/20 | 0 | text-primary | Pop-up and side-sheet header title. |
 | `--text-heading-s` | 500 12/16, UPPERCASE | 0.05em (0.6px) | text-secondary | KPI labels, table headers, side-nav group labels (text-muted there). |
@@ -548,6 +548,14 @@ Three styles, kept on purpose (decided 25 Dec): filter menu, single-choice list,
 - Optional action link (Body Strong `#2450a3`), then a 1 × 20 separator, then a 24 close button.
 - Message pattern: past tense plus object ("Nudge sent to Prateek Jain"). Errors say what to do ("Add a message first").
 
+### 7.11b Tooltip (`overlay.html`)
+**Purpose:** show how a number is worked out, without taking up space on the page (`.ds-tip`).
+- Trigger: a 16 info icon `#6b7280` in a 24 button beside the number, 4 apart; `#2450a3` while open. The button has an `aria-label`.
+- Opens on hover, tap and keyboard focus. Escape closes it.
+- Box: white, 1px `#e9ecf1`, radius 8, `--shadow-popup`, padding 12, at most 260 wide, 4 above the icon. Text Small `#111318`.
+- More than one part: bullet points, one per line, 4 apart ("Orders: 2 of 8").
+- Never for something the person must act on.
+
 ### 7.12 Navigation (`navigation.html`)
 
 **Side nav** (`.ds-side`): 272 wide (collapsed 64), white, 1px `#e9ecf1` on the right, full height, sticky.
@@ -587,10 +595,10 @@ Three styles, kept on purpose (decided 25 Dec): filter menu, single-choice list,
 - Copy: title says what's empty ("No SEs match"); the line says how to get results ("Pick another filter, clear a list filter or search."). For "all clear" states, say so plainly ("Nothing needs you right now").
 
 **Profile header** (`.ds-profile`): top of a person's page.
-- Card radius 8, 1px `#e8ebf1`, no shadow, overflow hidden. Band across the top: 88 tall, brand gradient (`#9fb8ee → #2450a3`, left to right).
-- Actions in the band, top 24, right 16, 12 apart: 40 icon buttons and one 40 Secondary button, all white.
-- Main row: padding 104 24 16 (88 band + 16); 64 avatar with cohort ring, then 16 gap, then name (500 16/20) over line tags (8 apart, 8 below the name).
-- Fact tiles: 16 below, a 4-column grid, gap 16, padding 16 24 (2 columns at ≤ 820). Each tile: `#f4f8ff`, radius 8, padding 16, centred; label Small text-muted, value Body Strong, 8 apart.
+- Card radius 8, 1px `#e8ebf1`, no shadow. No blue band (removed 29 Dec 2026).
+- Actions in the same row as the avatar and name, at the right, 12 apart: 40 icon buttons and one 40 Secondary button. At ≤ 640 they go under the name.
+- Main row: padding 24 24 0; 64 avatar with cohort ring, then 16 gap, then name (500 16/20) over line tags (8 apart, 8 below the name).
+- Fact tiles: a 4-column grid, gap 16, padding 24 (2 columns at ≤ 820). Each tile: `#f4f8ff`, radius 8, padding 16, centred; label Small text-muted, value Body Strong, 8 apart. When the tiles hold numbers and times (an SE’s page), add `.ds-facts--lg`: values are Heading L (20; 29 Dec 2026). Tiles with words, such as owner or dark store, stay at 14. A value can have a tooltip beside it (`.ds-fact__value`, see 7.11b).
 
 ---
 
@@ -751,6 +759,8 @@ Places where the prototype disagreed with itself, and what was decided on 25 Dec
 - **History list added (28 Dec, asked for by the design owner)**: it was in the built dashboard's side sheets but missing here. The line between the dots follows the design owner's picture; the dashboard has only the dots.
 - **Section titles are one size (28 Dec, decided by the design owner)**: 16 (Heading M) inside a card and above a group of cards, because a group of cards is a section too. Titles outside a card were 20.
 - **Side sheets are only title + card sections (28 Dec, decided by the design owner)**: everything in the body goes in a section with a title and a card, including tags, advice, notes and fields.
+- **Tooltip added, and fact tiles with numbers and times are 20 (29 Dec, approved by the design owner)**: the built dashboard has only browser tooltips, and its fact tile values are 14.
+- **Profile header has no blue band (29 Dec, decided by the design owner)**: the photo, name, tags and buttons are in one row. The built dashboard still has the band with the buttons in it.
 - **C16: the cohort tag colours are used everywhere**, including list rings, the profile-header ring and the cohort tag beside a name (which used to be green for every cohort).
 - **C9: danger buttons are flat red everywhere**, Log out included.
 - **C28: no View buttons on rows.** The row opens the detail. On the dashboard, the discrepancy rows on Incentives & Payouts aren't clickable yet, so make them clickable before removing their View buttons.
@@ -790,7 +800,7 @@ These aren't defined in the current look. Nothing in this package invents them. 
 1. **Loading:** no spinner, loading button, skeleton or page-loading style in the new look (only an older shimmer animation exists).
 2. **Page-level error:** no error banner or "couldn't load" state for a card or page.
 3. **Focus ring:** only inputs have one (`#2450a3` border + 3px `#e3ebfb`). Buttons, links, tabs, chips, nav items and rows have no visible keyboard focus.
-4. **Tooltip and popover** in the new look (only browser tooltips exist).
+4. **Popover** in the new look. (Tooltip: settled 29 Dec, 7.11b.)
 5. **Date picker, radio buttons, file upload:** not in the prototype.
 6. **Disabled states** for tabs, segments, nav items, KPI cards and menu options; an **indeterminate** checkbox.
 7. **Pressed (active) state** for anything other than buttons.

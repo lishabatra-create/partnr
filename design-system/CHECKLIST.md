@@ -52,4 +52,4 @@ Go through this before you call any CM dashboard screen done. Every "no" is a fi
 - [ ] Icon-only buttons have an `aria-label` (§8).
 - [ ] A toast confirms each action (past tense) (§7.11).
 - [ ] Checked at 1440, 1100 and 820 wide: pairs stack at ≤ 1100, nav slides in at ≤ 820 (§5).
-- [ ] Nothing used that's listed under Open questions (loading, focus ring, tooltip…) without a decision (§14).
+- [ ] Nothing used that's listed under Open questions (loading, focus ring, popover…) without a decision (§14).
