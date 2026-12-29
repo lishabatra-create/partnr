@@ -7532,7 +7532,7 @@ button.tsx-c:focus-visible{outline:2px solid #2450a3;outline-offset:2px}
         const v = Math.max(0, 20 - vDone), c = Math.max(0, 20 - cDone);
         if (!v && !c) return null;
         const parts = [v ? `${v} ${v === 1 ? "visit" : "visits"}` : "", c ? `${c} ${c === 1 ? "call" : "calls"}` : ""].filter(Boolean).join(" and ");
-        return { title: `${parts} not done`, sub: "They move to tomorrow’s plan. Your CM can see this." };
+        return { title: `${parts} not done`, sub: "Finish them to check out." };
       } catch { return null; }
     };
   } catch {}
@@ -9639,31 +9639,25 @@ html body #root .se-roll p.se-roll-n{margin:4px 0 12px;font-size:13px;line-heigh
   function EndDay() {
     const { state: s } = oe();
     const [open, setOpen] = y.useState(null);
-    const [why, setWhy] = y.useState({});
     const [more, setMore] = y.useState({});
-    const [roll, setRoll] = y.useState(null);
     useDemo();
-    y.useEffect(() => { const f = (ev) => { if (ev.detail && ev.detail.close) { setOpen(null); setRoll(null); return; } setOpen({ done: ev.detail && ev.detail.done }); setWhy({}); setMore({}); setRoll(null); }; window.addEventListener("se-eod", f); return () => window.removeEventListener("se-eod", f); }, []);
+    y.useEffect(() => { const f = (ev) => { if (ev.detail && ev.detail.close) { setOpen(null); return; } setOpen({ done: ev.detail && ev.detail.done }); setMore({}); }; window.addEventListener("se-eod", f); return () => window.removeEventListener("se-eod", f); }, []);
     if (!open) return null;
     const tasks = eodTasks(s);
     const sum = eodSum(s);
-    const left = tasks.filter((t) => !why[t.id]).length;
     const dayL = new Date(s.clock).toLocaleDateString("en-IN", { day: "numeric", month: "short" });
     const timeL = new Date(s.clock).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" });
-    const close = () => { setOpen(null); setRoll(null); };
-    const checkOut = () => { try { open.done ? open.done() : window.__seDispatch({ type: "CHECK_OUT", at: new Date(s.clock).getTime() }); } catch {} setRoll(tasks.map((t) => ({ ...t, why: why[t.id] }))); };
+    const close = () => setOpen(null);
     const group = (kind, label) => {
       const list = tasks.filter((t) => t.kind === kind);
       if (!list.length) return null;
       const shown = more[kind] ? list : list.slice(0, 3);
-      const setAll = (r) => { const n = { ...why }; list.forEach((t) => { n[t.id] = r; }); setWhy(n); };
       return h("div", { className: "se-eod-g" },
         h("div", { className: "se-eod-gh" }, h("b", null, `${label} (${list.length})`)),
-        shown.map((t) => h("div", { key: t.id, className: "se-eod-r" }, h("b", null, t.name),
-          h(ESel2, { value: why[t.id] || "", onChange: (v) => setWhy({ ...why, [t.id]: v }), ph: "Pick a reason", opts: EOD_REASONS }))),
+        shown.map((t) => h("div", { key: t.id, className: "se-eod-r" }, h("b", null, t.name))),
         list.length > 3 && h("button", { className: "se-eod-more", onClick: () => setMore({ ...more, [kind]: !more[kind] }) }, more[kind] ? "Show less" : `Show all ${list.length}`));
     };
-    /* 22 Dec designer: all tasks done -> a pop-up, not a screen. Missed tasks keep the screen with reasons. */
+    /* 22 Dec designer: all tasks done -> a pop-up, not a screen. 30 Dec designer: with visits or calls left, the SE can't check out; the screen lists them. */
     if (!tasks.length) return h("div", { className: "sdm-scrim se-eodpop", role: "dialog", "aria-modal": "true", "aria-label": "End your day" },
       h("div", { className: "sdm" },
         h("div", { className: "sdm-top" }, h("span", null), h("button", { className: "sdm-x", "aria-label": "Close", onClick: close }, svg("M18 6 6 18M6 6l12 12", 18))),
@@ -9686,28 +9680,18 @@ html body #root .se-roll p.se-roll-n{margin:4px 0 12px;font-size:13px;line-heigh
           h("span", null, h("b", { className: "tnum" }, sum.ord), h("small", null, "Orders")),
           h("span", null, h("b", { className: "tnum" }, kfmt(sum.gmv)), h("small", null, "Sales"))),
         tasks.length ? h(y.Fragment, null,
-          h("div", { className: "se-eod-h" }, h("b", null, "Reasons for pending tasks"), h("small", { className: left ? "" : "ok" }, left ? `${tasks.length - left} of ${tasks.length} done` : "All done")),
+          h("div", { className: "se-eod-h" }, h("b", null, "Still to finish"), h("small", null, `${tasks.length} left`)),
           group("Visit", "Visits"), group("Call", "Calls"))
           : h("div", { className: "se-eod-none" }, svg("M20 6 9 17l-5-5", 18), "All tasks done today. Nothing is pending."),
       ),
       h("div", { className: "se-eod-foot" },
-          h("p", null, left ? "Pick a reason for every task to check out." : `Check-out time ${timeL} will be saved. You can't undo this today.`),
-          h("button", { className: "btn primary block", disabled: !!left, onClick: checkOut }, "Check out for today")),
-
-      roll && h("div", { className: "sdm-scrim", role: "dialog", "aria-modal": "true", "aria-label": "Moved to tomorrow" },
-        h("div", { className: "sdm se-cmp-form se-roll" },
-          h("span", { className: "se27-roll-i" }, svg(["M8 2v4", "M16 2v4", "M3 10h18", "M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z", "m10 15 2 2 4-4"], 26)),
-          h("h3", null, roll.length ? "Pending tasks will be moved" : "All tasks done today"),
-          h("p", { className: "se-roll-n" }, roll.length ? "Visits and calls not done today will be moved to your next beat plans." : "You finished everything today. Good work."),
-          roll.length > 0 && h("div", { className: "se27-roll-c" },
-            h("span", null, h("b", { className: "tnum" }, roll.filter((t) => t.kind === "Visit").length), h("small", null, "Visits")),
-            h("span", null, h("b", { className: "tnum" }, roll.filter((t) => t.kind !== "Visit").length), h("small", null, "Calls"))),
-          h("button", { className: "btn primary block", style: { marginTop: 14 }, onClick: close }, "Okay, got it"))));
+          h("p", null, "Finish every visit and call to check out."),
+          h("button", { className: "btn primary block", onClick: () => { close(); location.hash = "#/beat"; } }, "Go to beat plan")));
   }
   const demoEod = () => [{
-    title: "End of day · reasons and rollover",
+    title: "End of day · check out",
     items: [
-      ["5 tasks not done", () => { set({ eod: "few" }); window.SE22.toEvening(); location.hash = "#/profile"; setTimeout(() => window.dispatchEvent(new CustomEvent("se-eod", { detail: {} })), 700); }],
+      ["5 tasks left", () => { set({ eod: "few" }); window.SE22.toEvening(); location.hash = "#/profile"; setTimeout(() => window.dispatchEvent(new CustomEvent("se-eod", { detail: {} })), 700); }],
       ["Nothing pending", () => { set({ eod: "none" }); window.SE22.toEvening(); location.hash = "#/profile"; setTimeout(() => window.dispatchEvent(new CustomEvent("se-eod", { detail: {} })), 700); }],
       ["Real data", () => set({ eod: null })],
     ],
@@ -10498,8 +10482,8 @@ html body #root .ms-card .ms-b::after{content:"";width:6px;height:6px;border-rig
       { id: "13C", name: "Off the plan", steps: [NB("13C-1", "Visit outside the plan, nudge, back to plan or reason, CM told")] }],
       states: [["Nudges · centre & messages", ["Notifications loading", "Notifications fail to load"]], ["Nudges · B. Plan & customer", ["Important new customer call", "Scheduled call still pending", "Special offer available today"]], ["Nudges · C. Targets & incentives (Yellow)", ["10% of target done", "Yellow gate locked", "Target achieved"]], ["Nudges · E. Manager", ["Personal manager message", "Repeated nudges ignored"]]] },
     { m: 14, name: "End of day", flows: [
-      { id: "14A", name: "Check out", steps: [R("14A-1", "Profile, check out for today", "/profile"), S("14A-2", "End your day: reasons, then moved to tomorrow", "End of day · reasons and rollover", "5 tasks not done")] }],
-      states: [["End of day · reasons and rollover", ["Nothing pending"]]] },
+      { id: "14A", name: "Check out", steps: [R("14A-1", "Profile, check out for today", "/profile"), S("14A-2", "End your day: finish what is left first", "End of day · check out", "5 tasks left")] }],
+      states: [["End of day · check out", ["Nothing pending"]]] },
     { m: 15, name: "Profile", flows: [
       { id: "15A", name: "My profile", steps: [R("15A-1", "Profile", "/profile"), R("15A-2", "Settings", "/settings")] },
       { id: "15B", name: "Parts request", steps: [R("15B-1", "Requests list", "/requests/parts"), R("15B-2", "New request", "/requests/parts/new")] },
@@ -10718,8 +10702,8 @@ html body #root .ms-card .ms-b::after{content:"";width:6px;height:6px;border-rig
       b22Merge("13C")],
       states: [["Nudges · centre & messages", ["Notifications loading", "Notifications fail to load"]], ["Nudges · B. Plan & customer", ["Important new customer call", "Scheduled call still pending", "Special offer available today"]], ["Nudges · C. Targets & incentives (Yellow)", ["10% of target done", ["Yellow gate locked", "Gate still locked"], "Target achieved"]], ["Nudges · E. Manager", ["Personal manager message", "Repeated nudges ignored"]]] },
     { m: 14, flows: [
-      { id: "14A", name: "Check out", steps: [R("14A-1", "Profile, check out for today", "/profile"), S("14A-2", "End your day: reasons, then moved to tomorrow", "End of day · reasons and rollover", "5 tasks not done")] }],
-      states: [["End of day · reasons and rollover", ["Nothing pending"]]] },
+      { id: "14A", name: "Check out", steps: [R("14A-1", "Profile, check out for today", "/profile"), S("14A-2", "End your day: finish what is left first", "End of day · check out", "5 tasks left")] }],
+      states: [["End of day · check out", ["Nothing pending"]]] },
     { m: 15, flows: [
       { id: "15A", name: "Settings", steps: [R("15A-1", "Settings", "/settings")] },
       { id: "15B", name: "Parts request", steps: [R("15B-1", "Requests list", "/requests/parts"), R("15B-2", "New request", "/requests/parts/new")] },
@@ -11047,7 +11031,7 @@ html body #root .bh-note button{margin-left:auto;flex:none;height:30px;padding:0
 html body #root .bh-empty{margin-top:14px;padding:28px 16px;text-align:center;background:#fff;border:1px solid #E6E9F0;border-radius:14px;font-size:13px;color:#6B7280}
 html body #root .bh-empty b{display:block;margin-bottom:4px;font-size:15px;font-weight:600;color:#111318}
 html body #root .bh-ph{margin:14px 2px 0;font-size:12px;color:#9CA3AF}`; document.head.appendChild(sb); }
-  const BH_REASON = ["Shop was closed", "Owner not available", "Ran out of time", "Mechanic asked to come later"];
+  const BH_REASON = ["Shop was closed", "Owner not available", "Mechanic asked to come later"];
   const BH_CALL = ["No answer", "Switched off", "Asked to call later"];
   const bhRand = (seed) => { let x = seed % 2147483647; if (x <= 0) x += 2147483646; return () => (x = (x * 16807) % 2147483647) / 2147483647; };
   const bhKey = (d) => { const x = new Date(d); return x.getFullYear() * 10000 + (x.getMonth() + 1) * 100 + x.getDate(); };
@@ -11063,17 +11047,17 @@ html body #root .bh-ph{margin:14px 2px 0;font-size:12px;color:#9CA3AF}`; documen
     let hh = 9, mm = 15;
     const visits = Array.from({ length: nV }, (_, i) => {
       const m = pick(), x = r();
-      const st = x < 0.72 ? "done" : x < 0.84 ? "skip" : x < 0.93 ? "resc" : "miss";
+      const st = x < 0.88 ? "done" : "skip";
       const t = bhFmtT(hh, mm); mm += 14 + Math.floor(r() * 12); while (mm >= 60) { mm -= 60; hh++; }
       const ord = st === "done" && r() < 0.55 && m.segment !== "never" ? Math.round((1200 + r() * 4200) / 50) * 50 : 0;
       return { k: `v${i}`, m, t: st === "done" ? t : "", name: m.name, sub: [m.owner, m.area].filter(Boolean).join(" · "), st,
-        line: st === "done" ? (ord ? `Order ₹${ord.toLocaleString("en-IN")} · ${12 + Math.floor(r() * 18)} min` : `No order · ${8 + Math.floor(r() * 12)} min`) : st === "skip" ? `Couldn't check in: ${BH_REASON[Math.floor(r() * BH_REASON.length)]}` : st === "resc" ? `Moved to ${nextL}` : "Not visited. Moved to the next plan" };
+        line: st === "done" ? (ord ? `Order ₹${ord.toLocaleString("en-IN")} · ${12 + Math.floor(r() * 18)} min` : `No order · ${8 + Math.floor(r() * 12)} min`) : `Couldn't check in: ${BH_REASON[Math.floor(r() * BH_REASON.length)]}` };
     });
     const calls = Array.from({ length: nC }, (_, i) => {
       const m = pick(), x = r();
-      const st = x < 0.65 ? "done" : x < 0.82 ? "skip" : x < 0.92 ? "resc" : "miss";
+      const st = x < 0.83 ? "done" : "skip";
       return { k: `c${i}`, m, t: st === "done" ? bhFmtT(11 + Math.floor(i * 1.2), Math.floor(r() * 59)) : "", name: m.name, sub: [m.owner, m.area].filter(Boolean).join(" · "), st,
-        line: st === "done" ? `Connected · ${1 + Math.floor(r() * 6)} min${r() < 0.4 ? " · follow-up set" : ""}` : st === "skip" ? BH_CALL[Math.floor(r() * BH_CALL.length)] : st === "resc" ? `Moved to ${nextL}` : "Not called" };
+        line: st === "done" ? `Connected · ${1 + Math.floor(r() * 6)} min${r() < 0.4 ? " · follow-up set" : ""}` : BH_CALL[Math.floor(r() * BH_CALL.length)] };
     });
     return { visits, calls };
   };
@@ -12886,38 +12870,7 @@ html body #root .ndp .evp-b.se22-ndl{display:block;margin:6px 0 14px;white-space
   const SKC22 = ["Mechanic asked to call later", "Number not working", "Spoke today already", "Visiting the shop instead", "Other work from my CM"];
   window.SE22Skipped = (kind, mid) => (st.skip22 || []).some((x) => x.kind === kind && x.mid === mid);
   window.SE22SkipRows = (kind) => (st.skip22 || []).filter((x) => x.kind === kind).map((x, i) => { const m = Pe[x.mid] || {}; const t = new Date(x.at); return { k: `sk22-${kind}-${i}`, t: bhFmtT(t.getHours(), t.getMinutes()), name: m.name, sub: [m.owner, m.area].filter(Boolean).join(" · "), st: "skip", line: `Skipped: ${x.reason}` }; });
-  /* the three-dot menu is gone (designer, 20 Dec): tapping the card opens the profile */
-  function Skip22({ t0, s }) {
-    const { dispatch } = oe();
-    const toast = Xe();
-    const nav = we();
-    const [r, setR] = y.useState(t0.pre || "");
-    const m = Pe[t0.mid] || {};
-    const live = (s.visits || []).find((v) => v.id === s.activeVisitId && v.checkInAt);
-    const mand = (st.mand22 || []).includes(t0.mid);
-    const what = t0.kind === "call" ? "call" : "visit";
-    const close = () => set({ sk22: null });
-    if (live || mand) {
-      const lm = live ? (Pe[live.mechanicId] || {}) : null;
-      return h(Vt, { open: true, onClose: close, className: "vf-sheet", title: `Skip this ${what}`, sub: m.name,
-        footer: live ? h("button", { className: "btn primary block", onClick: () => { close(); nav("/visit"); } }, "Back to visit") : h("button", { className: "btn primary block", onClick: close }, "OK") },
-        h("div", { className: "se22-blk" }, h("span", { className: "pj-bigicon" }, svg(["M7 11V7a5 5 0 0 1 10 0v4", "M5 11h14v10H5z"], 26)),
-          h("b", null, live ? "Finish your visit first" : "This task is from your CM"),
-          h("p", null, live ? `You can't skip a task during a visit. Finish the visit at ${lm.name}, then try again.` : "Tasks from your CM can't be skipped. Call your CM if you can't do it today.")));
-    }
-    const list = t0.kind === "call" ? SKC22 : SKV22;
-    const go = () => {
-      if (t0.kind !== "call" && t0.oppId) dispatch({ type: "SKIP_OPP", oppId: t0.oppId, reason: r });
-      set({ skip22: [...(st.skip22 || []), { kind: t0.kind, mid: t0.mid, reason: r, at: s.clock }], sk22: null });
-      dispatch({ type: "DEMO_SET", patch: { sk22at: Date.now() } });
-      toast(`${what === "call" ? "Call" : "Visit"} skipped. Your CM will see the reason.`);
-    };
-    return h(Vt, { open: true, onClose: close, className: "vf-sheet", title: `Skip this ${what}`, sub: `${m.name || ""} · ${m.owner || ""}`,
-      footer: h("button", { className: "btn primary block", disabled: !r, onClick: go }, `Skip ${what}`) },
-      h("div", { className: "se22-f", style: { marginTop: 0 } }, lab22("Why are you skipping it?", true),
-        h("div", { className: "se17-list", role: "radiogroup" }, list.map((x) => h("button", { key: x, role: "radio", "aria-checked": r === x, className: `se17-row ${r === x ? "on" : ""}`, onClick: () => setR(x) }, h("span", { className: "se17-radio" }), h("span", { className: "grow" }, x))))),
-      h("p", { className: "se22-note" }, "Your CM will see the reason. The task moves out of today's plan."));
-  }
+  /* a task can't be skipped (designer, 30 Dec): the Skip sheet is gone */
 
   /* ---------- 5. Off-plan nudge (SE-102 / SE-50) ---------- */
   /* placeholder list until the client confirms it */
@@ -13000,7 +12953,7 @@ html body #root .ndp .evp-b.se22-ndl{display:block;margin:6px 0 14px;white-space
       mn && mm && h(Vt, { open: true, onClose: () => set({ mn22: null }), className: "vf-sheet", title: mm.name, sub: `${mm.owner} · ${mm.area}` },
         h("div", { className: "se22-menu" },
           h("button", { onClick: () => { set({ mn22: null }); nav(`/mechanics/${mn.mid}`); } }, svg(["M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2", "M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"], 20), "Open profile"))),
-      st.rp33 && window.SE33Reply && h(window.SE33Reply, {}), st.sk22 && h(Skip22, { key: JSON.stringify(st.sk22), t0: st.sk22, s }),
+      st.rp33 && window.SE33Reply && h(window.SE33Reply, {}), 
       h(LocSent121), window.SE82Loc && h(window.SE82Loc),
       off && h(OffPlan22, { key: v.id + (st.op22esc || "") + (st.op22sent || ""), v, s }));
   };
@@ -13705,7 +13658,6 @@ html body #root .se23-help{display:flex;flex-direction:column;gap:10px}
         put(f5d, S("5D-0", "From Home: See full plan", "Home · states", "Normal", { at: "/", then: [{ w: 500 }, { s: ".is-home .bp-hero", pos: "start" }, { w: 300 }, { c: ".is-home .se23-plink" }] }));
         f5d.steps = [f5d.steps.find((x) => x.id === "5D-0"), ...f5d.steps.filter((x) => x.id !== "5D-0")];
         put(f5d, S("5D-3", "Tomorrow: follow-ups planned", "Beat plan · page", "Follow-ups on a later day", { then: [{ w: 700 }, { f: () => { const b = [...document.querySelectorAll(".device-screen .bh-strip button")].find((x) => /Fri\s*23/.test(x.innerText || "")); b && b.click(); } }] }));
-        put(f5d, S("5D-4", "Tasks moved from yesterday", "Beat plan · page", "Tasks moved from yesterday"));
       }
       /* 6: garage step has 3 photos; finish visit has no outcome picker */
       FLOWS.forEach((M0) => M0.flows.forEach((f) => f.steps.forEach((x) => { if (x.id === "6A-6") x.t = "Garage details and 3 photos"; })));
