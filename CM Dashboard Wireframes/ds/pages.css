@@ -538,7 +538,11 @@
 #c #kc { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 #c #kc .ds-kpi { grid-column: auto; }
 #c #kc .ds-kpi__vs { white-space: normal; }
-@media (max-width: 1100px) { #c #kc { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* every label on one line (user, 30 Dec 2026): a narrow card gives the icon's room to the text; two in a row up to 1216. A phone may wrap */
+#c #kc .ds-kpi { container-type: inline-size; }
+@media (min-width: 481px) { #c #kc .ds-kpi__label { white-space: nowrap; } }
+@container (max-width: 212px) { #c #kc .ds-kpi__icon { display: none; } }
+@media (max-width: 1216px) { #c #kc { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 #c #tb .t .fx { border-top: 0; }
 #c #tb td > .ds-person { padding-left: var(--space-4); }
 #c .ds-fact .ds-person { margin-block: calc(-1 * var(--space-4)); }
