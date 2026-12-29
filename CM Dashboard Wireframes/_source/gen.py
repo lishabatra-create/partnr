@@ -159,10 +159,9 @@ def item(n,place,red,amb,calls=''):  # the issues of one SE on Home; pages/wf.js
     HCHIP[n]=C
     HCALLS[n]=next((t for t,_ in C if t.startswith('Calls')),'')
     assert RS[n]['store']==place,(n,place)
-    kd='safe' if 'Safety' in why else 'in' if re.search('Not checked in|Absent',why) else 'act' if 'No activity' in why else 'susp' if re.search(' in 5 minutes| under 5 minutes',red[0]) else 'low'
+    kd='in' if re.search('Not checked in|Absent',why) else 'act' if 'No activity' in why else 'susp' if re.search(' in 5 minutes| under 5 minutes',red[0]) else 'low'
     HKIND[n]=kd
-    if kd=='safe':HCHIP[n]=[c for c in C if 'Safety' in c[0]]  # nothing else matters until they are safe (user, 29 Dec 2026)
-for a_ in [('Ravi Chauhan','Noida Sector 63',['Safety incident'],['7 visits open'],'Calls 1 of 10'),
+for a_ in [('Ravi Chauhan','Noida Sector 63',['calls 1 of 10'],['7 visits open']),
 ('Neha Verma','Okhla',['No activity since 11:25','calls 0 of 11'],['Partnr GMV ₹0 today']),
 ('Aarti Rana','Noida Sector 18',['Not checked in','3 priority visits missed'],['calls 0 of 8']),
 ('Ritu Khan','Okhla',['No activity for 2 h 10 min','November 57% of target'],['4 visits under 5 minutes','fair workdays 2 of 7'],'Calls 0 of 9'),
@@ -180,12 +179,12 @@ for a_ in [('Ravi Chauhan','Noida Sector 63',['Safety incident'],['7 visits open
 # when each case was raised, in minutes from midnight today (Tue 10 Nov); yesterday is below zero. The CM has 24 hours from then (to confirm with Sparsh)
 at_=lambda h,d=0:d*1440+int(h[:2])*60+int(h[3:])
 # the tab each issue belongs to. An SE shows under every tab one of their issues belongs to (user, 29 Dec 2026)
-def tab_(t):return 'safe' if 'Safety' in t else 'in' if re.search('Not checked in|Absent',t) else 'act' if 'No activity' in t else 'susp' if re.search('(in|under) 5 minutes',t) else 'low'
-RAISED={'Ravi Chauhan':at_('15:35'),'Rakesh Yadav':at_('10:30',-1),'Aarti Rana':at_('10:30'),'Shalini Sehrawat':at_('10:30'),'Neha Verma':at_('13:25'),'Ritu Khan':at_('15:50'),'Sunil Chauhan':at_('18:00',-1),'Prateek Jain':at_('14:45'),'Aakash Jain':at_('14:45'),'Vikas Kapoor':at_('14:45'),
+def tab_(t):return 'in' if re.search('Not checked in|Absent',t) else 'act' if 'No activity' in t else 'susp' if re.search('(in|under) 5 minutes',t) else 'low'
+RAISED={'Ravi Chauhan':at_('14:45'),'Rakesh Yadav':at_('10:30',-1),'Aarti Rana':at_('10:30'),'Shalini Sehrawat':at_('10:30'),'Neha Verma':at_('13:25'),'Ritu Khan':at_('15:50'),'Sunil Chauhan':at_('18:00',-1),'Prateek Jain':at_('14:45'),'Aakash Jain':at_('14:45'),'Vikas Kapoor':at_('14:45'),
  'Faisal Malik':at_('10:09'),'Amit Dagar':at_('10:46'),'Prateek Kaushik':at_('11:00'),'Vivek Rana':at_('11:00')}  # Monday's short visits are checked at 11:00 today
 assert set(RAISED)==set(HKIND)
-# safety first, then the nearest deadline (user, 29 Dec 2026). My Team and Beat Plans, Live use the same order
-HORD=sorted(HKIND,key=lambda n:(HKIND[n]!='safe',RAISED[n]))
+# the nearest deadline first (user, 29 Dec 2026). My Team and Beat Plans, Live use the same order
+HORD=sorted(HKIND,key=RAISED.get)
 KDS='<div class="ds-tabs" id="kinds" role="tablist" aria-label="Show"></div>'
 # header of every Needs attention card (user, 29 Dec 2026)
 def attn_head(sub,n=None): return f'<div class="ds-attn__head"><span class="ds-attn__box">{ic("alert")}</span><div><h2 class="ds-attn__title">Needs attention'+(f'<span class="ds-badge ds-badge--critical">{n}</span>' if n is not None else '')+'</h2>'+(f'<p class="ds-attn__sub">{sub}</p>' if sub else '')+'</div></div>'
@@ -294,7 +293,7 @@ FARD=[('Aarti Rana','Noida Sector 18',['Not checked in','3 priority visits misse
  ('Neha Verma','Okhla',['No activity since 11:25','2 priority visits missed',1],2,13,0,11,1,2,'11:25'),
  ('Vikas Gupta','Sahibabad',['Visits 3 of 12','Calls 2 of 10'],3,12,2,10,2,3,'15:20'),
  ('Prateek Jain','Okhla',['Calls 2 of 11','1 priority visit missed'],4,13,2,11,1,1,'15:45'),
- ('Ravi Chauhan','Noida Sector 63',['Safety incident','Calls 1 of 10'],5,12,1,10,2,5,'15:05'),
+ ('Ravi Chauhan','Noida Sector 63',['Calls 1 of 10','7 visits open'],5,12,1,10,2,5,'15:05'),
  ('Ritu Khan','Okhla',['No activity for 2 h 10 min','Calls 0 of 9'],6,12,0,9,2,2,'13:50')]
 FAR=[bl(n,p,i,num(f'{v} / {a}','r' if v/a<.3 else 'y'),ofc(c,q),nk(f'{r} / 3','r' if r<2 and 'priority' in str(i) else ''),(oc(o) if v else cell('0 / 8')),t) for n,p,i,v,a,c,q,r,o,t in FARD]
 SLID=[('Amit Dagar','Dwarka',7,13,3,11,3,5,'15:40'),('Aakash Jain','Noida Sector 63',7,12,3,11,2,5,'15:52'),('Faisal Malik','Sahibabad',7,13,5,13,3,6,'15:35'),('Sunil Chauhan','Noida Sector 18',7,12,3,9,2,3,'15:48'),('Vikas Kapoor','Rohini',6,12,3,9,2,4,'15:30'),
@@ -649,7 +648,7 @@ def rec(i,x):
 SES=[rec(i,x) for i,x in enumerate(ROSTER)]
 # the SEs on Home: their group, their place in the list and their chips, so My Team shows the same (user, 28 Dec 2026)
 for x in SES:
-    if x['name'] in HKIND:x['home']={'k':HKIND[x['name']],'i':HORD.index(x['name']),'c':HCHIP[x['name']],'at':RAISED[x['name']],'ks':[k for k in ('safe','in','act','low','susp') if any(tab_(t)==k for t,_ in HCHIP[x['name']])]};assert x['home']['k'] in x['home']['ks'],x['name']
+    if x['name'] in HKIND:x['home']={'k':HKIND[x['name']],'i':HORD.index(x['name']),'c':HCHIP[x['name']],'at':RAISED[x['name']],'ks':[k for k in ('in','act','low','susp') if any(tab_(t)==k for t,_ in HCHIP[x['name']])]};assert x['home']['k'] in x['home']['ks'],x['name']
 for x in SES:
     if x['name'] in HCALLS:
         c_=HCALLS[x['name']];assert c_ in ('',f"Calls {x['calls'][0]} of {x['calls'][1]}") and (c_ or not x['checkin'] or x['calls'][0]/x['calls'][1]>=.3),x['name']
@@ -706,7 +705,7 @@ for f,t,on in [('MyTeam','My Team','My Team'),('Roster','Roster','My Team'),('Cu
 # ---------- board layout and notes (online version)
 ORD=[('Home',['Main','Needs','Case','Decisions','Decision','Nudges','Briefing','EveningNow','Evening']),('Team and field',['MyTeam','Roster','SE','BeatLive','BeatExtra','BeatResults','Customers']),('Beat Plans: Calendar tab',['BeatCalendar','BeatCalWeek','BeatCalNext','BeatCalDay','BeatCalToday','BeatCalDone','BeatCalAny','BeatCalSE','BeatCalCalls']),('Beat Plans: Call mix',['BeatConfigNext','BeatConfig','BeatConfigSet2']),('Beat Plans: Change calls',['BeatChange','BeatChangeEdit','BeatChangeSE']),('Beat Plans: Set focus',['BeatFocus','BeatFocusOffer','BeatFocusCustom','BeatEdit','BeatEditOffer','BeatEditCustom']),('Business',['Sales','SalesOrders','Products','Offers']),('Sales: orders that need you',[x+y for y in ('','Vp') for x,_,_ in CASES]),('Targets and pay',['Targets']),('Settings and profile',['Settings','SettingsRules','SettingsApprovals','Profile'])]
 NT={'Sales':'Only sales: how much and who sold it. Targets and pace are on Targets & incentives, brands and products on Products.\n\nCancelled and returned orders are not counted.\n\nTo confirm: last month is compared on the same working days, up to the same time.','Settings':'From the live dashboard. Rules are set centrally, so the CM can only read them.','Profile':'From the live dashboard. Opens from the name at the bottom of the side menu.','SalesOrders':'Orders are part of Sales. The totals match the Sales tab. The other figures are made up.\n\nFollows the old Orders & Service module: one row per kind of problem, warranty claims, and Escalate to VP. Return approvals are automatic, so they never come to the CM.\n\nLeft out on purpose: order trend, orders by value, ordering customers, outcomes per day and AI insights.','SalesBurst':'An SE placing 10 or more orders in 5 minutes is the client’s own alert. The old module reads it as one large order split into many to earn incentives.','SalesWarranty':'The client said the CM only looks at these (17 Dec). Approve and Reject go when the Orders tab is redrawn. Taken out of Decisions on Home (29 Dec 2026).',
-'Main':'SEs: safety first, then the nearest deadline. The CM has 24 hours for each case and each decision. Red from 4 hours left, then Overdue. A safety incident has no countdown.\n\nTo confirm with Sparsh\n• Does 24 hours apply to both, and does it stop on Sundays and weekly offs?\n• What happens when the time runs out?\n\nTo confirm with the client\n• Is Reactivated customers an official target? It is not on Home.',
+'Main':'SEs: the nearest deadline first. The CM has 24 hours for each case and each decision. Red from 4 hours left, then Overdue.\n\nTo confirm with Sparsh\n• Does 24 hours apply to both, and does it stop on Sundays and weekly offs?\n• What happens when the time runs out?\n\nTo confirm with the client\n• Is Reactivated customers an official target? It is not on Home.',
 'Needs':'Opens from View all on Home and from the side menu. The same SEs, order and time left as on Home.',
 'Case':'A page of its own, apart from the SE’s page: only what matters for this problem, everything tracked, and every action. What it shows depends on the problem.\n\nTo confirm with the client: can the CM mark an SE as on leave?',
 'Decisions':'Opens from View all on Home and from the side menu. Warranty claims are left out: the client said the CM only looks at them (17 Dec).\n\nEach row opens its own page. Only that page has the choices.',
