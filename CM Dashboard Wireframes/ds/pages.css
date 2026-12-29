@@ -504,11 +504,7 @@
 #c #v > .ds-tabs { margin-bottom: var(--space-8); }
 /* in a side sheet: 20 + 4 = 24 under the tabs */
 #c .ds-ov-body > .ds-tabs, .ds-ov-body > .ds-tabs { margin-bottom: var(--space-4); }
-/* SE page: what is wrong now, up to four side by side (user, 29 Dec 2026) */
-#c .pg-problems { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--space-8); }
-#c .pg-problems > .ds-attn__item { align-items: flex-start; }
 #c .pg-sel[hidden] { display: none; }
-#c .pg-problem { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); }
 /* My Team: names stay on one line beside the longer list of issues */
 @media (min-width: 641px) { #tb .ds-person .nm { white-space: nowrap; } }
 #bs ~ #tb .ds-acts { gap: var(--space-4); }

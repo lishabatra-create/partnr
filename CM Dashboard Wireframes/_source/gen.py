@@ -207,7 +207,7 @@ def flt(*ls):
     return c if len(c)<=3 else ['<button type="button" class="ds-chip" data-filters><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Filters</span></button>']+[x.replace('<button ','<button hidden ',1) for x in c]
 def full(name,tb=1):
     return f'<section class="wf-bare" id="full" aria-label="{name}">'+('<div class="ds-tabs" id="kinds" role="tablist" aria-label="Show"></div>' if tb else '')+'<div class="ds-table-wrap" id="tb"></div><div class="ds-tfoot" id="ft"></div></section>'
-page('Needs','Needs attention','Needs attention',[head('Needs attention','SEs who need you, and how long you have for each.',[find('Search SEs'),*flt('City','Dark store','Time left')]),full('SEs')])
+page('Needs','Needs attention','Needs attention',[head('Needs attention','SEs who need you, and how long you have for each.',[find('Search SE'),*flt('City','Dark store','Time left')]),full('SEs')])
 # one SE who needs the CM: only what matters for this problem (user, 29 Dec 2026). P.Case fills it; Case.html#Name
 page('Case','Needs attention, one SE','Needs attention',[crumb(('Needs attention','Needs.dc.html'),('<span id="cn"></span>','')),'<div class="ds-head" id="cp"></div><div class="ds-grid-12"><div class="wf-stack wf-s8" id="cl"></div><div class="wf-stack wf-s4" id="cr"></div></div>'])
 page('Decisions','Decisions','Decisions',[head('Decisions','Requests and approvals waiting for you.',[find('Search requests'),*flt('City','Dark store','Type','Time left')]),full('Requests')])
@@ -218,7 +218,7 @@ def nk(l,i,of='',g=0):
     h=re.sub(r'<div class="ds-kpi__foot">.*?</div>','',stat(l,'0','',icon=i,of=of))
     return '<button type="button" data-grp="'+l+'"'+h[len('<div'):-len('</div>')]+'</button>' if g else h
 NK='<div class="wf-quad" id="nk">'+nk('Nudges sent today','send')+nk('SEs nudged','users','0')+nk('Nudged 3+ times','refresh','SEs',1)+nk('Waiting for you','alert','SEs',1)+'</div>'
-page('Nudges','Nudges','Nudges',[head('Nudges','What went to the SE app today, and what each SE did.',[find('Search SEs'),*flt('City','Dark store','SEs','Response','Sent by')],btns=['<button type="button" class="ds-btn ds-btn--primary" id="nudge-ses">Nudge SEs</button>']),NK,full('Nudges sent today',0)])
+page('Nudges','Nudges','Nudges',[head('Nudges','What went to the SE app today, and what each SE did.',[find('Search SE'),*flt('City','Dark store','SEs','Response','Sent by')],btns=['<button type="button" class="ds-btn ds-btn--primary" id="nudge-ses">Nudge SEs</button>']),NK,full('Nudges sent today',0)])
 BT=lambda i:tabs([('Morning briefing','Briefing.dc.html'),('Evening review','Evening.dc.html')],i)
 # the day the number cards are for, in one heading above them (user, 28 Dec 2026)
 RES={'Briefing':'Yesterday’s results','EveningNow':'Results so far','Evening':'Today’s results'}
