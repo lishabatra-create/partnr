@@ -181,6 +181,34 @@ th[aria-sort="other"] { color: var(--color-text-brand); }
 @media (max-width: 640px) { .ds-head__controls:has(> .wf-find) { width: 100%; } .ds-head .wf-find { flex: 1 1 200px; width: auto; } .wf-bare > .ds-tabs { overflow-x: auto; scrollbar-width: none; } .wf-bare > .ds-tabs > button { flex: none; white-space: nowrap; margin-bottom: 0; } }
 /* 24 under the tabs on Home too (user, 29 Dec 2026) */
 .wf-row:has(> #kinds) + * { margin-top: var(--space-8); }
+/* Beat Plans, Live, Map view: the list of SEs beside a real street map (user, 29 Dec 2026) */
+.wf-mapview { display: grid; grid-template-columns: 352px minmax(0, 1fr); height: calc(15 * var(--size-control)); border: 1px solid var(--color-border-card); border-radius: var(--radius-control); overflow: hidden; }
+.wf-mapside { overflow-y: auto; border-right: 1px solid var(--color-border-card); }
+.wf-mapcard { display: flex; flex-direction: column; gap: var(--space-8); padding: var(--space-12) var(--space-16); border-bottom: 1px solid var(--color-border-subtle); }
+.wf-mapcard:not(.is-open) { cursor: pointer; } .wf-mapcard:not(.is-open):hover { background: var(--color-surface-hover); }
+.wf-mapcard > .wf-sb { flex-wrap: nowrap; }
+.wf-mapnums { gap: var(--space-16); font: var(--text-small); color: var(--color-text-secondary); } .wf-mapnums > span { display: inline-flex; align-items: baseline; gap: var(--space-4); }
+#c .wf-stops { margin: 0; padding: 0; list-style: none; }
+.wf-stops button { display: flex; align-items: center; gap: var(--space-12); width: 100%; padding: var(--space-8) var(--space-16); border: 0; border-bottom: 1px solid var(--color-border-subtle); background: none; text-align: left; font: var(--text-body); color: inherit; cursor: pointer; }
+.wf-stops button:hover { background: var(--color-surface-hover); } .wf-stops .ds-cell-2 { flex: 1; min-width: 0; }
+.wf-mapbox { position: relative; isolation: isolate; min-width: 0; } .wf-mapbox > .ds-map { height: 100%; border: 0; border-radius: 0; background: #efeee9; /* the land in the street pictures */ }
+.wf-mapzoom { position: absolute; z-index: 1000; top: var(--space-12); left: var(--space-12); display: flex; flex-direction: column; gap: var(--space-4); }
+.wf-mapsrc { position: absolute; z-index: 1000; right: 0; bottom: 0; padding: 0 var(--space-6); background: var(--color-surface); font: var(--text-small); color: var(--color-text-secondary); } .wf-mapsrc a { color: inherit; }
+.ds-stop { box-sizing: border-box; display: inline-grid; place-items: center; width: 24px; height: 24px; flex: none; border: 2px solid var(--color-pin-store); border-radius: 50%; background: var(--color-surface); font: var(--number-small); font-weight: 600; color: var(--color-text-primary); }
+.ds-stop--d { border-color: var(--color-pin-visit); } .ds-stop--m { border-color: var(--color-pin-alert); } .ds-stop--n { border-color: var(--color-pin-calling); background: var(--color-pin-calling); color: var(--color-surface); }
+.ds-legend > span > i.ds-stop { width: var(--size-mark); height: var(--size-mark); border-radius: 50%; } .ds-legend > span > i.wf-line { width: 20px; height: 0; border-top: 3px solid var(--color-pin-calling); border-radius: 0; } .ds-legend > span > i.wf-line.is-left { border-top: 2px dashed var(--color-pin-calling); }
+.wf-many, .wf-home { box-sizing: border-box; display: grid; place-items: center; border: 2px solid var(--color-surface); border-radius: 50%; background: var(--color-text-primary); color: var(--color-surface); font: var(--number-small); font-weight: 600; box-shadow: var(--shadow-toast); }
+.wf-home > svg { width: var(--size-icon-md); height: var(--size-icon-md); } .wf-here .ds-avatar { background-color: var(--color-surface); }
+.wf-place > span { position: absolute; transform: translate(-50%, -50%); font: var(--text-small-strong); color: var(--color-text-secondary); white-space: nowrap; text-shadow: 0 0 2px var(--color-surface), 0 0 2px var(--color-surface), 0 0 4px var(--color-surface); }
+.wf-path { fill: none; stroke: var(--color-pin-calling); stroke-width: 4; stroke-opacity: 1; } .wf-path.is-left { stroke-width: 2; stroke-dasharray: 5 6; }
+.ds-map .leaflet-tooltip { position: absolute; padding: var(--space-4) var(--space-8); border-radius: var(--radius-control); background: var(--color-surface); box-shadow: var(--shadow-popup); font: var(--text-small); color: var(--color-text-primary); white-space: nowrap; pointer-events: none; }
+/* what Leaflet needs to place its parts */
+.ds-map :is(.leaflet-pane, .leaflet-tile, .leaflet-marker-icon, .leaflet-tile-container, .leaflet-layer, .leaflet-pane > svg) { position: absolute; left: 0; top: 0; }
+.ds-map .leaflet-tile { visibility: hidden; user-select: none; } .ds-map .leaflet-tile-loaded { visibility: inherit; } .ds-map .leaflet-zoom-animated { transform-origin: 0 0; } .ds-map .leaflet-overlay-pane svg { max-width: none; pointer-events: none; }
+.ds-map .leaflet-tile-pane { z-index: 200; } .ds-map .leaflet-overlay-pane { z-index: 400; } .ds-map .leaflet-marker-pane { z-index: 600; } .ds-map .leaflet-tooltip-pane { z-index: 650; }
+.ds-map .leaflet-marker-icon { user-select: none; } .ds-map .leaflet-interactive { cursor: pointer; } .ds-map.leaflet-grab { cursor: grab; } .leaflet-dragging .ds-map { cursor: grabbing; }
+@media (max-width: 1023px) { .wf-mapview { grid-template-columns: 1fr; height: auto; } .wf-mapbox { order: -1; height: calc(10 * var(--size-control)); } .wf-mapside { max-height: calc(12 * var(--size-control)); border-right: 0; border-top: 1px solid var(--color-border-card); } }
+#coach .ds-table { min-width: 640px; } #sys .ds-table { min-width: 720px; }
 /* a nudge message, as the SE gets it */
 .wf-msg { white-space: pre-line; }
 /* a number card that filters the list, while it is on */

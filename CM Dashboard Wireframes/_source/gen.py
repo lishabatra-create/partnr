@@ -64,6 +64,7 @@ def inp(l,v,opt=0):return f'<label class="ds-field"><span class="ds-label">{l}{"
 def area(l,v,opt=1):return f'<label class="ds-field"><span class="ds-label">{l}{"<span class=opt>Optional</span>" if opt else ""}</span><textarea class="ds-textarea">{v}</textarea></label>'
 CW=lambda:f'<span class="ds-acts">{icb("phone","Call")}{icb("chat","WhatsApp")}</span>'
 ICW=CW()
+ICN=f'<span class="ds-acts">{icb("phone","Call")}{icb("chat","WhatsApp")}{icb("send","Nudge")}</span>'  # Live has Nudge too, as on My Team (user, 29 Dec 2026)
 
 # ---------- blocks ----------
 def card(title,body,side='',sub='',cnt='',id='',sw=''):  # sw: a switch, always on its own line under the title (user, 28 Dec 2026)
@@ -163,7 +164,7 @@ def item(n,place,red,amb,calls=''):  # the issues of one SE on Home; pages/wf.js
     HKIND[n]=kd
 for a_ in [('Ravi Chauhan','Noida Sector 63',['calls 1 of 10'],['7 visits open']),
 ('Neha Verma','Okhla',['No activity since 11:25','calls 0 of 11'],['Partnr GMV ₹0 today']),
-('Aarti Rana','Noida Sector 18',['Not checked in','3 priority visits missed'],['calls 0 of 8']),
+('Aarti Rana','Noida Sector 18',['Not checked in'],['calls 0 of 8']),
 ('Ritu Khan','Okhla',['No activity for 2 h 10 min','November 57% of target'],['4 visits under 5 minutes','fair workdays 2 of 7'],'Calls 0 of 9'),
 ('Rakesh Yadav','Dwarka',['Absent 3 days, no leave'],['Partnr GMV ₹8 K this month','fair workdays 1 of 7']),
 ('Shalini Sehrawat','Ballabgarh',['Not checked in'],[]),
@@ -230,7 +231,7 @@ brief('Briefing','Morning briefing',
  kpis([kpi('Retail GMV','₹4.2 L','₹6.0 L',70,'y',main=1),kpi('Partnr GMV','₹69 K','₹1.1 L',63,'y',main=1),kpi('Qualifying orders','259','384',67,'y',icon='cart',main=1),kpi('New customers','20','28',71,'y',icon='userplus',main=1),kpi('Unique customers','92','144',64,'y',icon='users',main=1)]),
  'Speak to these 8 SEs','Issue',[
  ('Neha Verma','Okhla','No Partnr sales','Yesterday: 3 orders, none Partnr','Get <b>₹1.9 K in Partnr sales</b> today. Start your calls before noon.'),
- ('Prateek Jain','Okhla','5 priority visits missed','Yesterday: 48% of visits done','Finish <b>all 13 visits</b> today. Do the 5 you missed first.'),
+ ('Prateek Jain','Okhla','7 of 13 visits missed','Yesterday: 48% of visits done','Finish <b>all 13 visits</b> today. Do the 7 you missed first.'),
  ('Sunil Chauhan','Noida Sector 18','No new customers','None added yesterday','Get <b>2 new customers</b> today. That unlocks your weekly incentive.'),
  ('Ritu Khan','Okhla','Not asking for the order','Yesterday: 9 visits, 1 order. Didn’t ask in 7.','Get <b>8 orders</b> today. Ask for the order in every visit.'),
  ('Vikas Kapoor','Rohini','2 key customers not ordering','None for 30 days. ₹4.2 K of ₹11 K yesterday.','Reach <b>₹11 K in retail sales</b> today. Visit your 2 key customers first.'),
@@ -242,7 +243,7 @@ brief('Briefing','Morning briefing',
 brief('EveningNow','Evening review',
  kpis([kpi('Retail GMV','₹4.1 L','₹6.0 L',68,'y',main=1),kpi('Partnr GMV','₹70 K','₹1.1 L',64,'y',main=1),kpi('Qualifying orders','257','384',67,'y',icon='cart',main=1),kpi('New customers','9','28',32,'r',icon='userplus',main=1),kpi('Unique customers','98','144',68,'y',icon='users',main=1)]),
  'Speak to these 8 SEs','Issue',[
- ('Aarti Rana','Noida Sector 18','Not checked in yet','Still open: 13 visits and 8 calls','Are you <b>working today</b>? If you are, check in and do your 3 priority visits first.'),
+ ('Aarti Rana','Noida Sector 18','Not checked in yet','Still open: 13 visits and 8 calls','Are you <b>working today</b>? If you are, check in and start with the nearest shop.'),
  ('Shalini Sehrawat','Ballabgarh','Not checked in yet','Still open: 11 visits and 8 calls','Are you <b>working today</b>? If you are, check in and start with the nearest shop.'),
  ('Neha Verma','Okhla','No activity since 11:25','Still open: 11 visits and 11 calls','What happened after <b>Singh Bike Point</b>? Start your calls now.'),
  ('Ritu Khan','Okhla','0 of 9 calls','Visits: 6 of 12. Didn’t ask for the order in 3.','Start <b>your 9 calls</b> now. Ask for the order in every one.'),
@@ -255,9 +256,9 @@ brief('Evening','Evening review',
  kpis([kpi('Retail GMV','₹5.2 L','₹6.0 L',87,'g',main=1),kpi('Partnr GMV','₹88 K','₹1.1 L',80,'y',main=1),kpi('Qualifying orders','323','384',84,'y',icon='cart',main=1),kpi('New customers','12','28',43,'r',icon='userplus',main=1),kpi('Unique customers','121','144',84,'y',icon='users',main=1)]),
  'Speak to these 8 SEs','Missed today',[
  ('Neha Verma','Okhla','₹0 of ₹1.9 K Partnr sales','Visits: 5 of 13. No activity from 11:25 to 16:30.','What happened after <b>Singh Bike Point</b>? The next 2 visits were missed.'),
- ('Aarti Rana','Noida Sector 18','Never checked in','No visits or calls today','Why was there <b>no check-in and no leave request</b>? Start with your 3 priority visits tomorrow.'),
+ ('Aarti Rana','Noida Sector 18','Never checked in','No visits or calls today','Why was there <b>no check-in and no leave request</b>? Check in by 10:30 tomorrow.'),
  ('Shalini Sehrawat','Ballabgarh','Checked in at 16:20','Visits done: 2 of 11','Why the <b>late start</b>? Check in by 10:30 tomorrow.'),
- ('Prateek Jain','Okhla','5 of 13 visits missed','Of these, 3 were yesterday’s priority visits','Why were those <b>3 priority visits</b> missed again? Do them first tomorrow.'),
+ ('Prateek Jain','Okhla','5 of 13 visits missed','Of these, 3 were also missed yesterday','Why were those <b>3 visits</b> missed again? Do them first tomorrow.'),
  ('Sunil Chauhan','Noida Sector 18','0 of 2 new customers','Visits: 10 of 12, all to existing customers','Did you try any <b>new shops</b>? You need 2 by Sunday for the weekly incentive.'),
  ('Ritu Khan','Okhla','3 of 8 orders','Visits: 10. Didn’t ask for the order in 6.','Why didn’t you ask in <b>those 6 visits</b>? Ask in every visit tomorrow.'),
  ('Vikas Kapoor','Rohini','₹5.1 K of ₹11 K retail sales','Key customers visited: 1 of 2, no order','What did the <b>key customer</b> say? Visit the other one tomorrow.'),
@@ -282,20 +283,20 @@ def r7(n,s,iss,*v):
 def bt(i):return tabs([('Live','BeatLive.dc.html'),('Calendar','BeatCalendar.dc.html'),('Visit &amp; call results','BeatResults.dc.html')],i)
 def bl(n,s,iss,*v):
     c=r7(n,s,iss)[1] if iss else '<span class="t-small">None</span>'
-    return [se(n,s),c]+list(v)+[ICW]
+    return [se(n,s),c]+list(v)+[ICN]
 def pace(r,k):return [r[0],tag(KW[k][1],k)]+r[1:]  # a row on Live with its Status, in My Team's words
 def nk(t,k):return num(t,k) if k else cell(t)
 def ofc(a,b,lo=.3,hi=.59):return nk(f'{a} / {b}','r' if a/b<lo else 'y' if a/b<hi else '')
 def oc(o):return nk(f'{o} / 8','r' if o<4 else 'y' if o==4 else '')
-FARD=[('Aarti Rana','Noida Sector 18',['Not checked in','3 priority visits missed',1],0,13,0,8,0,0,'None today'),
- ('Rakesh Yadav','Dwarka',['Absent 3 days, no leave','3 priority visits missed',1],0,12,0,9,0,0,'None today'),
- ('Shalini Sehrawat','Ballabgarh',['Not checked in','2 priority visits missed',1],0,11,0,8,0,0,'None today'),
- ('Neha Verma','Okhla',['No activity since 11:25','2 priority visits missed',1],2,13,0,11,1,2,'11:25'),
+FARD=[('Aarti Rana','Noida Sector 18',['Not checked in'],0,13,0,8,0,0,'None today'),
+ ('Rakesh Yadav','Dwarka',['Absent 3 days, no leave'],0,12,0,9,0,0,'None today'),
+ ('Shalini Sehrawat','Ballabgarh',['Not checked in'],0,11,0,8,0,0,'None today'),
+ ('Neha Verma','Okhla',['No activity since 11:25'],2,13,0,11,1,2,'11:25'),
  ('Vikas Gupta','Sahibabad',['Visits 3 of 12','Calls 2 of 10'],3,12,2,10,2,3,'15:20'),
- ('Prateek Jain','Okhla',['Calls 2 of 11','1 priority visit missed'],4,13,2,11,1,1,'15:45'),
+ ('Prateek Jain','Okhla',['Calls 2 of 11'],4,13,2,11,1,1,'15:45'),
  ('Ravi Chauhan','Noida Sector 63',['Calls 1 of 10','7 visits open'],5,12,1,10,2,5,'15:05'),
  ('Ritu Khan','Okhla',['No activity for 2 h 10 min','Calls 0 of 9'],6,12,0,9,2,2,'13:50')]
-FAR=[bl(n,p,i,num(f'{v} / {a}','r' if v/a<.3 else 'y'),ofc(c,q),nk(f'{r} / 3','r' if r<2 and 'priority' in str(i) else ''),(oc(o) if v else cell('0 / 8')),t) for n,p,i,v,a,c,q,r,o,t in FARD]
+FAR=[bl(n,p,i,num(f'{v} / {a}','r' if v/a<.3 else 'y'),ofc(c,q),(oc(o) if v else cell('0 / 8')),t) for n,p,i,v,a,c,q,r,o,t in FARD]
 SLID=[('Amit Dagar','Dwarka',7,13,3,11,3,5,'15:40'),('Aakash Jain','Noida Sector 63',7,12,3,11,2,5,'15:52'),('Faisal Malik','Sahibabad',7,13,5,13,3,6,'15:35'),('Sunil Chauhan','Noida Sector 18',7,12,3,9,2,3,'15:48'),('Vikas Kapoor','Rohini',6,12,3,9,2,4,'15:30'),
  ('Karan Verma','Gurgaon Sector 14',4,12,3,8,2,5,'15:41'),('Himanshu Yadav','Mayapuri',5,12,2,8,3,5,'15:26'),('Mohit Lamba','Gurgaon Sector 14',5,12,4,8,2,6,'15:55'),('Arif Kaushik','Rohini',4,12,4,9,3,6,'15:50'),('Sachin Tomar','Udyog Vihar',3,12,4,9,2,4,'15:12'),('Kiran Bhatt','Okhla',5,12,3,8,3,5,'15:44'),('Rohan Mehra','Okhla',4,11,3,8,2,6,'15:37'),('Pankaj Negi','Okhla',5,12,5,9,3,6,'15:57'),
  ('Varun Arora','Palam Vihar',4,12,2,8,2,4,'15:18'),('Sonu Kumar','Ballabgarh',5,13,3,9,2,5,'15:33'),('Mukesh Singh','Mayapuri',4,11,3,8,3,5,'15:46'),('Harpreet Rawat','Sonipat',5,12,2,9,2,5,'15:29'),('Jitender Arora','Noida Sector 63',4,12,4,8,2,6,'15:51'),('Pooja Bisht','Dwarka',4,11,2,8,2,4,'15:22'),('Renu Yadav','Gurgaon Sector 14',5,12,3,9,3,5,'15:49'),('Meena Joshi','Noida Sector 18',4,12,3,8,2,5,'15:38')]
@@ -305,7 +306,7 @@ for x in FARD:assert (x[3]+x[5])/(x[4]+x[6])<.3,x
 def sli(x):
     n,p,v,a,c,q,r,o,t=x;vi=v/a;ci=c/q;ch=[f'{w} {d} of {g}' for w,d,g,z in (('Visits',v,a,vi),('Calls',c,q,ci)) if z<.3]
     if not ch:ch=['~'+(f'Visits {v} of {a}' if vi<ci else f'Calls {c} of {q}')]
-    return bl(n,p,ch,ofc(v,a),ofc(c,q),cell(f'{r} / 3'),oc(o),t)
+    return bl(n,p,ch,ofc(v,a),ofc(c,q),oc(o),t)
 SLIS=sorted(SLID,key=lambda x:(x[2]+x[4])/(x[3]+x[5]));SLI=[sli(x) for x in SLIS]
 def acts(*b):return f'<span class="ds-acts">{"".join(b)}</span>'
 # extra calls sent today: SE, how many, called, orders. One line on Live; it opens a side sheet with each list (extra_ in pages/wf.js; user, 29 Dec 2026)
@@ -315,8 +316,8 @@ LIVEB=[head('Beat Plans','Today’s visits and calls for every SE.',FLC),bt(0),
  grid([kpi('Visits done','248','533',47,'y','Due by now: 322',m=60.4,icon='pin'),kpi('Calls done','164','402',41,'y','Due by now: 238',m=59.2,icon='phone'),stat('SEs not on pace','29','Behind 8, slightly behind 21',of='48')],240),
  XTRA,
  # tabs with My Team's names, a search, and List / Map left of the button (user, 29 Dec 2026; it was three groups that open and close). P.BeatLive in pages/wf.js fills the tabs and shows Status only under All
- card('Visits and calls by SE','<div class="ds-tabs pg-bands" id="lt" role="tablist" aria-label="Pace"></div>'+table([('SE',18),('Status',12),('Issues',20),('Visits',8),('Calls',8),('Priority visits',11),('Orders',7),('Last activity',10),('',8)],
- [pace(x,'r') for x in FAR]+[pace(x,'y') for x in SLI]+[('SCHED','')],1116,ra=[f'data-se="{x[0]}" data-b="r"' for x in FARD]+[f'data-se="{x[0]}" data-b="y"' for x in SLIS]+['']),
+ card('Visits and calls by SE','<div class="ds-tabs pg-bands" id="lt" role="tablist" aria-label="Pace"></div>'+table([('SE',19),('Status',12),('Issues',21),('Visits',9),('Calls',9),('Orders',8),('Last activity',10),('',12)],
+ [pace(x,'r') for x in FAR]+[pace(x,'y') for x in SLI]+[('SCHED','')],1040,ra=[f'data-se="{x[0]}" data-b="r"' for x in FARD]+[f'data-se="{x[0]}" data-b="y"' for x in SLIS]+['']),
  f'<label class="ds-search wf-find">{ic("search")}<input class="ds-input" id="lq" type="search" placeholder="Search SE" aria-label="Search SE"></label>'+chip('Cohort: All',1)+chip('Issues: All',1)+'<div class="ds-seg" id="view" role="group" aria-label="View"><button type="button" aria-pressed="true">List</button><button type="button" aria-pressed="false">Map</button></div>'+btn('Add extra calls',0,'BeatExtra.dc.html'),'Most urgent first. SEs on leave (2) are not listed.',id='live')]
 page('BeatLive','Beat Plans, live','Beat Plans',LIVEB)
 # ---- calendar data: store -> [(SE, visits, calls)] for Wed 11 Nov
@@ -405,7 +406,7 @@ def kt(n,v):
     a=(RN.randint(0,3),RN.randint(0,2),RN.randint(0,3),RN.randint(1,4))
     if v and n=='Neha Verma':a=(2,2,3,4)
     elif v and n in FO:a=(a[0]%2,3+a[1]%2,a[2]%3,a[3])
-    return f'<span class="ds-tags">'+''.join(tag(f'{t}: {x}',k,0) for x,t,k in zip(a,['Reactivation','First order','Partnr switch','Priority'],'nnnn') if x)+'</span>'
+    return f'<span class="ds-tags">'+''.join(tag(f'{t}: {x}',k,0) for x,t,k in zip(a,['Reactivation','First order','Partnr switch'],'nnn') if x)+'</span>'
 def arr(l,s,h):return icb(s,l,h+'.dc.html' if h else '',0)
 def sw(i):return seg([('Day',i==0,'BeatCalToday.dc.html'),('Week',i==1,'BeatCalWeek.dc.html'),('Month',i==2,'BeatCalendar.dc.html')])
 def two_b(a,b,c,h=""):return [bigbtn('Call mix',0,c+'.dc.html'+h),bigbtn('Change calls',0,b+'.dc.html'+h),bigbtn('Set focus',1,a+'.dc.html'+h)]
@@ -473,14 +474,13 @@ GO=['Repeat order','Partnr brand switch','Reactivation','Repeat order','First or
 TO=['2,170','2,730','3,170','2,690','1,540','3,600','2,090','2,100','2,670','3,430','2,100','1,610','1,500']
 LA=['6 days ago','12 days ago','68 days ago','5 days ago','Never','9 days ago','27 days ago','4 days ago','74 days ago','20 days ago','3 days ago','Never','Never']
 assert GO.count('Reactivation')==2==GO.count('First order') and GO.count('Partnr brand switch')==3
-PR={0,4,6,9}
-VR=table([('Time',12),('Place',48),('Target order',18),('Goal',22)],[[t,'<div class="ds-cell-2"><span class="ds-tags"><b class="t-body-strong">'+x+'</b>'+(tag('Priority','y') if i in PR else '')+(tag('Promised','b') if pm else '')+'</span><small>'+('Never visited' if LA[i]=='Never' else 'Last visited '+LA[i])+'</small></div>','₹'+TO[i],tag(GO[i],'n',0)] for i,(t,x,pm) in enumerate(NV)])
+VR=table([('Time',12),('Place',48),('Target order',18),('Goal',22)],[[t,'<div class="ds-cell-2"><span class="ds-tags"><b class="t-body-strong">'+x+'</b>'+(tag('Promised','b') if pm else '')+'</span><small>'+('Never visited' if LA[i]=='Never' else 'Last visited '+LA[i])+'</small></div>','₹'+TO[i],tag(GO[i],'n',0)] for i,(t,x,pm) in enumerate(NV)])
 CT=['10:20','10:55','11:30','12:35','13:30','14:50','15:25','16:00','17:10','17:45']
 CD=['64','71','62','80','66','93','75','69','24','19'];CO=['1,850','2,200','1,640','2,480','1,900','2,750','1,720','2,060','2,300','1,980']
 CA=table([('Time',12),('Place',48),('Purpose',20),('Typical order',20)],[[t,two(NC[i],'Last called '+CD[i]+' days ago'),tag('Win-back' if i<8 else 'Reorder','n',0),'₹'+CO[i]] for i,t in enumerate(CT)])
 def seday(f,t,k,txt,tb):
     cp(f,t,sheet('Neha Verma, Wed 11 Nov','Okhla',row(seg([('Visits',k==0,'BeatCalSE.dc.html'),('Calls',k==1,'BeatCalCalls.dc.html')]),bigbtn('Change calls',0,'BeatChangeSE.dc.html'),j='space-between')+note(txt)+f'<div class="ds-card">{tb}</div>','','BeatCalDay'))
-seday('BeatCalSE','Beat Plans, one SE’s visits',0,'You have not changed these visits. Priority visits (a follow-up, reorder or first order is due): 4.',VR)
+seday('BeatCalSE','Beat Plans, one SE’s visits',0,'You have not changed these visits. The system planned them.',VR)
 seday('BeatCalCalls','Beat Plans, one SE’s calls',1,'<b>Your call change: 60-day win-back.</b> It chose 8 of these 10 calls. The system chose the other 2.',CA)
 # set focus
 def foc(f,t,k,body,cta=1,m=0):  # m: 0 new change on Thu 12, 1 one SE on Wed 11, 2 edit on Wed 11
@@ -532,10 +532,10 @@ VPG=lambda t,i:f'<button type="button" class="ds-btn ds-btn--sm" style="width:va
 VFT=f'<div class="ds-tfoot"><span class="ds-tfoot__ipp">Items per page <button type="button" class="ds-chip ds-chip--ipp">10{ic("down")}</button></span><span class="ds-tfoot__sum"></span><span class="ds-tfoot__pg">{VPG("Previous page","left")}<b>Page 1</b>{VPG("Next page","right")}</span></div>'
 VSEG='<div class="ds-seg" role="group" aria-label="Visits or calls"><button type="button" data-kind="v" aria-pressed="true">Visits</button><button type="button" data-kind="c" aria-pressed="false">Calls</button></div>'
 page('BeatResults','Beat Plans, results','Beat Plans',[head('Beat Plans','How visits and calls went, and who to coach.',FLC,seg([('Today',0,''),('This week',1,'')])),bt(2),
- grid([stat('Product pitched','66%','Of visits and calls',icon='package'),stat('Order asked for','60%','Of visits and calls',icon='cart'),stat('Customer app opened','50%','Of visits',icon='phone'),stat('Ended in an order','37%','Of visits and calls',icon='check')],200),
+ grid([stat('Plan followed','–','',icon='calendar'),stat('Product pitched','66%','Of visits and calls',icon='package'),stat('Order asked for','60%','Of visits and calls',icon='cart'),stat('Customer app opened','50%','Of visits',icon='phone'),stat('Ended in an order','37%','Of visits and calls',icon='check')],180),
  f'<section class="ds-attn">{attn_head("Visits and calls that need you",4)}<div class="ds-attn__list" id="need"></div></section>',
- cols(card('Who to coach',table([('SE',26),('Pitched',14),('Asked for order',17),('App opened',15),('Talk about',28)],[])+row('<button type="button" class="ds-btn ds-btn--sm" id="more">Show all 48</button>'),chip('Pattern: All'),'SEs who missed the most steps this week',id='coach'),
-  card('Visits and calls behind this',table([('Customer',46),('What was missed',54)],[])+row(btn('Play recording'),btn('Send coaching note')),'','Examples for the selected SE',id='behind'),7),
+ cols(card('Coaching',table([('SE',26),('Plan followed',17),('Pitched',11),('Asked',11),('App opened',14),('Talk about',21)],[])+row('<button type="button" class="ds-btn ds-btn--sm" id="more">Show all 48</button>'),chip('Pattern: All'),'SEs who missed the most steps this week',id='coach',sw='<div class="ds-seg" id="cmode" role="group" aria-label="Which SEs"><button type="button" aria-pressed="true">Needs coaching</button><button type="button" aria-pressed="false">Doing best</button></div>'),
+  card('Visits and calls behind this',table([('Customer',46),('What was missed',54)],[])+row(btn('Play recording'),btn('Send coaching note')),'','Examples for the selected SE',id='behind')),
  card('All visits and calls',table([('Customer',20),('SE',22),('When',15),('Outcome',18),('Steps done',10),('Flagged',15)],[],860)+VFT,VFIND+chip('SE: All')+chip('Outcome: All'),'Newest first. Open a row for the photo, checklist and recording.',id='logs',sw=VSEG),
  card('Past plan changes',table([('Change',30),('What it changed',14),('Day',12),('For',10),('What came of it',22),('',12)],[
   [two('<a href="BeatCalDone.dc.html">30-day reminder</a>','Call change: last order 30 to 60 days ago'),'80% of calls','Mon 9 Nov','12 SEs','<b class="t-body-strong">71 of 96</b> called, 14 orders',again('BeatChange','30-day reminder','30 to 60 days ago','Any',[x[0] for x in D12][::3][:12],sh='80%')],
@@ -662,9 +662,9 @@ SEJS='const SES='+json.dumps(SES,ensure_ascii=False)+',CITIES='+json.dumps(CITIE
 R3=random.Random(5)
 def sched(a):
     n,p=a[:2];v,c,t=DONE[n];pv,pc=KN[n];iss=[i[0] for i in RSES[n]['issues']]
-    return bl(n,p,iss,ofc(v,pv),ofc(c,pc),cell(f'{R3.choice((2,3,3))} / 3'),oc(R3.choice((5,6,6,7))),t)
+    return bl(n,p,iss,ofc(v,pv),ofc(c,pc),oc((R3.choice((2,3,3)),R3.choice((5,6,6,7)))[1]),t)
 RSES={x['name']:x for x in SES}
-SCHED=re.search('<tbody>(.*)</tbody>',table([('',1)]*9,[pace(sched(a),'g') for a in OT],ra=[f'data-se="{a[0]}" data-b="g"' for a in OT]),re.S)[1]
+SCHED=re.search('<tbody>(.*)</tbody>',table([('',1)]*8,[pace(sched(a),'g') for a in OT],ra=[f'data-se="{a[0]}" data-b="g"' for a in OT]),re.S)[1]
 
 # ---------- SETTINGS AND PROFILE (from the live dashboard)
 SETT=lambda i:tabs([('Preferences','Settings.dc.html'),('Rules &amp; alerts','SettingsRules.dc.html'),('Approvals','SettingsApprovals.dc.html')],i)
