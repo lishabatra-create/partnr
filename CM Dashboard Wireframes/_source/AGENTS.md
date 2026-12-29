@@ -154,12 +154,15 @@ UI fixes waiting for that thread:
 
 ## Visit & call results (user approved the plan, 27 Dec 2026)
 
-- The live Visits & Calls page is merged into this tab; there is no separate menu item. Order: number cards, visits and calls that need you, Who to coach, all visits and calls, past plan changes.
+- The live Visits & Calls page is merged into this tab; there is no separate menu item. Order: number cards, Coaching, all visits and calls, past plan changes.
+- The problems card moved to Needs attention as its last tab, Problems to review (user, 30 Dec 2026); it is not on Beat Plans any more. It always covers this week. SEs who already need attention also get "Promise missed" and "Complaint not logged" as tags on every page that shows their issues; other SEs only appear in the tab (`problems` and `tagProblems` in `pages/wf.js`).
+- Periods: Today, This week, This month (user, 30 Dec 2026). Last month is only the comparison under Plan followed. 2 to 7 Nov is made up in `older`, with as many visits and calls as the SE's page.
 - Problems are one row per kind: orders likely missed, complaints not logged, promises missed, suspicious visits. Rules from the live page: usual order of ₹3,600 or more; check-in over 100 m away; 3 or more visits under 5 minutes by one SE.
 - Plan followed is the first number card (user, 29 Dec 2026): visits and calls done out of planned, today or this week, against the same time in the period before. It uses the same days as Beat plan done on each SE's page (`attend`). At 16:00, 60% of a day's plan is due, so the day before is counted at 60%.
 - Who to coach is now Coaching, with Needs coaching and Doing best (user, 29 Dec 2026: top and bottom SEs). Doing best shows only SEs who follow at least as much of the plan as the team, most steps done first, with what they do more than most, and Send well done.
 - Left out: orders by SE, products pitched, AI note.
 - Every figure is counted from `se-periods.json`. Monday's visits and calls are made up in `pages/wf.js` (`logs`) so they add up to the week on each SE's page.
+- "Asked why they stopped ordering" is one more step, only on visits and calls to win a customer back (user, 30 Dec 2026). It is in both checklists on the SE's page too, from the same visits and calls (`askedWhy`).
 - The visit checklist has 7 steps (the live 6 plus "Opened the customer app"), the call checklist 6 (the live 5 plus "Pitched a product"). Kept by the user, 27 Dec 2026, because the cards count them. To check with the client: how the product records these two steps.
 - The photo (`.ds-photo`) and the recording player (`.ds-player`) are in the design system (approved 27 Dec 2026). The photo stays a placeholder: the live site's `workshop-1.jpg` shows real people and number plates, so don't use it here.
 

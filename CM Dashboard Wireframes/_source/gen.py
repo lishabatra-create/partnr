@@ -532,9 +532,8 @@ VFIND=f'<label class="ds-search">{ic("search")}<input class="ds-input" type="sea
 VPG=lambda t,i:f'<button type="button" class="ds-btn ds-btn--sm" style="width:var(--size-control-sm);padding:0" aria-label="{t}">{ic(i)}</button>'
 VFT=f'<div class="ds-tfoot"><span class="ds-tfoot__ipp">Items per page <button type="button" class="ds-chip ds-chip--ipp">10{ic("down")}</button></span><span class="ds-tfoot__sum"></span><span class="ds-tfoot__pg">{VPG("Previous page","left")}<b>Page 1</b>{VPG("Next page","right")}</span></div>'
 VSEG='<div class="ds-seg" role="group" aria-label="Visits or calls"><button type="button" data-kind="v" aria-pressed="true">Visits</button><button type="button" data-kind="c" aria-pressed="false">Calls</button></div>'
-page('BeatResults','Beat Plans, results','Beat Plans',[head('Beat Plans','',FLC,seg([('Today',0,''),('This week',1,'')])),bt(2),
+page('BeatResults','Beat Plans, results','Beat Plans',[head('Beat Plans','',FLC,seg([('Today',0,''),('This week',1,''),('This month',0,'')])),bt(2),
  grid([stat('Plan followed','–','',icon='calendar'),stat('Product pitched','66%','Of visits and calls',icon='package'),stat('Order asked for','60%','Of visits and calls',icon='cart'),stat('Customer app opened','50%','Of visits',icon='phone'),stat('Ended in an order','37%','Of visits and calls',icon='check')],180),
- f'<section class="ds-attn">{attn_head("Visits and calls that need you",4)}<div class="ds-attn__list" id="need"></div></section>',
  cols(card('Coaching',table([('SE',26),('Plan followed',17),('Pitched',11),('Asked',11),('App opened',14),('Talk about',21)],[])+row('<button type="button" class="ds-btn ds-btn--sm" id="more">Show all 48</button>'),chip('Pattern: All'),'SEs who missed the most steps this week',id='coach',sw='<div class="ds-seg" id="cmode" role="group" aria-label="Which SEs"><button type="button" aria-pressed="true">Needs coaching</button><button type="button" aria-pressed="false">Doing best</button></div>'),
   card('Visits and calls behind this',table([('Customer',46),('What was missed',54)],[])+row(btn('Play recording'),btn('Send coaching note')),'','Examples for the selected SE',id='behind')),
  card('All visits and calls',table([('Customer',20),('SE',22),('When',15),('Outcome',18),('Steps done',10),('Flagged',15)],[],860)+VFT,VFIND+chip('SE: All')+chip('Outcome: All'),'Newest first. Open a row for the photo, checklist and recording.',id='logs',sw=VSEG),
@@ -734,7 +733,7 @@ NT={'Sales':'Only sales: how much and who sold it. Targets and pace are on Targe
 'BeatChangeSE':'Opens from one SE’s day. For a single SE the CM changes calls; focus is only for wider groups.',
 'BeatChange':'A specific change for one or more SEs. Changes calls only, as the client described. Visits stay as planned.\n\nThe CM filters customers, picks the SEs and sets the share of each SE’s calls.',
 'BeatChangeEdit':'The yellow note shows only when some of the chosen SEs already have a focus that day. The call change decides their calls and the focus still shapes their visits.',
-'BeatResults':'New request: customer app opened, product pitched, order asked for. The figures are made up, but match each SE’s own page.\n\nAdded 27 Dec from the live Visits & Calls page: the problems list, and one list of all visits and calls. Open a row for the photo, checklist and recording.\n\nLeft out: orders by SE, products pitched, the AI note.'}
+'BeatResults':'New request: customer app opened, product pitched, order asked for. The figures are made up, but match each SE’s own page.\n\nAdded 27 Dec from the live Visits & Calls page: one list of all visits and calls. The problems list is on Needs attention. Open a row for the photo, checklist and recording.\n\nLeft out: orders by SE, products pitched, the AI note.'}
 H=json.load(open(R+'/h.json')) if os.path.exists(R+'/h.json') else {}
 boards={};order=[];notes={};y=0
 for gi,(g,fs) in enumerate(ORD):
