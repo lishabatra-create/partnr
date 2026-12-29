@@ -553,10 +553,10 @@ FIND=f'<label class="ds-search">{ic("search")}<input class="ds-input" type="sear
 PG=lambda t,d=0:f'<button type="button" class="ds-btn ds-btn--sm" style="width:var(--size-control-sm);padding:0"{" disabled" if d else ""} aria-label="{t}">{ic("left" if d else "right")}</button>'
 OFT=f'<div class="ds-tfoot"><span class="ds-tfoot__ipp">Items per page <button type="button" class="ds-chip ds-chip--ipp">10{ic("down")}</button></span><span class="ds-tfoot__sum">1 to 10 of 2,388</span><span class="ds-tfoot__pg">{PG("Previous page",1)}<b>Page 1 of 239</b>{PG("Next page")}</span></div>'
 # Visits and calls that led to an order. Orders are the ones in "How orders were placed".
-def led(t,n,of):
+def led(t,n,of,l=''):
     p=round(n/of*100);a=row('<span class="t-body-strong">'+t+'</span>',f'<b class="n-table">{p}%</b>',j='space-between')
-    return '<div class="wf-stack" style="gap:var(--space-8)">'+a+bar(p)+mu(f'Orders: {n:,}. {t}: {of:,}.')+'</div>'
-LED=led('Visits',1110,2917)+led('Calls',573,2031)+'<div class="wf-hr">'+row(two('Customers visited 3 or more times without ordering','In the last 14 days: 304'),btn('See customers',0,'Customers.dc.html'),j='space-between')+'</div>'
+    return '<div class="wf-stack" style="gap:var(--space-8)">'+a+bar(p)+mu(l or f'Orders: {n:,}. {t}: {of:,}.')+'</div>'
+LED=led('Visits',1110,2917)+led('Calls',573,2031)+'<div class="wf-hr" style="gap:var(--space-16)">'+led('Visited 3 or more times without ordering',304,1640,'Customers: 304 of the 1,640 visited in the last 14 days.')+led('Called 3 or more times without ordering',165,1180,'Customers: 165 of the 1,180 called in the last 14 days.')+'</div>'
 # Orders by SE, dark store or city: filled in by P.SalesOrders in pages/wf.js from the SEs' own orders (se-sales.json), the same ones as on the Sales tab. SE comes first (user, 29 Dec 2026)
 b_=lambda t:f'<b class="t-body-strong">{t}</b>'
 PLACE=card('Orders by SE','<div data-p></div><div class="ds-tfoot" id="plp"></div>',sw('show','Show orders by',[('se','SE'),('store','Dark store'),('city','City')]),'Highest share cancelled first',id='place')
