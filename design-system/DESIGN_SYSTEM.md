@@ -247,7 +247,7 @@ What the common steps are for:
 | Token | Value | Use |
 | --- | --- | --- |
 | `--shadow-none` | none | **Normal cards and KPI cards have no shadow** (decided 25 Dec). |
-| `--shadow-card` | `0 0 8px rgba(17,19,24,.06)` | Needs your attention card, profile menu. |
+| `--shadow-card` | `0 0 8px rgba(17,19,24,.06)` | Needs attention card, profile menu. |
 | `--shadow-popup` | `0 0 12px rgba(17,19,24,.08), 0 10px 28px rgba(17,19,24,.12)` | Pop-ups, side sheets, filter menu. |
 | `--shadow-toast` | `0 6px 18px rgba(17,19,24,.10)` | Toast. |
 | `--shadow-segment` | `0 1px 2px rgba(16,24,40,.08)` | Selected segment. |
@@ -391,6 +391,7 @@ Each entry gives: what it's for, variants and sizes, states, measurements, and w
 - Bar with a 1px `#e9ecf1` line under its full width. Tabs 40 tall, padding 0 8, 4 apart, Body Strong `#4b5563`.
 - Selected (`aria-selected="true"`) = text `#2450a3` with a 2px `#2450a3` underline. Hover = text primary, 2px `#e1e3e8` underline.
 - A count badge can follow the label (6 gap). A segmented control can sit at the right end of the bar (`.end`).
+- **Inside a card** (user, 29 Dec 2026): the line always runs edge to edge, to both sides of the card, like a table. The tabs themselves still start 16 in, in line with the title. A table right under the tabs starts at that line, with no gap and no second line.
 
 **Count badge** (`.ds-badge`): a number beside a nav item, tab or title.
 - 20 tall pill, min width 20, padding 0 6, `--text-badge`. Grey (`#e9ecf1` / `#4b5563`) by default.
@@ -437,10 +438,10 @@ Each entry gives: what it's for, variants and sizes, states, measurements, and w
 - States: a KPI card that opens something is a link or button; hover = outline `#cfd6e2`. No pressed, disabled or loading style exists.
 - Status words in the KPI foot use the text colours: good `#126e4a`, warn `#7a5a00`, bad `#bc271d`.
 
-**Needs your attention card** (`.ds-attn`): what needs the manager's decision now.
-- Padding 16, gap 16, 1px `#f3c4be`, fill `#faf1f1` plus red radial corners, `--shadow-card`, radius 8.
-- Title row: Heading M. In the **list form** (team pages) a 20 red alert icon (`#d93025`) comes first, 8 gap. In the **summary form** (Overview) there's no icon, and View all (`.ds-link--lg`) sits at the right of a head row (`.ds-card__head`).
-- **List form** (`__list`), used on team pages: white items 6 apart. Each item has padding 12 16, radius 8, a 20 red icon, 12 gap, a title (Body Strong) over a reason (Small, 4 below), and one Secondary button. The row button always says **Review** (or a direct verb when the action needs no review, e.g. "Call 3 SEs").
+**Needs attention card** (`.ds-attn`): what needs the manager's decision now. The same on every page (user, 29 Dec 2026).
+- Padding 16, gap 16, white, 1px `#f3c4be`, radius 8, no shadow. It was a pale red card before.
+- Header (`__head`): a light red box (`__box`, 42, radius 8, `#fdecea`) with a 20 red alert icon (`#d93025`), 12 gap, then the title "Needs attention" (`__title`, Heading M) with the total in a red badge (`.ds-badge--critical`, 8 gap, hidden at zero), over a grey line that says what the card is about (`__sub`, Small text-secondary, 4 below). The box is as tall as both lines. When there is a View all (`.ds-link--lg`), both sit in a `.ds-card__head`, with View all at the right.
+- **List form** (`__list`), used on team pages: items 6 apart. Each item is white with a 1px `#e8ebf1` outline, padding 12 16, radius 8, no icon, a title (Body Strong) over a reason (Small, 4 below), and one Secondary button. The row button always says **Review** (or a direct verb when the action needs no review, e.g. "Call 3 SEs").
 - **Summary strip** (`__sum`), used on the Overview above a table: a white strip with a 1px `#e8ebf1` outline and radius 8. Equal cells, padding 12 16, gap 12, 1px dividers. Each cell has a 32 chip (`#fdf1ef`, 16 icon `#b4473f`), then the count (`--number-summary`) over its label (Small, text-muted).
 - **Table under the strip:** an end-to-end table (7.6) on white that runs to the card's sides and bottom. Columns: Issue (issue cell) | Need you (number badge) | Priority (fill tag with dot) | a Small "Review" button. Fixed layout (`.ds-table--attn` with a `colgroup`): Need you 84, Priority 104, action 116, padding included; Issue takes the rest. Example in `table.html`.
 
@@ -463,9 +464,9 @@ Each entry gives: what it's for, variants and sizes, states, measurements, and w
   - **issue cell** (`.ds-issue`): title Body Strong; 4 below, one line with **who** (13 people or shop icon `#9ca3af`, 5 gap, "1 SE · Ravi" in Body Strong) and **where** (8 to its left, 12 pin icon `#9ca3af`, 3 gap, place name in `--text-caption-loose` `#4b5563`);
   - **number badge** (`.ds-badge--number`): the count pill (20 tall, `#e9ecf1`, padding 0 6) with `--number-table` in `#111318`, for counts like "Need you" .
 - **Group row** (`.ds-group-row`): padding 16 0 16 20; 16 chevron, 8 dot, label Body Strong, count Body text-secondary, 12 gap. Used to group cases by priority.
-- **Footer** (`.ds-tfoot`): three columns: items-per-page chip (80 × 32) | "1 to 10 of 48" (centred) | "Page 1 of 5" + 32 arrow icon buttons. 12 below the table. Body text-secondary.
+- **Footer** (`.ds-tfoot`), the same under every table with pages (user, 29 Dec 2026): three columns: "Items per page" and its chip (80 × 32; 10, 25 or 50) | "1 to 10 of 48" (centred) | "Page 1 of 5" between two 32 icon buttons with the left and right chevron icons, never typed characters like ‹ ›. On a phone the pages go on a second line. 12 below the table. Body text-secondary.
 - **Table in a pop-up:** the same table, starting right under the pop-up header; 10 rows per page. Row padding and lines are the same as on a page (16, `#e9ecf1`).
-- **Table in the Needs your attention card:** the same end-to-end rules, on a white wrap (`.ds-attn > .ds-table-wrap`).
+- **Table in the Needs attention card:** the same end-to-end rules, on a white wrap (`.ds-attn > .ds-table-wrap`).
 - **Empty table:** replace the body with an empty state (7.12).
 - **Don'ts:** no Export button, no zebra stripes, no vertical lines, no line after the last row.
 - **Table vs list:** use a table for 5+ items compared on 3+ columns; use attention-list items or progress rows for fewer, simpler items.

@@ -506,6 +506,9 @@ h1, h2, h3, h4, p { margin: 0; }
 .ds-tabs > :hover { color: var(--color-text-primary); border-bottom-color: var(--color-border-control); }
 .ds-tabs > [aria-selected="true"] { color: var(--color-text-brand); border-bottom-color: var(--color-brand); }
 .ds-tabs > .end { margin-left: auto; align-self: flex-start; padding-bottom: var(--space-6); border: 0; }
+/* tabs inside a card: the line runs to the card's sides, like a table; the tabs stay in line with the title (user, 29 Dec 2026) */
+:is(.ds-card, .ds-attn) > .ds-tabs { margin: 0 calc(-1 * var(--space-16)); padding: 0 var(--space-16); }
+:is(.ds-card, .ds-attn) > .ds-tabs + .ds-table-wrap { margin-top: calc(-1 * var(--space-16)); border-top: 0; }  /* a table right under them starts at that line */
 
 /* Count badge: 20 pill (C6 decided 25 Dec: three styles kept) */
 .ds-badge { display: inline-flex; align-items: center; justify-content: center; min-width: var(--size-badge); height: var(--size-badge); padding: 0 var(--space-6);
@@ -590,14 +593,18 @@ a.ds-kpi:hover, button.ds-kpi:hover { border-color: var(--color-border-control-h
 
 /* ---------- Needs your attention ---------- */
 .ds-attn { display: flex; flex-direction: column; gap: var(--space-16); padding: var(--space-16); min-width: 0;
-  border: 1px solid var(--color-attention-border); border-radius: var(--radius-control);
-  background: var(--gradient-attention), var(--color-attention-fill); box-shadow: var(--shadow-card); }
+  border: 1px solid var(--color-attention-border); border-radius: var(--radius-control); background: var(--color-surface); }
+/* header: a light red box as tall as the title and its grey line */
+.ds-attn__head { display: flex; align-items: center; gap: var(--space-12); min-width: 0; }
+.ds-attn__head > div { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+.ds-attn__box { display: inline-flex; align-items: center; justify-content: center; flex: none; width: calc(20px + var(--space-4) + 18px); height: calc(20px + var(--space-4) + 18px); /* title line, gap, grey line */
+  border-radius: var(--radius-control); background: var(--color-danger-fill); color: var(--color-danger-dot); }
+.ds-attn__box > svg { width: var(--size-icon-lg); height: var(--size-icon-lg); }
 .ds-attn__title { display: flex; align-items: center; gap: var(--space-8); font: var(--text-heading-m); letter-spacing: var(--tracking-heading-m); }
-.ds-attn__title > svg { width: var(--size-icon-lg); height: var(--size-icon-lg); color: var(--color-danger-dot); }
-/* list form: white items 6 apart */
+.ds-attn__sub { font: var(--text-small); letter-spacing: var(--tracking-small); color: var(--color-text-secondary); }
+/* list form: outlined items 6 apart, with no icon */
 .ds-attn__list { display: flex; flex-direction: column; gap: var(--space-6); }
-.ds-attn__item { display: flex; align-items: center; gap: var(--space-12); padding: var(--space-12) var(--space-16); background: var(--color-surface); border-radius: var(--radius-control); }
-.ds-attn__item > svg { width: var(--size-icon-lg); height: var(--size-icon-lg); color: var(--color-danger-dot); }
+.ds-attn__item { display: flex; align-items: center; gap: var(--space-12); padding: var(--space-12) var(--space-16); background: var(--color-surface); border: 1px solid var(--color-border-card); border-radius: var(--radius-control); }
 .ds-attn__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-4); }
 .ds-attn__text b { font: var(--text-body-strong); color: var(--color-text-primary); }
 .ds-attn__text span { font: var(--text-small); letter-spacing: 0; color: var(--color-text-secondary); }
@@ -673,6 +680,8 @@ a.ds-kpi:hover, button.ds-kpi:hover { border-color: var(--color-border-control-h
 .ds-tfoot__pg { display: inline-flex; align-items: center; gap: var(--space-12); justify-self: end; }
 .ds-tfoot__pg b { padding: 0 var(--space-4); font: var(--text-body-strong); color: var(--color-text-primary); }
 .ds-card > .ds-table-wrap + .ds-tfoot { margin-top: calc(-1 * var(--space-16) + var(--space-12)); padding-top: 0; }
+/* on a phone the pages go on a second line, at the right */
+@media (max-width: 640px) { .ds-tfoot { display: flex; flex-wrap: wrap; justify-content: space-between; white-space: nowrap; } .ds-tfoot__pg { margin-left: auto; } }
 .ds-bar { position: relative; display: block; height: var(--size-bar); border-radius: var(--radius-bar); background: var(--color-track); }
 .ds-bar > i { display: block; height: 100%; border-radius: var(--radius-bar); background: var(--gradient-bar-brand); }
 .ds-bar > i.good { background: var(--gradient-bar-success); }
@@ -1251,10 +1260,10 @@ A card never sits inside another card; tiles inside cards use the tile fill inst
   <section class="ds-card"><div class="ds-card__head"><h3 class="ds-card__title">Section card</h3><button class="ds-link ds-link--lg">View all<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></div>
     <p class="t-small">Content sits 16 below the title. Padding 16 on all sides.</p>
     <div class="ref-grid" style="grid-template-columns:1fr 1fr;gap:16px"><div class="ds-tile"><span>Dark store</span><b>Gurgaon Sector 14</b></div><div class="ds-tile"><span>Customers</span><b class="ds-num">62</b></div></div></section>
-  <section class="ds-attn"><h3 class="ds-attn__title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>Needs your attention</h3>
+  <section class="ds-attn"><div class="ds-attn__head"><span class="ds-attn__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span><div><h3 class="ds-attn__title">Needs attention<span class="ds-badge ds-badge--critical">8</span></h3><p class="ds-attn__sub">SEs who need you</p></div></div>
     <div class="ds-attn__list">
-      <div class="ds-attn__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><div class="ds-attn__text"><b>Absent 3+ days without leave</b><span>No check-in for 3 working days and no leave recorded.</span></div><button class="ds-btn ds-btn--sm">Call 3 SEs</button></div>
-      <div class="ds-attn__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><div class="ds-attn__text"><b>No work for 4 hours</b><span>No visit, call or order for 4 hours.</span></div><button class="ds-btn ds-btn--sm">Nudge all 5</button></div>
+      <div class="ds-attn__item"><div class="ds-attn__text"><b>Absent 3+ days without leave</b><span>No check-in for 3 working days and no leave recorded.</span></div><button class="ds-btn ds-btn--sm">Call 3 SEs</button></div>
+      <div class="ds-attn__item"><div class="ds-attn__text"><b>No work for 4 hours</b><span>No visit, call or order for 4 hours.</span></div><button class="ds-btn ds-btn--sm">Nudge all 5</button></div>
     </div>
     <div class="ds-attn__sum">
       <div class="ds-attn__cell"><span class="ds-attn__chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>10</b><span>Approve</span></div></div>
@@ -1284,12 +1293,12 @@ Everything in a table is left aligned. No line after the last row. Footer under 
   </div>
   <div class="ds-tfoot"><span class="ds-tfoot__ipp">Items per page <button class="ds-chip ds-chip--ipp">10<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></span>
     <span class="ds-tfoot__sum">1 to 10 of 48</span>
-    <span class="ds-tfoot__pg"><button class="ds-btn ds-btn--sm" style="width:32px;padding:0" disabled aria-label="Previous">‹</button><b>Page 1 of 5</b><button class="ds-btn ds-btn--sm" style="width:32px;padding:0" aria-label="Next">›</button></span></div>
+    <span class="ds-tfoot__pg"><button class="ds-btn ds-btn--sm" style="width:32px;padding:0" disabled aria-label="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><b>Page 1 of 5</b><button class="ds-btn ds-btn--sm" style="width:32px;padding:0" aria-label="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></span></div>
 </section>
 
 <p class="ref-note">Needs your attention, summary form (Overview): title + View all, summary strip, then an end-to-end table with issue cells, number badges, fill tags and Review buttons</p>
 <section class="ds-attn" style="max-width:660px">
-  <div class="ds-card__head" style="min-height:43px"><h3 class="ds-attn__title">Needs your attention</h3><button class="ds-link ds-link--lg">View all<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></div>
+  <div class="ds-card__head"><div class="ds-attn__head"><span class="ds-attn__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span><div><h3 class="ds-attn__title">Needs attention<span class="ds-badge ds-badge--critical">44</span></h3><p class="ds-attn__sub">Problems that need a decision</p></div></div><button class="ds-link ds-link--lg">View all<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></div>
   <div class="ds-attn__sum">
     <div class="ds-attn__cell"><span class="ds-attn__chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>10</b><span>Approve</span></div></div>
     <div class="ds-attn__cell"><span class="ds-attn__chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><div><b>34</b><span>Verify</span></div></div>

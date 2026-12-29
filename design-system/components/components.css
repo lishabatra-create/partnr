@@ -138,6 +138,9 @@
 .ds-tabs > :hover { color: var(--color-text-primary); border-bottom-color: var(--color-border-control); }
 .ds-tabs > [aria-selected="true"] { color: var(--color-text-brand); border-bottom-color: var(--color-brand); }
 .ds-tabs > .end { margin-left: auto; align-self: flex-start; padding-bottom: var(--space-6); border: 0; }
+/* tabs inside a card: the line runs to the card's sides, like a table; the tabs stay in line with the title (user, 29 Dec 2026) */
+:is(.ds-card, .ds-attn) > .ds-tabs { margin: 0 calc(-1 * var(--space-16)); padding: 0 var(--space-16); }
+:is(.ds-card, .ds-attn) > .ds-tabs + .ds-table-wrap { margin-top: calc(-1 * var(--space-16)); border-top: 0; }  /* a table right under them starts at that line */
 
 /* Count badge: 20 pill (C6 decided 25 Dec: three styles kept) */
 .ds-badge { display: inline-flex; align-items: center; justify-content: center; min-width: var(--size-badge); height: var(--size-badge); padding: 0 var(--space-6);
@@ -226,14 +229,18 @@ a.ds-kpi:hover, button.ds-kpi:hover { border-color: var(--color-border-control-h
 
 /* ---------- Needs your attention ---------- */
 .ds-attn { display: flex; flex-direction: column; gap: var(--space-16); padding: var(--space-16); min-width: 0;
-  border: 1px solid var(--color-attention-border); border-radius: var(--radius-control);
-  background: var(--gradient-attention), var(--color-attention-fill); box-shadow: var(--shadow-card); }
+  border: 1px solid var(--color-attention-border); border-radius: var(--radius-control); background: var(--color-surface); }
+/* header: a light red box as tall as the title and its grey line */
+.ds-attn__head { display: flex; align-items: center; gap: var(--space-12); min-width: 0; }
+.ds-attn__head > div { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+.ds-attn__box { display: inline-flex; align-items: center; justify-content: center; flex: none; width: calc(20px + var(--space-4) + 18px); height: calc(20px + var(--space-4) + 18px); /* title line, gap, grey line */
+  border-radius: var(--radius-control); background: var(--color-danger-fill); color: var(--color-danger-dot); }
+.ds-attn__box > svg { width: var(--size-icon-lg); height: var(--size-icon-lg); }
 .ds-attn__title { display: flex; align-items: center; gap: var(--space-8); font: var(--text-heading-m); letter-spacing: var(--tracking-heading-m); }
-.ds-attn__title > svg { width: var(--size-icon-lg); height: var(--size-icon-lg); color: var(--color-danger-dot); }
-/* list form: white items 6 apart */
+.ds-attn__sub { font: var(--text-small); letter-spacing: var(--tracking-small); color: var(--color-text-secondary); }
+/* list form: outlined items 6 apart, with no icon */
 .ds-attn__list { display: flex; flex-direction: column; gap: var(--space-6); }
-.ds-attn__item { display: flex; align-items: center; gap: var(--space-12); padding: var(--space-12) var(--space-16); background: var(--color-surface); border-radius: var(--radius-control); }
-.ds-attn__item > svg { width: var(--size-icon-lg); height: var(--size-icon-lg); color: var(--color-danger-dot); }
+.ds-attn__item { display: flex; align-items: center; gap: var(--space-12); padding: var(--space-12) var(--space-16); background: var(--color-surface); border: 1px solid var(--color-border-card); border-radius: var(--radius-control); }
 .ds-attn__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-4); }
 .ds-attn__text b { font: var(--text-body-strong); color: var(--color-text-primary); }
 .ds-attn__text span { font: var(--text-small); letter-spacing: 0; color: var(--color-text-secondary); }
@@ -311,6 +318,8 @@ a.ds-kpi:hover, button.ds-kpi:hover { border-color: var(--color-border-control-h
 .ds-tfoot__pg { display: inline-flex; align-items: center; gap: var(--space-12); justify-self: end; }
 .ds-tfoot__pg b { padding: 0 var(--space-4); font: var(--text-body-strong); color: var(--color-text-primary); }
 .ds-card > .ds-table-wrap + .ds-tfoot { margin-top: calc(-1 * var(--space-16) + var(--space-12)); padding-top: 0; }
+/* on a phone the pages go on a second line, at the right */
+@media (max-width: 640px) { .ds-tfoot { display: flex; flex-wrap: wrap; justify-content: space-between; white-space: nowrap; } .ds-tfoot__pg { margin-left: auto; } }
 
 /* ===== Data display: Progress bar, Progress row, Split bar + key (legend), Ranked rows, Progress ring, Column chart, Line-chart styling, Gauge ===== */
 .ds-bar { position: relative; display: block; height: var(--size-bar); border-radius: var(--radius-bar); background: var(--color-track); }

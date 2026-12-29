@@ -39,6 +39,9 @@ Count badge = a number beside a nav item, tab or section title.
 .ds-tabs > :hover { color: var(--color-text-primary); border-bottom-color: var(--color-border-control); }
 .ds-tabs > [aria-selected="true"] { color: var(--color-text-brand); border-bottom-color: var(--color-brand); }
 .ds-tabs > .end { margin-left: auto; align-self: flex-start; padding-bottom: var(--space-6); border: 0; }
+/* tabs inside a card: the line runs to the card's sides, like a table; the tabs stay in line with the title (user, 29 Dec 2026) */
+:is(.ds-card, .ds-attn) > .ds-tabs { margin: 0 calc(-1 * var(--space-16)); padding: 0 var(--space-16); }
+:is(.ds-card, .ds-attn) > .ds-tabs + .ds-table-wrap { margin-top: calc(-1 * var(--space-16)); border-top: 0; }  /* a table right under them starts at that line */
 
 /* Count badge: 20 pill (C6 decided 25 Dec: three styles kept) */
 .ds-badge { display: inline-flex; align-items: center; justify-content: center; min-width: var(--size-badge); height: var(--size-badge); padding: 0 var(--space-6);

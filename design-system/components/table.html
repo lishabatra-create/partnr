@@ -63,6 +63,8 @@ Everything in a table is left aligned. No line after the last row. Footer under 
 .ds-tfoot__pg { display: inline-flex; align-items: center; gap: var(--space-12); justify-self: end; }
 .ds-tfoot__pg b { padding: 0 var(--space-4); font: var(--text-body-strong); color: var(--color-text-primary); }
 .ds-card > .ds-table-wrap + .ds-tfoot { margin-top: calc(-1 * var(--space-16) + var(--space-12)); padding-top: 0; }
+/* on a phone the pages go on a second line, at the right */
+@media (max-width: 640px) { .ds-tfoot { display: flex; flex-wrap: wrap; justify-content: space-between; white-space: nowrap; } .ds-tfoot__pg { margin-left: auto; } }
 </style>
 
 <!-- EXAMPLES -->
@@ -87,12 +89,12 @@ Everything in a table is left aligned. No line after the last row. Footer under 
   </div>
   <div class="ds-tfoot"><span class="ds-tfoot__ipp">Items per page <button class="ds-chip ds-chip--ipp">10<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></span>
     <span class="ds-tfoot__sum">1 to 10 of 48</span>
-    <span class="ds-tfoot__pg"><button class="ds-btn ds-btn--sm" style="width:32px;padding:0" disabled aria-label="Previous">‹</button><b>Page 1 of 5</b><button class="ds-btn ds-btn--sm" style="width:32px;padding:0" aria-label="Next">›</button></span></div>
+    <span class="ds-tfoot__pg"><button class="ds-btn ds-btn--sm" style="width:32px;padding:0" disabled aria-label="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><b>Page 1 of 5</b><button class="ds-btn ds-btn--sm" style="width:32px;padding:0" aria-label="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></span></div>
 </section>
 
 <p class="ref-note">Needs your attention, summary form (Overview): title + View all, summary strip, then an end-to-end table with issue cells, number badges, fill tags and Review buttons</p>
 <section class="ds-attn" style="max-width:660px">
-  <div class="ds-card__head" style="min-height:43px"><h3 class="ds-attn__title">Needs your attention</h3><button class="ds-link ds-link--lg">View all<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></div>
+  <div class="ds-card__head"><div class="ds-attn__head"><span class="ds-attn__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span><div><h3 class="ds-attn__title">Needs attention<span class="ds-badge ds-badge--critical">44</span></h3><p class="ds-attn__sub">Problems that need a decision</p></div></div><button class="ds-link ds-link--lg">View all<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></div>
   <div class="ds-attn__sum">
     <div class="ds-attn__cell"><span class="ds-attn__chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>10</b><span>Approve</span></div></div>
     <div class="ds-attn__cell"><span class="ds-attn__chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><div><b>34</b><span>Verify</span></div></div>

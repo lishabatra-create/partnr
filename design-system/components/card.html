@@ -50,14 +50,18 @@ a.ds-kpi:hover, button.ds-kpi:hover { border-color: var(--color-border-control-h
 
 /* ---------- Needs your attention ---------- */
 .ds-attn { display: flex; flex-direction: column; gap: var(--space-16); padding: var(--space-16); min-width: 0;
-  border: 1px solid var(--color-attention-border); border-radius: var(--radius-control);
-  background: var(--gradient-attention), var(--color-attention-fill); box-shadow: var(--shadow-card); }
+  border: 1px solid var(--color-attention-border); border-radius: var(--radius-control); background: var(--color-surface); }
+/* header: a light red box as tall as the title and its grey line */
+.ds-attn__head { display: flex; align-items: center; gap: var(--space-12); min-width: 0; }
+.ds-attn__head > div { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+.ds-attn__box { display: inline-flex; align-items: center; justify-content: center; flex: none; width: calc(20px + var(--space-4) + 18px); height: calc(20px + var(--space-4) + 18px); /* title line, gap, grey line */
+  border-radius: var(--radius-control); background: var(--color-danger-fill); color: var(--color-danger-dot); }
+.ds-attn__box > svg { width: var(--size-icon-lg); height: var(--size-icon-lg); }
 .ds-attn__title { display: flex; align-items: center; gap: var(--space-8); font: var(--text-heading-m); letter-spacing: var(--tracking-heading-m); }
-.ds-attn__title > svg { width: var(--size-icon-lg); height: var(--size-icon-lg); color: var(--color-danger-dot); }
-/* list form: white items 6 apart */
+.ds-attn__sub { font: var(--text-small); letter-spacing: var(--tracking-small); color: var(--color-text-secondary); }
+/* list form: outlined items 6 apart, with no icon */
 .ds-attn__list { display: flex; flex-direction: column; gap: var(--space-6); }
-.ds-attn__item { display: flex; align-items: center; gap: var(--space-12); padding: var(--space-12) var(--space-16); background: var(--color-surface); border-radius: var(--radius-control); }
-.ds-attn__item > svg { width: var(--size-icon-lg); height: var(--size-icon-lg); color: var(--color-danger-dot); }
+.ds-attn__item { display: flex; align-items: center; gap: var(--space-12); padding: var(--space-12) var(--space-16); background: var(--color-surface); border: 1px solid var(--color-border-card); border-radius: var(--radius-control); }
 .ds-attn__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-4); }
 .ds-attn__text b { font: var(--text-body-strong); color: var(--color-text-primary); }
 .ds-attn__text span { font: var(--text-small); letter-spacing: 0; color: var(--color-text-secondary); }
@@ -99,10 +103,10 @@ a.ds-kpi:hover, button.ds-kpi:hover { border-color: var(--color-border-control-h
   <section class="ds-card"><div class="ds-card__head"><h3 class="ds-card__title">Section card</h3><button class="ds-link ds-link--lg">View all<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></div>
     <p class="t-small">Content sits 16 below the title. Padding 16 on all sides.</p>
     <div class="ref-grid" style="grid-template-columns:1fr 1fr;gap:16px"><div class="ds-tile"><span>Dark store</span><b>Gurgaon Sector 14</b></div><div class="ds-tile"><span>Customers</span><b class="ds-num">62</b></div></div></section>
-  <section class="ds-attn"><h3 class="ds-attn__title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>Needs your attention</h3>
+  <section class="ds-attn"><div class="ds-attn__head"><span class="ds-attn__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span><div><h3 class="ds-attn__title">Needs attention<span class="ds-badge ds-badge--critical">8</span></h3><p class="ds-attn__sub">SEs who need you</p></div></div>
     <div class="ds-attn__list">
-      <div class="ds-attn__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><div class="ds-attn__text"><b>Absent 3+ days without leave</b><span>No check-in for 3 working days and no leave recorded.</span></div><button class="ds-btn ds-btn--sm">Call 3 SEs</button></div>
-      <div class="ds-attn__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><div class="ds-attn__text"><b>No work for 4 hours</b><span>No visit, call or order for 4 hours.</span></div><button class="ds-btn ds-btn--sm">Nudge all 5</button></div>
+      <div class="ds-attn__item"><div class="ds-attn__text"><b>Absent 3+ days without leave</b><span>No check-in for 3 working days and no leave recorded.</span></div><button class="ds-btn ds-btn--sm">Call 3 SEs</button></div>
+      <div class="ds-attn__item"><div class="ds-attn__text"><b>No work for 4 hours</b><span>No visit, call or order for 4 hours.</span></div><button class="ds-btn ds-btn--sm">Nudge all 5</button></div>
     </div>
     <div class="ds-attn__sum">
       <div class="ds-attn__cell"><span class="ds-attn__chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>10</b><span>Approve</span></div></div>
