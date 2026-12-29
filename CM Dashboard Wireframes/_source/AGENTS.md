@@ -231,6 +231,7 @@ The user asked for every action in the wireframes to be clickable, following the
 ## Sales (user, 29 Dec 2026)
 
 - **Sales, Products and Targets & incentives must not overlap.** Sales: how much was sold, who sold it, how, and are orders going through. Targets & incentives: all five targets, pace, what is still needed, payouts. Products: brands, categories, products, stock.
+- The Sales tab's KPIs are about sales money only (user, 29 Dec 2026): Retail GMV and Partnr GMV with % of target, then SEs selling less and SEs selling less Partnr than last month. The last two sort the SE list by that drop. No dark store KPI: the CM cares about SEs, not dark stores (user, 29 Dec 2026). Orders is a KPI on the Orders tab only; the Sales tables keep orders and average order as detail.
 - Tabs: Sales and Orders. No status, forecast or needed-per-day on Sales. The target shows only in grey beside Retail GMV and Partnr GMV.
 - In Sales and Orders, a card's switch sits at the right end of the title line, not on its own line (user, 29 Dec 2026). On a phone it goes under the title. This is different from the general design-system rule; other modules keep theirs until the user says so.
 - "Sales by SE" starts with the most money lost against last month, because an SE with a small month can have a big %. A dark store or city filters the page to it.
