@@ -48,6 +48,8 @@ function demo(off,a,r,i,n,l,x){const rows=[];let k=0;
 Object.entries(SE).forEach(([n,x],i)=>put(n,x[0],n==='Neha Verma'?NV:demo(i,...x.slice(1))));put('','Okhla',demo(48,15,1,9,3,0,0));
 // orders this month so far (1 to 10 Nov), from the last order and the usual gap
 ALL.forEach(c=>c.m=c.d===null||c.d>9?0:Math.min(c.o,1+Math.floor((9-c.d)/(c.cy||30))));
+const buys=c=>c.cat?[c.cat,...(c.o>5?[CAT[(CAT.indexOf(c.cat)+1+c.id%2)%5]]:[]),...(c.o>15?[CAT[(CAT.indexOf(c.cat)+3)%5]]:[])]:[],brands=c=>[...new Set(buys(c).map(x=>BR[x])),...(c.pn?['Partnr']:[])];
+Object.entries((WF.mem('left')||{}).ids||{}).forEach(([i,n])=>{ALL[i].se=ALL[i].to=n});
 // ---- one filter per column. The buttons above the table and the column headings open the same filter.
 const DAYS=[['','Any'],['7','Over 7 days ago'],['14','Over 14 days ago'],['30','Over 30 days ago'],['45','Over 45 days ago'],['60','Over 60 days ago'],['90','Over 90 days ago'],['180','Over 6 months ago'],['never','Never']];
 const COL={n:{l:'Customer',k:'text',v:c=>c.n,so:['A to Z','Z to A']},s:{l:'Status',k:'list',v:c=>ST[c.s],o:Object.values(ST),so:['A to Z','Z to A']},t:{l:'Tier',k:'list',v:c=>c.t,o:['Platinum','Gold','Silver','No tier yet'],r:c=>['Platinum','Gold','Silver','No tier yet'].indexOf(c.t),so:['Highest first','Lowest first']},
@@ -69,7 +71,6 @@ const PH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
 const contact=(c,big)=>`<span class="ct">${[['call','Call',PH],['wa','WhatsApp',WA]].map(([k,l,i])=>`<button class="ds-icon-btn ${big?'':'ds-icon-btn--sm'}" data-${k}="${c.id}" title="${l}" aria-label="${l} ${c.own}, ${c.n}">${i}</button>`).join('')}</span>`;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-call],[data-wa]');if(!b)return;const w='wa' in b.dataset,c=ALL[+(w?b.dataset.wa:b.dataset.call)];w?message(b.closest('#pn')?back:b,c):toast(`Calling ${c.own}`)});
 // what a customer buys from us, and what similar shops nearby buy that they do not
-const buys=c=>c.cat?[c.cat,...(c.o>5?[CAT[(CAT.indexOf(c.cat)+1+c.id%2)%5]]:[]),...(c.o>15?[CAT[(CAT.indexOf(c.cat)+3)%5]]:[])]:[],brands=c=>[...new Set(buys(c).map(x=>BR[x])),...(c.pn?['Partnr']:[])];
 const notb=c=>{const b=buys(c),w=brands(c),rk=(L,T,t)=>L.map((x,i)=>[x,T,t-i-c.id%2]);return [...rk(BRAND.filter(x=>!w.includes(x)).slice(0,3),'Brand',8),...rk(CAT.filter(x=>!b.includes(x)).slice(0,3),'Category',7)]};
 // red only where the CM should act: overdue order, no visit in 30 days to a customer who is slipping, GMV that has dropped, never contacted
 const RED={d:c=>c.fl.includes('k'),lv:c=>c.fl.includes('c')||(c.fl.includes('k')||c.fl.includes('l'))&&(c.lv===null||c.lv>30),g:c=>c.fl.includes('l')},red=(c,k,x)=>RED[k](c)?`<span class="bad">${x}</span>`:x;
@@ -103,7 +104,6 @@ function risk(){
   $$('#rk [data-r]').forEach(b=>b.onclick=()=>detail(b,ALL[+b.dataset.r]));
 }
 // ---- customers whose SE has left get a new one on the Decisions page only (user, 29 Dec 2026); the result shows here
-Object.entries((WF.mem('left')||{}).ids||{}).forEach(([i,n])=>{ALL[i].se=ALL[i].to=n});
 function openPop(b){
   const k=b.dataset.top||b.dataset.h,at=b.dataset.top?`[data-top="${k}"]`:`[data-h="${k}"]`;if(pop&&pop.at===at)return shutPop();shutPop();
   const C=COL[k],R=b.getBoundingClientRect(),el=document.createElement('div');el.className='po';el.setAttribute('role','dialog');el.setAttribute('aria-label',`Filter by ${C.l}`);
