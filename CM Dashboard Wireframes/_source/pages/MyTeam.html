@@ -60,8 +60,8 @@ function list(){
   $$('#tb [data-go]').forEach(r=>WF.rowGo(r,()=>WF.pick(r.dataset.go)));
   $$('#tb [data-call]').forEach(b=>b.onclick=()=>WF.call(b.dataset.call));$$('#tb [data-wa]').forEach(b=>b.onclick=()=>WF.wa(b.dataset.wa,WF.edited[b.dataset.wa]));
   $$('#tb [data-nudge]').forEach(b=>b.onclick=()=>WF.nudge([b.dataset.nudge],{msg:WF.edited[b.dataset.nudge]||'',about:'Something else'}))}
-// Call, WhatsApp and Nudge are on every row (user, 29 Dec 2026). Nudge is off for an SE on leave, and for a safety incident, which is call only
-const noNudge=x=>x.status==='leave'?'On leave today':left(x).some(i=>/Safety/.test(i[0]))?'Safety incident: call instead':'';
+// Call, WhatsApp and Nudge are on every row (user, 29 Dec 2026). Nudge is off only for an SE on leave; for a safety incident it asks if they are safe (user, 29 Dec 2026)
+const noNudge=x=>x.status==='leave'?'On leave today':'';
 const row=x=>`<tr data-go="${x.name}"><td>${who(x)}</td><td>${vt(x,'retail',rs)}</td><td>${vt(x,'partnr',rs)}</td>${['orders','new','unique'].map(k=>`<td>${vt(x,k)}</td>`).join('')}${band?'':`<td>${tag(NAMES[bandOf(x)],TAG[bandOf(x)])}</td>`}<td>${iss2(x)}</td><td><span class="ds-acts"><button type="button" class="ds-icon-btn ds-icon-btn--sm" data-call="${x.name}" aria-label="Call ${x.name}" title="Call">${IC.p}</button><button type="button" class="ds-icon-btn ds-icon-btn--sm" data-wa="${x.name}" aria-label="WhatsApp ${x.name}" title="WhatsApp">${IC.c}</button><button type="button" class="ds-icon-btn ds-icon-btn--sm" data-nudge="${x.name}" aria-label="Nudge ${x.name}" title="${noNudge(x)||'Nudge'}"${noNudge(x)?' disabled':''}>${IC.n}</button></span></td></tr>`;
 $$('[data-per]').forEach(b=>b.onclick=()=>{per=b.dataset.per;$$('[data-per]').forEach(x=>x.setAttribute('aria-pressed',x===b));const w=per==='This week',t=per==='Today'?'today’s':w?'this week’s':'this month’s';$('#hp').textContent=`How each SE is doing against ${t} target.`;list()});
 $('#fq').oninput=e=>{q=e.target.value.trim().toLowerCase();list()};
