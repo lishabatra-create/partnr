@@ -132,10 +132,23 @@ th[aria-sort="other"] { color: var(--color-text-brand); }
 .wf-trend circle { fill: var(--color-surface); stroke: var(--color-chart-2); stroke-width: 2; } .wf-trend circle.now { fill: var(--color-chart-2); }
 .wf-trend text { font: var(--number-caption); fill: var(--color-text-secondary); text-anchor: middle; stroke: var(--color-surface); stroke-width: 4; paint-order: stroke; }
 .wf-trend text.x { font: var(--text-small); letter-spacing: var(--tracking-small); fill: var(--color-text-muted); } .wf-trend text.now { font-weight: var(--font-weight-medium); fill: var(--color-text-primary); }
-/* the Filters button's menu: each filter is a row that opens its options (user, 29 Dec 2026) */
-button.ds-opt { width: 100%; border: 0; background: none; text-align: left; }
-button.ds-opt > svg { flex: none; width: var(--size-icon-sm); height: var(--size-icon-sm); color: var(--color-icon-muted); }
-.ds-menu > .wf-back { margin-bottom: var(--space-4); }
+/* the Filters pop-up: names on the left, the options of the one picked on the right (user, 29 Dec 2026). The height stays the same for every filter */
+.ds-ov-body:has(> .wf-filters) { padding: 0; }
+.wf-filters { display: grid; grid-template-columns: 200px minmax(0, 1fr); height: min(calc(9 * var(--size-control)), 60vh); }
+.wf-filters__names { padding: var(--space-8); overflow: auto; background: var(--color-surface-subtle); border-right: 1px solid var(--color-border-subtle); }
+.wf-filters__names > button { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); width: 100%; height: var(--size-control); padding: 0 var(--space-12); border: 0; border-radius: var(--radius-control); background: none; font: var(--text-body-strong); color: var(--color-text-secondary); text-align: left; cursor: pointer; }
+.wf-filters__names > button:hover { color: var(--color-text-primary); }
+.wf-filters__names > [aria-selected="true"] { background: var(--color-surface); color: var(--color-text-brand); }
+.wf-filters__opts { padding: var(--space-8); overflow: auto; }
+.wf-filters__opts > .ds-input { margin-bottom: var(--space-8); }
+@media (max-width: 640px) { .wf-filters { grid-template-columns: 136px minmax(0, 1fr); } .wf-filters .meta { display: none; } }
+/* one day of the week, as blocks (user, 29 Dec 2026) */
+.wf-days { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-8); }
+.wf-days > button { height: var(--size-control); padding: 0 var(--space-4); border: 1px solid var(--color-border-control); border-radius: var(--radius-control); background: var(--color-surface); font: var(--text-body-strong); color: var(--color-text-primary); cursor: pointer; }
+.wf-days > button:hover { border-color: var(--color-border-control-hover); }
+.wf-days > [aria-checked="true"] { background: var(--color-surface-selected); border-color: var(--color-border-selected); color: var(--color-text-brand); }
+.wf-days > button:disabled { background: var(--color-surface-subtle); border-color: var(--color-border-control); color: var(--color-text-placeholder); cursor: not-allowed; }
+@media (max-width: 640px) { .wf-days { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 /* one decision (user, 29 Dec 2026): a lower map, the reply button at its own size, and a request's icon in the header */
 .wf-map-s { height: calc(6 * var(--size-control)); }
 #cp .ds-avatar > svg { width: var(--size-icon-lg); height: var(--size-icon-lg); }
