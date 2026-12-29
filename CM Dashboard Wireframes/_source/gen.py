@@ -750,6 +750,7 @@ json.dump({'v':3,'createdOnFiles':{'v':1,'at':'2026-12-24T12:00:00Z'},'title':'C
 os.makedirs(R+'/ds',exist_ok=True)
 for a,b in [('tokens.css','tokens.css'),('components/base.css','base.css'),('components/components.css','components.css'),('assets/partnr-wordmark.png','partnr-wordmark.png')]:shutil.copy(f'{DS}/{a}',f'{R}/ds/{b}')
 if os.path.exists(R+'/pages/pages.css'):shutil.copy(R+'/pages/pages.css',R+'/ds/pages.css')
+for x in os.listdir(R+'/people'):shutil.copy(f'{R}/people/{x}',f'{R}/ds/face-{x}')  # demo portraits, the older dashboard's
 # Home, Products that dropped: the same rule as insights() in pages/Products.html, from the same figures. Down 20% or more, over ₹1,000 lost, falling at least 10 points faster than its dark store, and not out of stock
 def drops():
     h=open(R+'/pages/Products.html').read();D=json.JSONDecoder();rd=lambda k:D.raw_decode(h,h.index(k)+len(k))[0]
