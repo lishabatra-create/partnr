@@ -242,6 +242,7 @@ The user asked for every action in the wireframes to be clickable, following the
 - Categories and Brands on Overview list every row, with no "Show all" button. All products lists everything, 50 per page, with the standard table footer.
 - Products card on Overview: Dropped first, then Selling most and Out of stock, 5 rows each. It sits above Categories and Brands. View all opens All products with the same list chosen (the Show filter).
 - Dropped is the client's ask from the 24 Dec call (1:10): products from last month's top 200 in the chosen places, down 5% or more, most money lost first, with their October rank. The sample has only 49 products, so all of them are in the top 200, and the rank uses 1 to 10 Oct because the sample has no full October.
+- Out of stock is information only (client, 24 Dec 2026). "Sales lost since then" counts from the day the product ran out, against the same number of working days in 1 to 10 Oct, and doesn't change with the period switch. A dropped product that is out of stock says so with the same tag as in All products (user, 29 Dec 2026).
 - What one SE sells belongs on SE detail. Products looks at many SEs together.
 - Not drawn yet, proposed to the user: products that most SEs in a city sell and some don't. Known problem: sales by dark store here don't match the SEs' own figures (the team total does).
 
