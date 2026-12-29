@@ -11,7 +11,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],FL=
 const who=x=>`<div class="ds-person"><span class="ds-avatar ds-avatar--sm" ${WF.ring(x.name)}>${x.name.split(' ').map(w=>w[0]).join('')}</span><div class="ds-cell-2"><b><a class="nm" href="SE.html#${encodeURIComponent(x.name)}">${x.name}</a></b></div></div>`;
 // weekly offs: each SE's own day (weekoff in roster.json, also used by Beat Plans, Calendar), and the leave already approved in its own column
 const dec=k=>(WF.mem('dec')||{})[k],FULL={Mon:'Monday',Tue:'Tuesday',Wed:'Wednesday',Thu:'Thursday',Fri:'Friday',Sat:'Saturday',Sun:'Sunday'},NEXT=['Wed','Thu','Fri','Sat','Sun'],nm=d=>FULL[d]; // the whole day, with no date (user, 29 Dec 2026)
-const away=x=>x.status==='leave'?['10 Nov','Tue']:x.name==='Karan Verma'&&dec('leave:'+x.name)==='Approved'?['12 to 13 Nov','Thu','Fri']:x.leave&&dec('cancel:'+x.name)!=='Approved'?[x.leave,{'12 Nov':'Thu','13 Nov':'Fri'}[x.leave]]:[];
+const away=x=>x.status==='leave'?['10 Nov','Tue']:x.name==='Karan Verma'&&dec('leave:'+x.name)==='Approved'?['12 to 13 Nov','Thu','Fri']:(WF.OFF[x.name]||{}).half&&dec('half:'+x.name)==='Approved'?['13 Nov, second half','Fri']:x.leave&&dec('cancel:'+x.name)!=='Approved'?[x.leave,{'12 Nov':'Thu','13 Nov':'Fri'}[x.leave]]:[];
 // the CM picks if a change is for every week or only this week. Every week comes first and stays until the CM changes it (user, 29 Dec 2026).
 // mem('offAll') is every week, mem('off') only this week. Beat Plans, Calendar and Attendance follow both through WF.weekOff
 const offOf=x=>WF.weekOff(x,1),every=x=>WF.weekOff(x),setOff=(x,wk,all)=>{WF.mem('offAll',{...WF.mem('offAll'),[x.name]:all===x.weekoff?'':all});WF.mem('off',{...WF.mem('off'),[x.name]:wk===all?'':wk})};
