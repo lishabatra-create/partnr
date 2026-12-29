@@ -43,7 +43,7 @@ const seg=(id,items,cur,l)=>`<div class="sg" role="group" aria-label="${l}">${it
 function draw(){
   if(open)return page(BY[open]);
   const cats=[...new Set(P.map(p=>p.c))].map(c=>[c,sum(P.filter(p=>p.c===c),ST).g]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
-  $('#v').innerHTML=`<div class="ds-head"><div class="ds-head__text"><h1>Products</h1><p>What sells, what dropped and what is out of stock, against ${VS()}</p></div><div class="ds-head__controls">${sel()}${dsSel(`<select class="hf ${F.c?'on':''}" id="fcat" aria-label="Category"><option value="">Category: All</option>${cats.map(c=>`<option value="${c}" ${F.c===c?'selected':''}>Category: ${c}</option>`).join('')}</select>`)}${seg('w',[[0,'This week'],[1,'This month']],F.w,'Period')}</div></div>
+  $('#v').innerHTML=`<div class="ds-head"><div class="ds-head__text"><h1>Products</h1></div><div class="ds-head__controls">${sel()}${dsSel(`<select class="hf ${F.c?'on':''}" id="fcat" aria-label="Category"><option value="">Category: All</option>${cats.map(c=>`<option value="${c}" ${F.c===c?'selected':''}>Category: ${c}</option>`).join('')}</select>`)}${seg('w',[[0,'This week'],[1,'This month']],F.w,'Period')}</div></div>
 <div class="ds-tabs" role="tablist"><button role="tab" data-tab="o" aria-selected="${tab==='o'}">Overview</button><button role="tab" data-tab="a" aria-selected="${tab==='a'}">All products</button></div>
 ${tab==='o'?over(cats):list()}`;
   wire()}

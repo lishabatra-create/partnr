@@ -4,7 +4,7 @@ Go through this before you call any CM dashboard screen done. Every "no" is a fi
 
 ## Structure
 - [ ] Side nav 272 + top bar 60 + main area with 24 side padding and 40 at the bottom (§6).
-- [ ] One page title (24/36 500) with one grey sentence 6 under it; 28 above the title, 24 from the subtitle to the first section; header controls centred on the title block (§6).
+- [ ] One page title (24/36 500) with no sentence under it; 28 above the title, 24 from the title to the first section; header controls centred on the title block (§6).
 - [ ] Header controls in order: filter chips → period segmented control → pipe → buttons, 8 apart (§6).
 - [ ] Breadcrumb shown only if the page was opened from another page (§7.12).
 - [ ] Every section title is 16 (Heading M), inside a card or above a group of cards, with 16 under it when it is above cards (§3, §6).

@@ -314,8 +314,8 @@ CSS variables can't be used inside `@media`; use these numbers.
 - **Section title above a group of cards** (28 Dec 2026): Heading M, the same as a card title, with 16 under it.
 
 ### Page header (`.ds-head`)
-- 28 above the title. Title (Display L); one grey sentence (Body, text-muted) **6 below it**.
-- **24 from the bottom of the subtitle to the first section** (rendered as 12 padding + 12 gap).
+- 28 above the title. Title (Display L), with **no sentence under it** (30 Dec 2026, decided by the design owner). Only a page about one item has a line of facts there, such as the SE and the time left (Body, text-muted, 6 below).
+- **24 from the bottom of the title to the first section** (rendered as 12 padding + 12 gap).
 - Controls on the right, **vertically centred on the title block**, in this order: **filter chips → period segmented control → pipe (1 × 20) → page buttons**. All 8 apart; 8 between the text block and the controls. The pipe and buttons appear only when the page has buttons. The main page button (Primary) is last.
 - At ≤ 1100 the controls drop under the title.
 - Selected filters (`.ds-picked`, §7.3) take a full line under the title and controls.
