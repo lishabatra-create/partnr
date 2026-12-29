@@ -63,7 +63,7 @@ Object.entries((WF.mem('left')||{}).ids||{}).forEach(([i,n])=>{ALL[i].se=ALL[i].
 const TIER=['Platinum','Gold','Silver','No tier yet'],COL={n:{l:'Customer',v:c=>c.n},t:{l:'Tier',v:c=>TIER.indexOf(c.t)},s:{l:'Status',v:c=>ST[c.s]},se:{l:'SE, dark store',v:c=>c.se||'No SE'},store:{v:c=>c.store},
 v:{l:'Average monthly GMV',v:c=>c.v,desc:1},d:{l:'Last order',v:c=>c.d},lv:{l:'Last visit',v:c=>c.lv},fl:{l:'Flags'},op:{l:'Opportunity',v:c=>chance(c)},ca:{l:'Category, brand bought'},m:{l:'Orders this month',v:c=>c.m,desc:1}};
 // every filter shows in a column, in the same order (user, 30 Dec 2026). Kept short because the table looked cluttered (user, 30 Dec 2026): brand sits under category, a pending KYC is a flag, the 90-day GMV is only on the customer's page, and the usual gap shows only on an overdue order. The dark store sits under the SE's name; with one SE picked that column goes. 24 between columns; the table scrolls sideways, Customer and Contact stay in place
-const COLS=['n','se','s','t','v','fl','op','d','lv','m','ca'],W={n:224,se:184,s:112,t:112,fl:184,op:168,d:136,lv:136,v:148,m:136,ca:184},CW=120;
+const COLS=['n','se','s','t','v','fl','op','d','m','lv','ca'],W={n:224,se:184,s:112,t:112,fl:184,op:168,d:136,lv:136,v:148,m:136,ca:184},CW=120;
 // customer ID: the same number as in the IDs of their orders, visits and calls
 const cid=c=>`CUS-${20000+c.id}`;
 // ---- the cards: this month so far, the whole cluster. New and Unique are the same as Home, This month; Reactivated is the SEs' own figures on Targets & incentives added up. Filters don't change them
