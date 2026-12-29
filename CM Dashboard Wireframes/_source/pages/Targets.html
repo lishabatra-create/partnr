@@ -12,7 +12,7 @@ const dsSel=(h,c='')=>`<span class="pg-sel ${c}">${h}${DS_CHEV}</span>`,dsSearch
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],N=x=>x.toLocaleString('en-IN'),R=x=>'₹'+N(x),fst=n=>n.split(' ')[0],pl=(n,w='SE')=>`${N(n)} ${w}${n===1?'':'s'}`;
 const K=x=>x>=1e7?`₹${(x/1e7).toFixed(2)} Cr`:x>=1e5?`₹${+(x/1e5).toFixed(2)} L`:x>=1000?`₹${(x/1000).toFixed(1).replace(/\.0$/,'')} K`:'₹'+x;
 // what can be measured, and how it reads
-const T={ret:['Retail GMV',1],par:['Partnr GMV',1],neu:['New customers'],uni:['Unique customers'],rea:['Reactivated customers'],ord:['Orders']},V=(k,x)=>T[k][1]?K(x):N(x);
+const T={ret:['Retail GMV',1],par:['Partnr GMV',1],neu:['New customers'],uni:['Unique customers'],rea:['Reactivated customers'],ord:['Qualifying orders']},V=(k,x)=>T[k][1]?K(x):N(x);
 // monthly targets by cohort: one gate, then any 2 of 3 goals. Each of the four weeks is a quarter of the month
 const CO={Yellow:{gate:['rea',24],goals:[['neu',12],['ret',240000],['par',48000]],pay:1500},Orange:{gate:['par',56000],goals:[['ret',224000],['uni',72],['neu',12]],pay:1500},Blue:{gate:['neu',20],goals:[['ret',208000],['uni',64],['rea',16]],pay:1500},Green:{gate:['uni',96],goals:[['ret',280000],['par',52000],['neu',16]],pay:2000}};
 const DAY=['Mon 9','Tue 10','Wed 11','Thu 12','Fri 13','Sat 14','Sun 15','Mon 16'],TODAY=1;
@@ -40,7 +40,7 @@ const wt=t=>t/4,sum=(x,k)=>x.g(k)[0]+x.g(k)[1],mon=(x,k)=>x.p[k]+sum(x,k),gate=x
 const lost=x=>held(x)+x.dl.reduce((a,d)=>a+d[2],0);
 const co=c=>`<span class="co ${c}">${c}</span>`,seg=(k,x,t)=>`<div class="bar" aria-hidden="true"><i style="width:${Math.min(100,mon(x,k)/t*100)}%"></i></div>`;
 const IC={call:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg>',wa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.700-4.600A8.500 8.500 0 1 1 8 19.500L3 21Z"/></svg>'};
-let tab='s',F={q:'',co:'',s:'',g:'all'},vw='c',mk='ret',more=12,back=null;
+let tab=location.hash==='#payouts'?'p':'s',F={q:'',co:'',s:'',g:'all'},vw='c',mk='ret',more=12,back=null;
 function open(from,t,s,b,ft){back=from;$('#pn').innerHTML=`${dsHead(t,s)}<div class="ds-ov-body bd">${b}</div>${ft?`<div class="ds-ov-foot">${ft}</div>`:''}`;$('#sc').hidden=$('#pn').hidden=false;$$('#pn [data-x]').forEach(x=>x.onclick=shut);$('#pn [data-x]').focus()}
 function shut(){$('#sc').hidden=$('#pn').hidden=true;if(back&&back.isConnected)back.focus();back=null}
 function toast(t){$('#tm').textContent=t;$('#to').hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>$('#to').hidden=true,4200)}

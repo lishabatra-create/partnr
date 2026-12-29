@@ -396,7 +396,8 @@ Each entry gives: what it's for, variants and sizes, states, measurements, and w
 **Count badge** (`.ds-badge`): a number beside a nav item, tab or title.
 - 20 tall pill, min width 20, padding 0 6, `--text-badge`. Grey (`#e9ecf1` / `#4b5563`) by default.
 - After a card title or tab label: vertically centred on the words, 6 apart.
-- Blue gradient with white text: in the side nav only on the selected item; in tabs on **every** tab, selected or not.
+- In tabs: grey, and on the selected tab light blue (`#eef3fd`) with blue text (`#2450a3`) (user, 29 Dec 2026; it was solid blue on every tab).
+- Blue gradient with white text: only on the selected item in the side nav.
 - Red (`--critical`) with Geist 500 12/16 (`--number-badge`) on the alerts icon button.
 - Three badge styles are kept on purpose (decided 25 Dec): nav and tab badges (Geist 12 with slightly spaced letters), the alerts badge (Geist 12, red), and the number badge in table cells (Geist 14 semibold, below).
 
@@ -440,7 +441,7 @@ Each entry gives: what it's for, variants and sizes, states, measurements, and w
 
 **Needs attention card** (`.ds-attn`): what needs the manager's decision now. The same on every page (user, 29 Dec 2026).
 - Padding 16, gap 16, white, 1px `#f3c4be`, radius 8, no shadow. It was a pale red card before.
-- Header (`__head`): a light red box (`__box`, 42, radius 8, `#fdecea`) with a 20 red alert icon (`#d93025`), 12 gap, then the title "Needs attention" (`__title`, Heading M) with the total in a red badge (`.ds-badge--critical`, 8 gap, hidden at zero), over a grey line that says what the card is about (`__sub`, Small text-secondary, 4 below). The box is as tall as both lines. When there is a View all (`.ds-link--lg`), both sit in a `.ds-card__head`, with View all at the right.
+- Header (`__head`): a filled red alert icon (`__box`, 20, `#d93025`, its mark white), with no box around it, 8 gap, then the title "Needs attention" (`__title`, Heading M) with the total in a red badge (`.ds-badge--critical`, 8 gap, hidden at zero), over an optional grey line that says what the card is about (`__sub`, Small text-secondary, 4 below). The icon is level with the title (user, 29 Dec 2026). When there is a View all (`.ds-link--lg`), both sit in a `.ds-card__head`, with View all at the right.
 - **List form** (`__list`), used on team pages: items 6 apart. Each item is white with a 1px `#e8ebf1` outline, padding 12 16, radius 8, no icon, a title (Body Strong) over a reason (Small, 4 below), and one Secondary button. The row button always says **Review** (or a direct verb when the action needs no review, e.g. "Call 3 SEs").
 - **Summary strip** (`__sum`), used on the Overview above a table: a white strip with a 1px `#e8ebf1` outline and radius 8. Equal cells, padding 12 16, gap 12, 1px dividers. Each cell has a 32 chip (`#fdf1ef`, 16 icon `#b4473f`), then the count (`--number-summary`) over its label (Small, text-muted).
 - **Table under the strip:** an end-to-end table (7.6) on white that runs to the card's sides and bottom. Columns: Issue (issue cell) | Need you (number badge) | Priority (fill tag with dot) | a Small "Review" button. Fixed layout (`.ds-table--attn` with a `colgroup`): Need you 84, Priority 104, action 116, padding included; Issue takes the rest. Example in `table.html`.
@@ -636,7 +637,7 @@ Always a word plus colour, never colour alone. Use the word map in section 4. In
 
 ### Iconography
 - Lucide-style line icons: 24 viewBox, `fill: none`, `stroke: currentColor`, round caps and joins.
-- **Stroke 1.9** for every icon (progress rings aside).
+- **Stroke 1.9** for every icon (progress rings aside). The only filled icon is the alert in the Needs attention card (user, 29 Dec 2026).
 - Sizes: 12 (change arrow), 16 (nav, chips, small buttons, close, menu checkboxes), 18 (buttons, main KPI chip), 20 (icon buttons, inputs, AI sparkle, attention icons, profile-menu items).
 - Icons take the text colour of their control, except where noted (nav `#4b5563`, menu `#6b7280`, AI and KPI chips `#2450a3`, attention `#d93025`).
 - An icon-only control always has an `aria-label`.
@@ -751,7 +752,7 @@ Places where the prototype disagreed with itself, and what was decided on 25 Dec
 - **C22 (25 Dec): "At risk" is yellow everywhere**, amounts included. The dashboard still shows red in two places on Incentives & Payouts until it's updated: the KPI line "13 SEs at risk on the monthly gate" and the amounts in the SE earnings "At risk" column.
 - **C18 (25 Dec): no Cancel button when a pop-up has a ×.** The Log out confirm keeps only "Log out" plus the ×.
 - **C19 (25 Dec): follow the palette.** Leftover navy text is treated as a bug: `#14224a` and `#111a33` become `#111318` (text-primary); `#687083` becomes `#4b5563` (text-secondary) for second lines such as "13 SEs"; `#6b7385` and `#8a91a1` become `#6b7280` (text-muted / icon-muted). The dashboard still shows the navy in places (e.g. city names in Field activity, the single-choice list, the refresh icon) until it's updated.
-- **C6 (25 Dec): keep the three count-badge styles** (nav and tab badges, the alerts badge, the table number badge). Tab badges are blue on every tab; side-nav badges are blue only on the selected item.
+- **C6 (25 Dec): keep the three count-badge styles** (nav and tab badges, the alerts badge, the table number badge). Tab badges are light blue on the selected tab and grey on the others (user, 29 Dec 2026); side-nav badges are blue only on the selected item.
 - **Fonts: Poppins for words, Geist for numbers, everywhere.** Inter is gone, including from the single-choice list and avatar initials.
 - **C27: main KPIs stay 3 + 2** at every desktop width.
 - **KPI card head (28 Dec, decided by the design owner): label and value are stacked, with the icon beside them in the top right corner** (`.ds-kpi__text` inside `.ds-kpi__head`). This removes the empty space around the label. The built dashboard still has label and icon on one line with the value below, so it needs this change.
