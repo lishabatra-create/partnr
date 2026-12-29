@@ -98,12 +98,13 @@ button.ds-kpi { text-align: left; cursor: pointer; }
 #drops .ds-attn__text { gap: var(--space-4); }
 #drops .wf-ends { min-height: var(--size-control-sm); }
 .wf-ends { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-12); }
-/* one SE who needs the CM: up to five buttons, so they go under the name when there is no room beside it */
-#cp .ds-profile__acts { flex-wrap: wrap; justify-content: flex-end; gap: var(--space-8); }
-#cp .ds-profile__acts .ds-btn--primary { background: var(--gradient-button-primary); }  /* the header rule in the design system paints every button white */
-#cp .ds-profile__acts .ds-btn--primary:hover { background: var(--gradient-button-primary-hover); }
-#cp .ds-profile__name .nm { font: inherit; }
-@media (max-width: 1320px) { #cp .ds-profile__acts { grid-area: 2 / 1 / auto / -1; justify-self: start; justify-content: flex-start; padding: var(--space-16) var(--space-24) 0; } }
+/* a problem or a decision: the page header, with who it is about and the time on the line under the title (user, 29 Dec 2026) */
+#cp { align-items: flex-start; }
+#cp .ds-head__text { flex: 1 1 400px; }
+#cp .wf-by { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-12); }
+#cp .wf-by .nm { color: var(--color-text-primary); }
+#cp .wf-chips { margin-top: var(--space-8); }
+@media (max-width: 1100px) { #cp .ds-head__text { flex: none; } }
 .wf-pad > .ds-note { flex: 1; }
 .ds-history__text > small { white-space: pre-line; }
 
@@ -151,7 +152,6 @@ th[aria-sort="other"] { color: var(--color-text-brand); }
 @media (max-width: 640px) { .wf-days { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 /* one decision (user, 29 Dec 2026): a lower map, the reply button at its own size, and a request's icon in the header */
 .wf-map-s { height: calc(6 * var(--size-control)); }
-#cp .ds-avatar > svg { width: var(--size-icon-lg); height: var(--size-icon-lg); }
 #cl .ds-choices { flex-direction: row; }
 #cl .ds-choice { flex: 1; }
 @media (max-width: 640px) { #cl .ds-choices { flex-direction: column; } }

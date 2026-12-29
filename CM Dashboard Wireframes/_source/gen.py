@@ -7,7 +7,7 @@ DS=next((p for p in (os.path.join(R,x,'design-system') for x in ('..','../..')) 
 
 # ---------- icons (Lucide style, stroke 1.9) ----------
 I={'clock':'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>','image':'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>','expand':'<path d="M15 3h6v6M21 3l-7 7M9 21H3v-6M3 21l7-7"/>','play':'<path d="m6 3 14 9-14 9z"/>','pause':'<path d="M9 5v14M15 5v14"/>',
-'down':'<path d="m6 9 6 6 6-6"/>','right':'<path d="m9 18 6-6-6-6"/>','left':'<path d="m15 18-6-6 6-6"/>','x':'<path d="M18 6 6 18M6 6l12 12"/>','send':'<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>','arrow':'<path d="M5 12h14M12 5l7 7-7 7"/>',
+'down':'<path d="m6 9 6 6 6-6"/>','right':'<path d="m9 18 6-6-6-6"/>','left':'<path d="m15 18-6-6 6-6"/>','x':'<path d="M18 6 6 18M6 6l12 12"/>','filter':'<path d="M4 6h16M7 12h10M10 18h4"/>','send':'<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>','arrow':'<path d="M5 12h14M12 5l7 7-7 7"/>',
 'phone':'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
 'chat':'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/>','search':'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
 'zap':'<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>','bell':'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',
@@ -209,10 +209,10 @@ def full(name,tb=1):
     return f'<section class="wf-bare" id="full" aria-label="{name}">'+('<div class="ds-tabs" id="kinds" role="tablist" aria-label="Show"></div>' if tb else '')+'<div class="ds-table-wrap" id="tb"></div><div class="ds-tfoot" id="ft"></div></section>'
 page('Needs','Needs attention','Needs attention',[head('Needs attention','SEs who need you, and how long you have for each.',[find('Search SEs'),*flt('City','Dark store','Time left')]),full('SEs')])
 # one SE who needs the CM: only what matters for this problem (user, 29 Dec 2026). P.Case fills it; Case.html#Name
-page('Case','Needs attention, one SE','Needs attention',[crumb(('Needs attention','Needs.dc.html'),('<span id="cn"></span>','')),'<section class="ds-profile" id="cp" aria-label="SE and what is wrong"></section><div class="ds-grid-12"><div class="wf-stack wf-s8" id="cl"></div><div class="wf-stack wf-s4" id="cr"></div></div>'])
+page('Case','Needs attention, one SE','Needs attention',[crumb(('Needs attention','Needs.dc.html'),('<span id="cn"></span>','')),'<div class="ds-head" id="cp"></div><div class="ds-grid-12"><div class="wf-stack wf-s8" id="cl"></div><div class="wf-stack wf-s4" id="cr"></div></div>'])
 page('Decisions','Decisions','Decisions',[head('Decisions','Requests and approvals waiting for you.',[find('Search requests'),*flt('City','Dark store','Type','Time left')]),full('Requests')])
 # one decision: a page for each kind of request, and the only place to decide it (user, 29 Dec 2026). P.Decision fills it; Decision.html#key
-page('Decision','Decisions, one request','Decisions',[crumb(('Decisions','Decisions.dc.html'),('<span id="cn"></span>','')),'<section class="ds-profile" id="cp" aria-label="The request"></section><div class="ds-grid-12"><div class="wf-stack wf-s8" id="cl"></div><div class="wf-stack wf-s4" id="cr"></div></div>'])
+page('Decision','Decisions, one request','Decisions',[crumb(('Decisions','Decisions.dc.html'),('<span id="cn"></span>','')),'<div class="ds-head" id="cp"></div><div class="ds-grid-12"><div class="wf-stack wf-s8" id="cl"></div><div class="wf-stack wf-s4" id="cr"></div></div>'])
 # the four KPIs of the old dashboard's Nudges page; the last two are buttons that filter the list (user, 29 Dec 2026)
 def nk(l,i,of='',g=0):
     h=re.sub(r'<div class="ds-kpi__foot">.*?</div>','',stat(l,'0','',icon=i,of=of))
