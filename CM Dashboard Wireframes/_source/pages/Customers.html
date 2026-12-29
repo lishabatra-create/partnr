@@ -3,12 +3,12 @@
 <link rel="stylesheet" href="../ds/tokens.css"><link rel="stylesheet" href="../ds/base.css"><link rel="stylesheet" href="../ds/components.css"><link rel="stylesheet" href="pages.css">
 <!-- Only the part inside the page div with id c (and any script after the frame) is used: gen.py adds the side nav and top bar. -->
 <div class="ds-app"><aside class="ds-side"></aside><div class="ds-column"><main class="ds-main"><div id="c" class="ds-page"><div id="cv" style="display:contents" hidden></div>
-<div id="lv" style="display:contents"><div class="ds-head"><div class="ds-head__text"><h1>Customers</h1><p>Every shop your SEs look after, with orders, visits and calls</p></div></div>
-<section class="card" id="rk" hidden></section>
-<section class="card">
-  <div class="row sb"><h2>All customers</h2><div class="row"><label class="ds-search" style="width:260px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input class="ds-input" id="q" type="search" placeholder="Search shop or owner" aria-label="Search shop or owner"></label><div class="row" id="fr"></div></div></div>
-  <div class="row sb bar2" id="b2"><div class="row" id="ch" role="status"></div><div class="row" id="act"></div></div>
-  <div class="tw" id="tb"></div><div class="ds-tfoot" id="pg"></div>
+<div id="lv" style="display:contents"><div class="ds-head"><div class="ds-head__text"><h1>Customers</h1><p>Every shop your SEs look after, with orders, visits and calls</p></div>
+<div class="ds-head__controls"><label class="ds-search wf-find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input class="ds-input" id="q" type="search" placeholder="Search customer" aria-label="Search customer"></label><span id="fs" style="display:contents"><button type="button" class="ds-chip" data-filters><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Filters</span></button><span hidden id="cx"></span></span></div></div>
+<!-- the list is the whole page: no "Customers overdue for an order" card, and every filter is under the one Filters button (user, 29 Dec 2026) -->
+<section class="wf-bare" aria-label="All customers">
+  <div class="row sb bar2" id="b2" hidden><b id="ch" role="status"></b><div class="row" id="act"></div></div>
+  <div class="ds-table-wrap" id="tb"></div><div class="ds-tfoot" id="pg"></div>
 </section>
 </div>
 <div class="ds-scrim ds-scrim--sheet" id="sc" hidden></div><aside class="ds-sheet" id="pn" role="dialog" aria-modal="true" aria-labelledby="pnh" hidden></aside><div class="ds-toasts" id="to" hidden><div class="ds-toast" role="status"><span class="ds-toast__icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-toast__msg" id="tm"></span></div></div>
@@ -19,23 +19,34 @@ const DS_WARN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],K=x=>!x?'₹0':x>=1?'₹'+x.toFixed(1)+' K':'₹'+Math.round(x*1000),N=x=>x.toLocaleString('en-IN');
 const pl=(n,w='customer')=>`${N(n)} ${w}${n===1?'':'s'}`,ago=d=>d===null?'Never':d===0?'Today':d===1?'Yesterday':d+' days ago',fst=n=>n.split(' ')[0];
 /*CUST*/
-// ---- one filter per column. The buttons above the table and the column headings open the same filter.
-const DAYS=[['','Any'],['7','Over 7 days ago'],['14','Over 14 days ago'],['30','Over 30 days ago'],['45','Over 45 days ago'],['60','Over 60 days ago'],['90','Over 90 days ago'],['180','Over 6 months ago'],['never','Never']];
-const COL={n:{l:'Customer',k:'text',v:c=>c.n,so:['A to Z','Z to A']},s:{l:'Status',k:'list',v:c=>ST[c.s],o:Object.values(ST),so:['A to Z','Z to A']},t:{l:'Tier',k:'list',v:c=>c.t,o:['Platinum','Gold','Silver','No tier yet'],r:c=>['Platinum','Gold','Silver','No tier yet'].indexOf(c.t),so:['Highest first','Lowest first']},
-se:{l:'SE',k:'list',v:c=>c.se||'No SE',so:['A to Z','Z to A']},store:{l:'Dark store',k:'list',v:c=>c.store,so:['A to Z','Z to A']},
-v:{l:'Average monthly GMV',k:'num',v:c=>c.v*1000,so:['Highest first','Lowest first'],desc:1,u:'₹'},
-g:{l:'GMV, last 90 days',k:'num',v:c=>c.g*1000,so:['Highest first','Lowest first'],desc:1,u:'₹'},o:{l:'Orders so far',k:'num',v:c=>c.o,so:['Highest first','Lowest first'],desc:1},
-d:{l:'Last order',k:'day',v:c=>c.d,so:['Most recent first','Longest ago first']},lv:{l:'Last visit',k:'day',v:c=>c.lv,so:['Most recent first','Longest ago first']},
-fl:{l:'Flags',k:'list',v:c=>c.fl.length?c.fl.map(x=>FL[x]):['No flag'],o:[...Object.values(FL),'No flag']},
-cat:{l:'Buys',k:'list',v:c=>{const b=[...buys(c),...brands(c)];return b.length?b:'Nothing yet'},o:[...CAT,...BRAND,'Nothing yet']},m:{l:'Orders this month',k:'num',v:c=>c.m,so:['Highest first','Lowest first'],desc:1,also:'o'}};
-const TOP=['se','s','cat'],HEAD=['n','se','store','s','d','lv','v','g','m','fl'],W={n:156,se:104,store:108,s:118,fl:156,d:122,lv:104,v:108,g:100,m:100};
-let PER=25,PG=10,cur=null,apg=0,F={},q='',sort=['v',0],page=0,sel=new Set(),pop=null;
-const hit=(c,k)=>{const C=COL[k],f=F[k];if(!f)return true;const v=C.v(c);
-  if(C.k==='list')return [].concat(v).some(x=>f.includes(x));if(C.k==='text')return v.toLowerCase().includes(f.toLowerCase());
-  if(C.k==='num')return (f[0]===''||v>=+f[0])&&(f[1]===''||v<=+f[1]);return f==='never'?v===null:v!==null&&v>+f};
-const match=skip=>ALL.filter(c=>(!q||(c.n+' '+c.own).toLowerCase().includes(q))&&Object.keys(F).every(k=>k===skip||hit(c,k)));
-function rows(){const [k,rev]=sort,C=COL[k],r=C.r||C.v,sg=(rev?-1:1)*(C.desc?-1:1);return match().sort((a,b)=>{const x=r(a),y=r(b);if(x===null||y===null)return x===y?0:x===null?1:-1;return (typeof x==='string'?x.localeCompare(y):x-y)*sg||a.id-b.id})}
-const say=k=>{const C=COL[k],f=F[k];if(C.k==='list')return f.length>2?`${f.length} selected`:f.join(', ');if(C.k==='text')return `“${f}”`;const m=x=>(C.u||'')+N(+x);if(C.k==='num')return f[0]===''?`up to ${m(f[1])}`:f[1]===''?`${m(f[0])} or more`:`${m(f[0])} to ${m(f[1])}`;return DAYS.find(x=>x[0]===f)[1].toLowerCase()};
+// ---- columns. A heading only sorts; every filter is in the Filters pop-up.
+const COL={n:{l:'Customer',v:c=>c.n},s:{l:'Status',v:c=>ST[c.s]},se:{l:'SE',v:c=>c.se||'No SE'},store:{v:c=>c.store},
+v:{l:'Average monthly GMV',v:c=>c.v,desc:1},g:{l:'GMV, last 90 days',v:c=>c.g,desc:1},d:{l:'Last order',v:c=>c.d},lv:{l:'Last visit',v:c=>c.lv},fl:{l:'Flags'},m:{l:'Orders this month',v:c=>c.m,desc:1}};
+const COLS=['n','se','s','d','lv','v','g','m','fl'],W={n:148,se:116,s:100,fl:160,d:112,lv:100,v:100,g:92,m:86},CW=104; // the dark store sits under the SE's name; with one SE picked that column goes, so Flags is never cut off at 1440
+// ---- the filters (user, 29 Dec 2026): key, name, what a customer has, options. Opportunity, Special offer and KYC are the sales app's quick filters.
+// KYC and Special offer follow the SE's page: a shop that ordered has KYC done.
+// No "Order overdue" (user, 29 Dec 2026): Order frequency with Last order finds them, and Repeat purchase includes them.
+const kyc=c=>c.o||c.id%3===0?'KYC done':'KYC pending',NONE='No orders yet',WIN='Win back, 60 days or more',
+  since=(d,none)=>d===null?none:d<=7?'Last 7 days':d<=30?'8 to 30 days ago':d<45?'31 to 44 days ago':d<60?'45 to 59 days ago':d<90?'60 to 89 days ago':d<180?'90 to 179 days ago':'180 days ago or more',SINCE=[5,20,40,50,70,100,200].map(d=>since(d)),
+  often=c=>!c.o?NONE:!c.cy?'Ordered once':c.cy<=7?'Every week or more often':c.cy<=14?'Every 2 weeks':c.cy<=31?'Every 3 to 4 weeks':'Less than once a month',
+  chance=c=>[c.s==='i'&&WIN,!c.o&&kyc(c)==='KYC done'&&'First order',(c.fl.includes('k')||c.fl.includes('d'))&&'Repeat purchase',c.o&&!c.pn&&'Partnr switch'].filter(Boolean),
+  listOf=f=>[...new Set(ALL.map(f))].sort((a,b)=>(a==='No SE')-(b==='No SE')||a.localeCompare(b));
+const CF=[['cse','SE',COL.se.v,listOf(COL.se.v)],['cds','Dark store',COL.store.v,listOf(COL.store.v)],['cst','Status',COL.s.v,Object.values(ST)],
+  ['cop','Opportunity',chance,[WIN,'First order','Repeat purchase','Partnr switch']],
+  ['cof','Special offer',c=>c.s==='i'?'Welcome back':!c.o?'First order':'No special offer',['Welcome back','First order','No special offer']],
+  ['cky','KYC',kyc,['KYC done','KYC pending']],
+  ['cfr','Order frequency',often,['Every week or more often','Every 2 weeks','Every 3 to 4 weeks','Less than once a month','Ordered once',NONE]],
+  ['cor','Last order',c=>since(c.d,NONE),[...SINCE,NONE]],
+  ['cno','Orders so far',c=>!c.o?NONE:c.o===1?'1 order':c.o<=5?'2 to 5 orders':c.o<=10?'6 to 10 orders':'More than 10 orders',['1 order','2 to 5 orders','6 to 10 orders','More than 10 orders',NONE]],
+  ['cvi','Last visit',c=>since(c.lv,'Never visited'),[...SINCE,'Never visited']],
+  ['cfl','Flags',c=>c.fl.map(x=>FL[x]),[FL.l,FL.x,FL.c]],
+  ['cti','Tier',c=>c.t,['Platinum','Gold','Silver','No tier yet']],['cca','Category bought',buys,CAT],['cbr','Brand bought',brands,BRAND]],
+  picked=k=>WF.FL[k],unpickAll=()=>CF.forEach(([k])=>picked(k).clear());
+CF.forEach(([k,,f,O])=>{WF.FL[k]=new Set();WF.OPT[k]=()=>O.map(o=>[o,o,N(ALL.filter(c=>[].concat(f(c)).includes(o)).length)]).filter(o=>o[2]!=='0')});
+$('#cx').outerHTML=CF.map(([k,l])=>`<button type="button" class="ds-chip" hidden data-chip="${k}" data-l="${l}"><span>${l}: All</span></button>`).join('');
+let PER=25,PG=10,cur=null,apg=0,q='',sort=['v',0],page=0,sel=new Set();
+const match=()=>ALL.filter(c=>(!q||(c.n+' '+c.own).toLowerCase().includes(q))&&CF.every(([k,,f])=>!picked(k).size||[].concat(f(c)).some(x=>picked(k).has(x))));
+function rows(){const [k,rev]=sort,C=COL[k],r=C.v,sg=(rev?-1:1)*(C.desc?-1:1);return match().sort((a,b)=>{const x=r(a),y=r(b);if(x===null||y===null)return x===y?0:x===null?1:-1;return (typeof x==='string'?x.localeCompare(y):x-y)*sg||a.id-b.id})}
 const PH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',WA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-4.8A9 9 0 1 1 8 19.5L3 21z"/><path d="M8.6 8.2c-.3 3.8 3.4 7.4 7.2 7.2l.6-1.9-2.3-1.1-1 1c-1.2-.5-2-1.3-2.5-2.5l1-1-1.1-2.3z" fill="currentColor" stroke="none"/></svg>';
 const contact=(c,big)=>`<span class="ct">${[['call','Call',PH],['wa','WhatsApp',WA]].map(([k,l,i])=>`<button class="ds-icon-btn ${big?'':'ds-icon-btn--sm'}" data-${k}="${c.id}" title="${l}" aria-label="${l} ${c.own}, ${c.n}">${i}</button>`).join('')}</span>`;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-call],[data-wa]');if(!b)return;const w='wa' in b.dataset,c=ALL[+(w?b.dataset.wa:b.dataset.call)];w?message(b.closest('#pn')?back:b,c):toast(`Calling ${c.own}`)});
@@ -47,16 +58,14 @@ const stat=c=>`<span class="tag ${{a:'g',i:'r',n:''}[c.s]}">${ST[c.s]}</span>`;
 const flags=c=>{const x=c.fl.map(k=>`<span class="tag ${k==='k'?'r':'a'}">${FL[k]}</span>`);if(c.msg)x.push('<span class="tag n">Messaged today</span>');if(c.p.includes('sent'))x.push('<span class="tag n">Sent today</span>');if(c.p.includes('addw'))x.push('<span class="tag n">Call tomorrow</span>');return x.length?`<span class="tags">${x.join('')}</span>`:'<span class="mu">–</span>'};
 
 function draw(){
-  const M=rows(),ids=new Set(M.map(c=>c.id)),mine=F.se&&F.se.length===1&&F.se[0]!=='No SE'?F.se[0]:'';if(!mine)sel=new Set();sel.forEach(i=>ids.has(i)||sel.delete(i));page=Math.min(page,Math.max(0,Math.ceil(M.length/PER)-1));
-  const show=M.slice(page*PER,page*PER+PER);
-  $('#fr').innerHTML=TOP.map(k=>`<button class="ds-chip ${F[k]?'is-applied':''}" data-top="${k}" aria-haspopup="dialog"><span>${COL[k].l}: ${F[k]?`${F[k].length} selected`:'All'}</span>${DS_CHEV}</button>`).join('');
-  const ks=Object.keys(F);
-  $('#ch').innerHTML=`<b>${pl(M.length)}</b>`+ks.flatMap(k=>COL[k].k==='list'?F[k].map((v,i)=>[k,i,v]):[[k,'',say(k)]]).map(([k,i,t])=>`<button class="ds-chip ds-chip--sm is-applied pg-x" data-rm="${k}" data-ri="${i}" aria-label="Remove ${COL[k].l}: ${t}"><span>${COL[k].l}: ${t}</span>${DS_X}</button>`).join('')+(ks.length||q?'<button class="ds-link" id="clr">Clear all</button>':'');
+  const M=rows(),ids=new Set(M.map(c=>c.id)),one=[...picked('cse')],mine=one.length===1&&one[0]!=='No SE'?one[0]:'';if(!mine)sel=new Set();sel.forEach(i=>ids.has(i)||sel.delete(i));page=Math.min(page,Math.max(0,Math.ceil(M.length/PER)-1));
+  const HEAD=mine?COLS.filter(k=>k!=='se'):COLS,show=M.slice(page*PER,page*PER+PER);
+  $('#b2').hidden=!q&&!CF.some(([k])=>picked(k).size);$('#ch').textContent=pl(M.length);
   const on=show.length&&show.every(c=>sel.has(c.id));
-  $('#tb').innerHTML=`<table class="t" style="width:${HEAD.reduce((a,k)=>a+W[k],mine?145:105)}px"><thead><tr>${mine?`<th class="c1" style="width:40px"><input type="checkbox" id="al" aria-label="Select this page" ${on?'checked':''}></th>`:''}${HEAD.map(k=>`<th scope="col" ${k==='n'?`class="c2 ${mine?'':'fx'}"`:''} style="width:${W[k]}px" ${sort[0]===k?`aria-sort="${!!sort[1]===!!COL[k].desc?'ascending':'descending'}"`:''}><button class="hb ${F[k]||F[COL[k].also]?'on':''}" data-h="${k}" aria-haspopup="dialog">${COL[k].l}${sort[0]===k?` <span aria-hidden="true">${!!sort[1]===!!COL[k].desc?'↑':'↓'}</span>`:''}${DS_CHEV}</button></th>`).join('')}<th scope="col" class="cz" style="width:105px">Contact</th></tr></thead><tbody>${show.map(c=>`<tr>${mine?`<td class="c1"><input type="checkbox" data-i="${c.id}" aria-label="Select ${c.n}" ${sel.has(c.id)?'checked':''}></td>`:''}<th scope="row" class="c2 ${mine?'':'fx'}"><button class="lk nm" data-c="${c.id}">${c.n}</button><div class="mu sm">${c.own}</div></th><td>${c.se||'<span class="bad">No SE</span>'}</td><td>${c.store}</td><td>${stat(c)}</td><td>${red(c,'d',ago(c.d))}${c.cy&&c.s==='a'?`<div class="mu sm">Usually ${c.cy} days</div>`:''}</td><td>${red(c,'lv',ago(c.lv))}</td><td class="b">${c.o?K(c.v):'–'}</td><td class="b">${red(c,'g',K(c.g))}</td><td class="b">${c.m}</td><td>${flags(c)}</td><td class="cz">${contact(c)}</td></tr>`).join('')}</tbody></table>${M.length?'':dsEmpty('No customers match these filters','Remove a filter to see more.')}`;
+  $('#tb').innerHTML=`<table class="t" style="min-width:${HEAD.reduce((a,k)=>a+W[k],mine?CW+40:CW)}px"><thead><tr>${mine?`<th class="c1" style="width:40px"><input type="checkbox" id="al" aria-label="Select this page" ${on?'checked':''}></th>`:''}${HEAD.map(k=>`<th scope="col" ${k==='n'?`class="c2 ${mine?'':'fx'}"`:''} style="width:${W[k]}px" ${sort[0]===k?`aria-sort="${!!sort[1]===!!COL[k].desc?'ascending':'descending'}"`:''}>${COL[k].v?`<button class="hb" data-h="${k}">${COL[k].l} <span aria-hidden="true">${sort[0]!==k?'↕':!!sort[1]===!!COL[k].desc?'↑':'↓'}</span></button>`:COL[k].l}</th>`).join('')}<th scope="col" class="cz" style="width:${CW}px">Contact</th></tr></thead><tbody>${show.map(c=>`<tr>${mine?`<td class="c1"><input type="checkbox" data-i="${c.id}" aria-label="Select ${c.n}" ${sel.has(c.id)?'checked':''}></td>`:''}<th scope="row" class="c2 ${mine?'':'fx'}"><button class="lk nm" data-c="${c.id}">${c.n}</button><div class="mu sm">${c.own}</div></th>${mine?'':`<td>${c.se||'<span class="bad">No SE</span>'}<div class="mu sm">${c.store}</div></td>`}<td>${stat(c)}</td><td>${red(c,'d',ago(c.d))}${c.cy&&c.s==='a'?`<div class="mu sm">Usually ${c.cy} days</div>`:''}</td><td>${red(c,'lv',ago(c.lv))}</td><td class="b">${c.o?K(c.v):'–'}</td><td class="b">${red(c,'g',K(c.g))}</td><td class="b">${c.m}</td><td>${flags(c)}</td><td class="cz">${contact(c)}</td></tr>`).join('')}</tbody></table>${M.length?'':dsEmpty('Nothing matches','Clear the search and filters to see everyone.','<button type="button" class="ds-btn" id="clr">Clear all</button>')}`;
   $('#pg').hidden=!M.length;if(M.length)WF.pager($('#pg'),{page,per:PER,n:M.length,go:(p,q)=>{page=p;PER=q;draw()}});
-  $$('[data-top],[data-h]').forEach(b=>b.onclick=()=>openPop(b));$$('[data-rm]').forEach(b=>b.onclick=()=>{const k=b.dataset.rm,i=b.dataset.ri;if(i!=='')F[k]=F[k].filter((_,j)=>j!==+i);if(i===''||!F[k].length)delete F[k];page=0;draw()});
-  const r=$('#clr');if(r)r.onclick=()=>{F={};q='';$('#q').value='';page=0;draw()};
+  $$('#tb [data-h]').forEach(b=>b.onclick=()=>{const k=b.dataset.h;sort=[k,sort[0]===k?+!sort[1]:0];page=0;draw();$(`#tb [data-h=${k}]`).focus()});
+  const r=$('#clr');if(r)r.onclick=()=>{q='';$('#q').value='';WF.clearF();$('#q').focus()};
   if(mine)$('#al').indeterminate=!on&&show.some(c=>sel.has(c.id));if(mine)$('#al').onchange=()=>{show.forEach(c=>on?sel.delete(c.id):sel.add(c.id));draw();$('#al').focus()};
   $$('[data-i]').forEach(b=>b.onchange=()=>{const i=+b.dataset.i;b.checked?sel.add(i):sel.delete(i);draw();$(`[data-i="${i}"]`).focus()});
   $$('#tb [data-c]').forEach(b=>b.onclick=()=>detail(b,ALL[+b.dataset.c]));
@@ -64,38 +73,9 @@ function draw(){
   const P=()=>rows().filter(c=>sel.has(c.id)),k=sel.size;$('#b2').classList.toggle('go',k>0);
   $('#act').innerHTML=k?`<b>${k} selected</b>${k<M.length?`<button class="lk" id="ev">Select all ${N(M.length)}</button>`:''}<button class="lk" id="un">Clear</button><button class="ds-btn" id="now">Send to ${fst(mine)} now</button><button class="ds-btn" id="tom">Add to tomorrow’s calls</button>`:mine?`<span class="mu">Select customers to send them to ${fst(mine)}</span>`:'';
   if(k){const e=$('#ev');if(e)e.onclick=()=>{sel=new Set(M.map(c=>c.id));draw()};$('#un').onclick=()=>{sel=new Set();draw()};$('#now').onclick=x=>now(x.currentTarget,P());$('#tom').onclick=x=>tom(x.currentTarget,P())}
-  risk(mine);if(cur!==null)cust();
-}
-// ---- customers who order overdue: active, and at least twice their usual gap without an order
-function risk(){
-  const L=ALL.filter(c=>c.fl.includes('k')&&(!F.se||F.se.includes(c.se||'No SE'))).sort((a,b)=>b.v-a.v),el=$('#rk');el.hidden=!L.length;if(!L.length)return;
-  el.innerHTML=`<div class="row sb"><div><h2>Customers overdue for an order</h2><div class="mu">They have not ordered in their usual time and may become inactive.${L.length>5?' Showing the 5 with the highest monthly GMV.':''}</div></div></div><div class="tw"><table class="t" style="min-width:820px"><thead><tr>${['Customer','SE','Usually orders','Last order','Average monthly GMV','Becomes inactive in','Contact'].map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${L.slice(0,5).map(c=>`<tr><th scope="row"><button class="lk nm" data-r="${c.id}">${c.n}</button><div class="mu sm">${c.own}</div></th><td>${c.se||'No SE'}<div class="mu sm">${c.store}</div></td><td>Every ${c.cy} days</td><td class="bad">${ago(c.d)}</td><td class="b">${K(c.v)}</td><td>${60-c.d} days</td><td style="width:105px">${contact(c)}</td></tr>`).join('')}</tbody></table></div>`;
-  $$('#rk [data-r]').forEach(b=>b.onclick=()=>detail(b,ALL[+b.dataset.r]));
+  if(cur!==null)cust();
 }
 // ---- customers whose SE has left get a new one on the Decisions page only (user, 29 Dec 2026); the result shows here
-function openPop(b){
-  const k=b.dataset.top||b.dataset.h,at=b.dataset.top?`[data-top="${k}"]`:`[data-h="${k}"]`;if(pop&&pop.at===at)return shutPop();shutPop();
-  const C=COL[k],R=b.getBoundingClientRect(),el=document.createElement('div');el.className='po';el.setAttribute('role','dialog');el.setAttribute('aria-label',`Filter by ${C.l}`);
-  el.style.top=R.bottom+scrollY+4+'px';el.style.left=Math.max(8,Math.min(R.left,innerWidth-280))+scrollX+'px';document.body.append(el);pop={el,at};
-  const set=v=>{if(v===null)delete F[k];else F[k]=v;page=0;draw()};
-  const sorts=b.dataset.h&&C.so?`<div>${C.so.map((s,i)=>`<button class="so" data-s="${i}" aria-pressed="${sort[0]===k&&!!sort[1]===!!i}">Sort: ${s}</button>`).join('')}</div>`:'';
-  let mid='';
-  if(C.k==='list'){const n={};match(k).forEach(c=>[].concat(C.v(c)).forEach(x=>n[x]=(n[x]||0)+1));const all=C.o||[...new Set(ALL.map(C.v))].sort((a,b)=>(a==='No SE')-(b==='No SE')||a.localeCompare(b)),os=all.filter(x=>n[x]||(F[k]||[]).includes(x));
-    mid=`${os.length>8?`<div>${dsSearch(`<input class="ds-input" data-find type="search" placeholder="Find ${C.l==='SE'?'an SE':'a '+C.l.toLowerCase()}" aria-label="Find">`)}</div>`:''}<div class="op">${os.map(x=>`<label class="o"><input type="checkbox" value="${x}" ${(F[k]||[]).includes(x)?'checked':''}><span>${x}</span><span class="mu">${N(n[x]||0)}</span></label>`).join('')}</div>`}
-  else if(C.k==='day')mid=`<div class="op op--all">${DAYS.map(x=>`<label class="o"><input type="radio" name="dy" value="${x[0]}" ${(F[k]||'')===x[0]?'checked':''}><span>${x[0]==='never'?(k==='d'?'No orders yet':'Never visited'):x[1]}</span></label>`).join('')}</div>`;
-  else if(C.k==='num')mid=[k,C.also].filter(Boolean).map(w=>`<div>${C.also?`<b>${COL[w].l}</b>`:''}<div class="row">${['From','To'].map((t,i)=>`<label class="fd">${t}${C.u?' (₹)':''}<input class="in" type="number" min="0" data-n="${i}" data-w="${w}" value="${F[w]?F[w][i]:''}"></label>`).join('')}</div></div>`).join('');
-  else mid=`<div><label class="fd">Name contains<input class="in" type="search" data-t value="${F[k]||''}"></label></div>`;
-  el.innerHTML=sorts+mid+'<div class="pg-menu-foot"><button class="ds-link" data-clr>Clear</button><button class="ds-link" data-ok>Done</button></div>';
-  $$('[data-s]',el).forEach(x=>x.onclick=()=>{sort=[k,+x.dataset.s];page=0;draw();$$('[data-s]',el).forEach(y=>y.setAttribute('aria-pressed',y===x))});
-  $$('.op input',el).forEach(x=>x.onchange=()=>{if(C.k==='day')return set(x.value||null);const v=$$('.op input:checked',el).map(y=>y.value);set(v.length?v:null)});
-  $$('[data-n]',el).forEach(x=>x.oninput=()=>{const w=x.dataset.w,v=$$(`[data-w="${w}"]`,el).map(y=>y.value),G={...F,[w]:v};F=v.join('')?G:Object.fromEntries(Object.entries(F).filter(e=>e[0]!==w));page=0;draw()});
-  const t=$('[data-t]',el);if(t)t.oninput=()=>set(t.value||null);
-  const fi=$('[data-find]',el);if(fi)fi.oninput=()=>$$('.op label',el).forEach(l=>l.hidden=!l.innerText.toLowerCase().includes(fi.value.toLowerCase()));
-  $('[data-clr]',el).onclick=()=>{F=Object.fromEntries(Object.entries(F).filter(e=>e[0]!==C.also));set(null);$$('.op input',el).forEach(x=>x.checked=x.type==='radio'&&!x.value);$$('[data-n],[data-t]',el).forEach(x=>x.value='')};
-  $('[data-ok]',el).onclick=shutPop;(fi||$('input',el)||$('button',el)).focus();
-}
-function shutPop(){if(!pop)return;pop.el.remove();const b=$(pop.at);pop=null;b&&b.focus({preventScroll:true})}
-document.addEventListener('mousedown',e=>{if(pop&&!pop.el.contains(e.target)&&!e.target.closest(pop.at)){pop.el.remove();pop=null}});
 // ---- sending
 const has=(c,w)=>c.p.some(x=>w.includes(x)),TODAY=['tc','tv','sent'],TOM=['wv','wc','addw'],group=L=>{const m=new Map();L.forEach(c=>m.set(c.se,(m.get(c.se)||[]).concat(c)));return m};
 const names=L=>L.slice(0,4).map(c=>c.n).join(', ')+(L.length>4?` and ${L.length-4} more`:'');
@@ -197,7 +177,7 @@ function cust(){
   const reg=c.o?O.at(-1).d+gapNo(c)+4+c.id%30:Math.max(40+c.id%90,H.length?H.at(-1).d+3:0);G=log(c,O,H,reg);
   const LB={Order:'Orders',Visit:'Visits',Call:'Calls','Follow-up':'Follow-ups',Message:'Messages'},uniq=k=>[...new Set(G.flatMap(x=>x[k]||[]))].sort(),fl=(k,l,os)=>{if(hf[k]&&!os.some(o=>o[0]===hf[k]))hf[k]='';return dsSel(`<select class="hf" data-f="${k}" aria-label="${l}"><option value="">${l}: All</option>${os.map(([v,t])=>`<option value="${v}" ${hf[k]===v?'selected':''}>${l}: ${t}</option>`).join('')}</select>`)},same=x=>[x,x];
   const NB=notb(c),pick=NB.filter(x=>pk.has(x[0])),asked=x=>(c.ask||[]).includes(x[0]);
-  const facts=[['Owner',c.own],['Phone',`••••• ••${100+c.id*37%900}`],['Dark store',c.store],['SE',c.se?`<a href="SE.html#${encodeURIComponent(c.se)}">${c.se}</a>`:'<span class="bad">None</span>'],['Customer since',my(reg)],['KYC',c.id%9===4?'<span class="tag a">KYC pending</span>':'<span class="tag g">KYC done</span>'],...(c.se&&c.to===c.se?[['Previous SE','Manoj Tiwari']]:[])];
+  const facts=[['Owner',c.own],['Phone',`••••• ••${100+c.id*37%900}`],['Dark store',c.store],['SE',c.se?`<a href="SE.html#${encodeURIComponent(c.se)}">${c.se}</a>`:'<span class="bad">None</span>'],['Customer since',my(reg)],['KYC',kyc(c)==='KYC pending'?'<span class="tag a">KYC pending</span>':'<span class="tag g">KYC done</span>'],...(c.se&&c.to===c.se?[['Previous SE','Manoj Tiwari']]:[])];
   $('#cv').innerHTML=`<nav class="ds-crumb" aria-label="Breadcrumb"><button id="bk">Customers</button><span aria-hidden="true">/</span><span aria-current="page">${c.n}</span></nav>
 <section class="ds-profile"><div class="ds-profile__acts">${contact(c,1)}</div><div class="ds-profile__main"><span class="ds-avatar ds-avatar--xl" aria-hidden="true">${c.n.split(' ').slice(0,2).map(x=>x[0]).join('')}</span><div class="ds-profile__who"><h1 class="ds-profile__name">${c.n}</h1><div class="ds-profile__tags">${stat(c)}${c.msg?'<span class="tag n">Messaged today</span>':''}</div></div></div><div class="ds-facts">${facts.map(x=>`<div class="ds-fact"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div></section>
 <section class="${A.length?'ds-attn':'card'}">${A.length?`<div class="ds-attn__head"><span class="ds-attn__box">${DS_WARN}</span><div><h2 class="ds-attn__title">Needs attention${A.length?`<span class="ds-badge ds-badge--critical">${A.length}</span>`:''}</h2><p class="ds-attn__sub">About this customer</p></div></div>`:'<div class="row sb"><h2>Next visit or call</h2></div>'}${A.length?`<div class="ds-attn__list">${A.map(x=>`<div class="ds-attn__item"><div class="ds-attn__text"><b>${x[0]}</b><span>${x[1]}</span></div></div>`).join('')}</div>`:''}<div class="row sb ${A.length?'ln':''}"><div class="row"><span class="b">Planned:</span>${on||'<span class="mu">no visit or call today or tomorrow</span>'}</div><div class="row">${c.se?`<button class="ds-btn ds-btn--sm" id="d2">Add to tomorrow’s calls</button><button class="ds-btn ds-btn--sm ds-btn--primary" id="d1">Send to ${f} now</button>`:''}</div></div></section>
@@ -217,8 +197,11 @@ function pitch(from,c){const P=notb(c).filter(x=>pk.has(x[0])),w=P.map(x=>x[0]),
   WF.popup({t:`Ask ${c.se} to pitch`,sub:`About ${c.n}, on WhatsApp`,body:WF.table([['To pitch',34],['Similar shops that buy it',36],['Could add per month',30]],P.map(x=>[`<b>${x[0]}</b>`,`${x[2]} of 10`,`About ${K(could(c,x))}`]))+WF.F.area('Message','m',`Hi ${f}, ${c.n} does not buy ${w.length>1?w.slice(0,-1).join(', ')+' or '+w.at(-1):w[0]} from us yet, but similar shops nearby do. Please pitch ${w.length>1?'these':'this'} in your next visit or call and ask for an order. It could add about ${K(gain(c,P))} a month.`,'req'),foot:WF.btn('Send on WhatsApp','data-ok','primary',0),
     ok:()=>{c.ask=[...(c.ask||[]),...w];pk.clear();finish(`WhatsApp message sent to ${c.se}`);cust();$('#nb').scrollIntoView({block:'center'})}})}
 // all 28 can also be given to one SE from Decisions; done on one page shows on the other (user, 29 Dec 2026)
-function route(){const h=decodeURIComponent(location.hash.slice(1)),m=h.match(/^c=(\d+)$/),was=cur;cur=m&&ALL[+m[1]]?+m[1]:null;shut();if(pop)shutPop();$('#cv').hidden=cur===null;$('#lv').hidden=cur!==null;
-  if(cur!==null){apg=0;pk.clear();Object.assign(hf,HF0);hs=['d',1];cust();scrollTo(0,0);document.title=ALL[cur].n}else{document.title='Customers';if(SE[h])F.se=[h];const fm=h.match(/^find=(.+)/);if(fm){F={};q=fm[1].toLowerCase();$('#q').value=fm[1]}draw();if(was!==null)scrollTo(0,listY);}}
+// a customer's own page has its own filters (History and activity), so the list's filters leave the page while it is open
+const FS=$('#fs'),FSAT=FS.parentNode;let ready=0;function park(){if(ready)cur===null?FSAT.append(FS):FSAT.replaceChildren(FSAT.firstElementChild)}
+document.addEventListener('DOMContentLoaded',()=>{ready=1;park();if(cur!==null)cust()});WF.onFilter(()=>{if(cur===null){page=0;draw()}});
+function route(){const h=decodeURIComponent(location.hash.slice(1)),m=h.match(/^c=(\d+)$/),was=cur;cur=m&&ALL[+m[1]]?+m[1]:null;shut();$('#cv').hidden=cur===null;$('#lv').hidden=cur!==null;if(cur===null)$('#cv').innerHTML='';park();
+  if(cur!==null){apg=0;pk.clear();Object.assign(hf,HF0);hs=['d',1];cust();scrollTo(0,0);document.title=ALL[cur].n}else{document.title='Customers';if(SE[h]){unpickAll();picked('cse').add(h)}const fm=h.match(/^find=(.+)/);if(fm){unpickAll();q=fm[1].toLowerCase();$('#q').value=fm[1]}draw();if(was!==null)scrollTo(0,listY);}}
 addEventListener('hashchange',route);
 // the CM's WhatsApp message to the customer, already written and editable
 function message(from,c){
@@ -230,7 +213,7 @@ function open(from,t,s,b,ft){back=from;$('#pn').innerHTML=`${dsHead(t,s)}<div cl
 function shut(){$('#sc').hidden=$('#pn').hidden=true;back&&back.isConnected&&back.focus({preventScroll:true})}
 function toast(t){$('#tm').textContent=t;$('#to').hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>$('#to').hidden=true,4200)}
 $('#sc').onclick=shut;
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pop)return shutPop();if($('#pn').hidden)return;if(e.key==='Escape')return shut();if(e.key==='Tab'){const x=$$('button:not(:disabled),select,textarea,input:not(:disabled),a[href]',$('#pn')),i=x.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();x.at(-1).focus()}else if(!e.shiftKey&&i===x.length-1){e.preventDefault();x[0].focus()}}});
+document.addEventListener('keydown',e=>{if($('#pn').hidden)return;if(e.key==='Escape')return shut();if(e.key==='Tab'){const x=$$('button:not(:disabled),select,textarea,input:not(:disabled),a[href]',$('#pn')),i=x.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();x.at(-1).focus()}else if(!e.shiftKey&&i===x.length-1){e.preventDefault();x[0].focus()}}});
 $('#q').oninput=e=>{q=e.target.value.toLowerCase();page=0;draw()};
 route();
 </script>

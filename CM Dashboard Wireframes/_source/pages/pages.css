@@ -290,9 +290,11 @@
 .po .ds-input, .po input.in { width: 100%; height: var(--size-control); padding: 0 var(--space-12); border: 1px solid var(--color-border-control); border-radius: var(--radius-control); font: var(--text-body); outline: none; }
 .po .ds-search > .ds-input { padding-left: var(--space-40); }
 
-/* Customers: bar of selected customers stays under the top bar while scrolling */
-#c .bar2 { min-height: var(--size-control); }
-#c .bar2.go { position: sticky; top: var(--size-topbar); z-index: 4; background: var(--color-surface); }
+/* Customers: how many match and what to do with the ones picked, above the table; stays under the top bar while scrolling */
+#c .bar2 { min-height: var(--size-control); margin-bottom: var(--space-12); }
+#c .bar2 b { font: var(--text-body-strong); }
+#c .bar2 .ds-btn { height: var(--size-control-sm); padding: 0 var(--space-12); }
+#c .bar2.go { position: sticky; top: var(--size-topbar); z-index: 4; padding: var(--space-8) var(--space-16); background: var(--color-surface); border: 1px solid var(--color-border-card); border-radius: var(--radius-control); }
 
 /* Customers: purchase trend (= .ds-cols column chart) */
 #c .pg-scroll { overflow-x: auto; }
