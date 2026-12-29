@@ -123,7 +123,7 @@ function log(c,O,H,reg){
   if(c.ask)add(0,960,'Message',`Asked ${fst(f)} to pitch`,'Sent',{sub:c.ask.join(', '),se:f});
   if(c.p.includes('sent'))add(0,960,'Message',`Sent to ${fst(f)} to call today`,'Sent',{se:f});
   if(c.p.includes('addw'))add(0,960,'Message','Added to calls for Wed 11 Nov','Planned',{se:f});
-  if(c.p.includes('mv'))add(0,840,'Visit','Planned visit did not happen','Missed',{se:f,is:'Missed'});
+  if(c.p.includes('mv'))add(0,840,'Visit','Planned visit not done yet','Overdue',{se:f,is:'Overdue'});
   if(c.se&&c.to===c.se)add(prevSE(c)[1],960,'SE change',`Moved to ${c.se}`,'Done',{sub:`From ${prevSE(c)[0]}`,se:c.se});
   const who=d=>c.to&&d>prevSE(c)[1]?prevSE(c)[0]:f; // before a move, orders, visits and calls were the previous SE's
   O.forEach(x=>add(x.d,clock(c,x)+(x.by?5:0),'Order',x.by?'Placed with the SE':'Placed by the customer',x.d?'Delivered':'On the way',{sub:x.d?'Delivered':'On the way',se:x.by?who(x.d):'',amt:x.a,src:x.by?(x.by==='V'?'On a visit':'On a call'):'In the app',pr:x.ln.map(y=>y.n),cats:x.ln.map(y=>y.cat)}));

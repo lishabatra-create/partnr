@@ -232,12 +232,12 @@ brief('Briefing','Morning briefing',
  kpis([kpi('Retail GMV','₹4.2 L','₹6.0 L',70,'y',main=1),kpi('Partnr GMV','₹69 K','₹1.1 L',63,'y',main=1),kpi('Qualifying orders','259','384',67,'y',icon='cart',main=1),kpi('New customers','20','28',71,'y',icon='userplus',main=1),kpi('Unique customers','92','144',64,'y',icon='users',main=1)]),
  'Speak to these 8 SEs','Issue',[
  ('Neha Verma','Okhla','No Partnr sales','Yesterday: 3 orders, none Partnr','Get <b>₹1.9 K in Partnr sales</b> today. Start your calls before noon.'),
- ('Prateek Jain','Okhla','7 of 13 visits missed','Yesterday: 48% of visits done','Finish <b>all 13 visits</b> today. Do the 7 you missed first.'),
+ ('Prateek Jain','Okhla','Visits behind plan','Yesterday: 48% of visits done','Finish <b>all 13 visits</b> today. Start with your key customers.'),
  ('Sunil Chauhan','Noida Sector 18','No new customers','None added yesterday','Get <b>2 new customers</b> today. That unlocks your weekly incentive.'),
  ('Ritu Khan','Okhla','Not asking for the order','Yesterday: 9 visits, 1 order. Didn’t ask in 7.','Get <b>8 orders</b> today. Ask for the order in every visit.'),
  ('Vikas Kapoor','Rohini','2 key customers not ordering','None for 30 days. ₹4.2 K of ₹11 K yesterday.','Reach <b>₹11 K in retail sales</b> today. Visit your 2 key customers first.'),
  ('Karan Verma','Gurgaon Sector 14','Hero chain kit down 54%','Against last month','Sell <b>3 Hero chain kits</b> today. Show it in every visit.'),
- ('Aarti Rana','Noida Sector 18','Calls not finished','Yesterday: 3 of 8 calls done','Finish <b>all 8 calls</b> today. Start before your first visit.'),
+ ('Aarti Rana','Noida Sector 18','Calls behind plan','Yesterday: 3 of 8 calls done','Finish <b>all 8 calls</b> today. Start before your first visit.'),
  ('Aakash Jain','Noida Sector 63','Not sharing the offer','Told about Welcome back: 4 of 22 customers','Tell <b>10 more customers</b> about the Welcome back offer today.')],'Most urgent first',
  card('Agenda',f'<span class="ds-sec__title">For everyone</span>'+li(['Partnr drive today, for the Orange cohort','Welcome back offer is live until 15 Nov','Weekly incentive closes on Sunday','Okhla: pitch ASK disc pads. Sales are down 59%.'])+f'<div class="wf-hr"><span class="ds-sec__title">This morning</span></div>'+li(['SEs on leave: 2','Check-in opens at 09:30'])))
 # before 18:00: the day is still open, so nothing is "missed" yet (user, 28 Dec 2026). Figures are Home's, at 16:00
@@ -255,16 +255,16 @@ brief('EveningNow','Evening review',
  card('Team today',f'<span class="ds-sec__title">Going well</span>'+li(['SEs on pace: 23 of 48','SEs who reached today’s orders: 24 of 48'])+f'<div class="wf-hr"><span class="ds-sec__title">Still possible today</span></div>'+li(['Visits still open: 285','Calls still open: 238','Partnr GMV: ₹40 K to go','New customers: 19 to go'])))
 brief('Evening','Evening review',
  kpis([kpi('Retail GMV','₹5.2 L','₹6.0 L',87,'g',main=1),kpi('Partnr GMV','₹88 K','₹1.1 L',80,'y',main=1),kpi('Qualifying orders','323','384',84,'y',icon='cart',main=1),kpi('New customers','12','28',43,'r',icon='userplus',main=1),kpi('Unique customers','121','144',84,'y',icon='users',main=1)]),
- 'Speak to these 8 SEs','Missed today',[
- ('Neha Verma','Okhla','₹0 of ₹1.9 K Partnr sales','Visits: 5 of 13. No activity from 11:25 to 16:30.','What happened after <b>Singh Bike Point</b>? The next 2 visits were missed.'),
+ 'Speak to these 8 SEs','Issue',[
+ ('Neha Verma','Okhla','₹0 of ₹1.9 K Partnr sales','Visits: 5 of 13. No activity from 11:25 to 16:30.','What happened after <b>Singh Bike Point</b>? There was no visit or call for 5 hours.'),
  ('Aarti Rana','Noida Sector 18','Never checked in','No visits or calls today','Why was there <b>no check-in and no leave request</b>? Check in by 10:30 tomorrow.'),
  ('Shalini Sehrawat','Ballabgarh','Checked in at 16:20','Visits done: 2 of 11','Why the <b>late start</b>? Check in by 10:30 tomorrow.'),
- ('Prateek Jain','Okhla','5 of 13 visits missed','Of these, 3 were also missed yesterday','Why were those <b>3 visits</b> missed again? Do them first tomorrow.'),
+ ('Prateek Jain','Okhla','5 of 13 visits still open','Not checked out yet','What is holding up <b>those 5 visits</b>? You can check out once they are done.'),
  ('Sunil Chauhan','Noida Sector 18','0 of 2 new customers','Visits: 10 of 12, all to existing customers','Did you try any <b>new shops</b>? You need 2 by Sunday for the weekly incentive.'),
  ('Ritu Khan','Okhla','3 of 8 orders','Visits: 10. Didn’t ask for the order in 6.','Why didn’t you ask in <b>those 6 visits</b>? Ask in every visit tomorrow.'),
- ('Vikas Kapoor','Rohini','₹5.1 K of ₹11 K retail sales','Key customers visited: 1 of 2, no order','What did the <b>key customer</b> say? Visit the other one tomorrow.'),
- ('Aakash Jain','Noida Sector 63','Offer told to 2 of 10 customers','App closed after 1 second in 3 visits','What did you show in <b>those 3 visits</b>? Open the offer with the customer tomorrow.')],'Biggest misses first',
- card('Wrap-up',f'<span class="ds-sec__title">Went well</span>'+li(['Karan Verma met this morning’s goal: 3 Hero chain kits sold','SEs on target: 24'])+f'<div class="wf-hr"><span class="ds-sec__title">Carries over to tomorrow</span></div>'+li(['Missed visits are back in the plan','Partnr GMV is ₹22 K short today','Okhla: keep pitching ASK disc pads','Weekly incentive closes on Sunday'])))
+ ('Vikas Kapoor','Rohini','₹5.1 K of ₹11 K retail sales','Key customers visited: 1 of 2, no order','What did the <b>key customer</b> say? Visit the other one before you check out.'),
+ ('Aakash Jain','Noida Sector 63','Offer told to 2 of 10 customers','App closed after 1 second in 3 visits','What did you show in <b>those 3 visits</b>? Open the offer with the customer tomorrow.')],'Furthest behind first',
+ card('Wrap-up',f'<span class="ds-sec__title">Went well</span>'+li(['Karan Verma met this morning’s goal: 3 Hero chain kits sold','SEs on target: 24'])+f'<div class="wf-hr"><span class="ds-sec__title">Carries over to tomorrow</span></div>'+li(['Partnr GMV is ₹22 K short today','Okhla: keep pitching ASK disc pads','Weekly incentive closes on Sunday'])))
 
 # ---------- MY TEAM
 # '!' red (under 40% at 16:00), '~' yellow (40 to 50%), rest plain; SEs not at work stay plain, and so do targets of 1
@@ -713,11 +713,11 @@ NT={'Sales':'Only sales: how much and who sold it. Targets and pace are on Targe
 'Needs':'Opens from View all on Home and from the side menu. The same SEs, order and time left as on Home.',
 'Case':'A page of its own, apart from the SE’s page: only what matters for this problem, everything tracked, and every action. What it shows depends on the problem.\n\nTo confirm with the client: can the CM mark an SE as on leave?',
 'Decisions':'Opens from View all on Home and from the side menu. Warranty claims are left out: the client said the CM only looks at them (17 Dec).\n\nEach row opens its own page. Only that page has the choices.',
-'Decision':'One page per kind of request, each with its own content: incentive disputes, customers without an SE, check-in photo, missed selfie check, can’t check in at a shop, complaint, leave, half day, weekly off, cancel leave, a price from the VP, shop location.\n\nThe choices are only here, not on Home, My Team, Customers or Targets & incentives.\n\nTo confirm with the client: does the CM decide payout disputes, or the VP? Settings says the VP.\n• The SE app’s leave form has no “Weekly off” choice yet. It has to be added there.\n• Can’t check in: should only the ones where the photo or place doesn’t match reach the CM?\n• What does a missed selfie check count towards?',
+'Decision':'One page per kind of request, each with its own content: incentive disputes, customers without an SE, check-in photo, missed selfie check, can’t check in at a shop, complaint, leave, half day, cancel leave, a price from the VP, shop location.\n\nThe choices are only here, not on Home, My Team, Customers or Targets & incentives.\n\nTo confirm with the client: does the CM decide payout disputes, or the VP? Settings says the VP.\n• Can’t check in: should only the ones where the photo or place doesn’t match reach the CM?\n• What does a missed selfie check count towards?',
 'Nudges':'From the old dashboard. Opens from the side menu. It is a record, so it has no count in the menu. After each nudge it shows the visits and calls the SE app recorded later that day, not whether the nudge caused them. SEs can reply to the CM’s own nudges; replies have their own tab. From your VP holds today’s messages, only to read. The bell shows only these two: replies from SEs and messages from the VP.\n\nTo confirm with the client: is this page useful to them? On 24 Dec they said a separate nudge button may not be needed.',
 'Briefing':'Sets today’s agenda. Read out on the group call, so there are no call or message buttons.',
 'EveningNow':'What Evening review shows before 18:00. The day is still open, so visits and calls are “still open”, not “missed”.',
-'Evening':'What it shows from 18:00. Reviews the day: what each SE missed and why. Same layout as the morning, also for the group call.',
+'Evening':'What it shows from 18:00. Reviews the day: where each SE fell behind and why. An SE can’t check out with visits or calls unfinished, so nothing is “missed” or moved to tomorrow. Same layout as the morning, also for the group call.',
 'MyTeam':'The earlier design, brought back on 27 Dec 2026. The filters work, and every SE opens their own page.\n\nThe Cohort filter only narrows the list. There are no cohort numbers for the CM.\n\nQualifying orders are those of ₹1,500 or more, the same as on the SE’s page.',
 'Roster':'Opens from Roster on My Team. Edit changes one SE’s day off, for every week until the CM changes it, or for this week only. Beat Plans, Calendar and Attendance follow.\n\nThe roster is uploaded weekly for now.',
 'SE':'Opens for all 48 SEs. Neha Verma is written in full; the others use their own figures from the shared list, with made-up visits, calls and orders that add up to them.\n\nThe health score is back from the old prototype: the client’s 13 parts, with a type label such as Closer or Steady.',

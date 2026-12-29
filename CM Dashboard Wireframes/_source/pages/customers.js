@@ -12,7 +12,7 @@ const NV=[
 // every sub-category and brand on the Products page; gen.py fills PROD in from there: {sub-category: [[brand, product]]}. The first five are what most shops buy
 const PROD=/*PROD*/,CAT=[...new Set(['Engine oil','Brake shoes','Chain kits','Clutch cables','Spark plugs',...Object.keys(PROD)])],BRAND=[...new Set(['Hero','Castrol','Bosch','Partnr',...Object.values(PROD).flat().map(p=>p[0])])],
 RES=['No answer','Said the price is high','Has enough stock','Order not asked for','Buys from another shop','Item out of stock','Asked for a visit'];
-const ST={a:'Active',i:'Inactive',n:'No orders yet'},FL={k:'Order overdue',d:'Reorder due',l:'Ordering less',x:'Visited, not ordering',c:'Never contacted'},PL={tc:'Call today',tv:'Visit today',mv:'Visit missed today',wv:'Visit, Wed 11 Nov',wc:'Call, Wed 11 Nov',sent:'Sent today, 16:00',addw:'Call, Wed 11 Nov'};
+const ST={a:'Active',i:'Inactive',n:'No orders yet'},FL={k:'Order overdue',d:'Reorder due',l:'Ordering less',x:'Visited, not ordering',c:'Never contacted'},PL={tc:'Call today',tv:'Visit today',mv:'Visit overdue today',wv:'Visit, Wed 11 Nov',wc:'Call, Wed 11 Nov',sent:'Sent today, 16:00',addw:'Call, Wed 11 Nov'};
 const A='Balaji Shiv Sai Mahadev Ganesh Bharat Royal Star Speed City Durga Laxmi Krishna Modern Super Janta Anand Hind Punjab Delhi'.split(' '),B=['Auto Works','Bike Point','Motors','Two Wheeler','Garage'],ALL=[];
 function put(se,store,rows){rows.forEach((c,i)=>{
   let [n,s,d,o,cat,v,con,p,f,own]=c;const me=se==='Neha Verma';const re=s==='r';if(re)s='a';
