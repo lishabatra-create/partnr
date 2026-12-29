@@ -98,7 +98,7 @@ def table(heads,rows,mw=0,hi=None,ra=None):  # ra: one attribute string per row
     o+='</tr></thead><tbody>'
     for i,r in enumerate(rows):
         at=' '+ra[i] if ra else ''
-        if isinstance(r,tuple) and r and r[0]=='SCHED':o+='%%SCHED%%';continue  # the SEs on schedule, filled in once their numbers are known
+        if isinstance(r,tuple) and r and r[0]=='SCHED':o+='%%SCHED%%';continue  # the SEs on pace, filled in once their numbers are known
         if isinstance(r,tuple) and r and r[0]=='GROUP':o+=f'<tr class="ds-group-row"{at}><td colspan="{len(heads)}">{r[1]}</td></tr>';continue
         o+='<tr'+at+(' aria-selected="true"' if i==hi else '')+'>'+''.join(f'<td>{cell(c)}</td>' for c in r)+'</tr>'
     return o+'</tbody></table></div>'
@@ -284,6 +284,7 @@ def bt(i):return tabs([('Live','BeatLive.dc.html'),('Calendar','BeatCalendar.dc.
 def bl(n,s,iss,*v):
     c=r7(n,s,iss)[1] if iss else '<span class="t-small">None</span>'
     return [se(n,s),c]+list(v)+[ICW]
+def pace(r,k):return [r[0],tag(KW[k][1],k)]+r[1:]  # a row on Live with its Status, in My Team's words
 def nk(t,k):return num(t,k) if k else cell(t)
 def ofc(a,b,lo=.3,hi=.59):return nk(f'{a} / {b}','r' if a/b<lo else 'y' if a/b<hi else '')
 def oc(o):return nk(f'{o} / 8','r' if o<4 else 'y' if o==4 else '')
@@ -312,12 +313,12 @@ def acts(*b):return f'<span class="ds-acts">{"".join(b)}</span>'
 XTR=[('Yogesh Sehrawat',5,4,2),('Geeta Rawat',5,3,1),('Faisal Malik',5,1,0),('Amit Dagar',5,0,0)]
 XTRA=card('',f'<div class="ds-group"><b>Extra calls today</b><span>{sum(x[2] for x in XTR)} of {sum(x[1] for x in XTR)} called, {sum(x[3] for x in XTR)} orders</span>'+ic('right')+'</div>',id='xtra')
 LIVEB=[head('Beat Plans','Today’s visits and calls for every SE.',FLC),bt(0),
- grid([kpi('Visits done','248','533',47,'y','Due by now: 322',m=60.4,icon='pin'),kpi('Calls done','164','402',41,'y','Due by now: 238',m=59.2,icon='phone'),stat('SEs behind','29','Far behind 8, slightly behind 21',of='48')],240),
+ grid([kpi('Visits done','248','533',47,'y','Due by now: 322',m=60.4,icon='pin'),kpi('Calls done','164','402',41,'y','Due by now: 238',m=59.2,icon='phone'),stat('SEs not on pace','29','Behind 8, slightly behind 21',of='48')],240),
  XTRA,
- card('Today by SE',table([('SE',20),('Issues',22),('Visits',9),('Calls',9),('Priority visits',11),('Orders',8),('Last activity',12),('',9)],[
- grp('Far behind','r',8),*FAR,
- grp('Slightly behind','y',21),*SLI,
- grp('On schedule','g',17,'',0),('SCHED','')],1040,ra=['data-g="r"']+[f'data-se="{x[0]}" data-b="r"' for x in FARD]+['data-g="y"']+[f'data-se="{x[0]}" data-b="y"' for x in SLIS]+['data-g="g"','']),chip('Cohort: All',1)+chip('Issues: All',1)+btn('Add extra calls',0,'BeatExtra.dc.html'),'Most urgent first. SEs on leave (2) are not listed.',id='live',sw='<div class="ds-seg" id="view" role="group" aria-label="View"><button type="button" aria-pressed="true">List</button><button type="button" aria-pressed="false">Map</button></div>')]
+ # tabs with My Team's names, a search, and List / Map left of the button (user, 29 Dec 2026; it was three groups that open and close). P.BeatLive in pages/wf.js fills the tabs and shows Status only under All
+ card('Visits and calls by SE','<div class="ds-tabs pg-bands" id="lt" role="tablist" aria-label="Pace"></div>'+table([('SE',18),('Status',12),('Issues',20),('Visits',8),('Calls',8),('Priority visits',11),('Orders',7),('Last activity',10),('',8)],
+ [pace(x,'r') for x in FAR]+[pace(x,'y') for x in SLI]+[('SCHED','')],1116,ra=[f'data-se="{x[0]}" data-b="r"' for x in FARD]+[f'data-se="{x[0]}" data-b="y"' for x in SLIS]+['']),
+ f'<label class="ds-search wf-find">{ic("search")}<input class="ds-input" id="lq" type="search" placeholder="Search SE" aria-label="Search SE"></label>'+chip('Cohort: All',1)+chip('Issues: All',1)+'<div class="ds-seg" id="view" role="group" aria-label="View"><button type="button" aria-pressed="true">List</button><button type="button" aria-pressed="false">Map</button></div>'+btn('Add extra calls',0,'BeatExtra.dc.html'),'Most urgent first. SEs on leave (2) are not listed.',id='live')]
 page('BeatLive','Beat Plans, live','Beat Plans',LIVEB)
 # ---- calendar data: store -> [(SE, visits, calls)] for Wed 11 Nov
 # (SE, dark store, visits, calls) for all 48 SEs, from the shared list in roster.json
@@ -658,13 +659,13 @@ CITIES={'Delhi':['Dwarka','Mayapuri','Okhla','Rohini'],'Faridabad':['Ballabgarh'
 assert {x['store'] for x in SES}=={s for l in CITIES.values() for s in l}
 SEJS='const SES='+json.dumps(SES,ensure_ascii=False)+',CITIES='+json.dumps(CITIES)+';'
 
-# the SEs on schedule, for the third group on Beat Plans, Live
+# the SEs on pace, the last rows on Beat Plans, Live
 R3=random.Random(5)
 def sched(a):
     n,p=a[:2];v,c,t=DONE[n];pv,pc=KN[n];iss=[i[0] for i in RSES[n]['issues']]
     return bl(n,p,iss,ofc(v,pv),ofc(c,pc),cell(f'{R3.choice((2,3,3))} / 3'),oc(R3.choice((5,6,6,7))),t)
 RSES={x['name']:x for x in SES}
-SCHED=re.search('<tbody>(.*)</tbody>',table([('',1)]*8,[sched(a) for a in OT],ra=[f'data-se="{a[0]}" data-b="g" hidden' for a in OT]),re.S)[1]
+SCHED=re.search('<tbody>(.*)</tbody>',table([('',1)]*9,[pace(sched(a),'g') for a in OT],ra=[f'data-se="{a[0]}" data-b="g"' for a in OT]),re.S)[1]
 
 # ---------- SETTINGS AND PROFILE (from the live dashboard)
 SETT=lambda i:tabs([('Preferences','Settings.dc.html'),('Rules &amp; alerts','SettingsRules.dc.html'),('Approvals','SettingsApprovals.dc.html')],i)
