@@ -51,12 +51,13 @@ a.ds-kpi:hover, button.ds-kpi:hover { border-color: var(--color-border-control-h
 /* ---------- Needs your attention ---------- */
 .ds-attn { display: flex; flex-direction: column; gap: var(--space-16); padding: var(--space-16); min-width: 0;
   border: 1px solid var(--color-attention-border); border-radius: var(--radius-control); background: var(--color-surface); }
-/* header: a light red box as tall as the title and its grey line */
-.ds-attn__head { display: flex; align-items: center; gap: var(--space-12); min-width: 0; }
+/* header: a filled red icon, the title and, if needed, a grey line */
+.ds-attn__head { display: flex; align-items: center; gap: var(--space-8); min-width: 0; }
 .ds-attn__head > div { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
-.ds-attn__box { display: inline-flex; align-items: center; justify-content: center; flex: none; width: calc(20px + var(--space-4) + 18px); height: calc(20px + var(--space-4) + 18px); /* title line, gap, grey line */
-  border-radius: var(--radius-control); background: var(--color-danger-fill); color: var(--color-danger-dot); }
+.ds-attn__box { display: inline-flex; flex: none; align-self: flex-start; color: var(--color-danger-dot); }  /* a filled red icon level with the title, no box (user, 29 Dec 2026) */
 .ds-attn__box > svg { width: var(--size-icon-lg); height: var(--size-icon-lg); }
+.ds-attn__box > svg > path:first-child { fill: currentColor; }
+.ds-attn__box > svg > path:last-child { stroke: var(--color-text-inverse); }
 .ds-attn__title { display: flex; align-items: center; gap: var(--space-8); font: var(--text-heading-m); letter-spacing: var(--tracking-heading-m); }
 .ds-attn__sub { font: var(--text-small); letter-spacing: var(--tracking-small); color: var(--color-text-secondary); }
 /* list form: outlined items 6 apart, with no icon */
