@@ -209,10 +209,10 @@ def full(name,tb=1):
     return f'<section class="wf-bare" id="full" aria-label="{name}">'+('<div class="ds-tabs" id="kinds" role="tablist" aria-label="Show"></div>' if tb else '')+'<div class="ds-table-wrap" id="tb"></div><div class="ds-tfoot" id="ft"></div></section>'
 page('Needs','Needs attention','Needs attention',[head('Needs attention','SEs who need you, and how long you have for each.',[find('Search SEs'),*flt('City','Dark store','Time left')]),full('SEs')])
 # one SE who needs the CM: only what matters for this problem (user, 29 Dec 2026). P.Case fills it; Case.html#Name
-page('Case','Needs attention, one SE','Needs attention',[crumb(('Needs attention','Needs.dc.html'),('<span id="cn"></span>','')),'<section class="ds-profile" id="cp" aria-label="SE and what is wrong"></section><div class="ds-grid-12"><div class="wf-stack wf-s8" id="cl"></div><div class="wf-stack wf-s4" id="cr"></div></div>'])
+page('Case','Needs attention, one SE','Needs attention',[crumb(('Needs attention','Needs.dc.html'),('<span id="cn"></span>','')),'<div class="ds-head" id="cp"></div><div class="ds-grid-12"><div class="wf-stack wf-s8" id="cl"></div><div class="wf-stack wf-s4" id="cr"></div></div>'])
 page('Decisions','Decisions','Decisions',[head('Decisions','Requests and approvals waiting for you.',[find('Search requests'),*flt('City','Dark store','Type','Time left')]),full('Requests')])
 # one decision: a page for each kind of request, and the only place to decide it (user, 29 Dec 2026). P.Decision fills it; Decision.html#key
-page('Decision','Decisions, one request','Decisions',[crumb(('Decisions','Decisions.dc.html'),('<span id="cn"></span>','')),'<section class="ds-profile" id="cp" aria-label="The request"></section><div class="ds-grid-12"><div class="wf-stack wf-s8" id="cl"></div><div class="wf-stack wf-s4" id="cr"></div></div>'])
+page('Decision','Decisions, one request','Decisions',[crumb(('Decisions','Decisions.dc.html'),('<span id="cn"></span>','')),'<div class="ds-head" id="cp"></div><div class="ds-grid-12"><div class="wf-stack wf-s8" id="cl"></div><div class="wf-stack wf-s4" id="cr"></div></div>'])
 # the four KPIs of the old dashboard's Nudges page; the last two are buttons that filter the list (user, 29 Dec 2026)
 def nk(l,i,of='',g=0):
     h=re.sub(r'<div class="ds-kpi__foot">.*?</div>','',stat(l,'0','',icon=i,of=of))
