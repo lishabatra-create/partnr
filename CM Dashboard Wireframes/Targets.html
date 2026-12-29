@@ -178,15 +178,15 @@ SE.forEach(x=>{const c=CO[x.co],i=x.i,neha=x.n==='Neha Verma',[gk]=c.gate,met=!n
   x.o={ok:x.oct[gk]>=OG[x.co],won,d:neha?1100:600+i*7%9*250}});
 SE.forEach(x=>{const c=CO[x.co],i=x.i,rd=(k,v)=>T[k][1]?Math.round(v/100)*100:Math.round(v),won=x.w>0;x.p={};const [k,m]=c.gate,t=wt(m);x.p[k]=won?Math.max(t,rd(k,t*(1+i*3%4*.08))):Math.min(t-1,rd(k,t*(.4+i*7%5*.11)));x.goals.forEach(([a,b],j)=>{const u=wt(b),hit=won&&j!==i%3;x.p[a]=hit?Math.max(u,rd(a,u*(1.02+(i+j)%4*.06))):Math.min(u-(T[a][1]?100:1),rd(a,u*(.58+(i*3+j)%5*.08)))});if(x.n==='Neha Verma')x.p={rea:6,neu:3};shared(x).forEach(k=>x.p[k]=Math.max(0,own(x,k)[0]-sum(x,k)))});
 // daily incentives so far, salary and absent days. A daily target reached while the week 1 gate was locked is lost
-const WD=['Mon 2','Tue 3','Wed 4','Thu 5','Fri 6','Sat 7','Mon 9'],DO=['Fri 9','Tue 13','Thu 22','Wed 28'],WH=['5 of 8 orders','Beat plan 40% done','No check-in','6 of 8 orders'],WK=['1 to 8','9 to 16','17 to 23','24 to 30'],WO=['1 to 8','9 to 16','17 to 24','25 to 31'],DI={a:['Win back 5 customers','Sat 7 Nov',300],b:['10 orders','Thu 5 Nov',200],c:['Partnr push','Fri 6 Nov',250],d:['Spare parts day','Wed 4 Nov',250]};
+const DO=['Fri 9','Tue 13','Thu 22','Wed 28'],WH=['5 of 8 orders','Beat plan 40% done','No check-in','6 of 8 orders'],WK=['1 to 8','9 to 16','17 to 23','24 to 30'],WO=['1 to 8','9 to 16','17 to 24','25 to 31'],DI={a:['Win back 5 customers','Sat 7 Nov',300],b:['10 orders','Thu 5 Nov',200],c:['Partnr push','Fri 6 Nov',250],d:['Spare parts day','Wed 4 Nov',250]};
 SE.forEach(x=>{const i=x.i,neha=x.n==='Neha Verma',[a,b]=x.co==='Yellow'?['a','b']:x.co==='Orange'?['c','b']:['d','b'],[gk,gm]=CO[x.co].gate;
-  x.g1=x.p[gk]>=wt(gm);const it=(neha?['a','d']:[[],[a],[b],[a,b]][i%4]).map(k=>DI[k]).filter(d=>!DP.some(q=>q.x[0]===x.n&&q.x[1]===d[0]+', '+d[1].replace(' Nov','')+' Nov'));
+  x.g1=x.p[gk]>=wt(gm);const it=(neha?['a','d']:[[],[a],[b],[a,b]][i%4]).filter(k=>k!=='b'||WF.attend(WF.S[x.n])[3][4]>=10).map(k=>DI[k]).filter(d=>!DP.some(q=>q.x[0]===x.n&&q.x[1]===d[0]+', '+d[1].replace(' Nov','')+' Nov'));
   x.di=x.g1?it:[];x.dl=x.g1?[]:it;x.d=x.di.reduce((s,d)=>s+d[2],0);
-  x.sal=[18000,20000,22000,24000][neha?1:i%4];const m=[0,1,0,0,2,0,1][i%7],st=i*3%7;
-  x.ab=neha?WD.map((d,j)=>[d,`${['₹8.2 K','₹7.6 K','₹7.1 K','₹6.4 K','₹5.2 K','₹3.8 K','₹3.1 K'][j]} of ₹15 K sales`]):x.n==='Rakesh Yadav'?['Fri 6','Sat 7','Mon 9'].map(d=>[d,'No check-in']):x.n==='Rohan Mehra'?[['Thu 5','6 of 8 orders']]:WD.filter((d,j)=>j===st||m===2&&j===(st+3)%7).slice(0,m).map((d,j)=>[d,WH[(i+j)%4]]);
+  x.sal=[18000,20000,22000,24000][neha?1:i%4];
+  x.ab=WF.absent(x.n); // the same days as in Attendance on the SE's page (user, 29 Dec 2026)
   x.ao=DO.slice(0,neha?4:[0,2,1,0,3,1][i%6]).map((d,j)=>[d,WH[(i+j+1)%4]])});
 DP.filter(d=>/^Absent/.test(d.x[1])).forEach(d=>d.x[3]=Math.round(by(d.x[0]).sal/25));
-DP.filter(d=>((WF.mem('dsp')||{})[d.x[0]]||[])[0]==='Approved').forEach(d=>{const x=by(d.x[0]),t=d.x[1];if(/^Absent/.test(t))x.ab=x.ab.filter(a=>!t.includes(a[0]));else if(/^Weekly/.test(t))x.w+=d.x[3];else{x.d+=d.x[3];const [n,q]=t.split(', ');x.di=[...x.di,[n,q,d.x[3]]]}});
+DP.filter(d=>((WF.mem('dsp')||{})[d.x[0]]||[])[0]==='Approved').forEach(d=>{const x=by(d.x[0]),t=d.x[1];if(/^Absent/.test(t))return;if(/^Weekly/.test(t))x.w+=d.x[3];else{x.d+=d.x[3];const [n,q]=t.split(', ');x.di=[...x.di,[n,q,d.x[3]]]}});
 let mo='n';
 // salary, absent days and incentives for one SE. 25 working days in November, 27 in October
 function due(x){const O=mo==='o',ab=O?x.ao:x.ab,cut=Math.round(x.sal/(O?27:25)*ab.length),wk=O?(x.o.ok?x.o.won*CO[x.co].pay:0):wn(x),dd=O?x.o.d:x.d+now(x);return {ab,cut,wk,dd,inc:wk+dd,tot:x.sal-cut+wk+dd}}
