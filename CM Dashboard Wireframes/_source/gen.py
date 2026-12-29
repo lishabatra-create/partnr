@@ -1,9 +1,9 @@
 import json,os,sys,re,shutil,random,html
 from urllib.parse import quote
 R=os.path.dirname(os.path.abspath(__file__))
-# Every screen follows the design system in /Users/user/.t3/projects/partnr/design-system exactly.
+# Every screen follows the design-system folder exactly. It sits beside this folder (handoff copy) or at the top of the repo.
 # Only its classes (ds-*) and tokens (var(--...)) are used. ds/wf.css holds layout helpers only.
-DS='/Users/user/.t3/projects/partnr/design-system'
+DS=next((p for p in (os.path.join(R,x,'design-system') for x in ('..','../..')) if os.path.isdir(p)),'/Users/user/.t3/projects/partnr/design-system')
 
 # ---------- icons (Lucide style, stroke 1.9) ----------
 I={'image':'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>','expand':'<path d="M15 3h6v6M21 3l-7 7M9 21H3v-6M3 21l7-7"/>','play':'<path d="m6 3 14 9-14 9z"/>','pause':'<path d="M9 5v14M15 5v14"/>',
@@ -182,7 +182,8 @@ DROP=card('Products that dropped','<div id="drops" class="wf-flush"></div>','<a 
 def req(t,s_,b,at=''):return f'<div class="wf-row wf-set wf-req"{" "+at if at else ""}>{two(t,s_)}<div class="wf-row">{b}</div></div>'  # one request in Decisions
 DEC=card('Decisions','<div>'+''.join([
 # longest wait first (user, 28 Dec 2026); at an equal wait, the one with the nearest date
-req('Warranty claims: 7','From 6 SEs, waiting 7 h',btn('Review'),'data-dec="warranty"'),
+# in place of warranty claims, which the CM only looks at (client, 17 Dec; user, 29 Dec 2026). The same customers as on the Customers page
+req('Customers without an SE: 28','Manoj Tiwari, Okhla, left on Fri 6 Nov',btn('Review'),'data-dec="left:Manoj Tiwari"'),
 req('Leave, 12 to 13 Nov','From Karan Verma, waiting 2 h',btn('Approve')+btn('Reject'),'data-dec="leave:Karan Verma" data-when="12 to 13 Nov"'),
 req('Confirm new scheme price is briefed','From Meera Kapoor, VP, waiting 1 h',btn('Confirm'),'data-dec="scheme"'),
 req('Leave, 16 Nov','From Himanshu Yadav, waiting 1 h',btn('Approve')+btn('Reject'),'data-dec="leave:Himanshu Yadav" data-when="16 Nov"'),
@@ -519,21 +520,20 @@ page('BeatResults','Beat Plans, results','Beat Plans',[head('Beat Plans','How vi
 
 # ---------- SALES
 def chg(v,good):return f'<span class="ds-change ds-change--{"good" if good else "bad"}"><svg viewBox="0 0 12 12"><path d="{"M3 9 9 3M4.5 3H9v4.5" if v[0]=="+" else "M3 3l6 6M9 4.5V9H4.5"}"/></svg>{v}</span> <span class="ds-kpi__vs">vs Oct</span>'
-# the team's figures are the SEs' own added up (se-periods.json), and so are the targets, 25 working days (user, 29 Dec 2026). Sundays were off
-days=[('2',4.96),('3',4.51),('4',4.76),('5',4.5),('6',5.09),('7',5.44),('9',4.17),('Today',4.1)]
-CH='<div class="ds-cols"><div class="ds-cols__y"><span>₹8 L</span><span>₹6 L</span><span>₹4 L</span><span>₹2 L</span><span>₹0</span></div><div class="ds-cols__plot">'+''.join(f'<span class="ds-cols__bar" style="height:{v*12.5:.0f}%"><i style="height:100%;background:var(--color-chart-{2 if v>=6.6 else 4})"></i></span>' for d,v in days)+'</div><div class="ds-cols__x">'+''.join(f'<span{" class=now" if d=="Today" else ""}>{d}</span>' for d,v in days)+'</div></div><div class="ds-legend"><span><i style="background:var(--color-chart-2)"></i>Reached ₹6.6 L</span><span><i style="background:var(--color-chart-4)"></i>Below ₹6.6 L</span></div>'
-ST=lambda i:tabs([('My targets','Sales.dc.html'),('Orders','SalesOrders.dc.html')],i)
-page('Sales','Sales','Sales',[head('Sales','Will the cluster hit its targets this month?',FLC,seg([('This week',0,''),('This month',1,'')])),ST(0),
- card('Will I hit my targets?',table([('Target',19),('Done',13),('Month target',14),('Heading for',14),('Needed per day',15),('Status',11),('Last month',14)],[
- ['<b class="t-body-strong">Retail GMV</b>','₹37.5 L','₹1.50 Cr','₹1.17 Cr','₹6.6 L',tag('Slightly behind','y'),chg('−2.6%',0)],
- ['<b class="t-body-strong">Partnr GMV</b>','₹6.4 L','₹27.5 L','₹20.1 L','₹1.2 L',tag('Slightly behind','y'),chg('−2.4%',0)],
- ['<b class="t-body-strong">New customers</b>','175','700','547','31',tag('Slightly behind','y'),chg('−2.1%',0)],
- ['<b class="t-body-strong">Unique customers</b>','761','3,096','2,378','137',tag('Slightly behind','y'),chg('−1.1%',0)],
- ['<b class="t-body-strong">Orders</b>','2,388','9,600','7,463','424',tag('Slightly behind','y'),chg('+0.9%',1)]],880),'','Days done so far: 8 of 25. Target first; last month is only for reference.',id='tg'),
- cols(card('Retail GMV by day',CH,'','Retail GMV in lakh a day, against the ₹6.6 L now needed',id='days'),
- card('Who can close the gap',table([('SE',50),('Unique customers short',50)],[[se('Himanshu Yadav','Mayapuri'),num('40 short','r')],[se('Ritu Khan','Okhla'),num('40 short','r')],[se('Prateek Jain','Okhla'),num('31 short','r')]]),'<a class="ds-link ds-link--lg" href="MyTeam.dc.html"><span>See all in My Team</span>'+ic("arrowup")+'</a>','If they keep the same pace until the end of the month',id='gap'),7)])
+# Sales is only how much was sold, who sold it and how. The five targets, pace and what is still needed are on Targets & incentives; brands and products are on Products (user, 29 Dec 2026).
+# The numbers are the SEs' own added up: se-periods.json, and se-sales.json for last month and how orders were placed. P.Sales in pages/wf.js fills the page in.
+# One row per working day, Sundays and holidays off: day, retail GMV, Partnr GMV (lakh), orders, then the same working day last month. Today is until 16:00 on both sides
+days=[('2',4.96,.83,290,5.02,.85,308),('3',4.51,.786,282,4.71,.80,289),('4',4.76,.80,310,4.88,.83,300),('5',4.5,.78,300,4.79,.81,294),('6',5.09,.88,335,5.02,.86,309),('7',5.44,.954,355,5.18,.90,319),('9',4.17,.69,259,5.06,.87,311),('Today',4.1,.703,257,3.87,.661,237)]
+SALE=json.load(open(R+'/se-sales.json'))
+ST=lambda i:tabs([('Sales','Sales.dc.html'),('Orders','SalesOrders.dc.html')],i)
+sw=lambda k,l,L:f'<div class="ds-seg" role="group" aria-label="{l}">'+''.join(f'<button type="button" data-{k}="{v}" aria-pressed="{"true" if not i else "false"}">{t}</button>' for i,(v,t) in enumerate(L))+'</div>'
+page('Sales','Sales','Sales',[head('Sales','How much the cluster sold, who sold it and how.',FLC,seg([('This week',0,''),('This month',1,'')])),ST(0),
+ '<div id="sk">'+quad([stat('Retail GMV','₹37.5 L',chg('−2.6%',0),icon='rupee',of='₹1.50 Cr'),stat('Partnr GMV','₹6.4 L',chg('−2.4%',0),icon='rupee',of='₹27.5 L'),stat('Orders','2,388',chg('+0.9%',1),icon='cart'),stat('Average order','₹1,571',chg('−3.5%',0),icon='trend')])+'</div>',
+ cols(card('Sales by day','<div data-chart></div>','','Against the same working days last month',id='days',sw=sw('m','Show',[('0','Retail GMV'),('1','Partnr GMV'),('2','Orders')])),
+ card('Sales by source','<div data-src class="wf-stack wf-flush"></div>','','Share of retail GMV, by how the order was placed',id='src'),7),
+ card('Sales by SE','<div data-t></div><div class="ds-tfoot" id="byp"></div>','','Biggest drop from last month first',id='by',sw=sw('by','Show sales by',[('se','SE'),('store','Dark store'),('city','City')]))])
 
-# ---- Orders tab. Orders this month: 2,388, the same as in My targets. The problems listed are the client's own order alerts.
+# ---- Orders tab. Orders this month: 2,388, the same as on the Sales tab. The problems listed are the client's own order alerts.
 SRC=[('On a visit',1110,2),('On a call',573,3),('In the app',705,4)];OUT=[('Out of stock',42),('Not needed',29),('Price',16),('By mistake',11),('Other',7)]
 assert sum(x[1] for x in SRC)==2388 and sum(x[1] for x in OUT)==105
 # One row per kind of problem, however many cases there are. Follows the old Orders & Service module.
@@ -596,7 +596,7 @@ osheet('SalesProblem','A problem comes to you after 24 hours',
  +note('The dark store fixes these problems. Call the SE to check that the customer has been told what happens next.'),1)
 WC=[('Shiva Auto Service','Kiran Bhatt','Does not hold charge','8 months old',1,'7 h'),('Raja Auto Service','Neha Verma','Swollen case','14 months old',1,'6 h'),('Om Auto Garage','Vikas Kapoor','Leaking','27 months old',0,'5 h'),('Yadav Bike Point','Neha Verma','Dead on arrival','1 month old',1,'3 h'),('Metro Two Wheelers','Mohit Lamba','Does not hold charge','19 months old',1,'2 h'),('Jai Bike Works','Karan Verma','Terminal broken','31 months old',0,'2 h'),('Gill Auto Point','Sonu Kumar','Does not hold charge','11 months old',1,'40 min')]
 def cbtn(t,v,c):return f'<button type="button" class="ds-btn ds-btn--sm" data-claim="{v}" aria-label="{t} the claim from {c}">{t}</button>'
-WCB=sec('Longest wait first',table([('Customer',24),('Fault',23),('Warranty',20),('Waiting',11),('',22)],[[two(c,'SE: '+n),two(w,'Battery, '+g),tag('In warranty','g') if ok else tag('Out of warranty','r'),h,row(cbtn('Approve','Approved',c),cbtn('Reject','Rejected',c),extra='flex-wrap:nowrap;')] for c,n,w,g,ok,h in WC]))  # Home opens the same side sheet in place (P.Main in pages/wf.js)
+WCB=sec('Longest wait first',table([('Customer',24),('Fault',23),('Warranty',20),('Waiting',11),('',22)],[[two(c,'SE: '+n),two(w,'Battery, '+g),tag('In warranty','g') if ok else tag('Out of warranty','r'),h,row(cbtn('Approve','Approved',c),cbtn('Reject','Rejected',c),extra='flex-wrap:nowrap;')] for c,n,w,g,ok,h in WC]))
 osheet('SalesWarranty','Battery claims waiting for your decision',WCB,1,0)
 osheet('SalesLarge','Orders of ₹10,000 or more',
  sec('Cancelled orders',table([('SE',29),('Customer',26),('Why',27),('',18)],[[se(n,p,0),two(c,'Order '+oid(i)+', '+a),two(w,d),acts(n)] for n,p,c,i,a,w,d in [('Karan Verma','Gurgaon Sector 14','Highway Auto Care','48171','₹18,400','Out of stock','Hero chain kits. Today 14:40'),('Vikas Kapoor','Rohini','Metro Bike House','47889','₹12,650','Price','Mon 9 Nov, 17:10')]])),1)
@@ -682,7 +682,7 @@ for f,t,on in [('MyTeam','My Team','My Team'),('Customers','Customers','Customer
 
 # ---------- board layout and notes (online version)
 ORD=[('Home',['Main','Briefing','EveningNow','Evening']),('Team and field',['MyTeam','SE','BeatLive','BeatExtra','BeatResults','Customers']),('Beat Plans: Calendar tab',['BeatCalendar','BeatCalWeek','BeatCalNext','BeatCalDay','BeatCalToday','BeatCalDone','BeatCalAny','BeatCalSE','BeatCalCalls']),('Beat Plans: Call mix',['BeatConfigNext','BeatConfig','BeatConfigSet2']),('Beat Plans: Change calls',['BeatChange','BeatChangeEdit','BeatChangeSE']),('Beat Plans: Set focus',['BeatFocus','BeatFocusOffer','BeatFocusCustom','BeatEdit','BeatEditOffer','BeatEditCustom']),('Business',['Sales','SalesOrders','Products','Offers']),('Sales: orders that need you',[x+y for y in ('','Vp') for x,_,_ in CASES]),('Targets and pay',['Targets']),('Settings and profile',['Settings','SettingsRules','SettingsApprovals','Profile'])]
-NT={'Settings':'From the live dashboard. Rules are set centrally, so the CM can only read them.','Profile':'From the live dashboard. Opens from the name at the bottom of the side menu.','SalesOrders':'Orders are part of Sales. The totals match My targets. The other figures are made up.\n\nFollows the old Orders & Service module: one row per kind of problem, warranty claims, and Escalate to VP. Return approvals are automatic, so they never come to the CM.\n\nLeft out on purpose: order trend, orders by value, ordering customers, outcomes per day and AI insights.','SalesBurst':'An SE placing 10 or more orders in 5 minutes is the client’s own alert. The old module reads it as one large order split into many to earn incentives.','SalesWarranty':'Approve and Reject work here. Also opens from Decisions on Home.\n\nTo confirm with the client: does the CM decide warranty claims, as in the old module?',
+NT={'Sales':'Only sales: how much, who sold it and how. Targets and pace are on Targets & incentives, brands and products on Products.\n\nCancelled and returned orders are not counted.\n\nTo confirm: last month is compared on the same working days, up to the same time.','Settings':'From the live dashboard. Rules are set centrally, so the CM can only read them.','Profile':'From the live dashboard. Opens from the name at the bottom of the side menu.','SalesOrders':'Orders are part of Sales. The totals match the Sales tab. The other figures are made up.\n\nFollows the old Orders & Service module: one row per kind of problem, warranty claims, and Escalate to VP. Return approvals are automatic, so they never come to the CM.\n\nLeft out on purpose: order trend, orders by value, ordering customers, outcomes per day and AI insights.','SalesBurst':'An SE placing 10 or more orders in 5 minutes is the client’s own alert. The old module reads it as one large order split into many to earn incentives.','SalesWarranty':'The client said the CM only looks at these (17 Dec). Approve and Reject go when the Orders tab is redrawn.',
 'Main':'Order of SEs: safety, then not checked in or inactive, then most issues, then furthest behind target.\nWhatsApp sends one message with all of the SE’s issues.\n\nTo confirm with the client\n• Merging Overview, Action Centre and Nudges into Home is our idea.\n• How many ignored nudges before an SE appears here?',
 'Briefing':'Sets today’s agenda. Read out on the group call, so there are no call or message buttons.',
 'EveningNow':'What Evening review shows before 18:00. The day is still open, so visits and calls are “still open”, not “missed”.',
@@ -728,7 +728,7 @@ def drops():
     L=[{'id':p[0],'name':p[1],'at':{s:[a,b,int(a-b>1000 and b/a-1<=-.2 and b/a-1<=ch[i]-.1)] for i,s in enumerate(st) for a,b in [m(p,i)]}} for p in raw if p[0] not in oos]
     return [x for x in L if any(v[2] for v in x['at'].values())]
 js=open(R+'/pages/wf.js').read()
-for k_,v_ in {'SES':SES,'CITIES':CITIES,'IC':I,'XD':dict(json.load(open(R+'/se-periods.json'))),'CHG':CHG,'PLN':{'2026-11-10':[533,402,46],'2026-11-11':[TV,TC,len(A11)],'2026-11-12':list(T12)},'STORES':STORE,'TOP10':OL,'DAYS':days,'BYSE':BYSE,'DROPS':drops(),'WCB':WCB,'WED':WED,'WEDN':[[a[0],a[2],a[3]] for a in A11],'XTR':XTR}.items():
+for k_,v_ in {'SES':SES,'CITIES':CITIES,'IC':I,'XD':dict(json.load(open(R+'/se-periods.json'))),'CHG':CHG,'PLN':{'2026-11-10':[533,402,46],'2026-11-11':[TV,TC,len(A11)],'2026-11-12':list(T12)},'STORES':STORE,'TOP10':OL,'DAYS':days,'BYSE':BYSE,'DROPS':drops(),'SALE':SALE,'WED':WED,'WEDN':[[a[0],a[2],a[3]] for a in A11],'XTR':XTR}.items():
     m_=re.search(r'/\*'+k_+r'\*/(\[\]|\{\})',js);js=js[:m_.start()]+json.dumps(v_,ensure_ascii=False,separators=(',',':'))+js[m_.end():]
 open(R+'/ds/wf.js','w').write(js)
 for d in ('project','prev'):

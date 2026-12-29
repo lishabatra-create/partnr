@@ -81,3 +81,11 @@ button.ds-kpi { text-align: left; cursor: pointer; }
 .ds-popup .ds-textarea { field-sizing: content; }
 /* Home, customers card: active, inactive and no orders yet stay on one line from 1280 up */
 #react .ds-legend { gap: var(--space-8) var(--space-12); } #react .ds-legend > span { gap: var(--space-4); white-space: nowrap; }
+/* Sales by day: two bars per day, 16 wide and 4 apart, as in the design system's grouped columns */
+.wf-twin { flex: 1; display: flex; align-items: flex-end; justify-content: center; gap: var(--space-4); height: 100%; } .ds-cols:has(.wf-twin) > .ds-cols__x > span { flex: 1; display: flex; justify-content: center; min-width: 0; } .wf-twin > .ds-cols__bar { width: 16px; }
+@media (max-width: 640px) { .wf-twin { gap: var(--space-2); } .wf-twin > .ds-cols__bar { width: 10px; } }
+/* a column header that sorts: the header's own text, with an arrow on the sorted one */
+.wf-sort { display: inline-flex; align-items: center; gap: var(--space-4); padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; cursor: pointer; text-align: left; }
+.wf-sort > svg { flex: none; width: var(--size-icon-xs); height: var(--size-icon-xs); } .wf-sort.is-up > svg { transform: rotate(180deg); }
+.ds-table .ds-legend { flex-wrap: nowrap; } .ds-table .ds-legend b { font: var(--text-body-strong); }
+#sk .ds-kpi__foot > .ds-kpi__vs { display: inline-flex; align-items: center; gap: var(--space-4); }

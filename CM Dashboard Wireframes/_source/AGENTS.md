@@ -50,12 +50,13 @@ Before drawing or changing a page, open the matching module in `/Users/user/.t3/
 - Return approvals are automatic. They never come to the CM.
 - Many orders in a few minutes is about the SE: one order may be split to earn incentives.
 - Show one row per kind of problem, not one per case. Problems go up with Escalate to VP.
-- The CM approves or rejects warranty claims (still to confirm with the client).
+- The CM only looks at battery and warranty replacements, with no Approve or Reject (client, 17 Dec 2026).
 - Left out on purpose: order trend, orders by value, ordering customers, outcomes per day, AI insights.
 
 ## Page status
 
-- Sales, Orders: drafted, **not final** (user, 25 Dec 2026). Moved on to other screens; come back to it. Don't label it.
+- Sales: redrawn on 29 Dec 2026 (see Sales below), **waiting for the user's review**.
+- Orders: old draft, **to be redrawn next** (see Sales below).
 - My Team: the 25 Dec redraw was rejected; the earlier design is back (user, 27 Dec 2026). Don't redesign it unless asked. Five UX changes agreed and drawn on 28 Dec 2026 (see My Team below), **waiting for the user's review**.
 - SE detail: redrawn on 25 Dec 2026, **not final**. Skipped for now (user, 27 Dec 2026); come back to it.
 - Beat Plans, Visit & call results: finished drawing on 27 Dec 2026, **not reviewed yet**.
@@ -76,7 +77,7 @@ The user finalizes each module in its own thread. All threads share this one fol
 
 Questions for the client, still open (checked against the 24 Dec call on 28 Dec 2026; the numbers stay the same, so some are missing):
 
-1. Does the CM decide warranty claims?
+1. Does the CM decide warranty claims? Answered: no, they only see them (client, 17 Dec 2026).
 4. Do CMs send weekly or monthly reports, or look back at older weeks?
 5. When does a customer count as reactivated: after how many days without an order? The 24 Dec call did not define it: 60 days was only an example filter for a calling list (54:16), and one month was an example for a coupon (1:16). The Welcome back offer uses 30.
 6. What counts towards the health score, and what are its cut-offs? On the call our side showed 13 parameters; the client said they can decide them.
@@ -125,11 +126,11 @@ UI fixes waiting for that thread:
 - "Done today" at the end of View all (user, 28 Dec 2026): SEs marked as done, with the time, the CM's note, and Put back. The button always says "View all", with no number (user, 28 Dec 2026). With 5 or fewer SEs left it stays only if someone is marked as done.
 - Mark done opens the same pop-up everywhere: Home, Sales (Orders) and Visit & call results (user, 28 Dec 2026; it was one click for all but Safety, which was inconsistent). It is `askDone` in `pages/wf.js`; use it for any new Mark done. The field is labelled Remarks on every page (user, 28 Dec 2026), with an example inside; it never asks "Are you sure?". The note is required for Safety, optional for the rest, and shows in My profile, Activity log; for an SE also in History today and Done today. Undo removes it.
 - Escalate to VP opens the same pop-up everywhere, over the side sheet (user, 28 Dec 2026; Sales had its own side sheet): who it goes to, and a required Reason. It is `escalate` in `pages/wf.js`.
-- Approve and Reject both ask first, in a small pop-up that says what will happen (user, 28 Dec 2026): leave on Home and My Team, warranty claims on Home and Sales, disputes in Targets & incentives. Rejecting always needs a reason, which the SE sees (user, 28 Dec 2026). Use `approve` and `reject` in `pages/wf.js`.
+- Approve and Reject both ask first, in a small pop-up that says what will happen (user, 28 Dec 2026): leave on Home and My Team, warranty claims on Orders until it is redrawn, disputes in Targets & incentives. Rejecting always needs a reason, which the SE sees (user, 28 Dec 2026). Use `approve` and `reject` in `pages/wf.js`.
 - Rule for developers (user, 28 Dec 2026; not drawn): an SE leaves "SEs who need you" on their own when the problem is fixed, for example when they check in. One issue fixed removes only its chip; the SE leaves when no issue is left. A safety incident never clears on its own: only Mark done with a note closes it. Put this in the handoff.
 - SE side sheet, main button (user, 28 Dec 2026): Call for Safety, Not checked in and No activity; WhatsApp for Behind plan and Behind target. The advice line matches. The message is not in the side sheet: WhatsApp opens the same pop-up as on the row, with the message written and editable, and the sent text shows in History today (user, 28 Dec 2026). To mention to the client: on the 24 Dec call they asked for one click; this is two.
 - The page button is Morning briefing until noon, then Evening review (user, 28 Dec 2026). Home is drawn at 16:00, so it shows Evening review. Both pages keep their two tabs. Everything above the tabs stays the same when the tab changes: the title is the date ("Tuesday, 10 Nov 2026"), with no line under it (user, 28 Dec 2026; the design system asks for one, so this is an exception). Before 18:00 Evening review opens `EveningNow` ("So far today", Home's 16:00 figures, "still open" and never "missed"); from 18:00 it is `Evening` (user, 28 Dec 2026). From Morning briefing, the Evening review tab returns to the version the CM came from. All three review pages show the numbers in Home's order: Retail GMV, Partnr GMV, Orders, New, Unique (user, 28 Dec 2026). The day is in one heading above the cards ("Yesterday’s results", "Results so far", "Today’s results"; 16, because a group of cards is a section too; in the design system since 28 Dec 2026), not on each card; the cards show the % of target, as on Home (user, 28 Dec 2026).
-- Decisions and Products that dropped show 3 rows at most (user, 28 Dec 2026). View all and See all sit at the top right of their cards as blue text buttons (user, 28 Dec 2026). View all on Decisions opens a side sheet with Waiting and Decided; See all on the products opens the Products page. A decided request leaves the page, with Undo, and the next one moves up. Decisions go by longest wait (user, 28 Dec 2026). Nothing on Home may open a side sheet by going to another page, because the page behind it changes (user, 28 Dec 2026): Review on Warranty claims opens the same side sheet as Sales, over Home. The row counts the claims left and leaves when all are decided.
+- Decisions and Products that dropped show 3 rows at most (user, 28 Dec 2026). View all and See all sit at the top right of their cards as blue text buttons (user, 28 Dec 2026). View all on Decisions opens a side sheet with Waiting and Decided; See all on the products opens the Products page. A decided request leaves the page, with Undo, and the next one moves up. Decisions go by longest wait (user, 28 Dec 2026). Nothing on Home may open a side sheet by going to another page, because the page behind it changes (user, 28 Dec 2026): Warranty claims are no longer a decision (user, 29 Dec 2026). In their place: "Customers without an SE: 28", the customers of Manoj Tiwari, who left. Review opens the same choice as on the Customers page (split between the 3 suggested SEs, or all to one). What is reassigned on one page shows on the other (`LEFT` in `pages/wf.js`).
 - "Handled by the system today" is one line under "SEs who need you", in the left column; clicking it opens a side sheet with the totals (user, 28 Dec 2026). The side sheet lists the SEs who didn't open their nudges, with how many and the last one, instead of the latest nudges (user, 28 Dec 2026). The counts add up to 26, and all nine SEs are in "SEs who need you". The four totals are small number cards right under the "Nudges sent" heading, with no card around them (user, 28 Dec 2026).
 - "Products that dropped" is worked out, not typed in (user, 28 Dec 2026): one row per product, with the change and money lost for all the stores in the filters, so the numbers match the Products page. The line under the name says how many stores had a sharp drop, and where it was biggest ("Sharp drop in 11 stores, most in Okhla"). A row never mixes one store's numbers with a count of other stores. A product shows if it is down 5% or more in total and dropped sharply in at least one store: down 20% or more, over ₹1,000 lost (₹2,000 until 29 Dec 2026, when all sales figures came down to match the SEs'), falling clearly faster than the dark store, not out of stock (the Products page's rule, applied in `gen.py`). Most money lost first, 3 at most. It always compares 1 to 10 Nov with 1 to 10 Oct, whatever the Today / This month switch says. Nudge picks every SE in the stores with a sharp drop (not those on leave or with a safety incident), and the CM can remove some in the pop-up. A row opens the product; See all opens the Dropped list (`Products.html#dropped`).
 - The user closed the UX work on Home on 28 Dec 2026, so what is drawn now is the agreed version.
@@ -184,7 +185,6 @@ UI fixes waiting for that thread:
 - Drawn by us, not confirmed: the Behind, Slightly behind and On pace groups still come from the average of the five targets (`progress` and `band` in `roster.json`): behind is under 40%, slightly behind 40% to 59% (at 16:00).
 - The health score weights are a proposal. The gauge is `.ds-gauge` in the design system (approved 27 Dec 2026).
 
-To confirm with the client: does the CM decide warranty claims? (user, 25 Dec 2026: needs confirming. Drawn as yes, from the old module.)
 
 ## One target per SE (user, 29 Dec 2026)
 
@@ -227,6 +227,14 @@ The user asked for every action in the wireframes to be clickable, following the
 - Added for this, waiting for the user's review: Settings (3 tabs), My profile, any day in the calendar (`BeatCalAny.html#2026-11-13`).
 - The Map view on Beat Plans, Live uses `.ds-map` from the design system (approved 27 Dec 2026).
 - Left out: New campaign (offers are set by the pricing team) and the VP dashboard.
+
+## Sales (user, 29 Dec 2026)
+
+- **Sales, Products and Targets & incentives must not overlap.** Sales: how much was sold, who sold it, how, and are orders going through. Targets & incentives: all five targets, pace, what is still needed, payouts. Products: brands, categories, products, stock.
+- Tabs: Sales and Orders. No status, forecast or needed-per-day on Sales. The target shows only in grey beside Retail GMV and Partnr GMV.
+- "Sales by SE" starts with the most money lost against last month, because an SE with a small month can have a big %. A dark store or city filters the page to it.
+- Last month is compared on the same working days, up to the same time today (16:00). Last month per SE, and orders by source, are in `se-sales.json`; the SE page uses the same October figures.
+- Orders leave out cancelled and returned ones (client, 23 Dec 2026). To do on Orders: 2,388 counted, plus 105 cancelled and 28 returned, is 2,521 placed; replacements without Approve and Reject; SEs with many returns; places from the SEs' own orders (six dark stores are missing today); remove "How orders were placed", which is on Sales now.
 
 ## Making a change
 

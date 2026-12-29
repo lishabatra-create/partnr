@@ -108,6 +108,8 @@ function risk(){
 }
 // ---- customers whose SE has left
 let allLeft=false,rs=new Set();const cnt=n=>ALL.filter(c=>c.se===n).length,OK=Object.keys(SE).filter(n=>SE[n][0]==='Okhla').sort((a,b)=>cnt(a)-cnt(b)),SUG=OK.slice(0,3);
+// what was already reassigned, here or from Decisions on Home
+{const M=WF.mem('left')||{};Object.entries(M.ids||{}).forEach(([i,n])=>{ALL[i].se=n});if((WF.mem('dec')||{})[WF.LEFT.k]&&M.to)ALL.filter(c=>!c.se).sort((a,b)=>b.v-a.v).forEach((c,i)=>c.se=M.to==='split'?SUG[i%3]:M.to)}
 function left(){
   const L=ALL.filter(c=>!c.se).sort((a,b)=>b.v-a.v),el=$('#ra');el.hidden=!L.length;if(!L.length)return;L.forEach((c,i)=>c.to=c.to||SUG[i%3]);
   const show=L.slice(0,allLeft?99:5),P=L.filter(c=>rs.has(c.id)),k=P.length;
@@ -277,7 +279,7 @@ function reassign(from,L){
   const calc=()=>{const g=new Map();L.forEach(c=>g.set(to(c),(g.get(to(c))||0)+1));if(!one){$('#pickw').hidden=split();$('#pickw').style.display=split()?'none':''}
     $('#after').innerHTML=`<div class="tw"><table class="t"><thead><tr>${['New SE','Customers now','Gets','After'].map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${[...g].map(([n,k])=>`<tr><th scope="row" class="b">${n}</th><td class="b">${cnt(n)}</td><td class="b">${k}</td><td class="b">${cnt(n)+k}</td></tr>`).join('')}</tbody></table></div>`};
   $$('[name=how]').forEach(b=>b.onchange=calc);$('#newse').onchange=calc;calc();
-  done(()=>{const m=L.map(to);L.forEach((c,i)=>{c.se=m[i];rs.delete(c.id)});if(F.se&&F.se.includes('No SE')&&!ALL.some(c=>!c.se))delete F.se;finish(one?`${L[0].n} reassigned to ${m[0]}`:`${L.length} customers reassigned`)})}
+  done(()=>{const m=L.map(to);const Z=WF.mem('left')||{};Z.ids=Z.ids||{};L.forEach((c,i)=>{c.se=m[i];Z.ids[c.id]=m[i];rs.delete(c.id)});WF.mem('left',Z);if(!ALL.some(c=>!c.se))WF.mem('dec',{...(WF.mem('dec')||{}),[WF.LEFT.k]:'Reassigned'});if(F.se&&F.se.includes('No SE')&&!ALL.some(c=>!c.se))delete F.se;finish(one?`${L[0].n} reassigned to ${m[0]}`:`${L.length} customers reassigned`)})}
 let back;
 function open(from,t,s,b,ft){back=from;$('#pn').innerHTML=`${dsHead(t,s)}<div class="ds-ov-body bd">${b}</div>${ft?`<div class="ds-ov-foot">${ft}</div>`:''}`;$('#sc').hidden=$('#pn').hidden=false;$('#pn [data-x]').focus();$$('#pn [data-x]').forEach(x=>x.onclick=shut)}
 function shut(){$('#sc').hidden=$('#pn').hidden=true;back&&back.isConnected&&back.focus({preventScroll:true})}
