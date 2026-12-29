@@ -49,7 +49,7 @@ def bigbtn(t,p=0,href=''):return btn(t,p,href,0)
 def icb(n,l,href='',sm=1):
     c='ds-icon-btn'+(' ds-icon-btn--sm' if sm else '')
     return f'<a class="{c}" href="{href}" aria-label="{l}">{ic(n)}</a>' if href else f'<button type="button" class="{c}" aria-label="{l}">{ic(n)}</button>'
-CK_={'City':'city','Dark store':'store','Cohort':'cohort','Issues':'issues','Status':'status','Placed':'placed','Pattern':'pattern','SE':'se','Outcome':'outcome'}  # what each filter chip filters (pages/wf.js)
+CK_={'City':'city','Dark store':'store','Cohort':'cohort','Issues':'issues','Status':'status','Placed':'placed','Flag':'flag','Pattern':'pattern','SE':'se','Outcome':'outcome'}  # what each filter chip filters (pages/wf.js)
 def chip(t,sm=0,on=0):
     l=t.split(':')[0];return f'<button type="button" class="ds-chip{" ds-chip--sm" if sm else ""}{" is-applied" if on else ""}" data-chip="{CK_[l]}" data-l="{l}">{t}{ic("down")}</button>'
 def go(h):return f' onclick="location.href=\'{h}\'"' if h else ''
@@ -531,9 +531,9 @@ kbtn=lambda h,k:'<button type="button" data-low="'+k+'"'+h[len('<div'):-len('</d
 page('Sales','Sales','Sales',[head('Sales','How much the cluster sold, who sold it and how.',FLC,seg([('This week',0,''),('This month',1,'')])),ST(0),
  # every card is about sales money: the CM's own number first, then who and where it is slipping. Orders are on the Orders tab (user, 29 Dec 2026)
  '<div id="sk">'+quad([stat('Retail GMV','₹37.5 L','',icon='rupee',of='₹1.50 Cr'),stat('Partnr GMV','₹6.4 L','',icon='rupee',of='₹27.5 L'),kbtn(stat('SEs selling less','28','',icon='users',of='48'),'ch'),kbtn(stat('SEs selling less Partnr','0','',icon='package',of='48'),'cq')])+'</div>',
- f'<div class="ds-pair">{card("Retail GMV trend","<div data-trend=0></div>","","Same days of each month",id="tr0")}{card("Partnr GMV trend","<div data-trend=1></div>","","Same days of each month",id="tr1")}</div>',
  cols(card('Sales by day','<div data-chart></div>',sw('m','Show',[('0','Retail GMV'),('1','Partnr GMV')]),'Against the same working days last month',id='days'),
  card('Sales by source','<div data-src class="wf-stack wf-flush"></div>','','Share of retail GMV, by how the order was placed',id='src'),7),
+ f'<div class="ds-pair">{card("Retail GMV trend","<div data-trend=0></div>","","Same days of each month",id="tr0")}{card("Partnr GMV trend","<div data-trend=1></div>","","Same days of each month",id="tr1")}</div>',
  card('Sales by SE','<div data-t></div><div class="ds-tfoot" id="byp"></div>',sw('by','Show sales by',[('se','SE'),('store','Dark store'),('city','City')]),'Biggest drop from last month first',id='by')])
 
 # ---- Orders tab. Orders this month: 2,388, the same as on the Sales tab. The problems listed are the client's own order alerts.
@@ -544,7 +544,7 @@ CASES=[('SalesBurst','2 SEs placed 11 or more orders in 5 minutes','May be large
  ('SalesProblem','3 customer problems open for over 24 hours','Longest wait: 31 hours. Worth ₹6,480. Rohini, Noida Sector 18, Okhla.'),
  ('SalesWarranty','7 warranty claims to review','In warranty: 5. Out of warranty: 2. Longest wait: 7 hours.'),
  ('SalesLarge','2 large orders cancelled','Each worth ₹10,000 or more. Total ₹31,050. Karan Verma, Vikas Kapoor.'),
- ('SalesRepeat','1 SE with many cancelled orders','Vikas Kapoor, Rohini. Cancelled 6 of 38 orders this month, over three times the team’s rate.')]
+ ('SalesRepeat','1 SE with many cancelled orders','Vikas Kapoor, Rohini. Cancelled 6 of 39 orders this month, over three times the team’s rate.')]
 OATT=f'<section class="ds-attn">{attn_head("Orders that need you",len(CASES))}<div class="ds-attn__list">'+''.join(f'<div class="ds-attn__item" data-case="{f}"><div class="ds-attn__text"><b>{t}</b><span>{l}</span></div>{btn("Review",0,f+".dc.html")}</div>' for f,t,l in CASES)+'</div></section>'
 SRCB='<div class="ds-split">'+''.join(f'<i style="flex:{n};background:var(--color-chart-{c})'+(';color:var(--color-text-inverse)' if c<3 else '')+f'">{round(n/23.88)}%</i>' for t,n,c in SRC)+'</div><div class="ds-legend">'+''.join(f'<span><i style="background:var(--color-chart-{c})"></i>{t}</span>' for t,n,c in SRC)+'</div>'+table([('Placed',28),('Orders',22),('Average order',28),('Cancelled',22)],[['On a visit','1,110','₹1,715','34'],['On a call','573','₹1,440','36'],['In the app','705','₹1,451','35']])
 WHY='<div class="ds-ranked">'+''.join(f'<div class="ds-rrow"><span class="n">{t}</span><span class="b"><i style="width:{n/42*100:.0f}%"></i></span><span class="v">{n}</span></div>' for t,n in OUT)+'</div>'
@@ -559,23 +559,21 @@ def led(t,n,of):
     p=round(n/of*100);a=row('<span class="t-body-strong">'+t+'</span>',f'<b class="n-table">{p}%</b>',j='space-between')
     return '<div class="wf-stack" style="gap:var(--space-8)">'+a+bar(p)+mu(f'Orders: {n:,}. {t}: {of:,}.')+'</div>'
 LED=led('Visits',1110,2917)+led('Calls',573,2031)+'<div class="wf-hr">'+row(two('Visited 3 or more times, no order','Customers in the last 14 days: 304'),btn('See customers',0,'Customers.dc.html'),j='space-between')+'</div>'
-# Results by place: (name, orders, % of visits that led to an order, cancelled, returned). Each level adds up to the totals above.
-CITY=[('Delhi',882,41,34,10),('Noida',535,39,18,6),('Gurgaon',409,29,31,5),('Ghaziabad',321,40,12,4),('Faridabad',241,36,10,3)]
-STORE=[('Gurgaon Sector 14',269,28,24,3),('Okhla',304,38,11,3),('Rohini',236,37,13,3),('Noida Sector 18',311,38,11,4),('Sahibabad',321,40,12,4),('Ballabgarh',241,36,10,3),('Noida Sector 63',224,40,7,2),('Manesar',140,31,7,2),('Dwarka',199,45,5,2),('Mayapuri',143,47,5,2)]
-for L_ in (CITY,STORE):assert [sum(x[i] for x in L_) for i in (1,3,4)]==[2388,105,28]
-BYSE=[('Karan Verma','Gurgaon Sector 14',48,27,5,1),('Vikas Kapoor','Rohini',38,29,6,1),('Mohit Lamba','Gurgaon Sector 14',55,31,3,1),('Neha Verma','Okhla',28,18,2,1),('Sunil Chauhan','Noida Sector 18',34,24,2,1),('Renu Yadav','Gurgaon Sector 14',50,33,2,1),('Ritu Khan','Okhla',31,23,2,1)]
-def place(k,h,rows,on=0,more=''):
-    f=lambda o,l,c,b:[f'{o:,}',num(f'{l}%','r') if l<30 else f'{l}%',num(f'{c/o*100:.0f}%','r') if c/o>.065 else f'{c/o*100:.0f}%',f'{b/o*100:.0f}%']
-    return f'<div{"" if more else " class=wf-flush"} data-place="{k}"{"" if on else " hidden"}>'+table([(h,27),('Orders',14),('Visits that led to an order',31),('Cancelled',15),('Returned',13)],[[n]+f(*x) for n,*x in rows])+more+'</div>'
-PSEG='<div class="ds-seg" role="group" aria-label="Show results by">'+''.join(f'<button type="button" data-show="{k}" aria-pressed="{"true" if k=="city" else "false"}">{t}</button>' for k,t in [('city','City'),('store','Dark store'),('se','SE')])+'</div>'
+# Orders by SE, dark store or city: filled in by P.SalesOrders in pages/wf.js from the SEs' own orders (se-sales.json), the same ones as on the Sales tab. SE comes first (user, 29 Dec 2026)
 b_=lambda t:f'<b class="t-body-strong">{t}</b>'
-PLACE=card('Results by place',place('city','City',[(b_(x[0]),)+x[1:] for x in CITY],1)+place('store','Dark store',[(b_(x[0]),)+x[1:] for x in STORE])+place('se','SE',[(se(x[0],x[1]),)+x[2:] for x in BYSE]),'<a class="ds-link ds-link--lg" href="MyTeam.dc.html" hidden><span>See all in My Team</span>'+ic("arrowup")+'</a>'+PSEG,'Cancelled and returned are shares of orders',id='place')
+PLACE=card('Orders by SE','<div data-p></div><div class="ds-tfoot" id="plp"></div>',sw('show','Show orders by',[('se','SE'),('store','Dark store'),('city','City')]),'Highest share cancelled first',id='place')
+# the orders behind the alerts, so All orders can flag them: SE, dark store, customer, day, time, amount, how, status, why cancelled, flags
+CASEO=[['Amit Dagar','Dwarka',c,7,f'10:{42+k*4//11}',1690,'On a visit','Delivered','',['burst']] for k,c in enumerate(['City Bike Hub']*6+['Nand Auto Works']*3+['Dwarka Bike Point']*2)]\
+ +[['Faisal Malik','Sahibabad',c,7,f'10:{5+k*4//12:02d}',1675,'On a visit','Delivered','',['burst']] for k,c in enumerate(['Pawan Auto Parts']*8+['Gupta Bike Care']*4)]\
+ +[['Vikas Kapoor','Rohini','Verma Auto Point',7,'12:20',2050,'On a visit','Delivered','',['problem']],['Sunil Chauhan','Noida Sector 18','Balaji Motors',7,'13:35',2120,'On a visit','Delivered','',['problem']],['Neha Verma','Okhla','Speed Bike Garage',7,'15:10',2310,'On a visit','Delivered','',['problem']],
+ ['Vikas Kapoor','Rohini','Royal Motors',10,'09:40',1350,'In the app','Cancelled','Price',['repeat']],['Vikas Kapoor','Rohini','Metro Bike House',9,'16:45',12650,'On a call','Cancelled','Price',['large','repeat']],['Vikas Kapoor','Rohini','Royal Motors',9,'16:10',2120,'In the app','Cancelled','Price',['repeat']],
+ ['Vikas Kapoor','Rohini','Jai Auto Care',6,'12:50',1480,'On a visit','Cancelled','By mistake',['repeat']],['Vikas Kapoor','Rohini','Sai Bike Works',5,'10:55',1860,'On a visit','Cancelled','Not needed',['repeat']]]
 ORDB=[head('Sales','Which orders need you, and what is behind them.',FLC,seg([('This week',0,''),('This month',1,'')])),ST(1),
- '<div id="ostat">'+grid([stat('Orders placed','2,388',chg('+0.9%',1),icon='cart'),stat('Average order','₹1,571',chg('−3.5%',0),icon='rupee'),stat('Cancelled','105',chg('+12%',0),icon='x',of='2,388'),stat('Returned','28',chg('−6%',1),icon='back',of='2,388')],260)+'</div>',
+ '<div id="ostat">'+grid([stat('Orders','2,388',chg('+0.9%',1),icon='cart'),stat('Average order','₹1,571',chg('−3.5%',0),icon='rupee'),stat('Cancelled','105',chg('+12%',0),icon='x'),stat('Returned','28',chg('−6%',1),icon='back')],260)+'</div>',
  OATT,
  f'<div class="ds-pair">{card("How orders were placed",SRCB,"","Orders placed this month, by where they came from",id="src")}{card("Visits and calls that led to an order",LED,"","Share of this month’s visits and calls",id="led")}</div>',
  cols(PLACE,card('Why orders were cancelled',WHY,'','Cancelled orders this month, by reason',id='why'),8),
- card('All orders',table([('Order',14),('Customer',23),('SE',19),('Placed',14),('Amount',12),('Status',18)],[[two(f'<span class="ds-num">{i}</span>','Today '+t),two(c,p_),n,h_,a,tag(st,k)] for i,t,c,p_,n,h_,a,st,k in OL],740)+OFT,FIND+chip('Status: All')+chip('Placed: All'),'Newest first',id='all')]
+ card('All orders',table([('Order',13),('Customer',18),('SE',14),('Placed',11),('Amount',10),('Status',15),('Flag',19)],[[two(f'<span class="ds-num">{i}</span>','Today '+t),two(c,p_),n,h_,a,tag(st,k),''] for i,t,c,p_,n,h_,a,st,k in OL],940)+OFT,FIND+chip('Status: All')+chip('Placed: All')+chip('Flag: All'),'Newest first, cancelled and returned ones included',id='all')]
 page('SalesOrders','Sales, orders','Sales',ORDB)
 
 # One panel per kind of problem. Mark done and Escalate to VP are the same two actions as on Home.
@@ -591,9 +589,9 @@ BU=[('Amit Dagar','Dwarka','10:42 to 10:46',1690,[('City Bike Hub',6),('Nand Aut
 assert sum(a*sum(n for _,n in c) for _,_,_,a,c in BU)==38690
 osheet('SalesBurst','May be large orders split to earn incentives',
  sec('Why they were flagged',kv(('What happened','Each SE placed 11 or more orders in under 5 minutes'),('What to check','Every order is just above ₹1,500, the amount that counts for incentives')))
- +sec('SEs',table([('SE',36),('Orders',26),('Amount',18),('',20)],[[se(n,p,0),two(str(sum(k for _,k in c)),'Today '+t),f'₹{a*sum(k for _,k in c):,}',acts(n)] for n,p,t,a,c in BU]))
+ +sec('SEs',table([('SE',36),('Orders',26),('Amount',18),('',20)],[[se(n,p,0),two(str(sum(k for _,k in c)),'Sat 7 Nov, '+t),f'₹{a*sum(k for _,k in c):,}',acts(n)] for n,p,t,a,c in BU]))
  +sec('Who the orders were for',table([('Customer',46),('Orders',18),('Each order',18),('Amount',18)],[x for n,p,t,a,c in BU for x in [grp(n,'y',sum(k for _,k in c))]+[[m,str(k),f'₹{a:,}',f'₹{a*k:,}'] for m,k in c]])))
-PR=[('Verma Auto Point','47690','₹2,050','Damaged clutch plates','31 hours','Vikas Kapoor','Rohini'),('Balaji Motors','47698','₹2,120','Chain kit missing','28 hours','Sunil Chauhan','Noida Sector 18'),('Speed Bike Garage','47716','₹2,310','Wrong brake shoes','26 hours','Neha Verma','Okhla')]
+PR=[('Verma Auto Point','47160','₹2,050','Damaged clutch plates','31 hours','Vikas Kapoor','Rohini'),('Balaji Motors','47214','₹2,120','Chain kit missing','28 hours','Sunil Chauhan','Noida Sector 18'),('Speed Bike Garage','47281','₹2,310','Wrong brake shoes','26 hours','Neha Verma','Okhla')]
 osheet('SalesProblem','A problem comes to you after 24 hours',
  sec('Longest wait first',table([('SE',29),('Customer',24),('Problem',29),('',18)],[[se(n,p,0),two(c,'Order '+oid(i)),two(w,f'Open for {h}, {a}'),acts(n)] for c,i,a,w,h,n,p in PR]))
  +note('The dark store fixes these problems. Call the SE to check that the customer has been told what happens next.'),1)
@@ -602,11 +600,11 @@ def cbtn(t,v,c):return f'<button type="button" class="ds-btn ds-btn--sm" data-cl
 WCB=sec('Longest wait first',table([('Customer',24),('Fault',23),('Warranty',20),('Waiting',11),('',22)],[[two(c,'SE: '+n),two(w,'Battery, '+g),tag('In warranty','g') if ok else tag('Out of warranty','r'),h,row(cbtn('Approve','Approved',c),cbtn('Reject','Rejected',c),extra='flex-wrap:nowrap;')] for c,n,w,g,ok,h in WC]))
 osheet('SalesWarranty','Battery claims waiting for your decision',WCB,1,0)
 osheet('SalesLarge','Orders of ₹10,000 or more',
- sec('Cancelled orders',table([('SE',29),('Customer',26),('Why',27),('',18)],[[se(n,p,0),two(c,'Order '+oid(i)+', '+a),two(w,d),acts(n)] for n,p,c,i,a,w,d in [('Karan Verma','Gurgaon Sector 14','Highway Auto Care','48171','₹18,400','Out of stock','Hero chain kits. Today 14:40'),('Vikas Kapoor','Rohini','Metro Bike House','47889','₹12,650','Price','Mon 9 Nov, 17:10')]])),1)
-RP=[('Royal Motors','48120',1720,'Price','Today 12:30'),('Royal Motors','47985',1350,'Price','Today 09:50'),('Metro Bike House','47889',12650,'Price','Mon 9 Nov, 17:10'),('Royal Motors','47754',2120,'Price','Mon 9 Nov, 16:35'),('Jai Auto Care','47455',1480,'By mistake','Fri 6 Nov, 13:05'),('Sai Bike Works','47120',1860,'Not needed','Thu 5 Nov, 11:20')]
+ sec('Cancelled orders',table([('SE',29),('Customer',26),('Why',27),('',18)],[[se(n,p,0),two(c,'Order '+oid(i)+', '+a),two(w,d),acts(n)] for n,p,c,i,a,w,d in [('Karan Verma','Gurgaon Sector 14','Highway Auto Care','48171','₹18,400','Out of stock','Hero chain kits. Today 14:40'),('Vikas Kapoor','Rohini','Metro Bike House','47706','₹12,650','Price','Mon 9 Nov, 17:10')]])),1)
+RP=[('Royal Motors','48120',1720,'Price','Today 12:30'),('Royal Motors','47862',1350,'Price','Today 09:50'),('Metro Bike House','47706',12650,'Price','Mon 9 Nov, 17:10'),('Royal Motors','47684',2120,'Price','Mon 9 Nov, 16:35'),('Jai Auto Care','46734',1480,'By mistake','Fri 6 Nov, 13:05'),('Sai Bike Works','46262',1860,'Not needed','Thu 5 Nov, 11:20')]
 osheet('SalesRepeat','Vikas Kapoor, Rohini',
  row(se('Vikas Kapoor','Rohini',0),acts('Vikas Kapoor'),j='space-between')
- +sec('What stands out',kv(('Cancelled','6 of 38 orders this month'),('Team average','4% of orders, against 16% here'),('Amount',f'₹{sum(x[2] for x in RP):,}'),('Main reason','Price, 4 of 6 orders'),('Same customer','Royal Motors cancelled 3 of the 6')))
+ +sec('What stands out',kv(('Cancelled','6 of 39 orders this month'),('Team average','4% of orders, against 15% here'),('Amount',f'₹{sum(x[2] for x in RP):,}'),('Main reason','Price, 4 of 6 orders'),('Same customer','Royal Motors cancelled 3 of the 6')))
  +sec('Cancelled orders',table([('Customer',34),('Amount',18),('Why',20),('Cancelled',28)],[[two(c,'Order '+oid(i)),f'₹{a:,}',w,d] for c,i,a,w,d in RP])))
 
 # ---------- MY TEAM AND SE DETAIL: one record per SE, shared by both pages
@@ -731,7 +729,7 @@ def drops():
     L=[{'id':p[0],'name':p[1],'at':{s:[a,b,int(a-b>1000 and b/a-1<=-.2 and b/a-1<=ch[i]-.1)] for i,s in enumerate(st) for a,b in [m(p,i)]}} for p in raw if p[0] not in oos]
     return [x for x in L if any(v[2] for v in x['at'].values())]
 js=open(R+'/pages/wf.js').read()
-for k_,v_ in {'SES':SES,'CITIES':CITIES,'IC':I,'XD':dict(json.load(open(R+'/se-periods.json'))),'CHG':CHG,'PLN':{'2026-11-10':[533,402,46],'2026-11-11':[TV,TC,len(A11)],'2026-11-12':list(T12)},'STORES':STORE,'TOP10':OL,'DAYS':days,'BYSE':BYSE,'DROPS':drops(),'SALE':SALE,'WED':WED,'WEDN':[[a[0],a[2],a[3]] for a in A11],'XTR':XTR}.items():
+for k_,v_ in {'SES':SES,'CITIES':CITIES,'IC':I,'XD':dict(json.load(open(R+'/se-periods.json'))),'CHG':CHG,'PLN':{'2026-11-10':[533,402,46],'2026-11-11':[TV,TC,len(A11)],'2026-11-12':list(T12)},'CASEO':CASEO,'TOP10':OL,'DAYS':days,'DROPS':drops(),'SALE':SALE,'WED':WED,'WEDN':[[a[0],a[2],a[3]] for a in A11],'XTR':XTR}.items():
     m_=re.search(r'/\*'+k_+r'\*/(\[\]|\{\})',js);js=js[:m_.start()]+json.dumps(v_,ensure_ascii=False,separators=(',',':'))+js[m_.end():]
 open(R+'/ds/wf.js','w').write(js)
 for d in ('project','prev'):

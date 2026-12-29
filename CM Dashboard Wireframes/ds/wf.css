@@ -61,7 +61,7 @@
 .ds-table tr[aria-selected="true"] > td { background: var(--color-surface-selected); }
 button.ds-kpi { text-align: left; cursor: pointer; }
 /* a card head with search, switch and filters drops its controls to a second line when there is no room */
-@media (max-width: 1100px) { #logs .ds-card__head, #logs .ds-card__actions { flex-wrap: wrap; } }
+@media (max-width: 1100px) { :is(#logs, #all) :is(.ds-card__head, .ds-card__actions) { flex-wrap: wrap; } }
 /* on a phone, a table's search and filters go on their own lines under the title, so the page never scrolls sideways */
 @media (max-width: 640px) { .ds-card__head:has(> .ds-card__actions > .ds-chip) { flex-wrap: wrap; } .ds-card__head > .ds-card__actions:has(> .ds-chip) { flex-wrap: wrap; width: 100%; } #c .ds-card__actions:has(> .ds-chip) > .ds-search { flex: 1 1 100%; } }
 /* Home: the six groups as tabs (user, 28 Dec 2026), always on one line. With less room the tabs sit closer, then the text is 12; narrower still, the line scrolls sideways */
