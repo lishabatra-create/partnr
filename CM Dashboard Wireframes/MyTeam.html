@@ -24,7 +24,7 @@ const tag=(t,k)=>`<span class="tag ${k==='n'?'':k}">${t}</span>`,sum=(L,f)=>L.re
 const tone=p=>{const q=per==='Today'?p:p/DUE[per]*.6;return q<40?'danger':q<60?'warning':''},ink=k=>k?` style="color:var(--color-${k}-text)"`:'';
 // one target: red under 40%, yellow 40 to 59%. A target of 1 stays plain, and so does everyone on leave. SEs not checked in or absent follow the same colours (user, 29 Dec 2026).
 const vt=(x,k,f=String)=>{const [a,b]=fig(x,k);if(!b)return '<span class="t-small">No target</span>';const c=b>1&&(per!=='Today'||x.status!=='leave')?tone(a/b*100):'';return `<span class="ds-vt"><b${ink(c)}>${f(a)}</b><small>/ ${f(b)}</small></span>`};
-const who=x=>`<div class="ds-person"><span class="ds-avatar ds-avatar--sm">${x.name.split(' ').map(w=>w[0]).join('')}</span><div class="ds-cell-2"><b><a class="nm" href="${link(x.name)}">${x.name}</a></b><small>${x.store}</small></div></div>`;
+const who=x=>`<div class="ds-person"><span class="ds-avatar ds-avatar--sm" ${WF.ring(x.name)}>${x.name.split(' ').map(w=>w[0]).join('')}</span><div class="ds-cell-2"><b><a class="nm" href="${link(x.name)}">${x.name}</a></b><small>${x.store}</small></div></div>`;
 const toast=WF.toast;
 // the same issues as Home. An SE marked as done has none left to act on (user, 28 Dec 2026)
 SES.forEach(x=>{if(x.home)x.issues=x.home.c});
@@ -55,7 +55,7 @@ function list(){
   $('#tb').innerHTML=`<table class="ds-table" style="min-width:${band?1040:1116}px"><thead><tr>${H.map(h=>`<th scope="col" style="width:${(h[1]/W*100).toFixed(1)}%">${h[0]}</th>`).join('')}</tr></thead><tbody>${(band?of(band):L).map(row).join('')}</tbody></table>`;
   $$('#tb [data-go]').forEach(r=>WF.rowGo(r,()=>location.href=WF.url('SE',r.dataset.go)));
   $$('#tb [data-call]').forEach(b=>b.onclick=()=>WF.call(b.dataset.call));$$('#tb [data-wa]').forEach(b=>b.onclick=()=>WF.wa(b.dataset.wa,WF.edited[b.dataset.wa]));
-  $$('#tb [data-nudge]').forEach(b=>b.onclick=()=>WF.nudge([b.dataset.nudge],{msg:WF.edited[b.dataset.nudge]||'',about:'Something else'}))}
+  $$('#tb [data-nudge]').forEach(b=>b.onclick=()=>WF.nudge([b.dataset.nudge]))}
 // Call, WhatsApp and Nudge are on every row (user, 29 Dec 2026). Nudge is off only for an SE on leave; for a safety incident it asks if they are safe (user, 29 Dec 2026)
 const noNudge=x=>x.status==='leave'?'On leave today':'';
 const row=x=>`<tr data-go="${x.name}"><td>${who(x)}</td><td>${vt(x,'retail',rs)}</td><td>${vt(x,'partnr',rs)}</td>${['orders','new','unique'].map(k=>`<td>${vt(x,k)}</td>`).join('')}${band?'':`<td>${tag(NAMES[bandOf(x)],TAG[bandOf(x)])}</td>`}<td>${iss2(x)}</td><td><span class="ds-acts"><button type="button" class="ds-icon-btn ds-icon-btn--sm" data-call="${x.name}" aria-label="Call ${x.name}" title="Call">${IC.p}</button><button type="button" class="ds-icon-btn ds-icon-btn--sm" data-wa="${x.name}" aria-label="WhatsApp ${x.name}" title="WhatsApp">${IC.c}</button><button type="button" class="ds-icon-btn ds-icon-btn--sm" data-nudge="${x.name}" aria-label="Nudge ${x.name}" title="${noNudge(x)||'Nudge'}"${noNudge(x)?' disabled':''}>${IC.n}</button></span></td></tr>`;

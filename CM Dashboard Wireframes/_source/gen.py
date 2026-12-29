@@ -109,7 +109,7 @@ def seh(n):return 'SE.dc.html#'+n.replace(' ','%20')
 def se(n,s,link=1):  # every SE opens their own detail page; link=0 inside side sheets and day plans
     p=re.sub('<[^>]+>','',n);assert p in RS and RS[p]['store']==s,(p,s)
     nm=f'<a class="nm" href="{seh(p)}">{n}</a>' if link else n
-    return f'<div class="ds-person"><span class="ds-avatar ds-avatar--sm">{initials(n)}</span><div class="ds-cell-2"><b>{nm}</b><small>{s}</small></div></div>'
+    return f'<div class="ds-person"><span class="ds-avatar ds-avatar--sm" style="--ring:var(--color-cohort-{RS[p]["cohort"].lower()})">{initials(n)}</span><div class="ds-cell-2"><b>{nm}</b><small>{s}</small></div></div>'
 
 # ---------- shell ----------
 # counts beside Needs attention and Decisions are filled in by pages/wf.js (user, 29 Dec 2026)
@@ -218,7 +218,7 @@ def nk(l,i,of='',g=0):
     h=re.sub(r'<div class="ds-kpi__foot">.*?</div>','',stat(l,'0','',icon=i,of=of))
     return '<button type="button" data-grp="'+l+'"'+h[len('<div'):-len('</div>')]+'</button>' if g else h
 NK='<div class="wf-quad" id="nk">'+nk('Nudges sent today','send')+nk('SEs nudged','users','0')+nk('Nudged 3+ times','refresh','SEs',1)+nk('Waiting for you','alert','SEs',1)+'</div>'
-page('Nudges','Nudges','Nudges',[head('Nudges','What went to the SE app today, and what each SE did.',[find('Search SE'),*flt('City','Dark store','SEs','Response','Sent by')],btns=['<button type="button" class="ds-btn ds-btn--primary" id="nudge-ses">Nudge SEs</button>']),NK,full('Nudges sent today',0)])
+page('Nudges','Nudges','Nudges',[head('Nudges','What went to the SE app today.',[find('Search SE'),*flt('City','Dark store','Sent by')],btns=['<button type="button" class="ds-btn ds-btn--primary" id="nudge-ses">Nudge SEs</button>']),NK,full('Nudges sent today',0)])
 BT=lambda i:tabs([('Morning briefing','Briefing.dc.html'),('Evening review','Evening.dc.html')],i)
 # the day the number cards are for, in one heading above them (user, 28 Dec 2026)
 RES={'Briefing':'Yesterday’s results','EveningNow':'Results so far','Evening':'Today’s results'}
@@ -710,7 +710,7 @@ NT={'Sales':'Only sales: how much and who sold it. Targets and pace are on Targe
 'Case':'A page of its own, apart from the SE’s page: only what matters for this problem, everything tracked, and every action. What it shows depends on the problem.\n\nTo confirm with the client: can the CM mark an SE as on leave?',
 'Decisions':'Opens from View all on Home and from the side menu. Warranty claims are left out: the client said the CM only looks at them (17 Dec).\n\nEach row opens its own page. Only that page has the choices.',
 'Decision':'One page per kind of request, each with its own content: incentive disputes, customers without an SE, check-in photo, complaint, leave, cancel leave, a price from the VP, shop location.\n\nThe choices are only here, not on Home, My Team, Customers or Targets & incentives.\n\nTo confirm with the client: does the CM decide payout disputes, or the VP? Settings says the VP.',
-'Nudges':'From the old dashboard. Opens from the side menu. It is a record, so it has no count in the menu. What each SE did is made up.\n\nTo confirm with the client: is this page useful to them? On 24 Dec they said a separate nudge button may not be needed.',
+'Nudges':'From the old dashboard. Opens from the side menu. It is a record, so it has no count in the menu. After each nudge it shows the visits and calls the SE app recorded later that day, not whether the nudge caused them.\n\nTo confirm with the client: is this page useful to them? On 24 Dec they said a separate nudge button may not be needed.',
 'Briefing':'Sets today’s agenda. Read out on the group call, so there are no call or message buttons.',
 'EveningNow':'What Evening review shows before 18:00. The day is still open, so visits and calls are “still open”, not “missed”.',
 'Evening':'What it shows from 18:00. Reviews the day: what each SE missed and why. Same layout as the morning, also for the group call.',
