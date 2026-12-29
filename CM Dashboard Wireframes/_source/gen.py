@@ -570,7 +570,7 @@ ORDB=[head('Sales','Which orders need you, and what is behind them.',FLC,seg([('
  '<div id="ostat">'+grid([stat('Orders','2,388',chg('+0.9%',1),icon='cart'),stat('Average order','₹1,571',chg('−3.5%',0),icon='rupee'),stat('Cancelled','105',chg('+12%',0),icon='x'),stat('Returned','28',chg('−6%',1),icon='back')],260)+'</div>',
  OATT,
  f'<div class="ds-pair">{card("How orders were placed",SRCB,"","Orders placed this month, by where they came from",id="src")}{card("Visits and calls that led to an order",LED,"","Share of this month’s visits and calls",id="led")}</div>',
- cols(PLACE,card('Why orders were cancelled',WHY,'','Cancelled orders this month, by reason',id='why'),8),
+ PLACE,card('Why orders were cancelled',WHY,'','Cancelled orders this month, by reason',id='why'),
  card('All orders',table([('Order',13),('Customer',18),('SE',14),('Placed',11),('Amount',10),('Status',15),('Flag',19)],[[two(f'<span class="ds-num">{i}</span>','Today '+t),two(c,p_),n,h_,a,tag(st,k),''] for i,t,c,p_,n,h_,a,st,k in OL],940)+OFT,FIND+chip('Status: All')+chip('Placed: All')+chip('Flag: All'),'Newest first, cancelled and returned ones included',id='all')]
 page('SalesOrders','Sales, orders','Sales',ORDB)
 
