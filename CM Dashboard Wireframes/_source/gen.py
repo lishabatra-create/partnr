@@ -49,7 +49,7 @@ def bigbtn(t,p=0,href=''):return btn(t,p,href,0)
 def icb(n,l,href='',sm=1):
     c='ds-icon-btn'+(' ds-icon-btn--sm' if sm else '')
     return f'<a class="{c}" href="{href}" aria-label="{l}">{ic(n)}</a>' if href else f'<button type="button" class="{c}" aria-label="{l}">{ic(n)}</button>'
-CK_={'City':'city','Dark store':'store','Cohort':'cohort','Issues':'issues','Status':'status','Placed':'placed','Flag':'flag','Pattern':'pattern','SE':'se','Outcome':'outcome','Time left':'due','Type':'type','Response':'resp','Sent by':'by','SEs':'grp'}  # what each filter chip filters (pages/wf.js)
+CK_={'City':'city','Dark store':'store','Cohort':'cohort','Needs attention':'issues','Status':'status','Placed':'placed','Flag':'flag','Pattern':'pattern','SE':'se','Outcome':'outcome','Time left':'due','Type':'type','Response':'resp','Sent by':'by','SEs':'grp'}  # what each filter chip filters (pages/wf.js)
 def chip(t,sm=0,on=0):
     l=t.split(':')[0];return f'<button type="button" class="ds-chip{" ds-chip--sm" if sm else ""}{" is-applied" if on else ""}" data-chip="{CK_[l]}" data-l="{l}">{t}{ic("down")}</button>'
 def go(h):return f' onclick="location.href=\'{h}\'"' if h else ''
@@ -284,7 +284,7 @@ def bt(i):return tabs([('Live','BeatLive.dc.html'),('Calendar','BeatCalendar.dc.
 def bl(n,s,iss,*v):
     c=r7(n,s,iss)[1] if iss else '<span class="t-small">None</span>'
     return [se(n,s),c]+list(v)+[ICN]
-def pace(r,k):return [r[0],tag(KW[k][1],k)]+r[1:]  # a row on Live with its Status, in My Team's words
+def pace(r,k):return [r[0],*r[2:-1],tag(KW[k][1],k),r[1],r[-1]]  # a row on Live with its Status, in My Team's words
 def nk(t,k):return num(t,k) if k else cell(t)
 def ofc(a,b,lo=.3,hi=.59):return nk(f'{a} / {b}','r' if a/b<lo else 'y' if a/b<hi else '')
 def oc(o):return nk(f'{o} / 8','r' if o<4 else 'y' if o==4 else '')
@@ -313,12 +313,12 @@ def acts(*b):return f'<span class="ds-acts">{"".join(b)}</span>'
 XTR=[('Yogesh Sehrawat',5,4,2),('Geeta Rawat',5,3,1),('Faisal Malik',5,1,0),('Amit Dagar',5,0,0)]
 XTRA=card('',f'<div class="ds-group"><b>Extra calls today</b><span>{sum(x[2] for x in XTR)} of {sum(x[1] for x in XTR)} called, {sum(x[3] for x in XTR)} orders</span>'+ic('right')+'</div>',id='xtra')
 LIVEB=[head('Beat Plans','Today’s visits and calls for every SE.',FLC),bt(0),
- grid([kpi('Visits done','248','533',47,'y','Due by now: 322',m=60.4,icon='pin'),kpi('Calls done','164','402',41,'y','Due by now: 238',m=59.2,icon='phone'),stat('SEs not on pace','29','Behind 8, slightly behind 21',of='48')],240),
+ grid([kpi('Visits done','248','533',47,'y','Due by now: 322',m=60.4,icon='pin'),kpi('Calls done','164','402',41,'y','Due by now: 238',m=59.2,icon='phone'),stat('SEs not on pace','29','Behind 8, slightly behind 21',of='46')],240),
  XTRA,
  # tabs with My Team's names, a search, and List / Map left of the button (user, 29 Dec 2026; it was three groups that open and close). P.BeatLive in pages/wf.js fills the tabs and shows Status only under All
- card('Visits and calls by SE','<div class="ds-tabs pg-bands" id="lt" role="tablist" aria-label="Pace"></div>'+table([('SE',19),('Status',12),('Issues',21),('Visits',9),('Calls',9),('Orders',8),('Last activity',10),('',12)],
+ card('SE progress','<div class="ds-tabs pg-bands" id="lt" role="tablist" aria-label="Pace"></div>'+table([('SE',19),('Visits',9),('Calls',9),('Orders',8),('Last activity',10),('Status',12),('Needs attention',21),('',12)],
  [pace(x,'r') for x in FAR]+[pace(x,'y') for x in SLI]+[('SCHED','')],1040,ra=[f'data-se="{x[0]}" data-b="r"' for x in FARD]+[f'data-se="{x[0]}" data-b="y"' for x in SLIS]+['']),
- f'<label class="ds-search wf-find">{ic("search")}<input class="ds-input" id="lq" type="search" placeholder="Search SE" aria-label="Search SE"></label>'+chip('Cohort: All',1)+chip('Issues: All',1)+'<div class="ds-seg" id="view" role="group" aria-label="View"><button type="button" aria-pressed="true">List</button><button type="button" aria-pressed="false">Map</button></div>'+btn('Add extra calls',0,'BeatExtra.dc.html'),'Most urgent first. SEs on leave (2) are not listed.',id='live')]
+ f'<label class="ds-search wf-find">{ic("search")}<input class="ds-input" id="lq" type="search" placeholder="Search SE" aria-label="Search SE"></label>'+chip('Cohort: All',1)+chip('Needs attention: All',1)+'<div class="ds-seg" id="view" role="group" aria-label="View"><button type="button" aria-pressed="true">List</button><button type="button" aria-pressed="false">Map</button></div>'+btn('Add extra calls',0,'BeatExtra.dc.html'),'',id='live')]
 page('BeatLive','Beat Plans, live','Beat Plans',LIVEB)
 # ---- calendar data: store -> [(SE, visits, calls)] for Wed 11 Nov
 # (SE, dark store, visits, calls) for all 48 SEs, from the shared list in roster.json
@@ -417,7 +417,7 @@ def cal(i,t,p,n,body,side=None,k=0):  # the Calendar tab
 # day -> what the CM changed
 CHG={4:[('Top customers','Extra calls, 5 SEs')],5:[('Welcome back offer','Calls, 8 SEs')],6:[('Brake shoe clearance','Focus, all SEs')],9:[('30-day reminder','Calls, 12 SEs')],10:[('Partnr push','Focus, 11 SEs'),('No Partnr this month','Extra calls, 4 SEs')],11:[('First orders day','Focus, 7 SEs'),('60-day win-back','Calls, 10 SEs'),('Call mix','Calls, 13 SEs')]}
 def chl(c,edit=1):  # "Your changes" on a day
-    if not c:return card('Your changes','<div class="ds-empty"><span class="ds-empty__icon">'+ic('calendar')+'</span><h4>No changes for this day</h4><p>The system’s plan runs as it is. Use Call mix, Change calls or Set focus to change it.</p></div>',id='ch')
+    if not c:return card('Your changes','',id='ch').replace('<section','<section hidden',1)  # nothing changed: no card; it appears with the first change (user, 30 Dec 2026)
     return card('Your changes',table([('Change',36),('What it changes',17),('For',20),('' if edit else 'What came of it',27)],c),id='ch')
 CS='The system plans the next 14 days. Days you changed show what you changed, in blue.'
 LK={9:'BeatCalDone',10:'BeatCalToday',11:'BeatCalDay',12:'BeatCalNext'}
@@ -507,8 +507,8 @@ M12=sum(int(x[3].split()[2]) for x in P12)
 page('BeatConfig','Edit a call mix, first set','Beat Plans',BACK11+[mixsheet('Wednesday, 11 November',MIX,mtot(M1),'8 SEs selected','BeatCalDay','More reactivation')])
 page('BeatConfigSet2','Edit a call mix, second set','Beat Plans',BACK11+[mixsheet('Wednesday, 11 November',MIX2,mtot(M2),'5 SEs selected','BeatCalDay','More first orders')])
 page('BeatConfigNext','Call mix','Beat Plans',BACK12+[mixsheet('Thursday, 12 November',SYS,T12[1],f'All {T12[2]} SEs','BeatCalNext','')])
-# "Use again" opens the side sheet with that change's own values, in the address (P.panel in pages/wf.js reads them; user, 29 Dec 2026)
-def again(pg,nm,lo,of,ses,**k):return btn('Use again',0,pg+'.dc.html#'+quote('&'.join(f'{a}={b}' for a,b in dict(nm=nm,lo=lo,of=of,bu='Anything',ses=','.join(ses),**k).items()),safe='=,').replace('%26','&amp;'))
+# "Duplicate" opens the side sheet with that change's own values, in the address (P.panel in pages/wf.js reads them; user, 29 Dec 2026)
+def again(pg,nm,lo,of,ses,**k):return btn('Duplicate',0,pg+'.dc.html#'+quote('&'.join(f'{a}={b}' for a,b in dict(nm=nm,lo=lo,of=of,bu='Anything',ses=','.join(ses),**k).items()),safe='=,').replace('%26','&amp;'))
 def custsec(last,n,cust,match):return sec('Which customers?',f'<div class="wf-row" style="gap:var(--space-16)">{field("Last order",last)}{field("Orders so far",n)}{field("Buys",cust)}</div>'+row(btn('Add another filter'),tag(f'Customers who match: {match}','b',0),gap=12))
 def chc(f,t,edit,day,last,n,cust,ses,match,name,warn,ppl,bk,bg):
     k=sum(int(x[2]) for x in ppl)
@@ -539,7 +539,7 @@ page('BeatResults','Beat Plans, results','Beat Plans',[head('Beat Plans','How vi
  card('All visits and calls',table([('Customer',20),('SE',22),('When',15),('Outcome',18),('Steps done',10),('Flagged',15)],[],860)+VFT,VFIND+chip('SE: All')+chip('Outcome: All'),'Newest first. Open a row for the photo, checklist and recording.',id='logs',sw=VSEG),
  card('Past plan changes',table([('Change',30),('What it changed',14),('Day',12),('For',10),('What came of it',22),('',12)],[
   [two('<a href="BeatCalDone.dc.html">30-day reminder</a>','Call change: last order 30 to 60 days ago'),'80% of calls','Mon 9 Nov','12 SEs','<b class="t-body-strong">71 of 96</b> called, 14 orders',again('BeatChange','30-day reminder','30 to 60 days ago','Any',[x[0] for x in D12][::3][:12],sh='80%')],
-  [two('Brake shoe clearance','Focus, offer'),'Visits and calls','Fri 6 Nov','All SEs','Orders with the offer: 31',btn('Use again',0,'BeatFocusOffer.dc.html')],
+  [two('Brake shoe clearance','Focus, offer'),'Visits and calls','Fri 6 Nov','All SEs','Orders with the offer: 31',btn('Duplicate',0,'BeatFocusOffer.dc.html')],
   [two('Welcome back offer','Call change: inactive, 2 or more orders'),'50% of calls','Thu 5 Nov','8 SEs','<b class="t-body-strong">33 of 40</b> called, 6 orders',again('BeatChange','Welcome back offer','Over 60 days ago','2 or more',[x[0] for x in D12][1::5][:8],sh='50%')],
   [two('Top customers','Extra calls: 10 or more orders, none this week'),'25 extra calls','Wed 4 Nov','5 SEs','<b class="t-body-strong">19 of 25</b> called, 8 orders',again('BeatExtra','Top customers','Over 7 days ago','10 or more',['Mohit Lamba','Karan Verma','Kiran Bhatt','Rohan Mehra','Meena Joshi'],ea='5')]]),'','What you changed and what came of it. Open a change to see its day.',id='past')])
 

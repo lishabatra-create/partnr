@@ -184,10 +184,11 @@ th[aria-sort="other"] { color: var(--color-text-brand); }
 /* Beat Plans, Live, Map view: the list of SEs beside a real street map (user, 29 Dec 2026) */
 .wf-mapview { display: grid; grid-template-columns: 352px minmax(0, 1fr); height: calc(15 * var(--size-control)); border: 1px solid var(--color-border-card); border-radius: var(--radius-control); overflow: hidden; }
 .wf-mapside { overflow-y: auto; border-right: 1px solid var(--color-border-card); }
-.wf-mapcard { display: flex; flex-direction: column; gap: var(--space-8); padding: var(--space-12) var(--space-16); border-bottom: 1px solid var(--color-border-subtle); }
+.wf-mapcard { display: flex; flex-direction: column; gap: var(--space-12); padding: var(--space-16); border-bottom: 1px solid var(--color-border-subtle); }
 .wf-mapcard:not(.is-open) { cursor: pointer; } .wf-mapcard:not(.is-open):hover { background: var(--color-surface-hover); }
 .wf-mapcard > .wf-sb { flex-wrap: nowrap; }
-.wf-mapnums { gap: var(--space-16); font: var(--text-small); color: var(--color-text-secondary); } .wf-mapnums > span { display: inline-flex; align-items: baseline; gap: var(--space-4); }
+.wf-mapnums { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-16); }
+.wf-mapnums > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; row-gap: var(--space-6); font: var(--text-small); color: var(--color-text-secondary); } .wf-mapnums .ds-bar { flex: 0 0 100%; }
 #c .wf-stops { margin: 0; padding: 0; list-style: none; }
 .wf-stops button { display: flex; align-items: center; gap: var(--space-12); width: 100%; padding: var(--space-8) var(--space-16); border: 0; border-bottom: 1px solid var(--color-border-subtle); background: none; text-align: left; font: var(--text-body); color: inherit; cursor: pointer; }
 .wf-stops button:hover { background: var(--color-surface-hover); } .wf-stops .ds-cell-2 { flex: 1; min-width: 0; }
