@@ -381,7 +381,6 @@ const REQ = [{ k: 'disputes', type: 'Incentives', i: 'rupee', t: 'Incentive disp
   { k: 'cancel:Tarun Gill', type: 'Leave', i: 'calendar', t: 'Cancel leave, 13 Nov', h: 'Tarun Gill wants to cancel leave on 13 Nov', s: 'Wants to work that day', se: 'Tarun Gill', when: '13 Nov', at: mins('14:30') },
   { k: 'scheme', type: 'From the VP', i: 'tag', t: 'Confirm new scheme price is briefed', h: 'Confirm Partnr 20W40 oil price is briefed', s: 'Partnr 20W40 oil, 1 L: ₹285, was ₹299', w: 'Partnr 20W40 oil, 1 L, now ₹285, was ₹299', at: mins('15:00') },
   { k: 'leave:Himanshu Yadav', type: 'Leave', i: 'calendar', t: 'Leave, 16 Nov', h: 'Himanshu Yadav asked for leave on 16 Nov', s: 'Reason: doctor’s visit', se: 'Himanshu Yadav', when: '16 Nov', at: mins('15:00') - DAY_ },
-  { k: 'loc:Yogesh Sehrawat', type: 'Shop location', i: 'pin', t: 'Shop location changed', h: 'Shop location changed for Jai Bike Works', s: 'Jai Bike Works, moved by 340 m', se: 'Yogesh Sehrawat', at: mins('15:20') },
   { k: 'dup:Vivek Rana', type: 'Duplicate customer', i: 'users', t: 'Possible duplicate customer', h: 'Shree Balaji Auto may be a duplicate customer', s: 'Shree Balaji Auto, 6 m from Balaji Auto Works', se: 'Vivek Rana', at: mins('12:40') },
   // sent by the SE app too (user, 29 Dec 2026)
   { k: 'half:Meena Joshi', type: 'Leave', i: 'calendar', t: 'Second half leave, 13 Nov', h: 'Meena Joshi asked for second half leave on 13 Nov', s: 'Off from 13:30', se: 'Meena Joshi', when: '13 Nov', at: mins('11:20') },
@@ -616,11 +615,6 @@ P.Decision = () => { addEventListener('hashchange', () => location.reload());
           + card('Shop photos', '', `<div class="ds-form-2">${photo(`New: ${a}`)}${photo(`Existing: ${b}`)}</div>`),
         right: () => track_(),
         acts: [['Different shops', () => approve_('Add as a new customer?', `${a} will be added as a new customer for ${n}.`, 'Add customer', () => save('Different shops', 'You kept both customers', `${a} added for ${n}`))], ['Same shop', () => approve_('Mark as the same shop?', `${a} will not be added. ${b} stays with ${own}, and ${n} is told in the SE app.`, 'Same shop', () => save('Same shop', 'You marked them as the same shop', `${a} was not added`)), 1]] } },
-    loc: () => ({ sub: from,
-      left: () => facts('Location details', [['Shop', `Jai Bike Works, ${S[n].store}`], ['New location', '340 m from the saved one'], ['Reason', 'Moved to the main road'], ['Recent visits', 'The last 3, since 28 Oct, were at the new location']])
-        + card('Proof', '', `<div class="wf-stack">${map_('Saved and new location', 'Saved', 'New')}<div class="ds-form-2">${photo('Saved photo, Mar 2025')}${photo(`New photo, today at ${at}`)}</div></div>`),
-      right: () => track_(),
-      acts: [['Keep saved location', () => approve_('Keep the saved location?', `${n} has to check in at the saved location.`, 'Keep', () => save('Kept as saved', 'You kept the saved location', 'Saved location kept for Jai Bike Works'))], ['Accept new location', () => approve_('Accept the new location?', 'Visits to Jai Bike Works will count at the new location.', 'Accept', () => save('Accepted', 'You accepted the new location', 'New location accepted for Jai Bike Works')), 1]] }),
     /* a new price from the VP: which SEs do not know it yet. The SEs who checked in heard it on the morning call */
     scheme: () => { const out = SES.filter(x => x.status !== 'in'), told_ = () => mem('price') || [], open = () => out.filter(x => x.status !== 'leave' && !told_().includes(x.name)), know = () => SES.length - out.length + told_().length;
       return { sub: 'From Meera Kapoor, VP of Sales',
