@@ -6,7 +6,7 @@ R=os.path.dirname(os.path.abspath(__file__))
 DS=next((p for p in (os.path.join(R,x,'design-system') for x in ('..','../..')) if os.path.isdir(p)),'/Users/user/.t3/projects/partnr/design-system')
 
 # ---------- icons (Lucide style, stroke 1.9) ----------
-I={'image':'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>','expand':'<path d="M15 3h6v6M21 3l-7 7M9 21H3v-6M3 21l7-7"/>','play':'<path d="m6 3 14 9-14 9z"/>','pause':'<path d="M9 5v14M15 5v14"/>',
+I={'clock':'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>','image':'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>','expand':'<path d="M15 3h6v6M21 3l-7 7M9 21H3v-6M3 21l7-7"/>','play':'<path d="m6 3 14 9-14 9z"/>','pause':'<path d="M9 5v14M15 5v14"/>',
 'down':'<path d="m6 9 6 6 6-6"/>','right':'<path d="m9 18 6-6-6-6"/>','left':'<path d="m15 18-6-6 6-6"/>','x':'<path d="M18 6 6 18M6 6l12 12"/>','arrow':'<path d="M5 12h14M12 5l7 7-7 7"/>','arrowup':'<path d="M7 7h10v10M7 17 17 7"/>',
 'phone':'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
 'chat':'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/>','search':'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
@@ -49,7 +49,7 @@ def bigbtn(t,p=0,href=''):return btn(t,p,href,0)
 def icb(n,l,href='',sm=1):
     c='ds-icon-btn'+(' ds-icon-btn--sm' if sm else '')
     return f'<a class="{c}" href="{href}" aria-label="{l}">{ic(n)}</a>' if href else f'<button type="button" class="{c}" aria-label="{l}">{ic(n)}</button>'
-CK_={'City':'city','Dark store':'store','Cohort':'cohort','Issues':'issues','Status':'status','Placed':'placed','Flag':'flag','Pattern':'pattern','SE':'se','Outcome':'outcome'}  # what each filter chip filters (pages/wf.js)
+CK_={'City':'city','Dark store':'store','Cohort':'cohort','Issues':'issues','Status':'status','Placed':'placed','Flag':'flag','Pattern':'pattern','SE':'se','Outcome':'outcome','Time left':'due','Type':'type','Response':'resp','Sent by':'by'}  # what each filter chip filters (pages/wf.js)
 def chip(t,sm=0,on=0):
     l=t.split(':')[0];return f'<button type="button" class="ds-chip{" ds-chip--sm" if sm else ""}{" is-applied" if on else ""}" data-chip="{CK_[l]}" data-l="{l}">{t}{ic("down")}</button>'
 def go(h):return f' onclick="location.href=\'{h}\'"' if h else ''
@@ -112,12 +112,14 @@ def se(n,s,link=1):  # every SE opens their own detail page; link=0 inside side 
     return f'<div class="ds-person"><span class="ds-avatar ds-avatar--sm">{initials(n)}</span><div class="ds-cell-2"><b>{nm}</b><small>{s}</small></div></div>'
 
 # ---------- shell ----------
-NAV=[('',[('Home','Main','home')]),('Team &amp; field',[('My Team','MyTeam','users'),('Beat Plans','BeatLive','route'),('Customers','Customers','store')]),('Business',[('Sales','Sales','trend'),('Products','Products','package'),('Offers','Offers','tag'),('Targets &amp; incentives','Targets','target')])]
+# counts beside Needs attention and Decisions are filled in by pages/wf.js (user, 29 Dec 2026)
+NAV=[('',[('Home','Main','home'),('Needs attention','Needs','alert'),('Decisions','Decisions','check')]),('Team &amp; field',[('My Team','MyTeam','users'),('Beat Plans','BeatLive','route'),('Customers','Customers','store')]),('Business',[('Sales','Sales','trend'),('Products','Products','package'),('Offers','Offers','tag'),('Targets &amp; incentives','Targets','target')])]
+NCNT={f:f'<span class="ds-side__count" data-count="{f}" hidden></span>' for f in ('Needs','Decisions')}
 def nav(on):
     o=f'<aside class="ds-side"><div class="ds-side__brand"><img class="logo" src="ds/partnr-wordmark.png" alt="Partnr"><button type="button" class="ds-side__collapse" aria-label="Collapse menu">{ic("panel")}</button><button type="button" class="ds-close ds-side__close" aria-label="Close menu">{ic("x")}</button></div>'
     for g,it in NAV:
         if g:o+=f'<div class="ds-side__group">{g}</div>'
-        o+='<nav class="ds-side__list">'+''.join(f'<a class="ds-side__item" href="{f}.dc.html"'+(' aria-current="page"' if n==on else '')+f'>{ic(i)}<span class="label">{n}</span></a>' for n,f,i in it)+'</nav>'
+        o+='<nav class="ds-side__list">'+''.join(f'<a class="ds-side__item" href="{f}.dc.html"'+(' aria-current="page"' if n==on else '')+f'>{ic(i)}<span class="label">{n}</span>{NCNT.get(f,"")}</a>' for n,f,i in it)+'</nav>'
     return o+f'<nav class="ds-side__list ds-side__list--settings"><a class="ds-side__item" href="Settings.dc.html"{" aria-current=page" if on=="Settings" else ""}>{ic("gear")}<span class="label">Settings</span></a></nav><div class="ds-side__bottom"><div class="ds-side__profile" role="button" tabindex="0" aria-haspopup="menu" aria-label="Amit Joshi, account menu"><span class="ds-avatar ds-avatar--md">AJ</span><div><b>Amit Joshi</b><span>Cluster Manager</span></div>{ic("updown")}</div></div></aside>'
 def top(tm='16:00'):return f'<header class="ds-top"><button type="button" class="ds-icon-btn ds-top__menu" aria-label="Open menu" aria-expanded="false">{ic("menu")}</button><label class="ds-search">{ic("search")}<input class="ds-input" placeholder="Search SEs, customers, orders"><kbd>/</kbd></label><div class="ds-top__right"><button type="button" class="ds-btn ds-btn--sm" aria-label="Quick actions">{ic("zap")}<span>Quick actions</span></button><span class="ds-top__fresh"><span class="ds-top__updated">Updated at {tm}</span><button type="button" class="ds-top__refresh" aria-label="Refresh">{ic("refresh")}</button></span><button type="button" class="ds-icon-btn" aria-label="Alerts">{ic("bell")}</button></div></header>'
 def head(t,sub,chips=(),sg='',btns=()):
@@ -137,17 +139,15 @@ def page(f,title,on,body):B[f]=(title,on,''.join(body))
 
 # ---------- HOME
 def home_kpi(*args,**kwargs):return kpi(*args,**kwargs,note_=f'{args[3]}% of target')
-K='<div class="wf-trio">'+kpis([home_kpi('Retail GMV','₹4.1 L','₹6.0 L',68,'y',main=1),home_kpi('Partnr GMV','₹70 K','₹1.1 L',64,'y',main=1),home_kpi('Orders','257','384',67,'y',icon='cart',main=1)])+'</div>'
-# Reactivated customers and Customers share one card, with no chart: total, then active, inactive and no orders yet, each apart (user, 29 Dec 2026)
-RE=f'<div class="ds-kpi ds-kpi--main" id="react"><div class="ds-kpi__head"><div class="ds-kpi__text"><span class="ds-kpi__label">Reactivated customers</span><div class="ds-kpi__value"><span class="ds-kpi__num">30</span><span class="ds-kpi__of">Ordered again today</span></div></div><span class="ds-kpi__icon">{ic("back")}</span></div><div class="ds-kpi__body"><div class="ds-legend"><span>Total customers <b>3,059</b></span></div><div class="ds-legend"><span>Active <b>1,953</b></span><span>Inactive <b>611</b></span><span>No orders yet <b>495</b></span></div></div></div>'
-K2='<div class="wf-trio">'+kpis([home_kpi('New customers','9','28',32,'r',icon='userplus',main=1),home_kpi('Unique customers','98','144',68,'y',icon='users',main=1),RE])+'</div>'
+# five targets, 3 + 2 (user, 29 Dec 2026). Reactivated and Total customers came off Home that day
+K=kpis([home_kpi('Retail GMV','₹4.1 L','₹6.0 L',68,'y',main=1),home_kpi('Partnr GMV','₹70 K','₹1.1 L',64,'y',main=1),home_kpi('Qualifying orders','257','384',67,'y',icon='cart',main=1),home_kpi('New customers','9','28',32,'r',icon='userplus',main=1),home_kpi('Unique customers','98','144',68,'y',icon='users',main=1)])
 P=seh('Neha Verma')
 def shr(n):return f'Retail {round(RS[n]["retail"][0]/RS[n]["retail"][1]*100)}% today'
 ISS={}  # the issues of the ten SEs behind target: written once here, reused on My Team and the SE page
 HKIND={}  # each SE's group on Home
 HCHIP={}  # the chips on each Home row; My Team shows the same ones (user, 28 Dec 2026)
 HCALLS={}  # the calls chip on each Home row, checked against the day's figures below
-def item(n,place,red,amb,btxt='Call',calls=''):
+def item(n,place,red,amb,calls=''):  # the issues of one SE on Home; pages/wf.js draws the rows
     low=lambda x:(m:=re.match(r'calls (\d+) of (\d+)$',x,re.I)) and int(m[1])/int(m[2])<.3  # the same rule as for the other 38
     ISS[n]=[(x[0].upper()+x[1:],'r' if low(x) else k) for l,k in ((red,'r'),(amb,'a')) for x in l if not x.startswith('Retail ')]  # today's retail is a chip on Home only
     ISS[n].sort(key=lambda x:x[1]!='r')
@@ -158,42 +158,56 @@ def item(n,place,red,amb,btxt='Call',calls=''):
     if calls: C.insert(sum(k=='r' for _,k in C),(calls,'r'))
     HCHIP[n]=C
     HCALLS[n]=next((t for t,_ in C if t.startswith('Calls')),'')
-    chips=''.join(tag(t,'y' if k=='a' else k) for t,k in C).replace('class="ds-tag ds-tag--dot','class="ds-tag--dot ds-tag')  # issue chips are filled (user, 29 Dec 2026): post() makes tags that start with ds-tag line tags
-    kd='safe' if 'Safety' in why else 'in' if re.search('Not checked in|Absent',why) else 'act' if 'No activity' in why else 'plan' if 'priority' in why or any(m and int(m[1])/int(m[2])<.3 for t,_ in C for m in [re.match(r'(?:Calls|Visits) (\d+) of (\d+)$',t)]) else 'tgt'
+    assert RS[n]['store']==place,(n,place)
+    kd='safe' if 'Safety' in why else 'in' if re.search('Not checked in|Absent',why) else 'act' if 'No activity' in why else 'susp' if re.search(' in 5 minutes| under 5 minutes',red[0]) else 'low'
     HKIND[n]=kd
-    return f'<div class="ds-attn__item" data-se="{n}" data-kind="{kd}"><div class="ds-attn__text"><b><a class="nm" href="{seh(n)}">{n}</a>, {place}</b><div class="wf-row wf-chips">{chips}</div></div>{btn(btxt)}</div>'
-sel=[item('Ravi Chauhan','Noida Sector 63',['Safety incident'],['7 visits open'],calls='Calls 1 of 10'),
-item('Neha Verma','Okhla',['No activity since 11:25','calls 0 of 11'],['Partnr GMV ₹0 today']),
-item('Aarti Rana','Noida Sector 18',['Not checked in','3 priority visits missed'],['calls 0 of 8']),
-item('Ritu Khan','Okhla',['No activity for 2 h 10 min','November 57% of target'],['fair workdays 2 of 7'],calls='Calls 0 of 9'),
-item('Rakesh Yadav','Dwarka',['Absent 3 days, no leave'],['Partnr GMV ₹8 K this month','fair workdays 1 of 7']),
-item('Shalini Sehrawat','Ballabgarh',['Not checked in'],[]),
-item('Prateek Jain','Okhla',[shr('Prateek Jain')],['calls 2 of 11','ASK disc pads down 59%'],'WhatsApp'),
-item('Aakash Jain','Noida Sector 63',['Calls 3 of 11'],['offer told to 4 of 22'],'WhatsApp'),
-item('Sunil Chauhan','Noida Sector 18',[shr('Sunil Chauhan')],['weekly incentive locked','fair workdays 1 of 7'],'WhatsApp'),
-item('Vikas Kapoor','Rohini',[shr('Vikas Kapoor')],['Partnr GMV ₹7 K this month','fair workdays 3 of 7'],'WhatsApp')]
-sel=[r for _,r in sorted(zip(HKIND.values(),sel),key=lambda x:['safe','in','act','plan','tgt'].index(x[0]))]  # same order as the filters: the first 5 show
-KDS='<div class="ds-tabs" id="kinds" role="tablist" aria-label="Show">'+''.join(f'<button type="button" role="tab" data-k="{k}" data-l="{l}" aria-selected="{"true" if not k else "false"}">{l}</button>' for k,l in (('','All'),('safe','Safety'),('in','Not checked in'),('act','No activity'),('plan','Behind plan'),('tgt','Behind target')))+'</div>'
+    if kd=='safe':HCHIP[n]=[c for c in C if 'Safety' in c[0]]  # nothing else matters until they are safe (user, 29 Dec 2026)
+for a_ in [('Ravi Chauhan','Noida Sector 63',['Safety incident'],['7 visits open'],'Calls 1 of 10'),
+('Neha Verma','Okhla',['No activity since 11:25','calls 0 of 11'],['Partnr GMV ₹0 today']),
+('Aarti Rana','Noida Sector 18',['Not checked in','3 priority visits missed'],['calls 0 of 8']),
+('Ritu Khan','Okhla',['No activity for 2 h 10 min','November 57% of target'],['4 visits under 5 minutes','fair workdays 2 of 7'],'Calls 0 of 9'),
+('Rakesh Yadav','Dwarka',['Absent 3 days, no leave'],['Partnr GMV ₹8 K this month','fair workdays 1 of 7']),
+('Shalini Sehrawat','Ballabgarh',['Not checked in'],[]),
+('Prateek Jain','Okhla',[shr('Prateek Jain')],['calls 2 of 11','ASK disc pads down 59%']),
+('Aakash Jain','Noida Sector 63',['Calls 3 of 11'],['4 visits under 5 minutes','offer told to 4 of 22']),
+('Sunil Chauhan','Noida Sector 18',[shr('Sunil Chauhan')],['4 visits under 5 minutes','weekly incentive locked','fair workdays 1 of 7']),
+('Vikas Kapoor','Rohini',[shr('Vikas Kapoor')],['Partnr GMV ₹7 K this month','fair workdays 3 of 7']),
+# suspicious activity (user, 29 Dec 2026): the same cases as in Sales, Orders and in Beat Plans, Visit & call results
+('Amit Dagar','Dwarka',['11 orders in 5 minutes','calls 3 of 11'],[]),
+('Faisal Malik','Sahibabad',['12 orders in 5 minutes'],[]),
+('Prateek Kaushik','Manesar',['4 visits under 5 minutes'],[]),
+('Vivek Rana','Palam Vihar',['4 visits under 5 minutes'],[])]:item(*a_)
+# when each case was raised, in minutes from midnight today (Tue 10 Nov); yesterday is below zero. The CM has 24 hours from then (to confirm with Sparsh)
+at_=lambda h,d=0:d*1440+int(h[:2])*60+int(h[3:])
+# the tab each issue belongs to. An SE shows under every tab one of their issues belongs to (user, 29 Dec 2026)
+def tab_(t):return 'safe' if 'Safety' in t else 'in' if re.search('Not checked in|Absent',t) else 'act' if 'No activity' in t else 'susp' if re.search('(in|under) 5 minutes',t) else 'low'
+RAISED={'Ravi Chauhan':at_('15:35'),'Rakesh Yadav':at_('10:30',-1),'Aarti Rana':at_('10:30'),'Shalini Sehrawat':at_('10:30'),'Neha Verma':at_('13:25'),'Ritu Khan':at_('15:50'),'Sunil Chauhan':at_('18:00',-1),'Prateek Jain':at_('14:45'),'Aakash Jain':at_('14:45'),'Vikas Kapoor':at_('14:45'),
+ 'Faisal Malik':at_('10:09'),'Amit Dagar':at_('10:46'),'Prateek Kaushik':at_('11:00'),'Vivek Rana':at_('11:00')}  # Monday's short visits are checked at 11:00 today
+assert set(RAISED)==set(HKIND)
+# safety first, then the nearest deadline (user, 29 Dec 2026). My Team and Beat Plans, Live use the same order
+HORD=sorted(HKIND,key=lambda n:(HKIND[n]!='safe',RAISED[n]))
+KDS='<div class="ds-tabs" id="kinds" role="tablist" aria-label="Show"></div>'
 # header of every Needs attention card (user, 29 Dec 2026)
-def attn_head(sub,n): return f'<div class="ds-attn__head"><span class="ds-attn__box">{ic("alert")}</span><div><h2 class="ds-attn__title">Needs attention<span class="ds-badge ds-badge--critical">{n}</span></h2><p class="ds-attn__sub">{sub}</p></div></div>'
-LS=f'<section class="ds-attn" id="needs"><div class="ds-card__head">{attn_head("SEs who need you",len(sel))}<div class="ds-card__actions"><button type="button" class="ds-link ds-link--lg" data-more><span>View all</span>{ic("arrow")}</button></div></div>'+row(KDS)+f'<div class="ds-attn__list">{"".join(sel)}</div></section>'
+def attn_head(sub,n=None): return f'<div class="ds-attn__head"><span class="ds-attn__box">{ic("alert")}</span><div><h2 class="ds-attn__title">Needs attention'+(f'<span class="ds-badge ds-badge--critical">{n}</span>' if n is not None else '')+'</h2>'+(f'<p class="ds-attn__sub">{sub}</p>' if sub else '')+'</div></div>'
+more_=lambda f,k:f'<a class="ds-link ds-link--lg" href="{f}.dc.html" data-to="{k}"><span>View all</span>{ic("arrowup")}</a>'  # View all opens a page (user, 29 Dec 2026; it was a side sheet)
+LS=f'<section class="ds-attn" id="needs"><div class="ds-card__head">{attn_head("")}<div class="ds-card__actions">{more_("Needs","Needs")}</div></div>'+row(KDS)+'<div class="ds-attn__list"></div></section>'
 # filled in by P.Main in pages/wf.js from DROPS (user, 28 Dec 2026)
-DROP=card('Products that dropped','<div id="drops" class="wf-flush"></div>','<a class="ds-link ds-link--lg" href="Products.dc.html"><span>See all</span>'+ic("arrowup")+'</a>','1 to 10 Nov, against 1 to 10 Oct')
-def req(t,s_,b,at=''):return f'<div class="wf-row wf-set wf-req"{" "+at if at else ""}>{two(t,s_)}<div class="wf-row">{b}</div></div>'  # one request in Decisions
-DEC=card('Decisions','<div>'+''.join([
-# longest wait first (user, 28 Dec 2026); at an equal wait, the one with the nearest date
-# in place of warranty claims, which the CM only looks at (client, 17 Dec; user, 29 Dec 2026). The same customers as on the Customers page
-req('Customers without an SE: 28','Manoj Tiwari, Okhla, left on Fri 6 Nov',btn('Review'),'data-dec="left:Manoj Tiwari"'),
-req('Leave, 12 to 13 Nov','From Karan Verma, waiting 2 h',btn('Approve')+btn('Reject'),'data-dec="leave:Karan Verma" data-when="12 to 13 Nov"'),
-req('Confirm new scheme price is briefed','From Meera Kapoor, VP, waiting 1 h',btn('Confirm'),'data-dec="scheme"'),
-req('Leave, 16 Nov','From Himanshu Yadav, waiting 1 h',btn('Approve')+btn('Reject'),'data-dec="leave:Himanshu Yadav" data-when="16 Nov"'),
-req('Shop location changed','From Yogesh Sehrawat, waiting 40 min',btn('Review'),'data-dec="loc:Yogesh Sehrawat"')])+'</div>','<button type="button" class="ds-link ds-link--lg" data-decs><span>View all</span>'+ic("arrow")+'</button>','Not about SE performance',cnt=5)
+DROP=card('Products that dropped','<div id="drops" class="wf-flush"></div>','<a class="ds-link ds-link--lg" href="Products.dc.html"><span>See all</span>'+ic("arrowup")+'</a>')
+DEC=card('Decisions','<div data-l></div>',more_('Decisions','Decisions'),cnt=0)
 nml=lambda n:f'<a class="nm" href="{seh(n)}">{n}</a>'
-# one line under SEs who need you; it opens a side sheet (P.Main in pages/wf.js). The CM has nothing to do here (user, 28 Dec 2026)
-LOG=card('','<div class="ds-group"><b>Handled by the system today</b><span>123 nudges sent, 26 not opened</span>'+ic('right')+'</div>',id='log')
+# one line under SEs who need you; it opens the nudge log (user, 29 Dec 2026; it was a side sheet)
+LOG=card('','<div class="ds-group"><b>Handled by the system today</b><span></span>'+ic('arrowup')+'</div>',id='log')
 # Home is drawn at 16:00. Before noon the page button is Morning briefing (user, 28 Dec 2026)
-page('Main','Home','Home',[head('Good afternoon, Amit','Here’s how your cluster is performing.',FLC,seg([('Today',1,''),('This month',0,'')]),[bigbtn('Evening review',0,'EveningNow.dc.html')]),K,K2,
+page('Main','Home','Home',[head('Good afternoon, Amit','Here’s how your cluster is performing.',FLC,seg([('Today',1,''),('This month',0,'')]),[bigbtn('Evening review',0,'EveningNow.dc.html')]),K,
  cols(LS+LOG,f'<div id="decisions">{DEC}</div>{DROP}',7)])
+# the full lists behind Home (user, 29 Dec 2026): a page each, as tables. P.Needs, P.Decisions and P.Nudges in pages/wf.js fill them
+def full(title,sub,ph,chs,tb=1):
+    return f'<section class="ds-card" id="full"><div class="ds-card__head"><div><h2 class="ds-card__title">{title}</h2><p class="wf-sub" aria-live="polite">{sub}</p></div><div class="ds-card__actions"><label class="ds-search">{ic("search")}<input class="ds-input" type="search" placeholder="{ph}" aria-label="{ph}"></label>{"".join(chip(c,1) for c in chs)}</div></div>'+('<div class="ds-tabs" id="kinds" role="tablist" aria-label="Show"></div>' if tb else '')+'<div class="ds-table-wrap" id="tb"></div><div class="ds-tfoot" id="ft"></div></section>'
+page('Needs','Needs attention','Needs attention',[head('Needs attention','SEs who need you, and how long you have for each.',FLC),full('SEs','Safety first, then nearest deadline','Search SEs',['Time left: All'])])
+# one SE who needs the CM: only what matters for this problem (user, 29 Dec 2026). P.Case fills it; Case.html#Name
+page('Case','Needs attention, one SE','Needs attention',[crumb(('Needs attention','Needs.dc.html'),('<span id="cn"></span>','')),'<section class="ds-profile" id="cp" aria-label="SE and what is wrong"></section><div class="ds-grid-12"><div class="wf-stack wf-s8" id="cl"></div><div class="wf-stack wf-s4" id="cr"></div></div>'])
+page('Decisions','Decisions','Decisions',[head('Decisions','Requests and approvals waiting for you.',FLC),full('Requests','Nearest deadline first','Search requests',['Type: All','Time left: All'])])
+page('Nudges','Nudge log','Home',[crumb(('Home','Main.dc.html'),('Nudge log','')),head('Nudge log','What went to the SE app today, and what each SE did.',FLC),'<div class="wf-quad" id="nk" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">'+re.sub(r'<span class="ds-kpi__icon">.*?</span>','',''.join(stat(l,'0','') for l in ('Sent','Acted on','No action yet')))+'</div>',full('Nudges','Newest first','Search SEs',['Response: All','Sent by: All'],0)])
 BT=lambda i:tabs([('Morning briefing','Briefing.dc.html'),('Evening review','Evening.dc.html')],i)
 # the day the number cards are for, in one heading above them (user, 28 Dec 2026)
 RES={'Briefing':'Yesterday’s results','EveningNow':'Results so far','Evening':'Today’s results'}
@@ -203,7 +217,7 @@ def brief(f,title,kp,cardt,hdr,rows,cardsub,side):
     page(f,title,'Home',[crumb(('Home','Main.dc.html'),(DAY,'')),head(DAY,''),BT(0 if f=='Briefing' else 1),f'<section class="wf-stack"><h2 class="t-heading-m">{RES[f]}</h2>{kp}</section>',
      cols(card(cardt,table([('SE',26),(hdr,34),('Talking point',40)],[[se(n,p),two(y,d),t] for n,p,y,d,t in rows]),'',cardsub),side,8)])
 brief('Briefing','Morning briefing',
- kpis([kpi('Retail GMV','₹4.2 L','₹6.0 L',70,'y',main=1),kpi('Partnr GMV','₹69 K','₹1.1 L',63,'y',main=1),kpi('Orders','259','384',67,'y',icon='cart',main=1),kpi('New customers','20','28',71,'y',icon='userplus',main=1),kpi('Unique customers','92','144',64,'y',icon='users',main=1)]),
+ kpis([kpi('Retail GMV','₹4.2 L','₹6.0 L',70,'y',main=1),kpi('Partnr GMV','₹69 K','₹1.1 L',63,'y',main=1),kpi('Qualifying orders','259','384',67,'y',icon='cart',main=1),kpi('New customers','20','28',71,'y',icon='userplus',main=1),kpi('Unique customers','92','144',64,'y',icon='users',main=1)]),
  'Speak to these 8 SEs','Issue',[
  ('Neha Verma','Okhla','No Partnr sales','Yesterday: 3 orders, none Partnr','Get <b>₹1.9 K in Partnr sales</b> today. Start your calls before noon.'),
  ('Prateek Jain','Okhla','5 priority visits missed','Yesterday: 48% of visits done','Finish <b>all 13 visits</b> today. Do the 5 you missed first.'),
@@ -216,7 +230,7 @@ brief('Briefing','Morning briefing',
  card('Agenda',f'<span class="ds-sec__title">For everyone</span>'+li(['Partnr drive today, for the Orange cohort','Welcome back offer is live until 15 Nov','Weekly incentive closes on Sunday','Okhla: pitch ASK disc pads. Sales are down 59%.'])+f'<div class="wf-hr"><span class="ds-sec__title">This morning</span></div>'+li(['SEs on leave: 2','Check-in opens at 09:30'])))
 # before 18:00: the day is still open, so nothing is "missed" yet (user, 28 Dec 2026). Figures are Home's, at 16:00
 brief('EveningNow','Evening review',
- kpis([kpi('Retail GMV','₹4.1 L','₹6.0 L',68,'y',main=1),kpi('Partnr GMV','₹70 K','₹1.1 L',64,'y',main=1),kpi('Orders','257','384',67,'y',icon='cart',main=1),kpi('New customers','9','28',32,'r',icon='userplus',main=1),kpi('Unique customers','98','144',68,'y',icon='users',main=1)]),
+ kpis([kpi('Retail GMV','₹4.1 L','₹6.0 L',68,'y',main=1),kpi('Partnr GMV','₹70 K','₹1.1 L',64,'y',main=1),kpi('Qualifying orders','257','384',67,'y',icon='cart',main=1),kpi('New customers','9','28',32,'r',icon='userplus',main=1),kpi('Unique customers','98','144',68,'y',icon='users',main=1)]),
  'Speak to these 8 SEs','Issue',[
  ('Aarti Rana','Noida Sector 18','Not checked in yet','Still open: 13 visits and 8 calls','Are you <b>working today</b>? If you are, check in and do your 3 priority visits first.'),
  ('Shalini Sehrawat','Ballabgarh','Not checked in yet','Still open: 11 visits and 8 calls','Are you <b>working today</b>? If you are, check in and start with the nearest shop.'),
@@ -228,7 +242,7 @@ brief('EveningNow','Evening review',
  ('Vikas Kapoor','Rohini','₹4.2 K of ₹11 K retail sales','No Partnr sales yet. Still open: 6 visits.','Pitch <b>a Partnr product</b> in each visit you have left.')],'Same order as on Home',
  card('Team today',f'<span class="ds-sec__title">Going well</span>'+li(['SEs on pace: 23 of 48','SEs who reached today’s orders: 24 of 48'])+f'<div class="wf-hr"><span class="ds-sec__title">Still possible today</span></div>'+li(['Visits still open: 285','Calls still open: 238','Partnr GMV: ₹40 K to go','New customers: 19 to go'])))
 brief('Evening','Evening review',
- kpis([kpi('Retail GMV','₹5.2 L','₹6.0 L',87,'g',main=1),kpi('Partnr GMV','₹88 K','₹1.1 L',80,'y',main=1),kpi('Orders','323','384',84,'y',icon='cart',main=1),kpi('New customers','12','28',43,'r',icon='userplus',main=1),kpi('Unique customers','121','144',84,'y',icon='users',main=1)]),
+ kpis([kpi('Retail GMV','₹5.2 L','₹6.0 L',87,'g',main=1),kpi('Partnr GMV','₹88 K','₹1.1 L',80,'y',main=1),kpi('Qualifying orders','323','384',84,'y',icon='cart',main=1),kpi('New customers','12','28',43,'r',icon='userplus',main=1),kpi('Unique customers','121','144',84,'y',icon='users',main=1)]),
  'Speak to these 8 SEs','Missed today',[
  ('Neha Verma','Okhla','₹0 of ₹1.9 K Partnr sales','Visits: 5 of 13. No activity from 11:25 to 16:30.','What happened after <b>Singh Bike Point</b>? The next 2 visits were missed.'),
  ('Aarti Rana','Noida Sector 18','Never checked in','No visits or calls today','Why was there <b>no check-in and no leave request</b>? Start with your 3 priority visits tomorrow.'),
@@ -622,12 +636,10 @@ def rec(i,x):
     return dict(x,visits=[v,pv],calls=[c,pc],last=t if st=='in' else '',status=st,checkin=ci,issues=iss)
 SES=[rec(i,x) for i,x in enumerate(ROSTER)]
 # the SEs on Home: their group, their place in the list and their chips, so My Team shows the same (user, 28 Dec 2026)
-HORD=sorted(HKIND,key=lambda n:['safe','in','act','plan','tgt'].index(HKIND[n]))
 for x in SES:
-    if x['name'] in HKIND:x['home']={'k':HKIND[x['name']],'i':HORD.index(x['name']),'c':HCHIP[x['name']]}
+    if x['name'] in HKIND:x['home']={'k':HKIND[x['name']],'i':HORD.index(x['name']),'c':HCHIP[x['name']],'at':RAISED[x['name']],'ks':[k for k in ('safe','in','act','low','susp') if any(tab_(t)==k for t,_ in HCHIP[x['name']])]};assert x['home']['k'] in x['home']['ks'],x['name']
 for x in SES:
     if x['name'] in HCALLS:
-        if HKIND[x['name']]=='tgt':assert all(x[k][0]/x[k][1]>=.3 for k in ('visits','calls')),x['name']  # under 30% of visits or calls is Behind plan
         c_=HCALLS[x['name']];assert c_ in ('',f"Calls {x['calls'][0]} of {x['calls'][1]}") and (c_ or not x['checkin'] or x['calls'][0]/x['calls'][1]>=.3),x['name']
 assert [sum(x['status']==k for x in SES) for k in ('in','out','absent','leave')]==[43,2,1,2]
 assert [sum(x['band']==k for x in SES) for k in 'ryg']==[7,18,23]
@@ -655,7 +667,7 @@ RULES=[('Field discipline',[('Idle time','Nudged after 2 hours without a visit. 
  ('Sales and targets',[('Behind pace','Far behind is below 70% of where they should be. On track is 100% or more.','When an SE turns red'),('No orders','No orders by 14:00','At the trigger time'),('Behind target for weeks','Below 80% two weeks in a row','Monday morning'),('Incentive at risk','Below 70% with 7 days left','At the trigger date')]),
  ('Customers',[('Inactive customer','No order for 60 days','In the SE’s customer list'),('Key customer dropping','Orders down 40%, or none for 21 days','As soon as it is flagged'),('Open complaint','Not solved after 48 hours','When the time passes')]),
  ('Orders',[('Cancelled orders','Over 10% of orders, or 5 in 7 days','As soon as it is crossed'),('Returns','Dark store above 5% of GMV, or SE above 10%','As soon as it is crossed')]),
- ('Nudges',[('No response','Nothing done 60 minutes after a nudge','In SEs who need you'),('Automatic nudges','The system writes and sends them','In Handled by the system today')])]
+ ('Nudges',[('No response','Nothing done 60 minutes after a nudge','In Needs attention'),('Automatic nudges','The system writes and sends them','In the nudge log')])]
 RR=[];RA=[]
 for g_,L_ in RULES:
     RR.append(('GROUP',f'<div class="ds-group">{ic("down")}<b>{g_}</b><span>{len(L_)}</span></div>'));RA.append('data-g="1"')
@@ -680,13 +692,17 @@ for f,t,on in [('MyTeam','My Team','My Team'),('Customers','Customers','Customer
     page(f,t,on,[re.sub(r'href="(\w+)\.html(?=["#])',r'href="\1.dc.html',b_)])
 
 # ---------- board layout and notes (online version)
-ORD=[('Home',['Main','Briefing','EveningNow','Evening']),('Team and field',['MyTeam','SE','BeatLive','BeatExtra','BeatResults','Customers']),('Beat Plans: Calendar tab',['BeatCalendar','BeatCalWeek','BeatCalNext','BeatCalDay','BeatCalToday','BeatCalDone','BeatCalAny','BeatCalSE','BeatCalCalls']),('Beat Plans: Call mix',['BeatConfigNext','BeatConfig','BeatConfigSet2']),('Beat Plans: Change calls',['BeatChange','BeatChangeEdit','BeatChangeSE']),('Beat Plans: Set focus',['BeatFocus','BeatFocusOffer','BeatFocusCustom','BeatEdit','BeatEditOffer','BeatEditCustom']),('Business',['Sales','SalesOrders','Products','Offers']),('Sales: orders that need you',[x+y for y in ('','Vp') for x,_,_ in CASES]),('Targets and pay',['Targets']),('Settings and profile',['Settings','SettingsRules','SettingsApprovals','Profile'])]
-NT={'Sales':'Only sales: how much and who sold it. Targets and pace are on Targets & incentives, brands and products on Products.\n\nCancelled and returned orders are not counted.\n\nTo confirm: last month is compared on the same working days, up to the same time.','Settings':'From the live dashboard. Rules are set centrally, so the CM can only read them.','Profile':'From the live dashboard. Opens from the name at the bottom of the side menu.','SalesOrders':'Orders are part of Sales. The totals match the Sales tab. The other figures are made up.\n\nFollows the old Orders & Service module: one row per kind of problem, warranty claims, and Escalate to VP. Return approvals are automatic, so they never come to the CM.\n\nLeft out on purpose: order trend, orders by value, ordering customers, outcomes per day and AI insights.','SalesBurst':'An SE placing 10 or more orders in 5 minutes is the client’s own alert. The old module reads it as one large order split into many to earn incentives.','SalesWarranty':'The client said the CM only looks at these (17 Dec). Approve and Reject go when the Orders tab is redrawn.',
-'Main':'Order of SEs: safety, then not checked in or inactive, then most issues, then furthest behind target.\nWhatsApp sends one message with all of the SE’s issues.\n\nTo confirm with the client\n• Merging Overview, Action Centre and Nudges into Home is our idea.\n• How many ignored nudges before an SE appears here?',
+ORD=[('Home',['Main','Needs','Case','Decisions','Nudges','Briefing','EveningNow','Evening']),('Team and field',['MyTeam','SE','BeatLive','BeatExtra','BeatResults','Customers']),('Beat Plans: Calendar tab',['BeatCalendar','BeatCalWeek','BeatCalNext','BeatCalDay','BeatCalToday','BeatCalDone','BeatCalAny','BeatCalSE','BeatCalCalls']),('Beat Plans: Call mix',['BeatConfigNext','BeatConfig','BeatConfigSet2']),('Beat Plans: Change calls',['BeatChange','BeatChangeEdit','BeatChangeSE']),('Beat Plans: Set focus',['BeatFocus','BeatFocusOffer','BeatFocusCustom','BeatEdit','BeatEditOffer','BeatEditCustom']),('Business',['Sales','SalesOrders','Products','Offers']),('Sales: orders that need you',[x+y for y in ('','Vp') for x,_,_ in CASES]),('Targets and pay',['Targets']),('Settings and profile',['Settings','SettingsRules','SettingsApprovals','Profile'])]
+NT={'Sales':'Only sales: how much and who sold it. Targets and pace are on Targets & incentives, brands and products on Products.\n\nCancelled and returned orders are not counted.\n\nTo confirm: last month is compared on the same working days, up to the same time.','Settings':'From the live dashboard. Rules are set centrally, so the CM can only read them.','Profile':'From the live dashboard. Opens from the name at the bottom of the side menu.','SalesOrders':'Orders are part of Sales. The totals match the Sales tab. The other figures are made up.\n\nFollows the old Orders & Service module: one row per kind of problem, warranty claims, and Escalate to VP. Return approvals are automatic, so they never come to the CM.\n\nLeft out on purpose: order trend, orders by value, ordering customers, outcomes per day and AI insights.','SalesBurst':'An SE placing 10 or more orders in 5 minutes is the client’s own alert. The old module reads it as one large order split into many to earn incentives.','SalesWarranty':'The client said the CM only looks at these (17 Dec). Approve and Reject go when the Orders tab is redrawn. Taken out of Decisions on Home (29 Dec 2026).',
+'Main':'SEs: safety first, then the nearest deadline. The CM has 24 hours for each case and each decision. Red from 4 hours left, then Overdue. A safety incident has no countdown.\n\nTo confirm with Sparsh\n• Does 24 hours apply to both, and does it stop on Sundays and weekly offs?\n• What happens when the time runs out?\n\nTo confirm with the client\n• Is Reactivated customers an official target? It is not on Home.',
+'Needs':'Opens from View all on Home and from the side menu. The same SEs, order and time left as on Home.',
+'Case':'A page of its own, apart from the SE’s page: only what matters for this problem, everything tracked, and every action. What it shows depends on the problem.\n\nTo confirm with the client: can the CM mark an SE as on leave?',
+'Decisions':'Opens from View all on Home and from the side menu. Warranty claims are left out: the client said the CM only looks at them (17 Dec).\n\nIncentive disputes are one row for now and open in Targets & incentives.',
+'Nudges':'From the old dashboard. Opens from Handled by the system today on Home. What each SE did is made up.\n\nTo confirm with the client: do they want Nudges in the side menu too?',
 'Briefing':'Sets today’s agenda. Read out on the group call, so there are no call or message buttons.',
 'EveningNow':'What Evening review shows before 18:00. The day is still open, so visits and calls are “still open”, not “missed”.',
 'Evening':'What it shows from 18:00. Reviews the day: what each SE missed and why. Same layout as the morning, also for the group call.',
-'MyTeam':'The earlier design, brought back on 27 Dec 2026. The filters work, and every SE opens their own page.\n\nThe Cohort filter only narrows the list. There are no cohort numbers for the CM.\n\nOrders count only those of ₹1,500 or more, the same as on the SE’s page.\n\nTo confirm: is the roster uploaded weekly or daily?',
+'MyTeam':'The earlier design, brought back on 27 Dec 2026. The filters work, and every SE opens their own page.\n\nThe Cohort filter only narrows the list. There are no cohort numbers for the CM.\n\nQualifying orders are those of ₹1,500 or more, the same as on the SE’s page.\n\nTo confirm: is the roster uploaded weekly or daily?',
 'SE':'Opens for all 48 SEs. Neha Verma is written in full; the others use their own figures from the shared list, with made-up visits, calls and orders that add up to them.\n\nThe health score is back from the old prototype: the client’s 13 parts, with a type label such as Closer or Steady.\n\nTo confirm with the client: the weight of each part. They are still a proposal.',
 'BeatExtra':'Opens from “Add extra calls” above the list on Live. Once sent, the list shows in “Extra calls today” on Live and on today in the calendar. Extra calls replace the screenshots CMs send SEs today. Today’s plan does not change. The VP is notified, with no approval.\n\nTo confirm: the client has not seen the extra calls idea yet. Is there a limit per SE per day?',
 'BeatConfigNext':'Opens from the Call mix button. Starts from the system mix; the CM changes the percentages for one day, for all SEs or a chosen set. Visits do not change.\n\nIf more than one applies, the order is: call changes first, then the day’s focus, then this mix.\n\nAn SE can have only one mix a day. If a chosen SE already has one, the panel says so and the new mix replaces it for them.\n\nTo confirm: does the mix cover only calls, or visits too? We read the call as calls only. The four types and their percentages are examples.',
@@ -727,7 +743,7 @@ def drops():
     L=[{'id':p[0],'name':p[1],'at':{s:[a,b,int(a-b>1000 and b/a-1<=-.2 and b/a-1<=ch[i]-.1)] for i,s in enumerate(st) for a,b in [m(p,i)]}} for p in raw if p[0] not in oos]
     return [x for x in L if any(v[2] for v in x['at'].values())]
 js=open(R+'/pages/wf.js').read()
-for k_,v_ in {'SES':SES,'CITIES':CITIES,'IC':I,'XD':dict(json.load(open(R+'/se-periods.json'))),'CHG':CHG,'PLN':{'2026-11-10':[533,402,46],'2026-11-11':[TV,TC,len(A11)],'2026-11-12':list(T12)},'CASEO':CASEO,'TOP10':OL,'DAYS':days,'DROPS':drops(),'SALE':SALE,'WED':WED,'WEDN':[[a[0],a[2],a[3]] for a in A11],'XTR':XTR}.items():
+for k_,v_ in {'SES':SES,'CITIES':CITIES,'IC':I,'XD':dict(json.load(open(R+'/se-periods.json'))),'CHG':CHG,'PLN':{'2026-11-10':[533,402,46],'2026-11-11':[TV,TC,len(A11)],'2026-11-12':list(T12)},'CASEO':CASEO,'TOP10':OL,'DAYS':days,'DROPS':drops(),'SALE':SALE,'BURST':BU,'WED':WED,'WEDN':[[a[0],a[2],a[3]] for a in A11],'XTR':XTR}.items():
     m_=re.search(r'/\*'+k_+r'\*/(\[\]|\{\})',js);js=js[:m_.start()]+json.dumps(v_,ensure_ascii=False,separators=(',',':'))+js[m_.end():]
 open(R+'/ds/wf.js','w').write(js)
 for d in ('project','prev'):

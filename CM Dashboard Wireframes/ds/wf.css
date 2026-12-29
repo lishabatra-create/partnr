@@ -4,8 +4,6 @@
 .wf-sb { justify-content: space-between; }
 .wf-stack { display: flex; flex-direction: column; gap: var(--space-16); min-width: 0; }
 .wf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--wf-min, 180px)), 1fr)); gap: var(--space-16); }
-/* three main number cards stay in one row on narrow screens too, so none is left alone */
-@media (min-width: 641px) { .wf-trio > .ds-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } .wf-trio > .ds-kpis > * { grid-column: auto; } }
 /* four small number cards in one row; two per row at 1100 and below */
 .wf-quad { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-16); }
 @media (max-width: 1100px) { .wf-quad { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -64,21 +62,46 @@ button.ds-kpi { text-align: left; cursor: pointer; }
 @media (max-width: 1100px) { :is(#logs, #all) :is(.ds-card__head, .ds-card__actions) { flex-wrap: wrap; } }
 /* on a phone, a table's search and filters go on their own lines under the title, so the page never scrolls sideways */
 @media (max-width: 640px) { .ds-card__head:has(> .ds-card__actions > .ds-chip) { flex-wrap: wrap; } .ds-card__head > .ds-card__actions:has(> .ds-chip) { flex-wrap: wrap; width: 100%; } #c .ds-card__actions:has(> .ds-chip) > .ds-search { flex: 1 1 100%; } }
-/* Home: the six groups as tabs (user, 28 Dec 2026), always on one line. With less room the tabs sit closer, then the text is 12; narrower still, the line scrolls sideways */
+/* Home: the six groups as tabs (user, 28 Dec 2026), always on one line */
 .wf-row:has(> #kinds) { container-type: inline-size; margin: 0 calc(-1 * var(--space-16)); }  /* the line runs to the card's sides, as for any tabs in a card */
 #kinds { width: 100%; min-width: 0; padding: 0 var(--space-16); }
-#kinds > button { flex: none; white-space: nowrap; scroll-margin: 0 var(--space-8); }
-@container (max-width: 570px) { #kinds { gap: 0; } }
-@container (min-width: 491px) and (max-width: 549.5px) { #kinds > button { font: var(--text-small-strong); letter-spacing: var(--tracking-small-strong); } }
-@container (max-width: 490.9px) { #kinds { overflow-x: auto; scrollbar-width: none; } #kinds > button { margin-bottom: 0; } }
+#kinds > button { flex: none; white-space: nowrap; scroll-margin: 0 var(--space-16); }
+/* always the normal tab size and spacing; when they do not fit they scroll sideways (user, 29 Dec 2026) */
+#kinds { overflow-x: auto; scrollbar-width: none; }
+#kinds > button { margin-bottom: 0; }
 /* Home and Beat Plans, Live: the arrow sits at the end, because the row opens a side sheet */
 #log .ds-group > svg, #xtra .ds-group > svg { margin-left: auto; }
 /* View all or See all at the top right lines up with the title, not with the middle of the title and its line */
 .ds-card__head:has(.wf-sub, .ds-attn__sub) > .ds-card__actions:has(> .ds-link--lg) { align-self: flex-start; min-height: 20px; }
-/* Home, Reactivated customers: two lines of numbers where the other cards have a target bar */
-#react .ds-kpi__body { gap: 0; }
 /* the message box in a pop-up grows with its text, so the whole message shows; an empty one keeps its usual height (user, 28 Dec 2026) */
 .ds-popup .ds-textarea { field-sizing: content; }
+/* time left: a clock and text under the name, grey, red when little is left or it is overdue (user, 29 Dec 2026) */
+.wf-time, .ds-attn__text .wf-time { display: inline-flex; align-items: center; gap: var(--space-4); font: var(--text-small); letter-spacing: var(--tracking-small); color: var(--color-text-secondary); white-space: nowrap; }
+.wf-time > svg { flex: none; width: var(--size-icon-sm); height: var(--size-icon-sm); }
+.wf-time.is-late, .ds-attn__text .wf-time.is-late, .ds-attn__text .wf-time.is-late * { color: var(--color-danger-text); }
+.wf-time.is-late, .ds-attn__text .wf-time.is-late { font: var(--text-small-strong); letter-spacing: var(--tracking-small-strong); }
+.wf-time.is-late *, .ds-attn__text .wf-time.is-late * { font-weight: inherit; }
+.ds-cell-2 > .wf-time { margin-top: var(--space-4); }
+.wf-end { flex: none; flex-wrap: nowrap; }
+.wf-nowrap { white-space: nowrap; }
+/* the full lists: the tab line reaches both sides of the card, and the last row ends at the card when there is no footer */
+.ds-card > #kinds { width: auto; overflow-x: auto; scrollbar-width: none; }
+.ds-table-wrap:has(+ .ds-tfoot[hidden]) { margin-bottom: calc(-1 * var(--space-16)); border-radius: 0 0 calc(var(--radius-control) - 1px) calc(var(--radius-control) - 1px); }
+/* an SE in Home's Needs attention: name and time left, issues, then the buttons and the nudges sent (user, 29 Dec 2026) */
+.wf-case { flex-direction: column; align-items: stretch; gap: var(--space-16); }
+#decisions .wf-case { gap: var(--space-8); }  /* only a heading above the buttons (user, 29 Dec 2026) */
+.wf-case > .ds-attn__text { flex: none; gap: var(--space-8); }
+.wf-ends { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-12); }
+/* one SE who needs the CM: up to five buttons, so they go under the name when there is no room beside it */
+#cp .ds-profile__acts { flex-wrap: wrap; justify-content: flex-end; gap: var(--space-8); }
+#cp .ds-profile__acts .ds-btn--primary { background: var(--gradient-button-primary); }  /* the header rule in the design system paints every button white */
+#cp .ds-profile__acts .ds-btn--primary:hover { background: var(--gradient-button-primary-hover); }
+#cp .ds-profile__name .nm { font: inherit; }
+@media (max-width: 1320px) { #cp .ds-profile__acts { grid-area: 2 / 1 / auto / -1; justify-self: start; justify-content: flex-start; padding: var(--space-16) var(--space-24) 0; } }
+.wf-pad > .ds-note { flex: 1; }
+.ds-history__text > small { white-space: pre-line; }
+
+@media (max-width: 640px) { #cl .ds-table { min-width: 640px; } }  /* one SE's problem page on a phone: tables scroll sideways inside their card */
 /* Home, customers card: active, inactive and no orders yet stay on one line from 1280 up */
 #react .ds-legend { gap: var(--space-8) var(--space-12); } #react .ds-legend > span { gap: var(--space-4); white-space: nowrap; }
 /* Sales by day: two bars per day, 16 wide and 4 apart, as in the design system's grouped columns */

@@ -37,7 +37,7 @@ const toast=WF.toast;
 // the same issues as Home. An SE marked as done has none left to act on (user, 28 Dec 2026)
 SES.forEach(x=>{if(x.home)x.issues=x.home.c});
 const done=x=>WF.gone.has(x.name),left=x=>done(x)?[]:x.issues,has=re=>x=>left(x).some(i=>re.test(i[0]));
-const kinds=[['Safety incident',has(/Safety/)],['Not checked in',x=>x.status==='out'||x.status==='absent'],['No activity',has(/^No activity/)],['Visits behind',has(/^Visits \d/)],['Calls behind',has(/^Calls \d/)],['Priority visits missed',has(/priority/)],['On leave',x=>x.status==='leave'],['No issues',x=>!left(x).length]];
+const kinds=[['Safety incident',has(/Safety/)],['Not checked in',x=>x.status==='out'||x.status==='absent'],['No activity',has(/^No activity/)],['Visits behind',has(/^Visits \d/)],['Calls behind',has(/^Calls \d/)],['Priority visits missed',has(/priority/)],['Suspicious activity',has(/(in|under) 5 minutes/)],['On leave',x=>x.status==='leave'],['No issues',x=>!left(x).length]];
 // only the worst issue shows and the rest are counted (user, 29 Dec 2026; it was two). With an Issues filter on, the issue picked shows instead. The whole row opens the same side sheet as on Home; only the name opens the SE's page (user, 29 Dec 2026)
 const iss2=x=>{const I=left(x);if(!I.length)return `<span class="t-small">${done(x)?'Done today':'None'}</span>`;if(x.status==='leave')return tag(I[0][0],I[0][1]);
   const m=iss&&I.find(i=>kinds[iss][1]({...x,issues:[i]}))||I[0];return `<span class="pg-issues">${tag(m[0],m[1])}${I.length>1?`<span class="t-small">+${I.length-1} more</span>`:''}</span>`};
@@ -49,7 +49,7 @@ const inT=x=>(!coh||x.cohort===coh)&&(!iss||kinds[iss][1](x));
 function list(keep){
   // All: rows in groups that open and close. The other tabs: that group's SEs as a plain list, with no group row (user, 29 Dec 2026). A group stays visible at zero
   const L=here().filter(inT).sort((a,b)=>rank(a)-rank(b)||rt(a)-rt(b)||a.name.localeCompare(b.name)),of=k=>L.filter(x=>bandOf(x)===k),KG=['r','y','g'];
-  $('#bs').innerHTML=[['','All'],...KG.map(k=>[k,NAMES[k]])].map(([k,l])=>`<button type="button" role="tab" data-b="${k}" aria-selected="${band===k}">${l} (${k?of(k).length:L.length})</button>`).join('');
+  $('#bs').innerHTML=[['','All'],...KG.map(k=>[k,NAMES[k]])].map(([k,l])=>`<button type="button" role="tab" data-b="${k}" aria-selected="${band===k}">${l}<span class="ds-badge">${k?of(k).length:L.length}</span></button>`).join('');
   $$('#bs button').forEach(b=>b.onclick=()=>{band=b.dataset.b;list(1);const t=$('#bs [aria-selected="true"]');t.focus({preventScroll:true});t.scrollIntoView({block:'nearest',inline:'nearest'})});
   if(!keep)found=!KG.some(k=>open[k]&&of(k).length)?{r:1,y:1,g:1}:{}; // a filter never leaves everyone it found in a closed group; clearing it closes the group again
   const isUp=k=>!!(open[k]||found[k])&&of(k).length>0;
@@ -62,7 +62,7 @@ function list(keep){
   if(band&&!of(band).length){const at=store||city,n=L.length;
     $('#tb').innerHTML=WF.empty({r:'No one is behind',y:'No one is slightly behind',g:'No one is on pace'}[band],iss||coh?'With the filters you picked.':at?`In ${at}.`:'','check',WF.btn(n===1?'See the other SE':`See the other ${n} SEs`,'data-rest','',0));
     $('#tb [data-rest]').onclick=()=>{band='';list();$('#bs [aria-selected="true"]').focus({preventScroll:true})};return}
-  const H=[['SE',18],[per==='Today'?'Needs attention':'Needs attention today',20],['Retail GMV',13],['Partnr GMV',13],['Orders',7],['New <br>customers',9],['Unique <br>customers',9],['Reactivated <br>customers',10],['',8]],W=H.reduce((a,h)=>a+h[1],0);
+  const H=[['SE',18],[per==='Today'?'Needs attention':'Needs attention today',20],['Retail GMV',13],['Partnr GMV',13],['Qualifying <br>orders',9],['New <br>customers',9],['Unique <br>customers',9],['Reactivated <br>customers',10],['',8]],W=H.reduce((a,h)=>a+h[1],0);
   $('#tb').innerHTML=`<table class="ds-table" style="min-width:1040px"><thead><tr>${H.map(h=>`<th scope="col" style="width:${(h[1]/W*100).toFixed(1)}%">${h[0]}</th>`).join('')}</tr></thead><tbody>${band?of(band).map(row).join(''):KG.map(k=>{const M=of(k),up=isUp(k);return `<tr class="ds-group-row" data-g="${k}"${M.length?` aria-expanded="${up}"`:''}><td colspan="${H.length}"><div class="ds-group">${WF.ic(up?'down':'right')}<i style="--group-dot:var(--color-${DOT[k]}-dot)"></i><b>${NAMES[k]}</b><span>${M.length}</span></div></td></tr>${up?M.map(row).join(''):''}`}).join('')}</tbody></table>`;
   // an empty group has nothing to open
   $$('#tb [data-g]').forEach(g=>{const k=g.dataset.g;if(!of(k).length)return;const f=()=>{open[k]=!isUp(k);found[k]=0;list(1);$(`#tb [data-g="${k}"]`).focus({preventScroll:true})};g.classList.add('wf-go');g.tabIndex=0;g.onclick=f;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
@@ -83,7 +83,7 @@ const dec=n=>(WF.mem('dec')||{})['leave:'+n],lv=()=>{const all=LV.filter(l=>!dec
   $$('[data-lv]').forEach(b=>{const n=b.dataset.n,d=LV.find(l=>l[0]===n)[1],v=b.dataset.lv,set=()=>WF.answer('leave:'+n,v,`Leave ${v.toLowerCase()} for ${n}`);b.onclick=()=>v==='Approved'?WF.approve('leave',`${n} will be off ${d}.`,set):WF.reject('leave',`${n} asked for ${d} off.`,set)})};
 $$('[data-per]').forEach(b=>b.onclick=()=>{per=b.dataset.per;$$('[data-per]').forEach(x=>x.setAttribute('aria-pressed',x===b));const w=per==='This week',t=per==='Today'?'today’s':w?'this week’s':'this month’s';$('#hp').textContent=`How each SE is doing against ${t} target.`;list()});
 // weekly offs: each SE's own day (weekoff in roster.json, also used by Beat Plans, Calendar), and the leave already approved on a small line under it (user, 29 Dec 2026)
-const WEEK=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],away=x=>x.status==='leave'?['10 Nov','Tue']:x.name==='Karan Verma'&&dec(x.name)==='Approved'?['12 to 13 Nov','Thu','Fri']:x.leave?[x.leave,{'12 Nov':'Thu','13 Nov':'Fri'}[x.leave]]:[];
+const WEEK=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],away=x=>x.status==='leave'?['10 Nov','Tue']:x.name==='Karan Verma'&&dec(x.name)==='Approved'?['12 to 13 Nov','Thu','Fri']:x.leave&&(WF.mem('dec')||{})['cancel:'+x.name]!=='Approved'?[x.leave,{'12 Nov':'Thu','13 Nov':'Fri'}[x.leave]]:[];
 const offs=x=>{const l=away(x)[0];return l?`<div class="ds-cell-2"><span>${x.weekoff}</span><small>Leave: ${l}</small></div>`:x.weekoff};
 // the roster opens from a button in the page header, in a side sheet (user, 29 Dec 2026; it was a card at the bottom).
 // City and Dark store start as picked on the page and show as chips; removing one here changes only the roster. Day is the roster's own filter (user, 29 Dec 2026)
