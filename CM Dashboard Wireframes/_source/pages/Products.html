@@ -133,6 +133,6 @@ function wire(){const on=(a,f)=>$$(`[data-${a}]`).forEach(b=>b.onclick=()=>{f(b.
   if($('#bk'))$('#bk').onclick=()=>{open=null;draw();scrollTo(0,back)};
   if($('#aq')){rowsA();$('#aq').oninput=e=>{A.q=e.target.value;pg=0;rowsA()};$('#ab').onchange=e=>{A.b=e.target.value;pg=0;$('#ab').classList.toggle('on',!!A.b);rowsA()};$('#ak').onchange=e=>{A.k=e.target.value;pg=0;$('#ak').classList.toggle('on',!!A.k);rowsA()};$('#ash').onchange=e=>{A.s=e.target.value;A.by=A.s?'d':'g';$('#as').value=A.by;pg=0;$('#ash').classList.toggle('on',!!A.s);rowsA()};$('#as').onchange=e=>{A.by=e.target.value;pg=0;rowsA()}}
   $$('#v [data-p],#v [data-more]').forEach(b=>{if(!b.onclick)tap(b.parentNode)})}
-// links from Home: #dropped or #dropped/Okhla opens the Dropped list, #p/CAS-ACT/Okhla opens a product in one dark store
-{const [k,a='',b='']=decodeURIComponent(location.hash.slice(1)).split('/'),at=x=>ST.includes(x)?F.s=x:CS.includes(x)?F.city=x:'';if(k==='p'&&BY[a]){open=a;at(b)}if(k==='dropped')at(a);draw();if(k==='dropped')setTimeout(()=>$('[data-pt=dr]').closest('section').scrollIntoView({block:'center'}),60)}
+// links from Home: #dropped or #dropped/Okhla opens All products with Dropped chosen (user, 29 Dec 2026), #p/CAS-ACT/Okhla opens a product in one dark store
+{const [k,a='',b='']=decodeURIComponent(location.hash.slice(1)).split('/'),at=x=>ST.includes(x)?F.s=x:CS.includes(x)?F.city=x:'';if(k==='p'&&BY[a]){open=a;at(b)}if(k==='dropped'){at(a);tab='a';A={q:'',b:'',k:'',by:'d',s:'dr'}}draw()}
 </script>

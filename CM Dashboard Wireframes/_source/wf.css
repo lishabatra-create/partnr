@@ -91,6 +91,10 @@ button.ds-kpi { text-align: left; cursor: pointer; }
 .wf-case { flex-direction: column; align-items: stretch; gap: var(--space-16); }
 #decisions .wf-case { gap: var(--space-8); }  /* only a heading above the buttons (user, 29 Dec 2026) */
 .wf-case > .ds-attn__text { flex: none; gap: var(--space-8); }
+/* Products that dropped: name and place, then Nudge and the change. The row keeps its height when Nudge becomes a tag (user, 29 Dec 2026) */
+#drops .wf-case { gap: var(--space-12); }
+#drops .ds-attn__text { gap: var(--space-4); }
+#drops .wf-ends { min-height: var(--size-control-sm); }
 .wf-ends { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-12); }
 /* one SE who needs the CM: up to five buttons, so they go under the name when there is no room beside it */
 #cp .ds-profile__acts { flex-wrap: wrap; justify-content: flex-end; gap: var(--space-8); }
@@ -126,3 +130,9 @@ th[aria-sort="other"] { color: var(--color-text-brand); }
 .wf-trend circle { fill: var(--color-surface); stroke: var(--color-chart-2); stroke-width: 2; } .wf-trend circle.now { fill: var(--color-chart-2); }
 .wf-trend text { font: var(--number-caption); fill: var(--color-text-secondary); text-anchor: middle; stroke: var(--color-surface); stroke-width: 4; paint-order: stroke; }
 .wf-trend text.x { font: var(--text-small); letter-spacing: var(--tracking-small); fill: var(--color-text-muted); } .wf-trend text.now { font-weight: var(--font-weight-medium); fill: var(--color-text-primary); }
+/* one decision (user, 29 Dec 2026): a lower map, the reply button at its own size, and a request's icon in the header */
+.wf-map-s { height: calc(6 * var(--size-control)); }
+#cp .ds-avatar > svg { width: var(--size-icon-lg); height: var(--size-icon-lg); }
+#cl .ds-choices { flex-direction: row; }
+#cl .ds-choice { flex: 1; }
+@media (max-width: 640px) { #cl .ds-choices { flex-direction: column; } }

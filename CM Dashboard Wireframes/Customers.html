@@ -6,7 +6,7 @@
   <div class="row sb bar2" id="b2"><div class="row" id="ch" role="status"></div><div class="row" id="act"></div></div>
   <div class="tw" id="tb"></div><div class="ds-tfoot" id="pg"></div>
 </section>
-<section class="card" id="ra" hidden></section></div>
+</div>
 <div class="ds-scrim ds-scrim--sheet" id="sc" hidden></div><aside class="ds-sheet" id="pn" role="dialog" aria-modal="true" aria-labelledby="pnh" hidden></aside><div class="ds-toasts" id="to" hidden><div class="ds-toast" role="status"><span class="ds-toast__icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-toast__msg" id="tm"></span></div></div>
 <script>
 const DS_CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',DS_X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>',DS_SRCH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>';
@@ -94,7 +94,7 @@ function draw(){
   const P=()=>rows().filter(c=>sel.has(c.id)),k=sel.size;$('#b2').classList.toggle('go',k>0);
   $('#act').innerHTML=k?`<b>${k} selected</b>${k<M.length?`<button class="lk" id="ev">Select all ${N(M.length)}</button>`:''}<button class="lk" id="un">Clear</button><button class="ds-btn" id="now">Send to ${fst(mine)} now</button><button class="ds-btn" id="tom">Add to tomorrow’s calls</button>`:mine?`<span class="mu">Select customers to send them to ${fst(mine)}</span>`:'';
   if(k){const e=$('#ev');if(e)e.onclick=()=>{sel=new Set(M.map(c=>c.id));draw()};$('#un').onclick=()=>{sel=new Set();draw()};$('#now').onclick=x=>now(x.currentTarget,P());$('#tom').onclick=x=>tom(x.currentTarget,P())}
-  risk(mine);left();if(cur!==null)cust();
+  risk(mine);if(cur!==null)cust();
 }
 // ---- customers who order overdue: active, and at least twice their usual gap without an order
 function risk(){
@@ -102,20 +102,8 @@ function risk(){
   el.innerHTML=`<div class="row sb"><div><h2>Customers overdue for an order</h2><div class="mu">They have not ordered in their usual time and may become inactive.${L.length>5?' Showing the 5 with the highest monthly GMV.':''}</div></div></div><div class="tw"><table class="t" style="min-width:820px"><thead><tr>${['Customer','SE','Usually orders','Last order','Average monthly GMV','Becomes inactive in','Contact'].map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${L.slice(0,5).map(c=>`<tr><th scope="row"><button class="lk nm" data-r="${c.id}">${c.n}</button><div class="mu sm">${c.own}</div></th><td>${c.se||'No SE'}<div class="mu sm">${c.store}</div></td><td>Every ${c.cy} days</td><td class="bad">${ago(c.d)}</td><td class="b">${K(c.v)}</td><td>${60-c.d} days</td><td style="width:105px">${contact(c)}</td></tr>`).join('')}</tbody></table></div>`;
   $$('#rk [data-r]').forEach(b=>b.onclick=()=>detail(b,ALL[+b.dataset.r]));
 }
-// ---- customers whose SE has left
-let allLeft=false,rs=new Set();const cnt=n=>ALL.filter(c=>c.se===n).length,OK=Object.keys(SE).filter(n=>SE[n][0]==='Okhla').sort((a,b)=>cnt(a)-cnt(b)),SUG=OK.slice(0,3);
-// what was already reassigned, here or from Decisions on Home
-{const M=WF.mem('left')||{};Object.entries(M.ids||{}).forEach(([i,n])=>{ALL[i].se=n});if((WF.mem('dec')||{})[WF.LEFT.k]&&M.to)ALL.filter(c=>!c.se).sort((a,b)=>b.v-a.v).forEach((c,i)=>c.se=M.to==='split'?SUG[i%3]:M.to)}
-function left(){
-  const L=ALL.filter(c=>!c.se).sort((a,b)=>b.v-a.v),el=$('#ra');el.hidden=!L.length;if(!L.length)return;L.forEach((c,i)=>c.to=c.to||SUG[i%3]);
-  const show=L.slice(0,allLeft?99:5),P=L.filter(c=>rs.has(c.id)),k=P.length;
-  el.innerHTML=`<div class="row sb"><div><h2>Customers who need reassignment</h2><div class="mu">Manoj Tiwari left on Fri 6 Nov. We suggest the SEs in Okhla with the fewest customers.</div></div><div class="row">${k?`<button class="lk" id="rc">Clear</button>`:''}<button class="ds-btn" id="re">${k?`Reassign ${k} selected`:`Reassign all ${L.length}`}</button></div></div><div class="tw"><table class="t" style="min-width:900px"><thead><tr><th class="k"><input type="checkbox" id="rl" aria-label="Select all ${L.length}" ${k===L.length?'checked':''}></th>${['Customer','Dark store','Status','Last order','Average monthly GMV','Suggested SE'].map(x=>`<th scope="col">${x}</th>`).join('')}<th style="width:110px" aria-label="Action"></th></tr></thead><tbody>${show.map(c=>`<tr><td class="k"><input type="checkbox" data-k="${c.id}" aria-label="Select ${c.n}" ${rs.has(c.id)?'checked':''}></td><th scope="row"><button class="lk nm" data-l="${c.id}">${c.n}</button><div class="mu sm">${c.own}</div></th><td>${c.store}</td><td>${stat(c)}</td><td>${ago(c.d)}</td><td class="b">${c.o?K(c.v):'–'}</td><td>${c.to}<div class="mu sm">Customers now: ${cnt(c.to)}</div></td><td><button class="ds-btn" data-one="${c.id}" aria-label="Reassign ${c.n}">Reassign</button></td></tr>`).join('')}</tbody></table></div><div><button class="ds-btn" id="lm">${allLeft?'Show fewer':`Show all ${L.length}`}</button></div>`;
-  $('#rl').indeterminate=k>0&&k<L.length;$('#rl').onchange=e=>{rs=new Set(e.target.checked?L.map(c=>c.id):[]);left()};
-  $$('[data-k]').forEach(b=>b.onchange=()=>{const id=+b.dataset.k;b.checked?rs.add(id):rs.delete(id);left();const n=$(`[data-k="${id}"]`);n&&n.focus()});
-  $$('#ra [data-l]').forEach(b=>b.onclick=()=>detail(b,ALL[+b.dataset.l]));$$('[data-one]').forEach(b=>b.onclick=()=>reassign(b,[ALL[+b.dataset.one]]));
-  const rc=$('#rc');if(rc)rc.onclick=()=>{rs=new Set();left()};
-  $('#lm').hidden=L.length<6;$('#lm').onclick=()=>{allLeft=!allLeft;left()};$('#re').onclick=x=>reassign(x.currentTarget,k?P:L);
-}
+// ---- customers whose SE has left get a new one on the Decisions page only (user, 29 Dec 2026); the result shows here
+Object.entries((WF.mem('left')||{}).ids||{}).forEach(([i,n])=>{ALL[i].se=ALL[i].to=n});
 function openPop(b){
   const k=b.dataset.top||b.dataset.h,at=b.dataset.top?`[data-top="${k}"]`:`[data-h="${k}"]`;if(pop&&pop.at===at)return shutPop();shutPop();
   const C=COL[k],R=b.getBoundingClientRect(),el=document.createElement('div');el.className='po';el.setAttribute('role','dialog');el.setAttribute('aria-label',`Filter by ${C.l}`);
@@ -243,7 +231,7 @@ function cust(){
   const facts=[['Owner',c.own],['Phone',`••••• ••${100+c.id*37%900}`],['Dark store',c.store],['SE',c.se?`<a href="SE.html#${encodeURIComponent(c.se)}">${c.se}</a>`:'<span class="bad">None</span>'],['Customer since',my(reg)],['KYC',c.id%9===4?'<span class="tag a">KYC pending</span>':'<span class="tag g">KYC done</span>'],...(c.se&&c.to===c.se?[['Previous SE','Manoj Tiwari']]:[])];
   $('#cv').innerHTML=`<nav class="ds-crumb" aria-label="Breadcrumb"><button id="bk">Customers</button><span aria-hidden="true">/</span><span aria-current="page">${c.n}</span></nav>
 <section class="ds-profile"><div class="ds-profile__acts">${contact(c,1)}</div><div class="ds-profile__main"><span class="ds-avatar ds-avatar--xl" aria-hidden="true">${c.n.split(' ').slice(0,2).map(x=>x[0]).join('')}</span><div class="ds-profile__who"><h1 class="ds-profile__name">${c.n}</h1><div class="ds-profile__tags">${stat(c)}${c.msg?'<span class="tag n">Messaged today</span>':''}</div></div></div><div class="ds-facts">${facts.map(x=>`<div class="ds-fact"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div></section>
-<section class="${A.length?'ds-attn':'card'}">${A.length?`<div class="ds-attn__head"><span class="ds-attn__box">${DS_WARN}</span><div><h2 class="ds-attn__title">Needs attention${A.length?`<span class="ds-badge ds-badge--critical">${A.length}</span>`:''}</h2><p class="ds-attn__sub">About this customer</p></div></div>`:'<div class="row sb"><h2>Next visit or call</h2></div>'}${A.length?`<div class="ds-attn__list">${A.map(x=>`<div class="ds-attn__item"><div class="ds-attn__text"><b>${x[0]}</b><span>${x[1]}</span></div></div>`).join('')}</div>`:''}<div class="row sb ${A.length?'ln':''}"><div class="row"><span class="b">Planned:</span>${on||'<span class="mu">no visit or call today or tomorrow</span>'}</div><div class="row">${c.se?`<button class="ds-btn ds-btn--sm" id="d2">Add to tomorrow’s calls</button><button class="ds-btn ds-btn--sm ds-btn--primary" id="d1">Send to ${f} now</button>`:'<button class="ds-btn ds-btn--sm ds-btn--primary" id="d3">Reassign</button>'}</div></div></section>
+<section class="${A.length?'ds-attn':'card'}">${A.length?`<div class="ds-attn__head"><span class="ds-attn__box">${DS_WARN}</span><div><h2 class="ds-attn__title">Needs attention${A.length?`<span class="ds-badge ds-badge--critical">${A.length}</span>`:''}</h2><p class="ds-attn__sub">About this customer</p></div></div>`:'<div class="row sb"><h2>Next visit or call</h2></div>'}${A.length?`<div class="ds-attn__list">${A.map(x=>`<div class="ds-attn__item"><div class="ds-attn__text"><b>${x[0]}</b><span>${x[1]}</span></div></div>`).join('')}</div>`:''}<div class="row sb ${A.length?'ln':''}"><div class="row"><span class="b">Planned:</span>${on||'<span class="mu">no visit or call today or tomorrow</span>'}</div><div class="row">${c.se?`<button class="ds-btn ds-btn--sm" id="d2">Add to tomorrow’s calls</button><button class="ds-btn ds-btn--sm ds-btn--primary" id="d1">Send to ${f} now</button>`:''}</div></div></section>
 <div class="kp">${kp('Average monthly GMV',c.o?K(c.v):'–',c.o?`${c.t} tier`:'No tier yet')}${kp('GMV, last 90 days',red(c,'g',K(c.g)),c.o?`Usual: ${K(c.v*3)}`:'No orders yet')}${kp('Orders this month',c.m,`So far: ${c.o}`)}${kp('Last order',red(c,'d',ago(c.d)),c.cy?`Usually every ${c.cy} days`:c.o?'Ordered once':'No orders yet')}${kp('Last visit',red(c,'lv',ago(c.lv)),`Last call: ${ago(c.lc).toLowerCase()}`)}</div>
 ${c.o?`<section class="card"><div><h2>Purchase trend</h2><div class="mu">GMV by month, last 12 months</div></div><div class="pg-scroll"><div class="ch"><div class="ax">${[4,3,2,1,0].map(n=>`<span>${axl(n*st)}</span>`).join('')}</div><div class="pl">${M.map((x,i)=>`<i class="${i===11?'now':''}" title="${MO[x.m]} ${x.y}: ${K(x.s)}" style="height:${Math.round(x.s*1000/(st*4)*160)}px"></i>`).join('')}</div><div class="mo">${M.map((x,i)=>`<span ${i===11?'class="now"':''}>${MO[x.m]}${i<2?` ’${x.y%100}`:''}</span>`).join('')}</div></div></div><div class="row"><span class="tag ${say2[0]}">${say2[1]}</span><span>${say2[2]}</span></div></section>
 <div class="two">${mix('Category mix','cat')}${mix('Brand mix','brand')}</div>
@@ -253,7 +241,7 @@ ${c.o?`<section class="card"><div><h2>Purchase trend</h2><div class="mu">GMV by 
   $('#hq').value=hf.q;$('#hq').oninput=e=>{hf.q=e.target.value;apg=0;hist()};$$('.hf').forEach(x=>x.onchange=()=>{hf[x.dataset.f]=x.value;apg=0;hist()});hist();
   $$('[data-pk]').forEach(x=>x.onchange=()=>{const k=x.dataset.pk;x.checked?pk.add(k):pk.delete(k);cust();$(`[data-pk="${k}"]`).focus()});
   $('#bk').onclick=()=>location.hash='all';
-  const go=(i,fn)=>{const e=$(i);if(e)e.onclick=()=>fn(e)};go('#d1',e=>now(e,[c]));go('#d2',e=>tom(e,[c]));go('#d3',e=>{c.to=c.to||SUG[0];reassign(e,[c])});go('#pi',e=>pitch(e,c));
+  const go=(i,fn)=>{const e=$(i);if(e)e.onclick=()=>fn(e)};go('#d1',e=>now(e,[c]));go('#d2',e=>tom(e,[c]));go('#pi',e=>pitch(e,c));
 }
 const gapNo=c=>c.cy||0;
 function pitch(from,c){const P=notb(c).filter(x=>pk.has(x[0])),w=P.map(x=>x[0]),f=fst(c.se);
@@ -261,7 +249,7 @@ function pitch(from,c){const P=notb(c).filter(x=>pk.has(x[0])),w=P.map(x=>x[0]),
   $('#mt').oninput=()=>$('#ok').disabled=!$('#mt').value.trim();done(()=>{c.ask=[...(c.ask||[]),...w];pk.clear();finish(`WhatsApp message sent to ${c.se}`);cust();$('#nb').scrollIntoView({block:'center'})})}
 // all 28 can also be given to one SE from Decisions; done on one page shows on the other (user, 29 Dec 2026)
 function route(){const h=decodeURIComponent(location.hash.slice(1)),m=h.match(/^c=(\d+)$/),was=cur;cur=m&&ALL[+m[1]]?+m[1]:null;shut();if(pop)shutPop();$('#cv').hidden=cur===null;$('#lv').hidden=cur!==null;
-  if(cur!==null){apg=0;pk.clear();Object.assign(hf,HF0);hs=['d',1];cust();scrollTo(0,0);document.title=ALL[cur].n}else{document.title='Customers';if(SE[h])F.se=[h];const fm=h.match(/^find=(.+)/);if(fm){F={};q=fm[1].toLowerCase();$('#q').value=fm[1]}draw();if(was!==null)scrollTo(0,listY);if(h==='reassign')setTimeout(()=>$('#ra').scrollIntoView({block:'start'}),60)}}
+  if(cur!==null){apg=0;pk.clear();Object.assign(hf,HF0);hs=['d',1];cust();scrollTo(0,0);document.title=ALL[cur].n}else{document.title='Customers';if(SE[h])F.se=[h];const fm=h.match(/^find=(.+)/);if(fm){F={};q=fm[1].toLowerCase();$('#q').value=fm[1]}draw();if(was!==null)scrollTo(0,listY);}}
 addEventListener('hashchange',route);
 // the CM's WhatsApp message to the customer, already written and editable
 function message(from,c){
@@ -269,14 +257,6 @@ function message(from,c){
   open(from,`Message ${c.own}`,`${c.n}, on WhatsApp`,`<label class="fd">Message<textarea id="mt">${hi+t}</textarea></label>`,'<button class="ds-btn ds-btn--primary" id="ok">Send on WhatsApp</button>');
   $('#mt').oninput=()=>$('#ok').disabled=!$('#mt').value.trim();
   done(()=>{c.msg=$('#mt').value.trim();const keep=new Set(sel);finish(`WhatsApp message sent to ${c.own}`);sel=keep;draw()})}
-function reassign(from,L){
-  const one=L.length===1,opt=OK.map(n=>`<option value="${n}" ${n===(one?L[0].to:SUG[0])?'selected':''}>${n}, ${cnt(n)} customers now</option>`).join(''),pick=dsSel(`<select id="newse" aria-label="New SE">${opt}</select>`,'pg-sel--field');
-  open(from,one?`Reassign ${L[0].n}`:`Reassign ${L.length} customers`,'From Manoj Tiwari, Okhla',`${one?`<label class="fd">New SE${pick}</label>`:`<div class="ds-choices" role="radiogroup" aria-label="How to reassign"><label class="ds-choice"><input type="radio" name="how" value="split" checked><span class="ds-choice__text"><b>Split between the suggested SEs</b></span></label><label class="ds-choice"><input type="radio" name="how" value="single"><span class="ds-choice__text"><b>Give all ${L.length} to one SE</b></span></label></div><label class="fd" id="pickw" hidden>New SE${pick}</label>`}<div id="after"></div><div class="mu">${one?'Joins':'They join'} the new SE’s beat plan from tomorrow.</div>`,`<button class="ds-btn ds-btn--primary" id="ok">Reassign${one?'':' '+L.length+' customers'}</button>`);
-  const split=()=>!one&&$('[name=how]:checked').value==='split',to=c=>split()?c.to:$('#newse').value;
-  const calc=()=>{const g=new Map();L.forEach(c=>g.set(to(c),(g.get(to(c))||0)+1));if(!one){$('#pickw').hidden=split();$('#pickw').style.display=split()?'none':''}
-    $('#after').innerHTML=`<div class="tw"><table class="t"><thead><tr>${['New SE','Customers now','Gets','After'].map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${[...g].map(([n,k])=>`<tr><th scope="row" class="b">${n}</th><td class="b">${cnt(n)}</td><td class="b">${k}</td><td class="b">${cnt(n)+k}</td></tr>`).join('')}</tbody></table></div>`};
-  $$('[name=how]').forEach(b=>b.onchange=calc);$('#newse').onchange=calc;calc();
-  done(()=>{const m=L.map(to);const Z=WF.mem('left')||{};Z.ids=Z.ids||{};L.forEach((c,i)=>{c.se=m[i];Z.ids[c.id]=m[i];rs.delete(c.id)});WF.mem('left',Z);if(!ALL.some(c=>!c.se))WF.mem('dec',{...(WF.mem('dec')||{}),[WF.LEFT.k]:'Reassigned'});if(F.se&&F.se.includes('No SE')&&!ALL.some(c=>!c.se))delete F.se;finish(one?`${L[0].n} reassigned to ${m[0]}`:`${L.length} customers reassigned`)})}
 let back;
 function open(from,t,s,b,ft){back=from;$('#pn').innerHTML=`${dsHead(t,s)}<div class="ds-ov-body bd">${b}</div>${ft?`<div class="ds-ov-foot">${ft}</div>`:''}`;$('#sc').hidden=$('#pn').hidden=false;$('#pn [data-x]').focus();$$('#pn [data-x]').forEach(x=>x.onclick=shut)}
 function shut(){$('#sc').hidden=$('#pn').hidden=true;back&&back.isConnected&&back.focus({preventScroll:true})}

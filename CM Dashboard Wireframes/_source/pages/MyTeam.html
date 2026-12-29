@@ -12,8 +12,6 @@
   <div class="ds-table-wrap" id="tb"></div>
 </section>
 
-<section class="ds-card"><div class="ds-card__head"><div><h2 class="ds-card__title">Leave requests <span class="ds-badge" id="lc">2</span></h2><p class="wf-sub" id="ls"></p></div></div>
-  <div class="ds-table-wrap" id="lv"></div></section>
 <script>
 /*SES*/
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],NAMES={r:'Behind',y:'Slightly behind',g:'On pace'};
@@ -72,15 +70,11 @@ function list(keep){
 const row=x=>`<tr data-go="${x.name}"><td>${who(x)}</td><td>${iss2(x)}</td><td>${vt(x,'retail',rs)}</td><td>${vt(x,'partnr',rs)}</td>${['orders','new','unique','reactivated'].map(k=>`<td>${vt(x,k)}</td>`).join('')}<td><span class="ds-acts"><button type="button" class="ds-icon-btn ds-icon-btn--sm" data-call="${x.name}" aria-label="Call ${x.name}" title="Call">${IC.p}</button><button type="button" class="ds-icon-btn ds-icon-btn--sm" data-wa="${x.name}" aria-label="WhatsApp ${x.name}" title="WhatsApp">${IC.c}</button></span></td></tr>`;
 function fills(){const o=(v,l,s)=>`<option value="${v}"${s?' selected':''}>${l}</option>`,S=(city?CITIES[city]:Object.values(CITIES).flat()).slice().sort();
   $('#fc').innerHTML=o('','City: All')+Object.keys(CITIES).map(c=>o(c,'City: '+c,c===city)).join('');$('#fs').innerHTML=o('','Dark store: All')+S.map(c=>o(c,'Dark store: '+c,c===store)).join('');
-  $('#fi').innerHTML=o('','Issues: All')+kinds.map((k,i)=>o(i,'Issues: '+k[0],String(i)===iss)).join('');$('#fh').innerHTML=o('','Cohort: All')+['Orange','Yellow','Blue','Green'].map(c=>o(c,'Cohort: '+c,c===coh)).join('');[['#fc',city],['#fs',store],['#fi',iss],['#fh',coh]].forEach(([s,v])=>$(s).classList.toggle('on',v!==''));lv()}
+  $('#fi').innerHTML=o('','Issues: All')+kinds.map((k,i)=>o(i,'Issues: '+k[0],String(i)===iss)).join('');$('#fh').innerHTML=o('','Cohort: All')+['Orange','Yellow','Blue','Green'].map(c=>o(c,'Cohort: '+c,c===coh)).join('');[['#fc',city],['#fs',store],['#fi',iss],['#fh',coh]].forEach(([s,v])=>$(s).classList.toggle('on',v!==''))}
 $('#fc').onchange=e=>{city=e.target.value;if(store&&city&&cityOf(store)!==city)store='';fills();list()};$('#fs').onchange=e=>{store=e.target.value;fills();list()};$('#fi').onchange=e=>{iss=e.target.value;fills();list()};
 $('#fh').onchange=e=>{coh=e.target.value;fills();list()};
-const LV=[['Karan Verma','12 to 13 Nov'],['Himanshu Yadav','16 Nov']];
-// City and Dark store filter the requests too (user, 29 Dec 2026)
-// a decided request leaves, with Undo, as on Home. Decisions made here, on Home or from the bell show in all three (user, 28 Dec 2026)
-const dec=n=>(WF.mem('dec')||{})['leave:'+n],lv=()=>{const all=LV.filter(l=>!dec(l[0])),at=store||city,L=all.filter(l=>here().some(x=>x.name===l[0]));$('#lc').textContent=L.length;$('#lc').hidden=!L.length;$('#ls').textContent=L.length?'Waiting for your decision':at?`Nothing waiting in ${at}`:'Nothing waiting for you';
-  $('#lv').innerHTML=L.length?`<table class="ds-table"><thead><tr><th style="width:42%">SE</th><th style="width:34%">Dates</th><th style="width:24%"></th></tr></thead><tbody>${L.map(([n,d])=>`<tr><td>${who(SES.find(x=>x.name===n))}</td><td>${d}</td><td><div class="wf-row" style="flex-wrap:nowrap"><button type="button" class="ds-btn ds-btn--sm" data-lv="Approved" data-n="${n}">Approve</button><button type="button" class="ds-btn ds-btn--sm" data-lv="Rejected" data-n="${n}">Reject</button></div></td></tr>`).join('')}</tbody></table>`:WF.empty('No leave requests waiting',all.length?`${all.length} from other places. Clear City and Dark store to see ${all.length===1?'it':'them'}.`:'You have decided everything here.','check');
-  $$('[data-lv]').forEach(b=>{const n=b.dataset.n,d=LV.find(l=>l[0]===n)[1],v=b.dataset.lv,set=()=>WF.answer('leave:'+n,v,`Leave ${v.toLowerCase()} for ${n}`);b.onclick=()=>v==='Approved'?WF.approve('leave',`${n} will be off ${d}.`,set):WF.reject('leave',`${n} asked for ${d} off.`,set)})};
+// leave is decided on the Decisions page only (user, 29 Dec 2026); an approved leave shows in the roster
+const dec=n=>(WF.mem('dec')||{})['leave:'+n];
 $$('[data-per]').forEach(b=>b.onclick=()=>{per=b.dataset.per;$$('[data-per]').forEach(x=>x.setAttribute('aria-pressed',x===b));const w=per==='This week',t=per==='Today'?'today’s':w?'this week’s':'this month’s';$('#hp').textContent=`How each SE is doing against ${t} target.`;list()});
 // weekly offs: each SE's own day (weekoff in roster.json, also used by Beat Plans, Calendar), and the leave already approved on a small line under it (user, 29 Dec 2026)
 const WEEK=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],away=x=>x.status==='leave'?['10 Nov','Tue']:x.name==='Karan Verma'&&dec(x.name)==='Approved'?['12 to 13 Nov','Thu','Fri']:x.leave&&(WF.mem('dec')||{})['cancel:'+x.name]!=='Approved'?[x.leave,{'12 Nov':'Thu','13 Nov':'Fri'}[x.leave]]:[];
@@ -98,6 +92,6 @@ $('#ros').onclick=()=>{const f={City:city,'Dark store':store},days=new Set(),L=W
 const upload=()=>{let f='';const L=WF.popup({t:'Upload roster',sub:'Weekly offs for each SE, as an Excel or CSV file',body:`<div class="ds-field"><span class="ds-label">File<span class="req">*</span></span><div class="wf-row"><button type="button" class="ds-btn" id="rf">Choose file</button><span class="t-small" id="rn">No file chosen</span></div></div>${WF.F.sel('For','w',['Week of 16 Nov','Week of 23 Nov'])}${WF.note('This replaces any roster already uploaded for that week.')}`,foot:WF.btn('Upload','data-ok','primary',0),ok:r=>{if(!f){$('#rn').textContent='Choose a file first';$('#rn').style.color='var(--color-danger-text)';return false}toast(`Roster uploaded for the ${WF.val(r,'w').toLowerCase().replace('nov','Nov')}`)}});
   $('#rf').onclick=()=>{const i=document.createElement('input');i.type='file';i.accept='.xlsx,.xls,.csv';i.onchange=()=>{f=i.files[0]?i.files[0].name:'';$('#rn').textContent=f||'No file chosen';$('#rn').style.color=''};i.click()}};
 {const m=decodeURIComponent(location.hash).match(/^#store=(.+)/);if(m&&cityOf(m[1]))store=m[1]}
-WF.team(()=>{list();lv()});fills();list();
+WF.team(()=>list());fills();list();
 </script>
 </div></main></div>
