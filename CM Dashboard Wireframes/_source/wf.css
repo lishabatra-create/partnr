@@ -88,7 +88,7 @@ button.ds-kpi { text-align: left; cursor: pointer; }
 .wf-nowrap { white-space: nowrap; }
 /* the full lists: the tab line reaches both sides of the card, and the last row ends at the card when there is no footer */
 .ds-card > #kinds { width: auto; overflow-x: auto; scrollbar-width: none; }
-.ds-table-wrap:has(+ .ds-tfoot[hidden]) { margin-bottom: calc(-1 * var(--space-16)); border-radius: 0 0 calc(var(--radius-control) - 1px) calc(var(--radius-control) - 1px); }
+:not(.wf-bare) > .ds-table-wrap:has(+ .ds-tfoot[hidden]) { margin-bottom: calc(-1 * var(--space-16)); border-radius: 0 0 calc(var(--radius-control) - 1px) calc(var(--radius-control) - 1px); }
 /* an SE in Home's Needs attention: name and time left, issues, then the buttons and the nudges sent (user, 29 Dec 2026) */
 .wf-case { flex-direction: column; align-items: stretch; gap: var(--space-16); }
 #decisions .wf-case { gap: var(--space-8); }  /* only a heading above the buttons (user, 29 Dec 2026) */
@@ -171,8 +171,12 @@ th[aria-sort="other"] { color: var(--color-text-brand); }
 /* a page with one table (user, 29 Dec 2026): header, tabs and table are three parts, 24 apart, with no card. Search and filters are one row in the header */
 .wf-bare > .ds-tabs, .wf-bare > #kinds { margin: 0 0 var(--space-24); padding: 0; }
 .wf-quad + .wf-bare { margin-top: var(--space-8); }
-.wf-bare > .ds-table-wrap { margin: 0; }
-.wf-bare > .ds-tfoot { padding: var(--space-12) var(--space-16); }
+/* the table is a card: the same stroke, corners and white as every card, with the pages inside it (user, 29 Dec 2026; it had no card) */
+.wf-bare > .ds-table-wrap { margin: 0; background: var(--color-surface); border: 1px solid var(--color-border-card); border-radius: var(--radius-control); }
+.wf-bare > .ds-table-wrap:has(+ .ds-tfoot:not([hidden]):not(:empty)) { border-bottom: 0; border-radius: var(--radius-control) var(--radius-control) 0 0; }
+.wf-bare > .ds-tfoot:not(:empty) { padding: var(--space-12) var(--space-16); background: var(--color-surface); border: 1px solid var(--color-border-card); border-top-color: var(--color-border-subtle); border-radius: 0 0 var(--radius-control) var(--radius-control); }
+.wf-bare > .ds-tfoot:empty { padding: 0; }
+.wf-bare .ds-table > tbody > tr:last-child > td { border-bottom: 0; }
 .ds-head .wf-find { flex: none; width: 240px; }
 @media (max-width: 640px) { .ds-head__controls:has(> .wf-find) { width: 100%; } .ds-head .wf-find { flex: 1 1 200px; width: auto; } .wf-bare > .ds-tabs { overflow-x: auto; scrollbar-width: none; } .wf-bare > .ds-tabs > button { flex: none; white-space: nowrap; margin-bottom: 0; } }
 /* 24 under the tabs on Home too (user, 29 Dec 2026) */
