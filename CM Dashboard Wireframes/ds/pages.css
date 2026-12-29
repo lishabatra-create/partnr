@@ -228,6 +228,11 @@
 
 /* Search box = .ds-search (width set where it is used) */
 #c .ds-search, .po .ds-search { flex: none; max-width: 100%; }
+/* My Team: search and filters beside the card title, on their own lines when there is no room */
+#c .pg-find { flex-wrap: wrap; }
+#c .pg-find > .ds-search { width: 240px; }
+@media (max-width: 1100px) { #c .ds-card__head:has(> .pg-find) { flex-wrap: wrap; } }
+@media (max-width: 640px) { #c .pg-find, #c .pg-find > .ds-search { width: 100%; } }
 .po .ds-search > svg { position: absolute; left: var(--space-12); top: 50%; transform: translateY(-50%); width: var(--size-icon-lg); height: var(--size-icon-lg); color: var(--color-icon-primary); pointer-events: none; }
 
 /* Side sheet and pop-up: .ds-sheet / .ds-popup with .ds-ov-head, .ds-ov-body, .ds-ov-foot */
