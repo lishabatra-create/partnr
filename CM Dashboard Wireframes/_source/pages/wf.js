@@ -399,11 +399,13 @@ const counts = () => { const all = { city: FL.city, store: FL.store, cohort: FL.
 // the filters picked on Home go along to a full list
 const carry = k => mem('carry', { city: [...FL.city], store: [...FL.store], ...k }), carried = () => { const c = mem('carry'); mem('carry', null); if (!c) return {}; c.city.forEach(x => FL.city.add(x)); c.store.forEach(x => FL.store.add(x)); $$('[data-chip]').forEach(chipText); return c };
 
-/* ---------- notifications: only SEs with no activity for 4 hours, replies to the CM’s nudges and requests, newest first; a handled one leaves the list (user, 28 Dec 2026) ---------- */
-// key, icon, title, who, time, dates of a leave
-const NEWS = [['se:Neha Verma', 'user', 'No activity for 4 hours', 'Neha Verma, Okhla', '15:30'] /* the 4 hour alert in Settings; an SE at 2 hours only gets the automatic nudge */,
-  ...MINE_.map(([n, , , [at, re]]) => ['rp:' + n, 'chat', `${n} replied`, re, at]),
-  ...REQ.filter(r => r.at >= 0).map(r => [r.k, r.i, r.t, `From ${from_(r)}`, clock(r.at)])].sort((a, b) => b[4].localeCompare(a[4])); // today's requests are the ones in Decisions
+/* ---------- notifications: only SEs' replies to the CM and messages from the VP, newest first (user, 30 Dec 2026). SEs with no activity and requests have their own counts in the side menu ---------- */
+// messages from the VP: only to read, nothing opens from them
+const VPM = [{ k: 'price', t: 'New price from Wed 11 Nov', s: 'Partnr 20W40 oil, 1 L goes from ₹299 to ₹285. Make sure every SE knows it.', at: '15:00' },
+  { k: 'new', t: 'Behind on new customers', s: 'Your cluster is behind on new customers today. Push first orders before 18:00.', at: '13:00' },
+  { k: 'offer', t: 'Welcome back offer ends on 15 Nov', s: 'Make sure every inactive customer hears about it this week.', at: '11:30' }];
+// key, icon, title, second line, time
+const NEWS = [...MINE_.map(([n, , , [at, re]]) => ['rp:' + n, 'chat', `${n} replied`, re, at]), ...VPM.map(m => ['vp:' + m.k, 'user', m.t, 'From Meera Kapoor, VP of Sales', m.at])].sort((a, b) => b[4].localeCompare(a[4]));
 // automatic nudges with no action today: SE, how many, the last one, its time
 const SYS = (() => { const no = ['10:30', '11:30', '12:30', '14:00'].map(t => [t, 'Not checked in']); return [['Aarti Rana', no], ['Rakesh Yadav', no], ['Shalini Sehrawat', no], ['Neha Verma', [['13:25', 'No activity for 2 hours'], ['14:30', 'Calls behind plan'], ['15:30', 'No activity for 4 hours']]], ['Ritu Khan', [['12:30', 'Calls behind plan'], ['14:45', 'Calls behind plan'], ['15:50', 'No activity for 2 hours']]],
   ...['Aakash Jain', 'Prateek Jain', 'Ravi Chauhan'].map(n => [n, [['13:45', 'Calls behind plan'], ['14:45', 'Calls behind plan']]]), ...['Sunil Chauhan', 'Vikas Kapoor'].map(n => [n, [['13:45', 'Behind retail target'], ['14:45', 'Behind retail target']]])].map(([n, A]) => [n, A.length, A.at(-1)[1], A.at(-1)[0], A]) })();
@@ -411,13 +413,13 @@ let bell = null;
 const seen = () => mem('seen') || NEWS.filter(x => x[4] <= '14:00').map(x => x[0]);
 // nothing later than the page's own time, so Morning briefing doesn't show the afternoon
 const newsNow = () => { const at = nowAt(), old = seen();
-  return NEWS.filter(x => x[4] <= at && (x[0].startsWith('se:') ? !gone.has(x[0].slice(3)) : !decided(x[0]))).map(x => ({ k: x[0], i: x[1], t: x[2], s: x[3], at: x[4], fresh: !old.includes(x[0]) })) };
+  return NEWS.filter(x => x[4] <= at).map(x => ({ k: x[0], i: x[1], t: x[2], s: x[3], at: x[4], fresh: !old.includes(x[0]) })) };
 // the red count on the bell: only what came in since the list was last opened
 const news = () => { counts(); if (!bell) return; const n = newsNow().filter(x => x.fresh).length; $('.ds-badge', bell)?.remove(); if (n) bell.insertAdjacentHTML('beforeend', `<span class="ds-badge ds-badge--critical" aria-hidden="true">${n}</span>`); bell.setAttribute('aria-label', n ? `Notifications, ${n} new` : 'Notifications') };
 const bellMenu = () => { if (again(bell)) return; const A = newsNow(), row = x => `<button type="button" class="ds-pmenu__item" role="menuitem" data-k="${x.k}">${ic(x.i)}${two(x.t, x.s)}<span class="t-small">${x.at}</span></button>`, part = (t, L) => L.length ? `<div class="ds-pmenu__label">${t}</div>${L.map(row).join('')}` : '', a = part('New', A.filter(x => x.fresh)), b = part('Earlier today', A.filter(x => !x.fresh));
-  const el = mk('ds-pmenu wf-menu wf-news', A.length ? a + (a && b ? '<div class="ds-pmenu__sep"></div>' : '') + b : empty('Nothing new', 'SEs with no activity, replies and requests will show here.', 'bell'), A.length ? 'menu' : 'dialog'); el.setAttribute('aria-label', 'Notifications'); el.tabIndex = -1; drop(bell, el, { right: 1 });
+  const el = mk('ds-pmenu wf-menu wf-news', A.length ? a + (a && b ? '<div class="ds-pmenu__sep"></div>' : '') + b : empty('Nothing new', 'Replies from your SEs and messages from your VP will show here.', 'bell'), A.length ? 'menu' : 'dialog'); el.setAttribute('aria-label', 'Notifications'); el.tabIndex = -1; drop(bell, el, { right: 1 });
   mem('seen', [...new Set([...seen(), ...A.map(x => x.k)])]); news();
-  $$('[data-k]', el).forEach(b => b.onclick = () => { const k = b.dataset.k; shutMenu(1); k.startsWith('se:') ? pick(k.slice(3)) : k.startsWith('rp:') ? location.href = 'Nudges.html#replies' : request(k) }); ($('button', el) || el).focus({ preventScroll: true }) };
+  $$('[data-k]', el).forEach(b => b.onclick = () => { const k = b.dataset.k; shutMenu(1); location.href = k.startsWith('rp:') ? 'Nudges.html#replies' : 'Nudges.html#vp' }); ($('button', el) || el).focus({ preventScroll: true }) };
 
 const P = {};
 // the team's week and month are the SEs' own figures added up (user, 29 Dec 2026): [so far, target]. i: 0 retail, 1 Partnr, 2 orders, 3 new, 4 unique, 5 reactivated.
@@ -688,16 +690,10 @@ P.Nudges = () => { carried(); const K = $$('#nk .ds-kpi'), all = () => nudges_()
   const draw = () => { const V = [all().length, new Set(all().map(x => x.n)).size, many().length, waits().length], of = ['', `/ ${mine().filter(x => x.status !== 'leave').length}`, V[2] === 1 ? 'SE' : 'SEs', V[3] === 1 ? 'SE' : 'SEs']; K.forEach((k, i) => { $('.ds-kpi__num', k).textContent = N(V[i]); const o = $('.ds-kpi__of', k); if (o) o.textContent = of[i]; if (k.dataset.grp) k.setAttribute('aria-pressed', FL.grp.has(k.dataset.grp)) }); list_() };
   K.filter(k => k.dataset.grp).forEach(k => k.onclick = () => { const on = FL.grp.has(k.dataset.grp); FL.grp.clear(); if (!on) FL.grp.add(k.dataset.grp); refilter('grp') });
   $('#nudge-ses').onclick = () => nudge([]);
-  // From your VP (user, 30 Dec 2026; as on the old dashboard's Nudges page). A message leaves once the CM has read it, and the section goes with the last one. The new price is also a decision, so it opens that page
-  const vb = $('#vp'), VPM = [{ k: 'scheme', t: 'Confirm the new price is briefed', s: 'Partnr 20W40 oil, 1 L is ₹285 from Wed 11 Nov. Make sure every SE knows it.', at: '15:00' },
-    { k: 'new', t: 'Behind on new customers', s: 'Your cluster is behind on new customers today. Push first orders before 18:00.', at: '13:00', to: 'Customers behind target', who: x => x.status === 'in' && x.new[0] < x.new[1] },
-    { k: 'offer', t: 'Welcome back offer ends on 15 Nov', s: 'Make sure every inactive customer hears about it this week.', at: '11:30', to: 'Offer to share', who: x => x.status !== 'leave' }];
-  const vps = () => { const read = mem('vpRead') || [], sent = mem('vpSent') || [], V = VPM.filter(m => m.at <= nowAt() && (m.to ? !read.includes(m.k) : !decided(m.k))); vb.hidden = !V.length; $('.ds-badge', vb).textContent = V.length;
-    $('[data-l]', vb).innerHTML = V.map(m => `<div class="ds-attn__item wf-case"><div class="ds-attn__text"><b>${m.t}</b><span>${m.s}</span></div><div class="wf-ends"><div class="wf-row">${m.to ? (sent.includes(m.k) ? tag('Nudged', 'g') : btn('Nudge SEs', `data-vn="${m.k}"`)) + btn('Got it', `data-vr="${m.k}"`) : btn('Review', 'data-vd')}</div><span class="t-small">${m.at}</span></div></div>`).join('');
-    const of = k => VPM.find(m => m.k === k); $$('[data-vd]', vb).forEach(b => b.onclick = () => request('scheme'));
-    $$('[data-vn]', vb).forEach(b => b.onclick = () => { const m = of(b.dataset.vn); nudge(SES.filter(m.who).map(x => x.name), { items: [[m.to, ABOUT[m.to]]], done: () => { mem('vpSent', [...sent, m.k]); vps(); draw() } }) });
-    $$('[data-vr]', vb).forEach(b => b.onclick = () => { const k = b.dataset.vr; mem('vpRead', [...read, k]); vps(); toast('Meera Kapoor can see that you read it', { undo: () => { mem('vpRead', (mem('vpRead') || []).filter(x => x !== k)); vps() } }) }) };
-  vps(); addEventListener('hashchange', () => location.reload());
+  // From your VP (user, 30 Dec 2026): today's messages, only to read
+  const vb = $('#vp'), V = VPM.filter(m => m.at <= nowAt()); vb.hidden = !V.length; $('.ds-badge', vb).textContent = V.length;
+  $('[data-l]', vb).innerHTML = V.map(m => `<div class="ds-attn__item wf-case"><div class="ds-attn__text"><b>${m.t}</b><span>${m.s}</span></div><span class="t-small">${m.at}</span></div>`).join('');
+  addEventListener('hashchange', () => location.reload());
   const f = onFilter; onFilter = () => { f(); draw() }; team(draw); draw() };
 
 /* ================= BEAT PLANS, LIVE ================= */
