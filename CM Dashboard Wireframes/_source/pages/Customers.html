@@ -249,8 +249,8 @@ ${c.o?`<section class="card"><div><h2>Purchase trend</h2><div class="mu">GMV by 
 }
 const gapNo=c=>c.cy||0;
 function pitch(from,c){const P=notb(c).filter(x=>pk.has(x[0])),w=P.map(x=>x[0]),f=fst(c.se);
-  open(from,`Ask ${c.se} to pitch`,`About ${c.n}, on WhatsApp`,`<div class="tw"><table class="t"><thead><tr><th scope="col">To pitch</th><th scope="col">Similar shops that buy it</th><th scope="col">Could add per month</th></tr></thead><tbody>${P.map(x=>`<tr><th scope="row" class="b">${x[0]}</th><td>${x[2]} of 10</td><td>About <span class="n">${K(could(c,x))}</span></td></tr>`).join('')}</tbody></table></div><label class="fd">Message<textarea id="mt">Hi ${f}, ${c.n} does not buy ${w.length>1?w.slice(0,-1).join(', ')+' or '+w.at(-1):w[0]} from us yet, but similar shops nearby do. Please pitch ${w.length>1?'these':'this'} in your next visit or call and ask for an order. It could add about ${K(gain(c,P))} a month.</textarea></label>`,'<button class="ds-btn ds-btn--primary" id="ok">Send on WhatsApp</button>');
-  $('#mt').oninput=()=>$('#ok').disabled=!$('#mt').value.trim();done(()=>{c.ask=[...(c.ask||[]),...w];pk.clear();finish(`WhatsApp message sent to ${c.se}`);cust();$('#nb').scrollIntoView({block:'center'})})}
+  WF.popup({t:`Ask ${c.se} to pitch`,sub:`About ${c.n}, on WhatsApp`,body:WF.table([['To pitch',34],['Similar shops that buy it',36],['Could add per month',30]],P.map(x=>[`<b>${x[0]}</b>`,`${x[2]} of 10`,`About ${K(could(c,x))}`]))+WF.F.area('Message','m',`Hi ${f}, ${c.n} does not buy ${w.length>1?w.slice(0,-1).join(', ')+' or '+w.at(-1):w[0]} from us yet, but similar shops nearby do. Please pitch ${w.length>1?'these':'this'} in your next visit or call and ask for an order. It could add about ${K(gain(c,P))} a month.`,'req'),foot:WF.btn('Send on WhatsApp','data-ok','primary',0),
+    ok:()=>{c.ask=[...(c.ask||[]),...w];pk.clear();finish(`WhatsApp message sent to ${c.se}`);cust();$('#nb').scrollIntoView({block:'center'})}})}
 // all 28 can also be given to one SE from Decisions; done on one page shows on the other (user, 29 Dec 2026)
 function route(){const h=decodeURIComponent(location.hash.slice(1)),m=h.match(/^c=(\d+)$/),was=cur;cur=m&&ALL[+m[1]]?+m[1]:null;shut();if(pop)shutPop();$('#cv').hidden=cur===null;$('#lv').hidden=cur!==null;
   if(cur!==null){apg=0;pk.clear();Object.assign(hf,HF0);hs=['d',1];cust();scrollTo(0,0);document.title=ALL[cur].n}else{document.title='Customers';if(SE[h])F.se=[h];const fm=h.match(/^find=(.+)/);if(fm){F={};q=fm[1].toLowerCase();$('#q').value=fm[1]}draw();if(was!==null)scrollTo(0,listY);}}
@@ -258,9 +258,8 @@ addEventListener('hashchange',route);
 // the CM's WhatsApp message to the customer, already written and editable
 function message(from,c){
   const hi=`Hi ${fst(c.own)}, `,b=buys(c).slice(0,2).map(x=>x.toLowerCase()).join(' or '),t=!c.o?'you can place your first order in the Partnr app any time. Tell us what parts you need and we will help.':c.s==='i'?`we have not had an order from you for ${c.d} days. Is anything wrong with price, stock or delivery? Reply here and we will help.`:c.fl.includes('k')?`it has been ${c.d} days since your last order. Do you need ${b}? You can order in the app.`:`do you need ${b} this week? You can order in the app.`;
-  open(from,`Message ${c.own}`,`${c.n}, on WhatsApp`,`<label class="fd">Message<textarea id="mt">${hi+t}</textarea></label>`,'<button class="ds-btn ds-btn--primary" id="ok">Send on WhatsApp</button>');
-  $('#mt').oninput=()=>$('#ok').disabled=!$('#mt').value.trim();
-  done(()=>{c.msg=$('#mt').value.trim();const keep=new Set(sel);finish(`WhatsApp message sent to ${c.own}`);sel=keep;draw()})}
+  WF.popup({t:`Message ${c.own}`,sub:`${c.n}, on WhatsApp`,body:WF.F.area('Message','m',hi+t,'req'),foot:WF.btn('Send on WhatsApp','data-ok','primary',0),
+    ok:r=>{c.msg=WF.val(r,'m');const keep=new Set(sel);finish(`WhatsApp message sent to ${c.own}`);sel=keep;draw()}})}
 let back;
 function open(from,t,s,b,ft){back=from;$('#pn').innerHTML=`${dsHead(t,s)}<div class="ds-ov-body bd">${b}</div>${ft?`<div class="ds-ov-foot">${ft}</div>`:''}`;$('#sc').hidden=$('#pn').hidden=false;$('#pn [data-x]').focus();$$('#pn [data-x]').forEach(x=>x.onclick=shut)}
 function shut(){$('#sc').hidden=$('#pn').hidden=true;back&&back.isConnected&&back.focus({preventScroll:true})}

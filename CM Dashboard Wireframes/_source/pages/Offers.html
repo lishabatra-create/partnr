@@ -65,7 +65,7 @@ function draw(){
   const L=O.filter(o=>(!F.st||o.st===F.st)&&rows(o).length);
   $('#v').innerHTML=needBox(L)+(GR.map((h,g)=>{const G=L.filter(o=>o.g===g);return G.length?`<section class="card"><h2>${h}</h2><div class="tw"><table class="t" style="min-width:1080px;table-layout:fixed"><colgroup>${W.map(w=>`<col style="width:${w}%">`).join('')}</colgroup><thead><tr>${['Offer','Who it is for','Status','Dates','Customers','Told','Used','Sales','SE incentive'].map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${G.map(row).join('')}</tbody></table></div></section>`:''}).join('')||`<section class="card">${dsEmpty('No offers match','Pick another status, city or dark store.')}</section>`);
   // Review opens the SEs who are behind, already ticked. Brief SEs goes straight to the message
-  $$('[data-need]').forEach(b=>b.onclick=()=>{const o=O[b.dataset.need];show(o,b,'se');(o.st==='soon'?freeAll(o):freeLow(o)).forEach(i=>PK.add(i));if(o.st==='soon')preview();else{panel();$('#pn [data-x]').focus()}});
+  $$('[data-need]').forEach(b=>b.onclick=()=>{const o=O[b.dataset.need];show(o,b,'se');(o.st==='soon'?freeAll(o):freeLow(o)).forEach(i=>PK.add(i));panel();if(o.st==='soon')preview();else $('#pn [data-x]').focus()});
   $$('tr[data-o]').forEach(r=>r.onclick=e=>{if(!e.target.closest('a'))show(O[r.dataset.o],e.target.closest('button')||$('[data-vw]',r),e.target.closest('[data-cu]')?'cu':'se')});
 }
 $('#ft').onchange=e=>{F.st=e.target.value;draw()};$('#fc').onchange=e=>{F.c=e.target.value;if(F.c&&!CITY[F.c].includes(F.s))F.s='';draw()};$('#fs').onchange=e=>{F.s=e.target.value;draw()};
@@ -110,9 +110,8 @@ function ses(o,sub,top){
 // check the message, then send
 function preview(){
   const o=cur,G=[...PK].sort((a,b)=>o.se[a][1]/o.se[a][0]-o.se[b][1]/o.se[b][0]),x=G[0],n=G.length,[a,t]=o.se[x],soon=o.st==='soon';
-  frame(soon?'Preview message':'Preview nudge',o.n,`<div class="ds-sec"><span class="ds-sec__title">To</span><span>${G.slice(0,3).map(i=>SE[i].n).join(', ')}${n>3?` and ${n-3} more`:''}</span></div><label class="fd">Message in the SE app<textarea id="mt" rows="7">${soon?`${o.msg} Please start telling your customers from Monday.`:`${o.msg} It ends on ${o.end}. Please tell the rest of your customers today.${o.inc?` Yellow cohort: ${o.inc.replace('for winning','if you win')}.`:''}`}</textarea></label><div class="ds-note"><b>Added for each SE, for example ${fst(SE[x].n)}</b><div>${soon?`${pl(a,'customer')} can use this offer.`:`You have told ${t} of ${a} customers. ${a-t} still to tell.`}</div></div>`,'<button class="ds-btn" id="bk">Back</button><button class="ds-btn ds-btn--primary" id="sd">'+(soon?'Send message':'Send nudge')+'</button>');
-  $('#mt').oninput=()=>$('#sd').disabled=!$('#mt').value.trim();$('#bk').onclick=()=>{panel();$('#go').focus()};
-  $('#sd').onclick=()=>{G.forEach(i=>(ND[o.n]||(ND[o.n]=new Set())).add(i));keep();PK.clear();panel();draw();$('#pn [data-x]').focus();toast(`${soon?'Message':'Nudge'} sent to ${n===1?SE[x].n:pl(n)}`)};$('#mt').focus()}
+  WF.popup({t:soon?'Message to SEs':n===1?`Nudge ${SE[x].n}`:`Nudge ${pl(n)}`,sub:o.n,body:`<div class="ds-field"><span class="ds-label">To</span><span class="t-body">${G.slice(0,3).map(i=>SE[i].n).join(', ')}${n>3?` and ${n-3} more`:''}</span></div>`+WF.F.area('Message in the SE app','m',`${soon?`${o.msg} Please start telling your customers from Monday.`:`${o.msg} It ends on ${o.end}. Please tell the rest of your customers today.${o.inc?` Yellow cohort: ${o.inc.replace('for winning','if you win')}.`:''}`}`,'req')+WF.note(`<b>Added for each SE, for example ${fst(SE[x].n)}</b><div>${soon?`${pl(a,'customer')} can use this offer.`:`You have told ${t} of ${a} customers. ${a-t} still to tell.`}</div>`),foot:WF.btn(soon?'Send message':'Send nudge','data-ok','primary',0),
+    ok:()=>{G.forEach(i=>(ND[o.n]||(ND[o.n]=new Set())).add(i));keep();PK.clear();panel();draw();$('#pn [data-x]').focus();toast(`${soon?'Message':'Nudge'} sent to ${n===1?SE[x].n:pl(n)}`)}})}
 draw();
 </script>
 </div></main></div>
