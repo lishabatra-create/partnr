@@ -163,8 +163,10 @@ const ABOUT = { 'Visits behind plan': 'Your visits are behind today’s plan. Pl
 const askDone = (t, ph, cb, safe) => popup({ t, sub: `${safe ? 'Safety incident. Your' : 'Your'} remarks are saved in your activity log.`, body: F.area('Remarks', 'm', '', safe ? 'req' : 'opt', ph), foot: btn('Mark done', 'data-ok', 'primary', 0), ok: r => cb(val(r, 'm')) });
 const caseDone = cb => askDone('Mark this problem as done?', 'For example: spoke to the SEs, nothing to correct', cb), caseLog = t => `Problem marked as done: ${t}`;
 function nudge(names, { msg = '', about = 'Choose a topic', done } = {}) {
-  const L = popup({ t: names.length === 1 ? `Nudge ${names[0]}` : 'Send a nudge', sub: names.length === 1 ? S[names[0]].store : 'Goes to the SE app', body: F.ses('SEs', names) + F.sel('What is it about?', 'a', Object.keys(ABOUT), about) + `<div class="ds-form-2">${F.sel('Priority', 'p', ['High', 'Normal'])}${F.sel('Expires', 'x', ['In 4 hours', 'End of today', 'Tomorrow, 18:30'])}</div>` + F.area('Message', 'm', msg || (names.length === 1 ? message(names[0]) : ''), 'req', 'Write what they should do'), foot: '<span class="note">Sent in the SE app</span>' + btn('Send nudge', 'data-ok', 'primary', 0),
+  const L = popup({ t: names.length === 1 ? `Nudge ${names[0]}` : 'Nudge SEs', sub: names.length === 1 ? S[names[0]].store : 'Goes to the SE app', body: F.ses('SEs', names) + F.sel('What is it about?', 'a', Object.keys(ABOUT), about) + `<div class="ds-form-2">${F.sel('Priority', 'p', ['High', 'Normal'])}${F.sel('Expires', 'x', ['In 4 hours', 'End of today', 'Tomorrow, 18:30'])}</div>` + F.area('Message', 'm', msg || (names.length === 1 ? message(names[0]) : ''), 'req', 'Write what they should do'), foot: '<span class="note">Sent in the SE app</span>' + btn('Send nudge', 'data-ok', 'primary', 0),
     ok: r => { const s = sesOf(r), a = val(r, 'a'), m = val(r, 'm'); mem('sent', [...(mem('sent') || []), ...s.map(n => ({ n, at: nowAt(), t: ABOUT[a] ? a : 'Message from you', m }))]); s.forEach(n => acted(n, 'nudge', m)); home?.redo(); toast(`Nudge sent to ${s.length === 1 ? s[0] : pl(s.length)}`); done && done(s) } });
+  // picking from everyone: no nudge to an SE on leave or with a safety incident
+  if (!names.length) { const who = $('[data-ses]', L.box); who.dataset.can = JSON.stringify(SES.filter(x => x.status !== 'leave' && !unsafe(x.name)).map(x => x.name)); who.insertAdjacentHTML('afterend', '<span class="ds-help">SEs on leave or with a safety incident can’t be picked.</span>') }
   if (about === 'Choose a topic') $('[data-f=a]', L.box).classList.add('is-empty'); let auto = $('[data-f=m]', L.box).value;
   $('[data-f=a]', L.box).addEventListener('change', e => { e.currentTarget.classList.remove('is-empty'); const m = $('[data-f=m]', L.box); if (m.value === auto) { auto = m.value = ABOUT[e.currentTarget.dataset.v]; m.dispatchEvent(new Event('input')) } });
 }
@@ -225,14 +227,14 @@ function search() {
 }
 
 /* ---------- filter chips and period buttons ---------- */
-const FL = { city: new Set, store: new Set, cohort: new Set, issues: new Set, status: new Set, placed: new Set, flag: new Set, pattern: new Set, se: new Set, outcome: new Set, due: new Set, type: new Set, resp: new Set, by: new Set, day: new Set }, count = f => { const m = {}; SES.forEach(x => m[f(x)] = (m[f(x)] || 0) + 1); return m };
+const FL = { city: new Set, store: new Set, cohort: new Set, issues: new Set, status: new Set, placed: new Set, flag: new Set, pattern: new Set, se: new Set, outcome: new Set, due: new Set, type: new Set, resp: new Set, by: new Set, grp: new Set, day: new Set }, count = f => { const m = {}; SES.forEach(x => m[f(x)] = (m[f(x)] || 0) + 1); return m };
 const KIND = [['Not checked in', /Not checked in|Absent/], ['No activity', /No activity/], ['Visits behind', /^Visits \d/], ['Calls behind', /^Calls \d/i], ['Priority visits missed', /priority/], ['Suspicious activity', /(in|under) 5 minutes/], ['No issues', null]];
 // why an order needs a look: the same orders as in the alerts above the list (user, 29 Dec 2026)
 const FLAG = { burst: ['Many in 5 minutes', 'y'], problem: ['Problem open', 'r'], large: ['Large, cancelled', 'r'], repeat: ['Repeat cancellation', 'y'] };
 const OPT = {
   city: () => { const m = count(x => cityOf(x.store)); return Object.keys(CITIES).map(c => [c, c, pl(m[c])]) }, store: () => { const m = count(x => x.store); return Object.keys(CITIES).filter(c => !FL.city.size || FL.city.has(c)).flatMap(c => CITIES[c]).sort().map(s => [s, s, pl(m[s])]) },
   cohort: () => { const m = count(x => x.cohort); return ['Orange', 'Yellow', 'Blue', 'Green'].map(c => [c, c, String(m[c])]) }, issues: () => KIND.map(k => [k[0], k[0]]), status: () => ['Order placed', 'Out for delivery', 'Delivered', 'Cancelled', 'Returned'].map(x => [x, x]), placed: () => ['On a visit', 'On a call', 'In the app'].map(x => [x, x]), flag: () => Object.values(FLAG).map(f => [f[0], f[0]]), pattern: () => ['Order not asked for', 'Product not pitched', 'App not opened'].map(x => [x, x]),
-  due: () => ['Overdue', 'Under 4 hours', 'Over 4 hours'].map(x => [x, x]), type: () => [...new Set(REQ.map(x => x.type))].map(x => [x, x]), resp: () => ['Acted on', 'No action yet'].map(x => [x, x]), by: () => ['System', 'You'].map(x => [x, x])
+  due: () => ['Overdue', 'Under 4 hours', 'Over 4 hours'].map(x => [x, x]), type: () => [...new Set(REQ.map(x => x.type))].map(x => [x, x]), resp: () => ['Acted on', 'No action yet'].map(x => [x, x]), by: () => ['System', 'You'].map(x => [x, x]), grp: () => ['Nudged 3+ times', 'Waiting for you'].map(x => [x, x])
 };
 let onFilter = () => { }, period = '';
 const inF = x => (!FL.city.size || FL.city.has(cityOf(x.store))) && (!FL.store.size || FL.store.has(x.store)) && (!FL.cohort.size || FL.cohort.has(x.cohort)), mine = () => SES.filter(inF), filtered = () => FL.city.size || FL.store.size;
@@ -386,10 +388,7 @@ P.Main = () => {
   $$('button', tabs_).forEach(b => b.onclick = () => { kind = b.dataset.k; show(); b.scrollIntoView({ block: 'nearest', inline: 'nearest' }) });
   // decisions: the 3 with the nearest deadline. A decided one leaves and the next moves up (user, 28 Dec 2026)
   const dt = $('#decisions'), dl = $('[data-l]', dt), decide = () => { const V = waiting(), b = $('.ds-badge', dt); b.textContent = V.length; b.hidden = !V.length; dl.className = 'ds-attn__list'; dl.innerHTML = V.slice(0, 3).map(r => `<div class="ds-attn__item wf-case" data-dec="${r.k}"><div class="ds-attn__text"><b>${head_(r)}</b></div><div class="wf-ends"><div class="wf-row">${reqBtns()}</div>${dueTag(r.at)}</div></div>`).join('') || empty('No decisions waiting', filtered() ? 'In the city or dark store you picked.' : 'You have decided everything here.', 'check'); $$('[data-dec]', dl).forEach((e, i) => wireReq(e, V[i])) };
-  // what the system already did: one line, and the nudge log behind it
-  const lg = $('#log'), sys = () => { const L = nudges_().filter(x => x.by === 'System' && inF(S[x.n])); $('.ds-group > span', lg).textContent = `${pl(L.length, 'nudge')} sent, ${L.filter(x => x.r === 'No action yet').length} with no action yet` };
-  lg.setAttribute('role', 'link'); rowGo(lg, () => { carry(); location.href = url('Nudges') });
-  $$('[data-to]').forEach(a => a.addEventListener('click', () => carry(a.dataset.to === 'Needs' ? { kind } : {}))); team(() => { show(); decide(); sys() });
+  $$('[data-to]').forEach(a => a.addEventListener('click', () => carry(a.dataset.to === 'Needs' ? { kind } : {}))); team(() => { show(); decide() });
   // products that dropped: one row per product, with the numbers for every store in the filters, the same as on the Products page. Most money lost first, 3 at most (user, 28 Dec 2026)
   const nudged = mem('nudged') || {}, dp = $('#drops'), sees = dp.parentNode.querySelector('a[href*="Products"]'), rup = x => x >= 1e5 ? `₹${+(x / 1e5).toFixed(2)} L` : `₹${(x / 1000).toFixed(1).replace(/\.0$/, '')} K`;
   const drops = () => { const one = FL.store.size === 1 ? [...FL.store][0] : !FL.store.size && FL.city.size === 1 ? [...FL.city][0] : '';
@@ -404,7 +403,7 @@ P.Main = () => {
     // goes to the SEs in the stores with a sharp drop; no nudge to an SE on leave or with a safety incident
     $$('[data-n]', dp).forEach(b => b.onclick = () => { const d = V[b.dataset.n], T = left(d); nudge(SES.filter(x => T.includes(x.store) && x.status !== 'leave' && !unsafe(x.name)).map(x => x.name), { msg: `${d.name} is selling less in your dark store than last month. Please ask your regular buyers why they stopped, and pitch it on today’s visits.`, about: 'Something else', done: () => { nudged[d.id] = [...(nudged[d.id] || []), ...T]; mem('nudged', nudged); drops() } }) });
     sees.href = url('Products', 'dropped' + (one ? '/' + one : '')) };
-  onFilter = () => { nums(); show(); decide(); sys(); drops() }; show(); decide(); sys(); drops(); if (location.hash === '#needs') setTimeout(() => $('#needs').scrollIntoView({ block: 'center' }), 60);
+  onFilter = () => { nums(); show(); decide(); drops() }; show(); decide(); drops(); if (location.hash === '#needs') setTimeout(() => $('#needs').scrollIntoView({ block: 'center' }), 60);
 };
 
 // attendance of one SE on the last 7 working days: day, in, out, hours, orders, sales in K, beat plan %, late, early, orders of ₹1,500 or more. Also used by the SE's own page
@@ -435,7 +434,7 @@ P.Case = () => { addEventListener('hashchange', () => location.reload()); const 
   let draw = () => { }; team(() => draw()); sheetNow = () => draw();
   const today = logs().filter(r => r.se === n && r.day === 10).sort((a, b) => a.min - b.min), mon_ = logs().filter(r => r.se === n && r.day === 9 && r.k === 'v').sort((a, b) => a.min - b.min), quick = mon_.filter(r => r.quick), T = todo(x), A = attend(x), burst = BURST.find(b => b[0] === n), last = A.filter(a => a[3]).at(-1), idle = x.last ? nowM() - mins(x.last) : 0, why = burst ? 'orders' : k === 'susp' ? 'short' : k;
   const card = (t, sub, body, side = '') => `<section class="ds-card"><div class="ds-card__head"><div><h2 class="ds-card__title">${t}</h2>${sub ? `<p class="wf-sub">${sub}</p>` : ''}</div>${side ? `<div class="ds-card__actions">${side}</div>` : ''}</div>${body}</section>`;
-  const more = `<a class="ds-link ds-link--lg" href="${url('SE', n)}"><span>See ${f}’s page</span>${ic('arrowup')}</a>`, res = r => r.amt ? tag(`Ordered ${inr(r.amt)}`, 'g') : r.no || 'No order', click = L => L.map(r => r.id), long = []; // tables with pages: [id, headings, rows]
+  const more = `<a class="ds-link ds-link--lg" href="${url('SE', n)}"><span>See ${f}’s page</span>${ic('arrow')}</a>`, res = r => r.amt ? tag(`Ordered ${inr(r.amt)}`, 'g') : r.no || 'No order', click = L => L.map(r => r.id), long = []; // tables with pages: [id, headings, rows]
   const pages = (t, sub, H, R, side) => { long.push([H, R]); const i = long.length - 1; return card(t, sub, `<div class="ds-table-wrap" data-long="${i}"></div><div class="ds-tfoot" id="lf${i}"></div>`, side) };
   // ---------- the parts, each used only where it helps
   const E = {
@@ -588,11 +587,17 @@ P.Needs = () => { const c = carried(), pool = () => needing().filter(x => x.home
 P.Decisions = () => { carried(); const pool = () => reqs_().filter(r => (!FL.type.size || FL.type.has(r.type))), W = v => /Rejected/.test(v) ? 'r' : /Kept|Sent|Closed/.test(v) ? 'n' : 'g', who = r => r.se ? person(r.se) : r.k === 'scheme' ? two('Meera Kapoor', 'VP of Sales') : r.k === 'disputes' ? two(r.from, 'All open disputes') : two(r.from, 'Dark store');
   const draw = full({ words: r => `${r.t} ${r.s} ${from_(r)} ${r.type}`, tabs: () => [['', 'Waiting', pool().filter(r => !decided(r.k) && dueIn(r.at))], ['done', 'Decided', pool().filter(r => decided(r.k))]], none: t => t ? ['Nothing decided yet', 'What you decide today shows here.'] : ['No decisions waiting', 'You have decided everything here.'],
     cols: t => [['Request', 32, r => two(r.t, r.s)], ['From', 21, who], ['Sent', 14, r => nums_(sentAt(r))], ...(t ? [['Decision', 33, r => tag(decided(r.k), W(decided(r.k)))]] : [['Time left', 16, r => dueTag(r.at)], ['', 17, r => acts_(reqBtns())]])], wire: wireReq }); team(draw); draw() };
-P.Nudges = () => { carried(); const K = $$('#nk .ds-kpi'), CL = { 'Acted on': 'g', 'No action yet': 'y' }, base = () => nudges_().filter(x => inF(S[x.n]) && (!FL.by.size || FL.by.has(x.by)));
+P.Nudges = () => { carried(); const K = $$('#nk .ds-kpi'), CL = { 'Acted on': 'g', 'No action yet': 'y' }, all = () => nudges_().filter(x => inF(S[x.n]));
+  // Nudged 3+ times: worth a call instead of another nudge. Waiting for you: still in Needs attention after a nudge they did nothing about
+  const many = () => { const m = {}; all().forEach(x => m[x.n] = (m[x.n] || 0) + 1); return Object.keys(m).filter(n => m[n] > 2) }, waits = () => { const no = new Set(all().filter(x => x.r === 'No action yet').map(x => x.n)); return needing().map(x => x.name).filter(n => no.has(n)) }, GRP = { 'Nudged 3+ times': many, 'Waiting for you': waits };
+  const base = () => { const g = FL.grp.size && new Set([...FL.grp].flatMap(k => GRP[k]())); return all().filter(x => (!FL.by.size || FL.by.has(x.by)) && (!g || g.has(x.n))) };
   const list_ = full({ words: x => `${x.n} ${S[x.n].store} ${x.t}`, tabs: () => [['', '', base().filter(x => !FL.resp.size || FL.resp.has(x.r))]], none: () => ['No nudges yet today', 'Nudges from the system and from you show here.'],
     cols: () => [['Time', 8, x => nums_(x.at)], ['SE', 21, x => person(x.n)], ['Nudge', 30, x => x.m ? two(x.t, esc((m => m.length > 60 ? m.slice(0, 60).trim() + '…' : m)(x.m.replace(/\s+/g, ' ')))) : x.t], ['Sent by', 11, x => x.by], ['What the SE did', 20, x => x.did || tag(x.r, CL[x.r])], ['', 10, x => x.r === 'Acted on' || unsafe(x.n) ? '' : acts_(btn('Resend', 'data-re'))]],
     wire: (tr, x) => { rowGo(tr, () => location.href = url('SE', x.n)); const b = $('[data-re]', tr); if (b) b.onclick = () => nudge([x.n], { msg: x.m || ABOUT[x.t] || `Hi ${first(x.n)}, a reminder: ${x.t[0].toLowerCase() + x.t.slice(1)}.`, about: ABOUT[x.t] ? x.t : 'Something else' }) } });
-  const draw = () => { const L = base(), n = L.length, V = [n, ...Object.keys(CL).map(r => L.filter(x => x.r === r).length)], me = L.filter(x => x.by === 'You').length; K.forEach((k, i) => { $('.ds-kpi__num', k).textContent = V[i]; $('.ds-kpi__vs', k).textContent = i ? `${n ? Math.round(V[i] / n * 100) : 0}% of sent` : `System ${n - me}, you ${me}` }); list_() };
+  // the four KPIs of the old dashboard's Nudges page (user, 29 Dec 2026). They follow City and Dark store only; the last two filter the list
+  const draw = () => { const V = [all().length, new Set(all().map(x => x.n)).size, many().length, waits().length], of = ['', `/ ${mine().filter(x => x.status !== 'leave').length}`, V[2] === 1 ? 'SE' : 'SEs', V[3] === 1 ? 'SE' : 'SEs']; K.forEach((k, i) => { $('.ds-kpi__num', k).textContent = N(V[i]); const o = $('.ds-kpi__of', k); if (o) o.textContent = of[i]; if (k.dataset.grp) k.setAttribute('aria-pressed', FL.grp.has(k.dataset.grp)) }); list_() };
+  K.filter(k => k.dataset.grp).forEach(k => k.onclick = () => { const on = FL.grp.has(k.dataset.grp); FL.grp.clear(); if (!on) FL.grp.add(k.dataset.grp); refilter('grp') });
+  $('#nudge-ses').onclick = () => nudge([]);
   const f = onFilter; onFilter = () => { f(); draw() }; team(draw); draw() };
 
 /* ================= BEAT PLANS, LIVE ================= */

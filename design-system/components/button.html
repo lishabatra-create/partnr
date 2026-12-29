@@ -1,7 +1,7 @@
 <!--
 COMPONENT: Buttons (Primary, Secondary, Danger, Link, Link large, Link caps, Icon button, Close button)
 Use: Primary = the one main action of a view or footer. Secondary = every other action.
-Danger = destructive confirm only. Link large = "View all" or "See all" at the top right of a card.
+Danger = destructive confirm only. Link large = "View all" at the top right of a card.
 Icon button = an action shown as an icon only (with a tooltip / aria-label).
 Sizes: Normal 40 (page header, footers, AI insights), Small 32 (table rows, cards, top bar, AI strip).
 -->
@@ -38,9 +38,9 @@ Sizes: Normal 40 (page header, footers, AI insights), Small 32 (table rows, card
 .ds-link { padding: var(--space-4) var(--space-6); border: 0; border-radius: var(--radius-option); background: none; cursor: pointer;
   font: var(--text-small-strong); color: var(--color-text-brand); }
 .ds-link:hover { background: var(--color-surface-hover); }
-/* Large text link, normal case: View all, See all at the top right of a card (28 Dec). Its padding only shows on hover, so the words line up with the card's edge and the title */
+/* Large text link, normal case: View all at the top right of a card (28 Dec). Its padding only shows on hover, so the words line up with the card's edge and the title */
 .ds-link--lg { display: inline-flex; align-items: center; gap: var(--space-4); margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-6)); font: var(--text-body-strong); letter-spacing: var(--tracking-body-strong); white-space: nowrap; }
-.ds-link--lg > svg { width: var(--size-icon-sm); height: var(--size-icon-sm); flex: none; }  /* right arrow: opens a side sheet; top right arrow: goes to another page */
+.ds-link--lg > svg { width: var(--size-icon-sm); height: var(--size-icon-sm); flex: none; }  /* always the right arrow (29 Dec) */
 .ds-sec__card > .ds-link--lg { align-self: flex-start; }  /* on its own line in a side-sheet card: as wide as its words */
 
 /* Icon button: outline 40 (icon 20) or 32 (icon 18) */
@@ -74,7 +74,7 @@ Sizes: Normal 40 (page header, footers, AI insights), Small 32 (table rows, card
   <button class="ds-btn ds-btn--sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>Nudge</button>
   <button class="ds-btn ds-btn--sm ds-btn--primary">Send nudge</button>
   <button class="ds-link ds-link--lg">View all<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
-  <a class="ds-link ds-link--lg" href="#">See all<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a>
+  <a class="ds-link ds-link--lg" href="#">View all<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
   <button class="ds-link-caps">Link caps</button>
   <button class="ds-link">Clear</button>
 </div>

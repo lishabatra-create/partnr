@@ -33,9 +33,9 @@
 .ds-link { padding: var(--space-4) var(--space-6); border: 0; border-radius: var(--radius-option); background: none; cursor: pointer;
   font: var(--text-small-strong); color: var(--color-text-brand); }
 .ds-link:hover { background: var(--color-surface-hover); }
-/* Large text link, normal case: View all, See all at the top right of a card (28 Dec). Its padding only shows on hover, so the words line up with the card's edge and the title */
+/* Large text link, normal case: View all at the top right of a card (28 Dec). Its padding only shows on hover, so the words line up with the card's edge and the title */
 .ds-link--lg { display: inline-flex; align-items: center; gap: var(--space-4); margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-6)); font: var(--text-body-strong); letter-spacing: var(--tracking-body-strong); white-space: nowrap; }
-.ds-link--lg > svg { width: var(--size-icon-sm); height: var(--size-icon-sm); flex: none; }  /* right arrow: opens a side sheet; top right arrow: goes to another page */
+.ds-link--lg > svg { width: var(--size-icon-sm); height: var(--size-icon-sm); flex: none; }  /* always the right arrow (29 Dec) */
 .ds-sec__card > .ds-link--lg { align-self: flex-start; }  /* on its own line in a side-sheet card: as wide as its words */
 
 /* Icon button: outline 40 (icon 20) or 32 (icon 18) */

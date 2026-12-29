@@ -341,7 +341,7 @@ Each entry gives: what it's for, variants and sizes, states, measurements, and w
 | Secondary | `.ds-btn` | White-to-grey gradient, 1px `#e1e3e8` outline, dark text | Every action that isn't the main one. Row buttons (Review, Call, Nudge). |
 | Primary | `.ds-btn--primary` | Near-black gradient, `#4b5563` outline, white text | The **one** main action of a view or pop-up footer. At most one per view. |
 | Danger | `.ds-btn--danger` | Flat `#bc271d`, white text; hover `#9c2018` | A destructive confirm (Reject, Remove, Log out). |
-| Link, large | `.ds-link.ds-link--lg` | 14/20 500 blue (Body Strong), normal case; padding 4 6 that shows only on hover (`#f4f8ff`), so the arrow lines up with the card's edge. Always ends with an arrow, icon 16, gap 4, same blue: **right arrow** when it opens a side sheet, **top right arrow** when it goes to another page | "View all" and "See all" at the top right of a card (28 Dec 2026; was Link caps). |
+| Link, large | `.ds-link.ds-link--lg` | 14/20 500 blue (Body Strong), normal case; padding 4 6 that shows only on hover (`#f4f8ff`), so the arrow lines up with the card's edge. Always ends with an arrow, icon 16, gap 4, same blue: always the **right arrow** (29 Dec 2026; it was a top right arrow for pages) | "View all" at the top right of a card, never "See all" (28 Dec 2026; was Link caps). |
 | Link caps | `.ds-link-caps` | 12/16 500 uppercase blue, +0.04em | Kept from the prototype. Don't use it for View all: caps are for labels. |
 | Link | `.ds-link` | 12/18 500 blue, padding 4 6, radius 6, hover `#f4f8ff` | Clear / Done in menus and footers. |
 | Icon button | `.ds-icon-btn` | 40 × 40 (or `--sm` 32), white, 1px `#e1e3e8`, icon 20 (18 small) | An action shown as an icon only. Needs an `aria-label`. |
