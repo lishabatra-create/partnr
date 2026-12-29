@@ -185,3 +185,6 @@ th[aria-sort="other"] { color: var(--color-text-brand); }
 .wf-msg { white-space: pre-line; }
 /* a number card that filters the list, while it is on */
 #nk > [aria-pressed="true"] { background: var(--color-surface-selected); border-color: var(--color-border-selected); }
+/* From your VP on Nudges: the same cards as Decisions on Home, side by side */
+.wf-vp { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.wf-vp .wf-case { justify-content: space-between; }
