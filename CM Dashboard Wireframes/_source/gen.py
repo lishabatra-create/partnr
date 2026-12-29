@@ -531,6 +531,7 @@ kbtn=lambda h,k:'<button type="button" data-low="'+k+'"'+h[len('<div'):-len('</d
 page('Sales','Sales','Sales',[head('Sales','How much the cluster sold, who sold it and how.',FLC,seg([('This week',0,''),('This month',1,'')])),ST(0),
  # every card is about sales money: the CM's own number first, then who and where it is slipping. Orders are on the Orders tab (user, 29 Dec 2026)
  '<div id="sk">'+quad([stat('Retail GMV','₹37.5 L','',icon='rupee',of='₹1.50 Cr'),stat('Partnr GMV','₹6.4 L','',icon='rupee',of='₹27.5 L'),kbtn(stat('SEs selling less','28','',icon='users',of='48'),'ch'),kbtn(stat('SEs selling less Partnr','0','',icon='package',of='48'),'cq')])+'</div>',
+ f'<div class="ds-pair">{card("Retail GMV trend","<div data-trend=0></div>","","Same days of each month",id="tr0")}{card("Partnr GMV trend","<div data-trend=1></div>","","Same days of each month",id="tr1")}</div>',
  cols(card('Sales by day','<div data-chart></div>',sw('m','Show',[('0','Retail GMV'),('1','Partnr GMV')]),'Against the same working days last month',id='days'),
  card('Sales by source','<div data-src class="wf-stack wf-flush"></div>','','Share of retail GMV, by how the order was placed',id='src'),7),
  card('Sales by SE','<div data-t></div><div class="ds-tfoot" id="byp"></div>',sw('by','Show sales by',[('se','SE'),('store','Dark store'),('city','City')]),'Biggest drop from last month first',id='by')])

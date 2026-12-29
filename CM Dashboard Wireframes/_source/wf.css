@@ -96,3 +96,9 @@ button.ds-kpi { text-align: left; cursor: pointer; }
 @media (max-width: 640px) { .ds-card__head:has(> .ds-card__actions > .ds-seg) { flex-wrap: wrap; } .ds-card__head:has(> .ds-card__actions > .ds-seg) > .ds-card__actions { flex: 1 1 100%; flex-wrap: wrap; } }
 /* Sales by day: each amount is centred on its grid line */
 .ds-cols:has(.wf-twin) > .ds-cols__y { height: calc(160px + 1lh); margin-block: -.5lh; }
+/* Trend line (Sales, 29 Dec 2026): a new part, not in the design system yet. One measure over time, the amount over every point, the latest point filled */
+.wf-trend { display: block; width: 100%; }
+.wf-trend line { stroke: var(--color-chart-grid); } .wf-trend path { fill: none; stroke: var(--color-chart-2); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.wf-trend circle { fill: var(--color-surface); stroke: var(--color-chart-2); stroke-width: 2; } .wf-trend circle.now { fill: var(--color-chart-2); }
+.wf-trend text { font: var(--number-caption); fill: var(--color-text-secondary); text-anchor: middle; stroke: var(--color-surface); stroke-width: 4; paint-order: stroke; }
+.wf-trend text.x { font: var(--text-small); letter-spacing: var(--tracking-small); fill: var(--color-text-muted); } .wf-trend text.now { font-weight: var(--font-weight-medium); fill: var(--color-text-primary); }
