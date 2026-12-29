@@ -228,12 +228,6 @@
 
 /* Search box = .ds-search (width set where it is used) */
 #c .ds-search, .po .ds-search { flex: none; max-width: 100%; }
-/* My Team and Roster: a table with no card around it (user, 29 Dec 2026). The tabs and the search share the line on top of the table */
-#c .pg-bar { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-16); border-bottom: 1px solid var(--color-border-subtle); }
-#c .pg-bar > .ds-tabs { border-bottom: 0; min-width: 0; }
-#c .pg-bar > .ds-search { width: 280px; margin-bottom: var(--space-12); }
-#c .pg-bare > .ds-table-wrap { margin: 0; border-top: 0; }
-@media (max-width: 760px) { #c .pg-bar { flex-direction: column-reverse; align-items: stretch; gap: var(--space-8); } #c .pg-bar > .ds-search { width: 100%; margin-bottom: 0; } #c .pg-bar--find { padding-bottom: var(--space-12); } }
 #c .ds-acts > .ds-icon-btn:disabled { opacity: .4; cursor: not-allowed; }   /* same 40% as a disabled button */
 .po .ds-search > svg { position: absolute; left: var(--space-12); top: 50%; transform: translateY(-50%); width: var(--size-icon-lg); height: var(--size-icon-lg); color: var(--color-icon-primary); pointer-events: none; }
 

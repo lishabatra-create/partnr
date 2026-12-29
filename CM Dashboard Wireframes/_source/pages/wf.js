@@ -570,7 +570,7 @@ P.Decision = () => { addEventListener('hashchange', () => location.reload());
 /* ================= NEEDS ATTENTION, DECISIONS, NUDGE LOG: the full lists behind Home (user, 29 Dec 2026) ================= */
 // one table with tabs, search, filters, pages and an empty state. tabs(): [key, label, rows]. cols(tab): [heading, width, cell]. wire(row element, row)
 function full({ tabs, cols, wire, words, none, min = 960, start = '' }) {
-  const tb = $('#tb'), ft = $('#ft'), bar_ = $('#kinds'), q = $('#full .ds-search input'); let tab = start, page = 0, per = 10;
+  const tb = $('#tb'), ft = $('#ft'), bar_ = $('#kinds'), q = $('#fq'); let tab = start, page = 0, per = 10;
   const draw = () => { const s = q.value.trim().toLowerCase(), T = tabs().map(([k, l, L]) => [k, l, s ? L.filter(x => words(x).toLowerCase().includes(s)) : L]), L = (T.find(t => t[0] === tab) || T[0])[2]; page = Math.min(page, Math.max(0, Math.ceil(L.length / per) - 1));
     if (bar_) { bar_.innerHTML = T.map(([k, l, R]) => `<button type="button" role="tab" data-k="${k}" aria-selected="${k === tab}">${l}<span class="ds-badge">${R.length}</span></button>`).join(''); $$('button', bar_).forEach(b => b.onclick = () => { tab = b.dataset.k; page = 0; draw(); const e = $('[aria-selected=true]', bar_); e.focus({ preventScroll: true }); e.scrollIntoView({ block: 'nearest', inline: 'nearest' }) }) }
     ft.hidden = L.length <= 10; if (!ft.hidden) pager(ft, { page, per, n: L.length, go: (p, n) => { page = p; per = n; draw() } });

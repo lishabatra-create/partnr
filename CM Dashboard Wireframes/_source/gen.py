@@ -201,15 +201,21 @@ LOG=card('','<div class="ds-group"><b>Handled by the system today</b><span></spa
 page('Main','Home','Home',[head('Good afternoon, Amit','Here’s how your cluster is performing.',FLC,seg([('Today',1,''),('This month',0,'')]),[bigbtn('Evening review',0,'EveningNow.dc.html')]),K,
  cols(LS+LOG,f'<div id="decisions">{DEC}</div>{DROP}',7)])
 # the full lists behind Home (user, 29 Dec 2026): a page each, as tables. P.Needs, P.Decisions and P.Nudges in pages/wf.js fill them
-def full(title,sub,ph,chs,tb=1):
-    return f'<section class="ds-card" id="full"><div class="ds-card__head"><div><h2 class="ds-card__title">{title}</h2>'+(f'<p class="wf-sub" aria-live="polite">{sub}</p>' if sub else '')+f'</div><div class="ds-card__actions"><label class="ds-search">{ic("search")}<input class="ds-input" type="search" placeholder="{ph}" aria-label="{ph}"></label>{"".join(chip(c,1) for c in chs)}</div></div>'+('<div class="ds-tabs" id="kinds" role="tablist" aria-label="Show"></div>' if tb else '')+'<div class="ds-table-wrap" id="tb"></div><div class="ds-tfoot" id="ft"></div></section>'
-page('Needs','Needs attention','Needs attention',[head('Needs attention','SEs who need you, and how long you have for each.',FLC),full('SEs','','Search SEs',['Time left: All'])])
+# pages with one table (user, 29 Dec 2026): the page header, then the tabs, then the table, with no card, no title and no line above the table.
+# Search and filters are one row in the page header, search first. Up to three filters each have their own button; more than three go in one Filters button
+def find(ph):return f'<label class="ds-search wf-find">{ic("search")}<input class="ds-input" id="fq" type="search" placeholder="{ph}" aria-label="{ph}"></label>'
+def flt(*ls):
+    c=[chip(l+': All') for l in ls]
+    return c if len(c)<=3 else ['<button type="button" class="ds-chip" data-filters><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Filters</span></button>']+[x.replace('<button ','<button hidden ',1) for x in c]
+def full(name,tb=1):
+    return f'<section class="wf-bare" id="full" aria-label="{name}">'+('<div class="ds-tabs" id="kinds" role="tablist" aria-label="Show"></div>' if tb else '')+'<div class="ds-table-wrap" id="tb"></div><div class="ds-tfoot" id="ft"></div></section>'
+page('Needs','Needs attention','Needs attention',[head('Needs attention','SEs who need you, and how long you have for each.',[find('Search SEs'),*flt('City','Dark store','Time left')]),full('SEs')])
 # one SE who needs the CM: only what matters for this problem (user, 29 Dec 2026). P.Case fills it; Case.html#Name
 page('Case','Needs attention, one SE','Needs attention',[crumb(('Needs attention','Needs.dc.html'),('<span id="cn"></span>','')),'<section class="ds-profile" id="cp" aria-label="SE and what is wrong"></section><div class="ds-grid-12"><div class="wf-stack wf-s8" id="cl"></div><div class="wf-stack wf-s4" id="cr"></div></div>'])
-page('Decisions','Decisions','Decisions',[head('Decisions','Requests and approvals waiting for you.',FLC),full('Requests','Nearest deadline first','Search requests',['Type: All','Time left: All'])])
+page('Decisions','Decisions','Decisions',[head('Decisions','Requests and approvals waiting for you.',[find('Search requests'),*flt('City','Dark store','Type','Time left')]),full('Requests')])
 # one decision: a page for each kind of request, and the only place to decide it (user, 29 Dec 2026). P.Decision fills it; Decision.html#key
 page('Decision','Decisions, one request','Decisions',[crumb(('Decisions','Decisions.dc.html'),('<span id="cn"></span>','')),'<section class="ds-profile" id="cp" aria-label="The request"></section><div class="ds-grid-12"><div class="wf-stack wf-s8" id="cl"></div><div class="wf-stack wf-s4" id="cr"></div></div>'])
-page('Nudges','Nudge log','Home',[crumb(('Home','Main.dc.html'),('Nudge log','')),head('Nudge log','What went to the SE app today, and what each SE did.',FLC),'<div class="wf-quad" id="nk" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">'+re.sub(r'<span class="ds-kpi__icon">.*?</span>','',''.join(stat(l,'0','') for l in ('Sent','Acted on','No action yet')))+'</div>',full('Nudges','Newest first','Search SEs',['Response: All','Sent by: All'],0)])
+page('Nudges','Nudge log','Home',[crumb(('Home','Main.dc.html'),('Nudge log','')),head('Nudge log','What went to the SE app today, and what each SE did.',[find('Search SEs'),*flt('City','Dark store','Response','Sent by')]),'<div class="wf-quad" id="nk" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">'+re.sub(r'<span class="ds-kpi__icon">.*?</span>','',''.join(stat(l,'0','') for l in ('Sent','Acted on','No action yet')))+'</div>',full('Nudges',0)])
 BT=lambda i:tabs([('Morning briefing','Briefing.dc.html'),('Evening review','Evening.dc.html')],i)
 # the day the number cards are for, in one heading above them (user, 28 Dec 2026)
 RES={'Briefing':'Yesterday’s results','EveningNow':'Results so far','Evening':'Today’s results'}
