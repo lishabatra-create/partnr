@@ -175,3 +175,5 @@ th[aria-sort="other"] { color: var(--color-text-brand); }
 .wf-bare > .ds-tfoot { padding: var(--space-12) var(--space-16); }
 .ds-head .wf-find { flex: none; width: 240px; }
 @media (max-width: 640px) { .ds-head__controls:has(> .wf-find) { width: 100%; } .ds-head .wf-find { flex: 1 1 200px; width: auto; } .wf-bare > .ds-tabs { overflow-x: auto; scrollbar-width: none; } .wf-bare > .ds-tabs > button { flex: none; white-space: nowrap; margin-bottom: 0; } }
+/* 24 under the tabs on Home too (user, 29 Dec 2026) */
+.wf-row:has(> #kinds) + * { margin-top: var(--space-8); }

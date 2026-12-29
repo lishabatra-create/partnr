@@ -277,3 +277,6 @@ The user asked for every action in the wireframes to be clickable, following the
 - GitHub: a snapshot is in the Partnr repo on `dashboard-new`, in `CM Dashboard Wireframes/` (`view/` at the top, sources in `_source/`). Update it when the user asks.
 
 This git repo is local only. Don't add a remote or publish it without asking.
+- My Team's columns (user, 29 Dec 2026): SE, the five targets, then Status, Needs attention and the buttons.
+- Under any tabs, 24 before what follows, also inside a card or a side sheet, and also before a table (user, 29 Dec 2026).
+- Attendance on the SE's page (user, 29 Dec 2026): one month at a time with arrows, August to November, as a calendar or a list; on a phone only the list. Earlier months have no orders or sales by day. October's absent days and reasons must equal Targets & incentives, Payouts, for every SE. Earlier leave comes from `OFF` and late check-ins from `past` in `pages/wf.js`.

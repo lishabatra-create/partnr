@@ -493,3 +493,14 @@
 #c .card > .pg-path { padding-top: 0; flex-wrap: wrap; }
 #c .pg-moves { gap: var(--space-8); }
 #c .pg-moves > .mu { min-width: 88px; }
+/* Attendance: one month at a time (user, 29 Dec 2026). On a phone only the list shows, because a day is too narrow for its status */
+#ah { display: flex; flex-direction: column; gap: var(--space-16); }
+#ah .pg-att__m { min-width: calc(4 * var(--size-control)); font: var(--text-heading-l); letter-spacing: var(--tracking-heading-l); text-align: center; }
+#ah .ds-cal__day, #ah .ds-cal__empty { min-height: calc(2 * var(--size-control)); }
+#ah .is-hid { display: none; }
+#ah .ds-icon-btn:disabled { opacity: .4; cursor: not-allowed; }
+@media (max-width: 640px) { #ah .ds-seg, #ah .pg-att__c { display: none; } #ah .pg-att__l.is-hid { display: block; } }
+/* 24 under the tabs on pages that set their own gap (user, 29 Dec 2026) */
+#c #v > .ds-tabs { margin-bottom: var(--space-8); }
+/* in a side sheet: 20 + 4 = 24 under the tabs */
+#c .ds-ov-body > .ds-tabs, .ds-ov-body > .ds-tabs { margin-bottom: var(--space-4); }

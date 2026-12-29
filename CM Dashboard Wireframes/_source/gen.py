@@ -7,7 +7,7 @@ DS=next((p for p in (os.path.join(R,x,'design-system') for x in ('..','../..')) 
 
 # ---------- icons (Lucide style, stroke 1.9) ----------
 I={'clock':'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>','image':'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>','expand':'<path d="M15 3h6v6M21 3l-7 7M9 21H3v-6M3 21l7-7"/>','play':'<path d="m6 3 14 9-14 9z"/>','pause':'<path d="M9 5v14M15 5v14"/>',
-'down':'<path d="m6 9 6 6 6-6"/>','right':'<path d="m9 18 6-6-6-6"/>','left':'<path d="m15 18-6-6 6-6"/>','x':'<path d="M18 6 6 18M6 6l12 12"/>','arrow':'<path d="M5 12h14M12 5l7 7-7 7"/>','arrowup':'<path d="M7 7h10v10M7 17 17 7"/>',
+'down':'<path d="m6 9 6 6 6-6"/>','right':'<path d="m9 18 6-6-6-6"/>','left':'<path d="m15 18-6-6 6-6"/>','x':'<path d="M18 6 6 18M6 6l12 12"/>','send':'<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>','arrow':'<path d="M5 12h14M12 5l7 7-7 7"/>',
 'phone':'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
 'chat':'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/>','search':'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
 'zap':'<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>','bell':'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',
@@ -49,7 +49,7 @@ def bigbtn(t,p=0,href=''):return btn(t,p,href,0)
 def icb(n,l,href='',sm=1):
     c='ds-icon-btn'+(' ds-icon-btn--sm' if sm else '')
     return f'<a class="{c}" href="{href}" aria-label="{l}">{ic(n)}</a>' if href else f'<button type="button" class="{c}" aria-label="{l}">{ic(n)}</button>'
-CK_={'City':'city','Dark store':'store','Cohort':'cohort','Issues':'issues','Status':'status','Placed':'placed','Flag':'flag','Pattern':'pattern','SE':'se','Outcome':'outcome','Time left':'due','Type':'type','Response':'resp','Sent by':'by'}  # what each filter chip filters (pages/wf.js)
+CK_={'City':'city','Dark store':'store','Cohort':'cohort','Issues':'issues','Status':'status','Placed':'placed','Flag':'flag','Pattern':'pattern','SE':'se','Outcome':'outcome','Time left':'due','Type':'type','Response':'resp','Sent by':'by','SEs':'grp'}  # what each filter chip filters (pages/wf.js)
 def chip(t,sm=0,on=0):
     l=t.split(':')[0];return f'<button type="button" class="ds-chip{" ds-chip--sm" if sm else ""}{" is-applied" if on else ""}" data-chip="{CK_[l]}" data-l="{l}">{t}{ic("down")}</button>'
 def go(h):return f' onclick="location.href=\'{h}\'"' if h else ''
@@ -113,7 +113,7 @@ def se(n,s,link=1):  # every SE opens their own detail page; link=0 inside side 
 
 # ---------- shell ----------
 # counts beside Needs attention and Decisions are filled in by pages/wf.js (user, 29 Dec 2026)
-NAV=[('',[('Home','Main','home'),('Needs attention','Needs','alert'),('Decisions','Decisions','check')]),('Team &amp; field',[('My Team','MyTeam','users'),('Beat Plans','BeatLive','route'),('Customers','Customers','store')]),('Business',[('Sales','Sales','trend'),('Products','Products','package'),('Offers','Offers','tag'),('Targets &amp; incentives','Targets','target')])]
+NAV=[('',[('Home','Main','home'),('Needs attention','Needs','alert'),('Decisions','Decisions','check'),('Nudges','Nudges','send')]),('Team &amp; field',[('My Team','MyTeam','users'),('Beat Plans','BeatLive','route'),('Customers','Customers','store')]),('Business',[('Sales','Sales','trend'),('Products','Products','package'),('Offers','Offers','tag'),('Targets &amp; incentives','Targets','target')])]
 NCNT={f:f'<span class="ds-side__count" data-count="{f}" hidden></span>' for f in ('Needs','Decisions')}
 def nav(on):
     o=f'<aside class="ds-side"><div class="ds-side__brand"><img class="logo" src="ds/partnr-wordmark.png" alt="Partnr"><button type="button" class="ds-side__collapse" aria-label="Collapse menu">{ic("panel")}</button><button type="button" class="ds-close ds-side__close" aria-label="Close menu">{ic("x")}</button></div>'
@@ -189,17 +189,15 @@ HORD=sorted(HKIND,key=lambda n:(HKIND[n]!='safe',RAISED[n]))
 KDS='<div class="ds-tabs" id="kinds" role="tablist" aria-label="Show"></div>'
 # header of every Needs attention card (user, 29 Dec 2026)
 def attn_head(sub,n=None): return f'<div class="ds-attn__head"><span class="ds-attn__box">{ic("alert")}</span><div><h2 class="ds-attn__title">Needs attention'+(f'<span class="ds-badge ds-badge--critical">{n}</span>' if n is not None else '')+'</h2>'+(f'<p class="ds-attn__sub">{sub}</p>' if sub else '')+'</div></div>'
-more_=lambda f,k:f'<a class="ds-link ds-link--lg" href="{f}.dc.html" data-to="{k}"><span>View all</span>{ic("arrowup")}</a>'  # View all opens a page (user, 29 Dec 2026; it was a side sheet)
+more_=lambda f,k:f'<a class="ds-link ds-link--lg" href="{f}.dc.html" data-to="{k}"><span>View all</span>{ic("arrow")}</a>'  # View all opens a page (user, 29 Dec 2026; it was a side sheet)
 LS=f'<section class="ds-attn" id="needs"><div class="ds-card__head">{attn_head("")}<div class="ds-card__actions">{more_("Needs","Needs")}</div></div>'+row(KDS)+'<div class="ds-attn__list"></div></section>'
 # filled in by P.Main in pages/wf.js from DROPS (user, 28 Dec 2026)
-DROP=card('Products that dropped','<div id="drops"></div>','<a class="ds-link ds-link--lg" href="Products.dc.html"><span>View all</span>'+ic("arrowup")+'</a>')
+DROP=card('Products that dropped','<div id="drops"></div>','<a class="ds-link ds-link--lg" href="Products.dc.html"><span>View all</span>'+ic("arrow")+'</a>')
 DEC=card('Decisions','<div data-l></div>',more_('Decisions','Decisions'),cnt=0)
 nml=lambda n:f'<a class="nm" href="{seh(n)}">{n}</a>'
-# one line under SEs who need you; it opens the nudge log (user, 29 Dec 2026; it was a side sheet)
-LOG=card('','<div class="ds-group"><b>Handled by the system today</b><span></span>'+ic('arrowup')+'</div>',id='log')
 # Home is drawn at 16:00. Before noon the page button is Morning briefing (user, 28 Dec 2026)
 page('Main','Home','Home',[head('Good afternoon, Amit','Here’s how your cluster is performing.',FLC,seg([('Today',1,''),('This month',0,'')]),[bigbtn('Evening review',0,'EveningNow.dc.html')]),K,
- cols(LS+LOG,f'<div id="decisions">{DEC}</div>{DROP}',7)])
+ cols(LS,f'<div id="decisions">{DEC}</div>{DROP}',7)])
 # the full lists behind Home (user, 29 Dec 2026): a page each, as tables. P.Needs, P.Decisions and P.Nudges in pages/wf.js fill them
 # pages with one table (user, 29 Dec 2026): the page header, then the tabs, then the table, with no card, no title and no line above the table.
 # Search and filters are one row in the page header, search first. Up to three filters each have their own button; more than three go in one Filters button
@@ -215,7 +213,12 @@ page('Case','Needs attention, one SE','Needs attention',[crumb(('Needs attention
 page('Decisions','Decisions','Decisions',[head('Decisions','Requests and approvals waiting for you.',[find('Search requests'),*flt('City','Dark store','Type','Time left')]),full('Requests')])
 # one decision: a page for each kind of request, and the only place to decide it (user, 29 Dec 2026). P.Decision fills it; Decision.html#key
 page('Decision','Decisions, one request','Decisions',[crumb(('Decisions','Decisions.dc.html'),('<span id="cn"></span>','')),'<section class="ds-profile" id="cp" aria-label="The request"></section><div class="ds-grid-12"><div class="wf-stack wf-s8" id="cl"></div><div class="wf-stack wf-s4" id="cr"></div></div>'])
-page('Nudges','Nudge log','Home',[crumb(('Home','Main.dc.html'),('Nudge log','')),head('Nudge log','What went to the SE app today, and what each SE did.',[find('Search SEs'),*flt('City','Dark store','Response','Sent by')]),'<div class="wf-quad" id="nk" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">'+re.sub(r'<span class="ds-kpi__icon">.*?</span>','',''.join(stat(l,'0','') for l in ('Sent','Acted on','No action yet')))+'</div>',full('Nudges',0)])
+# the four KPIs of the old dashboard's Nudges page; the last two are buttons that filter the list (user, 29 Dec 2026)
+def nk(l,i,of='',g=0):
+    h=re.sub(r'<div class="ds-kpi__foot">.*?</div>','',stat(l,'0','',icon=i,of=of))
+    return '<button type="button" data-grp="'+l+'"'+h[len('<div'):-len('</div>')]+'</button>' if g else h
+NK='<div class="wf-quad" id="nk">'+nk('Nudges sent today','send')+nk('SEs nudged','users','0')+nk('Nudged 3+ times','refresh','SEs',1)+nk('Waiting for you','alert','SEs',1)+'</div>'
+page('Nudges','Nudges','Nudges',[head('Nudges','What went to the SE app today, and what each SE did.',[find('Search SEs'),*flt('City','Dark store','SEs','Response','Sent by')],btns=['<button type="button" class="ds-btn ds-btn--primary" id="nudge-ses">Nudge SEs</button>']),NK,full('Nudges sent today',0)])
 BT=lambda i:tabs([('Morning briefing','Briefing.dc.html'),('Evening review','Evening.dc.html')],i)
 # the day the number cards are for, in one heading above them (user, 28 Dec 2026)
 RES={'Briefing':'Yesterday’s results','EveningNow':'Results so far','Evening':'Today’s results'}
@@ -675,7 +678,7 @@ RULES=[('Field discipline',[('Idle time','Nudged after 2 hours without a visit. 
  ('Sales and targets',[('Behind pace','Far behind is below 70% of where they should be. On track is 100% or more.','When an SE turns red'),('No orders','No orders by 14:00','At the trigger time'),('Behind target for weeks','Below 80% two weeks in a row','Monday morning'),('Incentive at risk','Below 70% with 7 days left','At the trigger date')]),
  ('Customers',[('Inactive customer','No order for 60 days','In the SE’s customer list'),('Key customer dropping','Orders down 40%, or none for 21 days','As soon as it is flagged'),('Open complaint','Not solved after 48 hours','When the time passes')]),
  ('Orders',[('Cancelled orders','Over 10% of orders, or 5 in 7 days','As soon as it is crossed'),('Returns','Dark store above 5% of GMV, or SE above 10%','As soon as it is crossed')]),
- ('Nudges',[('No response','Nothing done 60 minutes after a nudge','In Needs attention'),('Automatic nudges','The system writes and sends them','In the nudge log')])]
+ ('Nudges',[('No response','Nothing done 60 minutes after a nudge','In Needs attention'),('Automatic nudges','The system writes and sends them','In Nudges')])]
 RR=[];RA=[]
 for g_,L_ in RULES:
     RR.append(('GROUP',f'<div class="ds-group">{ic("down")}<b>{g_}</b><span>{len(L_)}</span></div>'));RA.append('data-g="1"')
@@ -707,7 +710,7 @@ NT={'Sales':'Only sales: how much and who sold it. Targets and pace are on Targe
 'Case':'A page of its own, apart from the SE’s page: only what matters for this problem, everything tracked, and every action. What it shows depends on the problem.\n\nTo confirm with the client: can the CM mark an SE as on leave?',
 'Decisions':'Opens from View all on Home and from the side menu. Warranty claims are left out: the client said the CM only looks at them (17 Dec).\n\nEach row opens its own page. Only that page has the choices.',
 'Decision':'One page per kind of request, each with its own content: incentive disputes, customers without an SE, check-in photo, complaint, leave, cancel leave, a price from the VP, shop location.\n\nThe choices are only here, not on Home, My Team, Customers or Targets & incentives.\n\nTo confirm with the client: does the CM decide payout disputes, or the VP? Settings says the VP.',
-'Nudges':'From the old dashboard. Opens from Handled by the system today on Home. What each SE did is made up.\n\nTo confirm with the client: do they want Nudges in the side menu too?',
+'Nudges':'From the old dashboard. Opens from the side menu. It is a record, so it has no count in the menu. What each SE did is made up.\n\nTo confirm with the client: is this page useful to them? On 24 Dec they said a separate nudge button may not be needed.',
 'Briefing':'Sets today’s agenda. Read out on the group call, so there are no call or message buttons.',
 'EveningNow':'What Evening review shows before 18:00. The day is still open, so visits and calls are “still open”, not “missed”.',
 'Evening':'What it shows from 18:00. Reviews the day: what each SE missed and why. Same layout as the morning, also for the group call.',
