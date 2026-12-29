@@ -239,6 +239,7 @@ The user asked for every action in the wireframes to be clickable, following the
 - Last month is compared on the same working days, up to the same time today (16:00). Last month per SE, and orders by source, are in `se-sales.json`; the SE page uses the same October figures.
 - Orders leave out cancelled and returned ones (client, 23 Dec 2026). On Orders, cancelled (105) and returned (28) come on top, so All orders lists 2,521.
 - Orders tab (user, 29 Dec 2026): "Orders by SE" opens on SE, then Dark store and City. All orders has a Flag column and filter: Many in 5 minutes, Problem open, Large cancelled, Repeat cancellation. They are the same orders as in Needs attention (`CASEO` in `gen.py`; the ids are worked out in `orders()` in `pages/wf.js`, so check the panels' order numbers when that changes). Every SE has the same orders and GMV there as on Sales.
+- In "Sales by SE" the change sits under its GMV, not in its own column, and follows This week / This month (user, 29 Dec 2026). A GMV column sorts by biggest drop, then highest, then lowest; the subtitle says which. The client also asked for how many different products each SE sells and how much Partnr (24 Dec 2026); proposed to the user: Customers who ordered and Products sold.
 - Sales row order (user, 29 Dec 2026): KPIs, Sales by day and source, the two trends, Sales by SE.
 - To do on Orders: replacements without Approve and Reject; SEs with many returns; remove "How orders were placed", which is on Sales now. Asked the user: remove "Why orders were cancelled" too?
 

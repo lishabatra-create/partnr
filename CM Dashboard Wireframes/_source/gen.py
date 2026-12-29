@@ -534,7 +534,7 @@ page('Sales','Sales','Sales',[head('Sales','How much the cluster sold, who sold 
  cols(card('Sales by day','<div data-chart></div>',sw('m','Show',[('0','Retail GMV'),('1','Partnr GMV')]),'Against the same working days last month',id='days'),
  card('Sales by source','<div data-src class="wf-stack wf-flush"></div>','','Share of retail GMV, by how the order was placed',id='src'),7),
  f'<div class="ds-pair">{card("Retail GMV trend","<div data-trend=0></div>","","Same days of each month",id="tr0")}{card("Partnr GMV trend","<div data-trend=1></div>","","Same days of each month",id="tr1")}</div>',
- card('Sales by SE','<div data-t></div><div class="ds-tfoot" id="byp"></div>',sw('by','Show sales by',[('se','SE'),('store','Dark store'),('city','City')]),'Biggest drop from last month first',id='by')])
+ card('Sales by SE','<div data-t></div><div class="ds-tfoot" id="byp"></div>',sw('by','Show sales by',[('se','SE'),('store','Dark store'),('city','City')]),'Change is vs Oct. Biggest retail drop first',id='by')])
 
 # ---- Orders tab. Orders this month: 2,388, the same as on the Sales tab. The problems listed are the client's own order alerts.
 SRC=[('On a visit',1110,2),('On a call',573,3),('In the app',705,4)];OUT=[('Out of stock',42),('Not needed',29),('Price',16),('By mistake',11),('Other',7)]
