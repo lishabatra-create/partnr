@@ -152,6 +152,7 @@ th[aria-sort="other"] { color: var(--color-text-brand); }
 @media (max-width: 640px) { .wf-days { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 /* one decision (user, 29 Dec 2026): a lower map, the reply button at its own size, and a request's icon in the header */
 .wf-map-s { height: calc(6 * var(--size-control)); }
+.wf-map-p { height: calc(5 * var(--size-control)); }  /* a map beside a photo: as tall as the photo */
 #cl .ds-choices { flex-direction: row; }
 #cl .ds-choice { flex: 1; }
 @media (max-width: 640px) { #cl .ds-choices { flex-direction: column; } }

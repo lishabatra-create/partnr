@@ -167,7 +167,7 @@ function send(){if(FM.gap){gaps();const e=$('#mv .er');if(e){e.scrollIntoView({b
   let i=f.ed;if(i!==null)DT[i]=d;else i=DT.push(d)-1;leave();tab='t';draw();toast(`Sent to ${B} for approval`);const b=$(`[data-vd="${i}"]`);if(b){b.scrollIntoView({block:'center'});b.focus({preventScroll:true})}}
 // payouts
 // decided on the Decisions page only (user, 29 Dec 2026); an approved dispute shows in the payouts here
-const DP=WF.DSPT.map(d=>({x:[d.n,d.a,d.s,d.amt,d.d]}));DP.filter(d=>/^Weekly/.test(d.x[1])).forEach(d=>by(d.x[0]).w=0);
+const DP=WF.DSPT.map(d=>({x:[d.n,d.a,d.s,d.amt]}));DP.filter(d=>/^Weekly/.test(d.x[1])).forEach(d=>by(d.x[0]).w=0);
 // week 1, 1 to 8 Nov. Paid SEs reached the gate and 2 goals, the rest missed the gate
 const OG={Yellow:20,Orange:52000,Blue:16,Green:88},NO={ret:235000,par:37000,neu:11,uni:45,rea:13};
 // the gate is the same for the whole cohort, the goal amounts are the SE's own. oct: what the SE did in October, o: what October paid
