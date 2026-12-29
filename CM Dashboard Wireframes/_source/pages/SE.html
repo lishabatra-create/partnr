@@ -14,13 +14,14 @@
 <div class="ds-tabs" role="tablist" aria-label="SE detail"><button type="button" role="tab" id="t-today" aria-controls="v-today" aria-selected="true">Activity</button><button type="button" role="tab" id="t-performance" aria-controls="v-performance" aria-selected="false">Performance</button><button type="button" role="tab" id="t-customers" aria-controls="v-customers" aria-selected="false">Customers</button></div>
 <div class="pg-stack pg-pane" id="v-today" role="tabpanel" aria-labelledby="t-today">
 <section class="ds-attn" id="pb" hidden></section>
-<section class="card">
-  <div class="row sb"><div><h2>Talk about</h2><div class="mu">Tick what to nudge <span data-f>Neha</span> about</div></div><button class="ds-btn ds-btn--primary" data-nudge id="nb"></button></div>
-  <div class="tk"><div class="tl2" id="t1"></div>
-    <div class="ls"><div class="row sb"><h3>Last spoke</h3><span class="mu" id="ld">Mon 9 Nov, 18:50</span></div>
-      <div id="ls"></div>
-      <h3 id="sa">Suggested actions</h3><div class="tl2" id="t2"></div>
-      <button class="lk" data-p="note">Add a note</button></div></div>
+<section class="card" id="talk">
+  <div><h2>Talk about</h2><div class="mu">Pick topics to add them to the message</div></div>
+  <div class="tk"><div class="pg-talk">
+      <div class="pg-topics" id="t1" role="group" aria-label="Topics"></div>
+      <div id="sa"><h3>Also suggested</h3><div class="pg-topics" id="t2" role="group" aria-label="Also suggested"></div></div>
+      <div class="pg-spoke"><div class="row sb"><h3>Last spoke</h3><span class="mu" id="ld">Mon 9 Nov, 18:50</span></div><div id="ls"></div><button class="lk" data-p="note">Add a note</button></div></div>
+    <div class="ls" id="mb"><h3>Message to <span data-f>Neha</span></h3><div class="pg-bubble" id="mp" aria-live="polite"></div>
+      <div class="row pg-send"><button class="ds-btn" id="wb" data-p="wa">WhatsApp</button><button class="ds-btn ds-btn--primary" data-nudge id="nb"></button></div></div></div>
 </section>
 <section class="pg-section pg-anchor" id="targets">
   <div class="pg-section__head"><h2>Targets</h2>
@@ -35,6 +36,12 @@
 </section>
 </div>
 <div class="pg-stack pg-pane" id="v-performance" role="tabpanel" aria-labelledby="t-performance" hidden>
+<section class="card" id="bp">
+  <div class="row sb"><div><h2>Beat plan</h2><div class="mu">Month to date, 2 to 9 Nov</div></div><a class="ds-link ds-link--lg" href="BeatLive.html"><span>Open Beat Plans</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+  <div class="st" id="bt"></div>
+  <h3>Planned visits done each day</h3>
+  <div id="bc"></div>
+</section>
 <div class="ds-grid-12"><div class="wf-stack wf-s4 pg-fill"><section class="card" id="hs"></section></div><div class="wf-stack wf-s8 pg-fill"><section class="card">
   <div class="row sb"><div><h2>Target trend</h2><div class="mu" id="cs"></div></div>
     <div class="row"><span class="pg-sel"><select id="cm" aria-label="Target"></select><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span><span class="pg-sel" hidden><select id="cr" aria-label="Days in each month"><option value="">Days: Full months</option><option value="1">Days: 1 to 10 of each month</option></select><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></div></div>
@@ -196,7 +203,7 @@ function extras(){const H=health(),idle=IN?16*60-mins(X.last):0,[vd,vp]=X.visits
   P.hs=['Health score: '+X.name,`Month to date, ${H.score} of 100`,`<div class="tw">${tbl(['Part','What it is based on','Score','Weight'],H.low.map(x=>tr([`<span class="b">${x.l}</span>`,x.d,x.v<.55?bad(Math.round(x.v*100)):String(Math.round(x.v*100)),x.w+'%'])))}</div><div class="ds-note">Lowest first. The weights are a proposal and still need the client’s approval.</div>`,''];
   Object.keys(G.sheets).forEach(k=>{const s=G.sheets[k];G.sheets[k]=visit(s[0],s[1],s[2](),'')});
   for(const k of ['today','performance','customers'])$('#t-'+k).onclick=()=>{view(k);history.replaceState(null,'','#'+encodeURIComponent(X.name)+(k==='today'?'':'/'+k))}}
-function view(k){if(!$('#v-'+k))k='today';for(const t of ['today','performance','customers']){$('#t-'+t).setAttribute('aria-selected',t===k);$('#v-'+t).hidden=t!==k}if(k==='performance')chart()}
+function view(k){if(!$('#v-'+k))k='today';for(const t of ['today','performance','customers']){$('#t-'+t).setAttribute('aria-selected',t===k);$('#v-'+t).hidden=t!==k}if(k==='performance'){beat();chart()}}
 const att=L=>`<div class="tw">${tbl(['Day','Check-in','Check-out','Hours','Orders','Sales','Beat plan','Fair workday'],L.slice().reverse().map(a=>{if(!a[3])return tr([`<span class="nw">${a[0]}</span>`,bad('Absent'),dash,dash,dash,dash,dash,yn(0)]);const w=x=>`<span class="nw">${x}</span>`,m=(ok,x)=>ok?w(x):bad(w(x));return tr([w(a[0]),a[7]?bad(w(a[1]))+'<div class="bad sm">Late</div>':w(a[1]),a[8]?bad(w(a[2]))+'<div class="bad sm">Early</div>':w(a[2]),w(a[3]),m(a[4]>=FW.o,a[4]),m(a[5]>=FW.s,rs(a[5])),m(a[6]>=FW.b,a[6]+'%'),yn(fair(a))])}))}</div>`;
 // Visits: time, customer, why planned, state, outcome, minutes, pitched, asked, app, flags, detail key
 const V=NEHA?[['10:20','Gupta Auto Works','Reorder due','d',bad('No order')+'<div class="sm mu">Said the price is high</div>','6 min','Brake shoes',0,0,[['20% off offer not told','r']],'gupta'],['11:05','Singh Bike Point','Reorder due','d','<span class="gd">Ordered ₹1,800</span><div class="sm mu">Brake shoes and engine oil</div>','18 min','Brake shoes, engine oil',1,1,[],'singh'],['11:40','Bajrang Motor Garage','First order pending','m'],['12:30','Lucky Bike Care','Win back','m',,,,,,[['High priority','a']]],['13:10','Aman Auto Care','Reorder due','m'],['13:15','Sharma Two Wheeler','No visit or call planned today','o','<span class="gd">Ordered ₹2,100</span>'],['14:00','Jai Hind Motors','Win back','m',,,,,,[['Customer had asked for this visit','r']]],['14:45','Speed Bike Garage','Reorder due','m'],['15:30','Verma Auto Point','First order pending','m',,,,,,[['High priority','a']]],['16:30','Yadav Bike Point','Promised on Monday’s call','n',,,,,,[['Key customer, ordering less','a']]],['17:10','Star Two Wheeler','Reorder due','l'],['17:45','Maa Durga Auto','Win back','l'],['18:20','National Garage','Reorder due','l'],['18:55','Perfect Bike Care','First order pending','l']]:G.V;
@@ -241,6 +248,18 @@ function goals(g,box){
     const sub=m.nt?`Ordered again ${{d:'today',w:'this week',m:'this month'}[g]}`:!t?'':g==='d'?`${p}% of today’s target`:`Should be ${m.f===ct?Math.round(due):due>=100?m.f(due):due>=10?`₹${Math.round(due)} K`:rs(due)} by now`;
     return `<div class="ds-kpi ds-kpi--main"><div class="ds-kpi__head"><div class="ds-kpi__text"><span class="ds-kpi__label">${m.n}</span><div class="ds-kpi__value"><span class="ds-kpi__num">${m.f(x)}</span>${t?`<span class="ds-kpi__of">/ ${m.f(t)}</span>`:''}</div></div></div><div class="ds-kpi__body">${t?`<span class="ds-bar"><i class="${st[0]}" style="width:${Math.max(2,Math.min(100,p))}%"></i></span>`:''}<div class="ds-kpi__foot">${st[1]?`<span class="ds-kpi__status ${st[0]}">${st[1]}</span>`:''}<span class="ds-kpi__vs">${sub}</span></div></div></div>`}).join('');
 }
+// how the SE does on the beat plan: the same figures as in the health score and Attendance (draft, 29 Dec 2026)
+function beat(){
+  const H=health().parts,v=k=>parseInt(H.find(p=>p.k===k).d),ok=WD.filter(a=>a[6]>=FW.b).length,[vd,vp]=X.visits;
+  $('#bt').innerHTML=[['Visits done',v('visits')+'%','Of planned visits',v('visits')<50],['Calls made',v('calls')+'%','Of planned calls',v('calls')<50],['Kept to the plan order',v('beat')+'%','Of planned visits',v('beat')<50],['Days with half the plan done',`${ok} of ${A.length}`,'Needed for a fair workday',ok<A.length/2]].map(x=>`<div><div class="mu">${x[0]}</div><div class="big ${x[3]?'bad':''}">${x[1]}</div><div class="mu sm">${x[2]}</div></div>`).join('');
+  const D=[...A.map(a=>[a[0],a[3]?a[6]:null]),...(vp?[['Today so far',Math.round(vd/vp*100)]]:[])].slice($('#bc').clientWidth<520?-5:0),W=Math.max(320,$('#bc').clientWidth),R=W-88,Ht=220,B=Ht-36,y=p=>B-(B-18)*p/100,st=(R-44)/D.length,w=Math.min(56,st*.5),T=(x,yy,a,b,c='')=>`<text x="${x}" y="${yy}" text-anchor="${a}" class="${c}">${b}</text>`;
+  let o='',lb='';
+  [0,50,100].forEach(q=>{o+=`<line class="g" x1="44" x2="${R}" y1="${y(q)}" y2="${y(q)}"/>`+T(38,y(q)+4,'end',q+'%')});
+  D.forEach(([d,p],i)=>{const cx=44+st*(i+.5),t=d==='Today so far',[a,...b]=d.split(' ');
+    o+=(p===null?'':`<rect class="${t?'now':''}" x="${cx-w/2}" y="${y(p)}" width="${w}" height="${Math.max(1,B-y(p))}"><title>${d}: ${p}% of planned visits</title></rect>`)+T(cx,B+16,'middle',a,t?'w now':'w')+T(cx,B+31,'middle',b.join(' '),'w');
+    lb+=T(cx,p===null?B-6:y(p)-6,'middle',p===null?'Absent':p+'%',t?'v now halo':'halo')});
+  o+=`<line class="t" x1="44" x2="${R}" y1="${y(50)}" y2="${y(50)}"/>`+T(R+6,y(50)-2,'start','Fair workday','w t')+T(R+6,y(50)+13,'start','50%');
+  $('#bc').className='pg-scroll';$('#bc').innerHTML=`<svg class="pg-chart" viewBox="0 0 ${W} ${Ht}" role="img" aria-label="Share of planned visits done each day">${o+lb}</svg>`}
 // beside the health score the chart fills the card; under it (narrow screens) it is 220 high
 function tall(){const c=$('#ch');c.innerHTML='';const a=$('#hs').getBoundingClientRect(),k=c.closest('.card').getBoundingClientRect();return Math.abs(a.top-k.top)<2?Math.max(220,Math.floor(a.bottom-c.getBoundingClientRect().top)-17):220}
 function chart(){const vk=cg==='m'&&sd?'s':cg,m=M[mi],W=Math.max(340,$('#ch').clientWidth),R=W-58,[t,mx]=m[vk],few=W<700&&cg==='d'?-7:0,v=m[vk][2].slice(few),l=L[vk].slice(few);
@@ -264,15 +283,15 @@ const TP=NEHA?[['No activity since 11:25','Visits missed since then: 6. Still to
 ['Daily incentive: 0 of 5 customers won back','Earns ₹300, ends 20:00 today','Win back 5 customers by 20:00 today and earn ₹300.',0],
 ['Ask for a new time to finish the calls','The promise for this morning was missed','You planned to finish the pending calls first thing today. What time can you finish them now?',0,1],
 ['Remind about Yadav Bike Point at 16:30','This visit was promised on Monday’s call','Yadav Bike Point is expecting you at 16:30. They are ordering less, so ask for the order.',0,1]]:G.TP;
-const tk=(i,p)=>`<label class="ck"><input type="checkbox" data-k="${i}" ${TP[i][3]?'checked':''}><span><span class="b">${TP[i][0]}</span>${TP[i][5]?tag('Nudged 16:00','g'):''}<span class="mu sm">${TP[i][1]}</span></span></label>`;
+const SAFE=X.issues.some(i=>/Safety/.test(i[0]));if(SAFE)TP.splice(0,TP.length,...TP.filter(t=>t[0]==='Safety incident')); // a safety incident is the only thing to talk about
+const tk=i=>`<button type="button" class="ds-chip ${TP[i][3]?'is-applied':''}" aria-pressed="${!!TP[i][3]}" data-k="${i}">${WF.ic(TP[i][3]?'check':'plus')}<span>${TP[i][0]}</span>${TP[i][5]?'<small>Nudged 16:00</small>':''}</button>`;
 const picked=()=>TP.filter(t=>t[3]),say=()=>{const p=picked();return p.length?`Hi ${F}`+(p.length>1?`, ${p.length} things for today:\n\n`+p.map((t,i)=>`${i+1}. ${t[2]}`).join('\n'):'. '+p[0][2]):''};
 // what is wrong now, before Talk about: every issue My Team shows for this SE, and a link to the page about it (user, 29 Dec 2026)
 {const L=X.status==='leave'||WF.gone.has(X.name)?[]:X.issues,b=$('#pb');b.hidden=!L.length;if(L.length)b.innerHTML=`<div class="ds-card__head"><div class="ds-attn__head"><span class="ds-attn__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span><div><h2 class="ds-attn__title">Needs attention<span class="ds-badge ds-badge--critical">${L.length}</span></h2></div></div><div class="ds-card__actions">${X.home?WF.caseTag(X):''}<a class="ds-link ds-link--lg" href="${WF.url('Case',X.name)}"><span>View details</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div><div class="pg-problems">${L.map(i=>{const d=(TP.find(t=>t[0]===i[0])||[])[1];return `<div class="ds-attn__item"><div class="pg-problem">${tag(i[0],i[1]==='y'?'a':i[1])}${d?`<span class="t-small">${d}</span>`:''}</div></div>`}).join('')}</div>`}
-function topics(){const ids=TP.map((t,i)=>i);$('#t1').innerHTML=ids.filter(i=>!TP[i][4]).map(i=>tk(i)).join('');$('#t2').innerHTML=ids.filter(i=>TP[i][4]).map(i=>tk(i)).join('');$('#t2').hidden=$('#sa').hidden=!TP.some(t=>t[4]);if(!TP.length)$('#t1').innerHTML=dsEmpty('Nothing to talk about today',X.status==='leave'?`${F} is on leave.`:`${F} has no open issues.`);
-  $$('#t1 input,#t2 input').forEach(x=>x.onchange=()=>{TP[x.dataset.k][3]=+x.checked;count()});count()}
-function count(){const n=picked().length;$('#nb').textContent=n?`Nudge about ${n}`:'Nudge';$('#nb').disabled=!n}
+function topics(){const ids=TP.map((t,i)=>i);$('#t1').innerHTML=ids.filter(i=>!TP[i][4]).map(i=>tk(i)).join('');$('#t2').innerHTML=ids.filter(i=>TP[i][4]).map(i=>tk(i)).join('');$('#sa').hidden=!TP.some(t=>t[4]);$('#mb').hidden=!TP.length;if(!TP.length)$('#t1').innerHTML=dsEmpty('Nothing to talk about today',X.status==='leave'?`${F} is on leave.`:`${F} has no open issues.`);
+  $$('#t1 button,#t2 button').forEach(x=>x.onclick=()=>{const k=x.dataset.k;TP[k][3]=TP[k][3]?0:1;topics();$(`#talk [data-k="${k}"]`).focus({preventScroll:true})});count()}
+function count(){const n=picked().length;$('#nb').textContent=n?`Nudge about ${n}`:'Nudge';$('#nb').disabled=$('#wb').disabled=!n;$('#mp').textContent=n?SAFE?`Hi ${F}, are you safe? Please call me as soon as you can.`:say():'Pick a topic to write the message.';$('#mp').classList.toggle('is-empty',!n)}
 // Call, WhatsApp, Nudge and notes open the same pop-ups as on every other page, with the ticked topics already written in (user, 29 Dec 2026; they were side sheets)
-const SAFE=X.issues.some(i=>/Safety/.test(i[0]));
 function nudge(){const n=picked().length;WF.nudge([X.name],{msg:say(),about:'Something else',warn:NEHA?'<b>No action on today’s 3 nudges.</b> A call may work better.':'',done:s=>{if(!s.includes(X.name)||!n)return;TP.forEach(t=>{if(t[3]&&(!SAFE||t[0]==='Safety incident')){t[5]=1;t[3]=0}});topics()}})}
 const POP={wa(){WF.wa(X.name,SAFE?'':say()?say()+(NEHA?'\n\nYour next visit is Yadav Bike Point at 16:30.':''):'')},
 wag(){shut();WF.wa(X.name,'Hi Neha, about Gupta Auto Works this morning: they said the price is high. Brake shoes are 20% off right now. Please call them today, tell them the offer and ask for the order.')},
@@ -314,6 +333,6 @@ function attDraw(){const D=month(am),sh=AM[am].slice(0,3),W=D.filter(d=>d.in&&d.
 function show(b,p){from=b;$('#pn').classList.toggle('ds-sheet--wide',p===P.att||p===P.hs);$('#pn').innerHTML=`${dsHead(p[0],p[1])}<div class="ds-ov-body bd">${p[2]}</div>${p[3]?`<div class="ds-ov-foot">${p[3]}</div>`:''}`;$('#sc').hidden=$('#pn').hidden=false;$('#pn [data-x]').focus();$$('#pn [data-x]').forEach(x=>x.onclick=shut);const o=$('#pn [data-ok]');if(o)o.onclick=()=>{shut();toast(o.dataset.ok)};const n=$('#pn [data-go]');if(n)n.onclick=()=>POP[n.dataset.go]();if(p===P.att){am=3;av='c';attDraw()}}
 Object.assign(P,G.sheets);$$('#c [data-p]').forEach(b=>b.onclick=()=>POP[b.dataset.p]?POP[b.dataset.p]():show(b,P[b.dataset.p]));$('#pn2').onclick=e=>{const k=NEHA?2:TP.findIndex(t=>/^Pitch/.test(t[0]));TP.forEach((t,i)=>t[3]=+(i===k));topics();nudge()};$$('[data-nudge]').forEach(b=>{b.disabled=X.status==='leave';b.onclick=nudge});
 $('#sc').onclick=shut;document.addEventListener('keydown',e=>e.key==='Escape'&&!$('#pn').hidden&&shut());$('[data-call]').onclick=()=>WF.call(X.name);
-plan();goals(gp,'#kp');topics();{let w=0;new ResizeObserver(()=>{const n=$('#v-performance').clientWidth;if(n&&n!==w){w=n;chart()}}).observe($('#v-performance'))}document.fonts.ready.then(()=>{if(!$('#v-performance').hidden)chart()});view(location.hash.split('/')[1]||'today');
+plan();goals(gp,'#kp');topics();{let w=0;new ResizeObserver(()=>{const n=$('#v-performance').clientWidth;if(n&&n!==w){w=n;beat();chart()}}).observe($('#v-performance'))}document.fonts.ready.then(()=>{if(!$('#v-performance').hidden)chart()});view(location.hash.split('/')[1]||'today');
 </script>
 </div></main></div>

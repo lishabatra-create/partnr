@@ -512,3 +512,16 @@
 /* My Team: names stay on one line beside the longer list of issues */
 @media (min-width: 641px) { #tb .ds-person .nm { white-space: nowrap; } }
 #bs ~ #tb .ds-acts { gap: var(--space-4); }
+/* SE, Talk about: topics as chips, the message they make beside them (draft, 29 Dec 2026) */
+#c .pg-talk, #c #sa { display: flex; flex-direction: column; gap: var(--space-16); min-width: 0; }
+#c #sa { gap: var(--space-8); }
+#c .pg-topics { display: flex; flex-wrap: wrap; gap: var(--space-8); }
+#c .pg-topics > .ds-chip { height: auto; min-height: var(--size-control); padding-block: var(--space-6); white-space: normal; text-align: left; }
+#c .pg-topics > .ds-empty { flex: 1; }
+#c .pg-topics small { font: var(--text-small); color: var(--color-success-text); }
+#c .pg-spoke { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); padding-top: var(--space-16); border-top: 1px solid var(--color-border-subtle); }
+#c .pg-spoke > .row { align-self: stretch; }
+#c .pg-bubble { flex: 1; padding: var(--space-12) var(--space-16); border: 1px solid var(--color-border-card); border-radius: var(--radius-control); background: var(--color-surface); white-space: pre-line; }
+#c .pg-bubble.is-empty { color: var(--color-text-muted); }
+#c .pg-send { justify-content: flex-end; }
+#c .tk:has(> #mb[hidden]) { grid-template-columns: minmax(0, 1fr); }
