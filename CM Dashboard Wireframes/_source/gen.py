@@ -529,9 +529,9 @@ ST=lambda i:tabs([('Sales','Sales.dc.html'),('Orders','SalesOrders.dc.html')],i)
 sw=lambda k,l,L:f'<div class="ds-seg" role="group" aria-label="{l}">'+''.join(f'<button type="button" data-{k}="{v}" aria-pressed="{"true" if not i else "false"}">{t}</button>' for i,(v,t) in enumerate(L))+'</div>'
 page('Sales','Sales','Sales',[head('Sales','How much the cluster sold, who sold it and how.',FLC,seg([('This week',0,''),('This month',1,'')])),ST(0),
  '<div id="sk">'+quad([stat('Retail GMV','₹37.5 L',chg('−2.6%',0),icon='rupee',of='₹1.50 Cr'),stat('Partnr GMV','₹6.4 L',chg('−2.4%',0),icon='rupee',of='₹27.5 L'),stat('Orders','2,388',chg('+0.9%',1),icon='cart'),stat('Average order','₹1,571',chg('−3.5%',0),icon='trend')])+'</div>',
- cols(card('Sales by day','<div data-chart></div>','','Against the same working days last month',id='days',sw=sw('m','Show',[('0','Retail GMV'),('1','Partnr GMV'),('2','Orders')])),
+ cols(card('Sales by day','<div data-chart></div>',sw('m','Show',[('0','Retail GMV'),('1','Partnr GMV'),('2','Orders')]),'Against the same working days last month',id='days'),
  card('Sales by source','<div data-src class="wf-stack wf-flush"></div>','','Share of retail GMV, by how the order was placed',id='src'),7),
- card('Sales by SE','<div data-t></div><div class="ds-tfoot" id="byp"></div>','','Biggest drop from last month first',id='by',sw=sw('by','Show sales by',[('se','SE'),('store','Dark store'),('city','City')]))])
+ card('Sales by SE','<div data-t></div><div class="ds-tfoot" id="byp"></div>',sw('by','Show sales by',[('se','SE'),('store','Dark store'),('city','City')]),'Biggest drop from last month first',id='by')])
 
 # ---- Orders tab. Orders this month: 2,388, the same as on the Sales tab. The problems listed are the client's own order alerts.
 SRC=[('On a visit',1110,2),('On a call',573,3),('In the app',705,4)];OUT=[('Out of stock',42),('Not needed',29),('Price',16),('By mistake',11),('Other',7)]
@@ -566,7 +566,7 @@ def place(k,h,rows,on=0,more=''):
     return f'<div{"" if more else " class=wf-flush"} data-place="{k}"{"" if on else " hidden"}>'+table([(h,27),('Orders',14),('Visits that led to an order',31),('Cancelled',15),('Returned',13)],[[n]+f(*x) for n,*x in rows])+more+'</div>'
 PSEG='<div class="ds-seg" role="group" aria-label="Show results by">'+''.join(f'<button type="button" data-show="{k}" aria-pressed="{"true" if k=="city" else "false"}">{t}</button>' for k,t in [('city','City'),('store','Dark store'),('se','SE')])+'</div>'
 b_=lambda t:f'<b class="t-body-strong">{t}</b>'
-PLACE=card('Results by place',place('city','City',[(b_(x[0]),)+x[1:] for x in CITY],1)+place('store','Dark store',[(b_(x[0]),)+x[1:] for x in STORE])+place('se','SE',[(se(x[0],x[1]),)+x[2:] for x in BYSE]),'<a class="ds-link ds-link--lg" href="MyTeam.dc.html" hidden><span>See all in My Team</span>'+ic("arrowup")+'</a>','Cancelled and returned are shares of orders. Red: much worse than the rest of the cluster.',id='place',sw=PSEG)
+PLACE=card('Results by place',place('city','City',[(b_(x[0]),)+x[1:] for x in CITY],1)+place('store','Dark store',[(b_(x[0]),)+x[1:] for x in STORE])+place('se','SE',[(se(x[0],x[1]),)+x[2:] for x in BYSE]),'<a class="ds-link ds-link--lg" href="MyTeam.dc.html" hidden><span>See all in My Team</span>'+ic("arrowup")+'</a>'+PSEG,'Cancelled and returned are shares of orders',id='place')
 ORDB=[head('Sales','Which orders need you, and what is behind them.',FLC,seg([('This week',0,''),('This month',1,'')])),ST(1),
  '<div id="ostat">'+grid([stat('Orders placed','2,388',chg('+0.9%',1),icon='cart'),stat('Average order','₹1,571',chg('−3.5%',0),icon='rupee'),stat('Cancelled','105',chg('+12%',0),icon='x',of='2,388'),stat('Returned','28',chg('−6%',1),icon='back',of='2,388')],260)+'</div>',
  OATT,

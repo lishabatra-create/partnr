@@ -232,6 +232,7 @@ The user asked for every action in the wireframes to be clickable, following the
 
 - **Sales, Products and Targets & incentives must not overlap.** Sales: how much was sold, who sold it, how, and are orders going through. Targets & incentives: all five targets, pace, what is still needed, payouts. Products: brands, categories, products, stock.
 - Tabs: Sales and Orders. No status, forecast or needed-per-day on Sales. The target shows only in grey beside Retail GMV and Partnr GMV.
+- In Sales and Orders, a card's switch sits at the right end of the title line, not on its own line (user, 29 Dec 2026). On a phone it goes under the title. This is different from the general design-system rule; other modules keep theirs until the user says so.
 - "Sales by SE" starts with the most money lost against last month, because an SE with a small month can have a big %. A dark store or city filters the page to it.
 - Last month is compared on the same working days, up to the same time today (16:00). Last month per SE, and orders by source, are in `se-sales.json`; the SE page uses the same October figures.
 - Orders leave out cancelled and returned ones (client, 23 Dec 2026). To do on Orders: 2,388 counted, plus 105 cancelled and 28 returned, is 2,521 placed; replacements without Approve and Reject; SEs with many returns; places from the SEs' own orders (six dark stores are missing today); remove "How orders were placed", which is on Sales now.

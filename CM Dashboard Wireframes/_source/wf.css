@@ -89,3 +89,8 @@ button.ds-kpi { text-align: left; cursor: pointer; }
 .wf-sort > svg { flex: none; width: var(--size-icon-xs); height: var(--size-icon-xs); } .wf-sort.is-up > svg { transform: rotate(180deg); }
 .ds-table .ds-legend { flex-wrap: nowrap; } .ds-table .ds-legend b { font: var(--text-body-strong); }
 #sk .ds-kpi__foot > .ds-kpi__vs { display: inline-flex; align-items: center; gap: var(--space-4); }
+/* Sales and Orders: the switch sits at the right end of the title line (user, 29 Dec 2026); on a phone it goes under the title */
+.ds-card__head:has(> .ds-card__actions > .ds-seg) > .ds-card__actions { flex: none; align-self: center; gap: var(--space-16); }
+@media (max-width: 640px) { .ds-card__head:has(> .ds-card__actions > .ds-seg) { flex-wrap: wrap; } .ds-card__head:has(> .ds-card__actions > .ds-seg) > .ds-card__actions { flex: 1 1 100%; flex-wrap: wrap; } }
+/* Sales by day: each amount is centred on its grid line */
+.ds-cols:has(.wf-twin) > .ds-cols__y { height: calc(160px + 1lh); margin-block: -.5lh; }
