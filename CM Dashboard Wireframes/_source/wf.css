@@ -174,7 +174,7 @@ th[aria-sort="other"] { color: var(--color-text-brand); }
 /* the table is a card: the same stroke, corners and white as every card, with the pages inside it (user, 29 Dec 2026; it had no card) */
 .wf-bare > .ds-table-wrap { margin: 0; background: var(--color-surface); border: 1px solid var(--color-border-card); border-radius: var(--radius-control); }
 .wf-bare > .ds-table-wrap:has(+ .ds-tfoot:not([hidden]):not(:empty)) { border-bottom: 0; border-radius: var(--radius-control) var(--radius-control) 0 0; }
-.wf-bare > .ds-tfoot:not(:empty) { padding: var(--space-12) var(--space-16); background: var(--color-surface); border: 1px solid var(--color-border-card); border-top-color: var(--color-border-subtle); border-radius: 0 0 var(--radius-control) var(--radius-control); }
+.wf-bare > .ds-table-wrap + .ds-tfoot:not(:empty) { margin-top: 0; padding: var(--space-12) var(--space-16); background: var(--color-surface); border: 1px solid var(--color-border-card); border-top-color: var(--color-border-subtle); border-radius: 0 0 var(--radius-control) var(--radius-control); }
 .wf-bare > .ds-tfoot:empty { padding: 0; }
 .wf-bare .ds-table > tbody > tr:last-child > td { border-bottom: 0; }
 .ds-head .wf-find { flex: none; width: 240px; }

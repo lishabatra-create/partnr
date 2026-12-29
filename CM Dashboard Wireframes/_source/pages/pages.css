@@ -137,7 +137,7 @@
 #c #tb .t thead :is(.c1, .c2, .cz) { z-index: 2; }
 /* pager under a table (= .ds-tfoot), 12 below the table */
 #c .card .tw + .ds-tfoot, #c .card #tb + .ds-tfoot { margin-top: calc(var(--space-12) - var(--space-16)); }
-#c .ds-tfoot { padding-top: 0; }
+#c :not(.wf-bare) > .ds-tfoot { padding-top: 0; }
 /* pager arrow buttons: square small buttons, as in the system's table footer */
 #c .pg-pgbtn { width: var(--size-control-sm); padding: 0; justify-content: center; }
 
