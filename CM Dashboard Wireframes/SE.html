@@ -7,7 +7,7 @@
   <div class="ds-facts ds-facts--lg" id="fa"></div>
 </section>
 
-<div class="ds-tabs" role="tablist" aria-label="SE detail"><button type="button" role="tab" id="t-today" aria-controls="v-today" aria-selected="true">Today</button><button type="button" role="tab" id="t-performance" aria-controls="v-performance" aria-selected="false">Performance</button><button type="button" role="tab" id="t-customers" aria-controls="v-customers" aria-selected="false">Customers</button></div>
+<div class="ds-tabs" role="tablist" aria-label="SE detail"><button type="button" role="tab" id="t-today" aria-controls="v-today" aria-selected="true">Activity</button><button type="button" role="tab" id="t-performance" aria-controls="v-performance" aria-selected="false">Performance</button><button type="button" role="tab" id="t-customers" aria-controls="v-customers" aria-selected="false">Customers</button></div>
 <div class="pg-stack pg-pane" id="v-today" role="tabpanel" aria-labelledby="t-today">
 <section class="ds-attn" id="pb" hidden></section>
 <section class="card">
@@ -19,7 +19,8 @@
       <button class="lk" data-p="note">Add a note</button></div></div>
 </section>
 <section class="pg-section pg-anchor" id="targets">
-  <div class="pg-section__head"><h2>Targets today</h2></div>
+  <div class="pg-section__head"><h2>Targets</h2>
+    <div class="sg" id="gr" role="group" aria-label="Period"><button aria-pressed="true" data-g="d">Today</button><button aria-pressed="false" data-g="w">This week</button><button aria-pressed="false" data-g="m">This month</button></div></div>
   <div class="kp" id="kp"></div>
 </section>
 <section class="card">
@@ -30,11 +31,6 @@
 </section>
 </div>
 <div class="pg-stack pg-pane" id="v-performance" role="tabpanel" aria-labelledby="t-performance" hidden>
-<section class="pg-section">
-  <div class="pg-section__head"><h2>Targets</h2>
-    <div class="sg" id="gr" role="group" aria-label="Period"><button aria-pressed="false" data-g="w">This week</button><button aria-pressed="true" data-g="m">This month</button></div></div>
-  <div class="kp" id="kq"></div>
-</section>
 <div class="ds-grid-12"><div class="wf-stack wf-s4 pg-fill"><section class="card" id="hs"></section></div><div class="wf-stack wf-s8 pg-fill"><section class="card">
   <div class="row sb"><div><h2>Target trend</h2><div class="mu" id="cs"></div></div>
     <div class="row"><span class="pg-sel"><select id="cm" aria-label="Target"></select><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span><span class="pg-sel" hidden><select id="cr" aria-label="Days in each month"><option value="">Days: Full months</option><option value="1">Days: 1 to 10 of each month</option></select><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></div></div>
@@ -231,9 +227,9 @@ const L={d:['Wed|28 Oct','Thu|29 Oct','Fri|30 Oct','Sat|31 Oct','Mon|2 Nov','Tue
 const M=NEHA?NM:G.M;if(!NEHA)[0,1].forEach(i=>[...WF.SALE[X.name].hm[i],WF.SALE[X.name].pm[i]].forEach((v,j)=>M[i].s[2][j]=v)); // 1 to 10 July to October: the same as on the Sales page
 M[5].nt=1; // reactivated customers: a count with no target (user, 28 Dec 2026). The incentive gates and goals keep theirs
 L.s=['July','August','September','October','November'].map(x=>x+'|1 to 10');
-const gone={w:2/6,m:8/25};let sd='';let gp='m',cg='d',mi=0;
+const gone={w:2/6,m:8/25};let sd='';let gp='d',cg='d',mi=0;
 // today: red under 40% of the target, yellow 40 to 59%, the same rule as My Team. Week and month: against what should be done by now.
-// today on the Today tab, this week and this month on Performance (user, 29 Dec 2026)
+// one set of cards on the Activity tab, with Today, This week and This month (user, 29 Dec 2026)
 function goals(g,box){
   $$('#gr button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===gp));
   $(box).innerHTML=M.map(m=>{const [t0,,v]=m[g],t=m.nt?0:t0,x=v.at(-1),p=t?Math.round(x/t*100):0,due=t*gone[g],q=g==='d'?p/100:x/due/1.5;
@@ -250,7 +246,7 @@ function chart(){const vk=cg==='m'&&sd?'s':cg,m=M[mi],W=Math.max(340,$('#ch').cl
   v.forEach((x,i)=>{const cx=44+st*(i+.5),la=i===v.length-1,[a,b]=l[i].split('|');o+=`<rect class="${la?'now':''}" x="${cx-w/2}" y="${y(x)}" width="${w}" height="${Math.max(1,B-y(x))}"><title>${a} ${b}: ${m.f(x)} of ${m.f(t)}</title></rect>`+T(cx,B+16,'middle',a,la?'w now':'w')+T(cx,B+31,'middle',b,'w');lb+=T(cx,y(x)-6,'middle',m.f(x),la?'v now halo':'halo')});
   o+=`<line class="t" x1="44" x2="${R}" y1="${y(t)}" y2="${y(t)}"/>`+T(R+6,y(t)-2,'start','Target','w t')+T(R+6,y(t)+13,'start',m.f(t));
   $('#ch').className='pg-scroll';$('#ch').innerHTML=`<svg class="pg-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${m.n} against target">${o+lb}</svg>`;}
-$$('#gr button').forEach(b=>b.onclick=()=>{gp=b.dataset.g;goals(gp,'#kq')});
+$$('#gr button').forEach(b=>b.onclick=()=>{gp=b.dataset.g;goals(gp,'#kp')});
 $('#cm').innerHTML=M.map((m,i)=>!m.d[0]||m.nt?'':`<option value="${i}">Target: ${m.n}</option>`).join('');$('#cm').onchange=e=>{mi=+e.target.value;chart()};$('#cr').onchange=e=>{sd=e.target.value;chart()};$$('#gc button').forEach(b=>b.onclick=()=>{cg=b.dataset.c;chart()});
 const mix=a=>a.map(p=>tr([p[0],`<div class="pg-share"><span>${p[1]}%</span><div class="bar"><i style="width:${p[1]}%"></i></div></div>`,p[2]<-25?bad('−'+-p[2]+'%'):p[2]<0?'−'+-p[2]+'%':'+'+p[2]+'%'])).join('');
 $('#so').innerHTML=mix([['Engine oil',38,-31],['Brake shoes',27,-52],['Chain kits',16,-28],['Clutch parts',11,4],['Other',8,-12]]);
@@ -314,7 +310,7 @@ function attDraw(){const D=month(am),sh=AM[am].slice(0,3),W=D.filter(d=>d.in&&d.
 function show(b,p){from=b;$('#pn').classList.toggle('ds-sheet--wide',p===P.att||p===P.hs);$('#pn').innerHTML=`${dsHead(p[0],p[1])}<div class="ds-ov-body bd">${p[2]}</div>${p[3]?`<div class="ds-ov-foot">${p[3]}</div>`:''}`;$('#sc').hidden=$('#pn').hidden=false;$('#pn [data-x]').focus();$$('#pn [data-x]').forEach(x=>x.onclick=shut);const o=$('#pn [data-ok]');if(o)o.onclick=()=>{shut();toast(o.dataset.ok)};const n=$('#pn [data-go]');if(n)n.onclick=()=>POP[n.dataset.go]();if(p===P.att){am=3;av='c';attDraw()}}
 Object.assign(P,G.sheets);$$('#c [data-p]').forEach(b=>b.onclick=()=>POP[b.dataset.p]?POP[b.dataset.p]():show(b,P[b.dataset.p]));$('#pn2').onclick=e=>{const k=NEHA?2:TP.findIndex(t=>/^Pitch/.test(t[0]));TP.forEach((t,i)=>t[3]=+(i===k));topics();nudge()};$$('[data-nudge]').forEach(b=>{b.disabled=X.status==='leave';b.onclick=nudge});
 $('#sc').onclick=shut;document.addEventListener('keydown',e=>e.key==='Escape'&&!$('#pn').hidden&&shut());$('[data-call]').onclick=()=>WF.call(X.name);
-plan();goals('d','#kp');goals(gp,'#kq');topics();{let w=0;new ResizeObserver(()=>{const n=$('#v-performance').clientWidth;if(n&&n!==w){w=n;chart()}}).observe($('#v-performance'))}document.fonts.ready.then(()=>{if(!$('#v-performance').hidden)chart()});view(location.hash.split('/')[1]||'today');
+plan();goals(gp,'#kp');topics();{let w=0;new ResizeObserver(()=>{const n=$('#v-performance').clientWidth;if(n&&n!==w){w=n;chart()}}).observe($('#v-performance'))}document.fonts.ready.then(()=>{if(!$('#v-performance').hidden)chart()});view(location.hash.split('/')[1]||'today');
 </script>
 
 </div></main></div></div><script>(function(){var R=/[₹+−-]?\d[\d,.:]*(?: ?(?:K|L|Cr)(?![A-Za-z])|%)?/g;function w(n){if(n.nodeType===3){var t=n.nodeValue,p=n.parentNode;if(!p||!/\d/.test(t)||p.closest('.ds-num,svg,script,style,textarea,title'))return;var f=document.createDocumentFragment(),i=0,m;R.lastIndex=0;while((m=R.exec(t))){f.appendChild(document.createTextNode(t.slice(i,m.index)));var s=document.createElement('span');s.className='ds-num';s.textContent=m[0];f.appendChild(s);i=m.index+m[0].length}f.appendChild(document.createTextNode(t.slice(i)));if(/flex|grid/.test(getComputedStyle(p).display)){var g=document.createElement('span');g.appendChild(f);f=g}p.replaceChild(f,n)}else if(n.nodeType===1&&!/^(SCRIPT|STYLE|TEXTAREA|svg)$/i.test(n.tagName)&&!(n.classList&&n.classList.contains('ds-num')))[].slice.call(n.childNodes).forEach(w)}w(document.body);new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(w)})}).observe(document.body,{childList:true,subtree:true})})();</script>

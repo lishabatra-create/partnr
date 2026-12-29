@@ -161,7 +161,7 @@ UI fixes waiting for that thread:
 
 ## My Team and SE detail (user decisions, 25 Dec 2026)
 
-- SE detail has tabs: Today, Performance, Customers. Everything on Today is about today: its six cards are "Targets today", with no switch. This week and This month are on Performance, above Target trend, starting on This month (user, 29 Dec 2026). The old prototype's health score is back.
+- SE detail has tabs: Activity, Performance, Customers (user, 29 Dec 2026; Activity was Today). The six Targets cards are on Activity only, with Today, This week and This month, starting on Today (user, 29 Dec 2026; week and month were on Performance). The old prototype's health score is back.
 - Not on SE detail (user, 27 Dec 2026): Attendance, Training, Orders, Past visits and calls. Attendance opens from the calendar button at the top, orders are in Sales, daily visits and calls are in Beat Plans, Calendar. Training stays as just the count of modules passed, in the health score (user, 27 Dec 2026). Single visits and calls open from Beat Plans, Visit & call results.
 - Five targets: retail GMV, Partnr GMV, orders, new, unique. Reactivated shows as a count with no target (user, 28 Dec 2026; it was one of six before). Orders count only those of ₹1,500 or more.
 - No cohort numbers on My Team. Its Cohort filter only narrows the list.
