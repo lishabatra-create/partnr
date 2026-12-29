@@ -84,13 +84,23 @@ function pickOne(at, opts, cur, cb) {
   $$('[data-v]', el).forEach(o => { o.onclick = () => { shutMenu(1); cb(o.dataset.v, o.textContent) }; o.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); o.click() } } }); ($('[aria-selected=true]', el) || el.firstChild).focus({ preventScroll: true });
 }
 // several values: a filter chip or a list of SEs
-function pickMany(at, opts, set, cb, { search, one } = {}) {
-  if (again(at)) return;
-  const el = mk('ds-menu', `${search ?? opts.length > 8 ? '<input class="ds-input" type="search" placeholder="Search" aria-label="Search">' : ''}<div class="wf-opts">${opts.map(([v, t, m]) => `<label class="ds-opt" aria-selected="${set.has(v)}"><input type="${one ? 'radio' : 'checkbox'}" name="wf-o" value="${esc(v)}" ${set.has(v) ? 'checked' : ''}><span>${t}</span>${m ? `<span class="meta">${m}</span>` : ''}</label>`).join('')}</div><div class="ds-menu__foot"><span></span><span><button type="button" class="ds-link" data-c>Clear</button><button type="button" class="ds-link" data-d>Done</button></span></div>`);
-  drop(at, el); const n = () => { $('.ds-menu__foot > span', el).textContent = `${set.size} selected` }; n();
-  $$('.ds-opt input', el).forEach(i => i.onchange = () => { if (one) set.clear(); i.checked ? set.add(i.value) : set.delete(i.value); $$('.ds-opt', el).forEach(o => o.setAttribute('aria-selected', $('input', o).checked)); n(); cb(set); if (one) shutMenu(1) });
-  $('[data-c]', el).onclick = () => { set.clear(); $$('.ds-opt', el).forEach(o => { $('input', o).checked = false; o.setAttribute('aria-selected', 'false') }); n(); cb(set) }; $('[data-d]', el).onclick = () => shutMenu(1);
-  const q = $('input[type=search]', el); if (q) { q.oninput = () => $$('.ds-opt', el).forEach(o => o.hidden = !o.innerText.toLowerCase().includes(q.value.toLowerCase())); q.focus({ preventScroll: true }) } else $('.ds-opt input', el)?.focus({ preventScroll: true });
+function pickMany(at, opts, set, cb, o) { if (again(at)) return; const el = mk('ds-menu', ''), focus = pickIn(el, opts, set, cb, o); drop(at, el); focus() }
+// the options themselves. back: this filter was opened from the Filters button, so its name is at the top and goes back to the list of filters
+function pickIn(el, opts, set, cb, { search, one, back, t = '' } = {}) {
+  el.innerHTML = `${back ? `<button type="button" class="ds-opt wf-back" data-b aria-label="${t}, back to all filters">${ic('left')}<span>${t}</span></button>` : ''}${search ?? opts.length > 8 ? '<input class="ds-input" type="search" placeholder="Search" aria-label="Search">' : ''}<div class="wf-opts">${opts.map(([v, t, m]) => `<label class="ds-opt" aria-selected="${set.has(v)}"><input type="${one ? 'radio' : 'checkbox'}" name="wf-o" value="${esc(v)}" ${set.has(v) ? 'checked' : ''}><span>${t}</span>${m ? `<span class="meta">${m}</span>` : ''}</label>`).join('')}</div><div class="ds-menu__foot"><span></span><span><button type="button" class="ds-link" data-c>Clear</button><button type="button" class="ds-link" data-d>Done</button></span></div>`; if (back) $('[data-b]', el).onclick = back;
+  const n = () => { $('.ds-menu__foot > span', el).textContent = `${set.size} selected` }; n();
+  $$('.ds-opt input', el).forEach(i => i.onchange = () => { if (one) set.clear(); i.checked ? set.add(i.value) : set.delete(i.value); $$('.wf-opts .ds-opt', el).forEach(o => o.setAttribute('aria-selected', $('input', o).checked)); n(); cb(set); if (one) shutMenu(1) });
+  $('[data-c]', el).onclick = () => { set.clear(); $$('.wf-opts .ds-opt', el).forEach(o => { $('input', o).checked = false; o.setAttribute('aria-selected', 'false') }); n(); cb(set) }; $('[data-d]', el).onclick = () => shutMenu(1);
+  const q = $('input[type=search]', el); if (q) q.oninput = () => $$('.wf-opts .ds-opt', el).forEach(o => o.hidden = !o.innerText.toLowerCase().includes(q.value.toLowerCase())); return () => (q || $('.ds-opt input', el))?.focus({ preventScroll: true });
+}
+/* One Filters button for all of a page's filters (user, 29 Dec 2026; My Team and its Roster). It lists the filters, and each one opens the same options as its own button on Home.
+   The page keeps a hidden data-chip button for each filter in its header, so the chips under the header and Clear all work as everywhere. */
+function filterMenu(at) {
+  if (again(at)) return; const el = mk('ds-menu', ''), K = $$('.ds-head [data-chip]'), set = c => FL[c.dataset.chip];
+  const top = from => { el.innerHTML = `<div class="wf-opts">${K.map((c, i) => `<button type="button" class="ds-opt" data-f="${i}"${set(c).size ? ' aria-selected="true"' : ''}><span>${c.dataset.l}</span><span class="meta">${set(c).size ? `${set(c).size} selected` : 'All'}</span>${ic('right')}</button>`).join('')}</div><div class="ds-menu__foot"><span>${sum(K, c => set(c).size)} selected</span><span><button type="button" class="ds-link" data-c>Clear</button><button type="button" class="ds-link" data-d>Done</button></span></div>`;
+    $$('[data-f]', el).forEach((b, i) => b.onclick = () => pickIn(el, OPT[K[i].dataset.chip](), set(K[i]), () => refilter(K[i].dataset.chip), { t: K[i].dataset.l, back: () => top(i) })());
+    $('[data-c]', el).onclick = () => { clearF(); top(0) }; $('[data-d]', el).onclick = () => shutMenu(1); $(`[data-f="${from}"]`, el).focus({ preventScroll: true }) };
+  drop(at, el, { right: 1 }); top(0);
 }
 document.addEventListener('mousedown', e => { if (menu && !menu.el.contains(e.target) && !menu.at.contains(e.target)) shutMenu() });
 
@@ -215,7 +225,7 @@ function search() {
 }
 
 /* ---------- filter chips and period buttons ---------- */
-const FL = { city: new Set, store: new Set, cohort: new Set, issues: new Set, status: new Set, placed: new Set, flag: new Set, pattern: new Set, se: new Set, outcome: new Set, due: new Set, type: new Set, resp: new Set, by: new Set }, count = f => { const m = {}; SES.forEach(x => m[f(x)] = (m[f(x)] || 0) + 1); return m };
+const FL = { city: new Set, store: new Set, cohort: new Set, issues: new Set, status: new Set, placed: new Set, flag: new Set, pattern: new Set, se: new Set, outcome: new Set, due: new Set, type: new Set, resp: new Set, by: new Set, day: new Set }, count = f => { const m = {}; SES.forEach(x => m[f(x)] = (m[f(x)] || 0) + 1); return m };
 const KIND = [['Not checked in', /Not checked in|Absent/], ['No activity', /No activity/], ['Visits behind', /^Visits \d/], ['Calls behind', /^Calls \d/i], ['Priority visits missed', /priority/], ['Suspicious activity', /(in|under) 5 minutes/], ['No issues', null]];
 // why an order needs a look: the same orders as in the alerts above the list (user, 29 Dec 2026)
 const FLAG = { burst: ['Many in 5 minutes', 'y'], problem: ['Problem open', 'r'], large: ['Large, cancelled', 'r'], repeat: ['Repeat cancellation', 'y'] };
@@ -226,7 +236,7 @@ const OPT = {
 };
 let onFilter = () => { }, period = '';
 const inF = x => (!FL.city.size || FL.city.has(cityOf(x.store))) && (!FL.store.size || FL.store.has(x.store)) && (!FL.cohort.size || FL.cohort.has(x.cohort)), mine = () => SES.filter(inF), filtered = () => FL.city.size || FL.store.size;
-const chipText = c => { const k = c.dataset.chip, L = [...FL[k]]; c.firstChild.textContent = `${c.dataset.l}: ${L.length ? `${L.length} selected` : 'All'}`; c.classList.toggle('is-applied', !!L.length) };
+const chipText = c => { const k = c.dataset.chip, L = [...FL[k]]; c.firstChild.textContent = `${c.dataset.l}: ${L.length ? `${L.length} selected` : 'All'}`; c.classList.toggle('is-applied', !!L.length); const F = $('[data-filters]'); if (F) { const n = sum($$('.ds-head [data-chip]'), x => FL[x.dataset.chip].size); $('span', F).textContent = n ? `Filters: ${n} selected` : 'Filters'; F.classList.toggle('is-applied', !!n) } };
 const clearF = () => { Object.values(FL).forEach(s => s.clear()); $$('[data-chip]').forEach(chipText); onFilter() };
 // a city that is no longer picked takes its dark stores with it
 const refilter = k => { if (k === 'city' && FL.city.size) [...FL.store].forEach(s => FL.city.has(cityOf(s)) || FL.store.delete(s)); $$('[data-chip]').forEach(chipText); onFilter() };
@@ -245,13 +255,14 @@ function picked() {
     const html = I.map(([c, , t]) => `<button type="button" class="ds-chip ds-chip--sm is-applied" aria-label="Remove ${esc(nameOf(c))}: ${esc(t)}">${esc(nameOf(c))}: ${esc(t)}${ic('x')}</button>`).join('') + '<button type="button" class="ds-link">Clear all</button>';
     if (!r) { r = document.createElement('div'); r.className = 'ds-picked'; r.setAttribute('role', 'group'); r.setAttribute('aria-label', 'Selected filters'); head ? h.append(r) : h.after(r) } keep.add(r); if (r.was !== html) { r.innerHTML = html; r.was = html }
     // the page may have redrawn its filters, so find them again by name each time
-    const names = L.map(nameOf), find = n => filters().find(c => nameOf(c) === n && picks(c).length), done = i => { picked(); const n = filters().find(c => names.includes(nameOf(c))), row = n && (setOf(n).matches('.ds-head') ? $(':scope > .ds-picked', setOf(n)) : setOf(n).nextElementSibling?.matches('.ds-picked') && setOf(n).nextElementSibling), b = row ? $$('.ds-chip', row) : []; (b[Math.min(i, b.length - 1)] || n)?.focus({ preventScroll: true }) };
+    const names = L.map(nameOf), find = n => filters().find(c => nameOf(c) === n && picks(c).length), done = i => { picked(); const n = filters().find(c => names.includes(nameOf(c))), row = n && (setOf(n).matches('.ds-head') ? $(':scope > .ds-picked', setOf(n)) : setOf(n).nextElementSibling?.matches('.ds-picked') && setOf(n).nextElementSibling), b = row ? $$('.ds-chip', row) : []; (b[Math.min(i, b.length - 1)] || (n?.hidden ? $('[data-filters]') : n))?.focus({ preventScroll: true }) };
     $$('.ds-chip', r).forEach((b, i) => b.onclick = () => { unpick(find(nameOf(I[i][0])), I[i][1]); done(i) });
     $('.ds-link', r).onclick = () => { names.forEach(n => { const c = find(n); if (c) unpick(c) }); done(0) } });
   $$('.ds-main .ds-picked').forEach(r => keep.has(r) || r.remove());
 }
 function chips() {
   $$('[data-chip]').forEach(c => { c.setAttribute('aria-haspopup', 'dialog'); c.onclick = () => pickMany(c, OPT[c.dataset.chip](), FL[c.dataset.chip], () => refilter(c.dataset.chip)) });
+  const F = $('[data-filters]'); if (F) { F.setAttribute('aria-haspopup', 'dialog'); F.onclick = () => filterMenu(F); $$('.ds-head [data-chip]').forEach(chipText) }
   $$('[data-period]').forEach(b => { if (b.getAttribute('aria-pressed') === 'true') period = b.dataset.period; b.onclick = () => { period = b.dataset.period; $$('[data-period]').forEach(x => x.setAttribute('aria-pressed', x === b)); onFilter() } });
 }
 const rowGo = (tr, fn) => { tr.classList.add('wf-go'); tr.tabIndex = 0; tr.addEventListener('click', e => { if (!e.target.closest('a,button,input')) fn() }); tr.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target === tr) fn() }) };
@@ -649,7 +660,7 @@ P.BeatCalDone = () => { navs(() => location.href = dayUrl(new Date(2026, 10, 7))
 P.BeatCalToday = () => { navs(() => location.href = dayUrl(new Date(2026, 10, 9)), () => location.href = dayUrl(new Date(2026, 10, 11))); dayRows(TODAY);
   $('#ch tbody').insertAdjacentHTML('beforeend', (mem('xtra') || []).map(x => `<tr><td>${two(esc(x.t), `Extra calls: ${esc(x.s[0].toLowerCase() + x.s.slice(1))}`)}</td><td>${xsum(x.r, 1)} extra calls</td><td>${pl(x.r.length)}</td><td>${b_(`${xsum(x.r, 2)} of ${xsum(x.r, 1)}`)} called</td></tr>`).join('')) };
 P.BeatCalNext = () => { const d = new Date(2026, 10, 12); navs(() => location.href = dayUrl(new Date(2026, 10, 11)), () => location.href = dayUrl(new Date(2026, 10, 13))); const h = $('#ch h2'); const box = mk('wf-stack', ''); $$('#ch > *:not(.ds-card__head)').forEach(e => e.remove()); $('#ch').append(box); added(d, box); planRows(d); dayRows(d) };
-// leave approved on Home or My Team, or a day off moved to this day, takes the SE off the day's plan; a day off moved away from it adds them
+// leave approved on Home or Decisions, or a day off moved to this day, takes the SE off the day's plan; a day off moved away from it adds them
 const planRows = d => { const B = $('#ses tbody'), rows = $$('tr', B), nm = r => $('.ds-cell-2 b', r).textContent.trim(), W = onDay(d).map(x => x.name), V = rows.filter(r => W.includes(nm(r))), more = W.filter(n => moved()[n] && !rows.some(r => nm(r) === n)); if (V.length === rows.length && !more.length) return;
   const D = dayPlan(d), wide = rows[0].cells.length === 5, num = v => `<td><span class="n-table">${v}</span></td>`; B.replaceChildren(...V);
   B.insertAdjacentHTML('beforeend', more.map(n => { const x = D.find(p => p.n === n); return `<tr><td>${person(n, '', 0)}</td>${num(x.v)}${num(x.c)}${wide ? '<td></td>' : ''}<td><span class="ds-tags">${x.t.filter(t => t[1]).map(([t, k]) => tag(`${t}: ${k}`, 'n', 0, 0)).join('')}</span></td></tr>` }).join(''));
@@ -854,8 +865,8 @@ const start = () => {
   document.addEventListener('click', e => { const b = e.target.closest('.ds-acts .ds-icon-btn'); if (!b || b.onclick) return; const l = b.getAttribute('aria-label') || '', n = l.replace(/^(Call|WhatsApp) ?/, '') || $('.ds-person b', b.closest('tr'))?.textContent.trim(); if (!S[n]) return; e.stopPropagation(); /^Call/.test(l) ? call(n) : wa(n) });
 };
 document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', start) : start();
-// My Team uses Home's issues, side sheet, Mark done and decisions (user, 28 Dec 2026). draw() redraws its list and leave requests
+// My Team uses Home's issues, side sheet, Mark done and decisions (user, 28 Dec 2026). draw() redraws its list
 const team = draw => { SES.forEach(x => { if (x.home) x.issues = x.home.c }); const save = f => { const D = mem('dec') || {}; f(D); mem('dec', D); draw(); news() };
   home = { kind: n => S[n].home?.k || 'low', redo: draw, set: (k, v, m) => { save(D => { D[k] = v }); toast(m, { undo: () => save(D => { delete D[k] }) }) } } };
-window.WF = { SALE, LEFT, attend, call, wa, nudge, toast, popup, confirm, approve, reject, table, person, tag, mem, F, btn, empty, XD, val, note, team, pick, answer, gone, edited, pager, rowGo, sheet, sec, ic, pickMany };
+window.WF = { SALE, LEFT, attend, call, wa, nudge, toast, popup, confirm, approve, reject, table, person, tag, mem, F, btn, empty, XD, val, note, team, pick, answer, gone, edited, pager, rowGo, sheet, sec, ic, pickMany, FL, OPT, inF, clearF, carry, carried, url, onFilter: f => { onFilter = f } };
 })();

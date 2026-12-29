@@ -128,3 +128,7 @@ th[aria-sort="other"] { color: var(--color-text-brand); }
 .wf-trend circle { fill: var(--color-surface); stroke: var(--color-chart-2); stroke-width: 2; } .wf-trend circle.now { fill: var(--color-chart-2); }
 .wf-trend text { font: var(--number-caption); fill: var(--color-text-secondary); text-anchor: middle; stroke: var(--color-surface); stroke-width: 4; paint-order: stroke; }
 .wf-trend text.x { font: var(--text-small); letter-spacing: var(--tracking-small); fill: var(--color-text-muted); } .wf-trend text.now { font-weight: var(--font-weight-medium); fill: var(--color-text-primary); }
+/* the Filters button's menu: each filter is a row that opens its options (user, 29 Dec 2026) */
+button.ds-opt { width: 100%; border: 0; background: none; text-align: left; }
+button.ds-opt > svg { flex: none; width: var(--size-icon-sm); height: var(--size-icon-sm); color: var(--color-icon-muted); }
+.ds-menu > .wf-back { margin-bottom: var(--space-4); }

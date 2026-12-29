@@ -1,0 +1,36 @@
+<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Roster</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Poppins:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../ds/tokens.css"><link rel="stylesheet" href="../ds/base.css"><link rel="stylesheet" href="../ds/components.css"><link rel="stylesheet" href="../ds/wf.css"><link rel="stylesheet" href="pages.css">
+<!-- A page of its own, opened from My Team (user, 29 Dec 2026; it was a side sheet). Only the part inside the page div with id c is used: gen.py adds the side nav and top bar, and puts the 48 SEs (roster.json) where it says SES. -->
+<div class="ds-app"><aside class="ds-side"></aside><div class="ds-column"><main class="ds-main"><div id="c" class="ds-page"><nav class="ds-crumb" aria-label="Breadcrumb"><a href="MyTeam.html" id="up">My Team</a><span aria-hidden="true">/</span><span aria-current="page">Roster</span></nav>
+<div class="ds-head"><div class="ds-head__text"><h1>Roster</h1><p>Days off for 9 to 15 Nov. Uploaded on Sun 8 Nov.</p></div>
+<div class="ds-head__controls"><button type="button" class="ds-chip" data-filters><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Filters</span></button><button type="button" data-chip="city" data-l="City" hidden>City: All</button><button type="button" data-chip="store" data-l="Dark store" hidden>Dark store: All</button><button type="button" data-chip="day" data-l="Day off" hidden>Day off: All</button><span class="ds-pipe"></span><button type="button" class="ds-btn ds-btn--primary" id="upl">Upload roster</button></div></div>
+
+<section class="pg-bare" aria-label="Days off for each SE">
+  <div class="pg-bar pg-bar--find"><label class="ds-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input class="ds-input" id="fq" type="search" placeholder="Search SE or dark store" aria-label="Search SE or dark store"></label></div>
+  <div class="ds-table-wrap" id="tb"></div>
+</section>
+<script>
+/*SES*/
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],FL=WF.FL,toast=WF.toast;let q='';
+const who=x=>`<div class="ds-person"><span class="ds-avatar ds-avatar--sm">${x.name.split(' ').map(w=>w[0]).join('')}</span><div class="ds-cell-2"><b><a class="nm" href="SE.html#${encodeURIComponent(x.name)}">${x.name}</a></b><small>${x.store}</small></div></div>`;
+// weekly offs: each SE's own day (weekoff in roster.json, also used by Beat Plans, Calendar), and the leave already approved in its own column
+const dec=k=>(WF.mem('dec')||{})[k],DATE={Mon:'9 Nov',Tue:'10 Nov',Wed:'11 Nov',Thu:'12 Nov',Fri:'13 Nov',Sat:'14 Nov',Sun:'15 Nov'},NEXT=['Wed','Thu','Fri','Sat','Sun'],nm=d=>`${d}, ${DATE[d]}`;
+const away=x=>x.status==='leave'?['10 Nov','Tue']:x.name==='Karan Verma'&&dec('leave:'+x.name)==='Approved'?['12 to 13 Nov','Thu','Fri']:x.leave&&dec('cancel:'+x.name)!=='Approved'?[x.leave,{'12 Nov':'Thu','13 Nov':'Fri'}[x.leave]]:[];
+// one SE's day off can be changed for this week, from tomorrow on. It is kept in mem('off'), so Beat Plans, Calendar follows (user, 29 Dec 2026)
+const offOf=x=>(WF.mem('off')||{})[x.name]||x.weekoff,setOff=(x,d)=>WF.mem('off',{...WF.mem('off'),[x.name]:d===x.weekoff?'':d});
+const edit=x=>{const was=offOf(x),O=NEXT.filter(d=>d===was||!away(x).includes(d)),back=()=>{list();const e=$(`[data-off="${x.name}"]`);if(e)e.focus({preventScroll:true})},L=WF.popup({t:'Edit day off',sub:`${x.name}, ${x.store}`,body:WF.F.sel('Day off this week','d',O.map(nm),nm(was))+WF.note('Only this week changes. The system updates the beat plan to match.'),foot:WF.btn('Save','data-ok','primary',0),ok:r=>{const d=WF.val(r,'d').slice(0,3);setOff(x,d);toast(`${x.name} is off on ${nm(d)}`,{undo:()=>{setOff(x,was);back()}});setTimeout(back)}}),ok=L.box.querySelector('[data-ok]');
+  ok.disabled=true;L.box.querySelector('[data-f=d]').addEventListener('change',e=>{ok.disabled=e.currentTarget.dataset.v===nm(was)})};
+WF.OPT.day=()=>Object.keys(DATE).map(d=>[d,d,DATE[d]]);
+function list(){
+  const L=SES.filter(x=>WF.inF(x)&&(!q||(x.name+' '+x.store).toLowerCase().includes(q))&&(!FL.day.size||[offOf(x),...away(x).slice(1)].some(d=>FL.day.has(d)))).sort((a,b)=>a.name.localeCompare(b.name));
+  if(!L.length){$('#tb').innerHTML=WF.empty('No SEs match','Clear the search and filters to see everyone.','search',WF.btn('Clear all','data-cl','',0));$('#tb [data-cl]').onclick=()=>{q=$('#fq').value='';WF.clearF();$('#fq').focus({preventScroll:true})};return}
+  $('#tb').innerHTML=`<table class="ds-table" style="min-width:640px"><thead><tr><th scope="col" style="width:38%">SE</th><th scope="col" style="width:26%">Day off</th><th scope="col" style="width:24%">Approved leave</th><th scope="col" style="width:12%"></th></tr></thead><tbody>${L.map(x=>{const d=offOf(x),l=away(x)[0];return `<tr><td>${who(x)}</td><td>${d===x.weekoff?nm(d):`<div class="ds-cell-2"><span>${nm(d)}</span><small>Changed from ${x.weekoff}</small></div>`}</td><td>${l||'<span class="t-small">None</span>'}</td><td><div class="wf-row" style="justify-content:flex-end">${WF.btn('Edit',`data-off="${x.name}" aria-label="Edit day off for ${x.name}"`)}</div></td></tr>`}).join('')}</tbody></table>`;
+  $$('#tb [data-off]').forEach(b=>b.onclick=()=>edit(SES.find(x=>x.name===b.dataset.off)))}
+$('#fq').oninput=e=>{q=e.target.value.trim().toLowerCase();list()};
+$('#upl').onclick=()=>{let f='';WF.popup({t:'Upload roster',sub:'Weekly offs for each SE, as an Excel or CSV file',body:`<div class="ds-field"><span class="ds-label">File<span class="req">*</span></span><div class="wf-row"><button type="button" class="ds-btn" id="rf">Choose file</button><span class="t-small" id="rn">No file chosen</span></div></div>${WF.F.sel('For','w',['Week of 16 Nov','Week of 23 Nov'])}${WF.note('This replaces any roster already uploaded for that week.')}`,foot:WF.btn('Upload','data-ok','primary',0),ok:r=>{if(!f){$('#rn').textContent='Choose a file first';$('#rn').style.color='var(--color-danger-text)';return false}toast(`Roster uploaded for the ${WF.val(r,'w').toLowerCase().replace('nov','Nov')}`)}});
+  $('#rf').onclick=()=>{const i=document.createElement('input');i.type='file';i.accept='.xlsx,.xls,.csv';i.onchange=()=>{f=i.files[0]?i.files[0].name:'';$('#rn').textContent=f||'No file chosen';$('#rn').style.color=''};i.click()}};
+// City and Dark store come along from My Team, and go back with the CM
+WF.carried();WF.onFilter(list);$('#up').onclick=()=>WF.carry();list();
+</script>
+</div></main></div>
