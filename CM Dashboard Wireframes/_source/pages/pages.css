@@ -137,7 +137,7 @@
 #c #tb .t.cust .ds-avatar { box-shadow: none; }  /* no cohort ring here: two photos a row are enough (user, 30 Dec 2026) */
 #c #tb .t.cust .c2 { box-shadow: inset -1px 0 var(--color-border-subtle); }
 #c #tb .t.cust :is(th, td):is(.c2 + *) { padding-left: var(--space-16); }
-#c #tb .t .cz { position: sticky; right: 0; z-index: 1; padding-left: var(--space-16); box-shadow: inset 1px 0 var(--color-border-subtle); }
+#c #tb .t .cz { position: sticky; right: 0; z-index: 1; padding-inline: var(--space-16); text-align: center; box-shadow: inset 1px 0 var(--color-border-subtle); }
 @media (max-width: 767px) { #c #tb .t .cz { position: static; } }
 #c #tb .t thead :is(.c1, .c2, .cz) { z-index: 2; }
 /* pager under a table (= .ds-tfoot), 12 below the table */
