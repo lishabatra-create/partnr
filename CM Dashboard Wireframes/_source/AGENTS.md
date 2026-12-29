@@ -8,7 +8,7 @@ Product facts, personas and rules for talking to designers are in `/Users/user/.
 
 - `view/`: the wireframes to open and click through. Start at `view/index.html` (a copy of `Main.html`).
 - `gen.py`: the current source. All screens are generated from it; edit this, not the generated pages.
-- `roster.json`: the 48 SEs with store, cohort, targets and today's figures. Every screen uses it; `gen.py` stops if a name or store isn't on it. The same figures are worked out again inside `pages/Targets.html`, so change both.
+- `roster.json`: the 48 SEs with store, cohort, targets, today's figures, weekly off (`weekoff`) and coming leave (`leave`). Every screen uses it; `gen.py` stops if a name or store isn't on it. The same figures are worked out again inside `pages/Targets.html`, so change both.
 - `pages/`: My Team (added 25 Dec 2026), Customers, Offers, Products, Targets & incentives and SE detail. These are hand-built interactive pages (with scripts), merged on 25 Dec 2026 from `~/Downloads/Partnr CM dashboard wireframes`. Edit their content here; `gen.py` adds the shared nav and top bar. Incentives is a tab inside Targets & incentives, and there is no separate Incentives page.
 - `pages/wf.js`: the shared script behind every screen (27 Dec 2026): menus, filters, pop-ups, messages, search, and what each button does. `gen.py` fills in its data and writes `ds/wf.js`; edit `pages/wf.js`, never `ds/wf.js`. What each action does follows the live dashboard.
 - `se-periods.json`: each SE's week and month figures, plus today's visits and calls, the same as on their own page. My Team, Sales and Visit & call results read it.
@@ -27,6 +27,7 @@ The user's rule from 25 Dec 2026: this project must follow the design system exa
 - Before designing or building anything, read `DESIGN_SYSTEM.md` in full, then `tokens.css` and every file in `components/`.
 - Use only its tokens and components: no new colours, font sizes, spacing, radii or shadows.
 - If a screen needs something the system doesn't cover, stop, tell the user what's missing, and propose an extension built from existing tokens. Never invent it silently.
+- Side sheets (user, 28 Dec 2026): everything in a side sheet sits in a card with a heading above it, with nothing loose. Done on Home. Still to do in the side sheets on Beat Plans, Visit & call results, Sales (Orders) and Offers; Customers and SE detail not checked yet.
 - Before calling any screen done, run it against `CHECKLIST.md` and report the result, including every failure.
 - Converted on 25 Dec 2026: all screens use the system. The hand-built pages use `pages/pages.css` (tokens only). Extensions approved that day (option cards, calendar day cells, notes) are in `design-system/components/extensions.html`. Layout helpers are in `ds/wf.css`.
 
@@ -34,7 +35,7 @@ The user's rule from 25 Dec 2026: this project must follow the design system exa
 
 `component-guide.md` lists the parts and blocks that exist in the built dashboard code (snapshot of branch `release-0.0.1`). The user prefers reusing its parts (section 4) wherever possible and keeping the design system within them. It's a preference, not a hard rule. The design system still sets the look (Poppins and tokens, not the guide's Inter and hex values). When a screen needs a part the design system lacks but the guide has, propose adding it to the design system first.
 
-Where the code and the design system disagree, the design system wins (user, 25 Dec 2026): toasts sit bottom right (code: bottom centre), tables have no Export button (code has one), and filters read "Status: All" (code: "Status **All**"). Developers need to be told about these three; include them in any change list or handoff.
+Where the code and the design system disagree, the design system wins (user, 25 Dec 2026): toasts sit bottom right (code: bottom centre), tables have no Export button (code has one), and filters read "Status: All" (code: "Status **All**"). Number cards (user, 28 Dec 2026): label and number stacked with the icon beside them in the top right corner (code: label and icon on one line, number below). Details rows in side sheets and pop-ups (user, 28 Dec 2026): compact, no lines, 10 apart (code: some have lines). Selected filters (user, 28 Dec 2026): one chip per option on the next line, with Clear all (code: no chips). Developers need to be told about these six; include them in any change list or handoff.
 
 Block labels (`data-block` IDs) and `WIREFRAME-CHANGES.md`, from section 2 of the guide: don't label everything at once (user, 25 Dec 2026). Settle the pages first. Label a page and write its change-list lines only once the user says its layout is final.
 
@@ -55,11 +56,13 @@ Before drawing or changing a page, open the matching module in `/Users/user/.t3/
 ## Page status
 
 - Sales, Orders: drafted, **not final** (user, 25 Dec 2026). Moved on to other screens; come back to it. Don't label it.
-- My Team: the 25 Dec redraw was rejected; the earlier design is back (user, 27 Dec 2026). The user wanted only the SE detail page changed. Don't redesign My Team unless asked.
+- My Team: the 25 Dec redraw was rejected; the earlier design is back (user, 27 Dec 2026). Don't redesign it unless asked. Five UX changes agreed and drawn on 28 Dec 2026 (see My Team below), **waiting for the user's review**.
 - SE detail: redrawn on 25 Dec 2026, **not final**. Skipped for now (user, 27 Dec 2026); come back to it.
 - Beat Plans, Visit & call results: finished drawing on 27 Dec 2026, **not reviewed yet**.
+- Beat Plans, Live and Calendar: changes agreed and drawn on 29 Dec 2026 (see Beat Plans below), **waiting for the user's review**. Not decided yet: new names for Live's groups, the month as a list of days on a phone.
 - Offers: additions drawn and reviewed on 28 Dec 2026, no changes asked for. Not labelled yet: ask whether the layout is final first.
 - Reports: left out, no page (user, 28 Dec 2026). The user also hid it on the live dashboard on 21 Dec 2026. To ask the client: do CMs send anyone a weekly or monthly report, or look back at older weeks?
+- Home, Morning briefing and Evening review: UX finished (user, 28 Dec 2026), **only UI is pending**, in the UI thread. Don't change what is on these pages, the wording or the flows unless the user asks. Not final yet: label them and write their change list only after the UI is done and the user says the layout is final.
 - No page is final yet.
 
 ## Finalizing each module (user, 28 Dec 2026)
@@ -70,19 +73,74 @@ The user finalizes each module in its own thread. All threads share this one fol
 - Run `git status` before you start and before you save. Save only the files your change touched (`git add <files>`, never `git add -A`). If a rebuild also changes pages from another thread's unsaved work, leave those for that thread.
 - Propose changes in a short table first (what each piece is for, was it on the live dashboard, keep or leave out). Draw after the user agrees. The user often removes things added without asking.
 - When the user says a layout is final, update Page status here, label the page and write its lines in `WIREFRAME-CHANGES.md`.
-- Known failure on every page: at 820 wide and below the side menu doesn't slide away. The fix is shared, so do it once, in one thread, after the user agrees.
 
-Questions for the client, still open:
+Questions for the client, still open (checked against the 24 Dec call on 28 Dec 2026; the numbers stay the same, so some are missing):
 
 1. Does the CM decide warranty claims?
-2. Can a CM request an offer, or does only the pricing team create them?
-3. Do customer campaigns ever run without an offer?
 4. Do CMs send weekly or monthly reports, or look back at older weeks?
-5. Is a customer inactive after 30 or 60 days without an order? The Welcome back offer uses 30; the client said 60.
-6. What counts towards the health score, and what are its cut-offs?
-7. Is the SE roster weekly or daily?
-8. Is an SE flagged after 2 or 4 hours of no activity?
-9. How does the product record "Opened the customer app" and "Pitched a product"?
+5. When does a customer count as reactivated: after how many days without an order? The 24 Dec call did not define it: 60 days was only an example filter for a calling list (54:16), and one month was an example for a coupon (1:16). The Welcome back offer uses 30.
+6. What counts towards the health score, and what are its cut-offs? On the call our side showed 13 parameters; the client said they can decide them.
+7. Is the SE roster weekly or daily? On the call: the CM uploads the roster and week offs (1:32), but not how often.
+9. How does the product record "Opened the customer app" and "Pitched a product"? On the call: opening the customer app is tracked during the visit recording (1:27); pitching was checked by analysing calls (1:28), nothing said about visits.
+11. Does a shop that has never ordered count as an active customer? Every page now shows the 495 as "No orders yet", apart from active (user, 29 Dec 2026).
+13. When a CM escalates, how soon should the VP reply, and does it depend on the problem? The live dashboard says 24 hours, on Orders only. The line is off every Escalate to VP pop-up until the client confirms a time (user, 28 Dec 2026).
+
+Answered, so don't ask again (user, 28 Dec 2026, after checking the 24 Dec call):
+
+- 2: a CM can't create an offer. A CM can create daily incentives for SEs.
+- 3: customer campaigns always come with an offer.
+- 8: both. An SE shows on Home after 2 hours of no activity; the CM is alerted at 4 hours.
+- 10: a CM has five targets: retail GMV, Partnr GMV, orders, new and unique customers. Reactivated is shown as a count, with no target.
+- 12: automatic nudges go to the SE app, not WhatsApp.
+
+24 Dec client call: the clearest transcript is `~/Downloads/Tower-D 3 - Listening transcript.txt`. Use it before `Tower-D 3 - Transcript.txt`.
+
+## UX first, UI fixes in their own thread (user, 28 Dec 2026)
+
+- The Home thread works on UX only: what's on the page, order, wording, flows, what each button does. UI fixes (spacing, colour, borders, card styling, alignment) go to a separate thread the user will create.
+- If the user asks for a UI fix in the Home thread, remind them of this first and offer to add it to the list below. Don't just do it.
+
+UI fixes waiting for that thread:
+
+1. Side sheets: put loose parts in a heading and card on Beat Plans, Visit & call results, Sales (Orders) and Offers. Check Customers and SE detail.
+2. Done and approved (user, 28 Dec 2026): the menu shows the Partnr logo, has 12 above Home, and its top row is as tall as the top bar. At 820 wide and below the side menu slides in over the page, opened by the menu button in the top bar (`.ds-top__menu`, `.ds-side.is-open`). Between 821 and 1100 it starts as icons, and the CM can expand it (user, 28 Dec 2026). The expanded menu sets the positions: icons don't move when it collapses to 64 wide, only the avatar moves 9 left (user, 28 Dec 2026). This also stopped Home scrolling sideways at 390.
+3. Drawn, waiting for the user's review (28 Dec 2026): on a phone, a table's search takes a full line under the title with the filters below it, so Sales, Orders no longer scrolls sideways at 390. On Home, the six groups in Needs attention are tabs (`.ds-tabs`), not a segmented control (user, 28 Dec 2026; an exception to the design system, which keeps tabs for sub-pages). The tabs have no numbers; the total is a red badge (`.ds-badge--critical`) beside "Needs attention", hidden at zero (user, 28 Dec 2026). The headings in both View all side sheets, SEs and Decisions, have the count in brackets, "Safety (1)", "Waiting (5)" (user, 29 Dec 2026). Always one line: text 14 from 1280 up, 12 just below that, and scrolling sideways on a phone. Tabs in any card: the line runs edge to edge, like a table, and a table right under them starts at that line (user, 29 Dec 2026; in the design system, applies by itself).
+4. Design system: decide whether to add Home's 3 + 3 number card layout, all six in the Main size.
+
+## Home (user decisions, 28 Dec 2026)
+
+- Number cards: Retail GMV, Partnr GMV, Orders in the top row; New, Unique and Reactivated customers in the second row. All six are the Main size (user, 28 Dec 2026). Reactivated and Customers are one card (user, 28 Dec 2026): the count with "Ordered again today" beside it, then "Total customers" on one line, and active, inactive and no orders yet on the next. No chart: the user found the bar confusing. Customers with no orders yet (495) are apart from active on Home too (user, 29 Dec 2026; they counted as active before), so active is 1,953, the same as on Customers, SE detail and Offers. The design system says 3 + 2 for the main numbers; ask the user before adding this to it.
+- Reactivated customers stays on Home because the client asked for it, but shows only the count, with no target (settled, 28 Dec 2026). The target also came off My Team, SE detail and the team targets in Targets & incentives (user, 28 Dec 2026). Still there: the incentive gates and goals (Yellow gate, one Blue goal) and the win-back drives, because the client ties reactivation to incentives. The user chose to leave incentives as they are (28 Dec 2026).
+- No "SEs against today's target" bar on Home (user, 28 Dec 2026). My Team shows the three groups.
+- "SEs who need you" is white with the red stroke kept; its rows have a grey stroke. Its header is "Needs attention" with "SEs who need you" as the grey line, beside a light red box as tall as both lines with a red icon (user, 28 Dec 2026). It started as a trial on Home and is now the design on every page: see Needs attention card below.
+- "SEs who need you" shows only the name, one chip per issue and the button, with no triangle on the rows (user, 28 Dec 2026). Issue chips are filled everywhere: the card, View all, the SE side sheet and My Team (user, 29 Dec 2026; in the design system). Decision results in the Decisions side sheet (Approved, Rejected, Confirmed) are filled too (user, 29 Dec 2026). Other status chips outside tables stay outlined. Clicking a row opens the SE in a side sheet, which replaced the side card (user, 28 Dec 2026); it shows the same six rows for every SE: check-in, last activity, visits, calls and retail today, November. The right column holds Decisions (rows, not a table), then Products that dropped. Row buttons are only Call or WhatsApp (user, 28 Dec 2026; it was Nudge). WhatsApp opens the message to check and send. The message box in every pop-up grows to show the whole message. On Home, today's retail is a red chip for the SEs listed because of it, and Ritu's November chip is left out; My Team shows the same chips, SE detail is unchanged.
+- Filters above "SEs who need you" (user, 28 Dec 2026): All, Safety, Not checked in, No activity, Behind plan, Behind target. Each SE counts in one group only, the most urgent, and the list follows the same order. Behind plan: under 30% of today's calls or visits, or priority visits missed. Every group stays visible at zero. An empty group says "all handled" or that nothing came up, with a button to see the other SEs; "Nothing needs you right now" shows only when All is empty.
+- "SEs who need you" shows the first 5, with View all at the top right of the card that opens everyone in a side sheet, one section per group (user, 28 Dec 2026). An SE opened from there has a back arrow to the list; close shuts both, and Mark done returns to the list. The red badge counts everyone.
+- On Home, an SE who has checked in and done under 30% of today's calls always gets a red calls chip (user, 28 Dec 2026: added for Ritu and Ravi).
+- Safety incident (user, 28 Dec 2026): the message and the call notes only ask if the SE is safe, never about work, on every page. Mark done needs a note.
+- Two kinds of message (user, 28 Dec 2026): a **nudge** goes to the SE app (automatic nudges, broadcast, Products that dropped); **WhatsApp** is the CM's personal message to one SE who needs them, as the client asked on the 24 Dec call. Not matched yet: on Customers, one request to pitch goes on WhatsApp only and another to the app with WhatsApp as a tick box. The user confirmed keeping both.
+- Bell in the top bar, every page (user, 28 Dec 2026): opens a list of notifications; it used to scroll to "SEs who need you", as on the live dashboard. Only safety incidents, SEs with no activity for 4 hours (the alert in Settings; at 2 hours the SE only gets the automatic nudge) and requests to the CM, newest first, in New and Earlier today; no nudges or routine updates. The red count is what came in since the list was last opened. A row opens its side sheet or pop-up over the page the CM is on, never by going to Home. A handled one leaves the list, and Undo brings it back. Nothing later than the page's own time shows, so Morning briefing is empty. The times are made up to match "waiting" in Decisions (`NEWS` in `pages/wf.js`; keep both in step). Built from the profile menu and the red count badge, no new parts.
+- What the CM already did shows only in "History today" in the SE side sheet, never under Issues and never as chips on Home (user, 28 Dec 2026; blue chips were tried on the row and removed, "With the VP" too). Calling, messaging or escalating never marks an SE as done. A call or WhatsApp from another page counts too; a nudge doesn't.
+- "History today" uses `.ds-history` from the design system (user, 28 Dec 2026): oldest first, today only: check-in, automatic nudges not opened, safety incident reported, and what the CM did, with the reason for an escalation and the note from Mark done. Older days stay out; a pattern over days belongs on the SE's own page.
+- "Done today" at the end of View all (user, 28 Dec 2026): SEs marked as done, with the time, the CM's note, and Put back. The button always says "View all", with no number (user, 28 Dec 2026). With 5 or fewer SEs left it stays only if someone is marked as done.
+- Mark done opens the same pop-up everywhere: Home, Sales (Orders) and Visit & call results (user, 28 Dec 2026; it was one click for all but Safety, which was inconsistent). It is `askDone` in `pages/wf.js`; use it for any new Mark done. The field is labelled Remarks on every page (user, 28 Dec 2026), with an example inside; it never asks "Are you sure?". The note is required for Safety, optional for the rest, and shows in My profile, Activity log; for an SE also in History today and Done today. Undo removes it.
+- Escalate to VP opens the same pop-up everywhere, over the side sheet (user, 28 Dec 2026; Sales had its own side sheet): who it goes to, and a required Reason. It is `escalate` in `pages/wf.js`.
+- Approve and Reject both ask first, in a small pop-up that says what will happen (user, 28 Dec 2026): leave on Home and My Team, warranty claims on Home and Sales, disputes in Targets & incentives. Rejecting always needs a reason, which the SE sees (user, 28 Dec 2026). Use `approve` and `reject` in `pages/wf.js`.
+- Rule for developers (user, 28 Dec 2026; not drawn): an SE leaves "SEs who need you" on their own when the problem is fixed, for example when they check in. One issue fixed removes only its chip; the SE leaves when no issue is left. A safety incident never clears on its own: only Mark done with a note closes it. Put this in the handoff.
+- SE side sheet, main button (user, 28 Dec 2026): Call for Safety, Not checked in and No activity; WhatsApp for Behind plan and Behind target. The advice line matches. The message is not in the side sheet: WhatsApp opens the same pop-up as on the row, with the message written and editable, and the sent text shows in History today (user, 28 Dec 2026). To mention to the client: on the 24 Dec call they asked for one click; this is two.
+- The page button is Morning briefing until noon, then Evening review (user, 28 Dec 2026). Home is drawn at 16:00, so it shows Evening review. Both pages keep their two tabs. Everything above the tabs stays the same when the tab changes: the title is the date ("Tuesday, 10 Nov 2026"), with no line under it (user, 28 Dec 2026; the design system asks for one, so this is an exception). Before 18:00 Evening review opens `EveningNow` ("So far today", Home's 16:00 figures, "still open" and never "missed"); from 18:00 it is `Evening` (user, 28 Dec 2026). From Morning briefing, the Evening review tab returns to the version the CM came from. All three review pages show the numbers in Home's order: Retail GMV, Partnr GMV, Orders, New, Unique (user, 28 Dec 2026). The day is in one heading above the cards ("Yesterday’s results", "Results so far", "Today’s results"; 16, because a group of cards is a section too; in the design system since 28 Dec 2026), not on each card; the cards show the % of target, as on Home (user, 28 Dec 2026).
+- Decisions and Products that dropped show 3 rows at most (user, 28 Dec 2026). View all and See all sit at the top right of their cards as blue text buttons (user, 28 Dec 2026). View all on Decisions opens a side sheet with Waiting and Decided; See all on the products opens the Products page. A decided request leaves the page, with Undo, and the next one moves up. Decisions go by longest wait (user, 28 Dec 2026). Nothing on Home may open a side sheet by going to another page, because the page behind it changes (user, 28 Dec 2026): Review on Warranty claims opens the same side sheet as Sales, over Home. The row counts the claims left and leaves when all are decided.
+- "Handled by the system today" is one line under "SEs who need you", in the left column; clicking it opens a side sheet with the totals (user, 28 Dec 2026). The side sheet lists the SEs who didn't open their nudges, with how many and the last one, instead of the latest nudges (user, 28 Dec 2026). The counts add up to 26, and all nine SEs are in "SEs who need you". The four totals are small number cards right under the "Nudges sent" heading, with no card around them (user, 28 Dec 2026).
+- "Products that dropped" is worked out, not typed in (user, 28 Dec 2026): one row per product, with the change and money lost for all the stores in the filters, so the numbers match the Products page. The line under the name says how many stores had a sharp drop, and where it was biggest ("Sharp drop in 11 stores, most in Okhla"). A row never mixes one store's numbers with a count of other stores. A product shows if it is down 5% or more in total and dropped sharply in at least one store: down 20% or more, over ₹1,000 lost (₹2,000 until 29 Dec 2026, when all sales figures came down to match the SEs'), falling clearly faster than the dark store, not out of stock (the Products page's rule, applied in `gen.py`). Most money lost first, 3 at most. It always compares 1 to 10 Nov with 1 to 10 Oct, whatever the Today / This month switch says. Nudge picks every SE in the stores with a sharp drop (not those on leave or with a safety incident), and the CM can remove some in the pop-up. A row opens the product; See all opens the Dropped list (`Products.html#dropped`).
+- The user closed the UX work on Home on 28 Dec 2026, so what is drawn now is the agreed version.
+
+## Beat Plans, Live and Calendar (user, 29 Dec 2026)
+
+- Extra calls sent today are one line under the number cards on Live, "Extra calls today: 8 of 20 called, 3 orders", like "Handled by the system today" on Home. It replaced the card. It follows the filters and shows only when there is something to show. It opens a side sheet with each list sent, and each SE's calls and orders. A list just sent shows there, and in Calendar on today and in the month. "Add extra calls" is at the top right of Today by SE.
+- Live works like My Team: a row opens Home's side sheet and only the name opens the SE's page; the same issues as Home, one per SE with "+2 more"; most urgent first inside each group; an SE marked as done reads "Done today" and drops down.
+- A plan change shows in the day of every SE in it, on Visits for a focus and on Calls for all, and goes when it is removed. The SEs in the four changes on 11 Nov are `WED` in `gen.py`; `inDay` in `pages/wf.js` works out what an SE is in. A later call change replaces an earlier one for that SE.
+- On every coming day, Call mix, Change calls and Set focus at the top start a new change, also on 11 Nov. Edit in Your changes opens an existing one. Set focus and Edit focus both show Incentives, Offers and Custom, so an incentive can become an offer or a custom focus.
+- "Use again" opens with that change's own values. They are in the link (`again` in `gen.py`), read by `P.panel`.
 
 ## Visit & call results (user approved the plan, 27 Dec 2026)
 
@@ -99,22 +157,67 @@ Questions for the client, still open:
 - Added: "Offers that need you" (one row per kind: ends within 7 days with under half told, most SEs under 25% told, starts within 7 days; when one is handled the next takes its place), and in an opened offer "Is it working?" and the products it covers.
 - "Is it working?" compares customers a day during the offer with the 2 weeks before; up 5% or more is Working (the live page's rule). Under 3 days: too early to tell. Under 10 uses: too few orders to tell. The daily figures are made up in `pages/Offers.html` (`ba`).
 - Left out: by-status bar, dark stores behind, number cards, result against target, suggested campaigns, Request a campaign.
-- To confirm with the client: can a CM request an offer, or does only the pricing team create them? If yes, add "Request an offer" and a way to follow it.
+- A CM can't create an offer (user, 28 Dec 2026), so there is no create or request button.
 
 ## My Team and SE detail (user decisions, 25 Dec 2026)
 
-- SE detail has tabs: Today, Performance, Customers. The old prototype's health score is back.
+- SE detail has tabs: Today, Performance, Customers. Everything on Today is about today: its six cards are "Targets today", with no switch. This week and This month are on Performance, above Target trend, starting on This month (user, 29 Dec 2026). The old prototype's health score is back.
 - Not on SE detail (user, 27 Dec 2026): Attendance, Training, Orders, Past visits and calls. Attendance opens from the calendar button at the top, orders are in Sales, daily visits and calls are in Beat Plans, Calendar. Training stays as just the count of modules passed, in the health score (user, 27 Dec 2026). Single visits and calls open from Beat Plans, Visit & call results.
-- Keep all six targets: retail GMV, Partnr GMV, orders, new, unique, reactivated. Orders count only those of ₹1,500 or more.
+- Five targets: retail GMV, Partnr GMV, orders, new, unique. Reactivated shows as a count with no target (user, 28 Dec 2026; it was one of six before). Orders count only those of ₹1,500 or more.
 - No cohort numbers on My Team. Its Cohort filter only narrows the list.
-- My Team has no number cards, no "Problems to act on now" list, no By place tab, no progress column and no Nudge button (user, 27 Dec 2026).
+- My Team has no number cards, no "Problems to act on now" list, no By place tab, no progress column and no Nudge button (user, 27 Dec 2026). Call and WhatsApp are icon buttons on every row (user, 29 Dec 2026; taken off and put back that day). The customer columns have full names on two lines: New customers, Unique customers, Reactivated customers.
+- My Team is sorted most urgent first inside each group (user, 29 Dec 2026): Home's SEs in Home's order, then others with an issue, then furthest behind, with leave last. This week and This month go furthest behind first, and the column reads "Needs attention today".
+- My Team shows the same issues as Home (`home` on each SE, made in `gen.py`). The whole row opens Home's side sheet, as on Home; only the name opens the SE's page (user, 29 Dec 2026). An SE with no issues, on leave or done today gets the same side sheet, with that said at the top and only Call and WhatsApp. An SE marked as done reads "Done today" and drops down the list. `team` in `pages/wf.js` connects the page to Home's parts.
+- My Team has tabs above the table: All, Behind, Slightly behind and On pace, with the count in brackets. Under All, the three groups are rows that open and close, as on Beat Plans, Live. Under the other tabs there is no group row, just the list (user, 29 Dec 2026). No Status column and no pages. An empty tab says "No one is behind", with a button to see the others. On pace starts closed; if a filter finds only SEs in a closed group, that group opens. A group stays visible at zero. The "Not checked in: 3" count is gone; the Issues filter has Not checked in (user, 28 Dec 2026). The counts follow every filter: City, Dark store, the period, Cohort and Issues (user, 29 Dec 2026). City and Dark store also filter Leave requests and the roster (user, 29 Dec 2026). The roster is a button in the page header, not a card (user, 29 Dec 2026): it opens a side sheet with this week's days off and Upload roster. In it (user, 29 Dec 2026): a Day filter, no Cohort column, leave on a small line under the day off. City and Dark store start as picked on the page, show as chips and are named in the line above the list; removing one there changes only the roster. If the client says the roster is weekly, propose a reminder for when next week's is missing; if daily, rethink the button. A decided leave request leaves the card, with Undo, and shows as decided on Home and in the bell.
+- Figures on My Team: red under 40% of the target, yellow under 60%, also for SEs who haven't checked in or are absent (user, 29 Dec 2026). On leave, and targets of 1, stay black.
+- My Team shows one issue per SE, the most urgent, with "+2 more" under it (user, 29 Dec 2026; it was two). With an Issues filter on, the issue picked shows instead. The side sheet lists them all.
+- Weekly offs (user, 29 Dec 2026): spread over Wed to Sun from 11 Nov (5, 6, 6, 7 and 24 SEs), made up. No one is off on Mon or Tue, because those days' figures are already drawn. My Team's roster and Beat Plans, Calendar both read `weekoff` and `leave` in `roster.json`, so a change shows in both. Up to 10 Nov everyone had Sunday off. In Call mix, Change calls and Set focus only SEs who work that day can be picked and are counted. Leave approved on Home or My Team takes the SE off the plan. Not matched yet: Customers can add calls for Wed 11 Nov to an SE who is off, and the week chart on Sales stops at Saturday.
+- Header on an SE’s and a customer’s page (user, 29 Dec 2026): photo, name, tags and buttons in one row, with no blue band. It is in the design system. Tell developers: the built dashboard still has the band.
+- SE detail, the four tiles at the top (user, 29 Dec 2026): the values are 20. What Fair workday is made of sits in a tooltip on an info icon beside the %, one bullet each: orders, sales, visits, calls. Visits and calls each show against half of that SE's plan for the day; the % still counts the two together, as half the beat plan. The tooltip (`.ds-tip`) and the 20 values (`.ds-facts--lg`) are in the design system (approved 29 Dec 2026). Customers keeps 14, because its tiles are mostly words (user, 29 Dec 2026). Tell developers: the built dashboard has only browser tooltips.
+- Top of the SE's page (user, 29 Dec 2026): name with the employee ID beside it, tags, then dark store and joining date. No % of today's retail target and no number of customers there. The Profile card is gone; leave in November is in Attendance.
+- SE detail, Customers tab: what Inactive means (no order for 60 days or more) is in a tooltip beside the label (user, 29 Dec 2026).
+- SE detail: a line under the group of target cards, 24 above and below it, divides them from the other cards (user, 29 Dec 2026), on Today and Performance.
+- SE detail, Visits and calls today (user, 29 Dec 2026): only visits and calls are in the list, joined by a line as in History. Orders a customer placed in the app without a visit or call have no row; the line above the list gives how many customers and the amount, so the day's sales still add up.
 - Left out: leaderboard, SEs on pace over time, what the numbers say, team attendance calendar, where the day went, organic customers.
 - Every SE opens their own page: `SE.html#Name`, or `SE.html#Name/performance`.
-- The % shown for an SE (top of their page, Home) is retail GMV against today's target, not an average of the six (user, 27 Dec 2026).
-- Drawn by us, not confirmed: the Behind, Slightly behind and On pace groups still come from the average of the six targets (`progress` and `band` in `roster.json`): behind is under 40%, slightly behind 40% to 59% (at 16:00).
+- The % shown for an SE (Home; no longer at the top of their page) is retail GMV against today's target, not an average of the targets (user, 27 Dec 2026).
+- Drawn by us, not confirmed: the Behind, Slightly behind and On pace groups still come from the average of the five targets (`progress` and `band` in `roster.json`): behind is under 40%, slightly behind 40% to 59% (at 16:00).
 - The health score weights are a proposal. The gauge is `.ds-gauge` in the design system (approved 27 Dec 2026).
 
 To confirm with the client: does the CM decide warranty claims? (user, 25 Dec 2026: needs confirming. Drawn as yes, from the old module.)
+
+## One target per SE (user, 29 Dec 2026)
+
+An SE has one November target for each number, the same on My Team, Targets & incentives and the SE's own page. On the 24 Dec call the client described incentives as built on the SE's targets (1:20) and named only the daily incentive as a different, higher amount (1:21).
+
+- The amounts come from `se-periods.json` (`m`, in thousands for money). `own` in `pages/Targets.html` and `incentives` in `pages/SE.html` read them. The cohort decides which goals count and sets the gate, not the money amounts.
+- Retail so far on Targets & incentives is the shared figure too, and Partnr so far where Partnr is not the gate. New, unique and reactivated so far, and Partnr for Orange, are still that page's own made-up figures: with the shared ones almost no gate would be unlocked and almost no one paid for week 1.
+- Still open: Orange's Partnr gate is ₹56 K for everyone, but each Orange SE has their own Partnr target on My Team. Choosing "Target: Partnr GMV" in the list shows the gate as their November target.
+- The team's week and month are the SEs' own figures added up (user, 29 Dec 2026): ₹37.5 L of ₹1.50 Cr retail in November (it was ₹66.7 L of ₹1.86 Cr). `team_` in `pages/wf.js` adds them up for Home and Sales; the first drawing of Sales and the Orders figures in `gen.py`, and `MT` in `pages/Targets.html`, are typed in, so change them too. A month is 25 working days, 8 done.
+- Changed to match on that day: Orders (2,388 this month, average ₹1,571), the products' sales, the chart by day (no Sundays), yesterday in Morning briefing (₹4.2 L), and the new customers target for a day (28, it was 17: 700 a month over 25 days).
+- Team orders count every order; the SEs' own count only those of ₹1,500 or more. So 9,600 a month for the team and 6,000 added up over the SEs.
+- Status on Sales and on Home's This month follows My Team's groups: under 70% of the pace needed is Behind, under 90% Slightly behind.
+- Ask the client: does every SE have all five targets, or does it depend on their cohort? On the call: a Blue SE may have no Partnr target (0:35).
+
+## Selected filters show as chips (user, 28 Dec 2026)
+
+On every page, each option picked in a filter shows as its own chip on the line under the filters ("City: Delhi" with an ×), followed by a "Clear all" text button. The chips wrap. One line per set of filters: page filters under the page header, table filters under the table's heading. The line is hidden when nothing is picked. `picked()` in `pages/wf.js` does this for every filter by itself, so a new filter needs nothing extra. Customers draws its own, in the same style. It is `.ds-picked` in the design system (approved 28 Dec 2026). The filter button only counts ("City: 2 selected"), because the chips already name the options. Whether a filter takes one option or several is decided case by case (user, 28 Dec 2026): don't change it on a page without asking.
+
+## Card headers (user, 28 Dec 2026)
+
+On every card: View all and See all sit at the top right as blue text buttons, level with the title: the large link, `.ds-link.ds-link--lg`, normal case at 14, not caps, with no number in it (user, 28 Dec 2026). Every large link ends with an arrow (user, 28 Dec 2026): right arrow (`ic("arrow")`) when it opens a side sheet, top right arrow (`ic("arrowup")`) when it goes to another page. Keep the words in a `<span>` so a script can change them without removing the arrow. A switch (segmented control) sits on its own line under the title, never at the right of it. Filters and search stay at the right. In `gen.py`, pass the switch to `card(..., sw=...)`. Switches in page headers, or beside a heading above a group of cards, stay at the right.
+
+## Needs attention card (user, 29 Dec 2026)
+
+Every red "needs you" section uses Home's card: white with the red stroke, a light red box with a red icon, "Needs attention" with the total in a red badge (hidden at zero), the old heading as the grey line, and outlined rows with no triangle. It is `.ds-attn` in the design system. On Sales (Orders), Offers, Visit & call results and a customer's page the badge counts the rows. `attn_head` in `gen.py` draws the header.
+
+## Table footer (user, 29 Dec 2026)
+
+Every table with pages has the same footer: Items per page at the left (10, 25 or 50; 5, 10 or 25 in the Activity log), "1 to 10 of 48" in the middle, the pages with chevron icon buttons at the right. `pager` in `pages/wf.js` (`WF.pager` on hand-built pages) draws it: use it for any new table. The footer hides only when the list has 10 or fewer, so the CM can always switch back.
+
+## The page behind an overlay doesn't scroll (user, 29 Dec 2026)
+
+On every page, while a pop-up or side sheet is open, only it scrolls; the page behind stays still and in place. `.ds-scrim` in the design system does this by itself, so a new overlay needs nothing extra. Tell developers, together with the other differences from the code.
 
 ## Every button works (user, 27 Dec 2026)
 

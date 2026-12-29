@@ -18,11 +18,12 @@
 
 #c [hidden], .po [hidden] { display: none !important; }
 #c :is(h1, h2, h3, h4, p, ul, ol, dl, dd) { margin: 0; }
-#c :is(ul, ol):where(:not(.wf-list)) { padding: 0; list-style: none; }
+#c :is(ul, ol):where(:not(.wf-list, .ds-tip__box ul)) { padding: 0; list-style: none; }
 
 /* ---------- 1. Page header, breadcrumb, profile header ---------- */
-/* .ds-head has 24 below it and .ds-page adds 24 more; the system wants 24 in all */
+/* .ds-page already puts 24 below .ds-head; the system wants 24 in all */
 #c .ds-head { padding-bottom: 0; }
+#c .ds-head h1 + p { margin-top: var(--space-6); }   /* the line under the page title, 6 below it (user, 28 Dec 2026) */
 #c .ds-crumb { padding-top: var(--space-16); }
 #c .ds-crumb + .ds-head { margin-top: calc(-1 * var(--space-24)); }   /* the header keeps its own 28 above */
 #c .ds-crumb button { padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: var(--color-text-secondary); }
@@ -62,7 +63,6 @@
 #c .nm, #c .nm2, #c a.nm, #c a.nm2 { color: var(--color-text-primary); }
 #c :is(.nm, .nm2):hover, #c a:is(.nm, .nm2):hover { color: var(--color-text-brand); }
 #c .pg-stack { display: flex; flex-direction: column; gap: var(--space-16); }
-#c .pg-kv-card { gap: 0; padding-top: var(--space-4); padding-bottom: var(--space-4); }
 #c .t .k { width: 1%; }
 
 /* Section card = .ds-card */
@@ -70,7 +70,9 @@
   background: var(--color-surface); border: 1px solid var(--color-border-card); border-radius: var(--radius-control); box-shadow: var(--shadow-none); }
 #c .card h2 { font: var(--text-heading-m); letter-spacing: var(--tracking-heading-m); color: var(--color-text-primary); }
 #c .card > .row.sb:first-child { min-height: 20px; }
-#c .card h2 + .mu, #c .card h2 + div.mu { margin-top: var(--space-4); }
+/* the grey line under a card, side-sheet or pop-up title: 4 below it, Small, on every page (user, 28 Dec 2026) */
+#c .wf-sub, #c .ds-ov-head .sub, #c .card h2 + .mu, #c .card h3:not(.ln) + div.mu { margin-top: var(--space-4); }
+#c .card h2 + .mu, #c .card h3:not(.ln) + div.mu { font: var(--text-small); letter-spacing: var(--tracking-small); }
 /* a sub-heading inside a card */
 #c .card h3 { font: var(--text-body-strong); color: var(--color-text-primary); }
 /* buttons inside cards are Small (32); page header, forms and footers keep Normal (40) */
@@ -83,7 +85,7 @@
 /* A section title outside a card (SE: Targets row of KPI cards) */
 #c .pg-section { display: flex; flex-direction: column; gap: var(--space-16); }
 #c .pg-section__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-8); }
-#c .pg-section__head h2 { font: var(--text-heading-l); letter-spacing: var(--tracking-heading-l); color: var(--color-text-primary); }
+#c .pg-section__head h2 { font: var(--text-heading-m); letter-spacing: var(--tracking-heading-m); color: var(--color-text-primary); }
 
 /* KPI row: a grid of .ds-kpi cards */
 #c .kp { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: var(--space-16); }
@@ -153,8 +155,8 @@
 #c .tags { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
 
 /* Segmented control = .ds-seg (views on the same page: periods, Cards / List, Visits / Calls) */
-#c .sg { display: inline-flex; align-items: center; gap: var(--space-4); height: var(--size-control); padding: var(--space-4); max-width: 100%; overflow-x: auto;
-  border: 0; border-radius: var(--radius-control); background: var(--color-segment-track); }
+#c .sg { display: inline-flex; align-items: center; gap: var(--space-4); height: var(--size-control); padding: calc(var(--space-4) - 1px); max-width: 100%; overflow-x: auto;
+  border: 1px solid var(--color-segment-border); border-radius: var(--radius-control); background: var(--color-segment-track); }
 #c .sg > button { display: inline-flex; align-items: center; gap: var(--space-6); flex: none; height: var(--size-control-sm); padding: 0 var(--space-12); border: 0; border-radius: var(--radius-control); background: transparent;
   color: var(--color-text-secondary); font: var(--text-small-strong); letter-spacing: var(--tracking-small-strong); white-space: nowrap; cursor: pointer; }
 #c .sg > button:hover:not([aria-pressed="true"]) { background: var(--color-segment-hover); color: var(--color-text-primary); }
@@ -319,7 +321,9 @@
 #c .tl.c li { grid-template-columns: 24px minmax(0, 1fr); }
 #c .tl .tm { padding-top: var(--space-12); font: var(--number-row); white-space: nowrap; color: var(--color-text-primary); }
 #c .tl .up .tm { font-weight: var(--font-weight-medium); color: var(--color-text-secondary); }
-#c .tl .mk { padding-top: var(--space-10); }
+#c .tl .mk { position: relative; align-self: stretch; padding-top: var(--space-10); }
+/* a 1px line joins the marks, as in .ds-history: 4 clear of each mark, across the 8 between rows */
+#c .tl li:not(:last-child) .mk::after { content: ''; position: absolute; left: calc(50% - .5px); top: calc(var(--space-10) + 24px + var(--space-4)); bottom: calc(-1 * (var(--space-8) + var(--space-10) - var(--space-4))); width: 1px; background: var(--color-border-control); }
 #c .tl .mk i { display: grid; place-items: center; width: 24px; height: 24px; border-radius: var(--radius-round); font-style: normal; background: var(--color-neutral-fill); color: var(--color-neutral-dot); }
 #c .tl .mk svg { width: var(--size-icon-sm); height: var(--size-icon-sm); }
 #c .tl .dn .mk i { background: var(--color-success-fill); color: var(--color-success-dot); }
@@ -398,7 +402,7 @@
 /* Targets: wireframe-only note (not product UI) */
 #c .wf { display: flex; flex-direction: column; gap: var(--space-8); padding: var(--space-12) var(--space-16); border-radius: var(--radius-control); background: var(--color-surface-tile); color: var(--color-text-secondary); }
 
-/* Products: what needs a look (rows with a line between, like .ds-kv) */
+/* Products: what needs a look (rows with a line between) */
 #c .ins > div { display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; gap: var(--space-8) var(--space-16); align-items: center; padding: var(--space-12) 0; border-top: 1px solid var(--color-border-subtle); }
 #c .ins > div:first-child { padding-top: 0; border-top: 0; }
 #c .ins > div:last-child { padding-bottom: 0; }
@@ -431,23 +435,23 @@
 /* Customers: recording player in a side sheet (a note box holding a button, a bar and the time) */
 #c .pg-player { display: flex; align-items: center; gap: var(--space-12); padding: var(--space-12) var(--space-16); border-radius: var(--radius-control); background: var(--color-surface-tile); }
 #c .pg-player > .bar { flex: 1; }
-/* attention card: the plan row under the list */
-#c .ds-attn > .row.sb:first-child { min-height: 20px; }
 
 /* SE: one line under the tags in the profile header (place, customers, today's progress) */
 #c .pg-who-sub { font: var(--text-small); letter-spacing: 0; color: var(--color-text-secondary); }
 /* a section the page links to (SE.html#targets) stops below the top bar */
 #c .pg-anchor { scroll-margin-top: calc(var(--size-topbar) + var(--space-16)); }
 #c .big.gd { color: var(--color-success-text); }
-#c .pg h3 { grid-column: 1 / -1; }
+#c .pg-tip-label { display: flex; align-items: center; } #c .pg-tip-label .ds-tip { margin: calc(-1 * var(--space-4)) 0; }  /* an info icon beside a tile's label doesn't make the tile taller */
+#c .pg-who-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-8); }
+/* the checklist title shares a row with Today and This week (user, 29 Dec 2026) */
 #c .ck .sm { display: block; }
 #c .pg-gate { gap: var(--space-8); }
 #c .pg-goals .mu.sm { margin-top: var(--space-4); }
 #c svg.pg-chart rect { rx: var(--radius-bar); }
 #c .pg .hd:first-of-type { grid-column: 2; }
-#c #targets .kp { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-@media (max-width: 1100px) { #c #targets .kp { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 640px) { #c #targets .kp { grid-template-columns: minmax(0, 1fr); } }
+#c .pg-pane .pg-section > .kp { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1100px) { #c .pg-pane .pg-section > .kp { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { #c .pg-pane .pg-section > .kp { grid-template-columns: minmax(0, 1fr); } }
 /* small layout helpers used by the page scripts */
 #c .pg-nowrap { flex-wrap: nowrap; }
 #c .pg-top { align-items: flex-start; }
@@ -469,9 +473,17 @@
 
 /* SE: centred tags and text under the health score gauge (.ds-gauge) */
 #c .pg-mid { justify-content: center; text-align: center; }
-/* SE: a tab's content keeps the page's 24 between sections; cards side by side end level */
-#c .pg-pane { gap: var(--space-24); }
+/* SE: cards in a tab are 16 apart, as on every page; a section title has 24 above it. Cards side by side end level */
+#c .pg-pane > * + .pg-section { margin-top: var(--space-8); }
+/* SE: a line closes the group of target cards, 24 above and below it, so the cards after it read as separate (user, 29 Dec 2026) */
+#c .pg-pane > .pg-section:not(:last-child) { padding-bottom: var(--space-24); margin-bottom: var(--space-8); border-bottom: 1px solid var(--color-border-subtle); }
 #c .pg-fill > .card { flex: 1; }
+
+/* My Team: the tabs stay on one line and scroll sideways on a phone */
+#c .pg-bands > button { flex: none; white-space: nowrap; }
+@media (max-width: 640px) { #c .pg-bands { overflow-x: auto; scrollbar-width: none; } #c .pg-bands > button { margin-bottom: 0; } }
+/* My Team: the issues in a row, one under the other */
+#c .pg-issues { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); }
 
 /* Offers, Is it working?: a line tag over its reason, built from .ds-tag and Body */
 #c .pg-works { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-8); font: var(--text-body); letter-spacing: var(--tracking-body); color: var(--color-text-primary); }

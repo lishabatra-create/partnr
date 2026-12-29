@@ -4,11 +4,18 @@
 .wf-sb { justify-content: space-between; }
 .wf-stack { display: flex; flex-direction: column; gap: var(--space-16); min-width: 0; }
 .wf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--wf-min, 180px)), 1fr)); gap: var(--space-16); }
+/* three main number cards stay in one row on narrow screens too, so none is left alone */
+@media (min-width: 641px) { .wf-trio > .ds-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } .wf-trio > .ds-kpis > * { grid-column: auto; } }
+/* four small number cards in one row; two per row at 1100 and below */
+.wf-quad { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-16); }
+@media (max-width: 1100px) { .wf-quad { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* spans on the 12-column grid (.ds-grid-12); they stack at 1100 and below like .ds-pair */
 .wf-s4 { grid-column: span 4; } .wf-s5 { grid-column: span 5; } .wf-s6 { grid-column: span 6; } .wf-s7 { grid-column: span 7; } .wf-s8 { grid-column: span 8; }
 @media (max-width: 1100px) { .ds-grid-12 > [class*="wf-s"] { grid-column: 1 / -1; } }
-/* the detail card beside the Home list stays in view under the sticky top bar */
-.wf-sticky { position: sticky; top: calc(var(--size-topbar) + var(--space-16)); }
+/* a row of page filters keeps 24 below it, like the page header and tabs (16 + 8) */
+.ds-page > .wf-row { margin-bottom: var(--space-8); }
+/* one card on each side of a row: both end level, so no hole is left under the shorter one */
+.ds-grid-12:not(:has(> .wf-stack > :nth-child(2))) > .wf-stack > .ds-card { flex: 1; }
 .wf-hr { display: flex; flex-direction: column; gap: var(--space-8); padding-top: var(--space-16); border-top: 1px solid var(--color-border-subtle); }
 .wf-list { margin: 0; padding-left: var(--space-20); display: flex; flex-direction: column; gap: var(--space-6); font: var(--text-body); color: var(--color-text-primary); }
 /* one grey line under a card title (Small, text-secondary) */
@@ -29,6 +36,8 @@
 .wf-center { display: grid; place-items: center; }
 .wf-drop { z-index: var(--z-dropdown); }
 .wf-menu { width: calc(8 * var(--size-control)); }
+/* notification list: the time sits at the right end of the row */
+.wf-news .ds-cell-2 { flex: 1; min-width: 0; }
 .wf-opts { max-height: calc(8 * var(--size-control)); overflow: auto; }
 .wf-search { position: relative; }
 .wf-results { position: absolute; top: calc(100% + var(--space-4)); left: 0; right: 0; max-height: calc(12 * var(--size-control)); }
@@ -38,8 +47,37 @@
 .wf-short { width: calc(4 * var(--size-control)); }
 .wf-set { padding: var(--space-12) 0; border-bottom: 1px solid var(--color-border-subtle); }
 .wf-set:last-child { border-bottom: 0; }
+/* a request in Decisions on Home: its buttons stay beside the text */
+.wf-req { flex-wrap: nowrap; }
+.wf-req > :first-child { flex: 1; min-width: 0; }
+.wf-req > :last-child { flex: none; }
+.wf-req:first-child { padding-top: 0; }
+.wf-req:last-child { padding-bottom: 0; }
 .ds-attn__item[aria-current="true"] { background: var(--color-surface-selected); }
+.wf-chips { gap: var(--space-4); }
+.ds-attn__text .ds-tag { font: var(--text-small-strong); color: var(--tag-text); }  /* issue chips keep their own colour inside an attention row */
+.ds-attn__text .ds-tag span { font-weight: inherit; color: inherit; }
+@media (max-width: 640px) { .wf-chips > .ds-tag { max-width: 100%; height: auto; min-height: var(--size-tag); white-space: normal; justify-content: flex-start; } }
 .ds-table tr[aria-selected="true"] > td { background: var(--color-surface-selected); }
 button.ds-kpi { text-align: left; cursor: pointer; }
 /* a card head with search, switch and filters drops its controls to a second line when there is no room */
 @media (max-width: 1100px) { #logs .ds-card__head, #logs .ds-card__actions { flex-wrap: wrap; } }
+/* on a phone, a table's search and filters go on their own lines under the title, so the page never scrolls sideways */
+@media (max-width: 640px) { .ds-card__head:has(> .ds-card__actions > .ds-chip) { flex-wrap: wrap; } .ds-card__head > .ds-card__actions:has(> .ds-chip) { flex-wrap: wrap; width: 100%; } #c .ds-card__actions:has(> .ds-chip) > .ds-search { flex: 1 1 100%; } }
+/* Home: the six groups as tabs (user, 28 Dec 2026), always on one line. With less room the tabs sit closer, then the text is 12; narrower still, the line scrolls sideways */
+.wf-row:has(> #kinds) { container-type: inline-size; margin: 0 calc(-1 * var(--space-16)); }  /* the line runs to the card's sides, as for any tabs in a card */
+#kinds { width: 100%; min-width: 0; padding: 0 var(--space-16); }
+#kinds > button { flex: none; white-space: nowrap; scroll-margin: 0 var(--space-8); }
+@container (max-width: 570px) { #kinds { gap: 0; } }
+@container (min-width: 491px) and (max-width: 549.5px) { #kinds > button { font: var(--text-small-strong); letter-spacing: var(--tracking-small-strong); } }
+@container (max-width: 490.9px) { #kinds { overflow-x: auto; scrollbar-width: none; } #kinds > button { margin-bottom: 0; } }
+/* Home and Beat Plans, Live: the arrow sits at the end, because the row opens a side sheet */
+#log .ds-group > svg, #xtra .ds-group > svg { margin-left: auto; }
+/* View all or See all at the top right lines up with the title, not with the middle of the title and its line */
+.ds-card__head:has(.wf-sub, .ds-attn__sub) > .ds-card__actions:has(> .ds-link--lg) { align-self: flex-start; min-height: 20px; }
+/* Home, Reactivated customers: two lines of numbers where the other cards have a target bar */
+#react .ds-kpi__body { gap: 0; }
+/* the message box in a pop-up grows with its text, so the whole message shows; an empty one keeps its usual height (user, 28 Dec 2026) */
+.ds-popup .ds-textarea { field-sizing: content; }
+/* Home, customers card: active, inactive and no orders yet stay on one line from 1280 up */
+#react .ds-legend { gap: var(--space-8) var(--space-12); } #react .ds-legend > span { gap: var(--space-4); white-space: nowrap; }
