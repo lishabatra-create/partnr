@@ -695,10 +695,14 @@ page('Profile','My profile','',[head('My profile','Your details, your coverage a
 # ---------- HAND-BUILT PAGES
 # Customers, Offers, Products, Targets & incentives and SE detail come from the newer
 # "Partnr CM dashboard wireframes" folder (merged 25 Dec 2026), re-skinned to the design system.
+_h=open(R+'/pages/Products.html').read();PROD_={}
+for _p in json.JSONDecoder().raw_decode(_h,_h.index('RAW=')+4)[0]: PROD_.setdefault(_p[3],[]).append([_p[2],_p[1]])
+PROD_=json.dumps(PROD_,ensure_ascii=False)
 # They are interactive pages with their own scripts, kept in pages/. Edit them there; this only adds the shell.
 for f,t,on in [('MyTeam','My Team','My Team'),('Roster','Roster','My Team'),('Customers','Customers','Customers'),('Offers','Customer offers','Offers'),('Products','Products','Products'),('Targets','Targets &amp; incentives','Targets &amp; incentives'),('SE','SE detail','My Team')]:
     s_=open(f'{R}/pages/{f}.html').read()
     s_=s_.replace('/*SES*/',SEJS).replace('/*CUST*/',open(f'{R}/pages/customers.js').read())  # the customers, the same on Customers and on each SE's page
+    s_=s_.replace('/*PROD*/',PROD_)  # every sub-category and brand on Products, so customers buy the same ones
     b_=s_[s_.index('<div id="c"'):];e_=b_.rindex('</div></main></div>');b_=b_[b_.index('>')+1:e_]+b_[e_+19:]  # keep scripts placed after the frame
     page(f,t,on,[re.sub(r'href="(\w+)\.html(?=["#])',r'href="\1.dc.html',b_)])
 

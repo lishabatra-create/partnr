@@ -23,24 +23,19 @@ const pl=(n,w='customer')=>`${N(n)} ${w}${n===1?'':'s'}`,ago=d=>d===null?'Never'
 const COL={n:{l:'Customer',v:c=>c.n},s:{l:'Status',v:c=>ST[c.s]},se:{l:'SE',v:c=>c.se||'No SE'},store:{v:c=>c.store},
 v:{l:'Average monthly GMV',v:c=>c.v,desc:1},g:{l:'GMV, last 90 days',v:c=>c.g,desc:1},d:{l:'Last order',v:c=>c.d},lv:{l:'Last visit',v:c=>c.lv},fl:{l:'Flags'},m:{l:'Orders this month',v:c=>c.m,desc:1}};
 const COLS=['n','se','s','d','lv','v','g','m','fl'],W={n:148,se:116,s:100,fl:160,d:112,lv:100,v:100,g:92,m:86},CW=104; // the dark store sits under the SE's name; with one SE picked that column goes, so Flags is never cut off at 1440
-// ---- the filters (user, 29 Dec 2026): key, name, what a customer has, options. Opportunity, Special offer and KYC are the sales app's quick filters.
-// KYC and Special offer follow the SE's page: a shop that ordered has KYC done.
-// No "Order overdue" (user, 29 Dec 2026): Order frequency with Last order finds them, and Repeat purchase includes them.
-const kyc=c=>c.o||c.id%3===0?'KYC done':'KYC pending',NONE='No orders yet',WIN='Win back, 60 days or more',
-  since=(d,none)=>d===null?none:d<=7?'Last 7 days':d<=30?'8 to 30 days ago':d<45?'31 to 44 days ago':d<60?'45 to 59 days ago':d<90?'60 to 89 days ago':d<180?'90 to 179 days ago':'180 days ago or more',SINCE=[5,20,40,50,70,100,200].map(d=>since(d)),
-  often=c=>!c.o?NONE:!c.cy?'Ordered once':c.cy<=7?'Every week or more often':c.cy<=14?'Every 2 weeks':c.cy<=31?'Every 3 to 4 weeks':'Less than once a month',
-  chance=c=>[c.s==='i'&&WIN,!c.o&&kyc(c)==='KYC done'&&'First order',(c.fl.includes('k')||c.fl.includes('d'))&&'Repeat purchase',c.o&&!c.pn&&'Partnr switch'].filter(Boolean),
+// ---- the filters (user, 29 Dec 2026): key, name, what a customer has, options. Opportunity has the sales app's eight, one per customer, by the same rule as Customer type on the SE's page.
+// Left out as repeats: Special offer, Order frequency, and "No orders yet" under Last order and Orders so far (it is a Status). KYC follows the SE's page: a shop that ordered has it done.
+const kyc=c=>c.o||c.id%3===0?'KYC done':'KYC pending',since=(d,none)=>d===null?none:d<=7?'Last 7 days':d<=30?'8 to 30 days ago':d<60?'31 to 59 days ago':d<90?'60 to 89 days ago':'90 days ago or more',
+  chance=c=>!c.o?kyc(c)==='KYC done'?'First order':'New customer':c.s==='i'?'Reactivation':c.to?'Transferred':(c.con&&/Late delivery/.test(c.con[2]))||c.id%19===3?'Service recovery':!c.pn&&c.id%2?'Partnr switch':buys(c).length===1&&c.o>2?'New product line':'Repeat purchase',
   listOf=f=>[...new Set(ALL.map(f))].sort((a,b)=>(a==='No SE')-(b==='No SE')||a.localeCompare(b));
 const CF=[['cse','SE',COL.se.v,listOf(COL.se.v)],['cds','Dark store',COL.store.v,listOf(COL.store.v)],['cst','Status',COL.s.v,Object.values(ST)],
-  ['cop','Opportunity',chance,[WIN,'First order','Repeat purchase','Partnr switch']],
-  ['cof','Special offer',c=>c.s==='i'?'Welcome back':!c.o?'First order':'No special offer',['Welcome back','First order','No special offer']],
+  ['cop','Opportunity',chance,['New customer','First order','Repeat purchase','Partnr switch','New product line','Reactivation','Service recovery','Transferred']],
   ['cky','KYC',kyc,['KYC done','KYC pending']],
-  ['cfr','Order frequency',often,['Every week or more often','Every 2 weeks','Every 3 to 4 weeks','Less than once a month','Ordered once',NONE]],
-  ['cor','Last order',c=>since(c.d,NONE),[...SINCE,NONE]],
-  ['cno','Orders so far',c=>!c.o?NONE:c.o===1?'1 order':c.o<=5?'2 to 5 orders':c.o<=10?'6 to 10 orders':'More than 10 orders',['1 order','2 to 5 orders','6 to 10 orders','More than 10 orders',NONE]],
-  ['cvi','Last visit',c=>since(c.lv,'Never visited'),[...SINCE,'Never visited']],
-  ['cfl','Flags',c=>c.fl.map(x=>FL[x]),[FL.l,FL.x,FL.c]],
-  ['cti','Tier',c=>c.t,['Platinum','Gold','Silver','No tier yet']],['cca','Category bought',buys,CAT],['cbr','Brand bought',brands,BRAND]],
+  ['cor','Last order',c=>since(c.d,''),[5,20,40,70,100].map(d=>since(d))],
+  ['cno','Orders so far',c=>!c.o?'':c.o===1?'1 order':c.o<=10?'2 to 10 orders':c.o<=50?'11 to 50 orders':c.o<=100?'51 to 100 orders':'More than 100 orders',['1 order','2 to 10 orders','11 to 50 orders','51 to 100 orders','More than 100 orders']],
+  ['cvi','Last visit',c=>c.lv===null?'Never visited':c.lv>30?'More than 30 days ago':since(c.lv),['Last 7 days','8 to 30 days ago','More than 30 days ago','Never visited']],
+  ['cfl','Flags',c=>c.fl.map(x=>FL[x]),Object.values(FL)],
+  ['cti','Tier',c=>c.t,['Platinum','Gold','Silver','No tier yet']],['cca','Category bought',buys,[...CAT].sort()],['cbr','Brand bought',brands,[...BRAND].sort()]],
   picked=k=>WF.FL[k],unpickAll=()=>CF.forEach(([k])=>picked(k).clear());
 CF.forEach(([k,,f,O])=>{WF.FL[k]=new Set();WF.OPT[k]=()=>O.map(o=>[o,o,N(ALL.filter(c=>[].concat(f(c)).includes(o)).length)]).filter(o=>o[2]!=='0')});
 $('#cx').outerHTML=CF.map(([k,l])=>`<button type="button" class="ds-chip" hidden data-chip="${k}" data-l="${l}"><span>${l}: All</span></button>`).join('');
@@ -95,15 +90,17 @@ function done(fn){const o=$('#ok');if(o)o.onclick=fn}
 let listY=0;const MO='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
 function detail(from,c){listY=scrollY;location.hash='c='+c.id}
 const dt=n=>{const z=new Date(2026,10,10-n);return `${'Sun Mon Tue Wed Thu Fri Sat'.split(' ')[z.getDay()]} ${z.getDate()} ${MO[z.getMonth()]}`},my=n=>{const z=new Date(2026,10,10-n);return `${MO[z.getMonth()]} ${z.getFullYear()}`},rs0=x=>'₹'+N(Math.round(x*1000));
-// two SKUs of the main brand per category, then the Partnr one, with a price
-const SKU={'Engine oil':[['Castrol 20W40 oil, 1 L',410],['Castrol 10W30 oil, 1 L',430],['Partnr 20W40 oil, 1 L',320]],'Brake shoes':[['Bosch brake shoes, rear',240],['Bosch brake shoes, front',260],['Partnr brake shoes',180]],'Chain kits':[['Hero chain kit, Splendor',950],['Hero chain kit, Passion',980],['Partnr chain kit',760]],'Clutch parts':[['Hero clutch plate set',420],['Hero clutch cable',130],['Partnr clutch plate set',330]],'Spark plugs':[['Bosch spark plug',110],['Bosch spark plug, long life',190],['Partnr spark plug',85]]};
-// each order has two SKUs, 65% and 35% of its value
-const lines=(c,b,i)=>{const n=b.length,x=[0,0,1,0,1,2][i%6]%n,y=(x+1)%n,v=i%3===2?1:0;return [[b[x],v,.65],[b[y],c.pn&&i%3===1?2:x===y?1-v:0,.35]].map(([k,z,w])=>({cat:k,brand:z===2?'Partnr':BR[k],n:SKU[k][z][0],pr:SKU[k][z][1],w}))};
+// a price for each sub-category, only to turn sales into units
+const PRICE={'Engine oil':410,Grease:180,'Gear oil':340,Coolant:260,'Oil filters':120,'Air filters':190,'Brake shoes':240,'Chain kits':950,'Disc pads':320,'Clutch plates':420,'Spark plugs':110,Batteries:1250,Bulbs:90,Horns:210,'Accelerator cables':140,'Clutch cables':130,Accessories:220,Sprockets:480,'Seal kits':160,'Timing chains':390,'Engine belts':520,'CAM chain kits':560,'Master cylinders':780,'Clutch levers':95,'Lock sets':640,'Ignition switches':350,'CDI units':450,Indicators:170,Combos:690};
+// each order has two products, 65% and 35% of its value. Every fourth order has one of the less common sub-categories, so all a customer buys is in their history
+const lines=(c,b,i)=>{const M=main(c),E=also(c),n=M.length,x=[0,0,1,0,1,2][i%6]%n,y=(x+1)%n,v=i%3===2?1:0,e=E.length&&i%4===3,
+  L=[[M[x],v,.65,0],[e?E[(i>>2)%E.length]:M[y],x===y?1-v:0,.35,!e&&c.pn&&i%3===1]].map(([k,z,w,own])=>{const B=own?'Partnr':bOf(c,k),P=PROD[k].filter(p=>p[0]===B);return {cat:k,brand:B,n:P[z%P.length][1],pr:PRICE[k],w}});
+  return L[0].n===L[1].n?[{...L[0],w:1}]:L};
 // orders, worked back from the last order and the usual gap; the last 90 days add up to the 90-day GMV
 const brk=c=>c.o>2?Math.max(2,c.m):1;
 function orders(c){
   if(!c.o)return [];const gap=c.cy||30,b=buys(c),last=Math.max(c.lv??-1,c.lc??-1),said=c.con&&/^Ordered ₹/.test(c.con[2])?+c.con[2].replace(/\D/g,'')/1000:0;
-  const L=Array.from({length:Math.min(c.o,90)},(_,i)=>{const d=c.d+i*gap+(c.re&&i>=brk(c)?70:0),w=.8+((c.id*7+i*5)%9)*.05;return {d,w,a:c.v*gap/30*w,by:i===0&&said?c.con[1]:i%2&&d>last&&c.con?(i%4===1?'V':'C'):'',ln:lines(c,b,i)}});
+  const L=Array.from({length:c.o},(_,i)=>{const d=c.d+i*gap+(c.re&&i>=brk(c)?70:0),w=.8+((c.id*7+i*5)%9)*.05;return {d,w,a:c.v*gap/30*w,by:i===0&&said?c.con[1]:i%2&&d>last&&c.con?(i%4===1?'V':'C'):'',ln:lines(c,b,i)}});
   const R=L.filter(x=>x.d<90),fix=said&&R.length>1?said:0,W=R.reduce((t,x,i)=>t+(fix&&!i?0:x.w),0);R.forEach((x,i)=>x.a=fix&&!i?said:(c.g-fix)*x.w/W);return L}
 function contacts(c,O){
   if(!c.con)return [];
@@ -114,6 +111,7 @@ function contacts(c,O){
 const FU={'Said the price is high':'Share the current offer','Has enough stock':'Check stock again','Item out of stock':'Tell them when the item is back','Asked for a visit':'Visit the shop','Asked for a price list':'Send the price list','Wants credit':'Reply on credit','Late delivery last time':'Sort out the late delivery'};
 const follow=H=>H.filter(x=>FU[x.r]).map(x=>{const due=x.d-7,done=H.some(y=>y.d<x.d&&y.r!=='No answer');return {d:x.d,t:FU[x.r],due,st:done?'Done':due<0?'Open':(x.d*7+H.length*3)%8?'Done':'Missed'}});
 const clock=(c,x)=>{const m=x.d?600+(c.id*37+x.d*53)%440:600+(c.id*37)%300;return m},tm=m=>`${String(m/60|0).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;
+const prevSE=c=>c.from||['Manoj Tiwari',0]; // previous SE, and days since the move
 function log(c,O,H,reg){
   const f=c.se||'Manoj Tiwari',L=[],up=t=>t?t[0].toUpperCase()+t.slice(1):'',add=(d,m,k,what,st,x={})=>L.push({d,m,k,what,st,...x});
   if(c.msg)add(0,960,'Message','WhatsApp to the customer','Sent',{sub:c.msg});
@@ -121,11 +119,12 @@ function log(c,O,H,reg){
   if(c.p.includes('sent'))add(0,960,'Message',`Sent to ${fst(f)} to call today`,'Sent',{se:f});
   if(c.p.includes('addw'))add(0,960,'Message','Added to calls for Wed 11 Nov','Planned',{se:f});
   if(c.p.includes('mv'))add(0,840,'Visit','Planned visit did not happen','Missed',{se:f,is:'Missed'});
-  if(c.se&&c.to===c.se)add(0,960,'SE change',`Moved to ${c.se}`,'Done',{sub:'From Manoj Tiwari',se:c.se});
-  O.forEach(x=>add(x.d,clock(c,x)+(x.by?5:0),'Order',x.by?'Placed with the SE':'Placed by the customer',x.d?'Delivered':'On the way',{sub:x.d?'Delivered':'On the way',se:x.by?f:'',amt:x.a,src:x.by?(x.by==='V'?'On a visit':'On a call'):'In the app',pr:x.ln.map(y=>y.n),cats:x.ln.map(y=>y.cat)}));
+  if(c.se&&c.to===c.se)add(prevSE(c)[1],960,'SE change',`Moved to ${c.se}`,'Done',{sub:`From ${prevSE(c)[0]}`,se:c.se});
+  const who=d=>c.to&&d>prevSE(c)[1]?prevSE(c)[0]:f; // before a move, orders, visits and calls were the previous SE's
+  O.forEach(x=>add(x.d,clock(c,x)+(x.by?5:0),'Order',x.by?'Placed with the SE':'Placed by the customer',x.d?'Delivered':'On the way',{sub:x.d?'Delivered':'On the way',se:x.by?who(x.d):'',amt:x.a,src:x.by?(x.by==='V'?'On a visit':'On a call'):'In the app',pr:x.ln.map(y=>y.n),cats:x.ln.map(y=>y.cat)}));
   H.forEach(x=>{const no=[x.op===false&&'app not opened',x.pi===false&&'no product pitched',x.as===false&&'order not asked for'].filter(Boolean),ok=[x.op&&'app opened',x.pi&&'product pitched',x.as&&'order asked for'].filter(Boolean),met=!/No answer|Shop was closed/.test(x.r);
-    add(x.d,clock(c,x),x.V?'Visit':'Call',/^Order not asked|^No product/.test(x.r)?'No order':x.r,x.r==='No answer'?'No answer':'Done',{se:f,sub:up(ok.join(', ')),is:up(no.join(', ')),rec:met?((c.id+x.d)%5?120+(c.id*13+x.d*29)%300:-1):0})});
-  follow(H).forEach(x=>add(x.d,clock(c,x)+1,'Follow-up',x.t,x.st,{se:f,is:x.st==='Missed'?'Missed':'',sub:x.st==='Done'?'Done':`${x.due<0?'Due':'Was due'} ${dt(x.due)}`}));
+    add(x.d,clock(c,x),x.V?'Visit':'Call',/^Order not asked|^No product/.test(x.r)?'No order':x.r,x.r==='No answer'?'No answer':'Done',{se:who(x.d),sub:up(ok.join(', ')),is:up(no.join(', ')),rec:met?((c.id+x.d)%5?120+(c.id*13+x.d*29)%300:-1):0})});
+  follow(H).forEach(x=>add(x.d,clock(c,x)+1,'Follow-up',x.t,x.st,{se:who(x.d),is:x.st==='Missed'?'Missed':'',sub:x.st==='Done'?'Done':`${x.due<0?'Due':'Was due'} ${dt(x.due)}`}));
   add(reg,660,'Account','Joined Partnr','Done');
   L.sort((a,b)=>a.d-b.d||b.m-a.m);
   const PF={Order:'ORD',Visit:'VIS',Call:'CAL','Follow-up':'FUP'},n={};for(let i=L.length;i--;){const x=L[i];if(PF[x.k]){n[x.k]=(n[x.k]||0)+1;x.id=`${PF[x.k]}-${20000+c.id}-${n[x.k]}`}}
@@ -172,12 +171,12 @@ function cust(){
   // category mix, brand mix and top SKUs: the last 90 days, or all orders if there are none since
   const in9=O.filter(x=>x.d<90),W9=in9.length?in9:O,when=in9.length?'Last 90 days':'All orders before they stopped',tot=W9.reduce((t,x)=>t+x.a,0),ords=`${W9.length} order${W9.length===1?'':'s'}`;
   const by=k=>{const m={};W9.forEach(x=>x.ln.forEach(y=>{const e=m[y[k]]=m[y[k]]||{k:y[k],cat:y.cat,pr:y.pr,a:0,o:new Set(),d:x.d};e.a+=x.a*y.w;e.o.add(x.d);e.d=Math.min(e.d,x.d)}));return Object.values(m).sort((x,y)=>y.a-x.a)};
-  const pct=x=>Math.round(x.a/tot*100),mix=(t,k)=>`<section class="card"><div><h2>${t}</h2><div class="mu">${when}, ${K(tot)} from ${ords}</div></div><div class="sh">${[...by(k),...(k==='cat'?CAT:BRAND).filter(n=>!by(k).some(x=>x.k===n)).map(n=>({k:n,a:0}))].map(x=>`<span class="n ${x.a?'':'mu'}">${x.k}</span><div class="bar"><i style="width:${pct(x)}%"></i></div><span class="p">${pct(x)}%</span><span class="v ${x.a?'':'mu'}">${K(x.a)}</span>`).join('')}</div></section>`;
+  const pct=x=>Math.round(x.a/tot*100),mix=(t,k)=>`<section class="card"><div><h2>${t}</h2><div class="mu">${when}, ${K(tot)} from ${ords}</div></div><div class="sh">${by(k).map(x=>`<span class="n ${x.a?'':'mu'}">${x.k}</span><div class="bar"><i style="width:${pct(x)}%"></i></div><span class="p">${pct(x)}%</span><span class="v ${x.a?'':'mu'}">${K(x.a)}</span>`).join('')}</div></section>`;
   const sku=c.o?by('n'):[],par=c.o?by('brand').find(x=>x.k==='Partnr'):0;
   const reg=c.o?O.at(-1).d+gapNo(c)+4+c.id%30:Math.max(40+c.id%90,H.length?H.at(-1).d+3:0);G=log(c,O,H,reg);
   const LB={Order:'Orders',Visit:'Visits',Call:'Calls','Follow-up':'Follow-ups',Message:'Messages'},uniq=k=>[...new Set(G.flatMap(x=>x[k]||[]))].sort(),fl=(k,l,os)=>{if(hf[k]&&!os.some(o=>o[0]===hf[k]))hf[k]='';return dsSel(`<select class="hf" data-f="${k}" aria-label="${l}"><option value="">${l}: All</option>${os.map(([v,t])=>`<option value="${v}" ${hf[k]===v?'selected':''}>${l}: ${t}</option>`).join('')}</select>`)},same=x=>[x,x];
   const NB=notb(c),pick=NB.filter(x=>pk.has(x[0])),asked=x=>(c.ask||[]).includes(x[0]);
-  const facts=[['Owner',c.own],['Phone',`••••• ••${100+c.id*37%900}`],['Dark store',c.store],['SE',c.se?`<a href="SE.html#${encodeURIComponent(c.se)}">${c.se}</a>`:'<span class="bad">None</span>'],['Customer since',my(reg)],['KYC',kyc(c)==='KYC pending'?'<span class="tag a">KYC pending</span>':'<span class="tag g">KYC done</span>'],...(c.se&&c.to===c.se?[['Previous SE','Manoj Tiwari']]:[])];
+  const facts=[['Owner',c.own],['Phone',`••••• ••${100+c.id*37%900}`],['Dark store',c.store],['SE',c.se?`<a href="SE.html#${encodeURIComponent(c.se)}">${c.se}</a>`:'<span class="bad">None</span>'],['Customer since',my(reg)],['KYC',kyc(c)==='KYC pending'?'<span class="tag a">KYC pending</span>':'<span class="tag g">KYC done</span>'],...(c.se&&c.to===c.se?[['Previous SE',prevSE(c)[0]]]:[])];
   $('#cv').innerHTML=`<nav class="ds-crumb" aria-label="Breadcrumb"><button id="bk">Customers</button><span aria-hidden="true">/</span><span aria-current="page">${c.n}</span></nav>
 <section class="ds-profile"><div class="ds-profile__acts">${contact(c,1)}</div><div class="ds-profile__main"><span class="ds-avatar ds-avatar--xl" aria-hidden="true">${c.n.split(' ').slice(0,2).map(x=>x[0]).join('')}</span><div class="ds-profile__who"><h1 class="ds-profile__name">${c.n}</h1><div class="ds-profile__tags">${stat(c)}${c.msg?'<span class="tag n">Messaged today</span>':''}</div></div></div><div class="ds-facts">${facts.map(x=>`<div class="ds-fact"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div></section>
 <section class="${A.length?'ds-attn':'card'}">${A.length?`<div class="ds-attn__head"><span class="ds-attn__box">${DS_WARN}</span><div><h2 class="ds-attn__title">Needs attention${A.length?`<span class="ds-badge ds-badge--critical">${A.length}</span>`:''}</h2><p class="ds-attn__sub">About this customer</p></div></div>`:'<div class="row sb"><h2>Next visit or call</h2></div>'}${A.length?`<div class="ds-attn__list">${A.map(x=>`<div class="ds-attn__item"><div class="ds-attn__text"><b>${x[0]}</b><span>${x[1]}</span></div></div>`).join('')}</div>`:''}<div class="row sb ${A.length?'ln':''}"><div class="row"><span class="b">Planned:</span>${on||'<span class="mu">no visit or call today or tomorrow</span>'}</div><div class="row">${c.se?`<button class="ds-btn ds-btn--sm" id="d2">Add to tomorrow’s calls</button><button class="ds-btn ds-btn--sm ds-btn--primary" id="d1">Send to ${f} now</button>`:''}</div></div></section>
