@@ -142,6 +142,19 @@ button.ds-opt > svg { flex: none; width: var(--size-icon-sm); height: var(--size
 #cl .ds-choices { flex-direction: row; }
 #cl .ds-choice { flex: 1; }
 @media (max-width: 640px) { #cl .ds-choices { flex-direction: column; } }
+/* choose a week from a small calendar: the week lights up as one bar, on hover and when it is picked (user, 29 Dec 2026) */
+.wf-week { width: calc(8 * var(--size-control)); max-width: calc(100vw - var(--space-16)); max-height: none; padding: var(--space-12); }
+.wf-week__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-8); font: var(--text-body-strong); color: var(--color-text-primary); }
+.wf-week__head button:disabled { opacity: .4; cursor: not-allowed; }
+.wf-week__row { display: grid; grid-template-columns: repeat(7, 1fr); border-radius: var(--radius-option); }
+.wf-week__row + .wf-week__row { margin-top: var(--space-4); }
+.wf-week__dow { padding: var(--space-4) 0; font: var(--text-small); color: var(--color-text-muted); text-align: center; }
+.wf-week__row > button { height: var(--size-control-sm); padding: 0; border: 0; border-radius: var(--radius-option); background: none; font: var(--number-row); color: var(--color-text-primary); cursor: pointer; }
+.wf-week__row > button.is-out { color: var(--color-text-muted); }
+.wf-week__row:not(.is-off):has(> button:hover) { background: var(--color-surface-hover); }
+.wf-week__row.is-on, .wf-week__row.is-on:has(> button:hover) { background: var(--color-surface-selected); }
+.wf-week__row.is-on > button { color: var(--color-text-brand); }
+.wf-week__row > button:disabled { color: var(--color-text-placeholder); cursor: not-allowed; }
 /* a page with one table (user, 29 Dec 2026): header, tabs and table are three parts, 24 apart, with no card. Search and filters are one row in the header */
 .wf-bare > .ds-tabs, .wf-bare > #kinds { margin: 0 0 var(--space-24); padding: 0; }
 .wf-quad + .wf-bare { margin-top: var(--space-8); }

@@ -40,6 +40,7 @@ const F = {
   sel: (l, name, opts, v = opts[0], o) => `<div class="ds-field">${lab(l, o)}<button type="button" class="ds-select" data-f="${name}" data-v="${esc(v)}" data-opts="${esc(JSON.stringify(opts))}" aria-haspopup="listbox"><span>${v}</span>${ic('down')}</button></div>`,
   inp: (l, name, v = '', o, a = '') => `<label class="ds-field">${lab(l, o)}<input class="ds-input" data-f="${name}" value="${esc(v)}" ${o === 'req' ? 'data-req' : ''} ${a}></label>`,
   area: (l, name, v = '', o, ph = '') => `<label class="ds-field">${lab(l, o)}<textarea class="ds-textarea" data-f="${name}" placeholder="${esc(ph)}" ${o === 'req' ? 'data-req' : ''}>${esc(v)}</textarea></label>`,
+  week: (l, name, d) => `<div class="ds-field">${lab(l)}<button type="button" class="ds-select" data-f="${name}" data-v="${weekText(d)}" data-week="${iso(d)}" aria-haspopup="dialog"><span>${weekText(d)}</span>${ic('calendar')}</button></div>`,
   ses: (l, names, one) => `<div class="ds-field">${lab(l, 'req')}<button type="button" class="ds-select${names.length ? '' : ' is-empty'}" data-ses="${esc(JSON.stringify(names))}" ${one ? 'data-one' : ''} aria-haspopup="listbox"><span>${sesText(names)}</span>${ic('down')}</button></div>`
 };
 const sesText = L => !L.length ? 'Choose SEs' : L.length === SES.length ? `All ${SES.length} SEs` : L.length === 1 ? L[0] : `${L.length} SEs selected`;
@@ -102,6 +103,19 @@ function filterMenu(at) {
     $('[data-c]', el).onclick = () => { clearF(); top(0) }; $('[data-d]', el).onclick = () => shutMenu(1); $(`[data-f="${from}"]`, el).focus({ preventScroll: true }) };
   drop(at, el, { right: 1 }); top(0);
 }
+/* One week from a small calendar (user, 29 Dec 2026): pick any day and its whole week, Monday to Sunday, is selected. cur is the Monday. Weeks up to this one can't be picked.
+   Days of the months around it fill the first and last row, so a week is always seen whole. Arrow keys move by day and by week. */
+const monday = d => add(d, -((d.getDay() + 6) % 7)), weekText = d => { const e = add(d, 6), m = x => MON[x.getMonth()].slice(0, 3); return `${d.getDate()}${m(d) === m(e) ? '' : ` ${m(d)}`} to ${e.getDate()} ${m(e)}` };
+function pickWeek(at, cur, cb) {
+  if (again(at)) return; const el = mk('ds-list wf-week', ''), min = add(monday(TODAY), 7), day = d => $(`[data-d="${iso(d)}"]`, el); let y = cur.getFullYear(), m = cur.getMonth(); el.setAttribute('aria-label', 'Choose a week');
+  const draw = () => { const a = new Date(y, m, 1), first = monday(a), n = Math.ceil(((a.getDay() + 6) % 7 + new Date(y, m + 1, 0).getDate()) / 7);
+    const row = w => { const on = +w === +cur, off = w < min; return `<div class="wf-week__row${on ? ' is-on' : ''}${off ? ' is-off' : ''}" role="group" aria-label="${weekText(w)}">${[0, 1, 2, 3, 4, 5, 6].map(j => add(w, j)).map(d => `<button type="button" data-d="${iso(d)}" aria-label="${long(d)}" aria-pressed="${on}"${d.getMonth() === m ? '' : ' class="is-out"'}${off ? ' disabled' : ''}>${d.getDate()}</button>`).join('')}</div>` };
+    el.innerHTML = `<div class="wf-week__head"><button type="button" class="ds-icon-btn ds-icon-btn--sm" data-m="-1" aria-label="Previous month"${a <= min ? ' disabled' : ''}>${ic('left')}</button><b aria-live="polite">${MON[m]} ${y}</b><button type="button" class="ds-icon-btn ds-icon-btn--sm" data-m="1" aria-label="Next month">${ic('right')}</button></div><div class="wf-week__row wf-week__dow" aria-hidden="true">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(x => `<span>${x}</span>`).join('')}</div>${[...Array(n)].map((_, i) => row(add(first, i * 7))).join('')}`;
+    $$('[data-m]', el).forEach(b => b.onclick = () => { const k = b.dataset.m, t = new Date(y, m + +k, 1); y = t.getFullYear(); m = t.getMonth(); draw(); const x = $(`[data-m="${k}"]`, el); (x.disabled ? $('[data-m="1"]', el) : x).focus({ preventScroll: true }) });
+    $$('[data-d]', el).forEach(b => { const d = new Date(b.dataset.d + 'T00:00'); b.onclick = () => { shutMenu(1); cb(monday(d)) };
+      b.onkeydown = e => { const k = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key], t = add(d, k || 0); if (!k) return; e.preventDefault(); if (t < min) return; y = t.getFullYear(); m = t.getMonth(); draw(); day(t).focus({ preventScroll: true }) } }) };
+  draw(); drop(at, el); day(cur)?.focus({ preventScroll: true });
+}
 document.addEventListener('mousedown', e => { if (menu && !menu.el.contains(e.target) && !menu.at.contains(e.target)) shutMenu() });
 
 /* ---------- pop-ups and side sheets ---------- */
@@ -123,6 +137,7 @@ addEventListener('keydown', e => {
 // dropdown fields and SE pickers, wherever they are
 document.addEventListener('click', e => {
   const f = e.target.closest('.ds-select[data-opts]'); if (f) { e.preventDefault(); return pickOne(f, JSON.parse(f.dataset.opts), f.dataset.v, (v, t) => { f.dataset.v = v; $('span', f).textContent = t; f.dispatchEvent(new Event('change', { bubbles: true })) }) }
+  const w = e.target.closest('.ds-select[data-week]'); if (w) { e.preventDefault(); return pickWeek(w, new Date(w.dataset.week + 'T00:00'), d => { w.dataset.week = iso(d); w.dataset.v = $('span', w).textContent = weekText(d); w.dispatchEvent(new Event('change', { bubbles: true })) }) }
   const s = e.target.closest('.ds-select[data-ses]'); if (s) { e.preventDefault(); const set = new Set(JSON.parse(s.dataset.ses)); pickMany(s, SES.filter(x => !s.dataset.can || JSON.parse(s.dataset.can).includes(x.name)).map(x => [x.name, x.name, x.store]), set, z => { s.dataset.ses = JSON.stringify([...z]); $('span', s).textContent = sesText([...z]); s.classList.toggle('is-empty', !z.size); s.dispatchEvent(new Event('change', { bubbles: true })) }, { search: true, one: 'one' in s.dataset }) }
 });
 // a message that is already written opens with the cursor after the last word (first time only; a click still puts it where the CM clicks)
