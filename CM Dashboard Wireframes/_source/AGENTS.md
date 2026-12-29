@@ -239,8 +239,11 @@ The user asked for every action in the wireframes to be clickable, following the
 
 ## Products (user, 29 Dec 2026)
 
-- Categories and Brands on Overview list every row, with no "Show all" button. All products lists everything, 50 per page, with the standard table footer.
-- Products card on Overview: Dropped first, then Selling most and Out of stock, 5 rows each. It sits above Categories and Brands. View all opens All products with the same list chosen (the Show filter).
+- Categories and brands is one full-width card (user approved, 29 Dec 2026), built after the client's own tool, Category Brand Pulse: a Categories / Sub-categories / Brands switch, the biggest drops and gains in ₹ (up to 4 each, they open what they name), then every row with sales, share, customers, orders and SEs, and the change under each. No "Show all" button. A click goes category (also sets the page's Category filter) → sub-category → brand → All products.
+- The four categories are the client's: Engine oil multibrand, Spares multibrand, Partnr engine oil, Partnr spares. Everything that isn't engine oil is in spares, including gear oil, grease, coolant and combos (our assumption for gear oil, grease and coolant; to confirm).
+- A customer or order counts once in each row, so rows add up to more than the total. The sample only has customers per product, so the overlap and the SE counts are estimates; the totals match Home and Sales (761 customers and 2,388 orders this month). Don't copy the client's real figures into the sample.
+- All products lists everything, 50 per page, with the standard table footer.
+- Products card on Overview: Dropped first, then Selling most and Out of stock, 5 rows each. It sits above Categories and brands. View all opens All products with the same list chosen (the Show filter).
 - Dropped is the client's ask from the 24 Dec call (1:10): products from last month's top 200 in the chosen places, down 5% or more, most money lost first, with their October rank. The sample has only 49 products, so all of them are in the top 200, and the rank uses 1 to 10 Oct because the sample has no full October.
 - Out of stock is information only (client, 24 Dec 2026). "Sales lost since then" counts from the day the product ran out, against the same number of working days in 1 to 10 Oct, and doesn't change with the period switch. A dropped product that is out of stock says so with the same tag as in All products (user, 29 Dec 2026).
 - What one SE sells belongs on SE detail. Products looks at many SEs together.

@@ -487,3 +487,8 @@
 
 /* Offers, Is it working?: a line tag over its reason, built from .ds-tag and Body */
 #c .pg-works { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-8); font: var(--text-body); letter-spacing: var(--tracking-body); color: var(--color-text-primary); }
+
+/* Products, Categories and brands: the path inside the card, and the biggest drops and gains with their labels lined up */
+#c .card > .pg-path { padding-top: 0; flex-wrap: wrap; }
+#c .pg-moves { gap: var(--space-8); }
+#c .pg-moves > .mu { min-width: 88px; }
