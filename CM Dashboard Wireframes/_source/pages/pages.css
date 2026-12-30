@@ -504,6 +504,8 @@
 /* My Team: an amount has its target under it, so Daily target fits beside the others (user, 30 Dec 2026). A long issue takes two lines. The buttons stay on the right while the table scrolls */
 #c .pg-amt .ds-vt { flex-direction: column; gap: 0; }
 #bs ~ #tb .pg-issues > .tag { height: auto; min-height: var(--size-tag); justify-content: flex-start; white-space: normal; text-align: left; }
+/* the SE stays on the left while the rest scrolls, as on Customers (user, 30 Dec 2026) */
+@media (min-width: 768px) { #bs ~ #tb .ds-table :is(th, td):first-child { position: sticky; left: 0; z-index: 1; box-shadow: inset -1px 0 var(--color-border-subtle); } #bs ~ #tb .ds-table :is(th, td):nth-child(2) { padding-left: var(--space-16); } }
 #bs ~ #tb .ds-table :is(th, td):last-child { position: sticky; right: 0; z-index: 1; padding-inline: var(--space-8); text-align: center; box-shadow: inset 1px 0 var(--color-border-subtle); }
 #bs ~ #tb .ds-acts { vertical-align: middle; } @media (max-width: 767px) { #bs ~ #tb .ds-table :is(th, td):last-child { position: static; } }
 #c .pg-days { display: flex; flex-direction: column; gap: var(--space-8); } #c .pg-days small { white-space: nowrap; }
