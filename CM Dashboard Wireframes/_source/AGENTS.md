@@ -177,7 +177,8 @@ UI fixes waiting for that thread:
 ## Offers (user approved the plan, 28 Dec 2026)
 
 - Offers is the live Campaigns page renamed (24 Dec 2026). SE drives are in Incentives.
-- Added: "Offers that need you" (one row per kind: ends within 7 days with under half told, most SEs under 25% told, starts within 7 days; when one is handled the next takes its place), and in an opened offer "Is it working?" and the products it covers.
+- No Needs attention card on Offers for now (user, 30 Dec 2026). It listed offers ending within 7 days with under half told, the offer with the most SEs under 25% told, and offers starting within 7 days. SEs are still nudged or briefed from an opened offer.
+- Added: in an opened offer "Is it working?" and the products it covers.
 - "Is it working?" compares customers a day during the offer with the 2 weeks before; up 5% or more is Working (the live page's rule). Under 3 days: too early to tell. Under 10 uses: too few orders to tell. The daily figures are made up in `pages/Offers.html` (`ba`).
 - Left out: by-status bar, dark stores behind, number cards, result against target, suggested campaigns, Request a campaign.
 - A CM can't create an offer (user, 28 Dec 2026), so there is no create or request button.
@@ -250,7 +251,7 @@ On every card: View all and See all sit at the top right as blue text buttons, l
 
 ## Needs attention card (user, 29 Dec 2026)
 
-Every red "needs you" section uses Home's card: white with the red stroke, a light red box with a red icon, "Needs attention" with the total in a red badge (hidden at zero), the old heading as the grey line, and outlined rows with no triangle. It is `.ds-attn` in the design system. On Sales (Orders), Offers, Visit & call results and a customer's page the badge counts the rows. `attn_head` in `gen.py` draws the header.
+Every red "needs you" section uses Home's card: white with the red stroke, a light red box with a red icon, "Needs attention" with the total in a red badge (hidden at zero), the old heading as the grey line, and outlined rows with no triangle. It is `.ds-attn` in the design system. On Visit & call results and a customer's page the badge counts the rows. `attn_head` in `gen.py` draws the header.
 
 ## Table footer (user, 29 Dec 2026)
 
