@@ -515,6 +515,7 @@
 #c #talk.is-calm { background: var(--color-surface); border-color: var(--color-border-card); }
 #c #talk .ck .ds-tag { margin-bottom: var(--space-4); }
 #c #talk .tl2 { align-self: start; }
+#c #talk .ls .tl2 { align-self: stretch; }
 #c .pg-mix .pg-share > span { min-width: var(--space-40); }
 /* SE, the header: smaller (user, 30 Dec 2026) */
 #c .pg-slim .ds-profile__main { gap: var(--space-12); padding: var(--space-16) var(--space-16) 0 calc(var(--space-16) + var(--space-4)); }
