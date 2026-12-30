@@ -168,6 +168,12 @@ th[aria-sort="other"] { color: var(--color-text-brand); }
 .wf-week__row.is-on, .wf-week__row.is-on:has(> button:hover) { background: var(--color-surface-selected); }
 .wf-week__row.is-on > button { color: var(--color-text-brand); }
 .wf-week__row > button:disabled { color: var(--color-text-placeholder); cursor: not-allowed; }
+/* the same calendar for a day or a range (user, 30 Dec 2026): a dot under a day that has something */
+.wf-dates .wf-week__row > button { position: relative; }
+.wf-dates .wf-week__row:not(.is-off):has(> button:hover) { background: none; }
+.wf-dates .wf-week__row > button:not(:disabled):hover { background: var(--color-surface-hover); }
+.wf-dates .wf-week__row > button[aria-pressed="true"] { background: var(--color-surface-selected); color: var(--color-text-brand); }
+.wf-dates .wf-week__row > .has::after { content: ""; position: absolute; left: 50%; bottom: var(--space-2); width: var(--space-4); height: var(--space-4); border-radius: 50%; background: var(--color-brand); transform: translateX(-50%); }
 /* a page with one table (user, 29 Dec 2026): header, tabs and table are three parts, 24 apart, with no card. Search and filters are one row in the header */
 .wf-bare > .ds-tabs, .wf-bare > #kinds { margin: 0 0 var(--space-24); padding: 0; }
 .wf-quad + .wf-bare { margin-top: var(--space-8); }

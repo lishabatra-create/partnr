@@ -139,6 +139,24 @@ function pickWeek(at, cur, cb) {
       b.onkeydown = e => { const k = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key], t = add(d, k || 0); if (!k) return; e.preventDefault(); if (t < min) return; y = t.getFullYear(); m = t.getMonth(); draw(); day(t).focus({ preventScroll: true }) } }) };
   draw(); drop(at, el); day(cur)?.focus({ preventScroll: true });
 }
+/* One day or a range from the same small calendar (user, 30 Dec 2026): the first click is one day, the second makes it a range. "All of October" takes the month. A dot marks a day that has something.
+   R is [from, to] as Dates, or null for all dates; has: the days with a dot, as 2026-11-09. Months run from the first dot to today. */
+const rangeText = R => { if (!R) return 'All'; const [a, b] = R, s = d => `${d.getDate()} ${MON[d.getMonth()].slice(0, 3)}`; return +a === +b ? s(a) : a.getDate() === 1 && a.getMonth() === b.getMonth() && (add(b, 1).getDate() === 1 || +b === +TODAY) ? MON[a.getMonth()] : `${a.getMonth() === b.getMonth() ? a.getDate() : s(a)} to ${s(b)}` };
+function pickDates(at, R, has, cb) {
+  if (again(at)) return; const el = mk('ds-list wf-week wf-dates', ''), H = new Set(has), lo = has.reduce((a, b) => a < b ? a : b, iso(TODAY)), min = new Date(+lo.slice(0, 4), +lo.slice(5, 7) - 1, 1), day = d => $(`[data-d="${iso(d)}"]`, el), from = R?.[1] || TODAY; let y = from.getFullYear(), m = from.getMonth(), open = 0; el.setAttribute('aria-label', 'Choose dates');
+  const put = r => { R = r; draw(); cb(R) };
+  const draw = () => { const a = new Date(y, m, 1), end = new Date(y, m + 1, 0), first = monday(a), n = Math.ceil(((a.getDay() + 6) % 7 + end.getDate()) / 7);
+    const cell = d => { if (d.getMonth() !== m) return '<span></span>'; const k = iso(d), on = !!R && d >= R[0] && d <= R[1]; return `<button type="button" data-d="${k}" aria-label="${long(d)}${H.has(k) ? ', has a call' : ''}" aria-pressed="${on}" class="${H.has(k) ? 'has' : ''}"${d > TODAY ? ' disabled' : ''}>${d.getDate()}</button>` };
+    el.innerHTML = `<div class="wf-week__head"><button type="button" class="ds-icon-btn ds-icon-btn--sm" data-m="-1" aria-label="Previous month"${a <= min ? ' disabled' : ''}>${ic('left')}</button><b aria-live="polite">${MON[m]} ${y}</b><button type="button" class="ds-icon-btn ds-icon-btn--sm" data-m="1" aria-label="Next month"${end >= TODAY ? ' disabled' : ''}>${ic('right')}</button></div><div class="wf-week__row wf-week__dow" aria-hidden="true">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(x => `<span>${x}</span>`).join('')}</div>${[...Array(n)].map((_, i) => `<div class="wf-week__row">${[0, 1, 2, 3, 4, 5, 6].map(j => cell(add(first, i * 7 + j))).join('')}</div>`).join('')}<div class="ds-menu__foot"><button type="button" class="ds-link" data-all>All of ${MON[m]}</button><span><button type="button" class="ds-link" data-c${R ? '' : ' hidden'}>Clear</button><button type="button" class="ds-link" data-done>Done</button></span></div>`;
+    $$('[data-m]', el).forEach(b => b.onclick = () => { const k = b.dataset.m, t = new Date(y, m + +k, 1); y = t.getFullYear(); m = t.getMonth(); draw(); const x = $(`[data-m="${k}"]`, el); (x.disabled ? $(`[data-m="${-k}"]`, el) : x).focus({ preventScroll: true }) });
+    const all = () => $('[data-all]', el);
+    all().onclick = () => { open = 0; put([a, end > TODAY ? TODAY : end]); all().focus({ preventScroll: true }) };
+    $('[data-c]', el).onclick = () => { open = 0; put(null); all().focus({ preventScroll: true }) };
+    $('[data-done]', el).onclick = () => shutMenu(1);
+    $$('[data-d]', el).forEach(b => { const d = new Date(b.dataset.d + 'T00:00'); b.onclick = () => { const r = open && +d !== +R[0] ? d < R[0] ? [d, R[0]] : [R[0], d] : [d, d]; open = +r[0] === +r[1]; put(r); day(d).focus({ preventScroll: true }) };
+      b.onkeydown = e => { const k = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key], t = add(d, k || 0); if (!k) return; e.preventDefault(); if (t < min || t > TODAY) return; if (t.getMonth() !== m) { y = t.getFullYear(); m = t.getMonth(); draw() } day(t).focus({ preventScroll: true }) } }) };
+  draw(); drop(at, el); (day(from) || el).focus({ preventScroll: true });
+}
 document.addEventListener('mousedown', e => { if (menu && !menu.el.contains(e.target) && !menu.at.contains(e.target)) shutMenu() });
 
 /* ---------- pop-ups and side sheets ---------- */
@@ -1242,5 +1260,5 @@ const team = draw => { SES.forEach(x => { if (x.home) x.issues = x.home.c }); co
 addCases();
 // the same for the side sheets the hand-built pages draw themselves
 const headPic = (box, pic) => { const h = $('.ds-ov-head > div', box), w = document.createElement('div'); w.className = 'ds-person'; w.innerHTML = pic; h.replaceWith(w); w.append(h) };
-window.WF = { player, playing, S, weights, monthStep, askedWhy, headPic, face, shopFace, cust, seIn, cityOf,visits: visits_, ring, topicOf, SALE, LEFT, caseTag, caseCard, wireCase, nudgeText, attend, absent, weekOff, past, OFF, call, wa, nudge, toast, popup, confirm, approve, reject, table, person, tag, mem, F, btn, empty, XD, val, note, team, pick, DSPT, gone, edited, pager, rowGo, sheet, sec, ic, pickMany, FL, OPT, inF, clearF, carry, carried, url, onFilter: f => { onFilter = f } };
+window.WF = { pickDates, rangeText, player, playing, S, weights, monthStep, askedWhy, headPic, face, shopFace, cust, seIn, cityOf,visits: visits_, ring, topicOf, SALE, LEFT, caseTag, caseCard, wireCase, nudgeText, attend, absent, weekOff, past, OFF, call, wa, nudge, toast, popup, confirm, approve, reject, table, person, tag, mem, F, btn, empty, XD, val, note, team, pick, DSPT, gone, edited, pager, rowGo, sheet, sec, ic, pickMany, FL, OPT, inF, clearF, carry, carried, url, onFilter: f => { onFilter = f } };
 })();

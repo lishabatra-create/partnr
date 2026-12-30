@@ -571,6 +571,7 @@
 #c .ds-fact .ds-person { margin-block: calc(-1 * var(--space-4)); }
 
 /* SE: call history in a side sheet (user, 30 Dec 2026): what was agreed on each call, and the transcript */
+.pg-calls { display: flex; flex-direction: column; gap: var(--space-20); }
 .pg-steps { display: flex; flex-direction: column; gap: var(--space-12); padding: var(--space-12) var(--space-16); border-radius: var(--radius-control); background: var(--color-surface-tile); }
 .pg-steps > b { font: var(--text-small-strong); color: var(--color-text-secondary); }
 .pg-step { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-8) var(--space-12); }
