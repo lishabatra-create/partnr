@@ -152,7 +152,6 @@ th[aria-sort="other"] { color: var(--color-text-brand); }
 @media (max-width: 640px) { .wf-days { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 /* one decision (user, 29 Dec 2026): a lower map, the reply button at its own size, and a request's icon in the header */
 .wf-map-s { height: calc(6 * var(--size-control)); }
-.wf-map-p { height: calc(5 * var(--size-control)); }  /* a map beside a photo: as tall as the photo */
 #cl .ds-choices { flex-direction: row; }
 #cl .ds-choice { flex: 1; }
 @media (max-width: 640px) { #cl .ds-choices { flex-direction: column; } }
@@ -225,3 +224,13 @@ th[aria-sort="other"] { color: var(--color-text-brand); }
 .wf-after { color: var(--color-text-brand); }
 .wf-rec { margin-top: var(--space-4); white-space: nowrap; }
 .ds-photo__frame > img:is([src*='photo-profile'], [src*='photo-checkin']) { object-fit: contain; }  /* a selfie is taller than the frame: show all of it */
+
+/* Decisions: disputes opened under their row; a list of SEs to tick that scrolls in its card (user, 30 Dec 2026) */
+.ds-table tr.wf-sub-row > td { background: var(--color-surface-tile); }
+.ds-table tr.wf-sub-row > td:first-child { padding-left: var(--space-40); }
+.wf-picks { max-height: calc(10 * var(--size-control)); overflow: auto; margin-top: calc(-1 * var(--space-8)); }
+.wf-picks__row { display: flex; align-items: center; gap: var(--space-12); padding: var(--space-10) var(--space-8) var(--space-10) 0; border-bottom: 1px solid var(--color-border-subtle); cursor: pointer; }
+.wf-picks__row:last-child { border-bottom: 0; } .wf-picks__row:has(:disabled) { cursor: default; }
+.wf-picks__row > input { flex: none; width: var(--size-icon-sm); height: var(--size-icon-sm); margin: 0 0 0 var(--space-4); accent-color: var(--color-brand); }
+.wf-picks__row > .ds-person { flex: 1; }
+[data-x][aria-expanded="true"] > svg { transform: rotate(180deg); }
