@@ -1238,5 +1238,5 @@ const team = draw => { SES.forEach(x => { if (x.home) x.issues = x.home.c }); co
 addCases();
 // the same for the side sheets the hand-built pages draw themselves
 const headPic = (box, pic) => { const h = $('.ds-ov-head > div', box), w = document.createElement('div'); w.className = 'ds-person'; w.innerHTML = pic; h.replaceWith(w); w.append(h) };
-window.WF = { S, weights, monthStep, askedWhy, headPic, face, shopFace, cust, seIn, cityOf,visits: visits_, ring, topicOf, SALE, LEFT, caseTag, caseCard, wireCase, nudgeText, attend, absent, weekOff, past, OFF, call, wa, nudge, toast, popup, confirm, approve, reject, table, person, tag, mem, F, btn, empty, XD, val, note, team, pick, DSPT, gone, edited, pager, rowGo, sheet, sec, ic, pickMany, FL, OPT, inF, clearF, carry, carried, url, onFilter: f => { onFilter = f } };
+window.WF = { player, playing, S, weights, monthStep, askedWhy, headPic, face, shopFace, cust, seIn, cityOf,visits: visits_, ring, topicOf, SALE, LEFT, caseTag, caseCard, wireCase, nudgeText, attend, absent, weekOff, past, OFF, call, wa, nudge, toast, popup, confirm, approve, reject, table, person, tag, mem, F, btn, empty, XD, val, note, team, pick, DSPT, gone, edited, pager, rowGo, sheet, sec, ic, pickMany, FL, OPT, inF, clearF, carry, carried, url, onFilter: f => { onFilter = f } };
 })();
