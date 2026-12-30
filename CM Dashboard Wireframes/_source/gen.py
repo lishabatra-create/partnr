@@ -628,7 +628,6 @@ CASEO=[['Amit Dagar','Dwarka',c,7,f'10:{42+k*4//11}',1690,'On a visit','Delivere
  ['Vikas Kapoor','Rohini','Jai Auto Care',6,'12:50',1480,'On a visit','Cancelled','By mistake',['repeat']],['Vikas Kapoor','Rohini','Sai Bike Works',5,'10:55',1860,'On a visit','Cancelled','Not needed',['repeat']]]
 ORDB=[head('Sales','',FLC,seg([('This week',0,''),('This month',1,'')])),ST(1),
  '<div id="ostat">'+grid([stat('Orders','2,388',chg('+0.9%',1),icon='cart'),stat('Average order','₹1,571',chg('−3.5%',0),icon='rupee'),stat('Cancelled','105',chg('+12%',0),icon='x'),stat('Returned','28',chg('−6%',1),icon='back')],260)+'</div>',
- OATT,
  f'<div class="ds-pair">{card("How orders were placed",SRCB,"","Orders placed this month, by where they came from",id="src")}{card("Visits and calls that led to an order",LED,"","Share of this month’s visits and calls",id="led")}</div>',
  PLACE,card('Why orders were cancelled',WHY,'','Cancelled orders this month, by reason',id='why'),
  card('All orders',table([('Order',12),('Customer',20),('SE',15),('Placed',10),('Amount',10),('Status',15),('Flag',18)],[[two(f'<span class="ds-num">{i}</span>','Today '+t),cust(c,p_),sein(n),h_,a,tag(st,k),''] for i,t,c,p_,n,h_,a,st,k in OL],940)+OFT,FIND+chip('Status: All')+chip('Placed: All')+chip('Flag: All'),'Newest first, cancelled and returned ones included',id='all')]
