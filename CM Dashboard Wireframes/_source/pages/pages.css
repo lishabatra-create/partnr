@@ -449,6 +449,7 @@
 #c .pg-who-sub { font: var(--text-small); letter-spacing: 0; color: var(--color-text-secondary); }
 /* a section the page links to (SE.html#targets) stops below the top bar */
 #c .pg-anchor { scroll-margin-top: calc(var(--size-topbar) + var(--space-16)); }
+#c .big.pg-hero { font: var(--number-hero); letter-spacing: var(--tracking-number-hero); }  /* the one main amount of a card: Incentives on the SE's page */
 #c .big.gd { color: var(--color-success-text); }
 #c .pg-tip-label { display: flex; align-items: center; } #c .pg-tip-label .ds-tip { margin: calc(-1 * var(--space-4)) 0; }  /* an info icon beside a tile's label doesn't make the tile taller */
 #c .pg-who-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-8); }
