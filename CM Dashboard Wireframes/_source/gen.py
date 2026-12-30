@@ -486,7 +486,7 @@ ov=fit([12]*17,533-sum(v for v,_ in KN.values()),10,14);oc2=fit([8]*17,402-sum(c
 KN.update({a[0]:(v,c) for a,v,c in zip(OT,ov,oc2)})
 D10=srt([(n,s,*KN[n],kt(n,0)) for n,s,_,_ in AL if n not in LV])
 assert sum(x[2] for x in D10)==533 and sum(x[3] for x in D10)==402
-page('BeatCalToday','Beat Plans, calendar, today','Beat Plans',cal(0,'Tue, 10 Nov','BeatCalDone','BeatCalDay',[chl([[two('Partnr push','Focus, daily incentive'),'Visits and calls','Orange cohort, 11 SEs','<b class="t-body-strong">4 of 11</b> SEs reached it so far'],[two('No Partnr this month','Extra calls: ordered in the last 30 days'),'20 extra calls','4 SEs','<b class="t-body-strong">8 of 20</b> called, 3 orders']],0),card('Plans by SE',dt(D10,'Key targets'),'','Visits 533 and calls 402, for 46 SEs. On leave: 2.',id='ses')],[mu('Today’s plan is locked'),bigbtn('Add calls for today',0,'BeatExtra.dc.html')]))
+page('BeatCalToday','Beat Plans, calendar, today','Beat Plans',cal(0,'Tue, 10 Nov','BeatCalDone','BeatCalDay',[chl([[two('Partnr push','Focus, daily incentive'),'Visits and calls','Orange cohort, 11 SEs','<b class="t-body-strong">3 of 11</b> SEs reached it so far'],[two('No Partnr this month','Extra calls: ordered in the last 30 days'),'20 extra calls','4 SEs','<b class="t-body-strong">8 of 20</b> called, 3 orders']],0),card('Plans by SE',dt(D10,'Key targets'),'','Visits 533 and calls 402, for 46 SEs. On leave: 2.',id='ses')],[mu('Today’s plan is locked'),bigbtn('Add calls for today',0,'BeatExtra.dc.html')]))
 AM=[a for a in AL if a[0]!='Rakesh Yadav']
 dv=fit([RN.randint(8,12) for _ in AM],461,6,13);dc=fit([RN.randint(5,10) for _ in AM],352,4,11);do=[RN.randint(3,9) for _ in AM]
 D9=srt([(n,s,v,c,f'{o}') for (n,s,_,_),v,c,o in zip(AM,dv,dc,do)])

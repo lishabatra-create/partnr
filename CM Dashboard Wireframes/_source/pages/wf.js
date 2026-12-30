@@ -310,7 +310,7 @@ function search() {
 }
 
 /* ---------- filter chips and period buttons ---------- */
-const FL = { city: new Set, store: new Set, cohort: new Set, issues: new Set, status: new Set, placed: new Set, flag: new Set, pattern: new Set, se: new Set, outcome: new Set, due: new Set, type: new Set, resp: new Set, by: new Set, grp: new Set, day: new Set, topic: new Set }, count = f => { const m = {}; SES.forEach(x => m[f(x)] = (m[f(x)] || 0) + 1); return m };
+const FL = { city: new Set, store: new Set, cohort: new Set, issues: new Set, status: new Set, placed: new Set, flag: new Set, pattern: new Set, se: new Set, outcome: new Set, due: new Set, type: new Set, resp: new Set, by: new Set, grp: new Set, day: new Set, topic: new Set, daily: new Set }, count = f => { const m = {}; SES.forEach(x => m[f(x)] = (m[f(x)] || 0) + 1); return m };
 const KIND = [['Not checked in', /Not checked in|Absent/], ['No activity', /No activity/], ['Visits behind', /^Visits \d/], ['Calls behind', /^Calls \d/i], ['Late check-ins', /^Late check-in/], ['Fair workday missed', /^Fair workday/], ['Beat plan under 50%', /^Beat plan under/], ['Suspicious activity', /(in|under) 5 minutes|usual orders missed/], ['Promise missed', /^Promises? missed/], ['Complaint not logged', /^Complaints? not logged/], ['None', null]];
 // why an order needs a look: the same orders as in the alerts above the list (user, 29 Dec 2026)
 const FLAG = { burst: ['Many in 5 minutes', 'y'], problem: ['Problem open', 'r'], large: ['Large, cancelled', 'r'], repeat: ['Repeat cancellation', 'y'] };
@@ -319,6 +319,12 @@ const OPT = {
   cohort: () => { const m = count(x => x.cohort); return ['Orange', 'Yellow', 'Blue', 'Green'].map(c => [c, c, String(m[c])]) }, issues: () => KIND.map(k => [k[0], k[0]]), status: () => ['Order placed', 'Out for delivery', 'Delivered', 'Cancelled', 'Returned'].map(x => [x, x]), placed: () => ['On a visit', 'On a call', 'In the app'].map(x => [x, x]), flag: () => Object.values(FLAG).map(f => [f[0], f[0]]), 
   due: () => ['Under 4 hours', '4 to 12 hours', '12 to 24 hours'].map(x => [x, x]), type: () => [...new Set(REQ.map(x => x.type))].map(x => [x, x]), by: () => ['System', 'You'].map(x => [x, x]), grp: () => ['Nudged 3+ times', 'Waiting for you'].map(x => [x, x])
 };
+/* Today's live daily targets, one list for Targets & incentives and My Team (user, 30 Dec 2026). An SE can have none, one or several: some go to a cohort, some to chosen SEs.
+   k: rea customers won back, par Partnr GMV, ord orders today. now: orders so far, for the SEs picked */
+const DAILY = [{ n: 'Win back 5 customers', k: 'rea', t: 5, pay: 300, co: 'Yellow' }, { n: 'Partnr push', k: 'par', t: 3300, pay: 250, co: 'Orange' }, { n: '10 orders today', k: 'ord', t: 10, pay: 200, ses: ['Sunil Chauhan', 'Aakash Jain', 'Ravi Chauhan', 'Meena Joshi'], now: { 'Sunil Chauhan': 3, 'Aakash Jain': 5, 'Ravi Chauhan': 5, 'Meena Joshi': 4 } }];
+// one SE's, those not reached first
+const daily = x => DAILY.filter(d => d.co ? d.co === x.cohort : d.ses.includes(x.name)).map(d => { const v = d.now ? d.now[x.name] : x[d.k === 'par' ? 'partnr' : 'reactivated'][0]; return { ...d, v, p: Math.min(1, v / d.t), ok: v >= d.t } }).sort((a, b) => a.ok - b.ok || a.p - b.p);
+OPT.daily = () => DAILY.map(d => [d.n, d.n, pl(SES.filter(x => daily(x).some(y => y.n === d.n)).length)]);
 let onFilter = () => { }, period = '';
 const inF = x => (!FL.city.size || FL.city.has(cityOf(x.store))) && (!FL.store.size || FL.store.has(x.store)) && (!FL.cohort.size || FL.cohort.has(x.cohort)), mine = () => SES.filter(inF), filtered = () => FL.city.size || FL.store.size;
 const chipText = c => { const k = c.dataset.chip, L = [...FL[k]]; c.firstChild.textContent = `${c.dataset.l}: ${L.length ? `${L.length} selected` : 'All'}`; c.classList.toggle('is-applied', !!L.length); fcount() };
@@ -1268,5 +1274,5 @@ const team = draw => { SES.forEach(x => { if (x.home) x.issues = x.home.c }); co
 addCases();
 // the same for the side sheets the hand-built pages draw themselves
 const headPic = (box, pic) => { const h = $('.ds-ov-head > div', box), w = document.createElement('div'); w.className = 'ds-person'; w.innerHTML = pic; h.replaceWith(w); w.append(h) };
-window.WF = { isVp, pickDates, rangeText, player, playing, S, weights, monthStep, askedWhy, headPic, face, shopFace, cust, seIn, cityOf,visits: visits_, ring, topicOf, SALE, LEFT, caseTag, caseCard, wireCase, nudgeText, attend, absent, weekOff, past, OFF, call, wa, nudge, toast, popup, confirm, approve, reject, table, person, tag, mem, F, btn, empty, XD, val, note, team, pick, DSPT, gone, edited, pager, rowGo, sheet, sec, ic, pickMany, FL, OPT, inF, clearF, carry, carried, url, onFilter: f => { onFilter = f } };
+window.WF = { DAILY, daily, isVp, pickDates, rangeText, player, playing, S, weights, monthStep, askedWhy, headPic, face, shopFace, cust, seIn, cityOf,visits: visits_, ring, topicOf, SALE, LEFT, caseTag, caseCard, wireCase, nudgeText, attend, absent, weekOff, past, OFF, call, wa, nudge, toast, popup, confirm, approve, reject, table, person, tag, mem, F, btn, empty, XD, val, note, team, pick, DSPT, gone, edited, pager, rowGo, sheet, sec, ic, pickMany, FL, OPT, inF, clearF, carry, carried, url, onFilter: f => { onFilter = f } };
 })();
