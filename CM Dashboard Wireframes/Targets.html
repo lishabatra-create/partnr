@@ -190,7 +190,9 @@ function send(){if(FM.gap){gaps();const e=$('#fl .er');if(e){e.scrollIntoView({b
 // payouts
 // decided on the Decisions page only (user, 29 Dec 2026); an approved dispute shows in the payouts here
 const DP=WF.DSPT.map(d=>({x:[d.n,d.a,d.s,d.amt]}));DP.filter(d=>/^Weekly/.test(d.x[1])).forEach(d=>by(d.x[0]).w=0);
-// week 1, 1 to 8 Nov. Paid SEs reached the gate and 2 goals, the rest missed the gate
+// a gate locked this week: week 1 pays only if the SE's own numbers reached that week's gate too, so most locked SEs have no incentives (user, 30 Dec 2026)
+const wk1=x=>mon(x,CO[x.co].gate[0])-gate(x).v;SE.forEach(x=>{if(!gate(x).ok&&wk1(x)<wt(CO[x.co].gate[1]))x.w=0});
+// week 1, 1 to 8 Nov. Paid SEs reached the gate and 2 goals
 const OG={Yellow:20,Orange:52000,Blue:16,Green:88},NO={ret:235000,par:37000,neu:11,uni:45,rea:13};
 // the gate is the same for the whole cohort, the goal amounts are the SE's own. oct: what the SE did in October, o: what October paid
 SE.forEach(x=>{const c=CO[x.co],i=x.i,neha=x.n==='Neha Verma',[gk]=c.gate,met=!neha&&i%3!==1,won=neha?1:met?2+i%3:1+i%2;
@@ -198,7 +200,7 @@ SE.forEach(x=>{const c=CO[x.co],i=x.i,neha=x.n==='Neha Verma',[gk]=c.gate,met=!n
   x.goals.forEach(([k,t],j)=>{const v=t/(1+[.1,.15,.08,.12,.2,.05,.25][(i+j*2)%7]);x.oct[k]=neha?NO[k]:T[k][1]?Math.round(v/100)*100:Math.round(v)});
   const o=OG[x.co]*(met?1.02+i%4*.04:.68+i%4*.06);x.oct[gk]=neha?NO[gk]:T[gk][1]?Math.round(o/100)*100:met?Math.ceil(o):Math.floor(o);
   x.o={ok:x.oct[gk]>=OG[x.co],won,d:neha?1100:600+i*7%9*250}});
-SE.forEach(x=>{const c=CO[x.co],i=x.i,rd=(k,v)=>T[k][1]?Math.round(v/100)*100:Math.round(v),won=x.w>0;x.p={};const [k,m]=c.gate,t=wt(m);x.p[k]=won?Math.max(t,rd(k,t*(1+i*3%4*.08))):Math.min(t-1,rd(k,t*(.4+i*7%5*.11)));x.goals.forEach(([a,b],j)=>{const u=wt(b),hit=won&&j!==i%3;x.p[a]=hit?Math.max(u,rd(a,u*(1.02+(i+j)%4*.06))):Math.min(u-(T[a][1]?100:1),rd(a,u*(.58+(i*3+j)%5*.08)))});if(x.n==='Neha Verma')x.p={rea:6,neu:3};shared(x).forEach(k=>x.p[k]=Math.max(0,own(x,k)[0]-sum(x,k)))});
+SE.forEach(x=>{const c=CO[x.co],i=x.i,rd=(k,v)=>T[k][1]?Math.round(v/100)*100:Math.round(v),won=x.w>0;x.p={};const [k,m]=c.gate,t=wt(m);x.p[k]=won?Math.max(t,rd(k,t*(1+i*3%4*.08))):Math.min(t-1,rd(k,t*(.4+i*7%5*.11)));x.goals.forEach(([a,b],j)=>{const u=wt(b),hit=won&&j!==i%3;x.p[a]=hit?Math.max(u,rd(a,u*(1.02+(i+j)%4*.06))):Math.min(u-(T[a][1]?100:1),rd(a,u*(.58+(i*3+j)%5*.08)))});if(x.n==='Neha Verma')x.p={rea:6,neu:3};if(!gate(x).ok)x.p[k]=wk1(x);shared(x).forEach(k=>x.p[k]=Math.max(0,own(x,k)[0]-sum(x,k)))});
 // daily incentives so far, salary and absent days. A daily target reached while the week 1 gate was locked is lost
 const DO=['Fri 9','Tue 13','Thu 22','Wed 28'],WH=['5 of 8 orders','Beat plan 40% done','No check-in','6 of 8 orders'],WK=['1 to 8','9 to 16','17 to 23','24 to 30'],WO=['1 to 8','9 to 16','17 to 24','25 to 31'],DI={a:['Win back 5 customers','Sat 7 Nov',300],b:['10 orders','Thu 5 Nov',200],c:['Partnr push','Fri 6 Nov',250],d:['Spare parts day','Wed 4 Nov',250]};
 SE.forEach(x=>{const i=x.i,neha=x.n==='Neha Verma',[a,b]=x.co==='Yellow'?['a','b']:x.co==='Orange'?['c','b']:['d','b'],[gk,gm]=CO[x.co].gate;
