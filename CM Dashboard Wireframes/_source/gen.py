@@ -553,6 +553,7 @@ chc('BeatChangeSE','Change calls for one SE',0,'Wednesday, 11 November','Over 45
 # extra calls today: a side sheet over Live (forms live in sheets, not inline in cards)
 XS=[(n,p,'5',f'5 of {m} matching') for n,p,m in [('Sachin Tomar','Udyog Vihar',17),('Mohit Lamba','Gurgaon Sector 14',15),('Karan Verma','Gurgaon Sector 14',18),('Kiran Bhatt','Okhla',14),('Pankaj Negi','Okhla',16),('Rohan Mehra','Okhla',16)]]
 page('BeatExtra','Beat Plans, send extra calls today','Beat Plans',LIVEB+[sheet('Add extra calls','On top of today’s plan, which stays the same',
+ sec('Which day?',kv(('Day','Today, Tuesday 10 November'),('Coming days','<a href="BeatCalendar.dc.html" style="color:var(--color-text-brand)">Change calls in Calendar</a>')))+  # today only, and the form says so (user, 30 Dec 2026)
  custsec('Under 30 days ago','2 or more','Partnr: not this month',96)+sec('Which SEs?',f'<div class="wf-row" style="gap:var(--space-16)">{field("SEs","6 of 48 selected")}{field("Calls for each SE","5")}</div>'+mu('Each SE gets only their own customers, and none already in today’s plan.'))+sec('Who gets them: 30 extra calls, 5 for each SE',table([('SE',50),('Calls',14),('Customers',36)],who(XS))),
  '<span class="note">No approval needed; the VP is notified.</span>'+bigbtn('Send 30 extra calls',1,'BeatLive.dc.html'),'BeatLive')])
 # The numbers and rows here are filled in by P.BeatResults in pages/wf.js, from each SE's own figures (se-periods.json).
