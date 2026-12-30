@@ -223,6 +223,10 @@ const L={d:['Wed|28 Oct','Thu|29 Oct','Fri|30 Oct','Sat|31 Oct','Mon|2 Nov','Tue
 
 // each view: target, chart top, values
 const M=NEHA?NM:G.M;if(!NEHA)[0,1].forEach(i=>[...WF.SALE[X.name].hm[i],WF.SALE[X.name].pm[i]].forEach((v,j)=>M[i].s[2][j]=v)); // 1 to 10 July to October: the same as on the Sales page
+// this week is the shared figure (se-periods.json), so the gate on My Team and the amounts here agree (user, 30 Dec 2026). The difference goes on Monday, and comes off the days before; the month stays
+if(!NEHA)M.forEach((m,i)=>{const R=m.f===ct?Math.round:r1,to=WF.XD[X.name].w[i][0],D=m.d[2],by=R(to-m.w[2][5]);if(!by)return;D[10]=R(D[10]+by);let k=by;
+  for(let g=0;g<400&&Math.abs(k)>.04;g++){const j=[4,5,6,7,8,9].reduce((a,b)=>k>0?(D[b]>D[a]?b:a):(D[b]<D[a]&&A[b-4][3]?b:a)),s=k>0?Math.min(k,D[j],R===Math.round?1:.1):-Math.min(-k,R===Math.round?1:.1);if(!s)break;D[j]=R(D[j]-s);k=R(k-s)}
+  m.w[2][5]=to;m.w[2][4]=R(m.w[2][4]-by);const up=(t,v)=>{const x=Math.max(t,...v)*1.2||3;return m.f===ct?Math.max(3,Math.ceil(x/3)*3):x>30?Math.ceil(x/3)*3:r1(x)};m.d[1]=up(m.d[0],D);m.w[1]=up(m.w[0],m.w[2])});
 M[5].nt=1; // reactivated customers: a count with no target (user, 28 Dec 2026). The incentive gates and goals keep theirs
 L.s=['July','August','September','October','November'].map(x=>x+'|1 to 10');
 const gone={w:2/6,m:8/25};let sd='';let gp='d',cg='d',mi=0;
