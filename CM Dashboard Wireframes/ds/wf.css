@@ -306,6 +306,3 @@ tr[aria-selected="true"] > .wf-split__go { color: var(--color-text-brand); } .wf
 .wf-form > .ds-ov-foot { position: sticky; bottom: 0; z-index: 2; padding: var(--space-12) var(--space-16); background: var(--color-surface); border: 1px solid var(--color-border-card); border-radius: var(--radius-control); }
 @media (max-width: 640px) { .wf-form > .ds-ov-foot { flex-wrap: wrap; } }
 .wf-all { flex: none; } .wf-all[hidden] { display: none; }  /* Choose all, above the options of a list you pick several from */
-/* My Team, the daily targets of one SE: each with its figure, a bar and what is left (user, 30 Dec 2026) */
-.wf-dtg > div { display: flex; flex-direction: column; gap: var(--space-8); padding-block: var(--space-16); border-bottom: 1px solid var(--color-border-subtle); } .wf-dtg > div:first-child { padding-top: 0; } .wf-dtg > div:last-child { padding-bottom: 0; border-bottom: 0; }
-.wf-dtg__t { display: flex; justify-content: space-between; gap: var(--space-16); } .wf-dtg__t > b { font: var(--text-body-strong); color: var(--color-text-primary); } .wf-dtg > div > small { font: var(--text-small); letter-spacing: 0; color: var(--color-text-secondary); }
