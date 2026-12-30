@@ -267,7 +267,7 @@ function search() {
 }
 
 /* ---------- filter chips and period buttons ---------- */
-const FL = { city: new Set, store: new Set, cohort: new Set, issues: new Set, status: new Set, placed: new Set, flag: new Set, pattern: new Set, se: new Set, outcome: new Set, due: new Set, type: new Set, resp: new Set, by: new Set, grp: new Set, day: new Set }, count = f => { const m = {}; SES.forEach(x => m[f(x)] = (m[f(x)] || 0) + 1); return m };
+const FL = { city: new Set, store: new Set, cohort: new Set, issues: new Set, status: new Set, placed: new Set, flag: new Set, pattern: new Set, se: new Set, outcome: new Set, due: new Set, type: new Set, resp: new Set, by: new Set, grp: new Set, day: new Set, topic: new Set }, count = f => { const m = {}; SES.forEach(x => m[f(x)] = (m[f(x)] || 0) + 1); return m };
 const KIND = [['Not checked in', /Not checked in|Absent/], ['No activity', /No activity/], ['Visits behind', /^Visits \d/], ['Calls behind', /^Calls \d/i], ['Suspicious activity', /(in|under) 5 minutes|usual orders missed/], ['Promise missed', /^Promises? missed/], ['Complaint not logged', /^Complaints? not logged/], ['None', null]];
 // why an order needs a look: the same orders as in the alerts above the list (user, 29 Dec 2026)
 const FLAG = { burst: ['Many in 5 minutes', 'y'], problem: ['Problem open', 'r'], large: ['Large, cancelled', 'r'], repeat: ['Repeat cancellation', 'y'] };
@@ -286,7 +286,7 @@ const refilter = k => { if (k === 'city' && FL.city.size) [...FL.store].forEach(
 /* Everything picked in a filter shows as chips on the next line, with Clear all; the chips wrap (user, 28 Dec 2026).
    Works for every filter on every page: filter buttons (data-chip), and dropdowns whose first option reads "Label: All". One line of chips per set of filters. */
 const isFilter = c => !c.closest('.ds-scrim') && (c.dataset.chip || (/: All$/.test(c.options[0]?.text || '') && !c.options[0].value)), filters = () => $$('.ds-main [data-chip], .ds-main .pg-sel > select').filter(isFilter);
-const setOf = c => $('[data-filters]') && $('.ds-main .ds-head') || c.closest('.ds-head') || c.closest('.ds-card__head') || c.closest('.row.sb') || c.closest('.wf-row') || c.parentNode, nameOf = c => c.dataset.l || c.getAttribute('aria-label');
+const setOf = c => c.closest('.wf-tools') || $('[data-filters]') && $('.ds-main .ds-head') || c.closest('.ds-head') || c.closest('.ds-card__head') || c.closest('.row.sb') || c.closest('.wf-row') || c.parentNode, nameOf = c => c.dataset.l || c.getAttribute('aria-label');
 const picks = c => c.dataset.chip ? [...FL[c.dataset.chip]].map(v => [v, v]) : c.value ? [[c.value, (c.selectedOptions[0].dataset.t || c.selectedOptions[0].text).replace(/^[^:]*: /, '')]] : [];
 const unpick = (c, v) => { if (c.dataset.chip) { v === undefined ? FL[c.dataset.chip].clear() : FL[c.dataset.chip].delete(v); refilter(c.dataset.chip) } else { c.value = ''; c.dispatchEvent(new Event('change', { bubbles: true })) } };
 // the button only counts what is picked, because the chips name it (user, 28 Dec 2026). A dropdown gets its own words back while it is open
@@ -313,7 +313,7 @@ function picked() {
 }
 function chips() {
   $$('[data-chip]').forEach(c => { c.setAttribute('aria-haspopup', 'dialog'); c.onclick = () => pickMany(c, OPT[c.dataset.chip](), FL[c.dataset.chip], () => refilter(c.dataset.chip)) });
-  const F = $('[data-filters]'); if (F) { F.setAttribute('aria-haspopup', 'dialog'); F.onclick = () => filterMenu(F); $$('.ds-head [data-chip]').forEach(chipText) }
+  const F = $('[data-filters]'); if (F) { F.setAttribute('aria-haspopup', 'dialog'); F.onclick = () => filterMenu(F); $$('.ds-head [data-chip], .wf-tools [data-chip]').forEach(chipText) }
   $$('[data-period]').forEach(b => { if (b.getAttribute('aria-pressed') === 'true') period = b.dataset.period; b.onclick = () => { period = b.dataset.period; $$('[data-period]').forEach(x => x.setAttribute('aria-pressed', x === b)); onFilter() } });
 }
 const rowGo = (tr, fn) => { tr.classList.add('wf-go'); tr.tabIndex = 0; tr.addEventListener('click', e => { if (!e.target.closest('a,button,input')) fn() }); tr.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target === tr) fn() }) };
@@ -415,7 +415,7 @@ const counts = () => { const all = { city: FL.city, store: FL.store, cohort: FL.
 const carry = k => mem('carry', { city: [...FL.city], store: [...FL.store], ...k }), carried = () => { const c = mem('carry'); mem('carry', null); if (!c) return {}; c.city.forEach(x => FL.city.add(x)); c.store.forEach(x => FL.store.add(x)); $$('[data-chip]').forEach(chipText); return c };
 
 /* ---------- notifications: only SEs' replies to the CM and messages from the VP, newest first (user, 30 Dec 2026). SEs with no activity and requests have their own counts in the side menu ---------- */
-// messages from the VP: only to read, nothing opens from them
+// messages from the VP: nothing opens from them; the CM acknowledges each one on Nudges (user, 30 Dec 2026)
 const VPM = [{ k: 'price', t: 'New price from Wed 11 Nov', s: 'Partnr 20W40 oil, 1 L goes from ₹299 to ₹285. Make sure every SE knows it.', at: '15:00' },
   { k: 'new', t: 'Behind on new customers', s: 'Your cluster is behind on new customers today. Push first orders before 18:00.', at: '13:00' },
   { k: 'offer', t: 'Welcome back offer ends on 15 Nov', s: 'Make sure every inactive customer hears about it this week.', at: '11:30' }];
@@ -687,11 +687,11 @@ function decisionOf(key, after) {
 
 /* ================= NEEDS ATTENTION, DECISIONS, NUDGE LOG: the full lists behind Home (user, 29 Dec 2026) ================= */
 // one table with tabs, search, filters, pages and an empty state. tabs(): [key, label, rows]. cols(tab): [heading, width, cell]. wire(row element, row)
-function full({ tabs, cols, wire, words, none, min = 960, start = '' }) {
+function full({ tabs, cols, wire, words, none, min = 960, start = '', onTab }) {
   const tb = $('#tb'), ft = $('#ft'), bar_ = $('#kinds'), q = $('#fq'); let tab = start, page = 0, per = 10;
   const draw = () => { const s = q.value.trim().toLowerCase(), T = tabs().map(([k, l, L]) => [k, l, s ? L.filter(x => words(x).toLowerCase().includes(s)) : L]), L = (T.find(t => t[0] === tab) || T[0])[2]; page = Math.min(page, Math.max(0, Math.ceil(L.length / per) - 1));
     if (bar_) { bar_.innerHTML = T.map(([k, l, R]) => `<button type="button" role="tab" data-k="${k}" aria-selected="${k === tab}">${l}<span class="ds-badge">${R.length}</span></button>`).join(''); $$('button', bar_).forEach(b => b.onclick = () => { tab = b.dataset.k; page = 0; draw(); const e = $('[aria-selected=true]', bar_); e.focus({ preventScroll: true }); e.scrollIntoView({ block: 'nearest', inline: 'nearest' }) }) }
-    ft.hidden = L.length <= 10; if (!ft.hidden) pager(ft, { page, per, n: L.length, go: (p, n) => { page = p; per = n; draw() } });
+    onTab?.(tab); ft.hidden = L.length <= 10; if (!ft.hidden) pager(ft, { page, per, n: L.length, go: (p, n) => { page = p; per = n; draw() } });
     if (!L.length) { const any = s || Object.values(FL).some(x => x.size), rest = !any && tab && T[0][2].length; tb.innerHTML = any ? empty('Nothing matches', 'Clear the search and filters to see everything.', 'search', btn('Clear all', 'data-cl', '', 0)) : empty(...none(tab), 'check', rest ? btn('View all', 'data-cl', '', 0) : ''); const c = $('[data-cl]', tb); if (c) c.onclick = () => { if (any) { q.value = ''; clearF() } else { tab = T[0][0]; draw() } }; return }
     const C = cols(tab), V = L.slice(page * per, page * per + per), d = document.createElement('div'); d.innerHTML = table(C.map(c => [c[0], c[1]]), V.map(x => C.map(c => c[2](x)))); tb.replaceChildren($('table', d)); $('table', tb).style.minWidth = min + 'px'; $$('tbody tr', tb).forEach((tr, i) => wire(tr, V[i], tab)) };
   q.oninput = () => { page = 0; draw() }; onFilter = () => { page = 0; draw() }; return draw;
@@ -710,20 +710,27 @@ P.Decisions = () => { carried(); let open = 0; const pool = () => reqs_().filter
       rowGo(tr, () => request(r.k)); $('[data-x]', tr).onclick = () => { open = !open; draw(); $('[data-x]').focus({ preventScroll: true }) }; if (!open) return;
       const K = decisionOf('disputes', draw), b = document.createElement('tbody'), L = K.left_().filter(d => inF(S[d.n])); b.innerHTML = L.map(d => `<tr class="wf-sub-row">${[person(d.n), two(`${inr(d.amt)}, ${d.a}`, d.s), nums_(sentAt(d)), dueTag(d.at), acts_(K.of(d).map((a, i) => btn(a[0], `data-q="${i}"`)).join(''))].map(c => `<td>${c}</td>`).join('')}</tr>`).join('');
       const R = [...b.children]; R.forEach((e, i) => { rowGo(e, () => { mem('dspick', L[i].n); request(r.k) }); $$('[data-q]', e).forEach((q, j) => q.onclick = K.of(L[i])[j][1]) }); tr.after(...R) } }); team(draw); draw() };
-P.Nudges = () => { carried(); const K = $$('#nk .ds-kpi'), all = () => nudges_().filter(x => inF(S[x.n]));
+P.Nudges = () => { carried(); const K = $$('#nk .ds-kpi'), all = nudges_;
   // Nudged 3+ times: worth a call instead of another nudge. Waiting for you: still in Needs attention after a nudge they did nothing about
-  const many = () => { const m = {}; all().forEach(x => m[x.n] = (m[x.n] || 0) + 1); return Object.keys(m).filter(n => m[n] > 2) }, waits = () => { const no = new Set(all().filter(x => x.r === NONE_ && x.late).map(x => x.n)); return needing().map(x => x.name).filter(n => no.has(n)) }, GRP = { 'Nudged 3+ times': many, 'Waiting for you': waits };
-  const base = () => { const g = FL.grp.size && new Set([...FL.grp].flatMap(k => GRP[k]())); return all().filter(x => (!FL.by.size || FL.by.has(x.by)) && (!g || g.has(x.n))) };
-  const list_ = full({ start: location.hash === '#replies' ? 're' : '', words: x => `${x.n} ${S[x.n].store} ${x.t}`, tabs: () => [['', 'All nudges', base()], ['re', 'Replies', base().filter(x => x.re).sort((a, b) => b.re[0].localeCompare(a.re[0]))]], none: t => t ? ['No replies yet', 'SEs can reply to the nudges you send. Replies show here.'] : ['No nudges yet today', 'Nudges from the system and from you show here.'],
-    cols: t => t ? [['Replied at', 11, x => nums_(x.re[0])], ['SE', 22, x => person(x.n)], ['Reply', 29, x => `<b class="t-body-strong">${esc(x.re[1])}</b>`], ['Your nudge', 24, x => two(x.t, `Sent at ${x.at}`)], ['', 14, x => acts_(caseIcons({ name: x.n }))]] : [['Time', 8, x => nums_(x.at)], ['SE', 21, x => person(x.n)], ['Nudge', 30, x => x.m ? two(x.t, esc((m => m.length > 60 ? m.slice(0, 60).trim() + '…' : m)(x.m.replace(/\s+/g, ' ')))) : x.t], ['Sent by', 11, x => x.by], ['After the nudge', 20, x => x.re ? two(x.did || x.r, 'Replied at ' + x.re[0]) : x.did || tag(x.r, x.late ? 'y' : 'n')], ['', 10, x => x.did || x.re ? '' : acts_(btn('Resend', 'data-re'))]],
+  const many = () => { const m = {}; all().forEach(x => m[x.n] = (m[x.n] || 0) + 1); return Object.keys(m).filter(n => m[n] > 2) }, waits = () => { const no = new Set(all().filter(x => x.r === NONE_ && x.late).map(x => x.n)); return cases().map(x => x.name).filter(n => !gone.has(n) && no.has(n)) }, GRP = { 'Nudged 3+ times': many, 'Waiting for you': waits };
+  // the type of a nudge, without the hours; one the CM sent can have more than one
+  const types = x => x.k ? x.k.map(k => k[0]) : [x.t.replace(/ for \d+ hours?$| to pitch$/, '')];
+  const opts = f => { const m = {}; all().forEach(x => f(x).forEach(k => m[k] = (m[k] || 0) + 1)); return Object.keys(m).sort().map(k => [k, k, N(m[k])]) }; OPT.se = () => opts(x => [x.n]); OPT.topic = () => opts(types);
+  // search and filters are for the table only (user, 30 Dec 2026)
+  const base = () => { const g = FL.grp.size && new Set([...FL.grp].flatMap(k => GRP[k]())); return all().filter(x => inF(S[x.n]) && (!FL.se.size || FL.se.has(x.n)) && (!FL.topic.size || types(x).some(t => FL.topic.has(t))) && (!FL.by.size || FL.by.has(x.by)) && (!g || g.has(x.n))) };
+  // every nudge is in All nudges once, with only "Replied at"; the answer itself is in Replies (user, 30 Dec 2026)
+  const list_ = full({ start: location.hash === '#replies' ? 're' : '', words: x => `${x.n} ${S[x.n].store} ${x.t}`, onTab: t => $('#re-note').hidden = !t, tabs: () => [['', 'All nudges', base()], ['re', 'Replies', base().filter(x => x.re).sort((a, b) => b.re[0].localeCompare(a.re[0]))]], none: t => t ? ['No replies yet', 'Replies to the nudges you send show here.'] : ['No nudges yet today', 'Nudges from the system and from you show here.'],
+    cols: t => t ? [['SE', 22, x => person(x.n)], ['Your nudge', 26, x => two(x.t, `Sent at ${x.at}`)], ['SE’s reply', 36, x => two(esc(x.re[1]), `Replied at ${x.re[0]}`)], ['', 16, x => acts_(caseIcons({ name: x.n }))]] : [['Time', 9, x => nums_(x.at)], ['SE', 24, x => person(x.n)], ['Nudge', 38, x => x.m ? two(x.t, esc((m => m.length > 60 ? m.slice(0, 60).trim() + '…' : m)(x.m.replace(/\s+/g, ' ')))) : x.t], ['Sent by', 17, x => x.re ? two(x.by, `Replied at ${x.re[0]}`) : x.by], ['', 12, x => x.re ? '' : acts_(btn('Resend', 'data-re'))]],
     wire: (tr, x) => { rowGo(tr, () => location.href = url('SE', x.n)); [['call', () => call(x.n)], ['wa', () => wa(x.n)], ['nudge', () => nudge([x.n])]].forEach(([k, fn]) => { const e = $(`[data-${k}]`, tr); if (e) e.onclick = fn }); const b = $('[data-re]', tr); if (b) b.onclick = () => nudge([x.n], { items: x.k || [[topicOf(x.t), (issuesOf(x.n).find(i => i[0] === topicOf(x.t)) || [])[1] || ABOUT[topicOf(x.t)]]] }) } });
-  // the four KPIs of the old dashboard's Nudges page (user, 29 Dec 2026). They follow City and Dark store only; the last two filter the list
-  const draw = () => { const V = [all().length, new Set(all().map(x => x.n)).size, many().length, waits().length], of = ['', `/ ${mine().filter(x => x.status !== 'leave').length}`, V[2] === 1 ? 'SE' : 'SEs', V[3] === 1 ? 'SE' : 'SEs']; K.forEach((k, i) => { $('.ds-kpi__num', k).textContent = N(V[i]); const o = $('.ds-kpi__of', k); if (o) o.textContent = of[i]; if (k.dataset.grp) k.setAttribute('aria-pressed', FL.grp.has(k.dataset.grp)) }); list_() };
+  // the four KPIs of the old dashboard's Nudges page (user, 29 Dec 2026), for the whole cluster; the last two filter the list
+  const draw = () => { const V = [all().length, new Set(all().map(x => x.n)).size, many().length, waits().length], of = ['', `/ ${SES.filter(x => x.status !== 'leave').length}`, V[2] === 1 ? 'SE' : 'SEs', V[3] === 1 ? 'SE' : 'SEs']; K.forEach((k, i) => { $('.ds-kpi__num', k).textContent = N(V[i]); const o = $('.ds-kpi__of', k); if (o) o.textContent = of[i]; if (k.dataset.grp) k.setAttribute('aria-pressed', FL.grp.has(k.dataset.grp)) }); list_() };
   K.filter(k => k.dataset.grp).forEach(k => k.onclick = () => { const on = FL.grp.has(k.dataset.grp); FL.grp.clear(); if (!on) FL.grp.add(k.dataset.grp); refilter('grp') });
   $('#nudge-ses').onclick = () => nudge([]);
-  // From your VP (user, 30 Dec 2026): today's messages, only to read
-  const vb = $('#vp'), V = VPM.filter(m => m.at <= nowAt()); vb.hidden = !V.length; $('.ds-badge', vb).textContent = V.length;
-  $('[data-l]', vb).innerHTML = V.map(m => `<div class="ds-attn__item wf-case"><div class="ds-attn__text"><b>${m.t}</b><span>${m.s}</span></div><span class="t-small">${m.at}</span></div>`).join('');
+  // From your VP (user, 30 Dec 2026): today's messages as rows in one card, each with Acknowledge. The badge counts the ones still to acknowledge
+  const vb = $('#vp'), V = VPM.filter(m => m.at <= nowAt()), vp = () => { const A = mem('ack') || {}, n = V.filter(m => !A[m.k]).length, bd = $('.ds-badge', vb); vb.hidden = !V.length; bd.textContent = n; bd.hidden = !n;
+    $('[data-l]', vb).innerHTML = V.map(m => `<div class="wf-vp__row">${two(m.t, m.s)}<span class="t-small">${m.at}</span><span class="wf-vp__act">${A[m.k] ? tag('Acknowledged', 'g') : btn('Acknowledge', `data-ack="${m.k}" aria-label="Acknowledge: ${esc(m.t)}"`)}</span></div>`).join('');
+    $$('[data-ack]', vb).forEach(b => b.onclick = () => { const k = b.dataset.ack; mem('ack', { ...mem('ack'), [k]: nowAt() }); vp(); $('[data-ack]', vb)?.focus({ preventScroll: true }); toast('Message acknowledged', { undo: () => { mem('ack', { ...mem('ack'), [k]: 0 }); vp() } }) }) };
+  vp();
   addEventListener('hashchange', () => location.reload());
   const f = onFilter; onFilter = () => { f(); draw() }; team(draw); draw() };
 

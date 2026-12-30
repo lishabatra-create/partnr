@@ -49,7 +49,7 @@ def bigbtn(t,p=0,href=''):return btn(t,p,href,0)
 def icb(n,l,href='',sm=1):
     c='ds-icon-btn'+(' ds-icon-btn--sm' if sm else '')
     return f'<a class="{c}" href="{href}" aria-label="{l}">{ic(n)}</a>' if href else f'<button type="button" class="{c}" aria-label="{l}">{ic(n)}</button>'
-CK_={'City':'city','Dark store':'store','Cohort':'cohort','Needs attention':'issues','Status':'status','Placed':'placed','Flag':'flag','Pattern':'pattern','SE':'se','Outcome':'outcome','Time left':'due','Type':'type','Response':'resp','Sent by':'by','SEs':'grp'}  # what each filter chip filters (pages/wf.js)
+CK_={'City':'city','Dark store':'store','Cohort':'cohort','Needs attention':'issues','Status':'status','Placed':'placed','Flag':'flag','Pattern':'pattern','SE':'se','Outcome':'outcome','Time left':'due','Type':'type','Response':'resp','Sent by':'by','SEs':'grp','Type of nudge':'topic'}  # what each filter chip filters (pages/wf.js)
 def chip(t,sm=0,on=0):
     l=t.split(':')[0];return f'<button type="button" class="ds-chip{" ds-chip--sm" if sm else ""}{" is-applied" if on else ""}" data-chip="{CK_[l]}" data-l="{l}">{t}{ic("down")}</button>'
 def go(h):return f' onclick="location.href=\'{h}\'"' if h else ''
@@ -206,8 +206,8 @@ def find(ph):return f'<label class="ds-search wf-find">{ic("search")}<input clas
 def flt(*ls):
     c=[chip(l+': All') for l in ls]
     return c if len(c)<=3 else ['<button type="button" class="ds-chip" data-filters><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Filters</span></button>']+[x.replace('<button ','<button hidden ',1) for x in c]
-def full(name,tb=1):
-    return f'<section class="wf-bare" id="full" aria-label="{name}">'+('<div class="ds-tabs" id="kinds" role="tablist" aria-label="Show"></div>' if tb else '')+'<div class="ds-table-wrap" id="tb"></div><div class="ds-tfoot" id="ft"></div></section>'
+def full(name,tb=1,tools=''):  # tools: search and filters that are only for the table (user, 30 Dec 2026)
+    return f'<section class="wf-bare" id="full" aria-label="{name}">'+('<div class="ds-tabs" id="kinds" role="tablist" aria-label="Show"></div>' if tb else '')+(f'<div class="wf-tools">{tools}</div>' if tools else '')+'<div class="ds-table-wrap" id="tb"></div><div class="ds-tfoot" id="ft"></div></section>'
 page('Needs','Needs attention','Needs attention',[head('Needs attention','',[find('Search SE'),*flt('City','Dark store','Time left')]),full('SEs')])
 # one SE who needs the CM: only what matters for this problem (user, 29 Dec 2026). P.Case fills it; Case.html#Name
 page('Case','Needs attention, one SE','Needs attention',[crumb(('Needs attention','Needs.dc.html'),('<span id="cn"></span>','')),'<div class="ds-head" id="cp"></div><div class="ds-grid-12"><div class="wf-stack wf-s8" id="cl"></div><div class="wf-stack wf-s4" id="cr"></div></div>'])
@@ -219,7 +219,8 @@ def nk(l,i,of='',g=0):
     h=re.sub(r'<div class="ds-kpi__foot">.*?</div>','',stat(l,'0','',icon=i,of=of))
     return '<button type="button" data-grp="'+l+'"'+h[len('<div'):-len('</div>')]+'</button>' if g else h
 NK='<div class="wf-quad" id="nk">'+nk('Nudges sent today','send')+nk('SEs nudged','users','0')+nk('Nudged 3+ times','refresh','SEs',1)+nk('Waiting for you','alert','SEs',1)+'</div>'
-page('Nudges','Nudges','Nudges',[head('Nudges','',[find('Search SE'),*flt('City','Dark store','Sent by')],btns=['<button type="button" class="ds-btn ds-btn--primary" id="nudge-ses">Nudge SEs</button>']),NK,card('From your VP','<div class="ds-attn__list wf-vp" data-l></div>','','Meera Kapoor, VP of Sales',0,id='vp'),full('Nudges sent today')])
+page('Nudges','Nudges','Nudges',[head('Nudges','',btns=['<button type="button" class="ds-btn ds-btn--primary" id="nudge-ses">Nudge SEs</button>']),NK,card('From your VP','<div class="wf-vp" data-l></div>','','Meera Kapoor, VP of Sales',0,id='vp'),
+ full('Nudges sent today',tools=find('Search SE')+''.join(flt('SE','Type of nudge','Sent by','City','Dark store'))+'<span class="t-small wf-tools__note" id="re-note" hidden>SEs can reply only to the nudges you send</span>')])
 BT=lambda i:tabs([('Morning briefing','Briefing.dc.html'),('Evening review','Evening.dc.html')],i)
 # the day the number cards are for, in one heading above them (user, 28 Dec 2026)
 RES={'Briefing':'Yesterday’s results','EveningNow':'Results so far','Evening':'Today’s results'}
@@ -714,7 +715,7 @@ NT={'Sales':'Only sales: how much and who sold it. Targets and pace are on Targe
 'Case':'A page of its own, apart from the SE’s page: only what matters for this problem, everything tracked, and every action. What it shows depends on the problem.\n\nTo confirm with the client: can the CM mark an SE as on leave?',
 'Decisions':'Opens from View all on Home and from the side menu. Warranty claims are left out: the client said the CM only looks at them (17 Dec).\n\nEach row opens its own page. The choices are on the row and on the page. Incentive disputes open under their row.',
 'Decision':'One page per kind of request, each with its own content: incentive disputes, customers without an SE, check-in photo, missed selfie check, can’t check in at a shop, complaint, leave, half day, a new mechanic who may already exist, a price from the VP. All have the same parts: details, proof if there is any, timeline.\n\nNot decided in 24 hours, it goes to the VP and the CM can only read it. Every day counts, Sundays and weekly offs too.\n\nIncentive disputes are decided by the CM, here and not in Payouts. A changed shop location only comes here when another customer is already at that place, as a duplicate customer.\n\nThe choices are only here, not on Home, My Team, Customers or Targets & incentives.\n\nTo confirm with the client:\n• Can’t check in: should only the ones where the photo or place doesn’t match reach the CM?\n• What does a missed selfie check count towards?\n• Duplicate customer: if it is the same shop, which SE keeps it?',
-'Nudges':'From the old dashboard. Opens from the side menu. It is a record, so it has no count in the menu. After each nudge it shows the visits and calls the SE app recorded later that day, not whether the nudge caused them. SEs can reply to the CM’s own nudges; replies have their own tab. From your VP holds today’s messages, only to read. The bell shows only these two: replies from SEs and messages from the VP.\n\nTo confirm with the client: is this page useful to them? On 24 Dec they said a separate nudge button may not be needed.',
+'Nudges':'From the old dashboard. Opens from the side menu. It is a record, so it has no count in the menu. All nudges has every nudge once. Replies is the part of that list the SE answered; SEs can reply only to nudges the CM sends, not automatic ones. The number cards are for the whole cluster; search and filters are for the table. From your VP holds today’s messages, each with Acknowledge. The bell shows only these two: replies from SEs and messages from the VP.\n\nTo confirm with the client: is this page useful to them? On 24 Dec they said a separate nudge button may not be needed.',
 'Briefing':'Sets today’s agenda. Read out on the group call, so there are no call or message buttons.',
 'EveningNow':'What Evening review shows before 18:00. The day is still open, so visits and calls are “still open”, not “missed”.',
 'Evening':'What it shows from 18:00. Reviews the day: where each SE fell behind and why. An SE can’t check out with visits or calls unfinished, so nothing is “missed” or moved to tomorrow. Same layout as the morning, also for the group call.',
