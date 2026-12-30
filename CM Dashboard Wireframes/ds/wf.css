@@ -72,7 +72,7 @@ button.ds-kpi { text-align: left; cursor: pointer; }
 #kinds { overflow-x: auto; scrollbar-width: none; }
 #kinds > button { margin-bottom: 0; }
 /* Home and Beat Plans, Live: the arrow sits at the end, because the row opens a side sheet */
-#log .ds-group > svg, #xtra .ds-group > svg { margin-left: auto; }
+#log .ds-group > svg { margin-left: auto; }
 /* View all or See all at the top right lines up with the title, not with the middle of the title and its line */
 .ds-card__head:has(.wf-sub, .ds-attn__sub) > .ds-card__actions:has(> .ds-link--lg) { align-self: flex-start; min-height: 20px; }
 /* the message box in a pop-up grows with its text, so the whole message shows; an empty one keeps its usual height (user, 28 Dec 2026) */
