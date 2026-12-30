@@ -271,6 +271,7 @@ tr[aria-selected="true"] > .wf-split__go { color: var(--color-text-brand); } .wf
 .wf-nest .ds-table td:last-child { text-align: right; }
 /* the arrow that opens a row: left of the first column, no box; every row's text starts after it, so they line up (user, 30 Dec 2026) */
 #tb > .ds-table:has(.wf-exp) > thead > tr > th:first-child, #tb > .ds-table:has(.wf-exp) > tbody > tr:not(.wf-nest) > td:first-child { position: relative; padding-left: var(--space-40); }
+.wf-one > small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }  /* the line under a request is always one line: keep it under 35 letters (user, 30 Dec 2026) */
 .wf-exp { position: absolute; left: var(--space-4); top: 50%; display: grid; place-items: center; width: 32px; height: 32px; margin-top: -16px; padding: 0; border: 0; background: none; color: var(--color-text-secondary); cursor: pointer; border-radius: var(--radius-control); }
 .wf-exp:hover { color: var(--color-text-primary); } .wf-exp:focus-visible { outline: 0; box-shadow: var(--shadow-focus); }
 .wf-exp > svg { width: var(--size-icon-md); height: var(--size-icon-md); } .wf-exp[data-x][aria-expanded="true"] > svg { transform: rotate(90deg); }
