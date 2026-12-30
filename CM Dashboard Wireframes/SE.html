@@ -280,10 +280,10 @@ const TP=NEHA?[['No activity since 11:25','Visits overdue since then: 6. Still t
 const tk=(i,p)=>`<label class="ck"><input type="checkbox" data-k="${i}" ${TP[i][3]?'checked':''}><span>${isNA(TP[i])?WF.tag(...isNA(TP[i]).slice(0,2)):`<span class="b">${TP[i][0]}</span>`}${TP[i][5]?tag('Nudged 16:00','g'):''}<span class="mu sm">${TP[i][1]}</span></span></label>`;
 const picked=()=>TP.filter(t=>t[3]),say=()=>{const p=picked();return p.length?`Hi ${F}`+(p.length>1?`, ${p.length} things for today:\n\n`+p.map((t,i)=>`${i+1}. ${t[2]}`).join('\n'):'. '+p[0][2]):''};
 // One card (user, 30 Dec 2026; Needs attention and Talk about said the same things twice): the frame, tags, Call, Nudge and time left of Home's Needs attention, with each problem as a row to tick. Nothing wrong: the same card in white, called Talk about
-const NA=X.status==='leave'?[]:X.issues.filter(i=>!WF.solved(X.name,i[0])),CS=WF.S[X.name];
+const NA=X.status==='leave'||WF.gone.has(X.name)?[]:X.issues,CS=WF.S[X.name];
 if(NEHA)TP.splice(3,0,...X.issues.filter(i=>!TP.some(t=>t[0]===i[0])).map(i=>/^Fair/.test(i[0])?[i[0],'Needs 8 orders, ₹15 K in sales and half the beat plan','A fair workday needs 8 orders, ₹15 K in sales and half your beat plan.',0]:[i[0],'',i[0]+'.',0]));
-X.issues.filter(i=>WF.solved(X.name,i[0])).forEach(i=>{const k=TP.findIndex(t=>t[0]===i[0]);if(k>=0)TP.splice(k,1)});
-$('#talk').classList.toggle('is-calm',!NA.length);$$('#talk [data-na]').forEach(e=>e.hidden=!NA.length);$('#tt').textContent=NA.length?'Needs attention':'Talk about';$('#tn').textContent=NA.length;$('#tv').href=WF.url('Case',X.name);$('#tv').onclick=()=>WF.mem('ck',null);$('#te').hidden=X.status==='leave';$('#tc').onclick=()=>WF.call(X.name);$('#tl').innerHTML=NA.length&&CS.home?WF.caseTag(CS):'';
+if(WF.gone.has(X.name))X.issues.forEach(i=>{const k=TP.findIndex(t=>t[0]===i[0]);if(k>=0)TP.splice(k,1)});
+$('#talk').classList.toggle('is-calm',!NA.length);$$('#talk [data-na]').forEach(e=>e.hidden=!NA.length);$('#tt').textContent=NA.length?'Needs attention':'Talk about';$('#tn').textContent=NA.length;$('#tv').href=WF.url('Case',X.name);$('#te').hidden=X.status==='leave';$('#tc').onclick=()=>WF.call(X.name);$('#tl').innerHTML=NA.length&&CS.home?WF.caseTag(CS):'';
 function isNA(t){return NA.find(i=>i[0]===t[0])}
 function sent(){$('#tu').textContent='Nudges: '+WF.nudgeText(X.name)}
 function topics(){sent();const ids=TP.map((t,i)=>i),side=i=>TP[i][4]||NA.length&&!isNA(TP[i]);$('#t1').innerHTML=ids.filter(i=>!side(i)).map(i=>tk(i)).join('');$('#t2').innerHTML=ids.filter(side).map(i=>tk(i)).join('');$('#t2').hidden=$('#sa').hidden=!ids.some(side);if(!TP.length)$('#t1').innerHTML=dsEmpty('Nothing to talk about today',X.status==='leave'?`${F} is on leave.`:`${F} has no open issues.`);

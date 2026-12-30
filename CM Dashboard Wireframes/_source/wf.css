@@ -255,9 +255,7 @@ tr[aria-selected="true"] > .wf-split__go { color: var(--color-text-brand); } .wf
 .wf-rec { margin-top: var(--space-4); white-space: nowrap; }
 .ds-photo__frame > img:is([src*='photo-profile'], [src*='photo-checkin']) { object-fit: contain; }  /* a selfie is taller than the frame: show all of it */
 
-/* Decisions: disputes opened under their row; a list of SEs to tick that scrolls in its card (user, 30 Dec 2026) */
-.ds-table tr.wf-sub-row > td { background: var(--color-surface-tile); }
-.ds-table tr.wf-sub-row > td:first-child { padding-left: var(--space-40); }
+/* Decisions: a list of SEs to tick that scrolls in its card (user, 30 Dec 2026) */
 .wf-picks { max-height: calc(10 * var(--size-control)); overflow: auto; margin-top: calc(-1 * var(--space-8)); }
 .wf-picks__row { display: flex; align-items: center; gap: var(--space-12); padding: var(--space-10) var(--space-8) var(--space-10) 0; border-bottom: 1px solid var(--color-border-subtle); cursor: pointer; }
 .wf-picks__row:last-child { border-bottom: 0; } .wf-picks__row:has(:disabled) { cursor: default; }
