@@ -756,7 +756,7 @@ function decisionOf(key, after) {
       return { sub: 'From Manoj Tiwari', undo: () => was.forEach((x, i) => to[i] = x),
         left: () => pages(decided(k) ? 'Reassigned customers' : 'Customers to be reassigned', '', heads(), rows), heads: () => heads(), rows: () => rows(),
         right: () => card('Customers per SE', '', '<div class="ds-table-wrap" id="per"></div>') + track_(),
-        get acts() { const n = rest().length; return [[n === LEFT.n ? `Reassign all ${n}` : `Reassign the other ${n}`, many, 1]] },
+        get acts() { const n = rest().length; return [[`Reassign ${n}`, many, 1]] },
         cell: w => { $$('[data-to]', w).forEach(b => b.addEventListener('change', () => { const i = +b.dataset.to; to[i] = b.dataset.v; $(`[data-why="${i}"]`, w).textContent = rec_(i); $(`[data-pic="${i}"]`, w).innerHTML = face(to[i]); per() })); $$('[data-one]', w).forEach(b => b.onclick = () => one(+b.dataset.one)) },
         wire: per } },
     /* one SE's incentive dispute: what they say, and what the app recorded, as lines and not a table: only two or three facts (user, 30 Dec 2026). Payouts reads mem('dsp') */

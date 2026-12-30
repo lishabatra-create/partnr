@@ -251,7 +251,7 @@ def nk(l,i,of='',g=0):
     return '<button type="button" data-grp="'+l+'"'+h[len('<div'):-len('</div>')]+'</button>' if g else h
 NK='<div class="wf-quad" id="nk">'+nk('Nudges sent today','send')+nk('SEs nudged','users','0')+nk('Nudged 3+ times','refresh','SEs',1)+nk('Waiting for you','alert','SEs',1)+'</div>'
 page('Nudges','Nudges','Nudges',[head('Nudges','',btns=['<button type="button" class="ds-btn ds-btn--primary" id="nudge-ses">Nudge SEs</button>']),NK,card('From your VP','<div class="wf-vp" data-l></div>','','Meera Kapoor, VP of Sales',0,id='vp').replace('<div class="ds-card__head"><div>','<div class="ds-card__head"><div class="ds-person">'+vp_pic('md')+'<div>',1).replace('</p></div></div>','</p></div></div></div>',1),
- full('Nudges sent today',tools=find('Search SE')+''.join(flt('SE','Type of nudge','Sent by','City','Dark store'))+'<span class="t-small wf-tools__note" id="re-note" hidden>SEs can reply only to the nudges you send</span>')])
+ full('Nudges sent today',tools=find('Search SE')+''.join(flt('City','Dark store','SE','Type of nudge','Sent by'))+'<span class="t-small wf-tools__note" id="re-note" hidden>SEs can reply only to the nudges you send</span>')])
 BT=lambda i:tabs([('Morning briefing','Briefing.dc.html'),('Evening review','Evening.dc.html')],i)
 # the day the number cards are for, in one heading above them (user, 28 Dec 2026)
 RES={'Briefing':'Yesterday’s results','EveningNow':'Results so far','Evening':'Today’s results'}

@@ -249,11 +249,11 @@ tr[aria-selected="true"] > .wf-split__go { color: var(--color-text-brand); } .wf
 /* 24 between the columns: Needs attention (user, 30 Dec 2026) */
 .wf-roomy .ds-table :is(th, td):not(:last-child) { padding-right: var(--space-24); }
 /* search and filters that belong to the table, between the tabs and the table (user, 30 Dec 2026) */
-.wf-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); margin-bottom: var(--space-16); }
+.wf-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-8); margin-bottom: var(--space-16); }
 .wf-tools > .wf-find { flex: none; width: 240px; }
-.wf-tools__note { margin-left: auto; }
+.wf-tools__note { order: -1; margin-right: auto; }
 .wf-tools + .ds-picked { margin-bottom: var(--space-16); }
-@media (max-width: 640px) { .wf-tools > .wf-find { flex: 1 1 200px; width: auto; } .wf-tools__note { margin-left: 0; width: 100%; } }
+@media (max-width: 640px) { .wf-tools > .wf-find { flex: 1 1 200px; width: auto; } .wf-tools__note { margin-right: 0; width: 100%; } }
 
 /* one decision: what the app recorded, with a second line under a record; the total after a reassign (user, 30 Dec 2026) */
 .wf-recs .ds-kv > b > small { display: block; font: var(--text-small); color: var(--color-text-secondary); }
@@ -319,3 +319,11 @@ tr[aria-selected="true"] > .wf-split__go { color: var(--color-text-brand); } .wf
 /* Needs attention, one SE: a row of the list goes to its details, which stop under the top bar */
 #cl > .ds-card { scroll-margin-top: calc(var(--size-topbar) + var(--space-16)); }
 #cl .ds-table:has([data-i]) { min-width: 0; }
+/* Reassign in a row: level with the SE field beside it, not with the line under the field, and at the right edge (user, 30 Dec 2026) */
+.ds-table td:has(> [data-one]) { text-align: right; vertical-align: top; } .ds-table td > [data-one] { margin-top: calc((var(--size-control) - var(--size-control-sm)) / 2); }
+/* a file that was picked: its name, size and that it is ready, with Replace and remove (user, 30 Dec 2026) */
+.wf-file { display: flex; align-items: center; gap: var(--space-12); padding: var(--space-12); border: 1px solid var(--color-success-border); border-radius: var(--radius-control); background: var(--color-surface); }
+.wf-file__ok { display: grid; flex: none; place-items: center; width: var(--size-icon-chip); height: var(--size-icon-chip); border-radius: 50%; background: var(--color-success-fill); color: var(--color-success-text); } .wf-file__ok svg { width: var(--size-icon-sm); height: var(--size-icon-sm); }
+.wf-file > .ds-cell-2 { flex: 1; min-width: 0; } .wf-file > .ds-cell-2 > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#tl { display: flex; } .wf-nest .wf-sb > .ds-link { margin-right: calc(-1 * var(--space-6)); }
+#te > .wf-row:last-child { margin-left: auto; }
