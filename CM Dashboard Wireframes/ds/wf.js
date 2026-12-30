@@ -698,7 +698,7 @@ function decisionOf(key, after) {
   // disputes: the list is on the left and stays put; what you pick opens on the right (user, 30 Dec 2026)
   if (/^disputes/.test(k)) L_.before(R_);
   draw = () => { const v = decided(k), q = now_(), h = k === LEFT.k && v ? r.h : k === 'disputes' && v ? 'Incentive disputes' : head_(q), nx = waiting().find(x => x.k !== k), ph = $('#cp');
-    $('#cn').textContent = document.title = h; const A = v || isUp ? [...(isUp ? [] : k === 'disputes' ? K.acts : [['Undo', () => { undo(); toast('Decision undone') }]]), nx ? ['Next decision', () => request(nx.k), 1] : ['Back to Decisions', () => location.href = url('Decisions'), 1]] : K.acts;
+    $('#cn').textContent = document.title = h; const A = isUp ? [] /* with the VP: nothing to press (user, 30 Dec 2026) */ : v ? [...(k === 'disputes' ? K.acts : [['Undo', () => { undo(); toast('Decision undone') }]]), nx ? ['Next decision', () => request(nx.k), 1] : ['Back to Decisions', () => location.href = url('Decisions'), 1]] : K.acts;
     ph.innerHTML = askHead(h, K.sub, v ? tag(v, /reject/i.test(v) && !/^Approved/.test(v) ? 'r' : /Kept|Sent|Closed|shop/.test(v) ? 'n' : 'g') : isUp ? tag('With the VP', 'b') : K.due ?? dueTag(q.at), A.map((a, i) => btn(a[0], `data-a="${i}"`, a[2] ? 'primary' : '', 0)).join(''));
     $$('[data-a]', ph).forEach((e, i) => e.onclick = A[i][1]); long.length = 0; L_.innerHTML = K.left(); R_.innerHTML = K.right(); const again = () => fill(K.cell); again(); K.wire?.(again);
     $$('[data-photo]', L_).forEach(b => b.onclick = () => { const c = $('figcaption', b.parentNode).textContent; popup({ t: 'Photo', sub: h, body: photo(c, 1, b.dataset.photo), size: 'wide' }) }) };
