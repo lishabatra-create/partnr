@@ -308,6 +308,7 @@ tr[aria-selected="true"] > .wf-split__go { color: var(--color-text-brand); } .wf
 
 /* Call mix, Change calls and Set focus: pages with a form (user, 30 Dec 2026). The buttons stay in view at the bottom */
 .wf-form { display: flex; flex-direction: column; gap: var(--space-16); } .wf-form .ds-table { min-width: 0; } .wf-form [data-sec] > .wf-row > .ds-field { flex: 1 1 200px; min-width: 200px; } .wf-form .wf-stack > .ds-card { flex: none; }
+.wf-solo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* a card with one field: the card title is the label you see */
 .wf-form > .ds-ov-foot { position: sticky; bottom: 0; z-index: 2; padding: var(--space-12) var(--space-16); background: var(--color-surface); border: 1px solid var(--color-border-card); border-radius: var(--radius-control); }
 @media (max-width: 640px) { .wf-form > .ds-ov-foot { flex-wrap: wrap; } }
 .wf-all { flex: none; } .wf-all[hidden] { display: none; }  /* Choose all, above the options of a list you pick several from */

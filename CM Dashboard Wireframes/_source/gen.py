@@ -162,8 +162,8 @@ def fsec(t,body):return f'<section class="ds-card" data-sec><div class="ds-card_
 def form(t,sub,bk,left,right,foot,tab=('Calendar','BeatCalendar')):
     return [crumb(('Beat Plans','BeatLive.dc.html'),(tab[0],tab[1]+'.dc.html'),(t,'')),head(t,sub),f'<div class="wf-form" data-back="{bk}.dc.html">'+cols(left,right,7)+f'<div class="ds-ov-foot">{foot}</div></div>']
 def ffoot(rm,go_,bk):return '<span class="note">No approval needed; the VP is notified.</span>'+(bigbtn(rm,0,bk+'.dc.html') if rm else '')+bigbtn('Cancel',0,bk+'.dc.html')+bigbtn(go_,1,bk+'.dc.html')
-# The day and the SEs are separate cards; the name sits with the day, as it names the whole change (user, 30 Dec 2026)
-def dayn(day,name):return fsec('Day and name',f'<div class="wf-row" style="gap:var(--space-16)">{field("Day",day)}{inp("Name",name)}</div>')
+# One card for each thing, never merged: Day, SEs, Customers, and Name last (user, 30 Dec 2026). A card with one field shows its title only; the field's label stays for screen readers
+def solo(t,h):return fsec(t,h.replace('class="ds-label"','class="ds-label wf-solo"',1))
 def kv(*pairs):return ''.join(f'<div class="ds-kv"><span>{a}</span><b>{b}</b></div>' for a,b in pairs)
 def choices(items):  # (title, line, on, disabled-tag)
     return '<div class="ds-choices" role="radiogroup">'+''.join(f'<label class="ds-choice"><input type="radio" name="r"{" checked" if on else ""}{" disabled" if dis else ""}><span class="ds-choice__text"><b>{t}</b><span>{l}</span></span>{tag(dis,"y") if dis else ""}</label>' for t,l,on,dis in items)+'</div>'
@@ -411,7 +411,7 @@ assert sum(m[2] for m in MIX)==100==sum(m[3] for m in MIX)
 def mixsheet(day,mix,tot,who_,bk,nm):
     rc=[round(tot*m[2]/100) for m in mix];rc[0]+=tot-sum(rc)
     mixr=''.join(f'<div class="wf-stack" style="gap:var(--space-8);padding:var(--space-12) 0;border-bottom:1px solid var(--color-border-subtle)"><div class="wf-row" style="flex-wrap:nowrap"><div style="flex:1">{two(a,b)}</div>{icb("minus","Less "+a,"",0)}<input class="ds-input" style="width:calc(2 * var(--size-control));text-align:center" value="{p}%" aria-label="{a} share">{icb("plus","More "+a,"",0)}</div>{bar(p)}<span class="t-small">About {c} calls. The system suggests {q}%.</span></div>' for (a,b,p,q),c in zip(mix,rc))
-    left=dayn(day,nm or 'Call mix, 12 Nov')+fsec('SEs',f'<div class="wf-row">{field("Applies to",who_)}</div>')+fsec('Split of calls',f'<div class="wf-mix">{mixr}<div class="wf-row wf-sb"><span class="t-body-strong">Total</span><span class="n-row">100%</span></div></div>')
+    left=solo('Day',field('Day',day))+fsec('SEs',f'<div class="wf-row">{field("Applies to",who_)}</div>')+fsec('Split of calls',f'<div class="wf-mix">{mixr}<div class="wf-row wf-sb"><span class="t-body-strong">Total</span><span class="n-row">100%</span></div></div>')+solo('Name',inp('Name',nm or 'Call mix, 12 Nov'))
     right=fsec('What changes','<div data-mixnow></div>'+note('For this day and these SEs only. Everyone else keeps the system mix. Follow-ups promised on calls go in first, then call changes and focus, then this mix. Visits do not change.'))
     return form('Edit call mix' if nm else 'Call mix','How the system divides each SE’s calls',bk,left,right,ffoot('Remove call mix' if nm else '','Save' if nm else 'Apply to calls',bk))
 SYS=[(a,c,q,q) for a,c,p,q in MIX]
@@ -519,19 +519,19 @@ seday('BeatCalCalls','Beat Plans, one SE’s calls',1,'<b>Your call change: 60-d
 def foc(f,t,k,body,side,m=0):  # m: 0 new change on Thu 12, 2 edit on Wed 11. side: who it is for and what it does
     p='BeatEdit' if m==2 else 'BeatFocus';bk='BeatCalDay' if m==2 else 'BeatCalNext';day='Wednesday, 11 November' if m==2 else 'Thursday, 12 November'
     tb='<div>'+seg([(n,k==i,p+x+'.dc.html') for i,(n,x) in enumerate([('Incentives',''),('Offers','Offer'),('Custom','Custom')])])+'</div>'
-    page(f,t,'Beat Plans',form('Edit focus' if m==2 else 'Set focus','A wider direction for the day’s visits and calls',bk,fsec('Day and focus',field('Day',day)+tb+body),fsec('What changes',side),ffoot('Remove focus' if m==2 else '','Save' if m==2 else 'Apply to plan',bk)))
+    page(f,t,'Beat Plans',form('Edit focus' if m==2 else 'Set focus','A wider direction for the day’s visits and calls',bk,fsec('Type of focus',tb)+solo('Day',field('Day',day))+body,fsec('What changes',side),ffoot('Remove focus' if m==2 else '','Save' if m==2 else 'Apply to plan',bk)))
 def lab(t):return f'<span class="ds-label">{t}</span>'
 def forwho(w):return '<div>'+kv(('Who',w),('Set by','The incentive'),('Affects','Visits and calls'))+'</div>'
-foc('BeatFocus','Set focus, incentives',0,'<div class="ds-field">'+lab('Daily incentives for this day')+choices([('Chain kit day','Sell 5 chain kits, earn ₹250',1,'')])+'</div>'+row(btn('Create a daily incentive',0,'Targets.dc.html')),forwho('Orange cohort, 10 SEs')+note('Customers who buy chain kits go first, in both visits and calls, for these 10 SEs.'))
+foc('BeatFocus','Set focus, incentives',0,fsec('Daily incentives',choices([('Chain kit day','Sell 5 chain kits, earn ₹250',1,'')])+row(btn('Create a daily incentive',0,'Targets.dc.html'))),forwho('Orange cohort, 10 SEs')+note('Customers who buy chain kits go first, in both visits and calls, for these 10 SEs.'))
 OFL=[('Welcome back','₹50 off ₹1,000. For customers with no order in 30 days. Ends 15 Nov.',0,''),('First order','₹100 off the first order. For customers who never ordered. Ends 30 Nov.',0,''),('Brake shoe clearance','20% off, while stock lasts. For all active customers. Ends 20 Nov.',1,'')]
-OFB=lambda k:(field('For',f'All {k} SEs with a plan')+'<div class="ds-field">'+lab('Live offers')+choices(OFL)+'</div>','<div data-fnow></div>'+note('Active customers who buy brake parts go first, in both visits and calls. SEs see the offer on each customer.'))
+OFB=lambda k:(solo('SEs',field('For',f'All {k} SEs with a plan'))+fsec('Live offers',choices(OFL)),'<div data-fnow></div>'+note('Active customers who buy brake parts go first, in both visits and calls. SEs see the offer on each customer.'))
 foc('BeatFocusOffer','Set focus, offers',1,*OFB(T12[2]))
-CUB=(field('For','Okhla dark store, 9 SEs')+field('Product or category','Brake parts')+field('Customer type','Regular customers')+area('Note for SEs','Ask what they need for winter servicing'),'<div data-fnow></div>'+note('Customers who match both choices go first, in both visits and calls, for these 9 SEs.'))
+CUB=(solo('SEs',field('For','Okhla dark store, 9 SEs'))+fsec('Customers',f'<div class="wf-row" style="gap:var(--space-16)">{field("Product or category","Brake parts")}{field("Customer type","Regular customers")}</div>')+solo('Note for SEs (optional)',area('Note for SEs','Ask what they need for winter servicing')),'<div data-fnow></div>'+note('Customers who match both choices go first, in both visits and calls, for these 9 SEs.'))
 foc('BeatFocusCustom','Set focus, custom',2,*CUB)
 # editing shows the same three tabs, so an incentive can become an offer or a custom focus (user, 29 Dec 2026)
 foc('BeatEditOffer','Edit a change, offer',1,*OFB(len(A11)),2)
 foc('BeatEditCustom','Edit a change, custom',2,*CUB,2)
-foc('BeatEdit','Edit a change, incentive',0,'<div class="ds-field">'+lab('Daily incentives for this day')+choices([('First orders day','2 first orders, earn ₹200',1,''),('Chain kit day','Sell 5 chain kits, earn ₹250',0,''),('Spare parts day','₹8,000 of spare parts, earn ₹250',0,'Pending approval')])+'</div>',forwho('Green cohort, 7 SEs')+note('Customers who never ordered go first, in both visits and calls, for these 7 SEs.'),2)
+foc('BeatEdit','Edit a change, incentive',0,fsec('Daily incentives',choices([('First orders day','2 first orders, earn ₹200',1,''),('Chain kit day','Sell 5 chain kits, earn ₹250',0,''),('Spare parts day','₹8,000 of spare parts, earn ₹250',0,'Pending approval')])),forwho('Green cohort, 7 SEs')+note('Customers who never ordered go first, in both visits and calls, for these 7 SEs.'),2)
 def who(a):return [[se(n,p,0),x,y] for n,p,x,y in a]
 P12=[(n,p,str(c),f'{round(c*.8)} of {round(c*.8)+q} matching') for (n,p,v,c,_),q in zip([x for x in D12 if x[1]=='Okhla'][:6],[5,3,7,4,6,2])]
 M12=sum(int(x[3].split()[2]) for x in P12)
@@ -546,7 +546,7 @@ def how(k,h):return h.replace('class="ds-field"',f'class="ds-field" data-how="{k
 def chc(f,t,edit,day,last,n,cust,ses,match,name,warn,ppl,bk,add=0,tab=('Calendar','BeatCalendar')):
     k=sum(int(x[2]) for x in ppl);got=sum(int(x[3].split()[0]) for x in ppl)
     typ='' if edit else fsec('Type of change',choices([('Replace planned calls','The number of calls stays the same',not add,''),('Add extra calls','On top of the day’s plan',add,'')])+'<span class="t-small" id="lock" hidden>Today’s plan is locked, so you can only add calls.</span>').replace('data-sec','data-sec id="how"',1)
-    left=typ+dayn(day,name)+fsec('SEs',f'<div class="wf-row" style="gap:var(--space-16)">{field("Applies to",ses)}{how("swap",field("Share of each SE’s calls","80%"))}{"" if edit else how("add",field("Calls for each SE","5"))}</div>'+how('swap','The rest stays with the system’s own plan.')+('' if edit else how('add','Each SE gets only their own customers, and none already in that day’s plan.'))+warn)+custsec(last,n,cust,match,fsec)
+    left=typ+solo('Day',field('Day',day))+fsec('SEs',f'<div class="wf-row" style="gap:var(--space-16)">{field("Applies to",ses)}{how("swap",field("Share of each SE’s calls","80%"))}{"" if edit else how("add",field("Calls for each SE","5"))}</div>'+how('swap','The rest stays with the system’s own plan.')+('' if edit else how('add','Each SE gets only their own customers, and none already in that day’s plan.'))+warn)+custsec(last,n,cust,match,fsec)+solo('Name',inp('Name',name))
     right=fsec(f'What changes: {got} extra calls' if add else f'What changes: {got} of {k} calls',table([('SE',48),('Calls',16),('From your list',36)],who(ppl)))
     page(f,t,'Beat Plans',form('Edit call change' if edit else 'Change calls','A specific change for one or more SEs. Visits stay as planned.',bk,left,right,ffoot('Remove call change' if edit else '','Save' if edit else f'Add {got} extra calls' if add else 'Apply to calls',bk),tab))
 chc('BeatChange','Change calls',0,'Thursday, 12 November','Over 45 days ago','Any','Brake parts','6 SEs selected',M12,'Brake parts push','',P12,'BeatCalNext')
