@@ -70,7 +70,7 @@
 #c .wf-sub, #c .ds-ov-head .sub, #c .card h2 + .mu, #c .card h3:not(.ln) + div.mu { margin-top: var(--space-4); }
 #c .card h2 + .mu, #c .card h3:not(.ln) + div.mu { font: var(--text-small); letter-spacing: var(--tracking-small); }
 /* a sub-heading inside a card */
-#c .card h3 { font: var(--text-body-strong); color: var(--color-text-primary); }
+#c :is(.card, #talk) h3 { font: var(--text-body-strong); color: var(--color-text-primary); }
 /* buttons inside cards are Small (32); page header, forms and footers keep Normal (40) */
 #c .card .ds-btn:not(.pg-keep) { height: var(--size-control-sm); padding: 0 var(--space-12); }
 #c .card .ds-btn > svg { width: var(--size-icon-sm); height: var(--size-icon-sm); }
@@ -511,9 +511,35 @@
 /* My Team: names stay on one line beside the longer list of issues */
 @media (min-width: 641px) { #tb .ds-person .nm { white-space: nowrap; } }
 #bs ~ #tb .ds-acts { gap: var(--space-4); }
-/* SE, Talk about: light blue, so it stands out from the white cards (user, 29 Dec 2026). The boxes inside stay white */
-#c #talk { background: var(--color-surface-selected); border-color: var(--color-border-selected); }
-#c #talk .ls { background: var(--color-surface); }
+/* SE, Needs attention: one card with what to talk about in it, in the red frame of Home's (user, 30 Dec 2026). With nothing wrong it is a plain card, "Talk about" */
+#c #talk.is-calm { background: var(--color-surface); border-color: var(--color-border-card); }
+#c #talk .ck .ds-tag { margin-bottom: var(--space-4); }
+#c #talk .tl2 { align-self: start; }
+#c .pg-mix .pg-share > span { min-width: var(--space-40); }
+/* SE, the header: smaller (user, 30 Dec 2026) */
+#c .pg-slim .ds-profile__main { gap: var(--space-12); padding: var(--space-16) var(--space-16) 0 calc(var(--space-16) + var(--space-4)); }
+#c .pg-slim .ds-profile__who { gap: var(--space-4); }
+#c .pg-slim .pg-who-name { align-items: center; gap: var(--space-4) var(--space-8); }
+#c .pg-slim .ds-profile__acts { gap: var(--space-8); padding: var(--space-16) var(--space-16) 0 0; }
+#c .pg-slim .ds-facts { gap: var(--space-12); padding: var(--space-16); }
+#c .pg-slim .ds-fact { gap: var(--space-2); padding: var(--space-8) var(--space-12); }
+#c .pg-slim .ds-fact b { font: var(--text-heading-m); letter-spacing: var(--tracking-heading-m); }
+#c .pg-slim .ds-fact > .ds-bar { margin-top: var(--space-6); }
+@media (max-width: 640px) { #c .pg-slim .ds-profile__acts { padding: var(--space-12) var(--space-16) 0; } }
+/* SE, Beat plan effectiveness: the overall % and its two parts on the left, the trend on the right (user, 30 Dec 2026) */
+#c .pg-beat { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-40); }
+#c .pg-beat__sum { display: flex; flex-direction: column; justify-content: center; gap: var(--space-20); min-width: 0; }
+#c .pg-beat__all { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-8); }
+#c .pg-beat__all > b { font: var(--number-hero); letter-spacing: var(--tracking-number-hero); }
+#c .pg-beat__all > .ds-change { flex: 0 0 100%; }
+#c .pg-beat__foot { gap: var(--space-24) var(--space-40); padding-top: var(--space-16); border-top: 1px solid var(--color-border-subtle); }
+#c .pg-steps { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) calc(1.2 * var(--size-control)); align-items: center; gap: var(--space-12); }
+#c .pg-steps > b { font: var(--number-row); text-align: right; }
+#c .ds-legend .pg-dash { width: var(--space-20); height: 0; border-top: 2px dashed var(--color-text-primary); border-radius: 0; }
+/* SE, Category and brand mix: every one, in a list that scrolls in its card (user, 30 Dec 2026) */
+#c .pg-mix { max-height: calc(11 * var(--size-control)); overflow: auto; }
+#c .pg-mix thead th { position: sticky; top: 0; z-index: 1; }
+@media (max-width: 1023px) { #c .pg-beat { grid-template-columns: minmax(0, 1fr); gap: var(--space-24); } }
 /* SE, Beat plan effectiveness (user, 29 Dec 2026) */
 #c .pg-block { display: flex; flex-direction: column; gap: var(--space-12); min-width: 0; }
 #c .pg-half { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: var(--space-24); }
@@ -524,7 +550,6 @@
 #c .pg-split { display: flex; gap: var(--space-2); height: var(--size-split); margin-bottom: var(--space-12); border-radius: var(--radius-bar); overflow: hidden; }
 #c .pg-key { display: inline-flex; align-items: center; gap: var(--space-8); }
 #c .pg-key > i { flex: none; width: var(--size-mark); height: var(--size-mark); border-radius: var(--radius-bar); }
-#c #bp .pg-half .tw { margin: 0; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-control); }
 /* SE, Customers: search and Filters together on the left, sort on the right */
 #c .pg-find__l { flex: 1; min-width: 0; } #c .pg-find__l .ds-search { flex: 0 1 280px; } #c .pg-find .ds-chip[hidden] { display: none; }
 #c .pg-cust { min-width: 960px; }

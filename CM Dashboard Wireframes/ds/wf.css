@@ -190,7 +190,15 @@ th[aria-sort="other"] { color: var(--color-text-brand); }
 .wf-mapnums { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-16); }
 .wf-mapnums > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; row-gap: var(--space-6); font: var(--text-small); color: var(--color-text-secondary); } .wf-mapnums .ds-bar { flex: 0 0 100%; }
 #c .wf-stops { margin: 0; padding: 0; list-style: none; }
-.wf-stops button { display: flex; align-items: center; gap: var(--space-12); width: 100%; padding: var(--space-8) var(--space-16); border: 0; border-bottom: 1px solid var(--color-border-subtle); background: none; text-align: left; font: var(--text-body); color: inherit; cursor: pointer; }
+/* today's visits as progress: a line runs behind the numbers, green up to the last visit done, then grey (user, 30 Dec 2026) */
+#c .wf-stops { padding: var(--space-8) 0; }
+.wf-stops > li { position: relative; }
+.wf-stops > li::before, .wf-stops > li::after { content: ""; position: absolute; left: calc(var(--space-16) + 12px - 1px); width: 2px; background: var(--color-border-control); }
+.wf-stops > li::before { top: 0; bottom: 50%; } .wf-stops > li::after { top: 50%; bottom: 0; }
+.wf-stops > li:first-child::before, .wf-stops > li:last-child::after { content: none; }
+.wf-stops > li.is-past::before, .wf-stops > li.is-past:not(.is-last)::after { background: var(--color-pin-visit); }
+.wf-stops .ds-stop { position: relative; z-index: 1; }
+.wf-stops button { display: flex; align-items: center; gap: var(--space-12); width: 100%; padding: var(--space-16); border: 0; background: none; text-align: left; font: var(--text-body); color: inherit; cursor: pointer; }
 .wf-stops button:hover { background: var(--color-surface-hover); } .wf-stops .ds-cell-2 { flex: 1; min-width: 0; }
 .wf-mapbox { position: relative; isolation: isolate; min-width: 0; } .wf-mapbox > .ds-map { height: 100%; border: 0; border-radius: 0; background: #efeee9; /* the land in the street pictures */ }
 .wf-mapzoom { position: absolute; z-index: 1000; top: var(--space-12); left: var(--space-12); display: flex; flex-direction: column; gap: var(--space-4); }
@@ -246,6 +254,21 @@ th[aria-sort="other"] { color: var(--color-text-brand); }
 .wf-picks__row > input { flex: none; width: var(--size-icon-sm); height: var(--size-icon-sm); margin: 0 0 0 var(--space-4); accent-color: var(--color-brand); }
 .wf-picks__row > .ds-person { flex: 1; }
 [data-x][aria-expanded="true"] > svg { transform: rotate(180deg); }
+
+/* Beat Plans, Live: Call, WhatsApp and Nudge stay on the right while the table scrolls (user, 30 Dec 2026) */
+#live .ds-table :is(th, td):last-child { position: sticky; right: 0; z-index: 1; min-width: calc(4 * var(--size-control)); padding-inline: var(--space-16); text-align: center; box-shadow: inset 1px 0 var(--color-border-subtle); }
+#live .ds-table :is(th, td):not(:last-child) { padding-right: var(--space-24); }  /* more space between the columns (user, 30 Dec 2026) */
+#live .ds-table th:nth-child(5) { min-width: calc(2 * var(--size-control)); }
+#live .wf-chips > .ds-tag { max-width: 100%; height: auto; min-height: var(--size-tag); white-space: normal; }
+#live .ds-table .ds-acts { vertical-align: middle; gap: var(--space-4); }
+@media (min-width: 768px) and (max-width: 1400px) { #live .ds-table { min-width: 940px !important; } #live .ds-table td:is(:nth-child(2), :nth-child(3), :nth-child(4)) { white-space: nowrap; } #live .ds-table th:not(:nth-child(7)) { width: 1px !important; } #live .ds-table th:nth-child(5) { white-space: normal; } #live .ds-table .ds-person { white-space: nowrap; } #live .ds-table :is(th, td):last-child { min-width: 0; padding-inline: var(--space-12); } }  /* the other columns take only what they need, so every tag fits */
+@media (max-width: 1100px) { #live > .ds-card__head { flex-wrap: wrap; } #live > .ds-card__head > .ds-card__actions { flex: 1 1 100%; flex-wrap: wrap; } }
+@media (max-width: 767px) { #live .ds-table :is(th, td):last-child { position: static; box-shadow: none; } }
+/* Settings, Health score */
+.wf-weight { flex-wrap: nowrap; gap: var(--space-8); }
+.wf-weight > .ds-input { width: calc(1.6 * var(--size-control)); text-align: center; }
+.wf-weight > .ds-icon-btn:disabled { opacity: .4; cursor: not-allowed; }
+.wf-hwf { display: flex; flex-wrap: wrap; justify-content: space-between; }
 
 /* photos of SEs and customers on every page (user, 30 Dec 2026) */
 .ds-kv:has(.ds-avatar) { align-items: center; }
