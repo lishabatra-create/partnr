@@ -385,7 +385,7 @@ const REQ = [{ k: 'disputes', type: 'Incentives', i: 'rupee', t: 'Incentive disp
   { k: 'leave:Himanshu Yadav', type: 'Leave', i: 'calendar', t: 'Leave, 16 Nov', h: 'Himanshu Yadav asked for leave on 16 Nov', s: 'Reason: doctor’s visit', se: 'Himanshu Yadav', when: '16 Nov', at: mins('15:00') - DAY_ },
   { k: 'dup:Vivek Rana', type: 'Duplicate customer', i: 'users', t: 'Possible duplicate customer', h: 'Shree Balaji Auto may be a duplicate customer', s: 'Shree Balaji Auto, 6 m from Balaji Auto Works', se: 'Vivek Rana', at: mins('12:40') },
   // sent by the SE app too (user, 29 Dec 2026)
-  { k: 'half:Meena Joshi', type: 'Leave', i: 'calendar', t: 'Second half leave, 13 Nov', h: 'Meena Joshi asked for second half leave on 13 Nov', s: 'Off from 13:30', se: 'Meena Joshi', when: '13 Nov', at: mins('11:20') },
+  { k: 'half:Meena Joshi', type: 'Leave', i: 'calendar', t: 'Second half leave, 13 Nov', h: 'Meena Joshi asked for second half leave on 13 Nov', s: 'Reason: parent-teacher meeting', se: 'Meena Joshi', when: '13 Nov', at: mins('11:20') },
   { k: 'check:Irfan Ali', type: 'Selfie check', i: 'image', t: 'Selfie check missed', h: 'Irfan Ali missed a selfie check', s: 'Not taken between 14:40 and 14:45', se: 'Irfan Ali', at: mins('14:45') },
   { k: 'cant:Sachin Tomar', type: 'Can’t check in', i: 'pin', t: 'Could not check in', h: 'Sachin Tomar could not check in at Krishna Motors', s: 'Krishna Motors, says the shop is closed', se: 'Sachin Tomar', at: mins('14:55') }];
 // every request inside the filters, nearest deadline first. Disputes are one row for all SEs here, dated by the oldest one that waits
@@ -553,7 +553,7 @@ P.Case = () => { addEventListener('hashchange', () => location.reload()); const 
 const planned = (n, d) => { const k = iso(d), h = (t, i) => hash(n + k + t + i), q = t => hash(k + n + t), T = k === '2026-11-12' && THU.find(r => r[0] === n), nv = T ? T[1] : 10 + Math.floor(q('v') * 4), nc = T ? T[2] : 7 + Math.floor(q('c') * 4), G = ['Repeat order', 'Partnr brand switch', 'Reactivation', 'First order', 'New product line'], base = Math.floor(h('b', 0) * 32);
   const L = (c, V) => [...Array(c)].map((_, i) => ({ d, s: SHOP[(base + (i + (V ? 0 : 13)) * 5) % 32], k: V ? 'Visit' : 'Call', w: G[Math.floor(h('g', i) * 5)], amt: 1500 + Math.floor(h('a', i) * 210) * 10 })); return [...L(nv, 1), ...L(nc, 0)] };
 // the days asked for, and earlier leave. The earlier leave is made up
-const OFF = { 'Karan Verma': { d: [12, 13], why: 'Family function', b: [['Fri 9 Oct', '1 day of leave', 'You approved it'], ['Mon 24 Aug', '2 days of leave', 'You approved it']] }, 'Himanshu Yadav': { d: [16], why: 'Doctor’s visit', b: [['Tue 20 Oct', 'Half day of leave', 'You approved it']] }, 'Tarun Gill': { d: [13], why: 'Wants to work that day' }, 'Meena Joshi': { d: [13], half: 1 } };
+const OFF = { 'Karan Verma': { d: [12, 13], why: 'Family function', b: [['Fri 9 Oct', '1 day of leave', 'You approved it'], ['Mon 24 Aug', '2 days of leave', 'You approved it']] }, 'Himanshu Yadav': { d: [16], why: 'Doctor’s visit', b: [['Tue 20 Oct', 'Half day of leave', 'You approved it']] }, 'Tarun Gill': { d: [13], why: 'Cousin’s wedding', ok: 1 /* already approved */ }, 'Meena Joshi': { d: [13], half: 1, why: 'Parent-teacher meeting' } };
 // second half leave starts at 13:30: what is planned before that stays, 6 visits and 5 calls by the times on the day's plan
 const HALF = { Visit: 6, Call: 5 }, halfDay = (n, d) => !!OFF[n]?.half && decided('half:' + n) === 'Approved' && iso(d) === `2026-11-${OFF[n].d[0]}`;
 P.Decision = () => { addEventListener('hashchange', () => location.reload());
@@ -570,24 +570,25 @@ P.Decision = () => { addEventListener('hashchange', () => location.reload());
   const days = L => L.map(d => new Date(2026, 10, d)), short = d => nice(d).replace(',', ''), from = `From <a class="nm" href="${n ? url('SE', n) : ''}">${n}</a>, ${n && S[n].store}`, at = clock(((r.at % DAY_) + DAY_) % DAY_);
   const isUp = up(now_()), facts = (t, L, more = '') => card(t, '', `<div>${kv(L)}</div>${more}`), sent = r.at >= 0 ? `Today, ${at}` : when_(r.at);
   const track_ = (L = [], first_ = 'Sent to you') => { const y = (mem('why') || {})[k], bad = /reject|kept/i.test(y?.[1] || ''); return card('Timeline', '', timeline([...L, [sent, first_], y ? [`Today, ${y[0]}`, y[1], bad ? 'bad' : 'good', y[2]] : isUp ? [when_(r.at + DAY_), 'Moved to Meera Kapoor, VP', 'bad', 'Not decided in 24 hours'] : [when_(r.at + DAY_), 'Goes to Meera Kapoor, VP', '', 'If you have not decided by then']])) };
-  const mates = n ? SES.filter(x => x.store === S[n].store && x.name !== n) : [], free = D => { const L = mates.filter(x => !D.some(d => wkOff(x, d) || onLeave(x, d))); return `${L.length} of ${mates.length}${L.length ? `: ${L.map(x => x.name).join(', ')}` : ''}` }, load_ = L => { const v = L.filter(p => p.k === 'Visit').length; return `${pl(v, 'visit')} and ${pl(L.length - v, 'call')}` };
+  // every leave page has the same four facts and nothing else (user, 30 Dec 2026). The count is for the month of the leave, half days as half
+  const leave_ = () => { const o = OFF[n], D = days(o.d), m = D[0].toLocaleString('en-GB', { month: 'long' }), was = sum((o.b || []).filter(b => b[0].endsWith(' ' + m.slice(0, 3))), b => /Half/.test(b[1]) ? .5 : parseInt(b[1])), c = was + (o.ok ? D.length : 0);
+    return facts('Leave details', [['Date', `${short(D[0])}${D.length > 1 ? ` to ${short(D.at(-1))}, ${pl(D.length, 'day')}` : ''}`], ['Leave type', o.half ? 'Second half, from 13:30' : 'Full day'], [`Leave in ${m}`, c ? `${pl(c, 'day')}${o.ok && !was ? ', this one' : ''}` : 'None before this'], ['Reason', o.why]]) };
+  const load_ = L => { const v = L.filter(p => p.k === 'Visit').length; return `${pl(v, 'visit')} and ${pl(L.length - v, 'call')}` };
   const map_ = (label, a, b) => `<figure class="ds-photo"><div class="ds-map wf-map-p" role="img" aria-label="Map: ${label}"><div class="ds-map__place" style="left:28%;top:64%"><span class="ds-pin ds-pin--store"></span><span>${a}</span></div><div class="ds-map__place" style="left:72%;top:30%"><span class="ds-pin ds-pin--visit"></span><span>${b}</span></div></div><figcaption>${label}</figcaption></figure>`;
 
   const K = {
-    leave: () => { const o = OFF[n], D = days(o.d);
-      return { sub: from,
-        left: () => facts('Leave details', [['Date', `${short(D[0])}${D.length > 1 ? ` to ${short(D.at(-1))}` : ''}, ${pl(D.length, 'day')}`], ['Reason', o.why], ['Leave since August', o.b.map(b => `${b[1].replace(' of leave', '')} on ${b[0]}`).join(', ')], ['Other SEs working', free(D)], ['Work that waits', load_(D.flatMap(d => planned(n, d)))]]),
+    leave: () => { return { sub: from,
+        left: leave_,
         right: () => track_(),
         acts: [['Reject', () => reject('leave', `${n} asked for ${r.when} off. ${r.s}.`, w => save('Rejected', 'You rejected the leave', `Leave rejected for ${n}`, w))], ['Approve', () => approve('leave', `${n} will be off ${r.when}. ${r.s}.`, () => save('Approved', 'You approved the leave', `Leave approved for ${n}`)), 1]] } },
-    /* only what is planned after 13:30 moves. The app doesn't ask for a reason */
+    /* only what is planned after 13:30 moves. The SE app doesn't ask for a reason yet, for any leave */
     half: () => { const d = days(OFF[n].d)[0], all = planned(n, d), P_ = ['Visit', 'Call'].flatMap(t => all.filter(p => p.k === t).slice(HALF[t]));
       return { sub: from,
-        left: () => facts('Leave details', [['Date', `${short(d)}, from 13:30`], ['Leave since August', 'None'], ['Other SEs working', free([d])], ['Work that moves', `${load_(P_)}, to other days`]]),
+        left: leave_,
         right: () => track_(),
         acts: [['Reject', () => reject('the half day', `${n} works the whole day on ${short(d)}.`, w => save('Rejected', 'You rejected the half day', `Half day rejected for ${n}`, w))], ['Approve', () => approve('the half day', `${n} will be off from 13:30 on ${short(d)}. ${load_(P_)} move to other days.`, () => save('Approved', 'You approved the half day', `Half day approved for ${n}`)), 1]] } },
-    cancel: () => { const d = days(OFF[n].d)[0];
-      return { sub: from,
-        left: () => facts('Leave details', [['Date', short(d)], ['Reason for leave', 'Cousin’s wedding'], ['Reason to cancel', 'The wedding has moved to a Sunday'], ['Other SEs working', free([d])], [`Planned for ${f}`, load_(planned(n, d))]]),
+    cancel: () => { return { sub: from,
+        left: leave_,
         right: () => track_([['Mon 2 Nov', 'Asked for leave'], ['Tue 3 Nov', 'You approved the leave', 'good']], 'Asked to cancel it'),
         acts: [['Reject', () => reject('the cancellation', `${n} stays on leave on Fri ${r.when}.`, w => save('Rejected', 'You rejected the cancellation', `${n} stays on leave`, w))], ['Approve', () => approve('the cancellation', `${n} will work on Fri ${r.when} again.`, () => save('Approved', 'You cancelled the leave', `Leave cancelled for ${n}`)), 1]] } },
     /* only photos the app did not accept come to the CM */
