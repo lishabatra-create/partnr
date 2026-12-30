@@ -246,3 +246,11 @@ th[aria-sort="other"] { color: var(--color-text-brand); }
 .wf-picks__row > input { flex: none; width: var(--size-icon-sm); height: var(--size-icon-sm); margin: 0 0 0 var(--space-4); accent-color: var(--color-brand); }
 .wf-picks__row > .ds-person { flex: 1; }
 [data-x][aria-expanded="true"] > svg { transform: rotate(180deg); }
+
+/* photos of SEs and customers on every page (user, 30 Dec 2026) */
+.ds-kv:has(.ds-avatar) { align-items: center; }
+.ds-kv .ds-person :is(b, span:not(.ds-avatar)) { font: inherit; }  /* the same size as the other values */
+.ds-list__opt:has(> .ds-avatar)::before { content: none; }
+.wf-news .ds-pmenu__item > svg { margin-inline: var(--space-4); }  /* as wide as a photo, so the text lines up */
+.wf-grow { flex: 1; min-width: 0; }
+.ds-ov-head > .ds-person { gap: var(--space-12); min-width: 0; }

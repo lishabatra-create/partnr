@@ -24,7 +24,7 @@ const tag=(t,k)=>`<span class="tag ${k==='n'?'':k}">${t}</span>`,sum=(L,f)=>L.re
 const tone=p=>{const q=per==='Today'?p:p/DUE[per]*.6;return q<40?'danger':q<60?'warning':''},ink=k=>k?` style="color:var(--color-${k}-text)"`:'';
 // one target: red under 40%, yellow 40 to 59%. A target of 1 stays plain, and so does everyone on leave. SEs not checked in or absent follow the same colours (user, 29 Dec 2026).
 const vt=(x,k,f=String)=>{const [a,b]=fig(x,k);if(!b)return '<span class="t-small">No target</span>';const c=b>1&&(per!=='Today'||x.status!=='leave')?tone(a/b*100):'';return `<span class="ds-vt"><b${ink(c)}>${f(a)}</b><small>/ ${f(b)}</small></span>`};
-const who=x=>`<div class="ds-person"><span class="ds-avatar ds-avatar--sm" ${WF.ring(x.name)}>${x.name.split(' ').map(w=>w[0]).join('')}</span><div class="ds-cell-2"><b><a class="nm" href="${link(x.name)}">${x.name}</a></b><small>${x.store}</small></div></div>`;
+const who=x=>`<div class="ds-person">${WF.face(x.name)}<div class="ds-cell-2"><b><a class="nm" href="${link(x.name)}">${x.name}</a></b><small>${x.store}</small></div></div>`;
 const toast=WF.toast;
 // the same issues as Home. An SE marked as done has none left to act on (user, 28 Dec 2026)
 SES.forEach(x=>{x.home=WF.S[x.name].home;if(x.home)x.issues=x.home.c});
