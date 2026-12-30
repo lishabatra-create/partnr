@@ -158,10 +158,9 @@ def sheet(t,sub,body,foot='',close='BeatCalendar',back='',who=''):  # who: the S
     return f'<div class="ds-scrim ds-scrim--sheet"></div><section class="ds-sheet" aria-label="{t}"><div class="ds-ov-head">{bk}'+(f'<div class="ds-person">{se_face(who).replace("--sm","--lg")}' if who else '')+f'<div><h2>{t}</h2>'+(f'<p class="sub">{sub}</p>' if sub else '')+'</div>'+('</div>' if who else '')+f'<a class="ds-close" href="{close}.dc.html" aria-label="Close">{ic("x")}</a></div><div class="ds-ov-body">{body}</div>'+(f'<div class="ds-ov-foot">{foot}</div>' if foot else '')+'</section>'
 def sec(t,body):return f'<div class="ds-sec"><span class="ds-sec__title">{t}</span><div class="ds-sec__card">{body}</div></div>'
 def fsec(t,body):return f'<section class="ds-card" data-sec><div class="ds-card__head"><div><h2 class="ds-card__title">{t}</h2></div></div>{body}</section>'
-# Call mix, Change calls and Set focus are pages of their own, not side sheets (user, 30 Dec 2026). The day in the breadcrumb follows the day on the page (pages/wf.js)
-def form(t,sub,day,bk,left,right,foot):
-    w=day.split(',')[0][:3]+','+day.split(',')[1][:7]
-    return [crumb(('Beat Plans','BeatLive.dc.html'),('Calendar','BeatCalendar.dc.html'),(w,bk+'.dc.html'),(t,'')),head(t,sub),f'<div class="wf-form" data-back="{bk}.dc.html">'+cols(left,right,7)+f'<div class="ds-ov-foot">{foot}</div></div>']
+# Call mix, Change calls and Set focus are pages of their own, not side sheets (user, 30 Dec 2026). Breadcrumb: Beat Plans / Calendar / the page, with no day (user, 30 Dec 2026)
+def form(t,sub,bk,left,right,foot):
+    return [crumb(('Beat Plans','BeatLive.dc.html'),('Calendar','BeatCalendar.dc.html'),(t,'')),head(t,sub),f'<div class="wf-form" data-back="{bk}.dc.html">'+cols(left,right,7)+f'<div class="ds-ov-foot">{foot}</div></div>']
 def ffoot(rm,go_,bk):return '<span class="note">No approval needed; the VP is notified.</span>'+(bigbtn(rm,0,bk+'.dc.html') if rm else '')+bigbtn('Cancel',0,bk+'.dc.html')+bigbtn(go_,1,bk+'.dc.html')
 def kv(*pairs):return ''.join(f'<div class="ds-kv"><span>{a}</span><b>{b}</b></div>' for a,b in pairs)
 def choices(items):  # (title, line, on, disabled-tag)
@@ -412,7 +411,7 @@ def mixsheet(day,mix,tot,who_,bk,nm):
     mixr=''.join(f'<div class="wf-stack" style="gap:var(--space-8);padding:var(--space-12) 0;border-bottom:1px solid var(--color-border-subtle)"><div class="wf-row" style="flex-wrap:nowrap"><div style="flex:1">{two(a,b)}</div>{icb("minus","Less "+a,"",0)}<input class="ds-input" style="width:calc(2 * var(--size-control));text-align:center" value="{p}%" aria-label="{a} share">{icb("plus","More "+a,"",0)}</div>{bar(p)}<span class="t-small">About {c} calls. The system suggests {q}%.</span></div>' for (a,b,p,q),c in zip(mix,rc))
     left=fsec('Day and SEs',f'<div class="wf-row" style="gap:var(--space-16)">{field("Applies to",who_)}{field("Day",day)}</div>'+inp('Name',nm or 'Call mix, 12 Nov'))+fsec('Split of calls',f'<div class="wf-mix">{mixr}<div class="wf-row wf-sb"><span class="t-body-strong">Total</span><span class="n-row">100%</span></div></div>')
     right=fsec('What changes','<div data-mixnow></div>'+note('For this day and these SEs only. Everyone else keeps the system mix. Follow-ups promised on calls go in first, then call changes and focus, then this mix. Visits do not change.'))
-    return form('Edit call mix' if nm else 'Call mix','How the system divides each SE’s calls',day,bk,left,right,ffoot('Remove call mix' if nm else '','Save' if nm else 'Apply to calls',bk))
+    return form('Edit call mix' if nm else 'Call mix','How the system divides each SE’s calls',bk,left,right,ffoot('Remove call mix' if nm else '','Save' if nm else 'Apply to calls',bk))
 SYS=[(a,c,q,q) for a,c,p,q in MIX]
 MIX2=[(a,c,n,q) for (a,c,p,q),n in zip(MIX,(20,30,40,10))];assert sum(m[2] for m in MIX2)==100
 MIX3=[(a,c,n,q) for (a,c,p,q),n in zip(MIX,(20,50,15,15))];M3=['Neha Verma','Karan Verma','Sunil Chauhan','Ritu Khan','Meena Joshi','Kiran Bhatt','Ajay Pal','Vikas Kapoor']
@@ -518,7 +517,7 @@ seday('BeatCalCalls','Beat Plans, one SE’s calls',1,'<b>Your call change: 60-d
 def foc(f,t,k,body,side,m=0):  # m: 0 new change on Thu 12, 2 edit on Wed 11. side: who it is for and what it does
     p='BeatEdit' if m==2 else 'BeatFocus';bk='BeatCalDay' if m==2 else 'BeatCalNext';day='Wednesday, 11 November' if m==2 else 'Thursday, 12 November'
     tb='<div>'+seg([(n,k==i,p+x+'.dc.html') for i,(n,x) in enumerate([('Incentives',''),('Offers','Offer'),('Custom','Custom')])])+'</div>'
-    page(f,t,'Beat Plans',form('Edit focus' if m==2 else 'Set focus','A wider direction for the day’s visits and calls',day,bk,fsec('Day and focus',field('Day',day)+tb+body),fsec('What changes',side),ffoot('Remove focus' if m==2 else '','Save' if m==2 else 'Apply to plan',bk)))
+    page(f,t,'Beat Plans',form('Edit focus' if m==2 else 'Set focus','A wider direction for the day’s visits and calls',bk,fsec('Day and focus',field('Day',day)+tb+body),fsec('What changes',side),ffoot('Remove focus' if m==2 else '','Save' if m==2 else 'Apply to plan',bk)))
 def lab(t):return f'<span class="ds-label">{t}</span>'
 def forwho(w):return '<div>'+kv(('Who',w),('Set by','The incentive'),('Affects','Visits and calls'))+'</div>'
 foc('BeatFocus','Set focus, incentives',0,'<div class="ds-field">'+lab('Daily incentives for this day')+choices([('Chain kit day','Sell 5 chain kits, earn ₹250',1,'')])+'</div>'+row(btn('Create a daily incentive',0,'Targets.dc.html')),forwho('Orange cohort, 10 SEs')+note('Customers who buy chain kits go first, in both visits and calls, for these 10 SEs.'))
@@ -544,7 +543,7 @@ def chc(f,t,edit,day,last,n,cust,ses,match,name,warn,ppl,bk):
     k=sum(int(x[2]) for x in ppl)
     left=fsec('Day and SEs',field('Day',day)+f'<div class="wf-row" style="gap:var(--space-16)">{field("SEs",ses)}{field("Share of each SE’s calls","80%")}</div>'+mu('The rest stays with the system’s own plan.')+warn+inp('Name',name))+custsec(last,n,cust,match,fsec)
     right=fsec(f'What changes: {sum(int(x[3].split()[0]) for x in ppl)} of {k} calls',table([('SE',48),('Calls',16),('From your list',36)],who(ppl)))
-    page(f,t,'Beat Plans',form('Edit call change' if edit else 'Change calls','A specific change for one or more SEs. Visits stay as planned.',day,bk,left,right,ffoot('Remove call change' if edit else '','Save' if edit else 'Apply to calls',bk)))
+    page(f,t,'Beat Plans',form('Edit call change' if edit else 'Change calls','A specific change for one or more SEs. Visits stay as planned.',bk,left,right,ffoot('Remove call change' if edit else '','Save' if edit else 'Apply to calls',bk)))
 chc('BeatChange','Change calls',0,'Thursday, 12 November','Over 45 days ago','Any','Brake parts','6 SEs selected',M12,'Brake parts push','',P12,'BeatCalNext')
 CN={x[0]:x[3] for x in AL}
 P11=[(n,p,str(CN[n]),f'{round(CN[n]*.8)} of {m} matching') for n,p,m in [('Neha Verma','Okhla',24),('Prateek Jain','Okhla',19),('Vikas Kapoor','Rohini',27),('Sunil Chauhan','Noida Sector 18',22),('Ritu Khan','Okhla',21),('Aakash Jain','Noida Sector 63',18),('Amit Dagar','Dwarka',23),('Karan Verma','Gurgaon Sector 14',20),('Sachin Tomar','Udyog Vihar',22),('Pankaj Negi','Okhla',18)]]
@@ -756,7 +755,7 @@ NT={'Sales':'Only sales: how much and who sold it. Targets and pace are on Targe
 'Roster':'Opens from Roster on My Team. Edit changes one SE’s day off, for every week until the CM changes it, or for this week only. Beat Plans, Calendar and Attendance follow.\n\nThe roster is uploaded weekly for now.',
 'SE':'Opens for all 48 SEs. Neha Verma is written in full; the others use their own figures from the shared list, with made-up visits, calls and orders that add up to them.\n\nThe health score is back from the old prototype: the client’s 13 parts, with a type label such as Closer or Steady.',
 'BeatExtra':'Opens from “Add extra calls” above the list on Live. Once sent, the list shows in “Extra calls today” on Live and on today in the calendar. Extra calls replace the screenshots CMs send SEs today. Today’s plan does not change. The VP is notified, with no approval.\n\nTo confirm: the client has not seen the extra calls idea yet. Is there a limit per SE per day?',
-'BeatConfigNext':'A page of its own. Opens from the Call mix button; the breadcrumb goes back to the day. Starts from the system mix; the CM changes the percentages for one day, for all SEs or a chosen set. Visits do not change.\n\nIf more than one applies, the order is: call changes first, then the day’s focus, then this mix.\n\nAn SE can have only one mix a day. If a chosen SE already has one, the page says so and the new mix replaces it for them.\n\nTo confirm: does the mix cover only calls, or visits too? We read the call as calls only. The four types and their percentages are examples.',
+'BeatConfigNext':'A page of its own. Opens from the Call mix button; Cancel goes back to the day. Starts from the system mix; the CM changes the percentages for one day, for all SEs or a chosen set. Visits do not change.\n\nIf more than one applies, the order is: call changes first, then the day’s focus, then this mix.\n\nAn SE can have only one mix a day. If a chosen SE already has one, the page says so and the new mix replaces it for them.\n\nTo confirm: does the mix cover only calls, or visits too? We read the call as calls only. The four types and their percentages are examples.',
 'BeatConfig':'Opens from “Edit” in Your changes. Each set of SEs with its own mix is one entry there, the same as a focus or a call change.',
 'BeatCalendar':'The second tab. It replaces “Your changes” and the calendar side sheet, so there is one place for coming days.\n\nBlue shows what the CM changed. Unchanged days stay plain.\n\nEvery planned day opens.',
 'BeatCalNext':'A day the CM has not changed. Call mix, Change calls and Set focus all open for this day.',
