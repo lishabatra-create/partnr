@@ -200,7 +200,7 @@ const could=(c,x)=>Math.max(.05,Math.round((c.v||1.6)*x[2]*.44)/20),gain=(c,L)=>
 function cust(){
   const c=ALL[cur],f=c.se?fst(c.se):'the SE',O=orders(c),H=contacts(c,O),a=H[0],has=x=>c.fl.includes(x),yn=v=>v===null?'<span class="mu">–</span>':v?'Yes':'<span class="bad">No</span>',on=c.p.map(x=>`<span class="tag ${x==='mv'?'r':''}">${PL[x]}</span>`).join('');
   const late=follow(H).find(x=>x.st==='Missed');
-  const miss=a&&c.se?[a.op===false&&a.r!=='Shop was closed'&&'open the customer app',a.pi===false&&'pitch a product',a.as===false&&'ask for an order'].filter(Boolean):[];
+  const miss=a&&c.se?[a.op===false&&a.r!=='Shop was closed'&&'ask them to open the customer app',a.pi===false&&'pitch a product',a.as===false&&'ask for an order'].filter(Boolean):[];
   const A=[!c.se&&['No SE','Manoj Tiwari left on Fri 6 Nov. This customer is not in any beat plan until they have a new SE.'],
     c.s==='i'&&['Inactive',`No order for ${c.d} days.${a&&!/Order not asked|No product pitched/.test(a.r)?` In the last ${a.V?'visit':'call'}: ${a.r.toLowerCase()}.`:''}`],
     has('k')&&['Order overdue',`Usually orders every ${c.cy} days, but the last order was ${ago(c.d)}. Becomes inactive in ${60-c.d} days.`],

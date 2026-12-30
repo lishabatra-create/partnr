@@ -49,7 +49,7 @@ def bigbtn(t,p=0,href=''):return btn(t,p,href,0)
 def icb(n,l,href='',sm=1):
     c='ds-icon-btn'+(' ds-icon-btn--sm' if sm else '')
     return f'<a class="{c}" href="{href}" aria-label="{l}">{ic(n)}</a>' if href else f'<button type="button" class="{c}" aria-label="{l}">{ic(n)}</button>'
-CK_={'City':'city','Dark store':'store','Cohort':'cohort','Needs attention':'issues','Status':'status','Placed':'placed','Flag':'flag','Pattern':'pattern','SE':'se','Outcome':'outcome','Time left':'due','Type':'type','Response':'resp','Sent by':'by','SEs':'grp','Type of nudge':'topic'}  # what each filter chip filters (pages/wf.js)
+CK_={'City':'city','Dark store':'store','Cohort':'cohort','Needs attention':'issues','Status':'status','Placed':'placed','Flag':'flag','Checklist':'pattern','SE':'se','Outcome':'outcome','Time left':'due','Type':'type','Response':'resp','Sent by':'by','SEs':'grp','Type of nudge':'topic'}  # what each filter chip filters (pages/wf.js)
 def chip(t,sm=0,on=0):
     l=t.split(':')[0];return f'<button type="button" class="ds-chip{" ds-chip--sm" if sm else ""}{" is-applied" if on else ""}" data-chip="{CK_[l]}" data-l="{l}">{t}{ic("down")}</button>'
 def go(h):return f' onclick="location.href=\'{h}\'"' if h else ''
@@ -409,6 +409,7 @@ def mixsheet(day,mix,tot,who_,bk,nm):
     return sheet('Edit call mix' if nm else 'Call mix','How the system divides each SE’s calls',body,foot,bk)
 SYS=[(a,c,q,q) for a,c,p,q in MIX]
 MIX2=[(a,c,n,q) for (a,c,p,q),n in zip(MIX,(20,30,40,10))];assert sum(m[2] for m in MIX2)==100
+MIX3=[(a,c,n,q) for (a,c,p,q),n in zip(MIX,(20,50,15,15))];M3=['Neha Verma','Karan Verma','Sunil Chauhan','Ritu Khan','Meena Joshi','Kiran Bhatt','Ajay Pal','Vikas Kapoor']
 mxt=lambda m:'Call mix: '+', '.join(f'{a} {p}%' for a,_,p,_ in m)
 NV=[('10:00','Raja Auto Service',1),('10:35','Bajrang Motor Garage',0),('11:10','Lucky Bike Care',0),('11:45','Gupta Auto Works',0),('12:15','Singh Bike Point',0),('12:50','Hanuman Garage',0),('14:00','Classic Bike Point',0),('14:30','Yadav Bike Point',0),('15:05','Shiv Auto Parts',0),('15:40','Metro Two Wheeler',0),('16:15','Jain Motors',0),('16:50','Om Sai Garage',0),('17:25','New Delhi Bikes',0)]
 NC=['City Two Wheeler','New India Motors','Khan Auto','Star Bike Repair','Balaji Spares','Friends Garage','Royal Motors','Ganesh Auto','Sharma Two Wheeler','Verma Cycles']
@@ -441,7 +442,7 @@ def cal(i,t,p,n,body,side=None,k=0):  # the Calendar tab
     side=CPB if side is None else side
     return [head('Beat Plans','',FLC),bt(1),row(row(arr('Previous','left',p),f'<h2 class="t-heading-l" style="min-width:calc(4 * var(--size-control));text-align:center">{t}</h2>',arr('Next','right',n),extra='flex-wrap:nowrap;'),row(sw(i),*([('<span class="ds-pipe"></span>')] if side else []),*side),j='space-between',gap=12)]+body
 # day -> what the CM changed
-CHG={4:[('Top customers','Extra calls, 5 SEs')],5:[('Welcome back offer','Calls, 8 SEs')],6:[('Brake shoe clearance','Focus, all SEs')],9:[('30-day reminder','Calls, 12 SEs')],10:[('Partnr push','Focus, 11 SEs'),('No Partnr this month','Extra calls, 4 SEs')],11:[('First orders day','Focus, 7 SEs'),('60-day win-back','Calls, 10 SEs'),('Call mix','Calls, 13 SEs')]}
+CHG={3:[('Call mix','Calls, 8 SEs')],4:[('Top customers','Extra calls, 5 SEs')],5:[('Welcome back offer','Calls, 8 SEs')],6:[('Brake shoe clearance','Focus, all SEs')],9:[('30-day reminder','Calls, 12 SEs')],10:[('Partnr push','Focus, 11 SEs'),('No Partnr this month','Extra calls, 4 SEs')],11:[('First orders day','Focus, 7 SEs'),('60-day win-back','Calls, 10 SEs'),('Call mix','Calls, 13 SEs')]}
 def chl(c,edit=1):  # "Your changes" on a day
     if not c:return card('Your changes','',id='ch').replace('<section','<section hidden',1)  # nothing changed: no card; it appears with the first change (user, 30 Dec 2026)
     return card('Your changes',table([('Change',36),('What it changes',17),('For',20),('' if edit else 'What came of it',27)],c),id='ch')
@@ -455,7 +456,6 @@ def mc(d):
     e=f'a class="{cls}" href="{LK[d]}.dc.html"' if d in LK else f'div class="{cls}"'
     return f'<{e}><div class="ds-cal__top"><span class="ds-cal__num">{d}</span>{st}</div>'+''.join(f'<span class="ds-tag ds-tag--line ds-tag--info">{a}: {b}</span>' for a,b in CHG.get(d,[]))+f'</{e.split()[0]}>'
 MON='<div class="ds-cal">'+''.join(f'<div class="ds-cal__dow">{x}</div>' for x in ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'])+''.join(mc(d) for d in [0]*6+list(range(1,31)))+'</div>'
-page('BeatCalendar','Beat Plans, calendar, month','Beat Plans',cal(2,'November 2026','','',[card('Month plan',MON,'',CS)]))
 WK=[(9,'Mon','Completed plan',tag('Done','g')),(10,'Tue','533 visits, 402 calls, 46 SEs',tag('Today','b')),(11,'Wed',f'{TV} visits, {TC} calls, {len(A11)} SEs',tag('Upcoming')),(12,'Thu','458 visits, 343 calls, 41 SEs',tag('Upcoming')),(13,'Fri','475 visits, 344 calls, 41 SEs',tag('Upcoming')),(14,'Sat','470 visits, 339 calls, 41 SEs',tag('Upcoming')),(15,'Sun','271 visits, 196 calls, 24 SEs',tag('Upcoming'))]
 def wr(d,n,t,g):
     nm=f'<a class="t-body-strong" href="{LK[d]}.dc.html">{n}, {d} Nov</a>' if d in LK else f'<span class="t-body-strong">{n}, {d} Nov</span>'
@@ -559,14 +559,18 @@ VFT=f'<div class="ds-tfoot"><span class="ds-tfoot__ipp">Items per page <button t
 VSEG='<div class="ds-seg" role="group" aria-label="Visits or calls"><button type="button" data-kind="v" aria-pressed="true">Visits</button><button type="button" data-kind="c" aria-pressed="false">Calls</button></div>'
 page('BeatResults','Beat Plans, results','Beat Plans',[head('Beat Plans','',FLC,seg([('Today',0,''),('This week',1,''),('This month',0,'')])),bt(2),
  grid([stat('Plan followed','–','',icon='calendar'),stat('Product pitched','66%','Of visits and calls',icon='package'),stat('Customer app opened','50%','Of visits',icon='phone'),stat('Order placed','37%','Asked for on 60%',icon='cart')],220),
- cols(card('Coaching',table([('SE',26),('Plan followed',17),('Pitched',11),('Asked',11),('App opened',14),('Talk about',21)],[])+row('<button type="button" class="ds-btn ds-btn--sm" id="more">Show all 48</button>'),chip('Pattern: All'),'SEs who missed the most steps this week',id='coach',sw='<div class="ds-seg" id="cmode" role="group" aria-label="Which SEs"><button type="button" aria-pressed="true">Needs coaching</button><button type="button" aria-pressed="false">Doing best</button></div>'),
-  card('Visits and calls behind this',table([('Customer',46),('What was missed',54)],[])+row(btn('Play recording'),btn('Send coaching note')),'','Examples for the selected SE',id='behind')),
- card('All visits and calls',table([('Customer',20),('SE',22),('When',15),('Outcome',18),('Steps done',10),('Flagged',15)],[],860)+VFT,VFIND+chip('SE: All')+chip('Outcome: All'),'Newest first. Open a row for the photo, checklist and recording.',id='logs',sw=VSEG),
+ # the SE picked on the left opens on the right, in the same card and the same colour (user, 30 Dec 2026)
+ card('Checklist by SE','<div class="wf-split"><div class="wf-split__main">'+table([('SE',28),('Plan followed',14),('Pitched',12),('Asked',12),('App opened',13),('Weakest step',17),('',4)],[])+'<div class="ds-tfoot" id="coachft"></div></div><div class="wf-split__side" id="behind" aria-live="polite"><div data-who></div><div class="ds-sec"><h3 class="ds-sec__title"></h3><div class="ds-sec__card">'+table([('Customer',50),('What was missed',50)],[])+'</div></div>'+row(btn('Play recording'),btn('Send note'))+'</div></div>','','SEs who missed the most steps this week',id='coach',sw='<div class="ds-seg" id="cmode" role="group" aria-label="Which SEs"><button type="button" aria-pressed="true">Most missed</button><button type="button" aria-pressed="false">Most done</button></div>'),
+ card('All visits and calls',table([('Customer',20),('SE',22),('When',15),('Outcome',18),('Steps done',10),('Flagged',15)],[],860)+VFT,VFIND,'Newest first. Open a row for the photo, checklist and recording.',id='logs',sw=VSEG+row(*[chip(x+': All') for x in ('SE','Checklist','Outcome','Flag')]))])
+
+# Past plan changes sit under the month they were made in (user, 30 Dec 2026; they were on Visit & call results)
+page('BeatCalendar','Beat Plans, calendar, month','Beat Plans',cal(2,'November 2026','','',[card('Month plan',MON,'',CS),
  card('Past plan changes',table([('Change',30),('What it changed',14),('Day',12),('For',10),('What came of it',22),('',12)],[
   [two('<a href="BeatCalDone.dc.html">30-day reminder</a>','Call change: last order 30 to 60 days ago'),'80% of calls','Mon 9 Nov','12 SEs','<b class="t-body-strong">71 of 96</b> called, 14 orders',again('BeatChange','30-day reminder','30 to 60 days ago','Any',[x[0] for x in D12][::3][:12],sh='80%')],
   [two('Brake shoe clearance','Focus, offer'),'Visits and calls','Fri 6 Nov','All SEs','Orders with the offer: 31',btn('Duplicate',0,'BeatFocusOffer.dc.html')],
   [two('Welcome back offer','Call change: inactive, 2 or more orders'),'50% of calls','Thu 5 Nov','8 SEs','<b class="t-body-strong">33 of 40</b> called, 6 orders',again('BeatChange','Welcome back offer','Over 60 days ago','2 or more',[x[0] for x in D12][1::5][:8],sh='50%')],
-  [two('Top customers','Extra calls: 10 or more orders, none this week'),'25 extra calls','Wed 4 Nov','5 SEs','<b class="t-body-strong">19 of 25</b> called, 8 orders',again('BeatExtra','Top customers','Over 7 days ago','10 or more',['Mohit Lamba','Karan Verma','Kiran Bhatt','Rohan Mehra','Meena Joshi'],ea='5')]]),'','What you changed and what came of it. Open a change to see its day.',id='past')])
+  [two('Top customers','Extra calls: 10 or more orders, none this week'),'25 extra calls','Wed 4 Nov','5 SEs','<b class="t-body-strong">19 of 25</b> called, 8 orders',again('BeatExtra','Top customers','Over 7 days ago','10 or more',['Mohit Lamba','Karan Verma','Kiran Bhatt','Rohan Mehra','Meena Joshi'],ea='5')],
+  [two('More reorders',mxt(MIX3)),'Split of calls','Tue 3 Nov','8 SEs','<b class="t-body-strong">21 of 24</b> reorder calls made, 6 orders',btn('Duplicate',0,'BeatConfigNext.dc.html#'+quote('nm=More reorders&mx=20,50,15,15&ses='+','.join(M3),safe='=,').replace('%26','&amp;'))]]),'','What you changed and what came of it. Open a change to see its day.',id='past')]))
 
 # ---------- SALES
 def chg(v,good):return f'<span class="ds-change ds-change--{"good" if good else "bad"}"><svg viewBox="0 0 12 12"><path d="{"M3 9 9 3M4.5 3H9v4.5" if v[0]=="+" else "M3 3l6 6M9 4.5V9H4.5"}"/></svg>{v}</span> <span class="ds-kpi__vs">vs Oct</span>'

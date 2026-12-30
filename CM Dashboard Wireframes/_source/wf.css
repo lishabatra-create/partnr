@@ -217,7 +217,17 @@ th[aria-sort="other"] { color: var(--color-text-brand); }
 .ds-map .leaflet-tile-pane { z-index: 200; } .ds-map .leaflet-overlay-pane { z-index: 400; } .ds-map .leaflet-marker-pane { z-index: 600; } .ds-map .leaflet-tooltip-pane { z-index: 650; }
 .ds-map .leaflet-marker-icon { user-select: none; } .ds-map .leaflet-interactive { cursor: pointer; } .ds-map.leaflet-grab { cursor: grab; } .leaflet-dragging .ds-map { cursor: grabbing; }
 @media (max-width: 1023px) { .wf-mapview { grid-template-columns: 1fr; height: auto; } .wf-mapbox { order: -1; height: calc(10 * var(--size-control)); } .wf-mapside { max-height: calc(12 * var(--size-control)); border-right: 0; border-top: 1px solid var(--color-border-card); } }
-#coach .ds-table { min-width: 640px; } #sys .ds-table { min-width: 720px; }
+.wf-what { display: block; margin: var(--space-2) 0 0 calc(-1 * var(--space-6)); }
+/* a list with what is picked in it beside it: one card, and the picked row runs into the panel in the same colour (user, 30 Dec 2026) */
+.wf-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); margin: 0 calc(-1 * var(--space-16)) calc(-1 * var(--space-16)); border-top: 1px solid var(--color-border-subtle); }
+.wf-split__main { min-width: 0; } .wf-split__main > .ds-table-wrap { border: 0; border-radius: 0; margin: 0; } 
+.wf-split__side { display: flex; flex-direction: column; gap: var(--space-16); min-width: 0; padding: var(--space-16); background: var(--color-surface-selected); border-radius: 0 0 var(--radius-control) 0; }
+.wf-split__side[hidden] { display: none; }
+#coach .wf-split__main .ds-table { min-width: 640px; } .wf-split__main td:is(:nth-child(2), :nth-child(3), :nth-child(4), :nth-child(5)) { white-space: nowrap; } #coach #coachft:not([hidden]) { margin: 0; padding: var(--space-12) var(--space-16) !important; border-top: 1px solid var(--color-border-subtle); }
+.wf-split__main :is(th, td):not(:first-child) { padding-left: var(--space-8); padding-right: var(--space-8); }
+.wf-split__go { padding-left: 0 !important; color: transparent; } .wf-split__go svg { display: block; width: var(--size-icon-sm, 16px); height: var(--size-icon-sm, 16px); }
+tr[aria-selected="true"] > .wf-split__go { color: var(--color-text-brand); } .wf-split tr[aria-selected="true"] > td:first-child { box-shadow: inset 3px 0 0 var(--color-brand); }
+@media (max-width: 1240px) { .wf-split { grid-template-columns: minmax(0, 1fr); } .wf-split__side { border-radius: 0 0 var(--radius-control) var(--radius-control); } } #sys .ds-table { min-width: 720px; }
 /* a nudge message, as the SE gets it */
 .wf-msg { white-space: pre-line; }
 /* a number card that filters the list, while it is on */
