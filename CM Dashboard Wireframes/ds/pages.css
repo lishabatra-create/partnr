@@ -600,3 +600,6 @@
 .pg-said { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-12); align-items: baseline; }
 .pg-said__at { font: var(--number-caption); color: var(--color-text-muted); }
 .pg-said b { font-weight: var(--font-weight-medium); color: var(--color-text-primary); }
+/* Products: Product insights stands out on light blue */
+#c .card.ins-card { background: var(--color-info-fill); border-color: var(--color-info-border); }
+#c .ins-card .ins > div { border-color: var(--color-info-border); }
