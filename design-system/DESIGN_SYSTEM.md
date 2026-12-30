@@ -582,7 +582,7 @@ Three styles, kept on purpose (decided 25 Dec): filter menu, single-choice list,
 
 **Page header** (`.ds-head`): see section 6.
 
-**Breadcrumb** (`.ds-crumb`): Small, links `#4b5563`, "/" separators, current page 500 `#2450a3`, 8 apart; underline on hover. Show it **only** when the page was opened from an earlier page (e.g. My Team / Karan Verma). It sits above the page header or profile header.
+**Breadcrumb** (`.ds-crumb`): Body 14 (user, 30 Dec 2026; it was Small 12), links 500 in the primary text colour, "/" separators, current page 500 `#2450a3`, 8 apart; underline on hover. The first link starts with an 18 back arrow (the "left" icon), so the arrow and the name are one link. Show it **only** when the page was opened from an earlier page (e.g. My Team / Karan Verma). It sits above the page header or profile header.
 
 ### 7.13 Avatar, empty state, profile header (`misc.html`)
 
