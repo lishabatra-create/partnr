@@ -734,13 +734,39 @@ _h=open(R+'/pages/Products.html').read();PROD_={}
 for _p in json.JSONDecoder().raw_decode(_h,_h.index('RAW=')+4)[0]: PROD_.setdefault(_p[3],[]).append([_p[2],_p[1]])
 PROD_=json.dumps(PROD_,ensure_ascii=False)
 # the same products for one SE's page: name, brand, type, the team's sales this month, dark stores where it is out of stock
-_o=json.JSONDecoder().raw_decode(_h,_h.index('OOS=')+4)[0]
-SKUS_=json.dumps([[p[1],p[2],p[3],sum(d[1][1] for d in p[7]),_o.get(p[0],[[]])[0]] for p in json.JSONDecoder().raw_decode(_h,_h.index('RAW=')+4)[0]],ensure_ascii=False)
+_o=json.JSONDecoder().raw_decode(_h,_h.index('OOS=')+4)[0];_raw=json.JSONDecoder().raw_decode(_h,_h.index('RAW=')+4)[0]
+SKUS_=json.dumps([[p[1],p[2],p[3],sum(d[1][1] for d in p[7]),_o.get(p[0],[[]])[0]] for p in _raw],ensure_ascii=False)
+# what each SE sold of each product, this month and on the same days of October (made up). It adds up both ways: to the SE's own retail and Partnr GMV (se-periods.json, se-sales.json) and to each product's sales on Products
+def se_products():
+    rnd=random.Random(30);XD=json.load(open(R+'/se-periods.json'));N=[n for n,_ in XD];out={n:[[0,0] for _ in _raw] for n in N}
+    now={n:(d['m'][0][0],d['m'][1][0]) for n,d in XD};was={n:SALE[n]['pm'][:2] for n in N}
+    for own in (0,1):
+        C=[i for i,p in enumerate(_raw) if bool(p[5])==bool(own)];row=lambda T:[T[n][1] if own else T[n][0]-T[n][1] for n in N]
+        col=lambda k:[sum(d[1][k] for d in _raw[i][7]) for i in C]
+        A,B=row(now),row(was);W=[]
+        for i in C:  # how many SEs sold it: from its number of customers, as in the SEs column on Products
+            c=sum(d[1][3] for d in _raw[i][7]);k=round(len(N)*(1-(1-1/len(N))**c))
+            L=sorted((s for s in range(len(N)) if A[s]>0),key=lambda s:rnd.random()/A[s]**.5)[:max(6,k)];W.append({s:.5+rnd.random() for s in L})
+        for k,T,Z in ((1,A,W),(0,B,[{s:(w.get(s) or .25)*(.8+.4*rnd.random()) for s in range(len(N)) if B[s]>0 and (s in w or rnd.random()<.25)} for w in W])):
+            V=col(k);f=sum(V)/sum(T);T=[x*f for x in T];M=[dict(z) for z in Z]
+            for _ in range(600):
+                for z,v in zip(M,V):
+                    q=v/sum(z.values())
+                    for s in z:z[s]*=q
+                for s,t in enumerate(T):
+                    q=sum(z.get(s,0) for z in M)
+                    if q:
+                        for z in M:
+                            if s in z:z[s]*=t/q
+            for i,z in zip(C,M):
+                for s,v in z.items():out[N[s]][i][1-k]=round(v)
+    return out
+SEP_=json.dumps(se_products(),ensure_ascii=False,separators=(',',':'))
 # They are interactive pages with their own scripts, kept in pages/. Edit them there; this only adds the shell.
 for f,t,on in [('MyTeam','My Team','My Team'),('Roster','Roster','My Team'),('Customers','Customers','Customers'),('Offers','Customer offers','Offers'),('Products','Products','Products'),('Targets','Targets &amp; incentives','Targets &amp; incentives'),('SE','SE detail','My Team')]:
     s_=open(f'{R}/pages/{f}.html').read()
     s_=s_.replace('/*SES*/',SEJS).replace('/*CUST*/',open(f'{R}/pages/customers.js').read())  # the customers, the same on Customers and on each SE's page
-    s_=s_.replace('/*SKUS*/',SKUS_).replace('/*PROD*/',PROD_)  # every sub-category and brand on Products, so customers buy the same ones
+    s_=s_.replace('/*SKUS*/',SKUS_).replace('/*SEP*/',SEP_).replace('/*PROD*/',PROD_)  # every sub-category and brand on Products, so customers buy the same ones
     b_=s_[s_.index('<div id="c"'):];e_=b_.rindex('</div></main></div>');b_=b_[b_.index('>')+1:e_]+b_[e_+19:]  # keep scripts placed after the frame
     page(f,t,on,[re.sub(r'href="(\w+)\.html(?=["#])',r'href="\1.dc.html',b_)])
 
