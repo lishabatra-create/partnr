@@ -313,3 +313,5 @@ tr[aria-selected="true"] > .wf-split__go { color: var(--color-text-brand); } .wf
 .wf-all { flex: none; } .wf-all[hidden] { display: none; }  /* Choose all, above the options of a list you pick several from */
 /* a list of SEs with their dark store: the name stays on one line, a long store is cut (user, 30 Dec 2026) */
 .wf-opts > .ds-opt:has(> .meta) > span { white-space: nowrap; } .wf-opts > .ds-opt > .meta { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+/* Change calls: the two types side by side (user, 30 Dec 2026) */
+#how .ds-choices { flex-direction: row; } @media (max-width: 640px) { #how .ds-choices { flex-direction: column; } }
