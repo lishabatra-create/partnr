@@ -151,6 +151,7 @@ UI fixes waiting for that thread:
 - Live works like My Team: a row opens the SE's page (user, 29 Dec 2026); the same issues as Home, all of them (user, 29 Dec 2026); most urgent first in every tab; an SE marked as done reads "Done today" and drops down.
 - A plan change shows in the day of every SE in it, on Visits for a focus and on Calls for all, and goes when it is removed. The SEs in the four changes on 11 Nov are `WED` in `gen.py`; `inDay` in `pages/wf.js` works out what an SE is in. A later call change replaces an earlier one for that SE.
 - On every coming day, Call mix, Change calls and Set focus at the top start a new change, also on 11 Nov. Edit in Your changes opens an existing one. Set focus and Edit focus both show Incentives, Offers and Custom, so an incentive can become an offer or a custom focus.
+- Call mix, Change calls and Set focus are pages of their own, also when editing (user, 30 Dec 2026; they were side sheets). Breadcrumb: Beat Plans / Calendar / the day / the page; the day follows the Day field and goes to that day. The form is on the left, What changes on the right, and Cancel and the main button stay in view at the bottom (`form` in `gen.py`, `.wf-form`). Add extra calls is still a side sheet over Live.
 - "Duplicate" (user asked for a more professional name, 30 Dec 2026; it was "Use again") opens with that change's own values. They are in the link (`again` in `gen.py`), read by `P.panel`.
 
 ## Visit & call results (user approved the plan, 27 Dec 2026)
