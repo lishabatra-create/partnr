@@ -239,10 +239,10 @@ def flt(*ls):
     return c if len(c)<=3 else ['<button type="button" class="ds-chip" data-filters><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Filters</span></button>']+[x.replace('<button ','<button hidden ',1) for x in c]
 def full(name,tb=1,tools=''):  # tools: search and filters that are only for the table (user, 30 Dec 2026)
     return f'<section class="wf-bare" id="full" aria-label="{name}">'+('<div class="ds-tabs" id="kinds" role="tablist" aria-label="Show"></div>' if tb else '')+(f'<div class="wf-tools">{tools}</div>' if tools else '')+'<div class="ds-table-wrap" id="tb"></div><div class="ds-tfoot" id="ft"></div></section>'
-page('Needs','Needs attention','Needs attention',[head('Needs attention','',[find('Search SE'),*flt('City','Dark store','Time left')]),full('SEs')])
+page('Needs','Needs attention','Needs attention',[head('Needs attention','',[find('Search SE'),*flt('City','Dark store','SE','Time left')]),full('SEs')])
 # one SE who needs the CM: only what matters for this problem (user, 29 Dec 2026). P.Case fills it; Case.html#Name
 page('Case','Needs attention, one SE','Needs attention',[crumb(('Needs attention','Needs.dc.html'),('<span id="cn"></span>','')),'<div class="ds-head" id="cp"></div><div class="ds-grid-12"><div class="wf-stack wf-s8" id="cl"></div><div class="wf-stack wf-s4" id="cr"></div></div>'])
-page('Decisions','Decisions','Decisions',[head('Decisions','',[find('Search requests'),*flt('City','Dark store','Requested by','Type','Time left')]),full('Requests')])
+page('Decisions','Decisions','Decisions',[head('Decisions','',[find('Search requests'),*flt('City','Dark store','SE','Requested by','Type','Time left')]),full('Requests')])
 # one decision: a page for each kind of request, and the only place to decide it (user, 29 Dec 2026). P.Decision fills it; Decision.html#key
 page('Decision','Decisions, one request','Decisions',[crumb(('Decisions','Decisions.dc.html'),('<span id="cn"></span>','')),'<div class="ds-head" id="cp"></div><div class="ds-grid-12"><div class="wf-stack wf-s8" id="cl"></div><div class="wf-stack wf-s4" id="cr"></div></div>'])
 # the four KPIs of the old dashboard's Nudges page; the last two are buttons that filter the list (user, 29 Dec 2026)
