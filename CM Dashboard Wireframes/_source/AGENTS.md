@@ -210,6 +210,16 @@ UI fixes waiting for that thread:
 - The health score's 13 parts and their weights are the defaults (user, 29 Dec 2026). They can be changed in Settings › Health score (`SettingsHealth.html`, `P.SettingsHealth`; user, 30 Dec 2026): each part on or off, and its weight; the total must be 100% to save. `weights()` in `pages/wf.js` gives them to the SE page. Each part says what it is based on in 4 or 5 words. Ask the client who may change them. The gauge is `.ds-gauge` in the design system (approved 27 Dec 2026).
 
 
+## Targets & incentives (user, 30 Dec 2026)
+
+- Three tabs: Daily targets (opens first), Monthly targets, Payouts. The SEs tab with a card for each SE is gone; My Team has the gate column and its Locked / Unlocked filter.
+- Daily targets: "Add a daily target" is on this tab only. Two cards, "Today’s targets" and "Coming days" (with the VP's approval). The CM sets them, the VP approves.
+- Monthly targets: "Team targets" (five), then "Cohort gates". Both are set centrally, so the CM can only view them.
+- A daily target or a cohort opens a side sheet with its SEs, how far each one is, and Nudge for those behind. Nobody on leave can be nudged. The gate comes from `WF.gate`, today's daily targets from `WF.daily`.
+- The form also has Partnr products, and a brand or product type (client, 24 Dec 2026), with an amount in rupees. The list comes from Products (`PRD`, filled in by `gen.py`).
+- Left out until the client confirms: the beat plan as a gate (80% was only mentioned), and at least two SEs for a daily target.
+- Links: `Targets.html#monthly`, `#payouts`; anything else opens Daily targets.
+
 ## One target per SE (user, 29 Dec 2026)
 
 An SE has one November target for each number, the same on My Team, Targets & incentives and the SE's own page. On the 24 Dec call the client described incentives as built on the SE's targets (1:20) and named only the daily incentive as a different, higher amount (1:21).

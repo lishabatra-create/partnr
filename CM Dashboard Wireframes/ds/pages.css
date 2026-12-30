@@ -464,6 +464,11 @@
 /* small layout helpers used by the page scripts */
 #c .pg-nowrap { flex-wrap: nowrap; }
 #c .pg-top { align-items: flex-start; }
+/* Targets: how many of a group are done, the number over its bar */
+#c .pg-part { display: flex; flex-direction: column; gap: var(--space-6); max-width: 140px; }
+#c .t.pg-fix { table-layout: fixed; }
+#c .pg-headrow > .ds-head__text { display: flex; flex-direction: column; justify-content: center; min-height: var(--size-control); }  /* the tabs stay put when a tab has no button */
+#c .sg.pg-own { align-self: flex-start; }
 #c .pg-who { display: flex; gap: var(--space-12); min-width: 0; }
 #c .pg-meta { gap: var(--space-2) var(--space-8); }
 #c .pg-stack4, #c .pg-stack8, #c .pg-stack12 { display: flex; flex-direction: column; }
