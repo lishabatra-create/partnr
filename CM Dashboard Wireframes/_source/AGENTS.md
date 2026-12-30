@@ -216,7 +216,8 @@ UI fixes waiting for that thread:
 - Daily targets: "Add a daily target" is on this tab only. Two cards, "Today’s targets" and "Coming days" (with the VP's approval). The CM sets them, the VP approves.
 - Monthly targets: "Team targets" (five), then "Cohort gates". Both are set centrally, so the CM can only view them.
 - A daily target or a cohort opens a side sheet with its SEs, how far each one is, and Nudge for those behind. Nobody on leave can be nudged. The gate comes from `WF.gate`, today's daily targets from `WF.daily`.
-- The form also has Partnr products, and a brand or product type (client, 24 Dec 2026), with an amount in rupees. The list comes from Products (`PRD`, filled in by `gen.py`).
+- The form also has Partnr products, and a brand, a product type or both (client, 24 Dec 2026), with an amount in rupees. The lists come from Products (`PRD`, filled in by `gen.py`), and each shows only what goes with the other.
+- From the client's own Salestrack tool (user, 30 Dec 2026): the goal "Get orders", with an optional brand, product type and "Smallest order that counts"; up to 3 levels (their "slabs"), each asking for more and paying more, where only the highest reached is paid; and how many of the chosen SEs did this much yesterday (`yday`, `yv`). Levels are off when each SE has a different target. Left out: period, payout basis, payout unit, program name, pasting phone numbers. Monthly programs are set above the CM (client, 13 Nov 2026).
 - Left out until the client confirms: the beat plan as a gate (80% was only mentioned), and at least two SEs for a daily target.
 - Links: `Targets.html#monthly`, `#payouts`; anything else opens Daily targets.
 
