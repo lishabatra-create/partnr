@@ -159,8 +159,8 @@ def sheet(t,sub,body,foot='',close='BeatCalendar',back='',who=''):  # who: the S
 def sec(t,body):return f'<div class="ds-sec"><span class="ds-sec__title">{t}</span><div class="ds-sec__card">{body}</div></div>'
 def fsec(t,body):return f'<section class="ds-card" data-sec><div class="ds-card__head"><div><h2 class="ds-card__title">{t}</h2></div></div>{body}</section>'
 # Call mix, Change calls and Set focus are pages of their own, not side sheets (user, 30 Dec 2026). Breadcrumb: Beat Plans / Calendar / the page, with no day (user, 30 Dec 2026)
-def form(t,sub,bk,left,right,foot):
-    return [crumb(('Beat Plans','BeatLive.dc.html'),('Calendar','BeatCalendar.dc.html'),(t,'')),head(t,sub),f'<div class="wf-form" data-back="{bk}.dc.html">'+cols(left,right,7)+f'<div class="ds-ov-foot">{foot}</div></div>']
+def form(t,sub,bk,left,right,foot,tab=('Calendar','BeatCalendar')):
+    return [crumb(('Beat Plans','BeatLive.dc.html'),(tab[0],tab[1]+'.dc.html'),(t,'')),head(t,sub),f'<div class="wf-form" data-back="{bk}.dc.html">'+cols(left,right,7)+f'<div class="ds-ov-foot">{foot}</div></div>']
 def ffoot(rm,go_,bk):return '<span class="note">No approval needed; the VP is notified.</span>'+(bigbtn(rm,0,bk+'.dc.html') if rm else '')+bigbtn('Cancel',0,bk+'.dc.html')+bigbtn(go_,1,bk+'.dc.html')
 def kv(*pairs):return ''.join(f'<div class="ds-kv"><span>{a}</span><b>{b}</b></div>' for a,b in pairs)
 def choices(items):  # (title, line, on, disabled-tag)
@@ -349,7 +349,7 @@ LIVEB=[head('Beat Plans','',FLC),bt(0),
  # tabs with My Team's names, a search, and List / Map left of the button (user, 29 Dec 2026; it was three groups that open and close). P.BeatLive in pages/wf.js fills the tabs and shows Status only under All
  card('SE progress','<div class="ds-tabs pg-bands" id="lt" role="tablist" aria-label="Pace"></div>'+table([('SE',19),('Visits',9),('Calls',9),('Orders',8),('Last activity',10),('Status',12),('Needs attention',21),('',12)],
  [pace(x,'r') for x in FAR]+[pace(x,'y') for x in SLI]+[('SCHED','')],1040,ra=[f'data-se="{x[0]}" data-b="r"' for x in FARD]+[f'data-se="{x[0]}" data-b="y"' for x in SLIS]+['']),
- f'<label class="ds-search wf-find">{ic("search")}<input class="ds-input" id="lq" type="search" placeholder="Search SE" aria-label="Search SE"></label>'+chip('Cohort: All',1)+chip('Needs attention: All',1)+'<div class="ds-seg" id="view" role="group" aria-label="View"><button type="button" aria-pressed="true">List</button><button type="button" aria-pressed="false">Map</button></div>'+btn('Add extra calls',0,'BeatExtra.dc.html'),'',id='live')]
+ f'<label class="ds-search wf-find">{ic("search")}<input class="ds-input" id="lq" type="search" placeholder="Search SE" aria-label="Search SE"></label>'+chip('Cohort: All',1)+chip('Needs attention: All',1)+'<div class="ds-seg" id="view" role="group" aria-label="View"><button type="button" aria-pressed="true">List</button><button type="button" aria-pressed="false">Map</button></div>'+btn('Add calls for today',0,'BeatExtra.dc.html'),'',id='live')]
 page('BeatLive','Beat Plans, live','Beat Plans',LIVEB)
 # ---- calendar data: store -> [(SE, visits, calls)] for Wed 11 Nov
 # (SE, dark store, visits, calls) for all 48 SEs, from the shared list in roster.json
@@ -486,7 +486,7 @@ ov=fit([12]*17,533-sum(v for v,_ in KN.values()),10,14);oc2=fit([8]*17,402-sum(c
 KN.update({a[0]:(v,c) for a,v,c in zip(OT,ov,oc2)})
 D10=srt([(n,s,*KN[n],kt(n,0)) for n,s,_,_ in AL if n not in LV])
 assert sum(x[2] for x in D10)==533 and sum(x[3] for x in D10)==402
-page('BeatCalToday','Beat Plans, calendar, today','Beat Plans',cal(0,'Tue, 10 Nov','BeatCalDone','BeatCalDay',[chl([[two('Partnr push','Focus, daily incentive'),'Visits and calls','Orange cohort, 11 SEs','<b class="t-body-strong">4 of 11</b> SEs reached it so far'],[two('No Partnr this month','Extra calls: ordered in the last 30 days'),'20 extra calls','4 SEs','<b class="t-body-strong">8 of 20</b> called, 3 orders']],0),card('Plans by SE',dt(D10,'Key targets'),'','Visits 533 and calls 402, for 46 SEs. On leave: 2.',id='ses')],[mu('Today’s plan is locked'),bigbtn('Add extra calls',0,'BeatExtra.dc.html')]))
+page('BeatCalToday','Beat Plans, calendar, today','Beat Plans',cal(0,'Tue, 10 Nov','BeatCalDone','BeatCalDay',[chl([[two('Partnr push','Focus, daily incentive'),'Visits and calls','Orange cohort, 11 SEs','<b class="t-body-strong">4 of 11</b> SEs reached it so far'],[two('No Partnr this month','Extra calls: ordered in the last 30 days'),'20 extra calls','4 SEs','<b class="t-body-strong">8 of 20</b> called, 3 orders']],0),card('Plans by SE',dt(D10,'Key targets'),'','Visits 533 and calls 402, for 46 SEs. On leave: 2.',id='ses')],[mu('Today’s plan is locked'),bigbtn('Add calls for today',0,'BeatExtra.dc.html')]))
 AM=[a for a in AL if a[0]!='Rakesh Yadav']
 dv=fit([RN.randint(8,12) for _ in AM],461,6,13);dc=fit([RN.randint(5,10) for _ in AM],352,4,11);do=[RN.randint(3,9) for _ in AM]
 D9=srt([(n,s,v,c,f'{o}') for (n,s,_,_),v,c,o in zip(AM,dv,dc,do)])
@@ -550,12 +550,11 @@ P11=[(n,p,str(CN[n]),f'{round(CN[n]*.8)} of {m} matching') for n,p,m in [('Neha 
 assert {x[0] for x in P11}==set(WB)
 chc('BeatChangeEdit','Edit a call change',1,'Wednesday, 11 November','Over 60 days ago','2 or more','Anything','10 SEs selected',214,'60-day win-back',note('<b>2 of these 10 SEs have a focus on this day: First orders day.</b> This change decides 80% of their calls. The focus still shapes their visits and other calls. <a href="BeatEdit.dc.html" class="t-body-strong" style="color:var(--color-text-brand)">See focus</a>',1),P11,'BeatCalDay')
 chc('BeatChangeSE','Change calls for one SE',0,'Wednesday, 11 November','Over 45 days ago','Any','Brake parts','Neha Verma',11,'Brake parts for Neha',note('<b>Neha is already in a call change on this day: 60-day win-back.</b> Applying this replaces it for Neha only.',1),[('Neha Verma','Okhla','10','8 of 11 matching')],'BeatCalDay')
-# extra calls today: a side sheet over Live (forms live in sheets, not inline in cards)
+# Add calls for today: a page of its own, opened from Live. The title is the one place that says the day (user, 30 Dec 2026)
 XS=[(n,p,'5',f'5 of {m} matching') for n,p,m in [('Sachin Tomar','Udyog Vihar',17),('Mohit Lamba','Gurgaon Sector 14',15),('Karan Verma','Gurgaon Sector 14',18),('Kiran Bhatt','Okhla',14),('Pankaj Negi','Okhla',16),('Rohan Mehra','Okhla',16)]]
-page('BeatExtra','Beat Plans, send extra calls today','Beat Plans',LIVEB+[sheet('Add extra calls','On top of today’s plan, which stays the same',
- sec('Which day?',kv(('Day','Today, Tuesday 10 November'),('Coming days','<a href="BeatCalendar.dc.html" style="color:var(--color-text-brand)">Change calls in Calendar</a>')))+  # today only, and the form says so (user, 30 Dec 2026)
- custsec('Under 30 days ago','2 or more','Partnr: not this month',96)+sec('Which SEs?',f'<div class="wf-row" style="gap:var(--space-16)">{field("SEs","6 of 48 selected")}{field("Calls for each SE","5")}</div>'+mu('Each SE gets only their own customers, and none already in today’s plan.'))+sec('Who gets them: 30 extra calls, 5 for each SE',table([('SE',50),('Calls',14),('Customers',36)],who(XS))),
- '<span class="note">No approval needed; the VP is notified.</span>'+bigbtn('Send 30 extra calls',1,'BeatLive.dc.html'),'BeatLive')])
+page('BeatExtra','Add calls for today','Beat Plans',form('Add calls for today','Tuesday, 10 November. On top of the plan, which stays the same.','BeatLive',
+ custsec('Under 30 days ago','2 or more','Partnr: not this month',96,fsec)+fsec('SEs',f'<div class="wf-row" style="gap:var(--space-16)">{field("SEs","6 of 48 selected")}{field("Calls for each SE","5")}</div>'+mu('Each SE gets only their own customers, and none already in today’s plan.')),
+ fsec('Who gets them: 30 extra calls',table([('SE',48),('Calls',16),('Customers',36)],who(XS))),ffoot('','Send 30 extra calls','BeatLive'),('Live','BeatLive')))
 # The numbers and rows here are filled in by P.BeatResults in pages/wf.js, from each SE's own figures (se-periods.json).
 VFIND=f'<label class="ds-search">{ic("search")}<input class="ds-input" type="search" placeholder="Search by name" aria-label="Search customers or SEs"></label>'
 VPG=lambda t,i:f'<button type="button" class="ds-btn ds-btn--sm" style="width:var(--size-control-sm);padding:0" aria-label="{t}">{ic(i)}</button>'
@@ -755,7 +754,7 @@ NT={'Sales':'Only sales: how much and who sold it. Targets and pace are on Targe
 'MyTeam':'The earlier design, brought back on 27 Dec 2026. The filters work, and every SE opens their own page.\n\nThe Cohort filter only narrows the list. There are no cohort numbers for the CM.\n\nQualifying orders are those of ₹1,500 or more, the same as on the SE’s page.',
 'Roster':'Opens from Roster on My Team. Edit changes one SE’s day off, for every week until the CM changes it, or for this week only. Beat Plans, Calendar and Attendance follow.\n\nThe roster is uploaded weekly for now.',
 'SE':'Opens for all 48 SEs. Neha Verma is written in full; the others use their own figures from the shared list, with made-up visits, calls and orders that add up to them.\n\nThe health score is back from the old prototype: the client’s 13 parts, with a type label such as Closer or Steady.',
-'BeatExtra':'Opens from “Add extra calls” above the list on Live. Once sent, the list shows in “Extra calls today” on Live and on today in the calendar. Extra calls replace the screenshots CMs send SEs today. Today’s plan does not change. The VP is notified, with no approval.\n\nTo confirm: the client has not seen the extra calls idea yet. Is there a limit per SE per day?',
+'BeatExtra':'Opens from “Add calls for today” above the list on Live. Once sent, the list shows in “Extra calls today” on Live and on today in the calendar. Extra calls replace the screenshots CMs send SEs today. Today’s plan does not change. The VP is notified, with no approval.\n\nTo confirm: the client has not seen the extra calls idea yet. Is there a limit per SE per day?',
 'BeatConfigNext':'A page of its own. Opens from the Call mix button; Cancel goes back to the day. Starts from the system mix; the CM changes the percentages for one day, for all SEs or a chosen set. Visits do not change.\n\nIf more than one applies, the order is: call changes first, then the day’s focus, then this mix.\n\nAn SE can have only one mix a day. If a chosen SE already has one, the page says so and the new mix replaces it for them.\n\nTo confirm: does the mix cover only calls, or visits too? We read the call as calls only. The four types and their percentages are examples.',
 'BeatConfig':'Opens from “Edit” in Your changes. Each set of SEs with its own mix is one entry there, the same as a focus or a call change.',
 'BeatCalendar':'The second tab. It replaces “Your changes” and the calendar side sheet, so there is one place for coming days.\n\nBlue shows what the CM changed. Unchanged days stay plain.\n\nEvery planned day opens.',
