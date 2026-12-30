@@ -27,9 +27,9 @@ const vt=(x,k,f=String)=>{const [a,b]=fig(x,k);if(!b)return '<span class="t-smal
 const who=x=>`<div class="ds-person"><span class="ds-avatar ds-avatar--sm" ${WF.ring(x.name)}>${x.name.split(' ').map(w=>w[0]).join('')}</span><div class="ds-cell-2"><b><a class="nm" href="${link(x.name)}">${x.name}</a></b><small>${x.store}</small></div></div>`;
 const toast=WF.toast;
 // the same issues as Home. An SE marked as done has none left to act on (user, 28 Dec 2026)
-SES.forEach(x=>{if(x.home)x.issues=x.home.c=WF.S[x.name].home.c});
+SES.forEach(x=>{x.home=WF.S[x.name].home;if(x.home)x.issues=x.home.c});
 const done=x=>WF.gone.has(x.name),left=x=>done(x)?[]:x.issues,has=re=>x=>left(x).some(i=>re.test(i[0]));
-const kinds=[['Not checked in',x=>x.status==='out'||x.status==='absent'],['No activity',has(/^No activity/)],['Visits behind',has(/^Visits \d/)],['Calls behind',has(/^Calls \d/)],['Suspicious activity',has(/(in|under) 5 minutes/)],['Promise missed',has(/^Promises? missed/)],['Complaint not logged',has(/^Complaints? not logged/)],['On leave',x=>x.status==='leave'],['None',x=>!left(x).length]];
+const kinds=[['Not checked in',x=>x.status==='out'||x.status==='absent'],['No activity',has(/^No activity/)],['Visits behind',has(/^Visits \d/)],['Calls behind',has(/^Calls \d/)],['Suspicious activity',has(/(in|under) 5 minutes|usual orders missed/)],['Promise missed',has(/^Promises? missed/)],['Complaint not logged',has(/^Complaints? not logged/)],['On leave',x=>x.status==='leave'],['None',x=>!left(x).length]];
 // every issue shows, the most urgent first (user, 29 Dec 2026; it was one with "+2 more"). The whole row opens the SE's page, never the page about an issue (user, 29 Dec 2026)
 const iss2=x=>{const I=left(x);if(!I.length)return `<span class="t-small">${done(x)?'Done today':'None'}</span>`;if(x.status==='leave')return tag(I[0][0],I[0][1]);
   return `<span class="pg-issues">${I.map(m=>tag(m[0],m[1])).join('')}</span>`};

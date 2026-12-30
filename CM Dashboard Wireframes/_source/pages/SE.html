@@ -77,7 +77,7 @@ const two=(a,b)=>`<span class="b">${a}</span><div class="mu sm">${b}</div>`,yn=x
 /*SES*/
 // ---- Which SE: SE.html#Name, or SE.html#Name/performance to open a tab. Neha Verma is the fully written example;
 // ---- the other 47 are built below from roster.json, so their numbers match My Team.
-const X=SES.find(x=>x.name===decodeURIComponent(location.hash.slice(1)).split('/')[0])||SES[0],XI=SES.indexOf(X),NEHA=X.name==='Neha Verma',F=X.name.split(' ')[0];if(X.home)X.issues=X.home.c=WF.S[X.name].home.c; // the same issues as Home and My Team
+const X=SES.find(x=>x.name===decodeURIComponent(location.hash.slice(1)).split('/')[0])||SES[0],XI=SES.indexOf(X),NEHA=X.name==='Neha Verma',F=X.name.split(' ')[0];X.home=WF.S[X.name].home;if(X.home)X.issues=X.home.c; // the same issues as Home and My Team
 addEventListener('hashchange',()=>location.reload());
 const rs=x=>x>=100?'₹'+Number((x/100).toFixed(2))+' L':x?'₹'+(x>=10?Math.round(x):x.toFixed(1))+' K':'₹0',ct=x=>String(x),inr=n=>'₹'+n.toLocaleString('en-IN');
 const h=k=>{let a=2166136261;for(const c of X.name+k)a=Math.imul(a^c.charCodeAt(0),16777619);a^=a>>>13;a=Math.imul(a,1274126177);return ((a^a>>>16)>>>0)/4294967296};
