@@ -24,8 +24,6 @@
 /* .ds-page already puts 24 below .ds-head; the system wants 24 in all */
 #c .ds-head { padding-bottom: 0; }
 #c .ds-head h1 + p { margin-top: var(--space-6); }   /* the line under the page title, 6 below it (user, 28 Dec 2026) */
-#c .ds-crumb { padding-top: var(--space-16); }
-#c .ds-crumb + .ds-head { margin-top: calc(-1 * var(--space-24)); }   /* the header keeps its own 28 above */
 /* line tags under a page title (Products: out of stock), 8 below like the profile header */
 #c .pg-head-tags { display: flex; flex-wrap: wrap; gap: var(--space-8); margin-top: var(--space-8); }
 /* profile header: a sub-line under a fact value, and a fact that holds a bar */

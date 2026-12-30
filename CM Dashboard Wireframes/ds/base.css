@@ -55,7 +55,11 @@ h1, h2, h3, h4, p { margin: 0; }
 .ds-main { min-width: 0; padding: 0 var(--space-24) var(--space-40); }
 .ds-page { display: flex; flex-direction: column; gap: var(--space-16); }      /* cards 16 apart down the page, the same as side by side (28 Dec) */
 .ds-page :is(.ds-head, .ds-crumb), .ds-page > .ds-tabs { margin-bottom: var(--space-8); }  /* 16 + 8: the page header and tabs keep 24 below them */
+/* a page with a breadcrumb: the same 32 above the breadcrumb, under it, and under the page header (user, 30 Dec 2026) */
+.ds-page .ds-crumb:not(.pg-path) { padding-top: calc(2 * var(--space-16)); margin-bottom: var(--space-16); }
+.ds-page .ds-crumb:not(.pg-path) + .ds-head { padding-top: 0; margin-bottom: var(--space-16); }
 .ds-page > .ds-profile + .ds-tabs { margin-top: var(--space-8); }
+.ds-page > .ds-crumb + .ds-profile + .ds-tabs { margin-top: var(--space-16); }
 .ds-grid-12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-16); align-items: stretch; } /* cards 16 apart */
 .ds-grid-12 > .span-6 { grid-column: span 6; }
 .ds-pair  { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-16); align-items: stretch; }

@@ -218,3 +218,10 @@ th[aria-sort="other"] { color: var(--color-text-brand); }
 /* From your VP on Nudges: the same cards as Decisions on Home, side by side */
 .wf-vp { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
 .wf-vp .wf-case { justify-content: space-between; }
+
+/* one decision: what the app recorded, with a second line under a record; the total after a reassign (user, 30 Dec 2026) */
+.wf-recs .ds-kv > b > small { display: block; font: var(--text-small); color: var(--color-text-secondary); }
+.wf-recs + .ds-note { margin-top: 0; }
+.wf-after { color: var(--color-text-brand); }
+.wf-rec { margin-top: var(--space-4); white-space: nowrap; }
+.ds-photo__frame > img:is([src*='photo-profile'], [src*='photo-checkin']) { object-fit: contain; }  /* a selfie is taller than the frame: show all of it */
