@@ -352,3 +352,4 @@ This git repo is local only. Don't add a remote or publish it without asking.
 - Broadcast to SEs (client, 24 Dec; user, 30 Dec 2026) is in Quick actions, after Nudge SEs: Send to All SEs, City or Dark store. SEs on leave are left out. Its topics and messages are set centrally (`CAST` in `pages/wf.js`), our own wording. In the log it is one nudge per SE, sent by the CM.
 - A CM may change whether a day counts (user, 30 Dec 2026): Mark leave or absent, and the absent-day dispute, stay. No complaint type goes to HR.
 - Reassigning customers: the CM decides alone for now. If the client confirms it needs the VP, the button after picking the SEs becomes "Send for VP approval" (user, 30 Dec 2026).
+- Dropdowns, every page (user, 30 Dec 2026): what opens under a form field is exactly as wide as the field. A filter menu that would pass the right edge of the page lines up with the right end of its button (`drop` in `pages/wf.js`).

@@ -77,9 +77,10 @@ const go = (p, h, m) => { if (m) mem('toast', m); const t = url(p, h); if (PAGE 
 let menu = null;
 const shutMenu = f => { if (!menu) return; const m = menu; menu = null; m.el.remove(); m.at.setAttribute('aria-expanded', 'false'); if (f) m.at.focus({ preventScroll: true }) };
 function drop(at, el, { right, up, w } = {}) {
+  w = w || at.matches('.ds-select'); // what opens under a form field is as wide as the field, end to end (user, 30 Dec 2026)
   shutMenu(); el.classList.add('wf-drop'); document.body.append(el); const fixed = at.closest('.ds-scrim,.ds-sheet,.ds-side,.ds-top'); el.style.position = fixed ? 'fixed' : 'absolute';
   // the menu stays on its field when the window changes size or the pop-up scrolls (user, 29 Dec 2026)
-  const place = () => { const r = at.getBoundingClientRect(); if (w && el.style.width !== 'auto') el.style.width = r.width + 'px'; const x = right ? r.right - el.offsetWidth : r.left, H = el.offsetHeight, over = r.bottom + 4 + H > innerHeight && r.top - H - 4 > 0;
+  const place = () => { const r = at.getBoundingClientRect(); if (w && el.style.width !== 'auto') el.style.width = r.width + 'px'; const x = right || r.left + el.offsetWidth > document.documentElement.clientWidth - 24 /* past the page's right edge: line up with the right end of its button instead (user, 30 Dec 2026) */ ? r.right - el.offsetWidth : r.left, H = el.offsetHeight, over = r.bottom + 4 + H > innerHeight && r.top - H - 4 > 0;
     el.style.left = Math.max(8, Math.min(x, innerWidth - el.offsetWidth - 8)) + (fixed ? 0 : scrollX) + 'px'; el.style.top = (up || over ? r.top - H - 4 : r.bottom + 4) + (fixed ? 0 : scrollY) + 'px' };
   place(); at.setAttribute('aria-expanded', 'true'); menu = { el, at, place };
 }
@@ -139,7 +140,7 @@ function pickWeek(at, cur, cb) {
     $$('[data-m]', el).forEach(b => b.onclick = () => { const k = b.dataset.m, t = new Date(y, m + +k, 1); y = t.getFullYear(); m = t.getMonth(); draw(); const x = $(`[data-m="${k}"]`, el); (x.disabled ? $('[data-m="1"]', el) : x).focus({ preventScroll: true }) });
     $$('[data-d]', el).forEach(b => { const d = new Date(b.dataset.d + 'T00:00'); b.onclick = () => { shutMenu(1); cb(monday(d)) };
       b.onkeydown = e => { const k = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key], t = add(d, k || 0); if (!k) return; e.preventDefault(); if (t < min) return; y = t.getFullYear(); m = t.getMonth(); draw(); day(t).focus({ preventScroll: true }) } }) };
-  draw(); drop(at, el); day(cur)?.focus({ preventScroll: true });
+  draw(); drop(at, el, { w: 1 }); day(cur)?.focus({ preventScroll: true });
 }
 /* One day from the same small calendar (user, 30 Dec 2026). Only the days from min to max can be picked */
 function pickDay(at, cur, min, max, cb) {
@@ -150,7 +151,7 @@ function pickDay(at, cur, min, max, cb) {
     $$('[data-m]', el).forEach(b => b.onclick = () => { const k = b.dataset.m, t = new Date(y, m + +k, 1); y = t.getFullYear(); m = t.getMonth(); draw(); const x = $(`[data-m="${k}"]`, el); (x.disabled ? $(`[data-m="${-k}"]`, el) : x).focus({ preventScroll: true }) });
     $$('[data-d]', el).forEach(b => { const d = new Date(b.dataset.d + 'T00:00'); b.onclick = () => { shutMenu(1); cb(d) };
       b.onkeydown = e => { const k = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key], t = add(d, k || 0); if (!k) return; e.preventDefault(); if (t < min || t > max) return; if (t.getMonth() !== m) { y = t.getFullYear(); m = t.getMonth(); draw() } day(t).focus({ preventScroll: true }) } }) };
-  draw(); drop(at, el); (day(cur) || el).focus({ preventScroll: true });
+  draw(); drop(at, el, { w: 1 }); (day(cur) || el).focus({ preventScroll: true });
 }
 /* One day or a range from the same small calendar (user, 30 Dec 2026): the first click is one day, the second makes it a range. "All of October" takes the month. A dot marks a day that has something.
    R is [from, to] as Dates, or null for all dates; has: the days with a dot, as 2026-11-09. Months run from the first dot to today. */
