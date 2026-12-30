@@ -573,8 +573,8 @@
 #c .pg-split { display: flex; gap: var(--space-2); height: var(--size-split); margin-bottom: var(--space-12); border-radius: var(--radius-bar); overflow: hidden; }
 #c .pg-key { display: inline-flex; align-items: center; gap: var(--space-8); }
 #c .pg-key > i { flex: none; width: var(--size-mark); height: var(--size-mark); border-radius: var(--radius-bar); }
-/* SE, Customers: search and Filters together on the left, sort on the right */
-#c .pg-find__l { flex: 1; min-width: 0; } #c .pg-find__l .ds-search { flex: 0 1 280px; } #c .pg-find .ds-chip[hidden] { display: none; }
+/* SE, Customers: search, Filters and sort together on the right (user, 30 Dec 2026) */
+#c .pg-find { justify-content: flex-end; } #c .pg-find__l { flex: 0 1 auto; flex-wrap: nowrap; min-width: 0; } #c .pg-find__l .ds-search { flex: 0 1 280px; width: 280px; } #c .pg-find .ds-chip[hidden] { display: none; }
 #c .pg-cust { min-width: 960px; }
 @media (max-width: 640px) { #c .pg-find__l { flex: 1 0 100%; flex-wrap: nowrap; } #c .pg-find__l .ds-search { flex: 1 1 0; min-width: 0; } }
 #c #cp { align-items: center; }

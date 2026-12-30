@@ -351,7 +351,7 @@ LIVEB=[head('Beat Plans','',FLC),bt(0),
  # tabs with My Team's names, a search, and List / Map (user, 29 Dec 2026; it was three groups that open and close). P.BeatLive in pages/wf.js fills the tabs and shows Status only under All
  card('SE progress','<div class="ds-tabs pg-bands" id="lt" role="tablist" aria-label="Pace"></div>'+table([('SE',19),('Visits',9),('Calls',9),('Orders',8),('Last activity',10),('Status',12),('Needs attention',21),('',12)],
  [pace(x,'r') for x in FAR]+[pace(x,'y') for x in SLI]+[('SCHED','')],1040,ra=[f'data-se="{x[0]}" data-b="r"' for x in FARD]+[f'data-se="{x[0]}" data-b="y"' for x in SLIS]+['']),
- f'<label class="ds-search wf-find">{ic("search")}<input class="ds-input" id="lq" type="search" placeholder="Search SE" aria-label="Search SE"></label>'+chip('Cohort: All',1)+chip('Needs attention: All',1)+'<div class="ds-seg" id="view" role="group" aria-label="View"><button type="button" aria-pressed="true">List</button><button type="button" aria-pressed="false">Map</button></div>','',id='live')]
+ f'<label class="ds-search wf-find">{ic("search")}<input class="ds-input" id="lq" type="search" placeholder="Search SE" aria-label="Search SE"></label>'+chip('Cohort: All')+chip('Needs attention: All')+'<div class="ds-seg" id="view" role="group" aria-label="View"><button type="button" aria-pressed="true">List</button><button type="button" aria-pressed="false">Map</button></div>','',id='live')]
 page('BeatLive','Beat Plans, live','Beat Plans',LIVEB)
 # ---- calendar data: store -> [(SE, visits, calls)] for Wed 11 Nov
 # (SE, dark store, visits, calls) for all 48 SEs, from the shared list in roster.json
