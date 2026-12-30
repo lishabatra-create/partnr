@@ -18,10 +18,10 @@ Source: the three meeting transcripts of 30 Dec (M1, M2, M3, with the time in br
 ## 2. Photos
 | # | Change the client wants | Today in the app | Effort |
 |---|---|---|---|
-| 8 | Remove the "Use photo" step: taking the photo is enough (M1 03:20, 04:43) | Retake / Use photo appears after each photo | Low |
-| 9 | Let the SE remove a photo taken by mistake (M1 16:06) | Only Retake | Low |
-| 10 | Up to 3 optional photos for Around the garage, to capture all the bikes (M1 15:00 to 16:06) | One photo | Medium |
-| 11 | AI photo checks to follow the client's guidelines: real shop, shop board behind, bikes counted (M1 06:53 to 08:46, 16:31) | Checks exist for face, board, bikes, blur, dark and reused photos. Match them to the guidelines when they arrive | Low |
+| 8 | **Built 30 Dec.** Remove the "Use photo" step: taking the photo is enough (M1 03:20, 04:43) | Retake / Use photo appears after each photo | Low |
+| 9 | **Built 30 Dec.** Let the SE remove a photo taken by mistake (M1 16:06) | Only Retake | Low |
+| 10 | **Built 30 Dec.** Up to 3 optional photos for Around the garage, to capture all the bikes (M1 15:00 to 16:06) | One photo | Medium |
+| 11 | **Built 30 Dec.** AI photo checks to follow the client's guidelines: real shop, shop board behind, bikes counted (M1 06:53 to 08:46, 16:31) | Checks exist for face, board, bikes, blur, dark and reused photos. Match them to the guidelines when they arrive | Low |
 
 ## 3. Part requests and not in stock
 **Built 30 Dec (12 to 17), not published. Sample lists until the client sends the real ones.**
@@ -38,17 +38,17 @@ Source: the three meeting transcripts of 30 Dec (M1, M2, M3, with the time in br
 ## 4. Coins (new)
 | # | Change the client wants | Today in the app | Effort |
 |---|---|---|---|
-| 18 | Coin balance on the mechanic profile: total, the two coin types, how much can be used on an order, expiry. Similar to the coin wallet in the Partnr app (M1 25:14 to 29:21) | Nothing | High |
-| 19 | Show coins during the visit too, as a reason to order now, e.g. coins that expire today (M1 26:04, 28:43, 29:21) | Nothing | Medium |
-| 20 | Sort or filter mechanics by coin balance, highest first (M1 30:13 to 30:47) | Not a sort option | Low |
+| 18 | **Built 30 Dec.** Coin balance on the mechanic profile: total, the two coin types, how much can be used on an order, expiry. Similar to the coin wallet in the Partnr app (M1 25:14 to 29:21) | Nothing | High |
+| 19 | **Built 30 Dec in the pre-visit and pre-call briefs, not on Visit in progress.** Show coins during the visit too, as a reason to order now, e.g. coins that expire today (M1 26:04, 28:43, 29:21) | Nothing | Medium |
+| 20 | **Built 30 Dec.** Sort or filter mechanics by coin balance, highest first (M1 30:13 to 30:47) | Not a sort option | Low |
 
 Information only: coins are redeemed in the mechanic's own Partnr app, never in an order the SE places (M1 29:08, 29:36). Sources: spin the wheel (72 hours), scanning Partnr products, KYC bonus, order cashback. Type A can be used in full; type B only up to a share of the order value.
 
 ## 5. Orders
 | # | Change the client wants | Today in the app | Effort |
 |---|---|---|---|
-| 21 | Split orders: after ordering, show that the order comes in parts from different dark stores (M1 31:11 to 31:48) | One order, one delivery, one timeline | High |
-| 22 | Product list and product page show the matching delivery time per product (M1 32:00) | Every product shows the same Quick "2 hrs" or Bulk "24 hrs" | Medium |
+| 21 | **Built 30 Dec.** Split orders: after ordering, show that the order comes in parts from different dark stores (M1 31:11 to 31:48) | One order, one delivery, one timeline | High |
+| 22 | **Built 30 Dec.** Product list and product page show the matching delivery time per product (M1 32:00) | Every product shows the same Quick "2 hrs" or Bulk "24 hrs" | Medium |
 
 ## 6. Report issue
 | # | Change the client wants | Today in the app | Effort |
@@ -61,10 +61,10 @@ Information only: coins are redeemed in the mechanic's own Partnr app, never in 
 ## 7. Check-in and location
 | # | Change the client wants | Today in the app | Effort |
 |---|---|---|---|
-| 27 | Shop closed is a visit outcome: check in by location first, then record it as closed (M1 35:26 to 36:00) | "Workshop is closed" is a reason for not checking in | Medium |
-| 28 | "Can't check in" only for a wrong saved location (M1 37:02, 37:16) | Four reasons | Low |
-| 29 | Limit how often a location can be changed, to stop misuse (M1 40:15 to 41:01) | No limit | Medium |
-| 30 | Use the real check-in distance; the client says it is 50 m now (M1 37:58) | Demo setting is 100 m | Low |
+| 27 | **Built 30 Dec.** Shop closed is a visit outcome: check in by location first, then record it as closed (M1 35:26 to 36:00) | "Workshop is closed" is a reason for not checking in | Medium |
+| 28 | **Built 30 Dec.** "Can't check in" only for a wrong saved location (M1 37:02, 37:16) | Four reasons | Low |
+| 29 | **No design needed (designer, 30 Dec).** Limit how often a location can be changed, to stop misuse (M1 40:15 to 41:01) | No limit | Medium |
+| 30 | **Built 30 Dec.** Use the real check-in distance; the client says it is 50 m now (M1 37:58) | Demo setting is 100 m | Low |
 
 No design change: wrong location can already be reported before check-in with a distance check and photo; CM approval stays for phase 1 (M1 43:03).
 
@@ -78,7 +78,7 @@ No design change: wrong location can already be reported before check-in with a 
 ## 9. General
 | # | Change the client wants | Today in the app | Effort |
 |---|---|---|---|
-| 34 | Replace sample numbers with the real ones (M1 54:47, 55:04) | Sample targets and amounts | Low |
+| 34 | **No design needed (designer, 30 Dec).** Replace sample numbers with the real ones (M1 54:47, 55:04) | Sample targets and amounts | Low |
 
 ## Not decided, or later
 - **A. Did the mechanic open the Partnr app during the visit?** (M1 43:37 to 49:46) Visits with the app open have about 60% chance of an order, against 10%. Ideas: block Finish visit, a 6-digit visit code, matching locations. No choice made; the client's tech team is looking into it. High.

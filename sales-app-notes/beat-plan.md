@@ -1,8 +1,8 @@
 # Beat plan & Visits
-Read `rules.md`, then this page. Layers: fix126–fix139 (yours: fix120, fix121, fix122, fix123, fix124, fix125js).
+Read `rules.md`, then this page. Layers: fix127–fix139 (yours: fix126, fix120, fix121, fix122, fix123, fix124, fix125js).
 **Owns:** Beat plan `#/beat`, check-in, briefs, visit `#/visit`, calls `#/calls/…`, follow-ups. Figma page Beat plan flow 389:2 (Beat plan parts are in 466:3172).
 **Where in the code:** names ending in `121`; follow-up card `Fu121`; follow-up form `SE122Follow`, route `#/followup/new?m=<id>&k=visit|call`, used by the whole app; garage photos `Photo22`; no-summary line `SE121NoSum`; report sent `LocSent121`.
-**Decided:** calls never locked. After a call the SE fills in nothing. Wrong location reported: that visit stops, the plan goes to the next visit or call. Rating is required. 5 short-visit reasons, no "Other".
+**Decided:** calls never locked. After a call the SE fills in nothing. Wrong location reported before check-in: that visit stops, the plan goes to the next visit or call. Rating is required. 5 short-visit reasons, no "Other".
 
 ## To do
 Nothing open.
@@ -27,3 +27,5 @@ fix124 (designer, 23 Dec): Report wrong location form (`vp`) brings back the loc
 
 - 23 Dec (SE-100 demo data): plan types now match order history. Visit m12 Khodiyar first_order → reactivation (last order 69d); calls m16 Vishwakarma and m39 Guru Kripa first_order → repeat (4d / 40d). Stops "FIRST ORDER" + Gold on mechanics who already order.
 - 23 Dec (fix125js, BAD76.reused, SE-19): AI reused-photo check on Finish visit: "Photo used before. AI found this photo in an earlier visit. Take a new one now." Demo: flow 6E "Garage: reused photo" (Finish visit › Photo not accepted: reused photo).
+
+30 Dec (client feedback 8 to 11, 27, 28, 30; layer fix126, fix126js, demo states in fix126js). Check-in is within 50 m. No "Can't check in" in the brief; "Report wrong location" stays only on the failed check-in pop-up (an SE with a wrong pin cannot pass the check). After check-in, Report issue (`SE122Issue`) also has Wrong location (photo, visit continues), Shop closed and Mechanic not at the shop (photo, End visit, saved as the visit result `SE126Res`, hidden once an order is placed). Photos: no "Use photo"; Retake and Delete icons (`Ibs126`) in the visit, order problem and Add mechanic; `Garage126` takes up to 3. New photo states: `window.SE126Photos`. PLACEHOLDER until the client's photo guidelines arrive: all photo check texts, bikes counted. Next free: fix127.
