@@ -316,3 +316,6 @@ tr[aria-selected="true"] > .wf-split__go { color: var(--color-text-brand); } .wf
 .wf-opts > .ds-opt:has(> .meta) > span { white-space: nowrap; } .wf-opts > .ds-opt > .meta { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 /* Change calls: the two types side by side (user, 30 Dec 2026) */
 #how .ds-choices { flex-direction: row; } @media (max-width: 640px) { #how .ds-choices { flex-direction: column; } }
+/* Needs attention, one SE: a row of the list goes to its details, which stop under the top bar */
+#cl > .ds-card { scroll-margin-top: calc(var(--size-topbar) + var(--space-16)); }
+#cl .ds-table:has([data-i]) { min-width: 0; }
