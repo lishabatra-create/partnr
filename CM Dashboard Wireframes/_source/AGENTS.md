@@ -209,7 +209,7 @@ UI fixes waiting for that thread:
 - Every SE opens their own page: `SE.html#Name`, or `SE.html#Name/performance`.
 - The % shown for an SE (Home; no longer at the top of their page) is retail GMV against today's target, not an average of the targets (user, 27 Dec 2026).
 - Drawn by us, not confirmed: the Behind, Slightly behind and On pace groups still come from the average of the five targets (`progress` and `band` in `roster.json`): behind is under 40%, slightly behind 40% to 59% (at 16:00).
-- The health score's 13 parts and their weights are the defaults (user, 29 Dec 2026). They can be changed in Settings › Health score (`SettingsHealth.html`, `P.SettingsHealth`; user, 30 Dec 2026): each part on or off, and its weight; the total must be 100% to save. `weights()` in `pages/wf.js` gives them to the SE page. Each part says what it is based on in 4 or 5 words. Ask the client who may change them. The gauge is `.ds-gauge` in the design system (approved 27 Dec 2026).
+- The health score's 13 parts and their weights are the defaults (user, 29 Dec 2026). They can be changed in Settings › Health score (`SettingsHealth.html`, `P.SettingsHealth`; user, 30 Dec 2026): each part on or off, and its weight; the total must be 100% to save. `weights()` in `pages/wf.js` gives them to the SE page. Each part says what it is based on in 4 or 5 words. Ask the client who may change them. The gauge is `.ds-gauge` in the design system (approved 27 Dec 2026). "View all 13" is a link at the top right of the card, level with the title (user, 30 Dec 2026).
 
 
 ## Targets & incentives (user, 30 Dec 2026)
