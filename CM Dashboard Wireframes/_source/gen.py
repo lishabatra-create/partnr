@@ -162,6 +162,8 @@ def fsec(t,body):return f'<section class="ds-card" data-sec><div class="ds-card_
 def form(t,sub,bk,left,right,foot,tab=('Calendar','BeatCalendar')):
     return [crumb(('Beat Plans','BeatLive.dc.html'),(tab[0],tab[1]+'.dc.html'),(t,'')),head(t,sub),f'<div class="wf-form" data-back="{bk}.dc.html">'+cols(left,right,7)+f'<div class="ds-ov-foot">{foot}</div></div>']
 def ffoot(rm,go_,bk):return '<span class="note">No approval needed; the VP is notified.</span>'+(bigbtn(rm,0,bk+'.dc.html') if rm else '')+bigbtn('Cancel',0,bk+'.dc.html')+bigbtn(go_,1,bk+'.dc.html')
+# The day and the SEs are separate cards; the name sits with the day, as it names the whole change (user, 30 Dec 2026)
+def dayn(day,name):return fsec('Day and name',f'<div class="wf-row" style="gap:var(--space-16)">{field("Day",day)}{inp("Name",name)}</div>')
 def kv(*pairs):return ''.join(f'<div class="ds-kv"><span>{a}</span><b>{b}</b></div>' for a,b in pairs)
 def choices(items):  # (title, line, on, disabled-tag)
     return '<div class="ds-choices" role="radiogroup">'+''.join(f'<label class="ds-choice"><input type="radio" name="r"{" checked" if on else ""}{" disabled" if dis else ""}><span class="ds-choice__text"><b>{t}</b><span>{l}</span></span>{tag(dis,"y") if dis else ""}</label>' for t,l,on,dis in items)+'</div>'
@@ -409,7 +411,7 @@ assert sum(m[2] for m in MIX)==100==sum(m[3] for m in MIX)
 def mixsheet(day,mix,tot,who_,bk,nm):
     rc=[round(tot*m[2]/100) for m in mix];rc[0]+=tot-sum(rc)
     mixr=''.join(f'<div class="wf-stack" style="gap:var(--space-8);padding:var(--space-12) 0;border-bottom:1px solid var(--color-border-subtle)"><div class="wf-row" style="flex-wrap:nowrap"><div style="flex:1">{two(a,b)}</div>{icb("minus","Less "+a,"",0)}<input class="ds-input" style="width:calc(2 * var(--size-control));text-align:center" value="{p}%" aria-label="{a} share">{icb("plus","More "+a,"",0)}</div>{bar(p)}<span class="t-small">About {c} calls. The system suggests {q}%.</span></div>' for (a,b,p,q),c in zip(mix,rc))
-    left=fsec('Day and SEs',f'<div class="wf-row" style="gap:var(--space-16)">{field("Applies to",who_)}{field("Day",day)}</div>'+inp('Name',nm or 'Call mix, 12 Nov'))+fsec('Split of calls',f'<div class="wf-mix">{mixr}<div class="wf-row wf-sb"><span class="t-body-strong">Total</span><span class="n-row">100%</span></div></div>')
+    left=dayn(day,nm or 'Call mix, 12 Nov')+fsec('SEs',f'<div class="wf-row">{field("Applies to",who_)}</div>')+fsec('Split of calls',f'<div class="wf-mix">{mixr}<div class="wf-row wf-sb"><span class="t-body-strong">Total</span><span class="n-row">100%</span></div></div>')
     right=fsec('What changes','<div data-mixnow></div>'+note('For this day and these SEs only. Everyone else keeps the system mix. Follow-ups promised on calls go in first, then call changes and focus, then this mix. Visits do not change.'))
     return form('Edit call mix' if nm else 'Call mix','How the system divides each SE’s calls',bk,left,right,ffoot('Remove call mix' if nm else '','Save' if nm else 'Apply to calls',bk))
 SYS=[(a,c,q,q) for a,c,p,q in MIX]
@@ -544,7 +546,7 @@ def how(k,h):return h.replace('class="ds-field"',f'class="ds-field" data-how="{k
 def chc(f,t,edit,day,last,n,cust,ses,match,name,warn,ppl,bk,add=0,tab=('Calendar','BeatCalendar')):
     k=sum(int(x[2]) for x in ppl);got=sum(int(x[3].split()[0]) for x in ppl)
     typ='' if edit else fsec('Type of change',choices([('Replace planned calls','The number of calls stays the same',not add,''),('Add extra calls','On top of the day’s plan',add,'')])+'<span class="t-small" id="lock" hidden>Today’s plan is locked, so you can only add calls.</span>').replace('data-sec','data-sec id="how"',1)
-    left=typ+fsec('Day and SEs',field('Day',day)+f'<div class="wf-row" style="gap:var(--space-16)">{field("SEs",ses)}{how("swap",field("Share of each SE’s calls","80%"))}{"" if edit else how("add",field("Calls for each SE","5"))}</div>'+how('swap','The rest stays with the system’s own plan.')+('' if edit else how('add','Each SE gets only their own customers, and none already in that day’s plan.'))+warn+inp('Name',name))+custsec(last,n,cust,match,fsec)
+    left=typ+dayn(day,name)+fsec('SEs',f'<div class="wf-row" style="gap:var(--space-16)">{field("Applies to",ses)}{how("swap",field("Share of each SE’s calls","80%"))}{"" if edit else how("add",field("Calls for each SE","5"))}</div>'+how('swap','The rest stays with the system’s own plan.')+('' if edit else how('add','Each SE gets only their own customers, and none already in that day’s plan.'))+warn)+custsec(last,n,cust,match,fsec)
     right=fsec(f'What changes: {got} extra calls' if add else f'What changes: {got} of {k} calls',table([('SE',48),('Calls',16),('From your list',36)],who(ppl)))
     page(f,t,'Beat Plans',form('Edit call change' if edit else 'Change calls','A specific change for one or more SEs. Visits stay as planned.',bk,left,right,ffoot('Remove call change' if edit else '','Save' if edit else f'Add {got} extra calls' if add else 'Apply to calls',bk),tab))
 chc('BeatChange','Change calls',0,'Thursday, 12 November','Over 45 days ago','Any','Brake parts','6 SEs selected',M12,'Brake parts push','',P12,'BeatCalNext')
