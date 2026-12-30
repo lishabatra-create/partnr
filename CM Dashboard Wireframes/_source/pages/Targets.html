@@ -34,8 +34,8 @@ SE.forEach(x=>shared(x).forEach(k=>{const g=x.g,t=g(k)[1],m=Math.max(0,own(x,k,'
 // live and coming incentives. who: a cohort, or chosen SEs
 const B='Meera',DT=[...WF.DAILY.map(d=>({...d,own:B,day:1,st:'Live'})),{n:'Win back 6 inactive customers',kd:'ina',k:'rea',t:6,pay:350,co:'Blue',own:'You',day:2,st:'Waiting for approval',at:'Tue 10 Nov, 14:15'},{n:'Bring 3 new customers',kd:'new',k:'neu',t:3,pay:400,ses:SE.filter(x=>x.s==='Sonipat').map(x=>x.n),own:'You',day:2,st:'Rejected',why:'Bring the incentive down to ₹250.',at:'Tue 10 Nov, 11:30'},{n:'Sell ₹2 K of spark plugs',kd:'sal',ty:'Spark plugs',k:'sal',t:2000,pay:250,lv:[{t:4000,pay:450}],ses:SE.filter(x=>x.s==='Rohini').map(x=>x.n),own:'You',day:3,st:'Live',at:'Tue 10 Nov, 10:20',ok:'Tue 10 Nov, 12:05'}];
 const whoD=d=>SE.filter(x=>d.co?x.co===d.co:d.ses.includes(x.n)),dly=x=>DT.filter(d=>d.st==='Live'&&d.day===TODAY&&whoD(d).includes(x));
-// sum: this week. mon: the month so far, week 1 and this week
-const wt=t=>t/4,sum=(x,k)=>x.g(k)[0]+x.g(k)[1],mon=(x,k)=>x.p[k]+sum(x,k),gate=x=>{const g=WF.gate(x.n);return {...g,m:CO[x.co].gate[1],p:Math.min(1,g.v/g.t)}},hit=x=>x.goals.filter(([k,t])=>sum(x,k)>=wt(t)).length;
+// sum: this week. mon: the SE's own month so far, the same as My Team under This month (user, 30 Dec 2026)
+const wt=t=>t/4,sum=(x,k)=>x.g(k)[0]+x.g(k)[1],mon=(x,k)=>{const v=WF.XD[x.n].m[['ret','par','ord','neu','uni','rea'].indexOf(k)][0];return T[k][1]?Math.round(v*1000):v},gate=x=>{const g=WF.gate(x.n);return {...g,m:CO[x.co].gate[1],p:Math.min(1,g.v/g.t)}},hit=x=>x.goals.filter(([k,t])=>sum(x,k)>=wt(t)).length;
 const co=c=>`<span class="co ${c}">${c}</span>`;
 const HS={d:'#daily',m:'#monthly',p:'#payouts'},tabOf=()=>Object.keys(HS).find(k=>HS[k]===location.hash)||'d';let tab=tabOf(),back=null;
 function open(from,t,s,b,ft){back=from;$('#pn').innerHTML=`${dsHead(t,s)}<div class="ds-ov-body bd">${b}</div>${ft?`<div class="ds-ov-foot">${ft}</div>`:''}`;$('#sc').hidden=$('#pn').hidden=false;$$('#pn [data-x]').forEach(x=>x.onclick=shut);$('#pn [data-x]').focus()}
