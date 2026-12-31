@@ -119,3 +119,5 @@ Decided (designer, 31 Dec): Part ID follows what the client said in the meeting,
 31 Dec: item 3 built (fix137): "Mechanic was busy" and "Owner not available" ask when to visit again and add a follow-up visit. Item 1: the question on Finish visit was rewritten, see `beat-plan.md`. To confirm with the client: the question for a visit with an order.
 
 31 Dec, later (designer): items 1 and 2 are now quick answers under the rating, and item 3 (follow-up visit when busy) is removed again for now. Open point with the client: M1 09:38 says a 5-star rating hides why there was no order, and M1 11:44 asks for the no-order reason on every visit without an order.
+
+31 Dec, checked again in the app: not built: 7 (last discussion on Visit in progress) and 32 (targets set by the CM). Asked by the client but taken out by the designer for now: the no-order reason (1, 2) and the follow-up visit when the mechanic is busy (3).
