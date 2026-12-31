@@ -113,3 +113,5 @@ Don't use the dashboard's `design-system.md` for this app.
 ## Client notes checked 31 Dec (designer's note "Sales App updates", 30 Dec 1:01 PM; saved, not live)
 Added in fix130: in-stock pop-up on Request part, up to 4 garage photos. Coins in the cart were built and then removed on 31 Dec (designer: they apply only in the mechanic app). Everything else in the note was already built.
 Decided (designer, 31 Dec): Part ID follows what the client said in the meeting, optional for new parts, filled in for listed parts (M1 21:07, 21:19). Add note, Request part and Report issue stay on both Visit in progress and Finish visit. Still left, waiting for the designer: 3, 7, 32.
+
+31 Dec: Report issue rebuilt (items 23 to 26): own form per problem, own result per problem, daily limit on End visit (fix135, see `beat-plan.md`). To confirm with the client: the final list of problems, and how many visits a day an SE may end this way (3 is a placeholder; the client only gave a limit for location changes, once a day or once per mechanic).

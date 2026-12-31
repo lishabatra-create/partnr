@@ -12734,7 +12734,7 @@ html body #root .ndp .evp-b.se22-ndl{display:block;margin:6px 0 14px;white-space
       if (bad) { body = h("button", { type: "button", className: "up121 bad", onClick: take }, svg(CAM76, 24), h("b", null, value.bad === "nocam" ? "Try again" : "Retake photo"));
         foot = h("div", { className: "up121-e", role: "alert" }, `${bad[0]}. ${bad[1]}`, !s.req && value.bad !== "nocam" && h("button", { type: "button", onClick: () => { onChange(null); setPh("idle"); } }, "Remove photo")); }
       else if (typeof value === "string") { const [nm, tag] = value.split("#");
-        body = h("div", { className: "up121 ok" }, h("img", { src: rt(s.img), alt: s.t, className: s.cls }), h("span", { className: "grow" }, h("b", null, nm), h("small", { className: tag === "later" ? "later126" : "" }, tag === "later" ? "Will be checked when you are online" : h(y.Fragment, null, svg(CHK22, 16), "Location matched"))), h(Ibs126, { t: s.t.toLowerCase(), onRe: take, onDel: () => onChange(null) })); }
+        body = h("div", { className: "up121 ok" }, h("img", { src: rt(s.img), alt: s.t, className: s.cls }), h("span", { className: "grow" }, h("b", null, nm), h("small", { className: tag === "later" ? "later126" : "" }, tag === "later" ? "Will be checked when you are online" : h(y.Fragment, null, svg(CHK22, 16), s.any ? "Photo added" : "Location matched"))), h(Ibs126, { t: s.t.toLowerCase(), onRe: take, onDel: () => onChange(null) })); }
       else body = h("button", { type: "button", className: "up121", onClick: take, disabled: busy }, busy ? h("span", { className: "spinner" }) : svg(CAM76, 24), h("b", null, busy ? "Checking photo…" : "Take photo"));
       return h("div", { className: "f121" }, lb121(s.t, s.req, !s.req), body, foot);
     }
@@ -12827,6 +12827,7 @@ html body #root .ndp .evp-b.se22-ndl{display:block;margin:6px 0 14px;white-space
   window.SE128Plan = (l) => { if (!st.cm128) return l; const has = new Set(l.map((x) => x.mid)); return [...CM128.add.filter((x) => !has.has(x.mid)).map((x) => ({ ...x, cm: true })), ...l.filter((x) => !CM128.out.includes(x.mid))]; };
   window.SE128Rows = () => [...CM128.add.map((x) => ({ name: Pe[x.mid].name, why: "Added to today’s calls", hot: true })), ...CM128.out.map((x) => ({ name: Pe[x].name, why: "Moved to tomorrow" }))];
   window.SE128Set = (on) => set({ cm128: on });
+  window.SE135End = (n) => set({ end135: n });
   window.SE22Photo = (vid) => { const p = (st.g22v || {})[vid]; return p && p[0] ? p[0] : undefined; };
   window.SE22PhotoDone = ({ vid }) => {
     const p = (st.g22v || {})[vid] || [];
@@ -13601,23 +13602,32 @@ html body #root .se23-help{display:flex;flex-direction:column;gap:10px}
   window.SE122Issue = ({ open, mechanicId, onClose, prefill }) => {
       const { state: s, dispatch } = oe();
       const toast = Xe();
-      const Z0 = { why: "", txt: "", ph: null, mech: "", addr: "", name: "", tel: "", other: "" };
+      const Z0 = { why: "", txt: "", ph: null, mech: "", d: {} };
       const [f, setF] = y.useState(Z0), [tried, setTried] = y.useState(false), [at, setAt] = y.useState("");
-      const up = (p) => setF((x) => ({ ...x, ...p }));
-      y.useEffect(() => { if (open) { setF({ ...Z0, why: (prefill && prefill.reason) || "", txt: (prefill && prefill.note) || "" }); setTried(false); setAt(""); } }, [open]);
-      /* fix126 (30 Dec, client): check in first, then report. fix127: shop and mechanic details, reported only at the shop; orders, products and the app from anywhere */
-      const { why, txt, ph } = f, mid = mechanicId || f.mech, m = Pe[mid] || {};
+      const up = (p) => setF((x) => ({ ...x, ...p })), put = (k, x) => setF((o) => ({ ...o, d: { ...o.d, [k]: x } }));
+      y.useEffect(() => { if (open) { setF({ ...Z0, why: (prefill && IS127[prefill.reason] && prefill.reason) || "", txt: (prefill && prefill.note) || "" }); setTried(false); setAt(""); } }, [open]);
+      /* fix126 (30 Dec, client): check in first, then report. fix127: shop and mechanic details, reported only at the shop; orders and products from anywhere.
+         fix135 (31 Dec, designer): every problem has its own form (IS127.f) and its own result: only recorded, or ends the visit (END126, up to MAX135 a day) */
+      const { why, txt, ph, d } = f, mid = mechanicId || f.mech, m = Pe[mid] || {};
       const v = mid ? (s.visits || []).find((x) => x.id === s.activeVisitId && x.checkInAt && !x.end && x.mechanicId === mid) : null;
-      const loc = why === "Wrong location", K = IS127[why] || {}, end = v && END126[why], here = K.g === "shop" || K.g === "mech", away = here && !v;
-      const need = why === "Product quality" || loc || !!K.pic, plain = !here;
+      const day = new Date(s.clock).toDateString(), used = (s.visits || []).filter((x) => x.end && END126[x.nonConversionReason] && new Date(x.end).toDateString() === day).length + (st.end135 || 0);
+      const loc = why === "Wrong location", K = IS127[why] || {}, ends = v && END126[why], full = ends && used >= MAX135, end = ends && !full, here = (K.g === "shop" || K.g === "mech") && !K.any, away = here && !v;
       /* not in a visit: the same location check as Check in */
       y.useEffect(() => { if (!open || !away || !mid) { setAt(""); return; } setAt("busy"); const t = setTimeout(() => setAt(window.SE127Dist(s, Pe[mid])), 1000); return () => clearTimeout(t); }, [open, away, mid, why]);
       const far = typeof at === "number" && at > .05, ftx = far ? (at < 1 ? `${Math.round(at * 1000)} m` : `${at.toFixed(1)} km`) : "";
-      const er = { why: !why && "Pick what the problem is.", mech: here && !mid && "Choose the mechanic.", addr: K.addr && f.addr.trim().length < 6 && "Type the new address.", name: K.name && f.name.trim().length < 2 && "Type the new mechanic’s name.", tel: K.tel && f.tel.length !== 10 && "Type the 10-digit mobile number.", other: K.other && f.other.trim().length < 3 && "Type the name or mobile number of the other account.", txt: plain && txt.trim().length < 4 && "Write what happened in a line or two.", ph: need && !ph, at: away && (far || at === "busy") };
+      const orders = (s.orders || []).filter((o) => o.mechanicId === mid).slice(0, 6), oName = (o) => `${o.id}, ${new Date(o.date).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}, ₹${o.total.toLocaleString("en-IN")}`;
+      const ord = orders.find((o) => oName(o) === d.order), all = window.SE163L.list(), prod = all.find((p) => p.name === d.prod);
+      const prods = ord ? all.filter((p) => ord.items.some((x) => x.productId === p.id)).map((p) => p.name) : [...new Set(all.map((p) => p.category))].flatMap((c) => [{ head: c }, ...all.filter((p) => p.category === c).map((p) => p.name)]);
+      const flds = (K.f || []).filter((x) => (!x.when || x.when(d)) && !(x.t === "order" && !orders.length)), P = typeof K.pic === "function" ? K.pic(d) : K.pic;
+      const val = (x) => (x.t === "many" ? (d[x.k] || []).join(", ") : String(d[x.k] || "").trim());
+      const bad = (x) => { const w = val(x); if (!w) return !x.opt && x.er; if (x.t === "tel") return w.length !== 10 && "Enter a 10-digit mobile number."; if (x.t === "qty") return !+w && x.er; return x.min && w.length < x.min && x.er; };
+      const er = { why: !why && "Select a problem.", mech: (here || K.any || K.who) && !mid ? "Choose the mechanic." : K.who && !orders.length && "This mechanic has no orders yet. Choose another mechanic.", ph: P && P[2] && !ph, at: away && (far || at === "busy"), ...Object.fromEntries(flds.map((x) => ["f_" + x.k, bad(x)])) };
+      /* demo steps fill the form with made-up answers */
+      y.useEffect(() => { const fn = () => setF((o) => { const k = IS127[o.why]; if (!k) return o; const g = {}; k.f.forEach((x) => { if (x.when && !x.when(g)) return; g[x.k] = x.t === "order" ? (orders[0] ? oName(orders[0]) : "PO-1501") : x.t === "prod" ? (orders[0] && g.order ? all.find((p) => p.id === orders[0].items[0].productId) : all[0]).name : x.t === "many" ? x.o.slice(0, 2) : x.o ? x.o[0] : x.eg; }); return { ...o, d: g, ph: img126() }; }); window.addEventListener("se135-fill", fn); return () => window.removeEventListener("se135-fill", fn); });
       const save = () => {
         if (Object.values(er).some(Boolean)) { setTried(true); setTimeout(() => { const x = document.querySelector(".f122 .er122"); x && x.scrollIntoView({ block: "center", behavior: "smooth" }); }, 60); return; }
-        if (loc) { dispatch({ type: "LOC_FIX", mechanicId: mid, gps: { lat: s.location.lat, lng: s.location.lng }, distance: 0, photo: ph, note: txt }); toast("Location report sent to your CM"); return onClose(); }
-        const det = [K.addr && `New address: ${f.addr.trim()}`, K.name && `New mechanic: ${f.name.trim()}`, K.tel && `New number: ${f.tel}`, K.other && `Same as: ${f.other.trim()}`, txt.trim()].filter(Boolean).join("\n");
+        const det = [...flds.filter(val).map((x) => `${x.l}: ${x.t === "money" ? "₹" : ""}${val(x)}`), txt.trim()].filter(Boolean).join("\n");
+        if (loc) { dispatch({ type: "LOC_FIX", mechanicId: mid, gps: { lat: s.location.lat, lng: s.location.lng }, distance: 0, photo: ph, note: det }); toast("Location report sent to your CM"); return onClose(); }
         dispatch({ type: "REPORT_ISSUE", mechanicId: mid || undefined, reason: why, note: det, evidence: ph || undefined });
         if (!end) { toast(`Issue reported to your CM. Ref R${s.seq}.`); return onClose(); }
         dispatch({ type: "COMPLETE_VISIT", outcomes: ["unavailable"], notes: [v.notes, det].filter(Boolean).join("\n"), reason: why, durationSec: Math.max(60, Math.round((Date.now() - (v.realStart || Date.now())) / 1000)), actions: [] });
@@ -13625,33 +13635,75 @@ html body #root .se23-help{display:flex;flex-direction:column;gap:10px}
         onClose(); location.hash = `#/visit?done=${v.id}`;
       };
       const sold = v && v.orderIds.length > 0;
-      const opts = [["shop", "Shop"], ["mech", "Mechanic details"], ["order", "Orders and products"], ["any", "Something else"]].flatMap(([g, t]) => { const l = Object.keys(IS127).filter((k) => IS127[k].g === g && (v || !IS127[k].visit) && !(sold && END126[k])); return l.length ? [{ head: t }, ...l] : []; });
-      const pic = K.pic || ["Photo", "Show the problem clearly"];
-      const inp = (k, ph0, x) => h("input", { className: "input in122", value: f[k], placeholder: ph0, "aria-label": ph0, onChange: (ev) => up({ [k]: ev.target.value }), ...x });
-      const note = h("textarea", { className: "input ta122", rows: 3, placeholder: plain ? "A line or two is enough" : loc ? "e.g. Mechanic moved to the next lane" : "Anything your CM should know", value: txt, onChange: (ev) => up({ txt: ev.target.value }) });
-      return h(Vt, { open, onClose, className: "vf-sheet f122", title: "Report issue", sub: `${m.name ? `${m.name}. ` : ""}Your CM will see it.`, footer: SAVE122(end ? "End visit" : "Send report", save) }, h("div", { className: "gar121" },
-        h(Fld122, { label: "Problem", req: true, err: tried && er.why }, h(Dd38, { value: why, options: opts, placeholder: "Select a problem", onPick: (x) => { up({ why: x, ph: null }); setTried(false); } })),
-        !mechanicId && (here || K.g === "order") && h(Fld122, { label: "Mechanic", req: here, opt: !here, err: tried && er.mech }, window.SE163L.mech(f.mech, (x) => up({ mech: x }), "Choose the mechanic")),
+      const opts = [["shop", "Shop"], ["mech", "Mechanic details"], ["order", "Orders and products"]].flatMap(([g, t]) => { const l = Object.keys(IS127).filter((k) => IS127[k].g === g && (v ? !IS127[k].any : !IS127[k].visit) && !(sold && END126[k]) && !(mechanicId && IS127[k].who && !orders.length)); return l.length ? [{ head: t }, ...l] : []; });
+      const chips = (x) => h("div", { className: "wc127", role: x.t === "many" ? "group" : "radiogroup", "aria-label": x.l }, x.o.map((o) => { const on = x.t === "many" ? (d[x.k] || []).includes(o) : d[x.k] === o; return h("button", { key: o, type: "button", role: x.t === "many" ? "checkbox" : "radio", "aria-checked": on, className: `vf-chip ${on ? "on" : ""}`, onClick: () => put(x.k, x.t === "many" ? (on ? d[x.k].filter((z) => z !== o) : [...(d[x.k] || []), o]) : o) }, o); }));
+      const num = (x) => ({ inputMode: "numeric", onChange: (ev) => put(x.k, ev.target.value.replace(/\D/g, "").slice(0, x.t === "tel" ? 10 : x.t === "qty" ? 3 : 6)) });
+      const input = (x) => h("input", { className: "input in122", value: d[x.k] || "", placeholder: x.ph, "aria-label": x.l, onChange: (ev) => put(x.k, ev.target.value), ...(x.t === "text" || x.t === "order" ? {} : num(x)) });
+      const field = (x) => x.t === "chips" || x.t === "many" ? chips(x) : x.t === "dd" ? h(Dd38, { value: d[x.k], options: x.o, placeholder: x.ph, onPick: (z) => put(x.k, z) })
+        : x.t === "order" && orders.length ? h(Dd38, { value: d.order, options: orders.map(oName), placeholder: "Select the order", onPick: (z) => up({ d: { ...d, order: z, prod: "" } }) })
+        : x.t === "prod" ? h(Dd38, { value: d.prod, options: prods, placeholder: "Select the product", onPick: (z) => put("prod", z) }) : input(x);
+      const help = (x) => (x.k === "tel" && why === "Phone number changed" && m.phone ? `Saved number: ${m.phone}` : x.k === "prod" && why === "Price or offer" && prod ? `Price in the app: ₹${prod.price.toLocaleString("en-IN")}` : x.help);
+      const say = !why ? "" : full ? `You have ended ${MAX135} visits this way today, which is the daily limit. This will only be recorded.` : end ? `Your CM will review this. You can move to the next visit.\nEnd visit used today: ${used} of ${MAX135}` : v ? "Your CM will review this. You can continue the visit." : "Your CM will review this.";
+      return h(Vt, { open, onClose, className: "vf-sheet f122 f135", title: "Report issue", sub: m.name || undefined, footer: h("div", { className: "ft135" }, say && h("p", { className: "say135" }, say), SAVE122(end ? "End visit" : "Send report", save)) }, h("div", { className: "gar121" },
+        h(Fld122, { label: "Problem", req: true, err: tried && er.why }, h(Dd38, { value: why, options: opts, placeholder: "Select a problem", onPick: (x) => { if (x !== why) up({ why: x, ph: null, d: {} }); setTried(false); } })),
+        !mechanicId && why && h(Fld122, { label: "Mechanic", req: here || K.any || K.who, opt: !(here || K.any || K.who), err: tried && er.mech }, window.SE163L.mech(f.mech, (x) => up({ mech: x, d: {} }), "Choose the mechanic")),
         away && at !== "" && h("div", { className: `at127 ${far ? "far" : at === "busy" ? "" : "ok"} ${far ? "er122" : ""}`, role: far ? "alert" : "status" }, at === "busy" ? h("span", { className: "spinner" }) : svg(far ? PIN127 : CHK22, 16), h("span", null, at === "busy" ? "Checking your location…" : far ? `You are ${ftx} away. You can report this only within 50\u00a0m of the shop.` : "You are at the shop")),
-        (loc || end) && h("p", { className: "n126" }, loc ? "Your location right now is sent with this report. You can go on with the visit." : `This ends the visit. The result is saved as “${why}”, and ${m.name} ${END126[why] === 1 ? "moves to tomorrow’s plan" : "stays off your plan until your CM checks it"}.`),
-        K.name && h(Fld122, { label: "New mechanic’s name", req: true, err: tried && er.name }, inp("name", "Full name")),
-        K.tel && h(Fld122, { label: "New mobile number", req: true, err: tried && er.tel }, inp("tel", "10-digit number", { inputMode: "numeric", onChange: (ev) => up({ tel: ev.target.value.replace(/\D/g, "").slice(0, 10) }) })),
-        K.addr && h(Fld122, { label: "New address", req: true, err: tried && er.addr }, inp("addr", "Shop number, road, landmark")),
-        K.other && h(Fld122, { label: "Same mechanic’s other account", req: true, err: tried && er.other }, inp("other", "Name or mobile number")),
-        plain && why && h(Fld122, { label: "What happened", req: true, err: tried && er.txt }, note),
-        why && h("div", { className: tried && er.ph ? "err122" : "" }, h(Photo22, { key: why, s: { t: pic[0], req: need, sub: pic[1], img: "shops/workshop-1.jpg", cls: "" }, value: ph, onChange: (x) => up({ ph: x }) }), tried && er.ph && h("small", { className: "er122", role: "alert" }, here ? "Take a photo of the shop." : "Take a photo of the product.")),
-        here && h(Fld122, { label: "Note", opt: true }, note)));
+        flds.map((x) => h(Fld122, { key: why + x.k, label: x.l, req: !x.opt, opt: x.opt, err: tried && er["f_" + x.k], help: help(x) }, field(x))),
+        P && h("div", { key: "ph" + why, className: tried && er.ph ? "err122" : "" }, h(Photo22, { key: why, s: { any: K.g === "order" || !!K.any, t: P[0], req: !!P[2], sub: P[1], img: K.g === "order" ? window.SE163L.img(prod || all[0]) : "shops/workshop-1.jpg", cls: "" }, value: ph, onChange: (x) => up({ ph: x }) }), tried && er.ph && h("small", { className: "er122", role: "alert" }, K.g === "order" ? "Take a photo of the product." : "Take a photo of the shop.")),
+        why && h(Fld122, { label: "More details", opt: true }, h("textarea", { className: "input ta122", rows: 3, "aria-label": "More details", placeholder: "Anything else your CM should know", value: txt, onChange: (ev) => up({ txt: ev.target.value }) }))));
     };
-    /* g = group in the list. visit: only during a visit. END126: these are the result of the visit (1 = tomorrow's plan, 2 = waits for the CM) */
+    /* g = group in the list. visit: only during a visit. any: can be sent away from the shop, not during a visit. who: mechanic is needed. pic: [title, hint, required].
+       f = the fields of this problem: k key, l label, t type (dd, chips, many, text, tel, qty, money, order, prod), o answers, er error, eg demo answer.
+       END126: these can end the visit (1 = tomorrow's plan, 2 = waits for the CM). PLACEHOLDER until the client's final list: MAX135 and all answers */
+    const MAX135 = 3, CALL135 = { k: "call", l: "Call to the mechanic", t: "chips", o: ["Spoke to them", "No answer", "Phone switched off"], er: "Call the mechanic, then select the result." };
+    const BACK135 = ["Tomorrow", "In 2 to 3 days", "After a week", "Not known"], BY135 = { k: "by", l: "Confirmed by", t: "chips", o: ["Owner or mechanic", "Nearby shop", "Notice on the shop"], er: "Select who confirmed this." };
+    const ORD135 = { k: "order", l: "Order", t: "order", ph: "Order number", er: "Select the order." }, PRO135 = { k: "prod", l: "Product", t: "prod", er: "Select the product." };
+    const QTY135 = { k: "qty", l: "Quantity affected", t: "qty", ph: "Number of pieces", er: "Enter the number of pieces.", eg: "2" };
     const IS127 = {
-      "Shop closed today": { g: "shop", visit: 1, pic: ["Photo of the shop", "Show the closed shop front"] },
-      "Mechanic not at the shop": { g: "shop", visit: 1, pic: ["Photo of the shop", "Show the shop without the mechanic"] },
-      "Shop permanently closed": { g: "shop", pic: ["Photo of the shop", "Show the closed shop front"] },
-      "Shop moved": { g: "shop", addr: 1, pic: ["Photo of the old shop", "Show what is there now"] },
-      "Wrong location": { g: "mech", visit: 1, pic: ["Shop front photo", "Show the shop front or the name board"] },
-      "Phone number changed": { g: "mech", tel: 1 }, "Mechanic changed": { g: "mech", name: 1, tel: 1 }, "Duplicate KYC": { g: "mech", other: 1 },
-      "Order or delivery problem": { g: "order" }, "Product quality": { g: "order" }, "Product not available": { g: "order" }, "Price or offer": { g: "order" },
-      "App problem": { g: "any" }, "Other": { g: "any" },
+      "Shop closed today": { g: "shop", visit: 1, pic: ["Photo of the shop", "Show the closed shutter and the name board", 1], f: [
+        { k: "for", l: "Reason for closing", t: "dd", ph: "Select a reason", o: ["Weekly off", "Holiday or festival", "Personal or family reason", "Repair work at the shop", "Not known"], er: "Select the reason." }, CALL135,
+        { k: "back", l: "Expected to reopen", t: "chips", o: BACK135, er: "Select when the shop is expected to reopen." }] },
+      "Mechanic not at the shop": { g: "shop", visit: 1, pic: ["Photo of the shop", "Show the shop front or the work area", 1], f: [
+        { k: "met", l: "Who is at the shop", t: "chips", o: ["Helper or staff", "Family member", "No one"], er: "Select who is at the shop." }, CALL135,
+        { k: "back", l: "Expected back", t: "chips", o: BACK135, er: "Select when the mechanic is expected back." }] },
+      "Shop permanently closed": { g: "shop", pic: ["Photo of the shop", "Show the closed shop front", 1], f: [
+        { k: "since", l: "Closed since", t: "chips", o: ["This month", "1 to 3 months", "Over 3 months", "Not known"], er: "Select how long the shop has been closed." }, BY135] },
+      "Shop moved": { g: "shop", pic: ["Photo of the old shop", "Show what is there now", 1], f: [
+        { k: "addr", l: "New address", t: "text", ph: "Shop number and road", min: 6, er: "Enter the new address.", eg: "Shop 14, Station Road" },
+        { k: "land", l: "Nearest landmark", t: "text", ph: "e.g. Opposite the petrol pump", opt: 1, eg: "Opposite the petrol pump" }, BY135] },
+      "Cannot reach the shop": { g: "shop", any: 1, pic: ["Photo of the road", "Show what is blocking the way", 0], f: [
+        { k: "for", l: "Reason", t: "dd", ph: "Select a reason", o: ["Road closed or blocked", "Waterlogging", "Entry not allowed", "Vehicle breakdown", "Address not found"], er: "Select the reason." },
+        { k: "back", l: "Expected to reach", t: "chips", o: ["Later today", "Tomorrow", "Not known"], er: "Select when you expect to reach the shop." }] },
+      "Wrong location": { g: "mech", visit: 1, pic: ["Shop front photo", "Show the shop front and the name board", 1], f: [
+        { k: "land", l: "Nearest landmark", t: "text", ph: "e.g. Opposite the petrol pump", min: 4, er: "Enter the nearest landmark.", eg: "Opposite the petrol pump", help: "Your current location is sent with this report." }] },
+      "Phone number changed": { g: "mech", f: [
+        { k: "tel", l: "New mobile number", t: "tel", ph: "10-digit number", er: "Enter the new mobile number.", eg: "9800000012" },
+        { k: "old", l: "Old number", t: "chips", o: ["Not in use", "Used by someone else", "Still in use"], er: "Select the status of the old number." },
+        { k: "by", l: "New number given by", t: "chips", o: ["Mechanic", "Owner", "Staff"], er: "Select who gave the new number." }] },
+      "Mechanic changed": { g: "mech", f: [
+        { k: "name", l: "New mechanic’s name", t: "text", ph: "Full name", min: 2, er: "Enter the new mechanic’s name.", eg: "Demo Mechanic" },
+        { k: "tel", l: "New mechanic’s mobile number", t: "tel", ph: "10-digit number", er: "Enter the mobile number.", eg: "9800000012" },
+        { k: "role", l: "New mechanic is", t: "chips", o: ["New owner", "Family member", "Employee"], er: "Select who the new mechanic is." },
+        { k: "prev", l: "Previous mechanic", t: "chips", o: ["Moved to another shop", "Stopped working", "Not known"], er: "Select what happened to the previous mechanic." }] },
+      "Duplicate KYC": { g: "mech", f: [
+        { k: "other", l: "Other account", t: "text", ph: "Shop name or mobile number", min: 3, er: "Enter the shop name or mobile number of the other account.", eg: "Demo Auto Works" },
+        { k: "same", l: "Details that match", t: "many", o: ["Mobile number", "Shop address", "Owner name", "KYC document"], er: "Select at least one matching detail." },
+        { k: "keep", l: "Account the mechanic uses", t: "chips", o: ["This account", "Other account", "Both"], er: "Select the account the mechanic uses." }] },
+      "Late or missing delivery": { g: "order", who: 1, f: [ORD135,
+        { k: "type", l: "Delivery status", t: "dd", ph: "Select the status", o: ["Delayed, not received yet", "Marked delivered, not received", "Received late"], er: "Select the delivery status." },
+        { k: "by", l: "Needed by", t: "chips", o: ["Today", "Tomorrow", "Not urgent"], er: "Select when the mechanic needs it.", when: (d) => d.type !== "Received late" }] },
+      "Wrong, missing or damaged item": { g: "order", who: 1, pic: (d) => ["Photo of the product", "Show the item received and its label", d.type !== "Missing item"], f: [ORD135, { ...PRO135, er: "Select the product from this order." },
+        { k: "type", l: "Item problem", t: "chips", o: ["Wrong item", "Missing item", "Damaged item"], er: "Select the item problem." }, QTY135,
+        { k: "want", l: "Mechanic wants", t: "chips", o: ["Replacement", "Refund", "Not decided"], er: "Select what the mechanic wants." }] },
+      "Product quality": { g: "order", pic: ["Photo of the product", "Show the defect and the batch number", 1], f: [PRO135,
+        { k: "type", l: "Quality problem", t: "dd", ph: "Select the problem", o: ["Not working", "Wore out early", "Does not fit", "Leaking", "Rusted or expired", "Looks like a fake"], er: "Select the quality problem." }, QTY135,
+        { k: "use", l: "Product used", t: "chips", o: ["Not fitted yet", "Fitted on a bike"], er: "Select if the product was fitted." }] },
+      "Product not available": { g: "order", f: [PRO135, { ...QTY135, l: "Quantity needed" }, { k: "by", l: "Needed by", t: "chips", o: ["Today", "This week", "Not urgent"], er: "Select when the product is needed." }] },
+      "Price or offer": { g: "order", pic: ["Photo of the bill or price", "Show the price clearly", 0], f: [PRO135,
+        { k: "type", l: "Price problem", t: "dd", ph: "Select the problem", o: ["Lower price at another seller", "Offer not applied", "Wrong price on the bill"], er: "Select the price problem." },
+        { k: "rate", l: "Price at the other seller", t: "money", ph: "Price in ₹", er: "Enter the other seller’s price.", eg: "1490", when: (d) => d.type === "Lower price at another seller" },
+        { k: "shop", l: "Seller name", t: "text", ph: "Shop or distributor", opt: 1, eg: "Local distributor", when: (d) => d.type === "Lower price at another seller" },
+        { ...ORD135, opt: 1, when: (d) => !!d.type && d.type !== "Lower price at another seller" }] },
     };
     const PIN127 = ["M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0Z", "M12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"], AL127 = ["m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z", "M12 9v4", "M12 17h.01"];
     const END126 = { "Shop closed today": 1, "Mechanic not at the shop": 1, "Shop permanently closed": 2, "Shop moved": 2 };
@@ -18429,7 +18481,7 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
   const after=(t,list)=>{const [f,k]=find(t),b=f.steps[k];f.steps.splice(k+1,0,...list.map(([t2,o],i)=>({...b,id:b.id+"-V"+(i+1),t:t2,...o(b)})))};
   const go2=(w,x)=>b=>({then:[...(b.then||[]),{w:600},{c:".pj-tools button:nth-child(3)"},{w:400},...(w?[{c:".f122 .se38-dd-f"},{w:250},{c:".f122 .se38-dd-m button",t:w}]:[]),...(x||[])]});
   const snap=[{w:300},{c:".f122 .up121"},{w:1300}];
-  after("Visit in progress",[["Report issue: pick the problem",go2("",[{c:".f122 .se38-dd-f"}])],["Report issue: wrong location",go2("Wrong location",snap)],["Report issue: shop closed",go2("Shop closed",snap)],["Report issue: mechanic not at the shop",go2("Mechanic not at the shop",snap)],["Visit saved: shop closed",go2("Shop closed",[...snap,{c:".f122 .btn.primary",t:"End visit"}])]]);
+  after("Visit in progress",[["Report issue: pick the problem",go2("",[{c:".f122 .se38-dd-f"}])],["Report issue: wrong location",go2("Wrong location",snap)],["Report issue: shop closed",go2("Shop closed",snap)],["Report issue: mechanic not at the shop",go2("Mechanic not at the shop",snap)],["Visit saved: shop closed",go2("Shop closed",[{w:300},{f:()=>window.dispatchEvent(new Event("se135-fill"))},{w:400},{c:".f122 .btn.primary",t:"End visit"}])]]);
   const P=(t,i)=>[t,b=>({i})];
   after("Garage: reused photo",window.SE126Photos.filter(x=>x[2]==="bad").map(x=>P(x[1],x[0])));
   const see=async q=>{for(let k=0;k<40;k++){const el=document.querySelector(q.split(",").map(s=>".device-screen "+s).join(","));if(el){await new Promise(r=>setTimeout(r,250));el.scrollIntoView({block:"center"});return}await new Promise(r=>setTimeout(r,100))}};
@@ -18594,7 +18646,7 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
    st(1,"Report issue: from the Mechanics page","at_shop",[...o,{w:300},{c:".f122 .se38-dd-f"}]),
    st(2,"Report issue: at the shop","at_shop",[...o,...pick("Duplicate KYC"),{w:1200}],"/mechanics/m02"),
    st(3,"Report issue: not at the shop","outside",[...o,...pick("Duplicate KYC")],"/mechanics/m02"),
-   st(4,"Report issue: delivery problem, from anywhere","outside",[...o,...pick("Order or delivery")])]});
+   st(4,"Report issue: delivery problem, from anywhere","outside",[...o,...pick("Late or missing")])]});
  }catch(e){console.warn("[fix127] demo",e)}})()})();
 </script>
 <style id="fix128">
@@ -18714,6 +18766,26 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .tip135{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + 8px);z-index:2;padding:8px 12px;border-radius:8px;background:#2450A3;color:#fff;font:400 12px/16px Poppins,sans-serif;letter-spacing:0;white-space:nowrap;text-align:left}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .tip135::after{content:"";position:absolute;left:50%;margin-left:-4px;top:100%;border:4px solid transparent;border-top-color:#2450A3}
 </style>
+<style id="fix135">
+/* fix135 (31 Dec): Report issue, dividers in the lists, one line above the button */
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .f135 .se38-dd-m button{position:relative!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .f135 .se38-dd-m button+button::before,html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .f135 .se38-dd-m button+.dh127::before{content:"";position:absolute;left:12px;right:12px;top:0;height:1px;background:#E9ECF1}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .f135 .se38-dd-m .dh127{position:relative}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .ft135{display:flex;flex-direction:column;gap:12px;width:100%}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .say135{margin:0!important;font-size:12px!important;line-height:16px!important;font-weight:400!important;color:#4B5563!important;white-space:pre-line}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .ft135>.btn{width:100%!important;flex:none!important}
+</style>
+<script id="fix135js">
+/* fix135js (31 Dec): demo steps for the Report issue forms */
+(function(){let n=0;(function go(){const F=window.SEFlows;if(!F||!F.__se127){if(++n<500)setTimeout(go,25);return}if(F.__se135)return;F.__se135=1;
+ try{const V=F.find(x=>x.m===6),find=t=>{for(const f of V.flows){const k=f.steps.findIndex(s=>s.t===t);if(k>=0)return [f,k]}throw Error("no step "+t)};
+  const [f,k]=find("Report issue: duplicate KYC"),b=f.steps[k],tool=".pj-tools button:nth-child(3)",end=n=>window.SE135End(n);
+  const st=(t,w,o)=>({...b,id:"6-I"+t.length+w.length,t,then:[{f:()=>end(o&&o.n||0)},{w:900},{c:".pj-visit "+tool},{w:400},{c:".f122 .se38-dd-f"},{w:250},{c:".f122 .se38-dd-m button",t:w},{f:()=>window.dispatchEvent(new Event("se135-fill"))},{w:400}]});
+  f.steps.splice(k+1,0,st("Report issue: product quality","Product quality"),st("Report issue: product not available","Product not available"),st("Report issue: price or offer","Price or offer"),st("Report issue: daily limit reached","Shop closed today",{n:3}));
+  const M=F.find(x=>x.m===8).flows.find(x=>x.id==="8R"),mk=(i,t,w,u)=>({m:8,id:"8R-"+i,t,fn:c=>c.dispatch({type:"SET_CFG",patch:{geo:"outside"}}),r:u,then:[{f:()=>end(0)},{w:700},{c:".ri127"},{w:400},{c:".f122 .se38-dd-f"},{w:250},{c:".f122 .se38-dd-m button",t:w},{w:300},{f:()=>window.dispatchEvent(new Event("se135-fill"))},{w:400}]});
+  M.steps.push(mk(5,"Report issue: late or missing delivery","Late or missing delivery","/mechanics/m28"),mk(6,"Report issue: wrong or damaged item","Wrong, missing or damaged item","/mechanics/m28"),mk(7,"Report issue: cannot reach the shop","Cannot reach the shop","/mechanics/m28"));
+ }catch(e){console.warn("fix135js",e)}})()})();
+</script>
 </body>
 </html>
 <style id="fix23b">
