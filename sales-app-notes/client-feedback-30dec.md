@@ -103,3 +103,6 @@ Part number optional, Photos optional in the part request, OEM dropdown, wrong l
 ## Design system
 Sales app: Figma `zwOlzvbAPeDidw5jR1G0fX`, Global Components page 22:3, rules in `rules.md` and `globals.md`. Dropdown, Upload field, Description, Filter chip, Radio option, Status tag and Details row cover most items. Needs a new pattern, Figma first: coin balance (18), split delivery (21), voice recording in a form (16), Upload field with several photos (10).
 Don't use the dashboard's `design-system.md` for this app.
+
+## Built 31 Dec (fix127, saved, not live)
+1 and 2: one required question on Finish visit, answers depend on order or no order; no "what happens next" (designer). 6: Add note, Request part and Report issue are on Finish visit as well as Visit in progress (designer: both). 23, 24, 25, 26: Report issue. 4: no design change (designer). 3: waiting for the designer's answer. Left: 3, 5, 7, 31, 32, 33.

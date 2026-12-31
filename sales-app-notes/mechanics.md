@@ -13,3 +13,5 @@ fix142 (20 Dec): card outline #E1E3E8 on the white card only, none around the AI
 fix141 (20 Dec, made by the Beat plan chat): tier medals with a cut in the photo, 20 between cards and 24–28 between sections, quick action tiles without a border.
 
 30 Dec (client feedback 18 to 20; layer fix145, fix145js): Partnr coins, a local design (not in Figma yet, designer's decision). `SE145Coins` on the profile, "Coins" fact on list cards, filter "Has coins", sorts "Most coins" and "Coins expiring first", `SE145Brief` in the pre-visit and pre-call briefs. Coins are used only in the mechanic's own Partnr app. PLACEHOLDER: names Cashback coins and Bonus coins, 10% limit, 1 coin = ₹1, balances and dates. Next free: fix146.
+
+30 Dec (client feedback 24, 25; layer fix127): Report issue outside a visit (`SE127Btn`): icon before Add mechanic on the list, button in the header of Mechanic profile. Rules for the problems are in `beat-plan.md`.
