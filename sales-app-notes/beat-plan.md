@@ -64,3 +64,9 @@ Finish visit: "How did the visit go?" is one required question (`SE127Went`): no
 31 Dec (designer, latest). Report issue. Shop closed today: photo first, then "Did you call the mechanic?" (Yes / Yes, no answer / No); no reason for closing and no reopening date, the SE cannot know them. Mechanic not at the shop: "Who did you meet?" (Staff or helper / Relative / Nobody) and the same call question; no "Expected back". Three short answers sit in one row (`c3` on the question, class `row150`).
 
 31 Dec (designer, latest). Visit in progress: the Buying pattern card grows with its content (it had a fixed height of 150px and brands spilled out). Past orders use the same order card as All orders and the mechanic profile (order number, date, status, number of products, total, product pictures), without the shop name and button; tapping opens the order.
+
+31 Dec (designer, latest; replaces the notes above on these points). Report issue is short: the SE only reports that it happened.
+- Removed problems: Shop moved, Wrong location (both are covered by "Report wrong location" when check-in fails), Mechanic changed, Duplicate KYC. The client had asked for Shop moved, Mechanic changed and Duplicate KYC (feedback 23, 24): the designer has to tell them.
+- Shop permanently closed: photo only. Phone number changed: new number only. Wrong, missing or damaged item: order, product, item problem, optional photo (no quantity, no "Mechanic wants"). "Needed by" is not used anywhere.
+- The order list shows product picture, product names, order number, date, number of products and total. Every product list shows pictures and has a search (name, category or Part ID) when there are more than 8 products (`find` and `row` on `Dd38`, classes `...152`).
+- Groups in the problem list: Shop and mechanic; Orders and products. Comments stay optional on every problem.
