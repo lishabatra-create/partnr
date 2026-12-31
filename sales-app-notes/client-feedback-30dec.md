@@ -130,3 +130,5 @@ Decided (designer, 31 Dec): Part ID follows what the client said in the meeting,
 - Not wanted by the designer (31 Dec): last discussion (7), CM targets (32), no-order reason (1, 2), "Visit again" question when busy.
 
 31 Dec, later still (designer): items 1, 2 and 7 are built (fix161, see `beat-plan.md`). Item 32 (CM targets) is not needed. Items 23 and 24: waiting for the designer after the client's exact words were shared.
+
+31 Dec, latest (designer): items 23 and 24 are built (fix165). Duplicate KYC is on the mechanic's profile, not in the Mechanics header. Item 5: Garage details is folded on repeat visits.
