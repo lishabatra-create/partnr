@@ -121,3 +121,10 @@ Decided (designer, 31 Dec): Part ID follows what the client said in the meeting,
 31 Dec, later (designer): items 1 and 2 are now quick answers under the rating, and item 3 (follow-up visit when busy) is removed again for now. Open point with the client: M1 09:38 says a 5-star rating hides why there was no order, and M1 11:44 asks for the no-order reason on every visit without an order.
 
 31 Dec, checked again in the app: not built: 7 (last discussion on Visit in progress) and 32 (targets set by the CM). Asked by the client but taken out by the designer for now: the no-order reason (1, 2) and the follow-up visit when the mechanic is busy (3).
+
+31 Dec, evening, checked again in the app, against the transcripts and the designer's note:
+- Item 3 is built: follow-ups can be added on Finish visit (fix159).
+- Item 5 and the designer's note ("from second visit, these details can be condensed") clash with fix157, which opens Garage details on every visit. Waiting for the designer.
+- Item 23: shop moved, mechanic changed, phone number changed and duplicate KYC were removed by the designer. The client named all four (M1 32:26 to 33:48). Tell the client.
+- Item 24: duplicate KYC from the mechanics list is gone with it; Report issue is no longer in the Mechanics header (designer).
+- Not wanted by the designer (31 Dec): last discussion (7), CM targets (32), no-order reason (1, 2), "Visit again" question when busy.
