@@ -18483,8 +18483,9 @@ C.Chip=({fx,onOpen})=>{const {e}=X(),c=C.of(fx);return e("button",{type:"button"
 window.SE145Pill=({m})=>{const {e,oe,y}=X(),{state:p}=oe(),[o,so]=y.useState(!1);let fx=null;try{fx=C.fx(p,m)}catch{}
  if(!fx||!C.of(fx).total)return null;const no=v=>v.stopPropagation();
  return e("span",{style:{display:"contents"},onClick:no,onKeyDown:no},e(C.Chip,{fx,onOpen:()=>so(!0)}),o&&e(window.SEDevPortal,null,e(C.Sheet,{fx,onClose:()=>so(!1)})))};
-C.Sheet=({fx,onClose})=>{const {e,oe,Sheet}=X(),{state:p}=oe(),c=C.of(fx),row=(t,v,d,u)=>e("div",{className:"r134"},e(Coin,null),e("span",{className:"grow"},e("b",null,t),e("small",null,u),v>0&&e("small",{className:d<=3?"soon":""},d<=3?day(d).replace(/^e/,"E"):"Expire on "+date(p,d))),e("b",{className:"tnum"},num(v)));
- return e(Sheet,{open:!0,onClose,title:"Partnr coins",sub:fx.m.name},e("div",{className:"s134"},row("Reward coins",c.cash,c.cd,"Can be used in full on any order"),row("Bonus coins",c.bonus,c.bd,"Can be used for up to "+PCT+"% of the order"),e("p",null,num(use(c,1500))+" coins can be used on a ₹1,500 order")))};
+C.Sheet=({fx,onClose})=>{const {e,oe,y,n}=X(),{state:p}=oe(),c=C.of(fx),row=(t,v,d,u)=>e("div",{className:"r134"},e(Coin,null),e("span",{className:"grow"},e("b",null,t),v>0&&e("small",{className:d<=3?"soon":""},d<=3?day(d).replace(/^e/,"E"):"Expire on "+date(p,d)),e("small",{className:"use"},u)),e("b",{className:"tnum"},num(v)));
+ y.useEffect(()=>{const f=v=>v.key==="Escape"&&onClose();window.addEventListener("keydown",f);return()=>window.removeEventListener("keydown",f)},[]);
+ return e("div",{className:"sdm-scrim",role:"dialog","aria-modal":"true","aria-label":"Partnr coins",onClick:v=>{if(v.target===v.currentTarget)onClose()}},e("div",{className:"sdm s4-pop p134"},e("button",{type:"button",className:"sdm-x","aria-label":"Close",onClick:onClose},e(n.X,{size:18})),e("h3",null,"Partnr coins"),e("p",null,fx.m.name),e("div",{className:"s134"},row("Reward coins",c.cash,c.cd,"Can be used in full on any order"),row("Bonus coins",c.bonus,c.bd,"Can be used for up to "+PCT+"% of the order"),e("p",null,num(use(c,1500))+" coins can be used on a ₹1,500 order"))))};
 /* demo steps in Mechanics */
 let k=0;(function go(){const F=window.SEFlows;if(!F||!F.__se163){if(++k<300)setTimeout(go,25);return}
  try{const M=F.find(x=>x.m===8),f=M.flows.find(f=>f.steps.some(s=>s.r==="/mechanics")),b=f.steps.find(s=>s.r==="/mechanics"),T=(id,t,r,then)=>Object.assign({},b,{id,t,r,then});
@@ -18692,17 +18693,24 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 /* fix134 (31 Dec): coins chip on the mechanic card and its pop-up */
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .chip134{flex:none;align-self:flex-start;display:inline-flex;align-items:center;gap:4px;height:24px;margin:-4px 0 0 8px;padding:0 8px;border:0;border-radius:8px;background:#F6F7F9;color:#111318;font-size:12px!important;line-height:16px!important;font-weight:500!important;white-space:nowrap;position:relative;cursor:pointer}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .chip134::after{content:"";position:absolute;inset:-8px}
-html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .s134{padding-bottom:8px}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .r134{display:flex;align-items:center;gap:12px;padding:16px 0}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .r134+.r134{border-top:1px solid #E9ECF1}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .r134 .grow{display:flex;flex-direction:column;gap:4px;min-width:0}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .r134 b{font-size:14px!important;line-height:16px!important;font-weight:500!important;color:#111318!important}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .r134 small{font-size:12px!important;line-height:16px!important;color:#4B5563!important}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .r134 small.soon{color:#7A4F00!important;font-weight:500!important}
-html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .s134>p{margin:0!important;padding:16px 0 0;border-top:1px solid #E9ECF1;font-size:12px!important;line-height:16px!important;color:#4B5563!important}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root :is(.se-tt,.vf-mh-n):has(.chip134){display:flex!important;align-items:center;justify-content:space-between;gap:8px;width:100%}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root :is(.se-tt,.vf-mh-n) .chip134{align-self:center;margin:-4px 0}
-html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .sheet:has(.s134) .sheet-head .small{color:#4B5563!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .sdm-scrim:has(.p134){z-index:95!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .p134{overflow:visible!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .p134>p{margin:0!important;font-size:12px!important;line-height:16px!important;color:#4B5563!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .s134{width:100%;margin-top:0!important;text-align:left}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .r134 small.use{margin-top:8px}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .s134>p{margin:0!important;padding:16px 0 0;border-top:1px solid #E9ECF1;font-size:12px!important;line-height:16px!important;color:#4B5563!important;text-align:center}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .p134 .s134>p{padding:16px 0 0!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .r134>b{align-self:flex-start}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .r134 small.use{white-space:nowrap}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .sdm-scrim>.sdm.s4-pop.p134>h3:not(#x):not(#z){margin-top:0!important}
 </style>
 </body>
 </html>
