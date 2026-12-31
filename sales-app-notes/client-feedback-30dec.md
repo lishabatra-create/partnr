@@ -117,3 +117,5 @@ Decided (designer, 31 Dec): Part ID follows what the client said in the meeting,
 31 Dec: Report issue rebuilt (items 23 to 26): own form per problem, own result per problem, daily limit on End visit (fix135, see `beat-plan.md`). To confirm with the client: the final list of problems, and how many visits a day an SE may end this way (3 is a placeholder; the client only gave a limit for location changes, once a day or once per mechanic).
 
 31 Dec: item 3 built (fix137): "Mechanic was busy" and "Owner not available" ask when to visit again and add a follow-up visit. Item 1: the question on Finish visit was rewritten, see `beat-plan.md`. To confirm with the client: the question for a visit with an order.
+
+31 Dec, later (designer): items 1 and 2 are now quick answers under the rating, and item 3 (follow-up visit when busy) is removed again for now. Open point with the client: M1 09:38 says a 5-star rating hides why there was no order, and M1 11:44 asks for the no-order reason on every visit without an order.
