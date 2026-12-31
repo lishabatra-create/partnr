@@ -15814,10 +15814,10 @@ M.Radio=({list,v,onPick,label})=>{const {e}=X();return e("div",{className:"m14-r
 M.ReqHero=({r})=>{const {e,oe,ih}=X(),{state:p}=oe(),[w,tone]=M.reqSt(r);return e("div",{className:"m14-box m14-stage m14-hero"},e("div",{className:"m14-sth"},e("span",null,"Request status"),e("span",{className:"m14-st "+tone},w)),e("div",{className:"m14-stm"},e("b",null,ih(r,p))))};
 /* one activity status per mechanic: day limits live in window.SELifeBadge */
 M.status=fx=>fx.n===0?{k:"new",t:"No orders yet"}:window.SELifeBadge(fx.st.sinceLast);
-M.tags=(fx,moved)=>{const {e}=X(),s=M.status(fx),c=[[s.k,s.t],fx.kyc==="done"?["kycok","KYC done"]:["kycno","KYC pending"]];
+M.tags=(fx,moved,coins)=>{const {e}=X(),s=M.status(fx),c=[[s.k,s.t],fx.kyc==="done"?["kycok","KYC done"]:["kycno","KYC pending"]];
  if(fx.pending)c.push(["kycno","Not verified yet"]);else if(fx.invalid)c.push(["new",String(fx.invalid)]);
  if(moved)c.push(["transferred","Transferred"]);
- return e("span",{className:"mc3-tags se18-tags"},c.map(([k,t])=>e("span",{key:t,className:"mc3-tag "+k},t)))};
+ return e("span",{className:"mc3-tags se18-tags"},c.map(([k,t])=>e("span",{key:t,className:"mc3-tag "+k},t)),coins)};
 const medal=(m,n,big)=>{const {e}=X();let t=null;try{t=n?window.seTier(m):null}catch{}
  if(!/^(Gold|Silver|Platinum|Bronze)$/.test(t||""))return null;
  return e("span",{className:"m14-md m-"+t.toLowerCase()+(big?" lg":""),role:"img","aria-label":t+" customer"},e("svg",{viewBox:"0 0 24 24","aria-hidden":true},e("path",{fill:"#fff",d:"M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"})))};
@@ -15826,12 +15826,12 @@ const facts=(rows)=>{const {e}=X();return e("div",{className:"m14-facts"},rows.m
 const sub=(owner,where)=>{const {e}=X();return e("span",{className:"m14-sub"},e("span",{className:"m14-own"},owner),where&&e("span",{className:"m14-dot"},"\u00b7"),where&&P(e,IC.pin,12),where&&e("span",{className:"m14-dist"},where))};
 const ago=d=>d<=0?"Today":d===1?"1d ago":d+"d ago";
 /* Mechanic card 271:90, Band Off / On */
-M.Card=({fx,k})=>{const {e,oe,we,z,_n,De,Nt,Fb,Zp}=X(),{state:p}=oe(),go=we(),m=fx.m,s=fx.st,x=k==="coins"?window.SE145.band(fx):window.SE18Band(Fb(p,fx,k),fx,k),open=()=>go("/mechanics/"+m.id);
+M.Card=({fx,k})=>{const {e,oe,we,z,_n,De,Nt,Fb,Zp}=X(),{state:p}=oe(),go=we(),m=fx.m,s=fx.st,x=k==="coins"?null:window.SE18Band(Fb(p,fx,k),fx,k),open=()=>go("/mechanics/"+m.id),[co,sc]=X().y.useState(!1);
  return e("div",{className:"m14-wrap"+(x?" band":"")},
   e("div",{className:"m14-card",role:"button",tabIndex:0,onClick:open,onKeyDown:v=>{if(v.key==="Enter")open()}},
-   e("div",{className:"m14-top"},photo(m,fx.n),e("span",{className:"m14-nm"},e("b",{className:"m14-name"},m.name),sub(m.owner,z(p).mxLoc==="ok"?_n(fx.dist):""),M.tags(fx,Zp.includes(m.id)))),
-   facts([["Last visit",fx.lastVisit?ago(Nt(fx.lastVisit.end,p.clock)):"Never"],["Last order",s.last?ago(s.sinceLast):"Never"],["Avg order",s.avg?De(s.avg):"None"],["Coins",window.SE145.of(fx).total?e("span",{className:"cf132"},e(window.SE145.Coin,{s:16}),window.SE145.of(fx).total.toLocaleString("en-IN")):"None"]])),
-  x&&e("div",{className:"m14-band"},P(e,IC.spark,14),e("span",null,x)))};
+   e("div",{className:"m14-top"},photo(m,fx.n),e("span",{className:"m14-nm"},e("b",{className:"m14-name"},m.name),sub(m.owner,z(p).mxLoc==="ok"?_n(fx.dist):""),M.tags(fx,Zp.includes(m.id),e(window.SE145.Chip,{fx,onOpen:()=>sc(!0)})))),
+   facts([["Last visit",fx.lastVisit?ago(Nt(fx.lastVisit.end,p.clock)):"Never"],["Last order",s.last?ago(s.sinceLast):"Never"],["Avg order",s.avg?De(s.avg):"None"]])),
+  x&&e("div",{className:"m14-band"},P(e,IC.spark,14),e("span",null,x)),co&&e(window.SE145.Sheet,{fx,onClose:()=>sc(!1)}))};
 /* Choose mechanic: same card, facts Mechanic ID / Last order / Avg order, only tag: KYC pending */
 M.Pick=({m,onPick})=>{const {e,oe,wt,Nt,D,ve,le,xe,gl}=X(),{state:p}=oe(),o=wt(p,m.id),c=le(ve(p,m.id+"#o")),d=o.last?Math.round(Nt(o.last.date,p.clock)):null;
  return e("button",{type:"button",className:"m14-card m14-pick",onClick:()=>onPick(m.id)},
@@ -18463,7 +18463,6 @@ C.of=fx=>{const c=fx._c145;if(c)return c;const all=window.__se18.Ue,i=Math.max(0
  const cd=fx.m.id==="m28"?0:i%4,bd=12+i*7%18;return fx._c145={cash,bonus,cd,bd,total:cash+bonus,soon:cash?cd:bonus?bd:999}};
 C.fx=(p,m)=>X().gl(p,m);
 C.sort=(k,a,b)=>{const x=C.of(a),z=C.of(b);return k==="coins"?z.total-x.total||a.dist-b.dist:x.soon-z.soon||z.total-x.total};
-C.band=fx=>{const c=C.of(fx);if(!c.total)return null;return c.cash&&c.cd<=3?num(c.cash)+" reward coins "+day(c.cd)+". Ask for an order.":num(c.total)+" coins to use on the next order."};
 const day=d=>d<=0?"expire today":d===1?"expire tomorrow":"expire in "+d+" days";
 const date=(p,d)=>new Date(new Date(p.clock).getTime()+d*864e5).toLocaleDateString("en-IN",{day:"numeric",month:"short"});
 const use=(c,o)=>c.cash+Math.min(c.bonus,Math.round(o*PCT/100));
@@ -18478,6 +18477,10 @@ const Coin=C.Coin=({s=32})=>{const {e}=X();return e("svg",{className:"coin132",w
  e("path",{d:"M6.5 15.5c1.4-4.4 4.600-7.300 8.700-8.300",fill:"none",stroke:"#fff",strokeWidth:1.6,strokeLinecap:"round",opacity:.9}))};
 const Pair=({c,p,foot})=>{const {e}=X(),half=(t,v,d)=>e("span",{className:"p132-h"},e(Coin,null),e("span",{className:"p132-t"},e("small",null,t),e("b",{className:"tnum"},num(v)),v>0&&e("small",{className:d<=3?"soon":""},d<=3?day(d).replace(/^e/,"E"):"Expire on "+date(p,d))));
  return e("div",{className:"m14-box p132"},e("div",{className:"p132-r"},half("Reward coins",c.cash,c.cd),half("Bonus coins",c.bonus,c.bd)),foot&&e("p",null,foot))};
+/* fix134 (31 Dec, designer): list card shows only the coin and the number; a tap opens the types, expiry and what they can be used on */
+C.Chip=({fx,onOpen})=>{const {e}=X(),c=C.of(fx);return c.total?e("button",{type:"button",className:"chip134 tnum","aria-label":num(c.total)+" Partnr coins, see details",onClick:v=>{v.stopPropagation();onOpen()},onKeyDown:v=>v.stopPropagation()},e(Coin,{s:16}),num(c.total)):null};
+C.Sheet=({fx,onClose})=>{const {e,oe,Sheet}=X(),{state:p}=oe(),c=C.of(fx),row=(t,v,d,u)=>e("div",{className:"r134"},e(Coin,null),e("span",{className:"grow"},e("b",null,t),e("small",null,u),v>0&&e("small",{className:d<=3?"soon":""},d<=3?day(d).replace(/^e/,"E"):"Expire on "+date(p,d))),e("b",{className:"tnum"},num(v)));
+ return e(Sheet,{open:!0,onClose,title:"Partnr coins",sub:fx.m.name},e("div",{className:"s134"},row("Reward coins",c.cash,c.cd,"Can be used in full on any order"),row("Bonus coins",c.bonus,c.bd,"Can be used for up to "+PCT+"% of the order")))};
 /* Mechanic profile */
 window.SE145Coins=({fx})=>{const {e,oe}=X(),{state:p}=oe(),c=C.of(fx);
  return c.total?e(Pair,{c,p,foot:num(use(c,1500))+" coins can be used on a ₹1,500 order"}):e("div",{className:"m14-box p132"},e("div",{className:"p132-h"},e(Coin,null),e("span",{className:"p132-t"},e("b",null,"No coins right now"),fx.kyc!=="done"&&e("small",null,"Coins start after KYC is done."))))};
@@ -18490,7 +18493,7 @@ window.SE130Coins=({m,total})=>{const {e,oe}=X(),{state:p}=oe(),c=C.of(C.fx(p,m)
 let k=0;(function go(){const F=window.SEFlows;if(!F||!F.__se163){if(++k<300)setTimeout(go,25);return}
  try{const M=F.find(x=>x.m===8),f=M.flows.find(f=>f.steps.some(s=>s.r==="/mechanics")),b=f.steps.find(s=>s.r==="/mechanics"),T=(id,t,r,then)=>Object.assign({},b,{id,t,r,then});
   const pick=t=>[{w:500},{c:".mx-sort"},{w:300},{c:".m14-radios button",t}];
-  M.flows.push({id:"8K",name:"Partnr coins",steps:[T("8K-1","Mechanic profile: coins","/mechanics/m28",[{w:500},{s:".p132",pos:"center"}]),T("8K-2","Mechanics with coins","/mechanics?f=coins"),T("8K-3","Sorted by most coins","/mechanics",pick("Coins: high to low")),T("8K-4","Sorted by coins expiring first","/mechanics",pick("Coins: expiring first")),T("8K-5","Mechanic profile: no coins","/mechanics/"+(window.__se18.Ue.find(m=>m.segment==="never"&&!m.kycDate)||{id:"m02"}).id,[{w:500},{s:".p132",pos:"center"}])]});
+  M.flows.push({id:"8K",name:"Partnr coins",steps:[T("8K-1","Mechanic profile: coins","/mechanics/m28",[{w:500},{s:".p132",pos:"center"}]),T("8K-2","Mechanics with coins","/mechanics?f=coins"),T("8K-6","Coins opened from the list","/mechanics?f=coins",[{w:600},{c:".m14-wrap:nth-child(2) .chip134"}]),T("8K-3","Sorted by most coins","/mechanics",pick("Coins: high to low")),T("8K-4","Sorted by coins expiring first","/mechanics",pick("Coins: expiring first")),T("8K-5","Mechanic profile: no coins","/mechanics/"+(window.__se18.Ue.find(m=>m.segment==="never"&&!m.kycDate)||{id:"m02"}).id,[{w:500},{s:".p132",pos:"center"}])]});
  }catch(e){console.warn("[fix145] demo",e)}F.__se145=1})();
 })();
 </script>
@@ -18700,6 +18703,18 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
   f.steps.splice(k+1,0,mk("-E1","Edit a submitted request","/requests/parts/new?edit=PR-3112",[]),mk("-E2","Delete a submitted request","/requests/parts",[{w:500},{c:".act133 .del"}]))}
  }catch(e){console.warn("[fix133] demo",e)}})()})();
 </script>
+<style id="fix134">
+/* fix134 (31 Dec): coins chip on the mechanic card and its pop-up */
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .chip134{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px 0 4px;border:1px solid #E1E3E8;border-radius:6px;background:#fff;color:#111318;font-size:12px!important;line-height:16px!important;font-weight:500!important;white-space:nowrap;position:relative;cursor:pointer}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .chip134::after{content:"";position:absolute;inset:-10px -4px}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .s134{padding-bottom:8px}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .r134{display:flex;align-items:center;gap:12px;padding:16px 0}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .r134+.r134{border-top:1px solid #E9ECF1}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .r134 .grow{display:flex;flex-direction:column;gap:2px;min-width:0}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .r134 b{font-size:14px!important;line-height:20px!important;font-weight:600!important;color:#111318!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .r134 small{font-size:12px!important;line-height:16px!important;color:#4B5563!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .r134 small.soon{color:#7A4F00!important;font-weight:500!important}
+</style>
 </body>
 </html>
 <style id="fix23b">

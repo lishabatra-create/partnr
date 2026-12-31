@@ -1,5 +1,5 @@
 # Beat plan & Visits
-Read `rules.md`, then this page. Layers: fix134–fix139 (yours: fix128, fix127, fix126, fix120, fix121, fix122, fix123, fix124, fix125js).
+Read `rules.md`, then this page. Layers: fix135–fix139 (yours: fix128, fix127, fix126, fix120, fix121, fix122, fix123, fix124, fix125js).
 **Owns:** Beat plan `#/beat`, check-in, briefs, visit `#/visit`, calls `#/calls/…`, follow-ups. Figma page Beat plan flow 389:2 (Beat plan parts are in 466:3172).
 **Where in the code:** names ending in `121`; follow-up card `Fu121`; follow-up form `SE122Follow`, route `#/followup/new?m=<id>&k=visit|call`, used by the whole app; garage photos `Photo22`; no-summary line `SE121NoSum`; report sent `LocSent121`.
 **Decided:** calls never locked. After a call the SE fills in nothing. Wrong location reported before check-in: that visit stops, the plan goes to the next visit or call. Rating is required. 5 short-visit reasons, no "Other".
