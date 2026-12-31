@@ -27,3 +27,5 @@ Nothing open from the designer. Not answered yet: is "Your CM checks every retur
 - Requests list marks only "New part".
 
 31 Dec (fix130, client notes): the cart shows "Partnr coins" under Price details (`SE130Coins`): balance, expiry, how many the mechanic can use on this order. Information only, the SE can't use them.
+
+31 Dec (ways into Request part): order search with no result carries the mechanic, marks the part as new and fills the category; an out-of-stock product page has Request part instead of a disabled button; the product card has Request. All open the same form.
