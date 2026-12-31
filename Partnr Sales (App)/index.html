@@ -12759,7 +12759,7 @@ html body #root .ndp .evp-b.se22-ndl{display:block;margin:6px 0 14px;white-space
         h("span", { className: "grow" }, h("b", null, t, req && h("em", { "aria-label": "required" }, "*"), opt && h("i", null, "Optional")),
           !on && sub && h("small", { className: bad ? "no" : "" }, ok && svg(CHK22, 16), h("span", null, sub))), edit && !on ? h("span", { className: "ed167" }, "Edit") : svg("m6 9 6 6 6-6", 20)),
       /* fix167 (designer, 31 Dec): edit = Garage details on a repeat visit: Edit on the folded line, Save only after Edit. No Save on a first visit */
-      h("div", { className: "ac144-b", hidden: !on }, children, edit && h("button", { type: "button", className: "btn block sv167", disabled: !ok, onClick: () => setOn(false) }, "Save")));
+      h("div", { className: "ac144-b", hidden: !on }, children, edit && h("button", { type: "button", className: "btn ghost block sv167", disabled: !ok, onClick: () => setOn(false) }, "Save")));
   };
   window.SE121FinPhotos = ({ vid, mid, demo, onSelfie, onState }) => {
     const dm = DEMO76[demo], dr = DR123[vid + (demo || "")];
