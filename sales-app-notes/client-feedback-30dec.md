@@ -109,3 +109,7 @@ Don't use the dashboard's `design-system.md` for this app.
 
 ## Built 31 Dec (fix128, saved, not live)
 5 and 33 built. 31 dropped (designer: that is the beat plan). Left: 3 and 7 (designer asked how and where from), 32.
+
+## Client notes checked 31 Dec (designer's note "Sales App updates", 30 Dec 1:01 PM; saved, not live)
+Added in fix130: in-stock pop-up on Request part, up to 4 garage photos, coins in the cart. Everything else in the note was already built.
+Open: Part ID "is required" in the note, but the client said part number is optional and finding the ID is on Partnr (M1 21:07, 21:19); optional for new parts for now. The note says the three tiles are "moved" to Finish visit; they are on both screens (designer, 30 Dec). Still left: 3, 7, 32.
