@@ -18478,7 +18478,7 @@ const Coin=C.Coin=({s=32})=>{const {e}=X();return e("svg",{className:"coin132",w
 const Pair=({c,p,foot})=>{const {e}=X(),half=(t,v,d)=>e("span",{className:"p132-h"},e(Coin,null),e("span",{className:"p132-t"},e("small",null,t),e("b",{className:"tnum"},num(v)),v>0&&e("small",{className:d<=3?"soon":""},d<=3?day(d).replace(/^e/,"E"):"Expire on "+date(p,d))));
  return e("div",{className:"m14-box p132"},e("div",{className:"p132-r"},half("Reward coins",c.cash,c.cd),half("Bonus coins",c.bonus,c.bd)),foot&&e("p",null,foot))};
 /* fix134 (31 Dec, designer): list card shows only the coin and the number; a tap opens the types, expiry and what they can be used on */
-C.Chip=({fx,onOpen})=>{const {e}=X(),c=C.of(fx);return c.total?e("button",{type:"button",className:"chip134 tnum","aria-label":num(c.total)+" Partnr coins, see details",onClick:v=>{v.stopPropagation();onOpen()},onKeyDown:v=>v.stopPropagation()},e(Coin,{s:20}),num(c.total)):null};
+C.Chip=({fx,onOpen})=>{const {e}=X(),c=C.of(fx);return c.total?e("button",{type:"button",className:"chip134 tnum","aria-label":num(c.total)+" Partnr coins, see details",onClick:v=>{v.stopPropagation();onOpen()},onKeyDown:v=>v.stopPropagation()},e(Coin,{s:16}),num(c.total)):null};
 C.Sheet=({fx,onClose})=>{const {e,oe,Sheet}=X(),{state:p}=oe(),c=C.of(fx),row=(t,v,d,u)=>e("div",{className:"r134"},e(Coin,null),e("span",{className:"grow"},e("b",null,t),e("small",null,u),v>0&&e("small",{className:d<=3?"soon":""},d<=3?day(d).replace(/^e/,"E"):"Expire on "+date(p,d))),e("b",{className:"tnum"},num(v)));
  return e(Sheet,{open:!0,onClose,title:"Partnr coins",sub:fx.m.name},e("div",{className:"s134"},row("Reward coins",c.cash,c.cd,"Can be used in full on any order"),row("Bonus coins",c.bonus,c.bd,"Can be used for up to "+PCT+"% of the order")))};
 /* Mechanic profile */
@@ -18681,13 +18681,12 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .p132-r{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .p132-h{display:flex;align-items:center;gap:8px;min-width:0}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .p132-r>.p132-h+.p132-h{border-left:1px solid #E9ECF1;padding-left:12px}
-html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .p132-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .p132-t{display:flex;flex-direction:column;gap:4px;min-width:0}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .p132 small{white-space:nowrap;font-size:12px!important;line-height:16px!important;font-weight:400!important;color:#4B5563!important}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .p132 small.soon{color:#7A4F00!important;font-weight:500!important}
-html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .p132 b{font-size:14px!important;line-height:20px!important;font-weight:600!important;color:#111318!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .p132 b{font-size:14px!important;line-height:16px!important;font-weight:500!important;color:#111318!important}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .p132>p{margin:12px 0 0!important;padding-top:12px;border-top:1px solid #E9ECF1;font-size:12px!important;line-height:16px!important;color:#4B5563!important}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .coin132{flex:none;display:block}
-html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .cf132{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:4px}
 </style>
 <style id="fix133">
 /* fix133 (31 Dec): Edit and Delete icons at the top right of a submitted part request; status under the name on every part card */
@@ -18705,13 +18704,13 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 </script>
 <style id="fix134">
 /* fix134 (31 Dec): coins chip on the mechanic card and its pop-up */
-html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .chip134{flex:none;align-self:flex-start;display:inline-flex;align-items:center;gap:4px;height:28px;margin-left:8px;padding:0 8px 0 6px;border:0;border-radius:8px;background:#F3F4F6;color:#111318;font-size:14px!important;line-height:20px!important;font-weight:600!important;white-space:nowrap;position:relative;cursor:pointer}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .chip134{flex:none;align-self:flex-start;display:inline-flex;align-items:center;gap:4px;height:24px;margin:-4px 0 0 8px;padding:0 8px;border:0;border-radius:8px;background:#F6F7F9;color:#111318;font-size:12px!important;line-height:16px!important;font-weight:500!important;white-space:nowrap;position:relative;cursor:pointer}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .chip134::after{content:"";position:absolute;inset:-8px}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .s134{padding-bottom:8px}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .r134{display:flex;align-items:center;gap:12px;padding:16px 0}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .r134+.r134{border-top:1px solid #E9ECF1}
-html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .r134 .grow{display:flex;flex-direction:column;gap:2px;min-width:0}
-html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .r134 b{font-size:14px!important;line-height:20px!important;font-weight:600!important;color:#111318!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .r134 .grow{display:flex;flex-direction:column;gap:4px;min-width:0}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .r134 b{font-size:14px!important;line-height:16px!important;font-weight:500!important;color:#111318!important}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .r134 small{font-size:12px!important;line-height:16px!important;color:#4B5563!important}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .r134 small.soon{color:#7A4F00!important;font-weight:500!important}
 </style>
