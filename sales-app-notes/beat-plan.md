@@ -60,3 +60,7 @@ Finish visit: "How did the visit go?" is one required question (`SE127Went`): no
 31 Dec (designer, latest). A rejected photo has no "Not accepted" line: only the one message. Selfie and shop board: below the card. Around the garage: under its own photo, inside the card, above "Add more photos". A photo of a screen says "Photo not valid. Take it at the shop."
 
 31 Dec (designer, latest). Finish visit has no Next button on Visit photos. When the selfie is accepted (and no photo is rejected) Visit feedback opens by itself below (`auto` on `SE144`); Visit photos stays open so the optional photos can still be added, and closes when the SE taps a star. Garage details keeps Save.
+
+31 Dec (designer, latest). Report issue. Shop closed today: photo first, then "Did you call the mechanic?" (Yes / Yes, no answer / No); no reason for closing and no reopening date, the SE cannot know them. Mechanic not at the shop: "Who did you meet?" (Staff or helper / Relative / Nobody) and the same call question; no "Expected back". Three short answers sit in one row (`c3` on the question, class `row150`).
+
+31 Dec (designer, latest). Visit in progress: the Buying pattern card grows with its content (it had a fixed height of 150px and brands spilled out). Past orders use the same order card as All orders and the mechanic profile (order number, date, status, number of products, total, product pictures), without the shop name and button; tapping opens the order.
