@@ -99,3 +99,4 @@ This replaces the "one card open at a time" behaviour of fix144.
 - Duplicate KYC: select the other profile (nearest shops first, itself left out) or enter its mobile number. From anywhere. The CM decides which one to keep.
 - Finish visit: on repeat visits Garage details is folded to one line on arrival (`shut` on `SE144`). All other cards, and Garage details on a first visit, open on arrival. This replaces "every card is open" above.
 - Latest (designer): Garage details is always second, right after Visit in short. First visit: open. Repeat visit: folded, with Visit photos open below it. Replaces "Garage details last on repeat visits".
+- Garage details, Save (designer; layer fix167, `edit` on `SE144`): first visit has no Save, Finish visit saves it. Repeat visit: the folded line has Edit; Save shows only after Edit and folds the card again.

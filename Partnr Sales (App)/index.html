@@ -12750,15 +12750,16 @@ html body #root .ndp .evp-b.se22-ndl{display:block;margin:6px 0 14px;white-space
   /* Finish visit (designer, 20 Dec): garage details and photos are part of the same screen. First visit: empty. Every later visit: filled in, the SE checks and changes */
   const DR123 = {};
   /* 31 Dec (designer): Finish visit is a list of cards, one open at a time. Finishing a card opens the next one that is not done. The closed body stays mounted, so a photo that is being checked is not lost */
-  window.SE144 = ({ k, n, t, req, opt, ok, bad, sub, shut, children }) => {
+  window.SE144 = ({ k, n, t, req, opt, ok, bad, sub, shut, edit, children }) => {
     /* fix157 (designer, 31 Dec): every card is open on arrival. A tap on the title folds it, nothing opens or closes by itself. n = place on the page.
        fix165: shut = folded on arrival, only for Garage details already known from an earlier visit (designer's notes) */
     const [on, setOn] = y.useState(!shut);
     return h("section", { className: `ac144 ${on ? "on" : ""}`, "data-k": k, style: { order: n || 0 } },
       h("button", { type: "button", className: "ac144-h", "aria-expanded": on, onClick: () => setOn(!on) },
         h("span", { className: "grow" }, h("b", null, t, req && h("em", { "aria-label": "required" }, "*"), opt && h("i", null, "Optional")),
-          !on && sub && h("small", { className: bad ? "no" : "" }, ok && svg(CHK22, 16), h("span", null, sub))), svg("m6 9 6 6 6-6", 20)),
-      h("div", { className: "ac144-b", hidden: !on }, children));
+          !on && sub && h("small", { className: bad ? "no" : "" }, ok && svg(CHK22, 16), h("span", null, sub))), edit && !on ? h("span", { className: "ed167" }, "Edit") : svg("m6 9 6 6 6-6", 20)),
+      /* fix167 (designer, 31 Dec): edit = Garage details on a repeat visit: Edit on the folded line, Save only after Edit. No Save on a first visit */
+      h("div", { className: "ac144-b", hidden: !on }, children, edit && h("button", { type: "button", className: "btn block sv167", disabled: !ok, onClick: () => setOn(false) }, "Save")));
   };
   window.SE121FinPhotos = ({ vid, mid, demo, onSelfie, onState }) => {
     const dm = DEMO76[demo], dr = DR123[vid + (demo || "")];
@@ -12778,7 +12779,7 @@ html body #root .ndp .evp-b.se22-ndl{display:block;margin:6px 0 14px;white-space
     y.useEffect(() => { onSelfie(typeof ph[0] === "string" ? ph[0] : undefined); }, [ph[0]]);
     y.useEffect(() => { onState({ hint, save: () => { set({ g22: { ...(st.g22 || {}), [mid]: d }, g22v: { ...(st.g22v || {}), [vid]: ph.map((v) => (typeof v === "string" ? v : null)) } }); } }); }, [hint, d, ph]);
     return h(y.Fragment, null,
-      h(window.SE144, { k: "garage", n: 1, t: "Garage details", req: true, shut: !first && asked, ok: asked, sub: asked ? `${/^(Only )?1$/.test(d.mechs) ? "1 mechanic" : d.mechs + " mechanics"} · ${d.perWeek} bikes per week` : "Not filled in yet" }, h("div", { className: "gar121 gar123" }, h("div", { className: "ge140" },
+      h(window.SE144, { k: "garage", n: 1, t: "Garage details", req: true, shut: !first && asked, edit: !first, ok: asked, sub: asked ? `${/^(Only )?1$/.test(d.mechs) ? "1 mechanic" : d.mechs + " mechanics"} · ${d.perWeek} bikes per week` : "Not filled in yet" }, h("div", { className: "gar121 gar123" }, h("div", { className: "ge140" },
         h("div", { className: "f121" }, lb121("Mechanics working at the shop", true),
           h(Dd38, { value: d.mechs, options: G76_MECHS, placeholder: "Select number of mechanics", onPick: (x) => up({ mechs: x }) })),
         h("div", { className: "f121" }, lb121("Bikes serviced per week", true),
@@ -18979,6 +18980,11 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
    mk(14,"Report issue: duplicate KYC","Duplicate KYC","outside"),mk(15,"Report issue: duplicate KYC, not in the list","Duplicate KYC","outside",[{c:".alt165"}]));
  }catch(e){console.warn("fix165js",e)}})()})();
 </script>
+<style id="fix167">
+/* fix167 (31 Dec): Edit and Save on Garage details, repeat visits */
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .ed167{flex:none;font:500 14px/16px Poppins,sans-serif;color:#2450A3}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .sv167{width:100%!important;margin:16px 0 0!important}
+</style>
 </body>
 </html>
 <style id="fix23b">
