@@ -87,3 +87,8 @@ This replaces the "one card open at a time" behaviour of fix144.
 - Finish visit has the same Follow-ups section as Call ended (`Pb`, `k:"visit"`): added follow-ups, then "Add follow-up". Optional; it sits below the cards and above Add note.
 - The form (`SE122Follow`) opens on top of Finish visit (`SE159Over`), so photos and rating stay. After a call it is still its own page.
 - A follow-up is listed on the screen it was added from, whether its type is Visit or Call. On the beat plan it shows on its day.
+
+## fix161 (31 Dec, designer): last discussion, reason for no order
+- Visit in progress: "Last discussion" above Talk about (`SE161Last`). It takes the newest finished visit or call with a summary that has something to show. Call: talked about, mechanic's concern, agreed next step. Visit: talked about, order or why no order, your note. Nothing is shown when there was no discussion yet.
+- Finish visit with no order: "Why was there no order?" (`NO161`, one answer, required) is the first question in Visit feedback, above the rating. "Something else" needs a line of text. Saved as `nonConversionReason`. Not asked when an order was placed. The low and middle rating answers leave out "Mechanic was busy" and "Many interruptions" on these visits, so nothing is asked twice.
+- The first four reasons are the client's (M1 12:18); "Mechanic was busy" is from M1 02:45.

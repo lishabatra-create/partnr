@@ -128,3 +128,5 @@ Decided (designer, 31 Dec): Part ID follows what the client said in the meeting,
 - Item 23: shop moved, mechanic changed, phone number changed and duplicate KYC were removed by the designer. The client named all four (M1 32:26 to 33:48). Tell the client.
 - Item 24: duplicate KYC from the mechanics list is gone with it; Report issue is no longer in the Mechanics header (designer).
 - Not wanted by the designer (31 Dec): last discussion (7), CM targets (32), no-order reason (1, 2), "Visit again" question when busy.
+
+31 Dec, later still (designer): items 1, 2 and 7 are built (fix161, see `beat-plan.md`). Item 32 (CM targets) is not needed. Items 23 and 24: waiting for the designer after the client's exact words were shared.
