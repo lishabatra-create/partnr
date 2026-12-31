@@ -13812,11 +13812,11 @@ html body #root .se23-help{display:flex;flex-direction:column;gap:10px}
     function Stock130({ b, set }) {
       const { state: s, dispatch } = oe(), m = Pe[b.mech], cart = ((s.carts || {})[b.mech] || {}).items || {};
       const go = () => { dispatch({ type: "CART_QTY", mechanicId: b.mech, productId: b.pid, qty: (cart[b.pid] || 0) + +b.qty }); location.hash = `#/order/${b.mech}?step=cart`; };
-      return h(DevPortal, null, h("div", { className: "sdm-scrim", role: "dialog", "aria-modal": "true", "aria-label": "This part is in stock" }, h("div", { className: "sdm s4-pop p130" },
-        h("img", { src: rt(window.SE163L.img(Be(b.pid))), alt: "" }), h("h3", null, "This part is in stock"),
-        h("p", null, `Place the order for ${m ? m.owner.split(" ")[0] : "the mechanic"} now. No request needed.`),
+      return h(DevPortal, null, h("div", { className: "sdm-scrim", role: "dialog", "aria-modal": "true", "aria-label": "Part already in stock" }, h("div", { className: "sdm s4-pop p130" },
+        h("img", { src: rt(window.SE163L.img(Be(b.pid))), alt: "" }), h("h3", null, "Part already in stock"),
+        h("p", null, `You can order it for ${m ? m.owner.split(" ")[0] : "the mechanic"} now.`),
         h("div", { className: "s4-pop-l" }, h("span", null, h("small", null, "Part"), h("b", null, b.part)), h("span", null, h("small", null, "Quantity"), h("b", { className: "tnum" }, b.qty))),
-        h("button", { type: "button", className: "btn primary block", onClick: go }, "Place order"), h("button", { type: "button", className: "btn ghost block", onClick: () => set({ ask: false }) }, "Not now"))));
+        h("button", { type: "button", className: "btn primary block", onClick: go }, "Add to cart"), h("button", { type: "button", className: "btn ghost block", onClick: () => set({ ask: false }) }, "Back to form"))));
     }
     window.SE163Miss = (b, noMech) => [b.part.trim().length < 2 && "part", !b.brand && "brand", !model163(b) && "model", !b.cat && "cat", !(+b.qty > 0) && "qty", !noMech && !b.mech && "mech"].filter(Boolean);
     window.SE163Row = (b, list, clock) => ({ id: `PR-${Math.max(3112, ...list.map((x) => +x.id.slice(3))) + 1}`, mech: b.mech, brand: b.brand, model: model163(b), cat: b.cat, part: b.part.trim(), pid: b.pid, no: b.pid ? window.SE163L.info(b.pid).pid : b.no, qty: +b.qty, desc: b.desc.trim(), said: b.said, sec: b.sec, photos: b.photos, at: new Date(clock).toLocaleDateString("en-IN", { day: "numeric", month: "short" }), status: "submitted" });
