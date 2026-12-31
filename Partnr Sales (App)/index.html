@@ -18796,7 +18796,7 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 /* fix135js (31 Dec): demo steps for the Report issue forms */
 (function(){let n=0;(function go(){const F=window.SEFlows;if(!F||!F.__se127){if(++n<500)setTimeout(go,25);return}if(F.__se135)return;F.__se135=1;
  try{const V=F.find(x=>x.m===6),find=t=>{for(const f of V.flows){const k=f.steps.findIndex(s=>s.t===t);if(k>=0)return [f,k]}throw Error("no step "+t)};
-  const [f,k]=find("Report issue: duplicate KYC"),b=f.steps[k],tool=".pj-tools button:nth-child(3)",end=n=>window.SE135End(n);
+  const [f,k]=find("Report issue: phone number changed"),b=f.steps[k],tool=".pj-tools button:nth-child(3)",end=n=>window.SE135End(n);
   const st=(t,w,o)=>({...b,id:"6-I"+t.length+w.length,t,then:[{f:()=>end(o&&o.n||0)},{w:900},{c:".pj-visit "+tool},{w:400},{c:".f122 .se38-dd-f"},{w:250},{c:".f122 .se38-dd-m button",t:w},{f:()=>window.dispatchEvent(new Event("se135-fill"))},{w:400}]});
   f.steps.splice(k+1,0,st("Report issue: product quality","Product quality"),st("Report issue: product not available","Product not available"),st("Report issue: price or offer","Price or offer"),st("Report issue: daily limit reached","Shop closed today",{n:3}));
   const M=F.find(x=>x.m===8).flows.find(x=>x.id==="8R"),mk=(i,t,w,u)=>({m:8,id:"8R-"+i,t,fn:c=>c.dispatch({type:"SET_CFG",patch:{geo:"outside"}}),r:u,then:[{f:()=>end(0)},{w:700},{c:".ri127"},{w:400},{c:".f122 .se38-dd-f"},{w:250},{c:".f122 .se38-dd-m button",t:w},{w:300},{f:()=>window.dispatchEvent(new Event("se135-fill"))},{w:400}]});
