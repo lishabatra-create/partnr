@@ -112,4 +112,4 @@ Don't use the dashboard's `design-system.md` for this app.
 
 ## Client notes checked 31 Dec (designer's note "Sales App updates", 30 Dec 1:01 PM; saved, not live)
 Added in fix130: in-stock pop-up on Request part, up to 4 garage photos, coins in the cart. Everything else in the note was already built.
-Open: Part ID "is required" in the note, but the client said part number is optional and finding the ID is on Partnr (M1 21:07, 21:19); optional for new parts for now. The note says the three tiles are "moved" to Finish visit; they are on both screens (designer, 30 Dec). Still left: 3, 7, 32.
+Decided (designer, 31 Dec): Part ID follows what the client said in the meeting, optional for new parts, filled in for listed parts (M1 21:07, 21:19). Add note, Request part and Report issue stay on both Visit in progress and Finish visit. Still left, waiting for the designer: 3, 7, 32.
