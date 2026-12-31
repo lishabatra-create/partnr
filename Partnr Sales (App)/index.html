@@ -13694,8 +13694,7 @@ html body #root .se23-help{display:flex;flex-direction:column;gap:10px}
         { k: "met", l: "Who did you meet?", t: "chips", c3: 1, o: ["Staff or helper", "Relative", "Nobody"], er: "Select who you met." }, CALL135] },
       "Shop permanently closed": { g: "shop", pic: ["Photo of the shop", "Show the closed shop front", 1], f: [] },
       "Cannot reach the shop": { g: "shop", any: 1, pic: ["Photo of the road", "Show what is blocking the way", 0], f: [
-        { k: "for", l: "Reason", t: "dd", ph: "Select a reason", o: ["Road closed or blocked", "Waterlogging", "Entry not allowed", "Vehicle breakdown", "Address not found"], er: "Select the reason." },
-        { k: "back", l: "Expected to reach", t: "chips", c3: 1, o: ["Later today", "Tomorrow", "Not known"], er: "Select when you expect to reach the shop." }] },
+        { k: "for", l: "Reason", t: "dd", ph: "Select a reason", o: ["Road closed or blocked", "Waterlogging", "Entry not allowed", "Vehicle breakdown", "Address not found"], er: "Select the reason." }] },
       "Phone number changed": { g: "mech", f: [
         { k: "tel", l: "New mobile number", t: "tel", ph: "10-digit number", er: "Enter the new mobile number.", eg: "9800000012" }] },
       "Late or missing delivery": { g: "order", who: 1, f: [ORD135,
@@ -13703,8 +13702,7 @@ html body #root .se23-help{display:flex;flex-direction:column;gap:10px}
       "Wrong, missing or damaged item": { g: "order", who: 1, pic: ["Photo of the product", "Show the item received and its label", 0], f: [ORD135, { ...PRO135, er: "Select the product from this order." },
         { k: "type", l: "Item problem", t: "chips", c3: 1, o: ["Wrong item", "Missing item", "Damaged item"], er: "Select the item problem." }] },
       "Product quality": { g: "order", pic: ["Photo of the product", "Show the defect and the batch number", 1], f: [PRO135,
-        { k: "type", l: "Quality problem", t: "dd", ph: "Select the problem", o: ["Not working", "Wore out early", "Does not fit", "Leaking", "Rusted or expired", "Looks like a fake"], er: "Select the quality problem." }, QTY135,
-        { k: "use", l: "Product used", t: "chips", o: ["Not fitted yet", "Fitted on a bike"], er: "Select if the product was fitted." }] },
+        { k: "type", l: "Quality problem", t: "dd", ph: "Select the problem", o: ["Not working", "Wore out early", "Does not fit", "Leaking", "Rusted or expired", "Looks like a fake"], er: "Select the quality problem." }] },
       "Product not available": { g: "order", f: [PRO135, { ...QTY135, l: "Quantity needed" }] },
       "Price or offer": { g: "order", pic: ["Photo of the bill or price", "Show the price clearly", 0], f: [PRO135,
         { k: "type", l: "Price problem", t: "dd", ph: "Select the problem", o: ["Lower price at another seller", "Offer not applied", "Wrong price on the bill"], er: "Select the price problem." },
