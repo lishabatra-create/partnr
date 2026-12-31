@@ -74,3 +74,11 @@ Finish visit: "How did the visit go?" is one required question (`SE127Went`): no
 - An added photo shows only its file name, no "Photo added" line. "Location matched" stays where the photo proves the SE was at the shop.
 - Steady height (`p155`): Report issue opens with the problems listed on the sheet, no field to open. After a tap the form shows, with Problem as a field to change it. The sheet keeps one height (680px or 88%) the whole time; it must not grow when a list opens.
 - Mechanic not at the shop: only the photo of the garage and "Did you call the mechanic?" (Yes / Yes, no answer / No, one row), same as Shop closed today. No "Who did you meet" (designer: unnecessary). Item problem: Wrong, Missing, Damaged, Fewer pieces, Opened or used pack, Past expiry date.
+
+## fix157 (31 Dec, designer): Finish visit is open on arrival
+This replaces the "one card open at a time" behaviour of fix144.
+- Every card is open when the page opens. A tap on the title folds it; nothing opens, closes or scrolls by itself. No Save button in Garage details.
+- Order: Visit in short, Garage details (first visit only), Visit photos, Visit feedback, Garage details (repeat visit, already filled in).
+- Coin tag: #EEF3FD, 4px top and bottom, 8px sides, never cut by the name row.
+- Report issue: three groups (Shop, Orders, Products). Orders is hidden for a mechanic with no orders. The footer text is always one line.
+- Sheets: title at 16px like the fields, 16px between title and first field.
