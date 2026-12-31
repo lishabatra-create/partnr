@@ -21,3 +21,6 @@ User story sheet, tab "Sales Executive (Updated)": matched to the app on 21 Dec 
 Figma (21 Dec): the cohort cards are their own component, `Cohort scheme card` 670:703 on the Earnings page (4 cohorts, locked and open). The gate card on Home (246:784) has the same 4 cohorts.
 23 Dec (fix188, xcard `end` flag, SE-113): an extra scheme past its date shows a grey "Ended" tag next to the kicker, "Ended on <date>" instead of Validity, grey icon and grey total row (Big order bonus in the demo).
 23 Dec (fix189, fix189js, `_k` + `i.cfg.lbEmpty`, SE-10): "Where you stand this week" with no data shows "No rankings yet" / "Rankings start after the first orders this week." (no picker, no tip). Demo: Incentives · earnings › Leaderboard: no data yet.
+
+## fix158 (31 Dec, designer): check out any time
+Replaces the 30 Dec rule. The SE can always check out. "End your day" is one pop-up in every case: with work left it says "18 visits and 19 calls not done today" and offers Check out for today and Go to beat plan. The "Still to finish" screen is gone.

@@ -7533,7 +7533,7 @@ button.tsx-c:focus-visible{outline:2px solid #2450a3;outline-offset:2px}
         const v = Math.max(0, 20 - vDone), c = Math.max(0, 20 - cDone);
         if (!v && !c) return null;
         const parts = [v ? `${v} ${v === 1 ? "visit" : "visits"}` : "", c ? `${c} ${c === 1 ? "call" : "calls"}` : ""].filter(Boolean).join(" and ");
-        return { title: `${parts} not done`, sub: "Finish them to check out." };
+        return { title: `${parts} not done`, sub: "You can still do them today." };
       } catch { return null; }
     };
   } catch {}
@@ -9640,26 +9640,18 @@ html body #root .se-roll p.se-roll-n{margin:4px 0 12px;font-size:13px;line-heigh
   function EndDay() {
     const { state: s } = oe();
     const [open, setOpen] = y.useState(null);
-    const [more, setMore] = y.useState({});
     useDemo();
-    y.useEffect(() => { const f = (ev) => { if (ev.detail && ev.detail.close) { setOpen(null); return; } setOpen({ done: ev.detail && ev.detail.done }); setMore({}); }; window.addEventListener("se-eod", f); return () => window.removeEventListener("se-eod", f); }, []);
+    y.useEffect(() => { const f = (ev) => { if (ev.detail && ev.detail.close) { setOpen(null); return; } setOpen({ done: ev.detail && ev.detail.done }); }; window.addEventListener("se-eod", f); return () => window.removeEventListener("se-eod", f); }, []);
     if (!open) return null;
     const tasks = eodTasks(s);
     const sum = eodSum(s);
     const dayL = new Date(s.clock).toLocaleDateString("en-IN", { day: "numeric", month: "short" });
     const timeL = new Date(s.clock).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" });
     const close = () => setOpen(null);
-    const group = (kind, label) => {
-      const list = tasks.filter((t) => t.kind === kind);
-      if (!list.length) return null;
-      const shown = more[kind] ? list : list.slice(0, 3);
-      return h("div", { className: "se-eod-g" },
-        h("div", { className: "se-eod-gh" }, h("b", null, `${label} (${list.length})`)),
-        shown.map((t) => h("div", { key: t.id, className: "se-eod-r" }, h("b", null, t.name))),
-        list.length > 3 && h("button", { className: "se-eod-more", onClick: () => setMore({ ...more, [kind]: !more[kind] }) }, more[kind] ? "Show less" : `Show all ${list.length}`));
-    };
-    /* 22 Dec designer: all tasks done -> a pop-up, not a screen. 30 Dec designer: with visits or calls left, the SE can't check out; the screen lists them. */
-    if (!tasks.length) return h("div", { className: "sdm-scrim se-eodpop", role: "dialog", "aria-modal": "true", "aria-label": "End your day" },
+    /* fix158 (designer, 31 Dec): the SE can always check out. One pop-up; with work left it says how much and offers the beat plan. Replaces the 30 Dec rule */
+    const cnt = (kind, w) => { const k = tasks.filter((t) => t.kind === kind).length; return k ? `${k} ${w}${k > 1 ? "s" : ""}` : ""; };
+    const left = [cnt("Visit", "visit"), cnt("Call", "call")].filter(Boolean).join(" and ");
+    return h("div", { className: "sdm-scrim se-eodpop", role: "dialog", "aria-modal": "true", "aria-label": "End your day" },
       h("div", { className: "sdm" },
         h("div", { className: "sdm-top" }, h("span", null), h("button", { className: "sdm-x", "aria-label": "Close", onClick: close }, svg("M18 6 6 18M6 6l12 12", 18))),
         h("div", { className: "sdm-body" },
@@ -9670,24 +9662,9 @@ html body #root .se-roll p.se-roll-n{margin:4px 0 12px;font-size:13px;line-heigh
             h("span", null, h("b", { className: "tnum" }, sum.cal), h("small", null, "Calls")),
             h("span", null, h("b", { className: "tnum" }, sum.ord), h("small", null, "Orders")),
             h("span", null, h("b", { className: "tnum" }, kfmt(sum.gmv)), h("small", null, "Sales"))),
-          h("div", { className: "se-eod-none" }, svg("M20 6 9 17l-5-5", 18), "All tasks done today. Nothing is pending."),
-          h("button", { className: "btn primary block se-eodpop-cta", onClick: () => { try { open.done ? open.done() : window.__seDispatch({ type: "CHECK_OUT", at: new Date(s.clock).getTime() }); } catch {} close(); } }, "Check out for today"))));
-    return h("div", { className: "se-cmp se-eodpg", role: "dialog", "aria-label": "End your day" },
-      h("div", { className: "se-cmp-top" }, h("button", { className: "se-cmp-back", "aria-label": "Back", onClick: close }, window.SEBackIco()), h("b", { className: "grow" }, "End your day")),
-      h("div", { className: "se-cmp-body" },
-        h("div", { className: "se-eod-sum" },
-          h("span", null, h("b", { className: "tnum" }, sum.vis), h("small", null, "Visits")),
-          h("span", null, h("b", { className: "tnum" }, sum.cal), h("small", null, "Calls")),
-          h("span", null, h("b", { className: "tnum" }, sum.ord), h("small", null, "Orders")),
-          h("span", null, h("b", { className: "tnum" }, kfmt(sum.gmv)), h("small", null, "Sales"))),
-        tasks.length ? h(y.Fragment, null,
-          h("div", { className: "se-eod-h" }, h("b", null, "Still to finish"), h("small", null, `${tasks.length} left`)),
-          group("Visit", "Visits"), group("Call", "Calls"))
-          : h("div", { className: "se-eod-none" }, svg("M20 6 9 17l-5-5", 18), "All tasks done today. Nothing is pending."),
-      ),
-      h("div", { className: "se-eod-foot" },
-          h("p", null, "Finish every visit and call to check out."),
-          h("button", { className: "btn primary block", onClick: () => { close(); location.hash = "#/beat"; } }, "Go to beat plan")));
+          left ? h("div", { className: "se-eod-none left158" }, svg(["M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z", "M12 7v5l3 2"], 18), `${left} not done today`) : h("div", { className: "se-eod-none" }, svg("M20 6 9 17l-5-5", 18), "All tasks done today. Nothing is pending."),
+          h("button", { className: "btn primary block se-eodpop-cta", onClick: () => { try { open.done ? open.done() : window.__seDispatch({ type: "CHECK_OUT", at: new Date(s.clock).getTime() }); } catch {} close(); } }, "Check out for today"),
+          left && h("button", { className: "btn ghost block eodbp158", onClick: () => { close(); location.hash = "#/beat"; } }, "Go to beat plan"))));
   }
   const demoEod = () => [{
     title: "End of day · check out",
@@ -10483,7 +10460,7 @@ html body #root .ms-card .ms-b::after{content:"";width:6px;height:6px;border-rig
       { id: "13C", name: "Off the plan", steps: [NB("13C-1", "Visit outside the plan, nudge, back to plan or reason, CM told")] }],
       states: [["Nudges · centre & messages", ["Notifications loading", "Notifications fail to load"]], ["Nudges · B. Plan & customer", ["Important new customer call", "Scheduled call still pending", "Special offer available today"]], ["Nudges · C. Targets & incentives (Yellow)", ["10% of target done", "Yellow gate locked", "Target achieved"]], ["Nudges · E. Manager", ["Personal manager message", "Repeated nudges ignored"]]] },
     { m: 14, name: "End of day", flows: [
-      { id: "14A", name: "Check out", steps: [R("14A-1", "Profile, check out for today", "/profile"), S("14A-2", "End your day: finish what is left first", "End of day · check out", "5 tasks left")] }],
+      { id: "14A", name: "Check out", steps: [R("14A-1", "Profile, check out for today", "/profile"), S("14A-2", "End your day: visits and calls left", "End of day · check out", "5 tasks left")] }],
       states: [["End of day · check out", ["Nothing pending"]]] },
     { m: 15, name: "Profile", flows: [
       { id: "15A", name: "My profile", steps: [R("15A-1", "Profile", "/profile"), R("15A-2", "Settings", "/settings")] },
@@ -10703,7 +10680,7 @@ html body #root .ms-card .ms-b::after{content:"";width:6px;height:6px;border-rig
       b22Merge("13C")],
       states: [["Nudges · centre & messages", ["Notifications loading", "Notifications fail to load"]], ["Nudges · B. Plan & customer", ["Important new customer call", "Scheduled call still pending", "Special offer available today"]], ["Nudges · C. Targets & incentives (Yellow)", ["10% of target done", ["Yellow gate locked", "Gate still locked"], "Target achieved"]], ["Nudges · E. Manager", ["Personal manager message", "Repeated nudges ignored"]]] },
     { m: 14, flows: [
-      { id: "14A", name: "Check out", steps: [R("14A-1", "Profile, check out for today", "/profile"), S("14A-2", "End your day: finish what is left first", "End of day · check out", "5 tasks left")] }],
+      { id: "14A", name: "Check out", steps: [R("14A-1", "Profile, check out for today", "/profile"), S("14A-2", "End your day: visits and calls left", "End of day · check out", "5 tasks left")] }],
       states: [["End of day · check out", ["Nothing pending"]]] },
     { m: 15, flows: [
       { id: "15A", name: "Settings", steps: [R("15A-1", "Settings", "/settings")] },
@@ -18933,6 +18910,12 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .sheet .sheet-head{padding-left:16px!important;padding-right:16px!important}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .sheet.vf-sheet:has(.f121,.f122,.p155) .sheet-head,html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .sheet.f122 .sheet-head{padding-bottom:16px!important}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .sheet .p155{padding-top:0!important}
+</style>
+<style id="fix158">
+/* 31 Dec (designer): check out with work left */
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .se-eodpop .left158{background:#FFF4D6!important;color:#7A5A00!important;font-size:12px!important;line-height:16px!important;font-weight:500!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .se-eodpop .eodbp158{margin-top:8px!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .se-eodpop .se-eod-sum>span>b{font-size:20px!important;line-height:24px!important}
 </style>
 </body>
 </html>
