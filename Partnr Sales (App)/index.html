@@ -13722,14 +13722,11 @@ html body #root .se23-help{display:flex;flex-direction:column;gap:10px}
     };
     /* Finish visit, Visit feedback (fix139, 31 Dec, designer): rating, then quick answers that change with the rating and with order or no order, and a text field.
        PLACEHOLDER: the answers. The client's no-order reasons (30 Dec) are in the low and middle ratings */
-    const RATE139 = { no: [
-        ["What went wrong?", ["Owner not available", "Mechanic was busy", "Price not suitable", "Part not in stock", "Past delivery problem", "Not interested"]],
-        ["What could have gone better?", ["Owner not available", "Mechanic was busy", "Price not suitable", "Part not in stock", "No requirement now", "Needs time to decide"]],
-        ["What went well?", ["Will order soon", "Liked the offers", "Wants a new product", "Asked for a next visit"]]],
-      yes: [
-        ["What went wrong?", ["Small order", "Price not suitable", "Part not in stock", "Past delivery problem", "Owner not available", "Mechanic was busy"]],
-        ["What could have gone better?", ["Small order", "Price not suitable", "Part not in stock", "Little time to talk"]],
-        ["What went well?", ["Full order placed", "Ordered a new product", "Liked the offers", "Will order again soon"]]] };
+    /* 31 Dec (designer): answers are about the visit itself, never about the sale; the same with or without an order */
+    const RATE139 = ((a) => ({ no: a, yes: a }))([
+        ["What went wrong?", ["Mechanic was busy", "Had to wait long", "Too little time to talk", "Many interruptions", "Not willing to talk", "Mechanic was upset"]],
+        ["What could have gone better?", ["Mechanic was busy", "Had to wait long", "Too little time to talk", "Many interruptions", "Could not show offers", "Could not show products"]],
+        ["What went well?", ["Mechanic gave time", "Good conversation", "Understood their needs", "Showed new products", "Explained the offers", "Solved a problem"]]]);
     const W127 = {}, band139 = (n) => (n <= 2 ? 0 : n === 3 ? 1 : 2), rate139 = (w) => RATE139[w.sold ? "yes" : "no"][band139(w.n)];
     window.SE127Init = (vid, sold, demo) => { const w = W127[vid + (demo || "")]; return w && w.sold === sold ? w : demo === "short" ? { sold, n: 4, o: [RATE139[sold ? "yes" : "no"][2][1][0]], t: "" } : { sold, n: 0, o: [], t: "" }; };
     window.SE127Ok = (w) => w.n > 0 && (w.o.length > 0 || w.t.trim().length > 2);
