@@ -82,3 +82,8 @@ This replaces the "one card open at a time" behaviour of fix144.
 - Coin tag: #EEF3FD, 4px top and bottom, 8px sides, never cut by the name row.
 - Report issue: three groups (Shop, Orders, Products). Orders is hidden for a mechanic with no orders. The footer text is always one line.
 - Sheets: title at 16px like the fields, 16px between title and first field.
+
+## fix159 (31 Dec, designer): follow-ups on visits too
+- Finish visit has the same Follow-ups section as Call ended (`Pb`, `k:"visit"`): added follow-ups, then "Add follow-up". Optional; it sits below the cards and above Add note.
+- The form (`SE122Follow`) opens on top of Finish visit (`SE159Over`), so photos and rating stay. After a call it is still its own page.
+- A follow-up is listed on the screen it was added from, whether its type is Visit or Call. On the beat plan it shows on its day.
