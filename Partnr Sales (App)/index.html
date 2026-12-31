@@ -13705,6 +13705,9 @@ html body #root .se23-help{display:flex;flex-direction:column;gap:10px}
       const L = window.SE163L;
       const [open, setOpen] = y.useState(false), [rec, setRec] = y.useState(b.rec ? 1 : 0), [sec, setSec] = y.useState(0);
       const box = y.useRef(null), tm = y.useRef(0);
+      /* fix129: "Add as new part" shows only when the SE stops typing for a moment, or presses Enter */
+      const [still, setStill] = y.useState(false);
+      y.useEffect(() => { setStill(false); const t = setTimeout(() => setStill(true), 900); return () => clearTimeout(t); }, [b.part]);
       y.useEffect(() => { if (rec !== 1) return; const t = setInterval(() => setSec((x) => Math.min(60, x + 1)), 1000); return () => clearInterval(t); }, [rec]);
       y.useEffect(() => () => clearTimeout(tm.current), []);
       y.useEffect(() => { if (!open) return; const f = (ev) => { if (box.current && !box.current.contains(ev.target)) setOpen(false); }; document.addEventListener("pointerdown", f, true); return () => document.removeEventListener("pointerdown", f, true); }, [open]);
@@ -13722,15 +13725,17 @@ html body #root .se23-help{display:flex;flex-direction:column;gap:10px}
         h("div", { className: "up121 ok p163" }, h("span", { className: "ic129" }, svg(["M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z", "m3.3 7 8.7 5 8.7-5", "M12 22V12"], 24)), h("span", { className: "grow" }, h("b", null, b.part.trim()), h("em", { className: "new" }, "New part, not in our list")), h("button", { type: "button", className: "btn ghost sm", onClick: () => set({ neu: false }) }, "Change")));
       const q = b.part.trim().toLowerCase(), words = q.split(/\s+/).filter(Boolean);
       const hits = q.length < 2 ? [] : L.list().filter((p) => { const i = L.info(p.id), s = `${p.name} ${p.short} ${p.brand} ${i.sub || ""} ${i.pid} ${(i.fits || []).join(" ")}`.toLowerCase(); return words.every((w) => s.includes(w)); }).slice(0, 4);
+      const add129 = still && q.length > 2, show129 = open && (hits.length > 0 || add129);
       return h(Fld122, { label: lab, req: true, err, help: b.said || open ? null : q.length > 1 && !hits.length ? "Not in our list. Send the request and the team will look for it." : null },
-        h("div", { ref: box, className: `s163 ${open && q.length > 1 ? "open" : ""}` },
+        h("div", { ref: box, className: `s163 ${show129 ? "open" : ""}` },
           svg(LENS163, 20),
-          h("input", { className: "input in122", placeholder: "Search or type the part", "aria-label": "Part name", value: b.part, onFocus: () => setOpen(true), onChange: (ev) => { set({ part: ev.target.value }); setOpen(true); } }),
+          h("input", { className: "input in122", placeholder: "Search or type the part", "aria-label": "Part name", value: b.part, onFocus: () => setOpen(true), onChange: (ev) => { set({ part: ev.target.value }); setOpen(true); }, onKeyDown: (ev) => { if (ev.key === "Enter") { ev.preventDefault(); setOpen(true); setStill(true); } } }),
           b.part && h("button", { type: "button", className: "x163", "aria-label": "Clear", onClick: () => set({ part: "", said: "" }) }, svg("M18 6 6 18M6 6l12 12", 20)),
           h("button", { type: "button", className: "m163", "aria-label": "Say the part", onClick: start }, svg(MIC163, 20)),
-          open && q.length > 1 && h("div", { className: "se38-dd-m l163", role: "listbox", "aria-label": "Parts in our list" },
+          show129 && h("div", { className: "se38-dd-m l163", role: "listbox", "aria-label": "Parts in our list" },
             hits.map((p) => h("button", { key: p.id, type: "button", role: "option", "aria-selected": false, onClick: () => { set({ pid: p.id, part: p.short, said: "" }); setOpen(false); } }, h("img", { src: rt(L.img(p)), alt: "" }), h("span", { className: "grow" }, p.short), h("em", { className: L.stock(p.id) ? "in" : "out" }, L.stock(p.id) ? "In stock" : "Out of stock"))),
-            h("button", { type: "button", className: "n163", onClick: () => { setOpen(false); set({ neu: true }); } }, h("span", { className: "grow" }, `Not in our list? Request “${b.part.trim()}” as a new part`)))),
+            add129 && !hits.length && h("div", { className: "dh127" }, "Not in our list"),
+            add129 && h("button", { type: "button", className: "n163", onClick: () => { setOpen(false); set({ neu: true }); } }, svg("M12 5v14M5 12h14", 18), h("span", { className: "grow" }, "Add as new part")))),
         b.said && h("div", { className: "v163" }, h("span", { className: "grow" }, h("b", null, `Voice note, 0:${String(b.sec || 1).padStart(2, "0")}`), h("small", null, `“${b.said}”`), h("small", null, "We filled in the form from this. Check it before you send.")), h("button", { type: "button", className: "btn ghost sm", onClick: start }, "Record again")));
     }
     window.SE163Form = ({ b, set, tried, noMech }) => {
@@ -18573,6 +18578,7 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .l163>.n163 .grow{white-space:normal!important}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .rq-photo.ph129 .ibs126 button.del,html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .rq-photo.ph129 .ibs126 button.del svg{color:#D93025!important}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .l163>button.n163{height:auto!important;min-height:44px!important;padding:12px!important;text-align:left!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .l163>.dh127+.n163{border-top:0!important}
 </style>
 <script id="fix129js">
 /* fix129js (31 Dec): demo states for the cases of Request part */
