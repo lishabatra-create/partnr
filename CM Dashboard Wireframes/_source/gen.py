@@ -832,6 +832,9 @@ def drops():
     ch=[sum(m(p,i)[1] for p in raw)/sum(m(p,i)[0] for p in raw)-1 for i in range(len(st))]
     # by dark store: sales before, sales now, 1 if it dropped sharply there. Only products with a sharp drop somewhere
     L=[{'id':p[0],'name':p[1],'at':{s:[a,b,int(a-b>1000 and b/a-1<=-.2 and b/a-1<=ch[i]-.1)] for i,s in enumerate(st) for a,b in [m(p,i)]}} for p in raw if p[0] not in oos]
+    # se: who sells it 5% less or worse than on the same days of October, most money lost first, from the same figures as Most sold on their own page (user, 31 Dec 2026)
+    E=json.loads(SEP_);ix={p[0]:i for i,p in enumerate(raw)}
+    for x in L:x['se']=[n for v,n in sorted(((e[ix[x['id']]][0]-e[ix[x['id']]][1],n) for n,e in E.items())) if v<0 and -v>=.05*E[n][ix[x['id']]][1]]
     return [x for x in L if any(v[2] for v in x['at'].values())]
 js=open(R+'/pages/wf.js').read()
 for k_,v_ in {'FACES':FACES,'SHOPS':SHOPS,'SES':SES,'CITIES':CITIES,'IC':I,'XD':dict(json.load(open(R+'/se-periods.json'))),'CHG':CHG,'PLN':{'2026-11-10':[533,402,46],'2026-11-11':[TV,TC,len(A11)],'2026-11-12':list(T12)},'CASEO':CASEO,'TOP10':OL,'DAYS':days,'DROPS':drops(),'SALE':SALE,'BURST':BU,'WED':WED,'WEDN':[[a[0],a[2],a[3]] for a in A11],'THU':[[x[0],x[2],x[3]] for x in D12]}.items():
