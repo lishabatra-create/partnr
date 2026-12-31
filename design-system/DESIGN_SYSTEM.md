@@ -359,6 +359,7 @@ Each entry gives: what it's for, variants and sizes, states, measurements, and w
 | Control | Class | Measurements |
 | --- | --- | --- |
 | Text input | `.ds-input` | 40 tall, padding 0 12, 1px `#e1e3e8`, radius 8, Body text, placeholder `#9ca3af`. |
+| Number box | `.ds-input.ds-input--num` | Text input for a short number typed in a table row: 96 wide, 40 tall, number font (Geist). Its cell has 6 above and below, so the row stays compact. Placeholder names what is counted ("Orders"); each box has an `aria-label` with the row's name; numeric keyboard on a phone. Approved 31 Dec 2026 for planned orders by dark store in Morning briefing. |
 | Select / dropdown trigger | `.ds-select` | Same box; value left, 20 chevron right, 8 gap; empty = placeholder grey (`.is-empty`). |
 | Search | `.ds-search` | Input with a 20 search icon at 12 from the left; text starts at 40. Optional `kbd` hint at 12 from the right: padding 1 6, 1px `#e9ecf1`, radius 6, 600 12/16 `#9ca3af`. |
 | Textarea | `.ds-textarea` | Min height 96, padding 12 16, resize vertical. |

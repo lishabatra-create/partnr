@@ -134,6 +134,20 @@ UI fixes waiting for that thread:
 - "Products that dropped" is worked out, not typed in (user, 28 Dec 2026): one row per product, with the change and money lost for all the stores in the filters, so the numbers match the Products page. The line under the name says how many stores had a sharp drop, and where it was biggest ("Sharp drop in 11 stores, most in Okhla"). A row never mixes one store's numbers with a count of other stores. A product shows if it is down 5% or more in total and dropped sharply in at least one store: down 20% or more, over ₹1,000 lost (₹2,000 until 29 Dec 2026, when all sales figures came down to match the SEs'), falling clearly faster than the dark store, not out of stock (the Products page's rule, applied in `gen.py`). Most money lost first, 3 at most. It always compares 1 to 10 Nov with 1 to 10 Oct, whatever the Today / This month switch says. Nudge picks every SE in the stores with a sharp drop (not those on leave), and the CM can remove some in the pop-up. A row opens the product; See all opens the Dropped list (`Products.html#dropped`).
 - The user closed the UX work on Home on 28 Dec 2026, so what is drawn now is the agreed version.
 
+## Morning briefing and Evening review (user, 31 Dec 2026)
+
+From the 30 Dec 2026 client meeting. Where this differs from an older note, this wins. The page structure stays the same.
+
+- Morning briefing: Agenda for today (points the system prepares, 5 at most, read only), Today's focus, Daily targets, Not working today, then Speak to these SEs and Orders today by dark store. A part with nothing in it is hidden.
+- Today's focus is the one set in Beat Plans, Set focus (`FOCUS` in `pages/wf.js`), with its target. A daily target used as the focus shows only there.
+- Speak to these SEs: a balance of targets and other issues, with "Beat plan yesterday", red under 50%. Targets are always this week's, also on Mondays.
+- Orders today by dark store: the CM types what each store plans, beside its November average and the last 5 working days ("/ x" is that day's plan). It is a plan, never called a target. Kept for Evening review.
+- Evening review: the same agenda with what came of each point, whether the focus was achieved (only from 18:00), and each store's plan against its orders. Use − and +, never fewer or more: green, red, grey.
+- "Before you call" pop-up, everywhere Call opens: two columns. Talking points and Last spoke at the left, today's figures and targets at the right.
+- Example days, for review only: `Briefing.html#quiet`, `#busy`, `#brand`, `#offer`; `Evening.html#achieved`, `#nofocus`, `#offer`.
+- Monday's figures for 7 SEs were changed so some are in red: `su` in `se-periods.json` and `M9` in `pages/wf.js`; change both.
+- Products that dropped on Home stays as it is (user, 31 Dec 2026). Not drawn: naming the SEs who sell less of a product.
+
 ## Beat Plans, Live and Calendar (user, 29 Dec 2026)
 
 - There are no extra calls in the dashboard (user, 30 Dec 2026): no button, no line on Live, no type on Change calls, no results. Don’t bring them back. A call change only chooses the customers for calls already planned.

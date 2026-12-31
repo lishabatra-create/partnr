@@ -75,6 +75,9 @@
 .ds-input:focus, .ds-textarea:focus, .ds-select:focus, .ds-select[aria-expanded="true"] { border-color: var(--color-border-focus); box-shadow: var(--shadow-focus); }
 .ds-input:disabled, .ds-textarea:disabled, .ds-select:disabled { border-color: var(--color-border-subtle); background-color: var(--color-surface-subtle); color: var(--color-text-secondary); }
 .ds-input[aria-invalid="true"], .ds-textarea[aria-invalid="true"], .ds-select[aria-invalid="true"] { border-color: var(--color-danger-input); }
+/* number box: a short number typed in a table row */
+.ds-input--num { width: calc(2 * var(--size-control) + var(--space-16)); font-family: var(--font-number); }
+.ds-table td:has(> .ds-input--num) { padding-top: var(--space-6); padding-bottom: var(--space-6); }
 
 /* Select / dropdown trigger: value on the left, 20 chevron on the right; empty = placeholder grey */
 .ds-select { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); text-align: left; cursor: pointer; }

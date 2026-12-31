@@ -24,6 +24,9 @@ Focus and open: blue border + 3px pale-blue ring. Invalid: red border.
 .ds-input:focus, .ds-textarea:focus, .ds-select:focus, .ds-select[aria-expanded="true"] { border-color: var(--color-border-focus); box-shadow: var(--shadow-focus); }
 .ds-input:disabled, .ds-textarea:disabled, .ds-select:disabled { border-color: var(--color-border-subtle); background-color: var(--color-surface-subtle); color: var(--color-text-secondary); }
 .ds-input[aria-invalid="true"], .ds-textarea[aria-invalid="true"], .ds-select[aria-invalid="true"] { border-color: var(--color-danger-input); }
+/* number box: a short number typed in a table row */
+.ds-input--num { width: calc(2 * var(--size-control) + var(--space-16)); font-family: var(--font-number); }
+.ds-table td:has(> .ds-input--num) { padding-top: var(--space-6); padding-bottom: var(--space-6); }
 
 /* Select / dropdown trigger: value on the left, 20 chevron on the right; empty = placeholder grey */
 .ds-select { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); text-align: left; cursor: pointer; }
@@ -71,6 +74,9 @@ Focus and open: blue border + 3px pale-blue ring. Invalid: red border.
       <label class="ds-field"><span class="ds-label">Invalid</span><input class="ds-input" aria-invalid="true" value="abc"></label>
       <label class="ds-field"><span class="ds-label">Disabled</span><input class="ds-input" disabled value="Central rule"></label>
     </div>
+    <table class="ds-table"><thead><tr><th scope="col">Dark store</th><th scope="col">Planned orders</th></tr></thead><tbody>
+      <tr><td>Okhla</td><td><input class="ds-input ds-input--num" inputmode="numeric" maxlength="3" placeholder="Orders" aria-label="Planned orders, Okhla"></td></tr>
+      <tr><td>Rohini</td><td><input class="ds-input ds-input--num" inputmode="numeric" maxlength="3" value="24" aria-label="Planned orders, Rohini"></td></tr></tbody></table>
     <label class="ds-field"><span class="ds-label">Suggested message</span><textarea class="ds-textarea">You are one push away from this week's incentive gate.</textarea></label>
     <label class="ds-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input class="ds-input" placeholder="Search SE"></label>
     <div class="ref-row"><label class="ds-check"><input type="checkbox" checked> Delhi</label><label class="ds-check"><input type="checkbox"> Noida</label>
