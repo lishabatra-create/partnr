@@ -18465,7 +18465,7 @@ C.of=fx=>{const c=fx._c145;if(c)return c;const all=window.__se18.Ue,i=Math.max(0
  const cd=fx.m.id==="m28"?0:i%4,bd=12+i*7%18;return fx._c145={cash,bonus,cd,bd,total:cash+bonus,soon:cash?cd:bonus?bd:999}};
 C.fx=(p,m)=>X().gl(p,m);
 C.sort=(k,a,b)=>{const x=C.of(a),z=C.of(b);return k==="coins"?z.total-x.total||a.dist-b.dist:x.soon-z.soon||z.total-x.total};
-const day=d=>d<=0?"expire today":d===1?"expire tomorrow":"expire in "+d+" days";
+const day=d=>d<=0?"Expiring today":d===1?"Expiring tomorrow":"Expiring in "+d+" days";
 const date=(p,d)=>new Date(new Date(p.clock).getTime()+d*864e5).toLocaleDateString("en-IN",{day:"numeric",month:"short"});
 const use=(c,o)=>c.cash+Math.min(c.bonus,Math.round(o*PCT/100));
 /* fix132 (31 Dec, designer): one small card for coins everywhere: 3D Partnr coin, type, number, expiry. Types and rules are from the client's Partnr app:
@@ -18483,7 +18483,7 @@ C.Chip=({fx,onOpen})=>{const {e}=X(),c=C.of(fx);return e("button",{type:"button"
 window.SE145Pill=({m})=>{const {e,oe,y}=X(),{state:p}=oe(),[o,so]=y.useState(!1);let fx=null;try{fx=C.fx(p,m)}catch{}
  if(!fx||!C.of(fx).total)return null;const no=v=>v.stopPropagation();
  return e("span",{style:{display:"contents"},onClick:no,onKeyDown:no},e(C.Chip,{fx,onOpen:()=>so(!0)}),o&&e(window.SEDevPortal,null,e(C.Sheet,{fx,onClose:()=>so(!1)})))};
-C.Sheet=({fx,onClose})=>{const {e,oe,y,n}=X(),{state:p}=oe(),c=C.of(fx),row=(t,v,d,u)=>e("div",{className:"r134"},e(Coin,null),e("span",{className:"grow"},e("b",null,t),v>0&&e("small",{className:d<=3?"soon":""},d<=3?day(d).replace(/^e/,"E"):"Expire on "+date(p,d)),e("small",{className:"use"},u)),e("b",{className:"tnum"},num(v)));
+C.Sheet=({fx,onClose})=>{const {e,oe,y,n}=X(),{state:p}=oe(),c=C.of(fx),row=(t,v,d,u)=>e("div",{className:"r134"},e(Coin,null),e("span",{className:"grow"},e("b",null,t),v>0&&e("small",{className:d<=3?"soon":""},d<=3?day(d):"Expiring on "+date(p,d)),e("small",{className:"use"},u)),e("b",{className:"tnum"},num(v)));
  y.useEffect(()=>{const f=v=>v.key==="Escape"&&onClose();window.addEventListener("keydown",f);return()=>window.removeEventListener("keydown",f)},[]);
  return e("div",{className:"sdm-scrim",role:"dialog","aria-modal":"true","aria-label":"Partnr coins",onClick:v=>{if(v.target===v.currentTarget)onClose()}},e("div",{className:"sdm s4-pop p134"},e("button",{type:"button",className:"sdm-x","aria-label":"Close",onClick:onClose},e(n.X,{size:18})),e("h3",null,"Partnr coins"),e("p",null,fx.m.name),e("div",{className:"s134"},row("Reward coins",c.cash,c.cd,"Can be used in full on any order"),row("Bonus coins",c.bonus,c.bd,"Can be used for up to "+PCT+"% of the order"),e("p",null,num(use(c,1500))+" coins can be used on a ₹1,500 order"))))};
 /* demo steps in Mechanics */
