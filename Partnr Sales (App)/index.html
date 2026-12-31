@@ -12739,7 +12739,7 @@ html body #root .ndp .evp-b.se22-ndl{display:block;margin:6px 0 14px;white-space
           : h("div", { className: "up121 ok bad" }, bim126(s, value.bad, s.cls), h("span", { className: "grow" }, h("b", null, "IMG_4128.jpg")), h(Ibs126, { t: s.t.toLowerCase(), onRe: take, onDel: () => { onChange(null); setPh("idle"); } }));
         foot = h("div", { className: "up121-e", role: "alert" }, `${bad[0]}. ${bad[1]}`); }
       else if (typeof value === "string") { const nm = value.split("#")[0];
-        body = h("div", { className: "up121 ok" }, h("img", { src: rt(s.img), alt: s.t, className: s.cls }), h("span", { className: "grow" }, h("b", null, nm), !s.plain && h("small", null, svg(CHK22, 16), s.any ? "Photo added" : "Location matched")), h(Ibs126, { t: s.t.toLowerCase(), onRe: take, onDel: () => onChange(null) })); }
+        body = h("div", { className: "up121 ok" }, h("img", { src: rt(s.img), alt: s.t, className: s.cls }), h("span", { className: "grow" }, h("b", null, nm), !s.plain && !s.any && h("small", null, svg(CHK22, 16), "Location matched")), h(Ibs126, { t: s.t.toLowerCase(), onRe: take, onDel: () => onChange(null) })); }
       else body = h("button", { type: "button", className: "up121", onClick: take, disabled: busy }, busy ? h("span", { className: "spinner" }) : svg(CAM76, 24), h("b", null, busy ? "Checking photo…" : "Take photo"));
       return h("div", { className: "f121" }, lb121(s.t, s.req, !s.req), body, foot);
     }

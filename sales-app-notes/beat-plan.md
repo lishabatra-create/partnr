@@ -71,3 +71,4 @@ Finish visit: "How did the visit go?" is one required question (`SE127Went`): no
 - The order list shows the order date in bold, order number and total, then up to 5 product pictures, then the product names in small grey text (`o153`). Every product list shows pictures and has a search (name, category or Part ID) when there are more than 8 products (`find` and `row` on `Dd38`, classes `...152`).
 - Groups in the problem list: Shop and mechanic; Orders and products. Comments stay optional on every problem.
 - Product quality: product, quality problem, photo (no quantity, no "Product used"). Cannot reach the shop: reason and optional photo (no "Expected to reach").
+- An added photo shows only its file name, no "Photo added" line. "Location matched" stays where the photo proves the SE was at the shop.
