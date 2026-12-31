@@ -111,5 +111,5 @@ Don't use the dashboard's `design-system.md` for this app.
 5 and 33 built. 31 dropped (designer: that is the beat plan). Left: 3 and 7 (designer asked how and where from), 32.
 
 ## Client notes checked 31 Dec (designer's note "Sales App updates", 30 Dec 1:01 PM; saved, not live)
-Added in fix130: in-stock pop-up on Request part, up to 4 garage photos, coins in the cart. Everything else in the note was already built.
+Added in fix130: in-stock pop-up on Request part, up to 4 garage photos. Coins in the cart were built and then removed on 31 Dec (designer: they apply only in the mechanic app). Everything else in the note was already built.
 Decided (designer, 31 Dec): Part ID follows what the client said in the meeting, optional for new parts, filled in for listed parts (M1 21:07, 21:19). Add note, Request part and Report issue stay on both Visit in progress and Finish visit. Still left, waiting for the designer: 3, 7, 32.

@@ -26,7 +26,7 @@ Nothing open from the designer. Not answered yet: is "Your CM checks every retur
 - Group titles inside dropdowns (`dh127`) are caps.
 - Requests list marks only "New part".
 
-31 Dec (fix130, client notes): the cart shows "Partnr coins" under Price details (`SE130Coins`): the shared coin card (see mechanics.md) plus one line, how many the mechanic can use on this order. Information only, the SE can't use them.
+31 Dec (designer): no coins in the cart or anywhere else in ordering. Coins are used only in the mechanic's own Partnr app, so the Sales app cart must not show them (built in fix130, removed the same day).
 
 31 Dec (ways into Request part): order search with no result carries the mechanic, marks the part as new and fills the category; an out-of-stock product page has Request part instead of a disabled button; the product card has Request. All open the same form.
 
