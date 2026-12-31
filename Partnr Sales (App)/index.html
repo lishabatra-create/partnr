@@ -13565,7 +13565,7 @@ html body #root .se23-help{display:flex;flex-direction:column;gap:10px}
   window.SE23RqEmpty = ({ parts }) => h("div", { className: "se23-empty" },
     h("span", { className: "se23-ei" }, svg(IC23.wrench, 26)),
     h("b", null, parts ? "No part requests yet" : "No requests yet"),
-    h("p", null, parts ? "Ask for a part that is out of stock or not in our list. Tap Request part." : "Tap the button below to raise one."));
+    h("p", null, parts ? "Ask for a part that is out of stock, or a new part. Tap Request part." : "Tap the button below to raise one."));
   const PR23 = {
     submitted: { id: "PR-3112", mech: "m19", brand: "Hero", cat: "Brakes", part: "Front brake cable, Splendor Plus", no: "HR-BR-2210", qty: 5, at: "21 Oct", status: "submitted" },
     review: { id: "PR-3094", mech: "m03", brand: "Hero", cat: "Electricals", part: "Indicator relay 12V", no: "HR-EL-1188", qty: 10, at: "18 Oct", status: "review" },
@@ -13722,19 +13722,19 @@ html body #root .se23-help{display:flex;flex-direction:column;gap:10px}
           h("div", { className: "up121 ok p163" }, h("img", { src: rt(L.img(p)), alt: "" }), h("span", { className: "grow" }, h("b", null, p.short), h("small", null, `Part ID: ${L.info(b.pid).pid}`), h("em", { className: n0 ? "in" : "out" }, n0 ? "In stock" : "Out of stock")), h("button", { type: "button", className: "btn ghost sm", onClick: () => set({ pid: "", part: "" }) }, "Change")));
       }
       if (b.neu) return h(Fld122, { label: lab, req: true, err, help: "Send the request and the team will look for it." },
-        h("div", { className: "up121 ok p163" }, h("span", { className: "ic129" }, svg(["M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z", "m3.3 7 8.7 5 8.7-5", "M12 22V12"], 24)), h("span", { className: "grow" }, h("b", null, b.part.trim()), h("em", { className: "new" }, "New part, not in our list")), h("button", { type: "button", className: "btn ghost sm", onClick: () => set({ neu: false }) }, "Change")));
+        h("div", { className: "up121 ok p163" }, h("span", { className: "ic129" }, svg(["M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z", "m3.3 7 8.7 5 8.7-5", "M12 22V12"], 24)), h("span", { className: "grow" }, h("b", null, b.part.trim()), h("em", { className: "new" }, "New part")), h("button", { type: "button", className: "btn ghost sm", onClick: () => set({ neu: false }) }, "Change")));
       const q = b.part.trim().toLowerCase(), words = q.split(/\s+/).filter(Boolean);
       const hits = q.length < 2 ? [] : L.list().filter((p) => { const i = L.info(p.id), s = `${p.name} ${p.short} ${p.brand} ${i.sub || ""} ${i.pid} ${(i.fits || []).join(" ")}`.toLowerCase(); return words.every((w) => s.includes(w)); }).slice(0, 4);
       const add129 = still && q.length > 2, show129 = open && (hits.length > 0 || add129);
-      return h(Fld122, { label: lab, req: true, err, help: b.said || open ? null : q.length > 1 && !hits.length ? "Not in our list. Send the request and the team will look for it." : null },
+      return h(Fld122, { label: lab, req: true, err, help: b.said || open ? null : q.length > 1 && !hits.length ? "No matching part found. Send the request and the team will look for it." : null },
         h("div", { ref: box, className: `s163 ${show129 ? "open" : ""}` },
           svg(LENS163, 20),
           h("input", { className: "input in122", placeholder: "Search or type the part", "aria-label": "Part name", value: b.part, onFocus: () => setOpen(true), onChange: (ev) => { set({ part: ev.target.value }); setOpen(true); }, onKeyDown: (ev) => { if (ev.key === "Enter") { ev.preventDefault(); setOpen(true); setStill(true); } } }),
           b.part && h("button", { type: "button", className: "x163", "aria-label": "Clear", onClick: () => set({ part: "", said: "" }) }, svg("M18 6 6 18M6 6l12 12", 20)),
           h("button", { type: "button", className: "m163", "aria-label": "Say the part", onClick: start }, svg(MIC163, 20)),
-          show129 && h("div", { className: "se38-dd-m l163", role: "listbox", "aria-label": "Parts in our list" },
+          show129 && h("div", { className: "se38-dd-m l163", role: "listbox", "aria-label": "Matching parts" },
             hits.map((p) => h("button", { key: p.id, type: "button", role: "option", "aria-selected": false, onClick: () => { set({ pid: p.id, part: p.short, said: "" }); setOpen(false); } }, h("img", { src: rt(L.img(p)), alt: "" }), h("span", { className: "grow" }, p.short), h("em", { className: L.stock(p.id) ? "in" : "out" }, L.stock(p.id) ? "In stock" : "Out of stock"))),
-            add129 && !hits.length && h("div", { className: "dh127" }, "Not in our list"),
+            add129 && !hits.length && h("div", { className: "dh127" }, "No matching part found"),
             add129 && h("button", { type: "button", className: "n163", onClick: () => { setOpen(false); set({ neu: true }); } }, svg("M12 5v14M5 12h14", 18), h("span", { className: "grow" }, "Add as new part")))),
         b.said && h("div", { className: "v163" }, h("span", { className: "grow" }, h("b", null, `Voice note, 0:${String(b.sec || 1).padStart(2, "0")}`), h("small", null, `“${b.said}”`), h("small", null, "We filled in the form from this. Check it before you send.")), h("button", { type: "button", className: "btn ghost sm", onClick: start }, "Record again")));
     }
@@ -18583,7 +18583,7 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 <script id="fix129js">
 /* fix129js (31 Dec): demo states for the cases of Request part */
 (function(){let n=0;(function go(){const F=window.SEFlows;if(!F||!F.__se128||!F.__se163){if(++n<700)setTimeout(go,25);return}if(F.__se129)return;F.__se129=1;
- try{const L=[["Request part: new part, not in our list","new"],["Request part: this part is in stock","stock"]];
+ try{const L=[["Request part: new part","new"],["Request part: this part is in stock","stock"]];
   for(const f of F.find(x=>x.m===15).flows){const k=f.steps.findIndex(s=>/out of stock part picked/.test(s.t));if(k<0)continue;const b=f.steps[k];
    f.steps.splice(k+1,0,...L.map(([t,d],i)=>{const o={...b,id:b.id+"-Y"+(i+1),t};Object.keys(o).forEach(x=>{if(typeof o[x]==="string"&&o[x].includes("demo=listed"))o[x]=o[x].replace("demo=listed","demo="+d)});return o}));
    f.steps.forEach(s=>{s.t=s.t.replace(/^New part request: /,"Request part: ").replace(/^New part request$/,"Request part")})}
