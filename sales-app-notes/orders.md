@@ -26,8 +26,8 @@ Nothing open from the designer. Not answered yet: is "Your CM checks every retur
 - Group titles inside dropdowns (`dh127`) are caps.
 - Requests list marks only "New part".
 
-31 Dec (fix130, client notes): the cart shows "Partnr coins" under Price details (`SE130Coins`): balance, expiry, how many the mechanic can use on this order. Information only, the SE can't use them.
+31 Dec (fix130, client notes): the cart shows "Partnr coins" under Price details (`SE130Coins`): the shared coin card (see mechanics.md) plus one line, how many the mechanic can use on this order. Information only, the SE can't use them.
 
 31 Dec (ways into Request part): order search with no result carries the mechanic, marks the part as new and fills the category; an out-of-stock product page has Request part instead of a disabled button; the product card has Request. All open the same form.
 
-31 Dec (designer; layers fix131, fix131js): part request details page `#/requests/parts/:rid` (`Req131`), opened from the list card. Same fields and order as the Request part form, empty ones say "Not added"; then photos, voice note, request ID, date, and the team's reply on top. If a field changes in the form, change it here and in `SE163Row`. List card: name, New part, bike, category, status, mechanic, quantity, request ID, date, reply. Battery list unchanged. Demo requests are in `Jv`; the demo menu reads the same list.
+31 Dec (designer; layer fix131): no part request details page (built and removed the same day, designer: not needed now). List cards don't open anything. Card: name, New part, bike, category, status, mechanic, quantity, request ID, date, reply. Battery list unchanged. Demo requests are in `Jv`; the demo menu reads the same list.
