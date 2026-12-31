@@ -17,5 +17,10 @@ Nothing open from the designer. Not answered yet: is "Your CM checks every retur
 
 31 Dec (designer): Bike model in the part request lists every model with its versions, grouped by family (`MODELS163`); no "Other model". Brand "Other" still opens a text field. PLACEHOLDER: written from general knowledge, replace with the client's list.
 
-31 Dec (designer; layers fix129, fix129js): the form is called "Request part" everywhere and covers two cases: "Out of stock" (picked from our list) and "New part" (`neu`, shown as a card; asks for Category too). A part that is in stock can't be requested: the form shows only the mechanic and Place order opens that product (`SE129In`). The requests list shows the case first. Added photos (part and battery requests) have a red delete icon, no "Added · tap to remove".
-Search in Request part (designer, 31 Dec, latest): lists only parts that are out of stock, with Part ID below the name. "Add as new part" is always the last row. When matching parts are in stock, one line says so with Order, which opens the order search (`/order/<id>?step=list&q=`). No match: "No matching part found". Never "our list" in the app: the SE does not know what it is. Demo data: END-BS-PLT and BRW-BS-SHN are now out of stock.
+31 Dec (designer, latest; layers fix129, fix129js): the form is called "Request part" everywhere. It covers a part Partnr lists and a new part. The SE is never told in stock or out of stock here: the team checks and replies. No help text under the part.
+- Search lists all matching parts with Part ID below the name; "Add as new part" is always the last row; no match says "No matching part found". Never "our list" in the app.
+- Picking a listed part fills Bike brand, Bike model (first bike it fits) and Category (`fill129`); a new part gets its Category from the name (`guess129`, keyword list, demo). All stay changeable. Quantity is always asked.
+- Part number sits right below Part name, new parts only (a listed part shows its Part ID on the card).
+- Note has a mic (`Note129`, demo text). Added photos: centred, red delete icon in the corner. Part label sample: `products/part-label.png`.
+- Group titles inside dropdowns (`dh127`) are caps.
+- Requests list marks only "New part".
