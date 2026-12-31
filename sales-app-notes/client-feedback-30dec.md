@@ -106,3 +106,6 @@ Don't use the dashboard's `design-system.md` for this app.
 
 ## Built 31 Dec (fix127, saved, not live)
 1 and 2: one required question on Finish visit, answers depend on order or no order; no "what happens next" (designer). 6: Add note, Request part and Report issue are on Finish visit as well as Visit in progress (designer: both). 23, 24, 25, 26: Report issue. 4: no design change (designer). 3: waiting for the designer's answer. Left: 3, 5, 7, 31, 32, 33.
+
+## Built 31 Dec (fix128, saved, not live)
+5 and 33 built. 31 dropped (designer: that is the beat plan). Left: 3 and 7 (designer asked how and where from), 32.
