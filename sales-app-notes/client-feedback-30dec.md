@@ -115,3 +115,5 @@ Added in fix130: in-stock pop-up on Request part, up to 4 garage photos. Coins i
 Decided (designer, 31 Dec): Part ID follows what the client said in the meeting, optional for new parts, filled in for listed parts (M1 21:07, 21:19). Add note, Request part and Report issue stay on both Visit in progress and Finish visit. Still left, waiting for the designer: 3, 7, 32.
 
 31 Dec: Report issue rebuilt (items 23 to 26): own form per problem, own result per problem, daily limit on End visit (fix135, see `beat-plan.md`). To confirm with the client: the final list of problems, and how many visits a day an SE may end this way (3 is a placeholder; the client only gave a limit for location changes, once a day or once per mechanic).
+
+31 Dec: item 3 built (fix137): "Mechanic was busy" and "Owner not available" ask when to visit again and add a follow-up visit. Item 1: the question on Finish visit was rewritten, see `beat-plan.md`. To confirm with the client: the question for a visit with an order.
