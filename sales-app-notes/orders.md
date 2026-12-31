@@ -19,8 +19,9 @@ Nothing open from the designer. Not answered yet: is "Your CM checks every retur
 
 31 Dec (designer, latest; layers fix129, fix129js): the form is called "Request part" everywhere. It covers a part Partnr lists and a new part. The SE is never told in stock or out of stock here: the team checks and replies. No help text under the part.
 - Search lists all matching parts with Part ID below the name; "Add as new part" is always the last row; no match says "No matching part found". Never "our list" in the app.
-- Picking a listed part fills Bike brand, Bike model (first bike it fits) and Category (`fill129`); a new part gets its Category from the name (`guess129`, keyword list, demo). All stay changeable. Quantity is always asked.
-- Part number sits right below Part name, new parts only (a listed part shows its Part ID on the card).
+- Picking a listed part fills Part ID and Category (`fill129`). Bike brand and Bike model list only what the part fits (`bikes129`); a field with one choice is filled in, otherwise the SE chooses. Parts for all bikes show every brand. A new part gets its Category from the name (`guess129`, keyword list, demo). Quantity is always asked.
+- Part ID is always a field, right below Part name: filled and grey (not editable) for a listed part, empty and optional for a new part. Not repeated on the part card.
+- Bike year is not a field; the Note hint asks for it (year question open with the designer, 31 Dec).
 - Note has a mic (`Note129`, demo text). Added photos: centred, red delete icon in the corner. Part label sample: `products/part-label.png`.
 - Group titles inside dropdowns (`dh127`) are caps.
 - Requests list marks only "New part".

@@ -13693,15 +13693,28 @@ html body #root .se23-help{display:flex;flex-direction:column;gap:10px}
       if (q.get("demo") === "new") Object.assign(b, { part: "Rear brake cam lever", neu: true, cat: "Cables and levers" });
       return b;
     };
-    const typed163 = (b) => b.brand === "Other" || (b.brand && !MODELS163[b.brand]) || b.model === OTHER163;
+    const typed163 = (b) => !bikes129(b.pid) && (b.brand === "Other" || (b.brand && !MODELS163[b.brand]) || b.model === OTHER163);
     const model163 = (b) => (typed163(b) ? b.modelTxt : b.model).trim();
     /* fix129 (31 Dec): the form covers two cases, a part we have listed and a new part. The team checks the stock, the SE is not told.
-       Picking a listed part fills in the bike and the category; for a new part the category is read from the name. All can be changed */
-    const FIT129 = { "Hero Splendor": "Splendor+", "Hero Splendor Plus": "Splendor+", "Honda Activa": "Activa 6G", "TVS Apache 160": "Apache RTR 160", "Yamaha FZ": "FZ-S", "TVS Ntorq 125": "NTORQ 125" };
+       Picking a listed part fills in the Part ID and the category, and the bike lists show only what the part fits. One bike only = filled in.
+       For a new part the category is read from the name. All can be changed */
+    const FIT129 = { "Splendor Plus": "Splendor+", "Apache 160": "Apache RTR 160", "Apache 180": "Apache RTR 180", "Apache 200": "Apache RTR 200", "Ntorq 125": "NTORQ 125", "Pulsar 220": "Pulsar 220F" };
+    /* { brand: [models] } for a listed part, or null when it fits every bike */
+    const bikes129 = (pid) => {
+      const fits = pid ? window.SE163L.info(pid).fits || [] : [], out = {};
+      for (const f of fits) {
+        const brand = f.startsWith("Ola ") ? "Ola Electric" : BIKE_LIST.filter((x) => f.startsWith(x + " ")).sort((x, z) => z.length - x.length)[0];
+        if (!brand) return null;
+        const r0 = f.slice((brand === "Ola Electric" ? "Ola" : brand).length + 1), r = FIT129[r0] || r0, all = (MODELS163[brand] || []).filter((x) => !x.head);
+        const got = /\d/.test(r) && all.includes(r) ? [r] : all.filter((x) => (x === r || x.startsWith(r)) && x !== "Activa e");
+        out[brand] = [...new Set([...(out[brand] || []), ...(got.length ? got : [r])])];
+      }
+      return fits.length ? out : null;
+    };
+    const only129 = (l) => (l && l.length === 1 ? l[0] : "");
     const fill129 = (p) => {
-      const i = window.SE163L.info(p.id), fit = (i.fits || [])[0] || "", brand = BIKE_LIST.filter((x) => fit.startsWith(x + " ")).sort((x, z) => z.length - x.length)[0] || "", rest = brand ? fit.slice(brand.length + 1) : "";
-      const l = (MODELS163[brand] || []).filter((x) => !x.head), model = l.length ? FIT129[fit] || l.find((x) => x === rest) || l.find((x) => x.startsWith(rest)) || "" : "";
-      return { pid: p.id, part: p.short, neu: false, brand, model, modelTxt: l.length ? "" : rest, cat: i.sub || p.category || "", catM: false };
+      const i = window.SE163L.info(p.id), bk = bikes129(p.id), brand = bk ? only129(Object.keys(bk)) : "";
+      return { pid: p.id, part: p.short, neu: false, brand, model: brand ? only129(bk[brand]) : "", modelTxt: "", cat: i.sub || p.category || "", catM: false };
     };
     const CAT129 = [[/scooter oil/, "Scooter oil"], [/gear oil/, "Gear oil"], [/coolant/, "Coolant"], [/lube/, "Chain lube"], [/oil filter/, "Oil filter"], [/air filter/, "Air filter"], [/brake shoe/, "Brake shoe"], [/brake pad|disc pad/, "Brake pad"], [/chain|sprocket/, "Chain kit"], [/battery/, "Battery"], [/spark plug/, "Spark plug"], [/clutch plate/, "Clutch plate"], [/accelerator|throttle/, "Accelerator cable"], [/horn/, "Horn"], [/headl|bulb/, "Headlamp bulb"], [/cable|lever/, "Cables and levers"], [/clutch/, "Clutch parts"], [/relay|switch|wiring|indicator|meter|console|coil|sensor|light/, "Electrical parts"], [/mirror|seat|mudguard|panel|stand|handle|visor|guard|foot/, "Body parts"], [/piston|gasket|valve|injector|carbur|cylinder|engine|crank|cam/, "Engine parts"], [/oil/, "Engine oil"]];
     const guess129 = (t) => { const x = CAT129.find(([re]) => re.test(String(t).toLowerCase())); return x ? x[1] : ""; };
@@ -13723,7 +13736,7 @@ html body #root .se23-help{display:flex;flex-direction:column;gap:10px}
       if (b.pid) {
         const p = Be(b.pid);
         return h(Fld122, { label: lab, req: true, err },
-          h("div", { className: "up121 ok p163" }, h("img", { src: rt(L.img(p)), alt: "" }), h("span", { className: "grow" }, h("b", null, p.short), h("small", null, `Part ID: ${L.info(b.pid).pid}`)), h("button", { type: "button", className: "btn ghost sm", onClick: () => set({ pid: "", part: "", brand: "", model: "", modelTxt: "", cat: "", catM: false }) }, "Change")));
+          h("div", { className: "up121 ok p163" }, h("img", { src: rt(L.img(p)), alt: "" }), h("span", { className: "grow" }, h("b", null, p.short)), h("button", { type: "button", className: "btn ghost sm", onClick: () => set({ pid: "", part: "", brand: "", model: "", modelTxt: "", cat: "", catM: false }) }, "Change")));
       }
       if (b.neu) return h(Fld122, { label: lab, req: true, err },
         h("div", { className: "up121 ok p163" }, h("span", { className: "ic129" }, svg(["M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z", "m3.3 7 8.7 5 8.7-5", "M12 22V12"], 24)), h("span", { className: "grow" }, h("b", null, b.part.trim()), h("em", { className: "new" }, "New part")), h("button", { type: "button", className: "btn ghost sm", onClick: () => set({ neu: false }) }, "Change")));
@@ -13754,15 +13767,15 @@ html body #root .se23-help{display:flex;flex-direction:column;gap:10px}
     }
     window.SE163Form = ({ b, set, tried, noMech }) => {
       const miss = tried ? window.SE163Miss(b, noMech) : [], er = (k, t) => miss.includes(k) && t, L = window.SE163L;
-      const ty = typed163(b), list = b.brand && MODELS163[b.brand];
+      const ty = typed163(b), bk = bikes129(b.pid), list = b.brand && (bk ? bk[b.brand] : MODELS163[b.brand]);
       const txt = (v, k, ph, x) => h("input", { className: "input in122", value: v, placeholder: ph, "aria-label": ph, onChange: (ev) => set({ [k]: ev.target.value }), ...x });
       return h("div", { className: "gar121 f163" },
         h(Part163, { b, set, err: er("part", "Type the part, or say it.") }),
-        !b.pid && h(Fld122, { label: "Part number", opt: true }, txt(b.no, "no", "Type part number")),
-        h(Fld122, { label: "Bike brand", req: true, err: er("brand", "Select the bike brand.") }, h(Dd38, { value: b.brand, options: BIKE_LIST, placeholder: "Select bike brand", onPick: (v) => v !== b.brand && set({ brand: v, model: "", modelTxt: "" }) })),
+        h(Fld122, { label: "Part ID", opt: !b.pid }, b.pid ? txt(L.info(b.pid).pid, "no", "Part ID", { readOnly: true }) : txt(b.no, "no", "Type Part ID")),
+        h(Fld122, { label: "Bike brand", req: true, err: er("brand", "Select the bike brand.") }, h(Dd38, { value: b.brand, key: b.pid || "all", options: bk ? Object.keys(bk) : BIKE_LIST, placeholder: "Select bike brand", onPick: (v) => v !== b.brand && set({ brand: v, model: bk ? only129(bk[v]) : "", modelTxt: "" }) })),
         h(Fld122, { label: "Bike model", req: true, err: er("model", ty ? "Type the bike model." : "Select the bike model.") },
           !b.brand ? h("button", { type: "button", className: "se38-dd-f ph off163", disabled: true }, h("span", { className: "grow" }, "Select the brand first"), svg("m6 9 6 6 6-6", 20))
-            : list && h(Dd38, { key: b.brand, value: b.model, options: list, placeholder: "Select bike model", onPick: (v) => set({ model: v, modelTxt: "" }) }),
+            : list && h(Dd38, { key: b.pid + b.brand, value: b.model, options: list, placeholder: "Select bike model", onPick: (v) => set({ model: v, modelTxt: "" }) }),
           b.brand && ty && h("div", { className: list ? "t163" : "" }, txt(b.modelTxt, "modelTxt", b.brand === "Other" ? "Type the bike brand and model" : "Type the bike model"))),
         h(Fld122, { label: "Category", req: true, err: er("cat", "Select a category.") }, h(Dd38, { value: b.cat, options: cats163(), placeholder: "Select category", onPick: (v) => set({ cat: v, catM: true }) })),
         h(Fld122, { label: "Quantity", req: true, err: er("qty", "Type how many pieces.") }, txt(b.qty, "qty", "Type quantity", { inputMode: "numeric", onChange: (ev) => set({ qty: ev.target.value.replace(/\D/g, "").slice(0, 4) }) })),
@@ -18603,6 +18616,7 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .nt129>button{position:absolute;top:2px;right:4px;width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;background:none;color:#4B5563;cursor:pointer}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .nt129.on>button{color:#D93025}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .nt129.on textarea{border-color:#D93025!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .f163 input.in122[readonly]{background:#F6F7F9!important}
 </style>
 <script id="fix129js">
 /* fix129js (31 Dec): demo states for the cases of Request part */
