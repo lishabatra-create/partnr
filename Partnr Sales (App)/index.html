@@ -15814,10 +15814,10 @@ M.Radio=({list,v,onPick,label})=>{const {e}=X();return e("div",{className:"m14-r
 M.ReqHero=({r})=>{const {e,oe,ih}=X(),{state:p}=oe(),[w,tone]=M.reqSt(r);return e("div",{className:"m14-box m14-stage m14-hero"},e("div",{className:"m14-sth"},e("span",null,"Request status"),e("span",{className:"m14-st "+tone},w)),e("div",{className:"m14-stm"},e("b",null,ih(r,p))))};
 /* one activity status per mechanic: day limits live in window.SELifeBadge */
 M.status=fx=>fx.n===0?{k:"new",t:"No orders yet"}:window.SELifeBadge(fx.st.sinceLast);
-M.tags=(fx,moved,coins)=>{const {e}=X(),s=M.status(fx),c=[[s.k,s.t],fx.kyc==="done"?["kycok","KYC done"]:["kycno","KYC pending"]];
+M.tags=(fx,moved)=>{const {e}=X(),s=M.status(fx),c=[[s.k,s.t],fx.kyc==="done"?["kycok","KYC done"]:["kycno","KYC pending"]];
  if(fx.pending)c.push(["kycno","Not verified yet"]);else if(fx.invalid)c.push(["new",String(fx.invalid)]);
  if(moved)c.push(["transferred","Transferred"]);
- return e("span",{className:"mc3-tags se18-tags"},c.map(([k,t])=>e("span",{key:t,className:"mc3-tag "+k},t)),coins)};
+ return e("span",{className:"mc3-tags se18-tags"},c.map(([k,t])=>e("span",{key:t,className:"mc3-tag "+k},t)))};
 const medal=(m,n,big)=>{const {e}=X();let t=null;try{t=n?window.seTier(m):null}catch{}
  if(!/^(Gold|Silver|Platinum|Bronze)$/.test(t||""))return null;
  return e("span",{className:"m14-md m-"+t.toLowerCase()+(big?" lg":""),role:"img","aria-label":t+" customer"},e("svg",{viewBox:"0 0 24 24","aria-hidden":true},e("path",{fill:"#fff",d:"M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"})))};
@@ -15829,7 +15829,7 @@ const ago=d=>d<=0?"Today":d===1?"1d ago":d+"d ago";
 M.Card=({fx,k})=>{const {e,oe,we,z,_n,De,Nt,Fb,Zp}=X(),{state:p}=oe(),go=we(),m=fx.m,s=fx.st,x=k==="coins"?null:window.SE18Band(Fb(p,fx,k),fx,k),open=()=>go("/mechanics/"+m.id),[co,sc]=X().y.useState(!1);
  return e("div",{className:"m14-wrap"+(x?" band":"")},
   e("div",{className:"m14-card",role:"button",tabIndex:0,onClick:open,onKeyDown:v=>{if(v.key==="Enter")open()}},
-   e("div",{className:"m14-top"},photo(m,fx.n),e("span",{className:"m14-nm"},e("b",{className:"m14-name"},m.name),sub(m.owner,z(p).mxLoc==="ok"?_n(fx.dist):""),M.tags(fx,Zp.includes(m.id),e(window.SE145.Chip,{fx,onOpen:()=>sc(!0)})))),
+   e("div",{className:"m14-top"},photo(m,fx.n),e("span",{className:"m14-nm"},e("b",{className:"m14-name"},m.name),sub(m.owner,z(p).mxLoc==="ok"?_n(fx.dist):""),M.tags(fx,Zp.includes(m.id))),e(window.SE145.Chip,{fx,onOpen:()=>sc(!0)})),
    facts([["Last visit",fx.lastVisit?ago(Nt(fx.lastVisit.end,p.clock)):"Never"],["Last order",s.last?ago(s.sinceLast):"Never"],["Avg order",s.avg?De(s.avg):"None"]])),
   x&&e("div",{className:"m14-band"},P(e,IC.spark,14),e("span",null,x)),co&&e(window.SE145.Sheet,{fx,onClose:()=>sc(!1)}))};
 /* Choose mechanic: same card, facts Mechanic ID / Last order / Avg order, only tag: KYC pending */
@@ -18478,7 +18478,7 @@ const Coin=C.Coin=({s=32})=>{const {e}=X();return e("svg",{className:"coin132",w
 const Pair=({c,p,foot})=>{const {e}=X(),half=(t,v,d)=>e("span",{className:"p132-h"},e(Coin,null),e("span",{className:"p132-t"},e("small",null,t),e("b",{className:"tnum"},num(v)),v>0&&e("small",{className:d<=3?"soon":""},d<=3?day(d).replace(/^e/,"E"):"Expire on "+date(p,d))));
  return e("div",{className:"m14-box p132"},e("div",{className:"p132-r"},half("Reward coins",c.cash,c.cd),half("Bonus coins",c.bonus,c.bd)),foot&&e("p",null,foot))};
 /* fix134 (31 Dec, designer): list card shows only the coin and the number; a tap opens the types, expiry and what they can be used on */
-C.Chip=({fx,onOpen})=>{const {e}=X(),c=C.of(fx);return c.total?e("button",{type:"button",className:"chip134 tnum","aria-label":num(c.total)+" Partnr coins, see details",onClick:v=>{v.stopPropagation();onOpen()},onKeyDown:v=>v.stopPropagation()},e(Coin,{s:16}),num(c.total)):null};
+C.Chip=({fx,onOpen})=>{const {e}=X(),c=C.of(fx);return c.total?e("button",{type:"button",className:"chip134 tnum","aria-label":num(c.total)+" Partnr coins, see details",onClick:v=>{v.stopPropagation();onOpen()},onKeyDown:v=>v.stopPropagation()},e(Coin,{s:20}),num(c.total)):null};
 C.Sheet=({fx,onClose})=>{const {e,oe,Sheet}=X(),{state:p}=oe(),c=C.of(fx),row=(t,v,d,u)=>e("div",{className:"r134"},e(Coin,null),e("span",{className:"grow"},e("b",null,t),e("small",null,u),v>0&&e("small",{className:d<=3?"soon":""},d<=3?day(d).replace(/^e/,"E"):"Expire on "+date(p,d))),e("b",{className:"tnum"},num(v)));
  return e(Sheet,{open:!0,onClose,title:"Partnr coins",sub:fx.m.name},e("div",{className:"s134"},row("Reward coins",c.cash,c.cd,"Can be used in full on any order"),row("Bonus coins",c.bonus,c.bd,"Can be used for up to "+PCT+"% of the order")))};
 /* Mechanic profile */
@@ -18705,8 +18705,8 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 </script>
 <style id="fix134">
 /* fix134 (31 Dec): coins chip on the mechanic card and its pop-up */
-html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .chip134{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px 0 4px;border:1px solid #E1E3E8;border-radius:6px;background:#fff;color:#111318;font-size:12px!important;line-height:16px!important;font-weight:500!important;white-space:nowrap;position:relative;cursor:pointer}
-html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .chip134::after{content:"";position:absolute;inset:-10px -4px}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .chip134{flex:none;align-self:flex-start;display:inline-flex;align-items:center;gap:4px;height:28px;margin-left:8px;padding:0 8px 0 6px;border:0;border-radius:8px;background:#F3F4F6;color:#111318;font-size:14px!important;line-height:20px!important;font-weight:600!important;white-space:nowrap;position:relative;cursor:pointer}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .chip134::after{content:"";position:absolute;inset:-8px}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .s134{padding-bottom:8px}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .r134{display:flex;align-items:center;gap:12px;padding:16px 0}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .r134+.r134{border-top:1px solid #E9ECF1}
