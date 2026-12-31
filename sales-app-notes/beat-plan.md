@@ -56,3 +56,5 @@ Finish visit: "How did the visit go?" is one required question (`SE127Went`): no
 31 Dec (designer, latest). Finish visit: "Anything else to add" is not a folding card. Add note, Request part and Report issue are always visible as the same three cards as on Visit in progress (`.pj-tools`), with no heading. So there are four folding cards, and no `data-k="more"`.
 
 31 Dec (designer, latest). A photo that is not accepted is shown in its row (selfie, shop board, garage, Report issue, Add note) with "Not accepted", Retake and Delete; no empty "Retake photo" box and no "Remove photo" link. Only "Camera is off" keeps the empty box. Every photo message is one line, at most 48 characters (`BAD76`). "Will be checked when you are online" is removed everywhere, with its demo step; never mention it.
+
+31 Dec (designer, latest). A rejected photo has no "Not accepted" line: only the one message. Selfie and shop board: below the card. Around the garage: under its own photo, inside the card, above "Add more photos". A photo of a screen says "Photo not valid. Take it at the shop."
