@@ -13516,8 +13516,7 @@ html body #root .se23-help{display:flex;flex-direction:column;gap:10px}
         h("span", null, h("b", { className: "tnum" }, sum.vis), h("small", null, "Visits")),
         h("span", null, h("b", { className: "tnum" }, sum.cal), h("small", null, "Calls")),
         h("span", null, h("b", { className: "tnum" }, sum.ord), h("small", null, "Orders")),
-        h("span", null, h("b", { className: "tnum" }, typeof kfmt === "function" ? kfmt(sum.gmv) : sum.gmv), h("small", null, "Sales"))),
-      h("button", { className: "btn ghost block", onClick: () => nav("/beat") }, "See today's beat plan")));
+        h("span", null, h("b", { className: "tnum" }, typeof kfmt === "function" ? kfmt(sum.gmv) : sum.gmv), h("small", null, "Sales"))))); /* 31 Dec designer: no beat plan button after check-out */
   };
 
   /* ---------- Manager message: Reply opens WhatsApp, there is no chat in the app ---------- */
